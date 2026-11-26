@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spsft"
+version = "1.0.0"
+description = "Symplectic Phase-Space Field Theory (SPSFT): Unimodular Metric Emergence, Horizon Bose-Einstein Dynamics, and Clifford-Hosotani Phase-Space Boundary Conditions"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Jason Bales", affiliation = "Independent Researcher" }
+]
+keywords = [
+  "physics",
+  "symplectic-geometry",
+  "phase-space",
+  "emergent-gravity",
+  "qumond",
+  "cosmology",
+  "gravitational-waves",
+  "quantum-field-theory"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Topic :: Scientific/Engineering :: Astronomy"
+]
+dependencies = [
+  "numpy>=1.24.0",
+  "scipy>=1.10.0",
+  "matplotlib>=3.7.0",
+  "astropy>=6.0.0",
+  "numba>=0.59.0",
+  "pypdf>=4.0.0",
+  "reportlab>=4.0.0",
+  "Pillow>=10.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4.0"
+]
+external-validation = [
+  "camb>=1.5.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory"
+Repository = "https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory"
+
+[project.scripts]
+spsft-run-all = "run_all_tests:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["spsft*", "cufd*"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-ra -q"

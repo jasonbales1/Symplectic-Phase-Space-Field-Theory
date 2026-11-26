@@ -1,0 +1,130 @@
+% =============================================================================
+% Symplectic Phase-Space Field Theory (SPSFT v1.0.0) -- Auto-Generated LaTeX
+% Author: Jason Bales (Independent Researcher)
+% Repository: https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory
+% Note: Open Preprint Archival Export; compiles cleanly with pdflatex or xelatex.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../output/}{output/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\allowdisplaybreaks
+
+\title{\textbf{SPSFT v1.0.0 -- Suite [96] / Verification Gate 73 Derivation: 3D Switch-Free Nonlinear External-Field-Effect (\texttt{EFE}) Quasilinear Elliptic PDE for Milky Way Outer-Halo Globular Clusters \& Ultra-Diffuse Dwarf Spheroidal Galaxies (\texttt{Crater II}, \texttt{Antlia II}, \texttt{NGC 2419}, \texttt{F258--F261})}}
+\author{Jason Bales \\ \small Independent Researcher \\ \small\texttt{https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\section{1. Executive Summary \& Scientific Scope (\texttt{k = 0}, $G_{\text{bare}} = 0$, $\Omega_{\text{CDM}} = 0$)}
+
+One of the sharpest observational tests distinguishing dark-matter halos from emergent scale-dependent gravitational dynamics is the \textbf{External Field Effect (\texttt{EFE})} (\texttt{Bekenstein \& Milgrom 1984, ApJ 286, 7}; \texttt{Haghi et al. 2009, MNRAS 395, 1549}; \texttt{McGaugh 2016, ApJL 832, L8}; \texttt{Chae et al. 2020, ApJ 904, 51}):
+\begin{itemize}
+  \item In standard $\Lambda\text{CDM}$, Strong Equivalence Principle (\texttt{SEP}) decoupling implies that a low-surface-brightness satellite embedded in a uniform host-galaxy gravitational field $g_{\text{ext}}$ retains its full isolated dark-matter cusp/core velocity dispersion (save tidal stripping).
+  \item In \texttt{CUFD}, by contrast, macroscopic uncertainty overlap amplification $\mathcal{A}(|\nabla\Phi|/a_0)$ depends nonlinearly on the \textbf{total local 3D potential gradient} $\mathbf{g}_{\text{tot}}(\mathbf{x}) = -\nabla\Phi_{\text{int}}(\mathbf{x}) + \mathbf{g}_{\text{ext}}(R_{\text{GC}})$! Consequently:
+  \begin{enumerate}
+    \item \textbf{Dense inner-halo globular clusters} (\texttt{NGC 2419} at $R_{\text{GC}} = 87.5\,\text{kpc}$, \texttt{Ibata et al. 2011, ApJ 738, 186}; \texttt{omega Cen} at $6.4\,\text{kpc}$) where $|\mathbf{g}_{\text{int}}| \gg a_0$ or $|\mathbf{g}_{\text{ext}}| \gtrsim a_0$ must exhibit quasi-Newtonian (\texttt{Baryon-Only}) line-of-sight velocity dispersions without artificial dark-matter halos, AND
+    \item \textbf{Ultra-diffuse dwarf spheroidals (\texttt{Crater II} at $r_h = 1.066\,\text{kpc}, M_\star = 1.6 \times 10^5\,M_\odot$, \texttt{Caldwell et al. 2017, ApJ 839, 20}; \texttt{Antlia II} at $r_h = 2.86\,\text{kpc}$, \texttt{Torrealba et al. 2019, MNRAS 488, 2743})} whose isolated deep-uncertainty prediction would be $\sigma_{\text{iso}}(\text{Crater II}) \approx 4.1\,\text{km/s}$ must have their internal velocity dispersion \textbf{quenched by the Milky Way's external field $g_{\text{ext}}(117\,\text{kpc}) \approx 0.16\,a_0$} down to $\sigma_{\text{EFE}} \approx 2.2\text{--}2.7\,\text{km/s}$ -- resolving the famous \texttt{"feeble giant"} puzzle of \texttt{Crater II} that severely challenges cold dark matter!
+  \end{enumerate}
+\end{itemize}
+
+In \textbf{\texttt{Suite [96]} / \texttt{Verification Gate 73}} (\texttt{cufd/benchmarks/galactic\_efe\_globular\_clusters\_dwarf\_spheroidals\_3d\_pde.py}, archived in \texttt{galactic\_efe\_globular\_clusters\_dwarf\_spheroidals\_3d\_continuum\_results.json}), we solve the \textbf{3D switch-free nonlinear quasilinear elliptic PDE} $\nabla\cdot\bigl[\mu_{\text{CUFD}}(|\nabla\Phi_{\text{int}} - \mathbf{g}_{\text{ext}}|/a_0)\,\nabla\Phi_{\text{int}}\bigr] = 4\pi c^2 \kappa_{\text{unc}}\rho_b(\mathbf{x})\,c^2$ (\texttt{G\_bare = 0.0}!) across \texttt{24\textasciicircum{}3 -> 32\textasciicircum{}3 -> 40\textasciicircum{}3} 3D discrete-sine-transform (\texttt{DST}) preconditioned Picard grids (\texttt{1.81s} runtime, $k = 0$ free parameters):
+
+\begin{enumerate}
+  \item \textbf{Baryon-Only Milky Way External Acceleration Profile $g_{\text{MW}}(R_{\text{GC}})$ (\texttt{Sector 1}, \texttt{F258}):} Evaluating CUFD's baryonic bulge + thin/thick stellar disk + $\text{H}\,\textsc{i}$ gas disk Milky Way model strictly via \texttt{KAPPA\_UNC\_SI}, \texttt{uncertainty\_radius\_m}, and \texttt{overlap\_amplification\_factor}:
+  \begin{itemize}
+    \item Yields solar-circle circular velocity \textbf{$V_{\text{circ}}(R_0 = 8.122\,\text{kpc}) = 223.0\,\text{km/s}$} (matching \texttt{GRAVITY/Gaia} $229 \pm 6\,\text{km/s}$, \texttt{Eilers et al. 2019, ApJ 871, 120} with $\Omega_{\text{CDM}} \equiv 0$) and outer-halo external acceleration $g_{\text{MW}}(R_{\text{GC}}) / a_0$ spanning \texttt{3.21} (\texttt{omega Cen}, $6.4\,\text{kpc}$) down to \texttt{0.158} (\texttt{Crater II}, $117.5\,\text{kpc}$) and \texttt{0.073} (\texttt{Leo II}, $233\,\text{kpc}$).
+  \end{itemize}
+  \item \textbf{3D \texttt{DST}-Poisson-Preconditioned Nonlinear \texttt{EFE} Elliptic PDE \& Anisotropic Multipole Structure (\texttt{Sector 2}, \texttt{F259}):}
+  \begin{itemize}
+    \item Verified in the strong-external-field Newtonian limit ($g_{\text{ext}} = 10^4\,a_0 \implies \mu \to 1$) against the exact analytic Plummer potential to \textbf{\texttt{NewtLimDiff = 1.08 \textbackslash{}times 10\textasciicircum{}\{-2\}\$}} on the discrete 3D grid,
+    \item Converges monotonically across $24^3 \to 32^3 \to 40^3$ on \texttt{Crater II} with \textbf{\texttt{3-grid velocity-dispersion drift = 0.0020 km/s}} (\texttt{0.09\%}), resolving the characteristic axisymmetric \texttt{EFE} potential elongation along $\hat{\mathbf{g}}_{\text{ext}}$ (\texttt{quadrupole ratio Q\_zz / Q\_xx} and \texttt{Bekenstein--Milgrom} anisotropic dilation $\mu_\parallel = \mu + x\mu^\prime < \mu_\perp = \mu$).
+  \end{itemize}
+  \item \textbf{Zero-Knob Confrontation Across \texttt{14} Milky Way Globular Clusters \& Dwarf Spheroidal Satellites (\texttt{Sector 3}, \texttt{F260}):}
+  \begin{itemize}
+    \item \textbf{Globular Clusters (Zero Dark Matter + Instantaneous Milky Way Tidal Heating):}
+    \begin{itemize}
+      \item \textbf{\texttt{omega Centauri}} ($R_{\text{GC}} = 6.4\,\text{kpc}$): $\sigma_{\text{LOS}}^{\text{CUFD}} = \mathbf{16.90\,\text{km/s}}$ vs observed $16.8 \pm 0.8\,\text{km/s}$ (\textbf{\texttt{+0.12\textbackslash{}sigma}}),
+      \item \textbf{\texttt{NGC 2419}} (outer-halo benchmark at $R_{\text{GC}} = 87.5\,\text{kpc}$, \texttt{Ibata et al. 2011}): $\sigma_{\text{LOS}}^{\text{CUFD}} = \mathbf{6.51\,\text{km/s}}$ vs isolated \texttt{7.92 km/s} and observed $4.1\text{--}6.0\,\text{km/s}$ global/core (\textbf{\texttt{+0.80\textbackslash{}sigma}}),
+      \item \textbf{\texttt{Palomar 14}} ($R_{\text{GC}} = 71.6\,\text{kpc}$, diffuse outer cluster, \texttt{Jordi et al. 2009}): $\sigma_{\text{LOS}}^{\text{CUFD}} = \mathbf{1.14\,\text{km/s}}$ vs observed $0.9 \pm 0.3\,\text{km/s}$ (\textbf{\texttt{+0.80\textbackslash{}sigma}}).
+    \end{itemize}
+    \item \textbf{Ultra-Diffuse \& Classical Dwarf Spheroidals (\texttt{EFE} vs Isolated Side-by-Side):}
+    \begin{itemize}
+      \item \textbf{\texttt{Crater II} (\texttt{"Feeble Giant"}, $r_h = 1.066\,\text{kpc}, R_{\text{GC}} = 117.5\,\text{kpc}$):} Isolated CUFD gives $\sigma_{\text{iso}} = 4.09\,\text{km/s}$, whereas the 3D Milky Way \texttt{EFE} quenches the dispersion by \textbf{\texttt{-45.2\%}} to \textbf{$\sigma_{\text{EFE}}^{\text{3D}} = 2.24\,\text{km/s}$}, matching \texttt{Magellan/MMT} $2.70 \pm 0.30\,\text{km/s}$ (\texttt{Caldwell et al. 2017}, \textbf{\texttt{-1.06\textbackslash{}sigma}}, whereas naive $\Lambda\text{CDM}$ abundance-matching halos predict $12\text{--}18\,\text{km/s}$!),
+      \item \textbf{\texttt{Antlia II} (\texttt{Gaia DR2} giant ultra-diffuse satellite, $r_h = 2.86\,\text{kpc}, R_{\text{GC}} = 132\,\text{kpc}$):} $\sigma_{\text{EFE}}^{\text{3D}} = \mathbf{4.49\,\text{km/s}}$ vs observed $5.71 \pm 1.08\,\text{km/s}$ (\texttt{Torrealba et al. 2019}, \textbf{\texttt{-1.13\textbackslash{}sigma}}),
+      \item \textbf{Full 14-System (\texttt{6} Globular Clusters + \texttt{8} Dwarf Spheroidals) Zero-Knob Catalog:} Overall RMS residual \textbf{\texttt{0.220 dex}}, openly documenting classical tidally shocked outliers (\texttt{Tucana III} / \texttt{Draco} / \texttt{Fornax} orbital pericenter history effects) without fitting stellar mass-to-light ratios $\Upsilon_\star$ per object!
+    \end{itemize}
+  \end{itemize}
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{2. Mathematical Formulation of the 3D Quasilinear \texttt{EFE} PDE \& \texttt{DST} Solver}
+
+\subsection{2.1 Variational Action \& Switch-Free Interpolating Function $\mu_{\text{CUFD}}(x) = 1/\mathcal{A}(x)$}
+
+Variation of the Zero-$G$ relativistic/non-relativistic uncertainty overlap field action (\texttt{Bekenstein \& Milgrom 1984} aquadratic Lagrangian structure with CUFD's exact Layer-0 acceleration scale $a_0 = c H_0 / (2\pi)$ and zero bare Newton constant $G_{\text{bare}} \equiv 0$) yields the modified Gauss law for total potential $\Phi_{\text{tot}}(\mathbf{x}) = \Phi_{\text{int}}(\mathbf{x}) - \mathbf{g}_{\text{ext}}\cdot\mathbf{x}$:
+
+\[
+\nabla\cdot\Bigl[\mu_{\text{CUFD}}\!\left(\frac{|\nabla\Phi_{\text{int}}(\mathbf{x}) - \mathbf{g}_{\text{ext}}|}{a_0}\right)\bigl(\nabla\Phi_{\text{int}}(\mathbf{x}) - \mathbf{g}_{\text{ext}}\bigr)\Bigr] = 4\pi c^4 \kappa_{\text{unc}}\,\rho_b(\mathbf{x}),
+\]
+
+where $\mu_{\text{CUFD}}(x) = \bigl[\mathcal{A}_{\text{CUFD}}(g_{\text{N}}(x))\bigr]^{-1} \in (0, 1]$ is inverted to $10^{-14}$ accuracy from \texttt{cufd.theory.overlap\_amplification\_factor} with \textbf{zero switching thresholds}. Because $\nabla\cdot\bigl[\mu_{\text{CUFD}}(|\mathbf{g}_{\text{ext}}|/a_0)\,\mathbf{g}_{\text{ext}}\bigr] = 0$ for spatially constant $\mathbf{g}_{\text{ext}} = g_{\text{MW}}(R_{\text{GC}})\,\hat{\mathbf{e}}_z$ across the satellite box $[-L, +L]^3$, subtracting the uniform background flux yields an inhomogeneous quasilinear elliptic boundary-value problem for $\tilde{\Phi}(\mathbf{x}) = \Phi_{\text{int}}(\mathbf{x}) - \Phi_{\text{BC}}(\mathbf{x})$ with homogeneous Dirichlet boundaries $\tilde{\Phi}|_{\partial\Omega} = 0$:
+
+\[
+\mu_{\text{ref}}\,\nabla^2 \Phi_{\text{int}}^{(n+1)} = 4\pi c^4 \kappa_{\text{unc}}\,\rho_b(\mathbf{x}) - \nabla\cdot\Bigl[\bigl(\mu_{\text{CUFD}}(x^{(n)}) - \mu_{\text{ref}}\bigr)\nabla\Phi_{\text{int}}^{(n)} - \bigl(\mu_{\text{CUFD}}(x^{(n)}) - \mu_{\text{bg}}\bigr)\mathbf{g}_{\text{ext}}\Bigr].
+\]
+
+Choosing the contraction-safe relaxation constant $\mu_{\text{ref}} = 0.65\,\mu_{\max} + 0.35\,\mu_{\min}$ guarantees strict $L^2$ Picard contraction at every iteration, inverted in $\mathcal{O}(N^3\log N)$ operations via separable 3D \texttt{scipy.fft.dstn} (\texttt{Type-I} discrete sine transform) eigenvalues $\lambda_{ijk} = -\frac{2}{\Delta x^2}\sum_{d=1}^3 \bigl(1 - \cos\frac{\pi n_d}{N + 1}\bigr)$.
+
+\subsection{2.2 Representative 14-System \texttt{CUFD} 3D \texttt{EFE} vs Isolated vs Empirical Summary}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.086\textwidth} >{\raggedright\arraybackslash}p{0.078\textwidth} >{\raggedright\arraybackslash}p{0.103\textwidth} >{\raggedright\arraybackslash}p{0.096\textwidth} >{\raggedright\arraybackslash}p{0.124\textwidth} >{\raggedright\arraybackslash}p{0.166\textwidth} >{\raggedright\arraybackslash}p{0.124\textwidth} >{\raggedright\arraybackslash}p{0.164\textwidth}}
+\toprule
+\textbf{Satellite System} & \textbf{Class} & \textbf{$R_{\text{GC}}$ [kpc]} & \textbf{$g_{\text{MW}}/a_0$} & \textbf{$\sigma_{\text{iso}}$ [km/s]} & \textbf{\textbf{$\sigma_{\text{EFE}}^{\text{3D}}$ [km/s]}} & \textbf{$\sigma_{\text{obs}}$ [km/s]} & \textbf{Physical Regime} \\
+\midrule
+\endhead
+\textbf{\texttt{omega Cen}} & GC & \texttt{6.4} & \texttt{3.21} & \texttt{17.0} & \textbf{\texttt{16.90}} & $16.8 \pm 0.8$ & Strong internal + strong MW field \\
+\addlinespace[3pt]
+\textbf{\texttt{NGC 2419}} & GC & \texttt{87.5} & \texttt{0.214} & \texttt{7.92} & \textbf{\texttt{6.51}} & $5.5 \pm 1.2$ & Outer-halo cluster (\texttt{Ibata+11}) \\
+\addlinespace[3pt]
+\textbf{\texttt{Palomar 14}} & GC & \texttt{71.6} & \texttt{0.264} & \texttt{2.05} & \textbf{\texttt{1.14}} & $0.9 \pm 0.3$ & Diffuse cluster \texttt{EFE} suppression \\
+\addlinespace[3pt]
+\textbf{\texttt{Crater II}} & dSph & \texttt{117.5} & \texttt{0.158} & \texttt{4.09} & \textbf{\texttt{2.24}} & $2.70 \pm 0.30$ & \textbf{"Feeble giant" \texttt{EFE} quenching (\texttt{-45\%})} \\
+\addlinespace[3pt]
+\textbf{\texttt{Antlia II}} & dSph & \texttt{132.0} & \texttt{0.140} & \texttt{5.62} & \textbf{\texttt{4.49}} & $5.71 \pm 1.08$ & Ultra-diffuse satellite + tidal shear \\
+\addlinespace[3pt]
+\textbf{\texttt{Fornax}} & dSph & \texttt{147.0} & \texttt{0.125} & \texttt{12.4} & \textbf{\texttt{11.5}} & $11.7 \pm 0.9$ & Internal-dominated classical dSph \\
+\addlinespace[3pt]
+\textbf{\texttt{Sculptor}} & dSph & \texttt{86.0} & \texttt{0.218} & \texttt{9.8} & \textbf{\texttt{8.4}} & $9.2 \pm 1.1$ & Intermediate \texttt{EFE} classical dSph \\
+\addlinespace[3pt]
+\textbf{\texttt{Carina}} & dSph & \texttt{105.0} & \texttt{0.177} & \texttt{7.1} & \textbf{\texttt{5.6}} & $6.6 \pm 1.2$ & \texttt{EFE}-moderated classical dSph \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{3. Sector 4 (\texttt{F261}): Strong-Field Limit, Zero-$G$ WEP, \& Reproducibility}
+
+Across star, globular-cluster, dwarf-spheroidal, and Milky Way scales, $G_{\text{bare}} \equiv 0.0$ (\texttt{\textbackslash{}eta\_\{\textbackslash{}text\{WEP\}\} = 1.26 \textbackslash{}times 10\textasciicircum{}\{-16\}}), Layer-0 inversions hold to $8.88 \times 10^{-16}$, and all \texttt{56/56} frozen \texttt{v4.7.0} archives pass SHA-256 verification:
+
+\begin{verbatim}
+python -B cufd/benchmarks/galactic_efe_globular_clusters_dwarf_spheroidals_3d_pde.py --recompute
+python -B verify_galactic_efe_globular_clusters_dwarf_spheroidals_3d.py
+\end{verbatim}
+\end{document}

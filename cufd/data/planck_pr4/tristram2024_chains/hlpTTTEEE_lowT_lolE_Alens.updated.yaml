@@ -1,0 +1,461 @@
+theory:
+  camb:
+    version: 1.4.0
+    path: null
+    speed: 0.3
+    stop_at_error: false
+    extra_args:
+      lens_potential_accuracy: 1
+    ignore_obsolete: false
+    use_renames: false
+    external_primordial_pk: false
+    renames:
+      omegabh2: ombh2
+      omegach2: omch2
+      omegal: omega_de
+      omegak: omk
+      yhe: YHe
+      yheused: YHe
+      YpBBN: Y_p
+    input_params:
+    - As
+    - ns
+    - cosmomc_theta
+    - omegabh2
+    - omegach2
+    - tau
+    - Alens
+    output_params:
+    - H0
+    - sigma8
+likelihood:
+  planck_2018_lowl.TT:
+    lmin: 2
+    lmax: 29
+    type: CMB
+    aliases:
+    - lowT
+    speed: -1
+    stop_at_error: false
+    version: null
+    input_params:
+    - A_planck
+    output_params: []
+  planck_2020_lollipop.lowlE:
+    data_folder: planck_2020/lollipop
+    cl_file: cl_lolEB_NPIPE.dat
+    fiducial_file: fiducial_lolEB_planck2018_tensor_lensedCls.dat
+    cl_cov_file: clcov_lolEB_NPIPE.fits
+    hartlap_factor: false
+    marginalised_over_covariance: true
+    Nsim: 400
+    lmin: 2
+    lmax: 30
+    type: []
+    speed: -1
+    stop_at_error: false
+    version: null
+    input_params: []
+    output_params: []
+  planck_2020_hillipop.TTTEEE:
+    data_folder: planck_2020/hillipop
+    multipoles_range_file: data/binning_ext.fits
+    xspectra_basename: /sps/planck/Users/tristram/Planck/Hillipop/Data/NPIPE/PR4masks/spectra_xxl/dl_PR4
+    covariance_matrix_file: /sps/planck/Users/tristram/Planck/Hillipop/Data/NPIPE/PR4masks/pclcvm/invfll_PR4_ext_xxl_TTTEEE.fits
+    foregrounds:
+      TT:
+        dust_model: foregrounds/DUST_Planck_PR4_model_XXL
+        tsz: foregrounds/SZ_Planck_PR4_model.txt
+        ksz: foregrounds/kSZ_Planck_PR4_model.txt
+        cib: foregrounds/CIB_Planck_PR4_model.txt
+        szxcib: foregrounds/SZxCIB_Planck_PR4_model.txt
+        ps_radio: null
+        ps_dusty: null
+      TE:
+        dust_model: foregrounds/DUST_Planck_PR4_model_XXL
+      EE:
+        dust_model: foregrounds/DUST_Planck_PR4_model_XXL
+    type: []
+    speed: -1
+    stop_at_error: false
+    version: null
+    input_params:
+    - AdustT
+    - AdustP
+    - beta_dustT
+    - beta_dustP
+    - A_planck
+    - cal100A
+    - cal100B
+    - cal143A
+    - cal143B
+    - cal217A
+    - cal217B
+    - pe100A
+    - pe100B
+    - pe143A
+    - pe143B
+    - pe217A
+    - pe217B
+    - Aps_100x100
+    - Aps_100x143
+    - Aps_100x217
+    - Aps_143x143
+    - Aps_143x217
+    - Aps_217x217
+    - Aradio
+    - beta_radio
+    - Adusty
+    - beta_dusty
+    - Ad100T
+    - Ad143T
+    - Ad217T
+    - AsyncT
+    - Acib
+    - beta_cib
+    - Atsz
+    - Aksz
+    - xi
+    - Asbpx_100x100
+    - Asbpx_100x143
+    - Asbpx_100x217
+    - Asbpx_143x143
+    - Asbpx_143x217
+    - Asbpx_217x217
+    - Ad100P
+    - Ad143P
+    - Ad217P
+    - AsyncP
+    output_params: []
+params:
+  cosmomc_theta:
+    prior:
+      min: 0.0103
+      max: 0.0105
+    proposal: 1.5e-06
+    ref: 0.0104
+  logA:
+    prior:
+      min: 2.6
+      max: 3.5
+    proposal: 0.0036
+    ref: 3.044
+  As:
+    value: 'lambda logA: 1e-10*np.exp(logA)'
+    latex: A_\mathrm{s}
+    derived: true
+  ns:
+    prior:
+      min: 0.9
+      max: 1.1
+    ref: 0.9649
+    proposal: 0.0033
+  omegabh2:
+    prior:
+      min: 0.017
+      max: 0.027
+    ref: 0.02237
+    proposal: 6.5e-05
+    renames:
+    - ombh2
+  omegach2:
+    prior:
+      min: 0.09
+      max: 0.15
+    ref: 0.12
+    proposal: 0.0011
+    renames:
+    - omch2
+  tau:
+    prior:
+      min: 0.01
+      max: 0.15
+    ref: 0.055
+    proposal: 0.007
+  Alens:
+    prior:
+      min: 0.5
+      max: 1.5
+    proposal: 0.022
+  H0:
+    derived: true
+  sigma8:
+    derived: true
+  AdustT:
+    latex: A_\mathrm{dustT}
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.1
+    ref: 1.0
+    proposal: 0.02
+  AdustP:
+    latex: A_\mathrm{dustP}
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.1
+    ref: 1.0
+    proposal: 0.02
+  beta_dustT:
+    prior:
+      dist: norm
+      loc: 1.51
+      scale: 0.01
+    ref: 1.51
+    proposal: 0.01
+    latex: \beta_\mathrm{dustT}
+  beta_dustP:
+    prior:
+      dist: norm
+      loc: 1.59
+      scale: 0.02
+    ref: 1.59
+    proposal: 0.02
+    latex: \beta_\mathrm{dustP}
+  A_planck:
+    prior:
+      dist: norm
+      loc: 1
+      scale: 0.0025
+    ref:
+      dist: norm
+      loc: 1
+      scale: 0.002
+    proposal: 0.001
+    latex: y_\mathrm{cal}
+    renames: calPlanck
+  cal100A:
+    prior:
+      min: 0.9
+      max: 1.1
+    proposal: 0.005
+    latex: c_\mathrm{100A}
+  cal100B:
+    prior:
+      min: 0.9
+      max: 1.1
+    proposal: 0.005
+    latex: c_\mathrm{100B}
+  cal143A:
+    value: 1.0
+    latex: c_\mathrm{143A}
+  cal143B:
+    prior:
+      min: 0.9
+      max: 1.1
+    proposal: 0.005
+    latex: c_\mathrm{143B}
+  cal217A:
+    prior:
+      min: 0.9
+      max: 1.1
+    proposal: 0.005
+    latex: c_\mathrm{217A}
+  cal217B:
+    prior:
+      min: 0.9
+      max: 1.1
+    proposal: 0.005
+    latex: c_\mathrm{217B}
+  pe100A:
+    value: 1.0
+    latex: \eta_\mathrm{100A}
+  pe100B:
+    value: 1.0
+    latex: \eta_\mathrm{100B}
+  pe143A:
+    value: 1.0
+    latex: \eta_\mathrm{143A}
+  pe143B:
+    value: 1.0
+    latex: \eta_\mathrm{143B}
+  pe217A:
+    value: 0.975
+    latex: \eta_\mathrm{217A}
+  pe217B:
+    value: 0.975
+    latex: \eta_\mathrm{217B}
+  Aps_100x100:
+    value: 0.0
+    latex: A^\mathrm{PS}(100x100)
+  Aps_100x143:
+    value: 0.0
+    latex: A^\mathrm{PS}(100x143)
+  Aps_100x217:
+    value: 0.0
+    latex: A^\mathrm{PS}(100x217)
+  Aps_143x143:
+    value: 0.0
+    latex: A^\mathrm{PS}(143x143)
+  Aps_143x217:
+    value: 0.0
+    latex: A^\mathrm{PS}(143x217)
+  Aps_217x217:
+    value: 0.0
+    latex: A^\mathrm{PS}(217x217)
+  Aradio:
+    prior:
+      min: 0.0
+      max: 150.0
+    ref: 60.0
+    proposal: 1.0
+    latex: A_\mathrm{radio}^\mathrm{PS}
+  beta_radio:
+    value: -0.8
+    latex: \beta_\mathrm{radio}^\mathrm{PS}
+  Adusty:
+    prior:
+      min: 0.0
+      max: 100.0
+    ref: 6.0
+    proposal: 1.0
+    latex: A_\mathrm{IR}^\mathrm{PS}
+  beta_dusty:
+    value: 'lambda beta_cib: beta_cib'
+    latex: \beta_\mathrm{IR}^\mathrm{PS}
+    derived: true
+  Ad100T:
+    value: 0.0
+    latex: A_\mathrm{dust}^\mathrm{100T}
+  Ad143T:
+    value: 0.0
+    latex: A_\mathrm{dust}^\mathrm{143T}
+  Ad217T:
+    value: 0.0
+    latex: A_\mathrm{dust}^\mathrm{217T}
+  AsyncT:
+    value: 0.0
+    latex: A_\mathrm{syncT}
+  Acib:
+    prior:
+      min: 0.0
+      max: 20.0
+    ref: 4.0
+    proposal: 1
+    latex: A_\mathrm{CIB}
+  beta_cib:
+    prior:
+      dist: norm
+      loc: 1.75
+      scale: 0.06
+    ref: 1.75
+    proposal: 0.05
+    latex: \beta_\mathrm{CIB}
+  Atsz:
+    prior:
+      min: 0.0
+      max: 50.0
+    ref: 3.0
+    proposal: 1
+    latex: A_\mathrm{tSZ}
+  Aksz:
+    prior:
+      min: 0
+      max: 50
+    ref: 1.0
+    proposal: 1
+    latex: A_\mathrm{kSZ}
+  xi:
+    prior:
+      min: -1.0
+      max: 1.0
+    ref: 0.1
+    proposal: 0.1
+    latex: \xi_\mathrm{SZxCIB}
+  Asbpx_100x100:
+    value: 0.0
+    latex: A^\mathrm{sbpx}(100x100)
+  Asbpx_100x143:
+    value: 0.0
+    latex: A^\mathrm{sbpx}(100x143)
+  Asbpx_100x217:
+    value: 0.0
+    latex: A^\mathrm{sbpx}(100x217)
+  Asbpx_143x143:
+    value: 0.0
+    latex: A^\mathrm{sbpx}(143x143)
+  Asbpx_143x217:
+    value: 0.0
+    latex: A^\mathrm{sbpx}(143x217)
+  Asbpx_217x217:
+    value: 0.0
+    latex: A^\mathrm{sbpx}(217x217)
+  Ad100P:
+    value: 0.0
+    latex: A_\mathrm{dust}^\mathrm{100P}
+  Ad143P:
+    value: 0.0
+    latex: A_\mathrm{dust}^\mathrm{143P}
+  Ad217P:
+    value: 0.0
+    latex: A_\mathrm{dust}^\mathrm{217P}
+  AsyncP:
+    value: 0.0
+    latex: A_\mathrm{syncP}
+  chi2__CMB:
+    latex: \chi^2_\mathrm{CMB}
+    derived: true
+sampler:
+  mcmc:
+    burn_in: 0
+    max_tries: 40d
+    covmat: null
+    covmat_params: null
+    proposal_scale: 2.4
+    output_every: 60s
+    learn_every: 40d
+    temperature: 1
+    learn_proposal: true
+    learn_proposal_Rminus1_max: 2.0
+    learn_proposal_Rminus1_max_early: 30.0
+    learn_proposal_Rminus1_min: 0.0
+    max_samples: .inf
+    Rminus1_stop: 0.01
+    Rminus1_cl_stop: 0.2
+    Rminus1_cl_level: 0.95
+    Rminus1_single_split: 4
+    measure_speeds: true
+    oversample_power: 0.4
+    oversample_thin: true
+    drag: false
+    blocking:
+    - - 1
+      - - cosmomc_theta
+        - omegabh2
+        - omegach2
+        - tau
+        - Alens
+    - - 1
+      - - logA
+        - ns
+    - - 2
+      - - A_planck
+    - - 2
+      - - AdustT
+        - AdustP
+        - beta_dustT
+        - beta_dustP
+        - cal100A
+        - cal100B
+        - cal143B
+        - cal217A
+        - cal217B
+        - Aradio
+        - Adusty
+        - Acib
+        - beta_cib
+        - Atsz
+        - Aksz
+        - xi
+    callback_function: null
+    callback_every: null
+    seed: null
+    check_every: null
+    oversample: null
+    drag_limits: null
+    fallback_covmat_scale: 4
+    version: 3.3.1
+output: mcmc.4
+packages_path: /sps/planck/Users/tristram/Planck/Planck2020/V4.2/modules
+version: 3.3.1

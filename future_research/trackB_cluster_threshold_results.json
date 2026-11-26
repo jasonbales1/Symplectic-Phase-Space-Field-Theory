@@ -1,0 +1,53 @@
+{
+  "gate1_linear_cosmological_nogo_candidates": {
+    "recombination_photon_baryon_cs_over_c_sq": 0.20543,
+    "post_decoupling_baryon_thermal_cs_over_c_sq": 3.7308e-10,
+    "homogeneous_FLRW_phi_coh_bg_z0": 9.5711e-09,
+    "homogeneous_Silk_scale_potential_z0": 1.907e-07,
+    "naive_a0_times_L_UV_over_c2": 1.0523e-05,
+    "target_reference_psi_crit": 5.8438e-07,
+    "all_linear_uncollapsed_candidates_fail_by_gt_3x": true
+  },
+  "gate2_gunn_gott_virial_collapse_at_L_IR": {
+    "L_IR_Mpc": 1.6002,
+    "L_UV_kpc": 254.679,
+    "virial_baryon_mass_at_L_IR_Msun": 18952000000000.0,
+    "virial_effective_halo_mass_2pi_Mb_Msun": 119080000000000.0,
+    "psi_crit_macroscopic_EdS": 5.667789e-07,
+    "psi_crit_Planck_1sigma_uncertainty": 1.138e-08,
+    "psi_crit_Paper_IV_reference": 5.84377e-07,
+    "rel_diff_macroscopic_vs_Paper_IV_pct": -3.01,
+    "sigma_crit_macroscopic_kms": 225.7,
+    "sigma_crit_Paper_IV_kms": 229.18,
+    "G_H0_c_cancellation_identity_err": 2.117582368135751e-22,
+    "exact_ratio_8pi2_over_81": 0.974776,
+    "candid_collapse_epoch_bracket_z0_Bryan_Norman": {
+      "Delta_c_z0": 102.47,
+      "psi_vir_if_Delta_c_times_rho_b0": 3.2693e-07,
+      "psi_vir_z_gt_1_matter_era_EdS": 5.6678e-07,
+      "psi_vir_z0_late_collapse_Delta_m": 1.0554e-06
+    }
+  },
+  "gate3_dynamical_jeans_wkb_phase_trapping": {
+    "omega_dyn_crossing_s_inv": 4.570923e-18,
+    "omega_Jeans_virial_s_inv": 4.570923e-18,
+    "jeans_wkb_trapping_identity_rel_err": 0.0,
+    "transition_group_beta_profile_phi_coh_0_over_psi_crit": 1.5307
+  },
+  "gate4_end_to_end_6field_pde_solar_galaxy_cluster": {
+    "solar_system_cavendish_calibrated_0p2_to_40AU_drift": 0.0,
+    "solar_system_uncalibrated_FLRW_bg_shift": 4.946056504754293e-08,
+    "milky_way_galaxy_audit": {
+      "max_phi_coh_over_psi_crit_EdS": 0.03273,
+      "V_flat_at_30kpc_kms": 180.98,
+      "max_rotation_curve_diff_EdS_vs_PaperIV_ppm": 0.6946
+    },
+    "rich_cluster_1p5e14_Msun_audit": {
+      "max_phi_coh_over_psi_crit_EdS": 7.9,
+      "boost_geff_over_gbar_at_500kpc_EdS": 7.67,
+      "boost_geff_over_gbar_at_1000kpc_EdS": 7.311,
+      "max_profile_diff_EdS_vs_PaperIV_pct": 0.8629
+    },
+    "standalone_Paper_III_zero_free_knobs_established": true
+  }
+}

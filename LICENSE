@@ -1,0 +1,115 @@
+Dual License for Software and Scientific Manuscripts & Third-Party Data Attribution
+===================================================================================
+
+1. Software & Source Code (`*.py`): MIT License
+2. Scientific Manuscripts (`*.md`, `latex/*.tex`), Figures (`output/*.png`), and Repository-Generated Verification Outputs (`output/*.json`, `output/*.html`): Creative Commons Attribution 4.0 International (CC-BY-4.0)
+3. Third-Party Observational Datasets (`cufd/data/*`): Public astronomical catalog data credited to their original collaborations (SPARC, X-COP, and Planck Collaboration; see Part 3 below). No copyright or original authorship is claimed by this repository over third-party observational data.
+
+------------------------------------------------------------------------------
+PART 1: MIT LICENSE (Software & Numerical Benchmark Suite)
+------------------------------------------------------------------------------
+
+Copyright (c) 2026 Jason Bales (Causal Uncertainty-Field Dynamics Project)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+PART 2: CREATIVE COMMONS ATTRIBUTION 4.0 INTERNATIONAL (CC-BY-4.0)
+(Theoretical Manuscripts, Figures, and Repository-Generated Verification Outputs)
+------------------------------------------------------------------------------
+
+All original markdown manuscripts (`*.md`), LaTeX exports (`latex/*.tex`),
+figures (`output/*.png`), and repository-generated verification outputs
+(`output/*.json`, `output/*.html`) in this repository are licensed under the
+Creative Commons Attribution 4.0 International License.
+
+You are free to:
+  - Share: copy and redistribute the material in any medium or format
+  - Adapt: remix, transform, and build upon the material for any purpose,
+    even commercially.
+
+Under the following terms:
+  - Attribution: You must give appropriate credit, provide a link to the
+    license (https://creativecommons.org/licenses/by/4.0/), and indicate if
+    changes were made.
+
+------------------------------------------------------------------------------
+PART 3: THIRD-PARTY OBSERVATIONAL DATA ATTRIBUTION (`cufd/data/`)
+------------------------------------------------------------------------------
+
+The observational astronomy tables and FITS profiles stored in `cufd/data/` are
+publicly released scientific datasets produced by external research groups.
+They are included solely for offline reproducibility of the benchmark suite and
+remain the intellectual work of their respective authors, to whom all credit
+and citations belong:
+
+1. SPARC (Spitzer Photometry and Accurate Rotation Curves) Database
+   - Files: `cufd/data/sparc_table1_galaxies.csv`, `cufd/data/sparc_table2_massmodels.csv`
+   - Authors & Credit: Federico Lelli, Stacy S. McGaugh, and James M. Schombert
+   - Primary Citations:
+     * Lelli, F., McGaugh, S. S., & Schombert, J. M. (2016), "SPARC: Mass Models
+       for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves,"
+       The Astronomical Journal, 152, 157 (doi:10.3847/0004-6256/152/6/157;
+       arXiv:1606.09251).
+     * McGaugh, S. S., Lelli, F., & Schombert, J. M. (2016), "Radial Acceleration
+       Relation in Rotationally Supported Galaxies," Physical Review Letters,
+       117, 201101 (doi:10.1103/PhysRevLett.117.201101; arXiv:1609.05917).
+   - Source Archive: CDS VizieR Catalog J/AJ/152/157
+     (https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/152/157) and the SPARC
+     Project Archive (http://astroweb.cwru.edu/SPARC/).
+
+2. X-COP (XMM-Newton Cluster Outskirts Project) Galaxy Cluster Data Products
+   - Files: `cufd/data/xcop_fits/*.fits`, `cufd/data/xcop_12clusters_radial_profiles.csv`,
+     `cufd/data/xcop_ettori2019_table1.csv`, `cufd/data/xcop_eckert2019_table2.csv`
+   - Authors & Credit: The X-COP Collaboration (Dominique Eckert, Stefano Ettori,
+     Vittorio Ghirardini, et al.)
+   - Primary Citations:
+     * Ettori, S., Ghirardini, V., Eckert, D., Pointecouteau, E., Gastaldello, F.,
+       Sereno, M., Gaspari, M., Ghizzardi, S., Bourdin, H., & Rossetti, M. (2019),
+       "Hydrostatic mass profiles in X-COP galaxy clusters," Astronomy & Astrophysics,
+       621, A39 (doi:10.1051/0004-6361/201833323; arXiv:1805.00035).
+     * Eckert, D., Ghirardini, V., Ettori, S., Rasia, E., Biffi, V., Pointecouteau, E.,
+       Rossetti, M., Molendi, S., Vazza, F., Gastaldello, F., Gaspari, M., De Grandi, S.,
+       Ghizzardi, S., Bourdin, H., Tchernin, C., & Roncarelli, M. (2019),
+       "Non-thermal pressure support in X-COP galaxy clusters," Astronomy & Astrophysics,
+       621, A40 (doi:10.1051/0004-6361/201833324; arXiv:1805.00034).
+     * Ghirardini, V., Eckert, D., Ettori, S., et al. (2019), "Universal thermodynamic
+       properties of the intracluster medium over two decades in radius in the X-COP
+       sample," Astronomy & Astrophysics, 621, A41 (doi:10.1051/0004-6361/201833325).
+   - Source Archive: University of Geneva X-COP Public Data Release
+     (https://dominiqueeckert.wixsite.com/xcop/data-products) and arXiv source
+     packages arXiv:1805.00034 / arXiv:1805.00035.
+
+3. Planck 2018 (PR3) Cosmic Microwave Background Power Spectra
+   - Files: `cufd/data/planck2018/COM_PowerSpect_CMB-TT-binned_R3.01.txt`,
+     `cufd/data/planck2018/COM_PowerSpect_CMB-TE-binned_R3.02.txt`,
+     `cufd/data/planck2018/COM_PowerSpect_CMB-EE-binned_R3.02.txt`,
+     `cufd/data/planck2018/COM_PowerSpect_CMB-TT-full_R3.01.txt`,
+     `cufd/data/planck2018/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt`
+   - Authors & Credit: The Planck Collaboration (ESA / Planck Science Team)
+   - Primary Citations:
+     * Planck Collaboration (Aghanim, N., et al.) (2020), "Planck 2018 results.
+       V. CMB power spectra and likelihoods," Astronomy & Astrophysics, 641, A5
+       (doi:10.1051/0004-6361/201936386; arXiv:1907.12875).
+     * Planck Collaboration (Aghanim, N., et al.) (2020), "Planck 2018 results.
+       VI. Cosmological parameters," Astronomy & Astrophysics, 641, A6
+       (doi:10.1051/0004-6361/201833910; arXiv:1807.06209).
+   - Source Archive: ESA Planck Legacy Archive (http://pla.esac.esa.int) and
+     NASA/IPAC Infrared Science Archive (IRSA) Planck Release 3 Ancillary Data
+     (https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/).

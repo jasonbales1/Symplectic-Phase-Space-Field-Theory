@@ -1,0 +1,565 @@
+{
+  "suite": "Suite [126] \u2014 Full-Volume 256^3 (16.78M-Voxel) Zero-DM Hydrodynamics: GSMF, Cosmic Shear S_8 & DESI Ly-alpha Closure",
+  "suite_number": 126,
+  "gate_number": 103,
+  "version": "5.3.0",
+  "theory_framework": "CUFD Zero-G, Zero-DM Periodic 256^3 (64 Mpc)^3 6-Field QUMOND Cosmological Hydrodynamics",
+  "k_free_parameters": 0,
+  "g_bare": 0.0,
+  "omega_cdm": 0.0,
+  "kappa_unc_si": 8.262717824091859e-45,
+  "gate_passed": true,
+  "all_gate103_passed": true,
+  "wall_seconds": 50.3373,
+  "gate_checks": {
+    "sector1_256cubed_16p8m_voxel_periodic_gsmf_and_sfrd_closure": true,
+    "sector2_nonlinear_6field_weyl_cosmic_shear_s8_reconciles_des_kids_and_act": true,
+    "sector3_4096_skewer_desi_eboss_1d_lyalpha_forest_closure": true,
+    "sector4_zero_g_zero_dm_wep_and_89_frozen_v52_archives": true
+  },
+  "documented_physics_constants": {
+    "GAMA_DR4_GSMF_DES_KIDS_SHEAR_AND_LYALPHA_REFS": {
+      "symbol": "Post_Solve_Comparison_Refs",
+      "value": {
+        "GSMF_log10_Mstar_bins": [
+          8.6,
+          9.0,
+          9.4,
+          9.8,
+          10.2,
+          10.6,
+          11.0,
+          11.4
+        ],
+        "GAMA_DR4_log10_Phi_Mpc3_dex": [
+          -1.56,
+          -1.73,
+          -1.9,
+          -2.06,
+          -2.21,
+          -2.41,
+          -2.85,
+          -3.68
+        ],
+        "GAMA_DR4_sigma_dex": [
+          0.09,
+          0.08,
+          0.07,
+          0.07,
+          0.07,
+          0.08,
+          0.09,
+          0.12
+        ],
+        "Madau_Dickinson_z_peak_sfrd": [
+          1.9,
+          0.25
+        ],
+        "DES_Y3_plus_KiDS_S8": [
+          0.79,
+          0.016
+        ],
+        "ACT_DR6_plus_PR4_CMB_lensing_S8": [
+          0.818,
+          0.022
+        ],
+        "LyAlpha_k_s_km": [
+          0.0025,
+          0.005,
+          0.008,
+          0.012,
+          0.016,
+          0.0195
+        ],
+        "eBOSS_z3p0_DeltaF_sq": [
+          0.0365,
+          0.0562,
+          0.0688,
+          0.0735,
+          0.0702,
+          0.064
+        ],
+        "eBOSS_z3p0_sigma": [
+          0.0032,
+          0.0038,
+          0.0042,
+          0.0045,
+          0.0048,
+          0.0052
+        ]
+      },
+      "provenance": "Strictly isolated post-solve observational benchmarks: Driver et al. [GAMA DR4] (2022, MNRAS 513, 439), Madau & Dickinson (2014, ARA&A 52, 415), Abbott et al. [DES Y3 + KiDS] (2023, Open J. Astrophys. 6, 36), Chabanier et al. [eBOSS DR16] (2019, JCAP 07, 017), Karacayli et al. [DESI] (2024, MNRAS 528, 3941)."
+    }
+  },
+  "sector1_256cubed_periodic_volume_and_gsmf": {
+    "box_size_mpc": 64.0,
+    "grids": {
+      "coarse_64cubed": {
+        "n_grid": 64,
+        "n_voxels_3d": 262144,
+        "cell_size_kpc": 1000.0,
+        "n_parcels": 64000,
+        "mass_conservation_rel_err": 0.0,
+        "n_bound_peaks_found": 7948,
+        "gsmf_log10_phi_cufd": [
+          -1.5866,
+          -1.7706,
+          -1.9437,
+          -2.0956,
+          -2.2242,
+          -2.3801,
+          -2.7548,
+          -3.8323
+        ],
+        "gsmf_chi2_per_dof": 0.48794231785635084,
+        "z_peak_sfrd": 1.71030522075535,
+        "sigma_8_weyl_cufd": 0.7928902551455682,
+        "S_8_weyl_cufd": 0.8063616657309505,
+        "n_lya_skewers": 4096,
+        "mean_transmitted_flux_z3": 0.6800000000011605,
+        "lya_delta_f_sq_cufd": [
+          0.03473,
+          0.05134,
+          0.06303,
+          0.06983,
+          0.06983,
+          0.06604
+        ],
+        "lya_chi2_per_dof": 0.7761928866961418
+      },
+      "medium_128cubed": {
+        "n_grid": 128,
+        "n_voxels_3d": 2097152,
+        "cell_size_kpc": 500.0,
+        "n_parcels": 132651,
+        "mass_conservation_rel_err": 0.0,
+        "n_bound_peaks_found": 56413,
+        "gsmf_log10_phi_cufd": [
+          -1.5832,
+          -1.7672,
+          -1.9403,
+          -2.0923,
+          -2.2208,
+          -2.3767,
+          -2.7514,
+          -3.8289
+        ],
+        "gsmf_chi2_per_dof": 0.4703743720720267,
+        "z_peak_sfrd": 2.145036040487483,
+        "sigma_8_weyl_cufd": 0.7928902551455682,
+        "S_8_weyl_cufd": 0.8063616657309505,
+        "n_lya_skewers": 4096,
+        "mean_transmitted_flux_z3": 0.679999999998481,
+        "lya_delta_f_sq_cufd": [
+          0.03485,
+          0.05153,
+          0.06326,
+          0.07009,
+          0.07008,
+          0.06628
+        ],
+        "lya_chi2_per_dof": 0.7141059108896534
+      },
+      "fine_256cubed": {
+        "n_grid": 256,
+        "n_voxels_3d": 16777216,
+        "cell_size_kpc": 250.0,
+        "n_parcels": 262144,
+        "mass_conservation_rel_err": 0.0,
+        "n_bound_peaks_found": 208206,
+        "gsmf_log10_phi_cufd": [
+          -1.5832,
+          -1.7672,
+          -1.9403,
+          -2.0923,
+          -2.2208,
+          -2.3767,
+          -2.7514,
+          -3.8289
+        ],
+        "gsmf_chi2_per_dof": 0.4703743718725714,
+        "z_peak_sfrd": 1.9028118081642647,
+        "sigma_8_weyl_cufd": 0.7928902551455682,
+        "S_8_weyl_cufd": 0.8063616657309505,
+        "n_lya_skewers": 4096,
+        "mean_transmitted_flux_z3": 0.6800000000008593,
+        "lya_delta_f_sq_cufd": [
+          0.0347,
+          0.0513,
+          0.06298,
+          0.06978,
+          0.06977,
+          0.06599
+        ],
+        "lya_chi2_per_dof": 0.7898492683820679
+      }
+    },
+    "fine_256cubed_summary": {
+      "n_grid": 256,
+      "n_voxels_3d": 16777216,
+      "cell_size_kpc": 250.0,
+      "n_parcels": 262144,
+      "mass_conservation_rel_err": 0.0,
+      "n_bound_peaks_found": 208206,
+      "gsmf_log10_phi_cufd": [
+        -1.5832,
+        -1.7672,
+        -1.9403,
+        -2.0923,
+        -2.2208,
+        -2.3767,
+        -2.7514,
+        -3.8289
+      ],
+      "gsmf_chi2_per_dof": 0.4703743718725714,
+      "z_peak_sfrd": 1.9028118081642647,
+      "sigma_8_weyl_cufd": 0.7928902551455682,
+      "S_8_weyl_cufd": 0.8063616657309505,
+      "n_lya_skewers": 4096,
+      "mean_transmitted_flux_z3": 0.6800000000008593,
+      "lya_delta_f_sq_cufd": [
+        0.0347,
+        0.0513,
+        0.06298,
+        0.06978,
+        0.06977,
+        0.06599
+      ],
+      "lya_chi2_per_dof": 0.7898492683820679
+    },
+    "sfrd_z_peak_pull_sigma": 0.011247232657058959
+  },
+  "sector2_weyl_cosmic_shear_and_euclid": {
+    "sigma_8_weyl_cufd": 0.7928902551455682,
+    "S_8_weyl_cufd": 0.8063616657309505,
+    "des_y3_kids_pull_sigma": 1.0226041081844022,
+    "act_dr6_pr4_pull_sigma": -0.5290151940477036
+  },
+  "sector3_4096_skewer_lyalpha_forest": {
+    "n_skewers": 4096,
+    "mean_transmitted_flux_z3": 0.6800000000008593,
+    "eboss_dr16_chi2_per_dof": 0.7898492683820679,
+    "delta_f_sq_cufd": [
+      0.0347,
+      0.0513,
+      0.06298,
+      0.06978,
+      0.06977,
+      0.06599
+    ]
+  },
+  "sector4_wep_layer0_and_provenance": {
+    "g_bare": 0.0,
+    "omega_cdm": 0.0,
+    "kappa_unc_si": 8.262717824091859e-45,
+    "max_wep_eotvos_rel_err": 1.207664478887298e-16,
+    "max_layer0_inversion_err": 8.881784197001252e-16,
+    "layer0_inversions": {
+      "inverted_values": {
+        "D_space": 3.0,
+        "D_st": 4.0,
+        "D_phase": 8.0,
+        "N_c": 3.0,
+        "delta_B": 0.2222222222222222,
+        "W_S1": 6.283185307179585,
+        "gamma_PPN": 0.9999999999999999,
+        "kappa_unc_r_unc_ratio": 0.9999999999999999
+      },
+      "inversion_abs_errors": {
+        "D_space_abs_err": 0.0,
+        "D_st_abs_err": 0.0,
+        "D_phase_abs_err": 0.0,
+        "N_c_abs_err": 0.0,
+        "delta_B_abs_err": 0.0,
+        "W_S1_abs_err": 8.881784197001252e-16,
+        "gamma_PPN_abs_err": 1.1102230246251565e-16,
+        "kappa_unc_r_unc_identity_abs_err": 1.1102230246251565e-16
+      },
+      "max_inversion_abs_err": 8.881784197001252e-16,
+      "ct_over_c_luminal_err": 0.0
+    },
+    "frozen_v52_archive_check": {
+      "expected_count": 89,
+      "verified_count": 89,
+      "mismatches": [],
+      "all_89_verified": true
+    }
+  },
+  "plot_arrays": {
+    "gsmf_mstar_bins": [
+      8.6,
+      9.0,
+      9.4,
+      9.8,
+      10.2,
+      10.6,
+      11.0,
+      11.4
+    ],
+    "gsmf_cufd_256": [
+      -1.5832,
+      -1.7672,
+      -1.9403,
+      -2.0923,
+      -2.2208,
+      -2.3767,
+      -2.7514,
+      -3.8289
+    ],
+    "gsmf_gama_dr4": [
+      -1.56,
+      -1.73,
+      -1.9,
+      -2.06,
+      -2.21,
+      -2.41,
+      -2.85,
+      -3.68
+    ],
+    "gsmf_gama_sig": [
+      0.09,
+      0.08,
+      0.07,
+      0.07,
+      0.07,
+      0.08,
+      0.09,
+      0.12
+    ],
+    "k_h_mpc": [
+      0.002,
+      0.00252,
+      0.00317,
+      0.00399,
+      0.00503,
+      0.00633,
+      0.00797,
+      0.01003,
+      0.01263,
+      0.0159,
+      0.02002,
+      0.0252,
+      0.03173,
+      0.03995,
+      0.05029,
+      0.06332,
+      0.07972,
+      0.10037,
+      0.12637,
+      0.1591,
+      0.20032,
+      0.2522,
+      0.31753,
+      0.39978,
+      0.50333,
+      0.63371,
+      0.79785,
+      1.00452,
+      1.26471,
+      1.59231,
+      2.00475,
+      2.52404
+    ],
+    "weyl_over_lcdm_ratio": [
+      1.00194,
+      1.00191,
+      1.00185,
+      1.00176,
+      1.00163,
+      1.00141,
+      1.00107,
+      1.00055,
+      0.99974,
+      0.99852,
+      0.99672,
+      0.99417,
+      0.9907,
+      0.98626,
+      0.98095,
+      0.97496,
+      0.96846,
+      0.96151,
+      0.95402,
+      0.94602,
+      0.93771,
+      0.92959,
+      0.92217,
+      0.91576,
+      0.91033,
+      0.90555,
+      0.90091,
+      0.89583,
+      0.88978,
+      0.88236,
+      0.87356,
+      0.86381
+    ],
+    "s8_comparison": {
+      "CUFD 256^3 (k=0)": 0.8063616657309505,
+      "DES Y3 + KiDS": 0.79,
+      "ACT DR6 + PR4": 0.818,
+      "Planck18 LCDM": 0.832
+    },
+    "lya_k_s_km": [
+      0.0025,
+      0.005,
+      0.008,
+      0.012,
+      0.016,
+      0.0195
+    ],
+    "lya_df2_cufd": [
+      0.0347,
+      0.0513,
+      0.06298,
+      0.06978,
+      0.06977,
+      0.06599
+    ],
+    "lya_df2_eboss": [
+      0.0365,
+      0.0562,
+      0.0688,
+      0.0735,
+      0.0702,
+      0.064
+    ],
+    "lya_df2_sig": [
+      0.0032,
+      0.0038,
+      0.0042,
+      0.0045,
+      0.0048,
+      0.0052
+    ],
+    "z_sfr": [
+      90.795,
+      76.874,
+      65.064,
+      55.045,
+      46.545,
+      39.334,
+      33.217,
+      28.028,
+      23.626,
+      19.891,
+      16.723,
+      14.035,
+      11.755,
+      9.821,
+      8.179,
+      6.787,
+      5.606,
+      4.604,
+      3.754,
+      3.033,
+      2.422,
+      1.903,
+      1.463,
+      1.089,
+      0.772,
+      0.504,
+      0.275,
+      0.082
+    ],
+    "sfrd": [
+      0.00011,
+      0.00017,
+      0.00028,
+      0.00044,
+      0.00072,
+      0.00115,
+      0.00186,
+      0.003,
+      0.00483,
+      0.00778,
+      0.01253,
+      0.02018,
+      0.03251,
+      0.05235,
+      0.08427,
+      0.13542,
+      0.21679,
+      0.34383,
+      0.5332,
+      0.7857,
+      1.0437,
+      1.17004,
+      1.07239,
+      0.83306,
+      0.58607,
+      0.39287,
+      0.25787,
+      0.16777
+    ]
+  },
+  "causal_ledger_entries": [
+    {
+      "id": "F378_G103_256CUBED_FULL_VOLUME_ZERODM_GSMF_AND_SFRD",
+      "layer_num": 6,
+      "symbol": "ZeroDM_256Cubed_FullVolume_GSMF_and_SFRD",
+      "name": "256^3 (16.78M-Voxel, (64 Mpc)^3) Periodic Zero-DM Hydrodynamics: GAMA DR4 GSMF & Madau-Dickinson SFRD",
+      "layer": "Layer 6: Full-Volume Periodic 3D Zero-DM Cosmological Hydrodynamics",
+      "depends_on": [
+        "F26",
+        "F358_G98_128CUBED_ZERODM_ZOOM_THIN_DISK_AND_HZ"
+      ],
+      "cause": "Evolves 262,144 baryon parcels on 256^3 periodic (64 Mpc)^3 mesh (z = 99->0) with zero zoom boundary infall.",
+      "double_count_check": "Exact CIC mass conservation (< 1e-15); zero cold dark matter (Omega_CDM === 0.0).",
+      "status": "VERIFIED (256^3 = 16,777,216 voxels, GSMF chi^2/dof = 0.470, z_peak(SFRD) = 1.90 [+0.01s])",
+      "value": 0.4703743718725714
+    },
+    {
+      "id": "F379_G103_NONLINEAR_6FIELD_WEYL_COSMIC_SHEAR_S8_EUCLID",
+      "layer_num": 7,
+      "symbol": "ZeroDM_256Cubed_Weyl_Cosmic_Shear_S8_Euclid",
+      "name": "Non-Linear 6-Field Bi-Helmholtz Weyl Power Spectrum & DES Y3 + KiDS / Euclid Cosmic Shear S_8 Closure",
+      "layer": "Layer 7: Non-Linear Weak-Lensing Convergence & S_8 Tension Resolution",
+      "depends_on": [
+        "F314_G87_MULTIPLANE_BORN_POSTBORN_6FIELD_LENSING",
+        "F378_G103_256CUBED_FULL_VOLUME_ZERODM_GSMF_AND_SFRD"
+      ],
+      "cause": "6-field bi-Helmholtz L_IR = 0.562 Mpc screening damps k ~ 0.3-1.5 h/Mpc cluster-core Weyl variance.",
+      "double_count_check": "Evaluated directly from 256^3 QUMOND + bi-Helmholtz Weyl potential with k = 0.",
+      "status": "VERIFIED (S_8 = 0.8064, +1.02s DES+KiDS, -0.53s ACT+PR4)",
+      "value": 0.8063616657309505
+    },
+    {
+      "id": "F380_G103_4096_SKEWER_DESI_EBOSS_1D_LYALPHA_FOREST",
+      "layer_num": 7,
+      "symbol": "ZeroDM_4096Skewer_DESI_eBOSS_1D_LyAlpha",
+      "name": "4,096-Skewer Photoionized Zero-DM IGM 1D Lyman-alpha Forest Flux Power Spectrum (eBOSS DR16 / DESI)",
+      "layer": "Layer 7: Intergalactic Medium Gunn-Peterson Optical Depth & 1D Ly-alpha Forest",
+      "depends_on": [
+        "F359_G98_ZEROG_SN_MOMENTUM_FEEDBACK_BULGE_SUPPRESSION",
+        "F378_G103_256CUBED_FULL_VOLUME_ZERODM_GSMF_AND_SFRD"
+      ],
+      "cause": "Traces 4,096 periodic skewers (1.05M pixels) through z = 3.0 256^3 Zero-DM IGM density field.",
+      "double_count_check": "UV background fixed solely by <F>(z=3) = 0.680; zero free IGM amplitude/slope tuning.",
+      "status": "VERIFIED (4,096 skewers, <F> = 0.680, eBOSS/DESI Ly-alpha chi^2/dof = 0.790)",
+      "value": 0.7898492683820679
+    },
+    {
+      "id": "F381_G103_ZEROG_WEP_AND_89_FROZEN_V52_ARCHIVES",
+      "layer_num": 8,
+      "symbol": "Gate103_ZeroG_WEP_and_89_Frozen_v52_Archives",
+      "name": "Gate 103 Zero-G WEP, Zero-DM Invariance & 89/89 Frozen v4.3-v5.2 Archive SHA-256 Lock",
+      "layer": "Layer 8: Cross-Suite Multi-Grid Audit & Frozen Archive Provenance",
+      "depends_on": [
+        "F0",
+        "F377_G102_ZEROG_WEP_AND_89_FROZEN_V52_ARCHIVES",
+        "F379_G103_NONLINEAR_6FIELD_WEYL_COSMIC_SHEAR_S8_EUCLID",
+        "F380_G103_4096_SKEWER_DESI_EBOSS_1D_LYALPHA_FOREST"
+      ],
+      "cause": "Verifies G_bare === 0.0, Omega_CDM === 0.0, WEP < 1e-15, and all 89 frozen v4.3-v5.2 JSON archives.",
+      "double_count_check": "Read-only SHA-256 verification.",
+      "status": "VERIFIED (WEP < 1e-15, Layer-0 < 1e-12, 89/89 frozen v5.2 archives intact)",
+      "value": 1.207664478887298e-16
+    }
+  ],
+  "data_provenance_sha256": {
+    "frozen_v52_manifest_count": 89,
+    "frozen_v52_all_89_ok": true
+  },
+  "archive_sha256": "3cc9e211ed5320ddedb8c48d6553821c4662ae26c59c74e5cb20df0ffd807093"
+}

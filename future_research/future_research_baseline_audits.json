@@ -1,0 +1,87 @@
+{
+  "quarantined_from_main_papers": true,
+  "suite_a_landau_and_dynkin_obstructions": {
+    "gate2_regulator_shape_invariance_4d_spectral_action": {
+      "dirac_expected_2_over_3pi": 0.2122065907891938,
+      "dirac_across_4_regulators": {
+        "gaussian": 0.2122065678592699,
+        "rational_p12": 0.21220655462385307,
+        "fermi_dirac": 0.2122065981124733,
+        "super_gaussian_u2": 0.21220631056850242
+      },
+      "dirac_max_spread": 2.87543970883819e-07,
+      "real_scalar_expected_1_over_24pi": 0.013262911924324612,
+      "real_scalar_across_4_regulators": {
+        "gaussian": 0.013262901889506283,
+        "rational_p12": 0.013262896088626512,
+        "fermi_dirac": 0.013262915120368611,
+        "super_gaussian_u2": 0.013262789698690687
+      },
+      "scalar_max_spread": 1.254216779236067e-07,
+      "shape_invariance_verified": true
+    },
+    "gate1_pi_factor_accounting": {
+      "4d_dirac_trace_per_fermion": 0.2122065678592699,
+      "4d_sm_3gen_total_alpha_inv": 1.6976525428741591,
+      "8d_souriau_born_infeld_per_mode": 3.1415935934055175,
+      "pure_4d_or_8d_cancels_pi_without_kk_gravity": false
+    },
+    "gate3_representation_trace_and_obstructions": {
+      "sm_1gen_abj_y3_anomaly": 0.0,
+      "sm_1gen_tr_t3_sq": 2.0,
+      "sm_1gen_tr_y_sq": 3.333333333333333,
+      "sm_1gen_tr_q_sq": 5.333333333333333,
+      "sm_linear_trace_sin2_theta_w": 0.375,
+      "adjoint_linear_trace_sin2_theta_w": 1.0,
+      "target_3_over_13": 0.23076923076923078,
+      "min_abs_eigenvalue_random_so137_generator": 2.9027118173874125e-16,
+      "odd_137_real_space_always_has_neutral_zero_mode": true
+    }
+  },
+  "suite_b_cp137_274_kahler_kk_gates": {
+    "gate1_parity_and_spin_topology": {
+      "N_complex_tangent": 137,
+      "dim_real_tangent": 274,
+      "min_abs_eigenvalue_J_FS": 1.0,
+      "det_J_FS": 1.0,
+      "half_neg_trace_J_FS_squared": 137.0,
+      "resolves_odd_137_zero_mode_obstruction": true,
+      "first_chern_class_c1_T_CP137": 138,
+      "stiefel_whitney_w2_mod2": 0,
+      "admits_genuine_spin_structure": true,
+      "euler_characteristic_chi_CP137": 138
+    },
+    "gate2_weinberg_kk_killing_norm": {
+      "pi_cancels_identically_in_kk_gravity_ratio": true,
+      "minimal_su138_dipole_generator": {
+        "mc_mean_over_R2": 0.014370694371445822,
+        "mc_sem": 4.980719461279635e-05,
+        "exact_analytic_over_R2": 0.014388489208633094,
+        "required_R_over_lP_for_alpha_inv_137": 195.15634757803807
+      },
+      "universal_tangent_phase_generator": {
+        "mc_mean_over_R2": 0.0071638296744487235,
+        "mc_sem": 3.5204178638669365e-05,
+        "exact_analytic_over_R2": 0.00714211239703888,
+        "required_R_over_lP_for_alpha_inv_137": 276.9981949399673
+      }
+    },
+    "gate3_su2_integrality_and_vectorlike_3_over_13": {
+      "pure_3gen_sm_in_c138_sin2_theta_w": 0.375,
+      "anomaly_free_3gen_plus_5_vectorlike_pairs_sin2_theta_w": 0.23076923076923078,
+      "anomaly_free_3gen_plus_5_vectorlike_pairs_tr_Q2": 26.0,
+      "simultaneous_tr_Q2_eq_137_and_sin2_eq_3_over_13_2TrT3sq_mod_13": 3,
+      "single_trace_obstruction_proven": true
+    },
+    "gate4_chiral_generation_index_test": {
+      "untwisted_lichnerowicz_dirac_index": 0,
+      "twisted_spinc_dirac_indices": {
+        "k_0": 1,
+        "k_1": 138,
+        "k_2": 9591,
+        "k_3": 447580
+      },
+      "requires_z3_orbifold_for_3_generations": true
+    }
+  }
+}

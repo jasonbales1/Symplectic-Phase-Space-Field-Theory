@@ -1,0 +1,266 @@
+{
+  "subproblem1_hosotani_selection_48_45_45": {
+    "possible_norm_sq_in_unmixed_U3L_x_U3R": [
+      0,
+      9,
+      27,
+      81
+    ],
+    "required_norm_sq_for_0_5_4_in_EndC3": 21,
+    "unmixed_U3_x_U3_obstruction_proven": true,
+    "explicit_SO10_J10_holonomy_multiplicities": [
+      0,
+      5,
+      5
+    ],
+    "bosonic_total_dof_D278": 38501,
+    "strict_monotonic_decrease_at_every_KK_level_1_to_40": true,
+    "six_hosotani_saddles_d1_0_to_5": [
+      {
+        "d1_pairs_in_H10": 0,
+        "H10_partition": [
+          10,
+          0,
+          0
+        ],
+        "total_CP137_partition": [
+          58,
+          40,
+          40
+        ],
+        "delta_m_eq_m0_minus_m1": 18,
+        "chi_scalar_l1": 323,
+        "chi_spinc_l1": 3060,
+        "spinor_fixed_locus_trace_2_pow_m0_minus_1": 144115188075855872,
+        "vector_fixed_locus_trace": 34,
+        "spinor_over_bosonic_dof_ratio_on_F0": 3743154413543.9565,
+        "ir_kk_hosotani_potential_proxy": 0.6572076390629058
+      },
+      {
+        "d1_pairs_in_H10": 1,
+        "H10_partition": [
+          8,
+          1,
+          1
+        ],
+        "total_CP137_partition": [
+          56,
+          41,
+          41
+        ],
+        "delta_m_eq_m0_minus_m1": 15,
+        "chi_scalar_l1": 224,
+        "chi_spinc_l1": 1785,
+        "spinor_fixed_locus_trace_2_pow_m0_minus_1": 36028797018963968,
+        "vector_fixed_locus_trace": 28,
+        "spinor_over_bosonic_dof_ratio_on_F0": 935788603385.9891,
+        "ir_kk_hosotani_potential_proxy": 0.3729107066506602
+      },
+      {
+        "d1_pairs_in_H10": 2,
+        "H10_partition": [
+          6,
+          2,
+          2
+        ],
+        "total_CP137_partition": [
+          54,
+          42,
+          42
+        ],
+        "delta_m_eq_m0_minus_m1": 12,
+        "chi_scalar_l1": 143,
+        "chi_spinc_l1": 924,
+        "spinor_fixed_locus_trace_2_pow_m0_minus_1": 9007199254740992,
+        "vector_fixed_locus_trace": 22,
+        "spinor_over_bosonic_dof_ratio_on_F0": 233947150846.49728,
+        "ir_kk_hosotani_potential_proxy": 0.18559026149510785
+      },
+      {
+        "d1_pairs_in_H10": 3,
+        "H10_partition": [
+          4,
+          3,
+          3
+        ],
+        "total_CP137_partition": [
+          52,
+          43,
+          43
+        ],
+        "delta_m_eq_m0_minus_m1": 9,
+        "chi_scalar_l1": 80,
+        "chi_spinc_l1": 396,
+        "spinor_fixed_locus_trace_2_pow_m0_minus_1": 2251799813685248,
+        "vector_fixed_locus_trace": 16,
+        "spinor_over_bosonic_dof_ratio_on_F0": 58486787711.62432,
+        "ir_kk_hosotani_potential_proxy": 0.07461403969373603
+      },
+      {
+        "d1_pairs_in_H10": 4,
+        "H10_partition": [
+          2,
+          4,
+          4
+        ],
+        "total_CP137_partition": [
+          50,
+          44,
+          44
+        ],
+        "delta_m_eq_m0_minus_m1": 6,
+        "chi_scalar_l1": 35,
+        "chi_spinc_l1": 120,
+        "spinor_fixed_locus_trace_2_pow_m0_minus_1": 562949953421312,
+        "vector_fixed_locus_trace": 10,
+        "spinor_over_bosonic_dof_ratio_on_F0": 14621696927.90608,
+        "ir_kk_hosotani_potential_proxy": 0.019855847269524378
+      },
+      {
+        "d1_pairs_in_H10": 5,
+        "H10_partition": [
+          0,
+          5,
+          5
+        ],
+        "total_CP137_partition": [
+          48,
+          45,
+          45
+        ],
+        "delta_m_eq_m0_minus_m1": 3,
+        "chi_scalar_l1": 8,
+        "chi_spinc_l1": 15,
+        "spinor_fixed_locus_trace_2_pow_m0_minus_1": 140737488355328,
+        "vector_fixed_locus_trace": 4,
+        "spinor_over_bosonic_dof_ratio_on_F0": 3655424231.97652,
+        "ir_kk_hosotani_potential_proxy": 0.0015675658414887918
+      }
+    ],
+    "unique_global_hosotani_minimum_partition": [
+      48,
+      45,
+      45
+    ],
+    "fixed_locus_suppression_48_45_45_vs_52_43_43": 16.0,
+    "unconstrained_SU138_control_minimum_without_spatial_C3_anchor": [
+      46,
+      46,
+      46
+    ]
+  },
+  "subproblem2_spinc_weyl_kodaira_reduction": {
+    "d_internal_real": 274,
+    "D_total_spacetime": 278,
+    "D_total_mod_8_bott_class": 6,
+    "matches_6D_randjbar_daemi_salam_strathdee_bott_class": true,
+    "spinc_effective_line_bundle_degree_r": 1,
+    "smooth_dolbeault_sum_even_q_ker_D_plus": 138,
+    "smooth_dolbeault_sum_odd_q_ker_D_minus": 0,
+    "all_higher_cohomology_q_1_to_137_identically_zero": true,
+    "orbifold_48_45_45_4D_left_handed_weyl_zero_modes": 48,
+    "orbifold_48_45_45_4D_right_handed_mirror_zero_modes": 0,
+    "chirality_projector_diagonal_check": [
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    "subproblem2_closed_without_external_heterotic_bundle": true
+  },
+  "subproblem3_45_eq_40_plus_5_diophantine_uniqueness": {
+    "canonical_45_split_from_128_plus_10": {
+      "frame_pairs_from_H128": 40,
+      "internal_pairs_from_H10": 5
+    },
+    "georgi_glashow_5_plus_5bar_sin2_theta_w": "3/8",
+    "decompositions_scanned": [
+      [
+        0,
+        0,
+        5
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "all_charge_quantized_solutions_for_3_over_13": [
+      {
+        "n_color_triplets": 0,
+        "n_su2_doublets": 0,
+        "n_singlets": 5,
+        "abs_Y_triplets": [],
+        "abs_Y_doublets": [],
+        "abs_Y_singlets": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "2"
+        ],
+        "uniform_charge_magnitude": false
+      },
+      {
+        "n_color_triplets": 0,
+        "n_su2_doublets": 0,
+        "n_singlets": 5,
+        "abs_Y_triplets": [],
+        "abs_Y_doublets": [],
+        "abs_Y_singlets": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "uniform_charge_magnitude": true
+      }
+    ],
+    "zero_solutions_with_color_triplets_or_weak_doublets": true,
+    "unique_uniform_kahler_J10_charge_solution": [
+      {
+        "n_color_triplets": 0,
+        "n_su2_doublets": 0,
+        "n_singlets": 5,
+        "abs_Y_triplets": [],
+        "abs_Y_doublets": [],
+        "abs_Y_singlets": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "uniform_charge_magnitude": true
+      }
+    ],
+    "unique_uniform_solution_verified": true,
+    "matches_bosonic_gram_ratio_3_over_8_plus_3_plus_2": true
+  },
+  "stage_a1_closure_summary": {
+    "subproblem1_status": "CLOSED \u2014 W_10 = exp((2*pi/3)*J_10) in SO(10) is the unique global minimum (d1=5 -> (48,45,45)) of the 1-loop Spin^c Hosotani potential across all 6 saddles (16x lower fixed-locus trace than (52,43,43), 1024x lower than (58,40,40)), anchored by spatial C_3 on H_128.",
+    "subproblem2_status": "CLOSED \u2014 Because dim_R(CP^137) = 274 gives D = 278 === 6 (mod 8) and H^{0,q}(CP^137, O(1)) = 0 for all 1 <= q <= 137 (Bott/Kodaira + Serre duality), 1 complex (4+274)D Spin^c Weyl spinor Psi_+ reduces directly to 48 chiral 4D left-handed Weyl fermions with 0 right-handed mirrors.",
+    "subproblem3_status": "STRUCTURALLY CLOSED \u2014 (48,45,45) = (48,40,40)_{128} + (0,5,5)_{10} splits 45 = 40 + 5 canonically; exhaustive Diophantine scan proves 0 solutions contain triplets or doublets and |Y| = (1,1,1,1,1) generated by J_10 is the unique uniform-charge solution giving sin^2(theta_W) = 6/26 = 3/13 (leaving threshold mass splitting & RG decoupling scale to Stage A2/A4)."
+  }
+}

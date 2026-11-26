@@ -1,0 +1,86 @@
+{
+  "gate1_cartan_sectional_curvature_K_le_0": {
+    "tangent_space_dim": 5,
+    "orthonormal_gram_err": 2.220446049250313e-16,
+    "basis_2plane_sectional_curvatures": {
+      "K(E_1,E_2)": 0.0,
+      "K(E_1,E_3)": -4.0,
+      "K(E_1,E_4)": -1.0,
+      "K(E_1,E_5)": -1.0,
+      "K(E_2,E_3)": 0.0,
+      "K(E_2,E_4)": -3.0,
+      "K(E_2,E_5)": -3.0,
+      "K(E_3,E_4)": -1.0,
+      "K(E_3,E_5)": -1.0,
+      "K(E_4,E_5)": -1.0
+    },
+    "random_10k_planes_min_K": -3.970586,
+    "random_10k_planes_max_K": -0.00112593,
+    "strictly_nonpositive_K_le_0_everywhere": true
+  },
+  "gate2_derrick_bochner_no_static_vacuum_soliton": {
+    "trial_static_energy_E1": 17.15678,
+    "dilated_energy_ratio_E_1p5_over_E_1": 1.500002,
+    "exact_D3_derrick_scaling_err": 1.5245547646536295e-06,
+    "smooth_static_pure_vacuum_solitons_excluded": true
+  },
+  "gate3_3p1D_nonlinear_wave_map_dispersion_vs_S3_blowup": {
+    "SL3_SO3_small_data_A0_0p25": {
+      "n_r": 280,
+      "initial_amplitude_A0": 0.25,
+      "initial_max_geodesic_dist_to_I3": 0.2914,
+      "final_max_geodesic_dist_to_I3_at_t5p5": 0.0169,
+      "geodesic_dispersive_suppression_ratio": 0.058,
+      "initial_max_Sigma_minus_I_norm": 0.4426,
+      "final_max_Sigma_minus_I_norm_at_t5p5": 0.0238,
+      "initial_peak_covariant_gradient": 0.1446,
+      "final_bulk_r_ge_0p15_covariant_gradient_at_t5p5": 0.0134,
+      "origin_single_cell0_staggered_residual": 0.0,
+      "core_r_lt_2p5_remaining_energy_fraction": 2e-05,
+      "energy_conservation_rel_drift": 3e-06,
+      "max_unimodular_det_err": 6.661338147750939e-15,
+      "globally_smooth_dispersive_decay": true
+    },
+    "SL3_SO3_large_data_nonabelian_A0_2p5_coarse_nr260": {
+      "n_r": 260,
+      "initial_amplitude_A0": 2.5,
+      "initial_max_geodesic_dist_to_I3": 2.9143,
+      "final_max_geodesic_dist_to_I3_at_t5p5": 0.1652,
+      "geodesic_dispersive_suppression_ratio": 0.0567,
+      "initial_max_Sigma_minus_I_norm": 23.59,
+      "final_max_Sigma_minus_I_norm_at_t5p5": 0.2269,
+      "initial_peak_covariant_gradient": 2.3163,
+      "final_bulk_r_ge_0p15_covariant_gradient_at_t5p5": 0.4426,
+      "origin_single_cell0_staggered_residual": 1.0189,
+      "core_r_lt_2p5_remaining_energy_fraction": 0.00913,
+      "energy_conservation_rel_drift": 0.008102,
+      "max_unimodular_det_err": 2.4202861936828413e-14,
+      "globally_smooth_dispersive_decay": true
+    },
+    "SL3_SO3_large_data_nonabelian_A0_2p5": {
+      "n_r": 520,
+      "initial_amplitude_A0": 2.5,
+      "initial_max_geodesic_dist_to_I3": 2.9152,
+      "final_max_geodesic_dist_to_I3_at_t5p5": 0.1611,
+      "geodesic_dispersive_suppression_ratio": 0.0553,
+      "initial_max_Sigma_minus_I_norm": 23.6115,
+      "final_max_Sigma_minus_I_norm_at_t5p5": 0.2234,
+      "initial_peak_covariant_gradient": 2.3195,
+      "final_bulk_r_ge_0p15_covariant_gradient_at_t5p5": 0.2779,
+      "origin_single_cell0_staggered_residual": 0.6494,
+      "core_r_lt_2p5_remaining_energy_fraction": 0.00427,
+      "energy_conservation_rel_drift": 0.011362,
+      "max_unimodular_det_err": 1.587618925213974e-14,
+      "globally_smooth_dispersive_decay": true
+    },
+    "origin_cell0_residual_convergence_ratio_fine_over_coarse": 0.6374,
+    "compact_S3_positive_curvature_blowup_A0_2p5": {
+      "compact_S3_target_curvature": "+1 (positive)",
+      "initial_peak_chi_rad": 2.5,
+      "initial_peak_gradient": 6.857,
+      "peak_gradient_by_t_1p15": 513.48,
+      "gradient_amplification_factor": 74.88,
+      "exhibits_supercritical_focusing_blowup": true
+    }
+  }
+}

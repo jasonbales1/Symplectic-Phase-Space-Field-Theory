@@ -1,0 +1,73 @@
+{
+  "gate1_gross_perry_sorkin_hopf_core_derivation": {
+    "hopf_CP1_first_chern_c1_quadrature_err": 1.3322676295501878e-15,
+    "max_SI_to_alpha_dual_cancellation_rel_err": 0.0,
+    "lP_MP_and_pi_cancel_identically": true,
+    "R_star_over_lP_from_kappa_26_over_139": 54.13374,
+    "gross_perry_sorkin_species_table": {
+      "electron_Q1": {
+        "R_EM_over_lP": 23.412475,
+        "r_NUT_over_lP": 5.853119,
+        "M_GPS_over_MP": 5.853119,
+        "phase_space_core_action_1D": 34.259,
+        "three_axis_coherent_action_3D": 102.776999
+      },
+      "up_quark_Q2_3": {
+        "R_EM_over_lP": 35.118713,
+        "r_NUT_over_lP": 8.779678,
+        "M_GPS_over_MP": 8.779678,
+        "phase_space_core_action_1D": 77.082749,
+        "three_axis_coherent_action_3D": 231.248248
+      },
+      "down_quark_Q1_3": {
+        "R_EM_over_lP": 70.237426,
+        "r_NUT_over_lP": 17.559356,
+        "M_GPS_over_MP": 17.559356,
+        "phase_space_core_action_1D": 308.330998,
+        "three_axis_coherent_action_3D": 924.992994
+      }
+    }
+  },
+  "gate2_bulk_taub_nut_and_winding_nogo_vs_core_overlap": {
+    "observed_log10_G_me2_over_hbar_c": -44.756513,
+    "candidate_1_Gibbons_Hawking_bulk_Taub_NUT": {
+      "S_E_over_hbar": 430.5113,
+      "implied_log10_G_me2": -186.969,
+      "falsified_by_pi_factor": true
+    },
+    "candidate_2_closed_S1_circumference_winding": {
+      "S_E_over_hbar": 861.0226,
+      "implied_log10_G_me2": -373.937,
+      "falsified_by_2pi_factor": true
+    },
+    "candidate_3_pinned_3axis_NUT_core_coherent_state": {
+      "S_E_over_hbar": 102.776999,
+      "implied_log10_G_me2_tree": -44.760422,
+      "tree_level_decade_offset_before_QED": 0.003909,
+      "matches_45_decade_hierarchy": true
+    }
+  },
+  "gate3_kustaanheimo_stiefel_and_3axis_triality": {
+    "KS_norm_identity_r_eq_z_dag_z_max_err": 1.0658141036401503e-14,
+    "KS_Hopf_U1_fiber_invariance_max_err": 3.552713678800501e-15,
+    "single_C2_spinor_pair_implied_log10_G_me2": -14.8785,
+    "three_spatial_cotangent_planes_implied_log10_G_me2": -44.760422,
+    "candid_requirement": "Single C^2 KS pair gives 1/(4*alpha_EM) -> 10^-14.9 (falsified); obtaining 3/(4*alpha_EM) requires coherent displacement across all D_space = 3 orthogonal spatial cotangent planes of T*M_4 (consistent with Stage A1's canonical C_3 spatial triality on 1_time (+) 3_space)."
+  },
+  "gate4_unified_stageA2_stageA3_hierarchy_closure": {
+    "observed_log10_G_me2_over_hbar_c": -44.756513,
+    "pure_StageA2_plus_A3_zero_coupling_chain": {
+      "StageA2_derived_alpha_EM_inv_0": 135.8233,
+      "predicted_log10_G_me2_over_hbar_c": -44.36542,
+      "hierarchy_decades_recovered_pct": 99.13,
+      "linear_factor_offset_from_0p885pct_alpha_RG": 2.461
+    },
+    "precision_IR_StageA3b_closure_at_alpha_137p036": {
+      "pure_CODATA_QED_Gaussian_Uehling_G_SI": 6.676672e-11,
+      "pure_CODATA_QED_diff_ppm": 355.4,
+      "SPSFT_Koide_plus_mutau_G_SI": 6.674184e-11,
+      "SPSFT_Koide_plus_mutau_diff_ppm": -17.4,
+      "SPSFT_Koide_plus_mutau_sigma_vs_CODATA": -0.77
+    }
+  }
+}

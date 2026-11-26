@@ -1,0 +1,224 @@
+{
+  "strict_zero_G_solver_verified": true,
+  "derived_r_unc_sun_m": 1476.60604,
+  "rel_diff_vs_IAU_radar_solar_radius": 1.2869e-05,
+  "TrackB_macroscopic_psi_crit_EdS": 5.667789e-07,
+  "PaperIV_microscopic_psi_crit_ref": 5.84377e-07,
+  "gate1_4_SPARC_galaxies_zero_false_activation": {
+    "DDO_154_dwarf": {
+      "M_bar_Msun": 257000000.0,
+      "phi_coh_0_over_psi_crit_TrackB": 0.01696,
+      "W_eff_at_R_out": 1.0,
+      "V_circ_TrackB_kms": 45.02,
+      "V_obs_SPARC_kms": 47.0,
+      "shift_vs_pure_QUMOND_ppm": 4.54
+    },
+    "NGC_2403_Sc_spiral": {
+      "M_bar_Msun": 8900000000.0,
+      "phi_coh_0_over_psi_crit_TrackB": 0.01941,
+      "W_eff_at_R_out": 1.000001,
+      "V_circ_TrackB_kms": 114.06,
+      "V_obs_SPARC_kms": 131.2,
+      "shift_vs_pure_QUMOND_ppm": 0.79
+    },
+    "NGC_3198_Sb_spiral": {
+      "M_bar_Msun": 27100000000.0,
+      "phi_coh_0_over_psi_crit_TrackB": 0.02453,
+      "W_eff_at_R_out": 1.000002,
+      "V_circ_TrackB_kms": 151.03,
+      "V_obs_SPARC_kms": 150.1,
+      "shift_vs_pure_QUMOND_ppm": 1.69
+    },
+    "UGC_2885_giant_spiral": {
+      "M_bar_Msun": 365000000000.0,
+      "phi_coh_0_over_psi_crit_TrackB": 0.11592,
+      "W_eff_at_R_out": 1.000627,
+      "V_circ_TrackB_kms": 294.24,
+      "V_obs_SPARC_kms": 298.0,
+      "shift_vs_pure_QUMOND_ppm": 186.11
+    }
+  },
+  "gate2_4_Chandra_XMM_transition_galaxy_groups": {
+    "NGC_533_poor_group": {
+      "R500_kpc": 390.0,
+      "M_baryon_500_Msun": 2800000000000.0,
+      "phi_coh_0_over_psi_crit_TrackB": 1.1279,
+      "W_eff_at_0p3_R500": 4.9762,
+      "M_dyn_500_pure_QUMOND_no_holonomy_Msun": 20330000000000.0,
+      "M_dyn_500_TrackB_zero_knob_Msun": 12300000000000.0,
+      "M_dyn_500_PaperIV_ref_Msun": 11990000000000.0,
+      "M_500_Chandra_XMM_obs_Msun": 22500000000000.0,
+      "pull_pure_QUMOND_sigma": -0.52,
+      "pull_TrackB_sigma": -2.45
+    },
+    "NGC_5044_Xray_group": {
+      "R500_kpc": 470.0,
+      "M_baryon_500_Msun": 5100000000000.0,
+      "phi_coh_0_over_psi_crit_TrackB": 1.7053,
+      "W_eff_at_0p3_R500": 6.2788,
+      "M_dyn_500_pure_QUMOND_no_holonomy_Msun": 33950000000000.0,
+      "M_dyn_500_TrackB_zero_knob_Msun": 33430000000000.0,
+      "M_dyn_500_PaperIV_ref_Msun": 32760000000000.0,
+      "M_500_Chandra_XMM_obs_Msun": 39000000000000.0,
+      "pull_pure_QUMOND_sigma": -0.8,
+      "pull_TrackB_sigma": -0.88
+    },
+    "NGC_1550_fossil_group": {
+      "R500_kpc": 510.0,
+      "M_baryon_500_Msun": 7600000000000.0,
+      "phi_coh_0_over_psi_crit_TrackB": 2.3127,
+      "W_eff_at_0p3_R500": 6.2832,
+      "M_dyn_500_pure_QUMOND_no_holonomy_Msun": 45270000000000.0,
+      "M_dyn_500_TrackB_zero_knob_Msun": 53020000000000.0,
+      "M_dyn_500_PaperIV_ref_Msun": 52900000000000.0,
+      "M_500_Chandra_XMM_obs_Msun": 51000000000000.0,
+      "pull_pure_QUMOND_sigma": -0.73,
+      "pull_TrackB_sigma": 0.26
+    },
+    "MKW_4_cool_core_group": {
+      "R500_kpc": 585.0,
+      "M_baryon_500_Msun": 11500000000000.0,
+      "phi_coh_0_over_psi_crit_TrackB": 3.0302,
+      "W_eff_at_0p3_R500": 6.2832,
+      "M_dyn_500_pure_QUMOND_no_holonomy_Msun": 64470000000000.0,
+      "M_dyn_500_TrackB_zero_knob_Msun": 81340000000000.0,
+      "M_dyn_500_PaperIV_ref_Msun": 81220000000000.0,
+      "M_500_Chandra_XMM_obs_Msun": 77000000000000.0,
+      "pull_pure_QUMOND_sigma": -1.06,
+      "pull_TrackB_sigma": 0.37
+    }
+  },
+  "gate3_12_official_XCOP_rich_clusters": {
+    "n_clusters": 12,
+    "n_radial_shells_evaluated": 349,
+    "ensemble_mean_log10_Mpred_over_Mobs_TrackB_dex": -0.021,
+    "ensemble_mean_log10_Mpred_over_Mobs_PaperIV_dex": -0.0226,
+    "ensemble_mean_log10_Mpred_over_Mobs_pure_QUMOND_dex": -0.3508,
+    "ensemble_std_dex_TrackB": 0.0766,
+    "ensemble_chi2_per_pt_TrackB": 1.2158,
+    "ensemble_chi2_per_pt_PaperIV": 1.219,
+    "ensemble_chi2_per_pt_pure_QUMOND_nogo": 12.9894,
+    "per_cluster_results": {
+      "A1644": {
+        "R500_Mpc": 1.054,
+        "M_bar_R500_Msun": 45850000000000.0,
+        "M_obs_R500_Msun": 338000000000000.0,
+        "M_TrackB_R500_Msun": 325200000000000.0,
+        "M_pure_QUMOND_R500_Msun": 228700000000000.0,
+        "chi2_nu_TrackB": 0.667,
+        "chi2_nu_PaperIV": 0.663,
+        "chi2_nu_pure_QUMOND_nogo": 8.289
+      },
+      "A1795": {
+        "R500_Mpc": 1.153,
+        "M_bar_R500_Msun": 66490000000000.0,
+        "M_obs_R500_Msun": 450500000000000.0,
+        "M_TrackB_R500_Msun": 468100000000000.0,
+        "M_pure_QUMOND_R500_Msun": 302400000000000.0,
+        "chi2_nu_TrackB": 0.556,
+        "chi2_nu_PaperIV": 0.58,
+        "chi2_nu_pure_QUMOND_nogo": 14.04
+      },
+      "A2029": {
+        "R500_Mpc": 1.423,
+        "M_bar_R500_Msun": 131300000000000.0,
+        "M_obs_R500_Msun": 871400000000000.0,
+        "M_TrackB_R500_Msun": 926800000000000.0,
+        "M_pure_QUMOND_R500_Msun": 552100000000000.0,
+        "chi2_nu_TrackB": 0.066,
+        "chi2_nu_PaperIV": 0.07,
+        "chi2_nu_pure_QUMOND_nogo": 15.138
+      },
+      "A2142": {
+        "R500_Mpc": 1.424,
+        "M_bar_R500_Msun": 144700000000000.0,
+        "M_obs_R500_Msun": 865400000000000.0,
+        "M_TrackB_R500_Msun": 1045000000000000.0,
+        "M_pure_QUMOND_R500_Msun": 563400000000000.0,
+        "chi2_nu_TrackB": 0.849,
+        "chi2_nu_PaperIV": 0.8,
+        "chi2_nu_pure_QUMOND_nogo": 13.511
+      },
+      "A2255": {
+        "R500_Mpc": 1.196,
+        "M_bar_R500_Msun": 87730000000000.0,
+        "M_obs_R500_Msun": 548300000000000.0,
+        "M_TrackB_R500_Msun": 630400000000000.0,
+        "M_pure_QUMOND_R500_Msun": 385300000000000.0,
+        "chi2_nu_TrackB": 1.259,
+        "chi2_nu_PaperIV": 1.196,
+        "chi2_nu_pure_QUMOND_nogo": 7.246
+      },
+      "A2319": {
+        "R500_Mpc": 1.346,
+        "M_bar_R500_Msun": 148800000000000.0,
+        "M_obs_R500_Msun": 755900000000000.0,
+        "M_TrackB_R500_Msun": 1113000000000000.0,
+        "M_pure_QUMOND_R500_Msun": 552400000000000.0,
+        "chi2_nu_TrackB": 3.56,
+        "chi2_nu_PaperIV": 3.539,
+        "chi2_nu_pure_QUMOND_nogo": 15.539
+      },
+      "A3158": {
+        "R500_Mpc": 1.123,
+        "M_bar_R500_Msun": 63250000000000.0,
+        "M_obs_R500_Msun": 413300000000000.0,
+        "M_TrackB_R500_Msun": 451400000000000.0,
+        "M_pure_QUMOND_R500_Msun": 288100000000000.0,
+        "chi2_nu_TrackB": 0.124,
+        "chi2_nu_PaperIV": 0.12,
+        "chi2_nu_pure_QUMOND_nogo": 10.995
+      },
+      "A3266": {
+        "R500_Mpc": 1.43,
+        "M_bar_R500_Msun": 128000000000000.0,
+        "M_obs_R500_Msun": 916400000000000.0,
+        "M_TrackB_R500_Msun": 887800000000000.0,
+        "M_pure_QUMOND_R500_Msun": 558800000000000.0,
+        "chi2_nu_TrackB": 0.217,
+        "chi2_nu_PaperIV": 0.207,
+        "chi2_nu_pure_QUMOND_nogo": 11.898
+      },
+      "A644": {
+        "R500_Mpc": 1.23,
+        "M_bar_R500_Msun": 85160000000000.0,
+        "M_obs_R500_Msun": 604700000000000.0,
+        "M_TrackB_R500_Msun": 604400000000000.0,
+        "M_pure_QUMOND_R500_Msun": 385500000000000.0,
+        "chi2_nu_TrackB": 2.615,
+        "chi2_nu_PaperIV": 2.664,
+        "chi2_nu_pure_QUMOND_nogo": 16.776
+      },
+      "A85": {
+        "R500_Mpc": 1.235,
+        "M_bar_R500_Msun": 88460000000000.0,
+        "M_obs_R500_Msun": 567800000000000.0,
+        "M_TrackB_R500_Msun": 630500000000000.0,
+        "M_pure_QUMOND_R500_Msun": 389500000000000.0,
+        "chi2_nu_TrackB": 0.411,
+        "chi2_nu_PaperIV": 0.427,
+        "chi2_nu_pure_QUMOND_nogo": 13.471
+      },
+      "RXC1825": {
+        "R500_Mpc": 1.105,
+        "M_bar_R500_Msun": 56580000000000.0,
+        "M_obs_R500_Msun": 402900000000000.0,
+        "M_TrackB_R500_Msun": 402500000000000.0,
+        "M_pure_QUMOND_R500_Msun": 270100000000000.0,
+        "chi2_nu_TrackB": 2.133,
+        "chi2_nu_PaperIV": 2.179,
+        "chi2_nu_pure_QUMOND_nogo": 14.505
+      },
+      "ZW1215": {
+        "R500_Mpc": 1.358,
+        "M_bar_R500_Msun": 83820000000000.0,
+        "M_obs_R500_Msun": 751700000000000.0,
+        "M_TrackB_R500_Msun": 587400000000000.0,
+        "M_pure_QUMOND_R500_Msun": 402300000000000.0,
+        "chi2_nu_TrackB": 2.256,
+        "chi2_nu_PaperIV": 2.305,
+        "chi2_nu_pure_QUMOND_nogo": 14.94
+      }
+    }
+  }
+}

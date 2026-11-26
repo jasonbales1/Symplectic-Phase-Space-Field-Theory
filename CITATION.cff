@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+title: "Symplectic Phase-Space Field Theory (SPSFT): Unimodular Metric Emergence, Horizon Bose-Einstein Dynamics, and Clifford-Hosotani Phase-Space Boundary Conditions"
+message: "If you use this software, theoretical formulation, or verification benchmark suite in your research, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Bales"
+    given-names: "Jason"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory"
+url: "https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory"
+version: "1.0.0"
+date-released: "2026-11-26"
+license: "MIT AND CC-BY-4.0"
+keywords:
+  - gravitation
+  - symplectic phase space
+  - Wigner covariance tensor
+  - unimodular metric emergence
+  - gravitational waves
+  - zero dark matter
+  - Standard Model hierarchy
+  - causal dependency graph
+abstract: >-
+  Symplectic Phase-Space Field Theory (SPSFT v1.0.0) is a covariant, parameter-free
+  field-theoretic formulation and 131-suite numerical verification repository exploring
+  emergent metric gravitation, baryon-only cosmological dynamics, and Standard Model
+  Clifford-Hosotani phase-space boundary conditions from a single hadronic scale anchor
+  (M_N = 938.9187 MeV) with bare Newtonian constant G_bare = 0, zero non-baryonic dark
+  matter (Omega_CDM = 0), and zero cosmological constant (Lambda = 0). Starting from the
+  10-component symmetric 4D Wigner phase-space covariance tensor Sigma_munu and two-body
+  Compton WKB tunneling with unshifted Koide tree electron mass m_{e,tree} = 0.5095559 MeV,
+  SPSFT derives UV saturation scales l_UV = 1.61621e-35 m (-30.8 ppm) and M_UV = 2.17650e-8 kg
+  (+30.8 ppm) and effective gravitational coupling G_SPSFT = 6.67389(134)_th x 10^-11 m^3 kg^-1 s^-2
+  (-61.5 ppm vs. CODATA 2022, -0.30 sigma_tot within the +-200 ppm 2-loop QED truncation budget),
+  absorbing Planck's constant hbar so macroscopic trajectories obey classical linear field
+  superposition. Imposing the symplectic unimodular divergence constraint nabla_bar_mu Sigma_tilde^munu = 0
+  renders the trace mode psi elliptic/Coulomb-constrained in the wave zone, canceling O(v^5/c^5)
+  scalar radiation to 1.26e-17, reconciling the -1/(64 pi kappa_unc) matrix-exponential normalization
+  with the canonical -1/(16 pi kappa_unc) Fierz-Pauli action, and deriving the exact 2.5PN quadrupole
+  flux prefactor C_rad = 1/5 across eccentric binary pulsars (PSR B1913+16, PSR J0737-3039A/B,
+  PSR J1141-6545). Includes native CAMB-free recombination + stiff Radau BBN, subtracted O(alpha_EM)
+  dispersive Cottingham nucleon mass-splitting budget (Delta M_np = 1.371 +- 0.171_had MeV), 3-loop
+  Standard Model electroweak Delta r (M_W = 80.3642 +- 0.0060_th GeV), 4-loop MS-bar FLAG 2024 QCD
+  confrontation, self-contained multi-beta 14^4 / 16^4 pure-gauge SU(3)_C continuum string tension
+  ((r_0 sqrt(sigma))_cont = 1.2198 +- 0.0351) plus un-clamped 8^4 staggered HMC reversibility audit,
+  continuum nuclear tower Steps 1-25 (citing published ab-initio IM-SRG matrix elements of Belley
+  et al. 2021, 2024 for 0vbb reach translations with m_bb = 0 for Dirac neutrinos), 256^3 baryon-only
+  cosmological hydrodynamics, 24-walker parallel Bayesian MCMC null-test, first-order Friedrichs
+  symmetric hyperbolicity (Hughes-Kato-Marsden H^s Cauchy well-posedness) and pure-vacuum 3+1D
+  two-throat coalescence convergence, Boonserm-Visser throat Hubble-time freeze-out, covariant
+  3+1D Hamilton-Jacobi dust-to-QUMOND stability, zero-knob Gunn-Gott macroscopic cluster threshold
+  (psi_crit^EdS = 9 pi^2 alpha_EM^2 Omega_b^3 = 5.668e-7), non-circular (4+274)D Spin^c orbifold
+  and Gross-Perry-Sorkin Hopf worldline path-integral audits (Paper V), 40 automated unittest
+  checks, 381 audited DAG factors, 99 diagnostic figures, 85 pure-ASCII LaTeX manuscripts, 5
+  standalone open preprints (SPSFT Preprint Series Papers I-V), and the compiled monograph
+  SPSFT_v1_0_0_Complete_Monograph.pdf.

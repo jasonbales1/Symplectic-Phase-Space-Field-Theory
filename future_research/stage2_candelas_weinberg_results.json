@@ -1,0 +1,55 @@
+{
+  "part1_candelas_weinberg_benchmarks": {
+    "S3_minimal_scalar_c3_exact": "2.4679209582E-4",
+    "S3_dirac_spinor_c3_exact": "9.7252900211E-5",
+    "candelas_weinberg_1984_table1_match": "c3_dirac = 9.72529e-5 (matches Candelas-Weinberg 1984 4-comp 7D Dirac = 4 x 2.4313e-5)",
+    "precision_320_vs_420_rel_diff_at_S275": "2.0453E-225",
+    "dirac_casimir_trajectory_S3_to_S275": {
+      "S^3": "9.7252900211E-5",
+      "S^5": "-5.7020245077E-5",
+      "S^7": "2.9793715299E-5",
+      "S^9": "-1.4960855668E-5",
+      "S^11": "7.3885444389E-6",
+      "S^25": "-4.8847533400E-8",
+      "S^51": "4.6509550272E-12",
+      "S^101": "-1.0394874273E-19",
+      "S^151": "2.5811575764E-27",
+      "S^201": "-6.7304624321E-35",
+      "S^275": "4.2189754899E-46"
+    }
+  },
+  "part2_even_cp137_vs_odd_hopf_s275_anomaly": {
+    "zeta_Delta0_CP1_at_minus2_exact_rational": "407/1260",
+    "zeta_Delta0_CP1_at_minus2_float": 0.32301587301587303,
+    "even_D_has_ln_mu_R_conformal_anomaly": true,
+    "odd_D_Hopf_total_space_S275_zeta_at_minus2": "0 (exact trivial zero of Riemann zeta_R(-4 - 2r) == 0)"
+  },
+  "part3_pure_casimir_stabilization_test_at_S275_Z3": {
+    "c275_single_spinor_full_S275": "4.218975489895E-46",
+    "c275_single_spinor_Z3_orbifold": "1.406325163298E-46",
+    "stabilizing_positive_sign_C4_gt_0": true,
+    "predicted_R_sq_over_lP_sq_pure_casimir": "1.87630027E-49",
+    "predicted_R_over_lP_pure_casimir": "4.33162819E-25",
+    "predicted_alpha_EM_inv_pure_casimir_zero_params": "8.77406603E-51",
+    "required_R_over_lP_for_alpha_inv_137": 54.133743,
+    "required_C4_for_alpha_inv_137": "2.19644089E+6",
+    "ratio_actual_C4_over_required_C4": "6.40274533E-53"
+  },
+  "part4_monopole_flux_m70_and_induced_gravity_comparison": {
+    "stage_a1_fixed_monopole_quantum_n_flux": 70,
+    "stage_a1_fixed_killing_norm_kappa_Q_EM": "26/139",
+    "exact_classical_flux_relation_alpha_EM_inv_over_alpha_flux_inv": "63700/9591",
+    "exact_flux_multiplier_float": 6.6416432071733915,
+    "required_U1_spinc_coupling_alpha_flux_inv_for_137": 20.632846
+  },
+  "part5_sakharov_G_bare_zero_induced_spectral_regime": {
+    "gilkey_a2_vs_a4_flux_only_Lambda_R": 16.9154,
+    "gilkey_a2_vs_a4_flux_plus_curv_sq_Lambda_R": 81.2165,
+    "bulk_D278_volume_required_Lambda_R_for_137": 10.627983,
+    "discrete_4D_KK_sum_required_Lambda_R_for_137": 8.826429,
+    "alpha_kk_inv_at_light_modes_only_x_eq_5": 7.1944,
+    "alpha_kk_inv_at_x_eq_8": 24.2732,
+    "alpha_kk_inv_at_x_eq_10": 89119.2787,
+    "honest_diagnosis": "Tree-gravity (G_bare != 0) Candelas-Weinberg Casimir fails by 10^-52 because 2^{-137} loop suppression cannot balance a bare tree-level Einstein term. Setting G_bare = 0 (SPSFT Principle 1, Sakharov induced gravity) eliminates the 52-order-of-magnitude hierarchy immediately, placing Lambda_UV * R_* = O(10) (x = 8.8264 in discrete KK sum, x = 10.6280 in bulk spectral volume vs x = 16.9154 from flux-only Gilkey a4/a2), but leaves an O(1) regulator-function sensitivity f_2/f_4 because truncated Gilkey expansion overshoots when R_K / Lambda_UV^2 = 75624 / x^2 >> 1."
+  }
+}

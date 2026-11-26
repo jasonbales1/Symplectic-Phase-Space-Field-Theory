@@ -1,0 +1,57 @@
+name: SPSFT Automated Verification & Provenance CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  spsft-verification-suite:
+    name: SPSFT v1.0.0 Unit Suite, Frozen Archives & 81-Manuscript LaTeX AST
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository (preserve pure LF line endings)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Verify pure-LF hygiene on pyproject.toml and CI workflow
+        run: |
+          python -B -c "
+          from pathlib import Path
+          for rel in ('pyproject.toml', '.github/workflows/ci.yml', 'export_latex.py'):
+              raw = Path(rel).read_bytes()
+              assert b'\r' not in raw, f'CRLF detected in {rel}'
+          print('Pure-LF check passed.')
+          "
+
+      - name: Run modular pytest & unittest verification harness
+        run: |
+          pytest -q
+          python -B -m unittest discover -s tests -v
+
+      - name: Verify LaTeX pure-ASCII structural AST across all 81 manuscripts
+        run: |
+          python -B export_latex.py
+          python -B verify_eight_dim_holonomy_yukawa_ci_pdf_monograph.py

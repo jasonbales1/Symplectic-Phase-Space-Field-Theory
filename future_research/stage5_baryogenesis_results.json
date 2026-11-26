@@ -1,0 +1,97 @@
+{
+  "gate1_lab_cpt_and_ew_spontaneous_baryogenesis_nogo": {
+    "present_day_lab_CPT_hbar_H0_over_mp": 1.5323e-42,
+    "CERN_BASE_2022_antiproton_bound": 1.6e-11,
+    "lab_CPT_safety_margin_orders_of_magnitude": 31.02,
+    "EW_sphaleron_rad_dom_Y_B": 6.0153e-19,
+    "EW_sphaleron_rad_dom_eta_B": 4.2344e-18,
+    "EW_sphaleron_BBN_max_kination_M_Planck_Y_B": 1.0505e-14,
+    "EW_sphaleron_BBN_max_kination_M_Planck_eta_B": 7.395e-14,
+    "Planck_2018_eta_B_target": 6.104e-10,
+    "EW_Planck_suppressed_spontaneous_baryogenesis_falsified": true
+  },
+  "gate2_mechanism_A5_1_kination_weinberg_uv_boltzmann": {
+    "weinberg_DeltaL2_decoupling_T_D_rad_GeV": 15561000000000.0,
+    "suppression_scale_M_star": "M_Planck = 1.2209e19 GeV (zero sub-Planck coupling scale)",
+    "eta_B_at_T_kin_eq_T_D_bare": 8.0427e-10,
+    "eta_B_at_T_kin_eq_T_D_with_7_over_9_chiral_factor": 6.2554e-10,
+    "eta_B_at_T_kin_2e13_GeV": 6.2574e-10,
+    "eta_B_at_T_kin_5e13_GeV": 2.5029e-10,
+    "candid_assessment": "Succeeds with pure Planck suppression M_* = M_P if post-bounce kination transitions to radiation near T_kin ~ (1.5 - 2.1)e13 GeV; leaves T_kin to be fixed by Phi_HJ preheating."
+  },
+  "gate3_mechanism_A5_2_micro_throat_window_and_hawking_audit": {
+    "post_EW_pre_BBN_throat_mass_window_kg": [
+      613.92,
+      1017659.7
+    ],
+    "proper_time_sphaleron_shelter_psi_min": 25.158,
+    "post_EW_1e4_kg_throat_audit": {
+      "mass_kg": 10000.0,
+      "tau_evap_s": 5.837e-08,
+      "T_Hawking_GeV": 1057000.0,
+      "T_reheat_GeV": 2.313,
+      "eta_B_Planck_chemical_potential_only": 1.334e-18
+    },
+    "ultralight_10g_throat_N1_emission_audit": {
+      "mass_kg": 0.01,
+      "tau_evap_s": 5.837e-26,
+      "T_Hawking_GeV": 1057000000000.0,
+      "T_reheat_GeV": 2313000000.0,
+      "eta_B_Planck_chemical_potential_only": 1.334e-09,
+      "eta_B_nonthermal_N1_Hawking_emission": 6.2209e-10
+    },
+    "candid_assessment": "Post-EW throats in [614, 1.02e6] kg cleanly survive EW washout and evaporate above T_BBN = 4 MeV, but Planck-suppressed horizon bias is diluted to eta_B ~ 10^-18; non-thermal N_1 Hawking emission (T_H > M_R = 5.65e11 GeV, T_rh << M_R) succeeds at eta_B = 6.22e-10 for ultralight throats near M ~ 10 g (0.01 kg)."
+  },
+  "gate4_zero_parameter_seesaw_leptogenesis_boltzmann": {
+    "washout_parameter_K_solar": 7.963,
+    "strong_washout_initial_condition_rel_diff": 0.003275,
+    "branch_A_M1_eq_MR_over_3_deltaB_2_over_9_thermal_init": {
+      "M1_GeV": 188330000000.0,
+      "eps_1": 2.0594e-06,
+      "N_BL_final": 6.5865e-08,
+      "eta_B_predicted": 6.4114e-10,
+      "rel_err_vs_Planck_pct": 5.04
+    },
+    "branch_A_M1_eq_MR_over_3_deltaB_2_over_9_zero_init": {
+      "M1_GeV": 188330000000.0,
+      "eps_1": 2.0594e-06,
+      "N_BL_final": 6.5649e-08,
+      "eta_B_predicted": 6.3904e-10,
+      "rel_err_vs_Planck_pct": 4.69
+    },
+    "branch_B_M1_eq_2_over_27_MR_TM1_CP_phase_thermal_init": {
+      "M1_GeV": 41852000000.0,
+      "eps_1": 2.0088e-06,
+      "N_BL_final": 6.4246e-08,
+      "eta_B_predicted": 6.2538e-10,
+      "rel_err_vs_Planck_pct": 2.45
+    },
+    "branch_B_M1_eq_2_over_27_MR_TM1_CP_phase_zero_init": {
+      "M1_GeV": 41852000000.0,
+      "eps_1": 2.0088e-06,
+      "N_BL_final": 6.4034e-08,
+      "eta_B_predicted": 6.2332e-10,
+      "rel_err_vs_Planck_pct": 2.12
+    },
+    "Planck_2018_eta_B_target": 6.104e-10
+  },
+  "gate5_thermodynamic_eta_B_to_Omega_b_closure": {
+    "seesaw_branch_A_zero_init_cosmology": {
+      "eta_B": 6.3904e-10,
+      "Omega_b_h2": 0.02339,
+      "Omega_b": 0.05148,
+      "Omega_b_vs_4_over_81_pct": 4.26,
+      "Omega_b_h2_vs_Planck_sigma": 6.79
+    },
+    "seesaw_branch_B_zero_init_cosmology": {
+      "eta_B": 6.2332e-10,
+      "Omega_b_h2": 0.02281,
+      "Omega_b": 0.05022,
+      "Omega_b_vs_4_over_81_pct": 1.69,
+      "Omega_b_h2_vs_Planck_sigma": 2.95
+    },
+    "SPSFT_algebraic_4_over_81_reference": 0.049383,
+    "Planck_2018_Omega_b_reference": 0.0493,
+    "epoch_invariance_candor_note": "Out-of-equilibrium Boltzmann transport directly predicts the frozen comoving invariant eta_B = n_B / n_gamma in [6.25e-10, 6.41e-10] (within 2.5%-5% of Planck 6.104e-10, independent of initial N_1 abundance), which maps via (T_CMB,0, H_0) to Omega_b = 0.050-0.051; explaining why present-day Omega_b(z=0) equals (2/9)^2 = 4/81 independently of (T_CMB,0, H_0) additionally requires locking H_0 and T_CMB,0 or late-time horizon equipartition."
+  }
+}

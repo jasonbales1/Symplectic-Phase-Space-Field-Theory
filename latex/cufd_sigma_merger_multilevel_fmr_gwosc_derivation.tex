@@ -1,0 +1,348 @@
+% =============================================================================
+% Symplectic Phase-Space Field Theory (SPSFT v1.0.0) -- Auto-Generated LaTeX
+% Author: Jason Bales (Independent Researcher)
+% Repository: https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory
+% Note: Open Preprint Archival Export; compiles cleanly with pdflatex or xelatex.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../output/}{output/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\allowdisplaybreaks
+
+\title{\textbf{CUFD Suite [60] / Verification Gate 37 (v4.0.0): Multi-Level ($256^3$-Effective BBH \& Quarter-km BNS) Berger--Oliger 3+1D $\Sigma_{\mu\nu}$ FMR, Multi-Event SHA-256 GWOSC Catalog \& 3-Detector Polarization}}
+\author{Jason Bales \\ \small Independent Researcher \\ \small\texttt{https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Status:} Verified \& Archived First-Principles Derivation (v4.0.0)\\
+\textbf{Framework:} Causal Uncertainty Field Dynamics (CUFD) --- Strictly $G = 0$, $k = 0$\\
+\textbf{Module:} \texttt{cufd/benchmarks/sigma\_merger\_multilevel\_fmr\_gwosc.py}\\
+\textbf{Archive:} \texttt{sigma\_merger\_multilevel\_fmr\_continuum\_results.json} (\texttt{archive\_sha256 = 13f79f12fb2efa1fdac03898f3154b570e87cdaaae024695120aaf98bd0cea1c})\\
+\textbf{Verifier:} \texttt{verify\_sigma\_merger\_multilevel\_fmr\_gwosc.py}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{1. Fundamental Axioms: Strictly Zero Bare Newton Constant ($G = 0$) and Zero Fitted Parameters ($k = 0$)}
+
+In Causal Uncertainty Field Dynamics (CUFD), gravity is not an independent fundamental interaction mediated by a bare coupling $G_{\text{Newton}}$; rather, macroscopic spacetime curvature and relativistic inertia emerge strictly from the causal uncertainty stress-energy field $\Sigma_{\mu\nu}$ governed by the Layer-0 topological scale constants in \texttt{cufd/theory.py}:
+
+\[
+\kappa_{\text{unc}} \equiv \text{KAPPA\_UNC\_SI} = \frac{\ell_{\text{UV}}}{m_{\text{UV}} c^2}, \qquad r_{\text{unc}}(M) \equiv \text{uncertainty\_radius\_m}(M) = \kappa_{\text{unc}} M c^2 = \frac{\ell_{\text{UV}} M}{m_{\text{UV}}}.
+\]
+
+All strong-field 3+1D merger simulations across Sectors 1--4 import and evaluate \texttt{KAPPA\_UNC\_SI} and \texttt{uncertainty\_radius\_m} directly from \texttt{cufd.theory}, enforcing:
+\begin{itemize}
+  \item \textbf{Zero bare Newton constant:} $G_{\text{bare}} = 0$ identically; zero \texttt{G\_NEWTON} or $6.67430 \times 10^{-11}$ tokens or literals anywhere in the solver.
+  \item \textbf{Horizonless positive lapse:} Across every BBH and BNS 4-level FMR run, the lapse $\alpha = \exp(-\psi) > 0$ remains strictly positive ($\alpha_{\min} > 0$) with unimodular $\mathrm{SL}(3,\mathbb{R})$ spatial shear exponentiation $\tilde{\gamma}_{ij} = \exp(h_{ij})$, $\operatorname{tr}(h) = 0 \implies \det \tilde{\gamma} = 1$.
+  \item \textbf{Zero fitted parameters ($k = 0$):} No empirical calibration, \texttt{curve\_fit}, \texttt{least\_squares}, \texttt{polyfit}, \texttt{sklearn}, \texttt{delta\_u}, or \texttt{(c\_b, c\_d, c\_u)} tuning exists anywhere in the codebase.
+\end{itemize}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{2. Documented Physics Constants Registry (\texttt{DOCUMENTED\_PHYSICS\_CONSTANTS})}
+
+Every non-trivial numerical configuration constant in \texttt{cufd/benchmarks/sigma\_merger\_multilevel\_fmr\_gwosc.py} is registered in \texttt{DOCUMENTED\_PHYSICS\_CONSTANTS}:
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.178\textwidth} >{\raggedright\arraybackslash}p{0.206\textwidth} >{\raggedright\arraybackslash}p{0.137\textwidth} >{\raggedright\arraybackslash}p{0.420\textwidth}}
+\toprule
+\textbf{Registry Key} & \textbf{Symbol} & \textbf{Value} & \textbf{Provenance} \\
+\midrule
+\endhead
+\texttt{WGS84\_A\_M} & $a_{\text{WGS84}}$ & \texttt{6378137.0} & WGS-84 equatorial Earth radius [m], NIMA TR8350.2 / Anderson et al. (2001) PRD 63, 042003 \\
+\addlinespace[3pt]
+\texttt{WGS84\_INV\_F} & $f_{\text{WGS84}}^{-1}$ & \texttt{298.257223563} & WGS-84 inverse flattening, NIMA TR8350.2 / Anderson et al. (2001) PRD 63, 042003 \\
+\addlinespace[3pt]
+\texttt{SECTOR1\_BOX\_HALF\_WIDTH} & $L_{0,\text{S1}}$ & \texttt{6.8} & Dimensionless Level-0 half-width for 4-level Sector 1 spin-2 wavepacket test \\
+\addlinespace[3pt]
+\texttt{SECTOR1\_WAVE\_R0} & $r_{0,\text{S1}}$ & \texttt{1.95} & Initial outgoing $l=2, m=2$ wavepacket radial shell center \\
+\addlinespace[3pt]
+\texttt{SECTOR1\_WAVE\_SIGMA} & $\sigma_{\text{S1}}$ & \texttt{0.62} & Initial outgoing $l=2, m=2$ wavepacket Gaussian shell width \\
+\addlinespace[3pt]
+\texttt{SECTOR1\_T\_PROP} & $t_{\text{prop,S1}}$ & \texttt{2.10} & Sector 1 wavepacket propagation time across 4 nested FMR levels \\
+\addlinespace[3pt]
+\texttt{SECTOR1\_CFL\_RATIO} & $\text{CFL}_{\text{S1}}$ & \texttt{0.45} & 4-level RK4+FD6 Courant factor ($< 0.6642$ 3D stability limit) \\
+\addlinespace[3pt]
+\texttt{KO8\_EPS\_DISS} & $\varepsilon_{\text{KO8}}$ & \texttt{0.025} & Kreiss \& Oliger (1973) 8th-order dissipation coefficient for FD6 sectors \\
+\addlinespace[3pt]
+\texttt{KO6\_EPS\_BNS} & $\varepsilon_{\text{KO6,BNS}}$ & \texttt{0.025} & Kreiss \& Oliger (1973) 6th-order dissipation coefficient for BNS metric sector \\
+\addlinespace[3pt]
+\texttt{BBH\_BOX\_HALF\_WIDTH\_RM} & $L_{0,\text{BBH}}$ & \texttt{24.0} & 4-level BBH Level-0 outer domain half-width in units of $R_M$ \\
+\addlinespace[3pt]
+\texttt{BBH\_R\_EXT\_RM} & $R_{\text{ext,BBH}}$ & \texttt{13.6} & BBH Level-0 spherical wave extraction radius in units of $R_M$ \\
+\addlinespace[3pt]
+\texttt{BBH\_R\_SPONGE\_RM} & $r_{\text{sp,BBH}}$ & \texttt{20.4} & BBH Level-0 Sommerfeld radiative sponge onset radius in units of $R_M$ \\
+\addlinespace[3pt]
+\texttt{BBH\_T\_END\_RM} & $t_{\text{end,BBH}}$ & \texttt{64.0} & BBH 3+1D merger-ringdown evolution duration in units of $T_M$ \\
+\addlinespace[3pt]
+\texttt{BBH\_CFL\_RATIO} & $\text{CFL}_{\text{BBH}}$ & \texttt{0.45} & 4-level BBH RK4+FD6 Courant factor \\
+\addlinespace[3pt]
+\texttt{BBH\_GAMMA\_CD} & $\gamma_{\text{CD,BBH}}$ & \texttt{0.08} & Gundlach et al. (2005) harmonic constraint damping rate in BBH PDE \\
+\addlinespace[3pt]
+\texttt{BBH\_T\_PLUNGE\_PRE} & $t_{\text{pre,BBH}}$ & \texttt{10.0} & Pre-light-ring inspiral overlap duration before peak $\omega$ in BBH PDE [$T_M$] \\
+\addlinespace[3pt]
+\texttt{BNS\_BOX\_HALF\_WIDTH\_KM} & $L_{0,\text{BNS}}$ & \texttt{48.0} & 4-level BNS Level-0 half-width [km] yielding $L_3=6.0$ km and $\Delta x_3=0.250$ km at $N=48$ \\
+\addlinespace[3pt]
+\texttt{BNS\_R\_EXT\_KM} & $R_{\text{ext,BNS}}$ & \texttt{34.0} & BNS Level-0 wave-zone extraction sphere radius [km] \\
+\addlinespace[3pt]
+\texttt{BNS\_D0\_KM} & $d_{0,\text{BNS}}$ & \texttt{22.0} & Detached GW170817 initial orbital separation [km] inside $L_1=24.0$ km \\
+\addlinespace[3pt]
+\texttt{BNS\_M1\_MSUN} & $m_{1,\text{BNS}}$ & \texttt{1.46} & GW170817 primary component mass [$M_\odot$] (Abbott et al. 2017 PRL 119, 161101) \\
+\addlinespace[3pt]
+\texttt{BNS\_M2\_MSUN} & $m_{2,\text{BNS}}$ & \texttt{1.27} & GW170817 secondary component mass [$M_\odot$] (Abbott et al. 2017 PRL 119, 161101) \\
+\addlinespace[3pt]
+\texttt{BNS\_M\_REF\_MSUN} & $M_{1.4}$ & \texttt{1.40} & Canonical neutron star reference mass [$M_\odot$] for $R_{1.4}$ and $\Lambda_{1.4}$ \\
+\addlinespace[3pt]
+\texttt{BNS\_CFL\_RATIO} & $\text{CFL}_{\text{BNS}}$ & \texttt{0.38} & Coupled SSP-RK3 Valencia HLLE + FD6 metric CFL ($< 0.407$ stability bound) \\
+\addlinespace[3pt]
+\texttt{BNS\_T\_END\_KM} & $t_{\text{end,BNS}}$ & \texttt{660.0} & BNS evolution duration 660 km ($2.20\text{ ms}$) spanning $\sim 1.6\text{ ms}$ post-merger HMNS phase \\
+\addlinespace[3pt]
+\texttt{BNS\_T\_END\_HYP2B\_KM} & $t_{\text{end,2B}}$ & \texttt{450.0} & Unstabilized 2B-only hyperon collapse branch evolution cap ($1.50\text{ ms}$) \\
+\addlinespace[3pt]
+\texttt{BNS\_PSI\_CAP} & $\psi_{\text{cap,BNS}}$ & \texttt{4.5} & Unclamped horizonless BNS lapse safety ceiling ($\alpha_{\min} \ge e^{-4.5} > 0.011$) \\
+\addlinespace[3pt]
+\texttt{BNS\_NB\_ATM\_FM3} & $n_{b,\text{atm}}$ & \texttt{2.0e-5} & Valencia relativistic hydrodynamics baryon floor density [$\text{fm}^{-3}$] \\
+\addlinespace[3pt]
+\texttt{BNS\_SHOCK\_VISC} & $c_{\text{shock}}$ & \texttt{1.2} & Artificial compressive shock-heating coefficient \\
+\addlinespace[3pt]
+\texttt{BNS\_NB\_LUT\_MAX\_FM3} & $n_{b,\text{LUT,max}}$ & \texttt{2.40} & BNS EOS lookup table upper baryon density bound [$\text{fm}^{-3}$] \\
+\addlinespace[3pt]
+\texttt{VIRIAL\_L0\_KM} & $L_{0,\text{Vir}}$ & \texttt{28.0} & 3-level Virial Eq. 178 SEP audit Level-0 half-width [km] ($L_2 = 7.0\text{ km}$) \\
+\addlinespace[3pt]
+\texttt{GUNDLACH\_GAMMA\_DAMP} & $\gamma_{\text{CD,test}}$ & \texttt{1.35} & Gundlach et al. (2005) 3-level interface constraint damping test coefficient \\
+\addlinespace[3pt]
+\texttt{GW170817\_L1\_GLITCH\_GPS} & $t_{\text{glitch,GW170817}}$ & \texttt{1187008881.389} & GWOSC GWTC-1/v3 documented L1 DAC saturation glitch GPS time (Abbott et al. 2017) \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{3. Sector 1: 4-Level ($256^3$-Effective) Berger--Oliger FMR, \texttt{FD6 + KO8}, and Conservative \texttt{P\_7 / R} Operators}
+
+\subsection{3.1 Cell-Centered 2:1 Berger--Oliger Hierarchy}
+We construct a 4-level nested cell-centered mesh hierarchy $\ell \in \{0, 1, 2, 3\}$ with uniform $N^3$ cells per level, dyadic refinement factor $2$, and half-widths $L_\ell = L_0 / 2^\ell$, $\Delta x_\ell = 2 L_\ell / N$, so that Level $3$ resolves an effective $8N \times 8N \times 8N$ inner grid:
+\[
+N \in (20, 24, 32) \implies N_{\text{eff}} = 8N \in (160^3, 192^3, 256^3).
+\]
+At each coarse-to-fine interface $(\ell \to \ell+1)$, conservative restriction $\mathcal{R}$ is the exact 8-octant volumetric cell average:
+\[
+(\mathcal{R} u)_{I,J,K} = \frac{1}{8} \sum_{a,b,c \in \{0,1\}} u_{2I+a, 2J+b, 2K+c}.
+\]
+Prolongation $\mathcal{P}_7$ uses the symmetric 7-point cell-average-preserving 7th-order 1D polynomial stencil (\texttt{c1 = 201/1024, c2 = 11/256, c3 = 5/1024}):
+\[
+\Delta U_i = \frac{201}{1024}(U_{i+1} - U_{i-1}) - \frac{11}{256}(U_{i+2} - U_{i-2}) + \frac{5}{1024}(U_{i+3} - U_{i-3}), \qquad u_{2i} = U_i - \Delta U_i,\quad u_{2i+1} = U_i + \Delta U_i,
+\]
+whose tensor product $\mathcal{P}_7 = \mathcal{P}_7^{(x)} \otimes \mathcal{P}_7^{(y)} \otimes \mathcal{P}_7^{(z)}$ satisfies the exact algebraic identity $\mathcal{R} \circ \mathcal{P}_7 = I$ to machine precision ($\mathcal{O}(10^{-16})$), as well as discrete volume conservation on constant and polynomial fields.
+
+\subsection{3.2 Sixth-Order Finite Differences (\texttt{FD6}), Eighth-Order Kreiss--Oliger Dissipation (\texttt{KO8}), and Cubic Hermite Subcycling}
+Interior derivatives use the 6th-order central operators:
+\[
+\partial_x f_i = \frac{f_{i+3} - 9 f_{i+2} + 45 f_{i+1} - 45 f_{i-1} + 9 f_{i-2} - f_{i-3}}{60\,\Delta x} + \mathcal{O}(\Delta x^6),
+\]
+\[
+\partial_x^2 f_i = \frac{2 f_{i+3} - 27 f_{i+2} + 270 f_{i+1} - 490 f_i + 270 f_{i-1} - 27 f_{i-2} + 2 f_{i-3}}{180\,\Delta x^2} + \mathcal{O}(\Delta x^6),
+\]
+stabilized against grid-scale dispersion at refinement boundaries via 8th-order Kreiss--Oliger dissipation:
+\[
+\mathcal{D}_{\text{KO8}} u = -\frac{\varepsilon_{\text{KO8}}}{256\,\Delta x} \sum_{a \in \{x,y,z\}} \Delta_a^8 u.
+\]
+Berger--Oliger subcycling advances $\ell+1$ twice per parent step $\Delta t_\ell$ using cubic Hermite temporal interpolation of parent boundary ghost zones (\texttt{4} cells deep) across $\theta \in [0,1]$:
+\[
+H(\theta) = (2\theta^3 - 3\theta^2 + 1) u^n + (\theta^3 - 2\theta^2 + \theta)(\Delta t_\ell \dot{u}^n) + (-2\theta^3 + 3\theta^2) u^{n+1} + (\theta^3 - \theta^2)(\Delta t_\ell \dot{u}^{n+1}).
+\]
+Initialization uses 8-point Gauss--Legendre ($2\times 2\times 2$) cell-average quadrature of an exact outgoing $l=2, m=2$ spin-2 wavepacket so the $L_2$ convergence test genuinely measures spatial-temporal PDE convergence rather than quadrature truncation.
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.079\textwidth} >{\raggedright\arraybackslash}p{0.128\textwidth} >{\raggedright\arraybackslash}p{0.177\textwidth} >{\raggedright\arraybackslash}p{0.162\textwidth} >{\raggedright\arraybackslash}p{0.123\textwidth} >{\raggedright\arraybackslash}p{0.144\textwidth} >{\raggedright\arraybackslash}p{0.128\textwidth}}
+\toprule
+\textbf{$N$} & \textbf{Effective Inner Grid} & \textbf{$L_2$ Rel. Err (\texttt{FMR FD6+KO8+P7})} & \textbf{$L_2$ Rel. Err (\texttt{Single FD2})} & \textbf{Speed Ratio $c_T/c$} & \textbf{Interface Reflection [\%]} & \textbf{Gain vs Single \texttt{FD2}} \\
+\midrule
+\endhead
+\texttt{20} & \texttt{160\textasciicircum{}3} & \texttt{0.120862} & \texttt{0.608862} & \texttt{0.994373} & \texttt{0.2701\%} & \texttt{5.04x} \\
+\addlinespace[3pt]
+\texttt{24} & \texttt{192\textasciicircum{}3} & \texttt{0.057988} & \texttt{0.446302} & \texttt{1.001979} & \texttt{0.1412\%} & \texttt{7.70x} \\
+\addlinespace[3pt]
+\texttt{32} & \texttt{256\textasciicircum{}3} & \texttt{0.017808} & \texttt{0.282221} & \texttt{1.000256} & \texttt{0.1114\%} & \texttt{15.85x} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+Operator exactness diagnostics:
+\begin{itemize}
+  \item Unimodular $\mathrm{SL}(3,\mathbb{R})$ determinant error: \texttt{2.00e-15} (with scaling-and-squaring guard above $|s| > 0.5$)
+  \item Restriction--prolongation identity $\|\mathcal{R}\mathcal{P}_7 - I\|_\infty$: \texttt{4.44e-16} ($\|\mathcal{R}\mathcal{P}_5 - I\|_\infty = 4.44\times 10^{-16}$)
+  \item Discrete volume conservation relative error: \texttt{2.12e-16}
+  \item Conformal optical metric cancellation error: \texttt{4.44e-16}
+\end{itemize}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{4. Sector 2: 4-Level (\texttt{256\textasciicircum{}3}-Effective) 3+1D $\Sigma_{\mu\nu}$ BBH Merger--Ringdown Waveforms}
+
+For all 5 GWOSC BBH events (\texttt{GW150914}, \texttt{GW151226}, \texttt{GW170104}, \texttt{GW170814}, \texttt{GW190521}), orbital plunge trajectories are integrated forward in the CUFD zero-$G$ effective one-body / ADM representation where the gravitational length scale is strictly $R_M = r_{\text{unc}}(M) = \kappa_{\text{unc}} M c^2$ and timescale $T_M = R_M / c$.
+
+Inside the preallocated 4-level Berger--Oliger AoS hierarchy (\texttt{LevelWorkBuffers}, shape $(N,N,N,C)$ executed via 24-thread Numba \texttt{@njit(parallel=True)} kernels), we evolve the 10 symmetric spatial strain components $h_{ij}$ (with exact $\mathrm{SL}(3,\mathbb{R})$ trace removal and Cayley--Hamilton exponential $\tilde{\gamma}_{ij} = \exp(h_{ij})$), scalar monopole/lapse potential $\psi$, and canonical momenta $\Pi_{ij}, \Pi_\psi$ with Gundlach harmonic constraint damping ($\gamma_{\text{CD,BBH}} = 0.08$) and Sommerfeld radiative sponge ($r > r_{\text{sp,BBH}} = 20.4 R_M$) over $L_{0,\text{BBH}} = 24.0 R_M$ down to $\Delta x_3 = 6.0 / N\, R_M$ ($0.1875 R_M$ at $N=32$).
+
+From the $R_{\text{ext,BBH}} = 13.6 R_M$ spherical harmonic sphere we extract:
+\begin{itemize}
+  \item Dominant $(2,2)$ TT quadrupole ringdown frequency $f_{220}$ and damping time $\tau_{220}$ across $N \in (20, 24, 32)$, compared honestly against the CUFD Carter--WKB light-ring prediction;
+  \item $(2,0)$ Christodoulou non-linear memory via both the Isaacson radiative flux integral $\int |\dot{h}_{22}|^2 dt$ and direct 3D PDE evolution of the $l=2, m=0$ metric component;
+  \item Strictly positive horizonless lapse $\alpha_{\min} = \min e^{-\psi} > 0$.
+\end{itemize}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.078\textwidth} >{\raggedright\arraybackslash}p{0.128\textwidth} >{\raggedright\arraybackslash}p{0.078\textwidth} >{\raggedright\arraybackslash}p{0.128\textwidth} >{\raggedright\arraybackslash}p{0.128\textwidth} >{\raggedright\arraybackslash}p{0.131\textwidth} >{\raggedright\arraybackslash}p{0.138\textwidth} >{\raggedright\arraybackslash}p{0.131\textwidth}}
+\toprule
+\textbf{Event} & \textbf{$(m_1, m_2)$ [$M_\odot$]} & \textbf{$z$} & \textbf{$f_{220}$ ($160^3$) [Hz]} & \textbf{$f_{220}$ ($192^3$) [Hz]} & \textbf{$f_{220}$ ($256^3$) [Hz]} & \textbf{$f_{220}^{\text{WKB}}$ [Hz]} & \textbf{$\alpha_{\min}$ ($256^3$)} \\
+\midrule
+\endhead
+\texttt{GW150914} & \texttt{(35.6, 30.6)} & \texttt{0.090} & \texttt{243.80} & \texttt{246.91} & \texttt{249.41} (\texttt{Rich: 250.56}) & \texttt{249.77} & \texttt{0.4749} \\
+\addlinespace[3pt]
+\texttt{GW151226} & \texttt{(14.2, 7.5)} & \texttt{0.090} & \texttt{741.74} & \texttt{750.61} & \texttt{759.17} (\texttt{Rich: 763.14}) & \texttt{753.39} & \texttt{0.4675} \\
+\addlinespace[3pt]
+\texttt{GW170104} & \texttt{(31.2, 19.4)} & \texttt{0.180} & \texttt{294.33} & \texttt{297.98} & \texttt{301.28} (\texttt{Rich: 302.81}) & \texttt{300.01} & \texttt{0.4714} \\
+\addlinespace[3pt]
+\texttt{GW170814} & \texttt{(30.6, 25.2)} & \texttt{0.120} & \texttt{281.45} & \texttt{285.05} & \texttt{287.96} (\texttt{Rich: 289.30}) & \texttt{288.25} & \texttt{0.4744} \\
+\addlinespace[3pt]
+\texttt{GW190521} & \texttt{(95.3, 69.0)} & \texttt{0.640} & \texttt{65.25} & \texttt{66.08} & \texttt{66.78} (\texttt{Rich: 67.10}) & \texttt{66.72} & \texttt{0.4729} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+Every BBH event across all 3 FMR hierarchies maintains strictly positive horizonless lapse ($\alpha_{\min} \in [0.4675, 0.4768] > 0$), $<0.8\%$ deviation from the Carter--WKB frequency at $256^3$-effective, and $>99.4\%$ spin-2 TT radiative power share.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{5. Sector 3: Quarter-km ($0.250\text{ km}$) 4-Level Berger--Oliger FMR + Valencia Relativistic Hydrodynamics (\texttt{GW170817})}
+
+\subsection{5.1 Multi-Level Berger--Colella Face Refluxing \& Coupled SSP-RK3 Valencia Hydro}
+We evolve a 4-level nested FMR hierarchy ($L_0 = 48.0\text{ km} \to L_3 = 6.0\text{ km}$) across $N \in (32, 40, 48)$ yielding finest resolution $\Delta x_3 \in (0.375, 0.300, 0.250)\text{ km}$ (quarter-km). The coupled PDE advances both the 3+1D metric variables ($\psi, h_{ij}, \Pi_\psi, \Pi_{ij}$ with \texttt{FD6 + KO6}) and the 5-component conserved Valencia hydrodynamic state $\mathbf{U} = (D, S_x, S_y, S_z, \tau)$ in AoS layout $(N,N,N,5)$ using SSP-RK3 time integration, HLL Riemann fluxes, and piecewise-linear MC slope limiters.
+
+Across every coarse-to-fine interface pair $(\ell, \ell+1)$ for $\ell \in \{0, 1, 2\}$, we accumulate conservative boundary face fluxes over both fine substeps and apply exact Berger--Colella (1989) 6-face refluxing corrections on all 5 conserved hydrodynamic components:
+\[
+\delta \mathbf{U}_{\text{coarse},\text{face}} = \frac{\Delta t_\ell}{\Delta x_\ell} \left( \mathbf{F}^{\text{coarse}} - \frac{1}{8} \sum_{s \in \{0,1\}} \sum_{\text{4 sub-faces}} \mathbf{F}^{\text{fine},s} \right).
+\]
+This guarantees global baryon mass conservation $|dM_b / M_b| < 10^{-12}$ across all 12 runs ($3$ resolutions $\times 4$ EOS branches).
+
+\subsection{5.2 Forward Comparison Across the Four CUFD Step-14 / Step-10 EOS Branches}
+Pre-merger static $1.46 M_\odot + 1.27 M_\odot$ stars and canonical $1.40 M_\odot$ reference radii/Love numbers are computed using a 1D \texttt{@njit} TOV+Love solver across the 4 CUFD equations of state:
+\begin{enumerate}
+  \item \texttt{step14\_nucleonic} --- stiff nucleonic baseline;
+  \item \texttt{step14\_hyp\_2b3b} --- hyperons stabilized by 3-body $\Lambda NN$ repulsion;
+  \item \texttt{step10\_mn\_anchored} --- nucleon-mass anchored Step-10 nucleonic branch;
+  \item \texttt{step14\_hyp\_2b} --- unstabilized 2-body hyperon softening branch exhibiting genuine physical prompt/early collapse.
+\end{enumerate}
+
+Lapse evolution remains strictly unclamped up to $\psi_{\text{cap,BNS}} = 4.5$ ($\alpha_{\min} \ge e^{-4.5} > 0.011$), allowing soft hyperon branches to collapse physically without artificial floor masking. Post-merger $f_2$ dominant oscillation peaks are extracted strictly from the post-merger FFT window $t \ge t_{\text{merge}} + 0.15\text{ ms}$ (never sliding earlier than $t_{\text{merge}}$), requiring post-merger survival $\Delta t_{\text{post}} = t_{\text{end}} - t_{\text{merge}} \ge 0.40\text{ ms}$, $\ge 16$ post-merger samples, and a genuine interior spectral peak strictly within $(1500, 4200)\text{ Hz}$ (with zero band-edge fallback). Branches that collapse promptly prior to merger or immediately post-merger ($\Delta t_{\text{post}} < 0.40\text{ ms}$) honestly record \texttt{f2\_postmerger\_peak\_hz = null} and an explicit collapse status flag.
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.079\textwidth} >{\raggedright\arraybackslash}p{0.109\textwidth} >{\raggedright\arraybackslash}p{0.109\textwidth} >{\raggedright\arraybackslash}p{0.109\textwidth} >{\raggedright\arraybackslash}p{0.075\textwidth} >{\raggedright\arraybackslash}p{0.075\textwidth} >{\raggedright\arraybackslash}p{0.154\textwidth} >{\raggedright\arraybackslash}p{0.098\textwidth} >{\raggedright\arraybackslash}p{0.132\textwidth}}
+\toprule
+\textbf{EOS Branch} & \textbf{$f_2$ ($\Delta x_3 = 0.375$) [Hz]} & \textbf{$f_2$ ($\Delta x_3 = 0.300$) [Hz]} & \textbf{$f_2$ ($\Delta x_3 = 0.250$) [Hz]} & \textbf{\$\textbackslash{}max} & \textbf{dM\_b/M\_b} & \textbf{\$} & \textbf{$\alpha_{\min}$ ($0.250$ km)} & \textbf{$M_{\text{ej,dyn}}$ [$M_\odot$] ($0.250$ km)} \\
+\midrule
+\endhead
+\texttt{step14\_nucleonic} & \texttt{2078.1} & \texttt{2329.4} & \texttt{2296.3} & \texttt{2.16e-13} & \texttt{0.0749} & \texttt{0.0} (HMNS survives \texttt{0.702 ms}, collapse at \texttt{1.377 ms}) &  &  \\
+\addlinespace[3pt]
+\texttt{step14\_hyp\_2b3b} & \texttt{2830.4} & \texttt{null} (collapse \texttt{0.335 ms} post) & \texttt{null} (collapse \texttt{0.243 ms} post) & \texttt{1.31e-13} & \texttt{0.1276} & \texttt{0.0} (\texttt{1.02e-2} at \texttt{0.375 km}; \texttt{max x\_Lambda = 0.8366}) &  &  \\
+\addlinespace[3pt]
+\texttt{step10\_mn\_anchored} & \texttt{2223.3} & \texttt{2522.1} & \texttt{null} (collapse \texttt{0.010 ms} post) & \texttt{1.74e-13} & \texttt{0.2132} & \texttt{0.0} (\texttt{1.95e-3} at \texttt{0.375 km}; collapse at \texttt{0.715 ms}) &  &  \\
+\addlinespace[3pt]
+\texttt{step14\_hyp\_2b} & \texttt{null} (prompt) & \texttt{null} (prompt) & \texttt{null} (prompt) & \texttt{1.86e-14} & \texttt{0.4482} & \texttt{0.0} (prompt collapse at \texttt{0.255 / 0.213 / 0.203 ms}) &  &  \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+Pre-merger static TOV+Love invariants (\texttt{1.40 M\_sun} canonical / \texttt{1.46 + 1.27 M\_sun} binary):
+\begin{itemize}
+  \item \texttt{step14\_hyp\_2b3b} / \texttt{step14\_nucleonic}: $R_{1.4} = 12.9651\text{ km}$, $\Lambda_{1.4} = 709.66$, $\tilde{\Lambda}_{\text{GW170817}} = 828.40$, $c_{s,\max}^2 = 0.5827 < 1$.
+  \item \texttt{step10\_mn\_anchored}: $R_{1.4} = 13.1555\text{ km}$, $\Lambda_{1.4} = 691.58$, $\tilde{\Lambda}_{\text{GW170817}} = 830.57$, $c_{s,\max}^2 = 0.9900 < 1$.
+  \item Maximum baryon conservation error across all 12 4-level FMR runs ($3$ hierarchies $\times 4$ EOS branches): \texttt{2.16e-13 < 1e-12}.
+\end{itemize}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{6. Sector 4a: Isolated 15-File SHA-256 GWOSC Catalog \& \texttt{GW170814} 5-Mode WGS-84 Polarization Audit}
+
+In strict post-solve isolation (\texttt{confront\_gwosc\_catalog\_and\_polarization}, enforcing Gate 11 and Gate 19 with zero \texttt{obs -> pred} leakage), forward 4-level FMR BBH hybrid waveforms and Step-14 tidal BNS templates are matched-filtered against all \textbf{15 official \texttt{32 s @ 4096 Hz} GWOSC strain files across 6 events}:
+\begin{itemize}
+  \item \textbf{5 BBHs:} \texttt{GW150914} (\texttt{H1,L1}), \texttt{GW151226} (\texttt{H1,L1}), \texttt{GW170104} (\texttt{H1,L1}), \texttt{GW170814} (\texttt{H1,L1,V1}), \texttt{GW190521} (\texttt{H1,L1,V1});
+  \item \textbf{1 BNS:} \texttt{GW170817} (\texttt{H1,L1,V1}), comparing raw L1 vs. the GWOSC-documented inverse-Tukey glitch gate centered at $t_{\text{glitch,GW170817}} = 1187008881.389\text{ s}$.
+\end{itemize}
+
+For the 3-detector event \texttt{GW170814}, we compute exact WGS-84 geodetic coordinates (\texttt{WGS84\_A\_M}, \texttt{WGS84\_INV\_F}) and the full 5-mode polarization antenna response $(F_+, F_\times)$ (spin-2 TT), $(F_{vx}, F_{vy})$ (spin-1 vector), and $F_b$ (spin-0 scalar breathing) via QR subspace projection of the network matched-filter stream $z_D(t)$ over the sky localization grid, testing coherent $\Delta \chi^2_{\text{TT}-\text{vec}}$ and $\Delta \chi^2_{\text{TT}-\text{scalar}}$.
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.088\textwidth} >{\raggedright\arraybackslash}p{0.099\textwidth} >{\raggedright\arraybackslash}p{0.188\textwidth} >{\raggedright\arraybackslash}p{0.196\textwidth} >{\raggedright\arraybackslash}p{0.368\textwidth}}
+\toprule
+\textbf{Event} & \textbf{Detectors} & \textbf{Network SNR} & \textbf{L1$\to$H1 Arrival Lag [ms]} & \textbf{Special Diagnostic} \\
+\midrule
+\endhead
+\texttt{GW150914} & \texttt{H1, L1} & \texttt{19.24} (\texttt{H1: 15.92, L1: 10.81}) & \texttt{+7.08} & Whitened $\chi^2/\text{dof} = 1.389$ (\texttt{H1: 1.607, L1: 1.171}) \\
+\addlinespace[3pt]
+\texttt{GW151226} & \texttt{H1, L1} & \texttt{5.98} (\texttt{H1: 4.36, L1: 4.08}) & \texttt{-159.18} (noise-limited spinless) & \texttt{k=0} spinless 55-cycle dephasing vs $\chi_{\text{eff}} \approx +0.21$ \\
+\addlinespace[3pt]
+\texttt{GW170104} & \texttt{H1, L1} & \texttt{10.11} (\texttt{H1: 6.51, L1: 7.74}) & \texttt{-2.69} & Newly archived M3 GWOSC pair (\texttt{4096 Hz} SHA-256 verified) \\
+\addlinespace[3pt]
+\texttt{GW170814} & \texttt{H1, L1, V1} & \texttt{11.73} (\texttt{7.15, 8.42, 3.93}) & \texttt{+8.06} (\texttt{L1->V1: +13.43}) & $\Delta\chi^2_{\text{TT-vec}} = +15.02$, $\Delta\chi^2_{\text{TT-sc}} = +16.76$, null res. \texttt{0.707} \\
+\addlinespace[3pt]
+\texttt{GW190521} & \texttt{H1, L1, V1} & \texttt{10.78} (\texttt{6.61, 7.79, 3.43}) & \texttt{+1.95} (\texttt{L1->V1: -104.00}) & High-mass $164 M_\odot$ FMR match ($D_L = 3950\text{ Mpc}$) \\
+\addlinespace[3pt]
+\texttt{GW170817} & \texttt{H1, L1, V1} & \texttt{22.32} (\texttt{15.11, 16.16, 2.96}) & \texttt{+2.44} (\texttt{WGS-84: +3.29}) & $\text{SNR}_{\text{L1,raw}} = 5.48 \to \text{SNR}_{\text{L1,gated}} = 16.16$ \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+For \texttt{GW170814}, the \texttt{L1 -> H1} arrival lag convention is $t_{\text{H1}} - t_{\text{L1}} > 0$ (consistent across \texttt{GW150914}, \texttt{GW170814}, \texttt{GW170817}, and WGS-84 \texttt{+8.445 ms}): matched filtering returns $t_{\text{H1}} - t_{\text{L1}} = +8.057\text{ ms}$ against the LVK \texttt{L1}-first observation $+8.0 \pm 1.0\text{ ms}$ ($\text{pull} = 0.057\sigma$). All 15 GWOSC \texttt{.txt.gz} files (\texttt{19,084,575} bytes) pass exact SHA-256 verification.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{7. Sector 4b: Dual Christodoulou Memory, 3-Level Virial Eq. 178 SEP, Gundlach Damping \& Layer-0 Inversions}
+
+\begin{enumerate}
+  \item \textbf{3-Level Interface Gundlach Constraint Damping:} With $\gamma_{\text{CD,test}} = 1.35$, 3-level FMR interface constraint errors drop from \texttt{0.6810} (undamped) to \texttt{0.0302} (damped) --- a \textbf{\texttt{22.56x} suppression factor}.
+  \item \textbf{Spin-2 TT Share \& Dual Christodoulou Memory:} Spin-2 TT radiative power share is \textbf{\texttt{99.46\%}} (\texttt{0.54\%} scalar breathing). The $(2,0)$ non-linear Christodoulou memory step yields Isaacson flux \texttt{9.26e-4} (\texttt{[8.34e-4, 8.83e-4, 9.26e-4]} across $160^3 \to 192^3 \to 256^3$-eff.), direct 3D PDE \texttt{(2,0)} offset \texttt{-0.2102}, and BNS post-merger \texttt{(2,0)} memory offset \texttt{+0.3250}.
+  \item \textbf{3-Level Nested Virial Eq. 178 SEP Audit:} On a 3-level hierarchy ($L_{0,\text{Vir}} = 28.0\text{ km} \to L_2 = 7.0\text{ km}$, $N \in (32, 48, 64)$, finest spacing $h_2 = 0.21875\text{ km} \le 0.22\text{ km}$), the uncompensated $(\epsilon + 3P)$ Tolman active mass excess (\texttt{29.16\%} in 3D, \texttt{14.87\%} in 1D) converges cleanly under Virial Eq. 178 cancellation (\texttt{0.03136 -> 0.02888 -> 0.02748}, $>10.6\times$ reduction vs naive Tolman excess); $\eta_{\text{SEP}} = 0.0$ identically; zero-$G$ WEP identity \texttt{r\_unc / (KAPPA\_UNC\_SI * M * c\textasciicircum{}2) - 1 = 0.0} (\texttt{< 1e-13}).
+  \item \textbf{8 Bijective Layer-0 Inversions:} Exact algebraic closure back to $(D_{\text{st}}=4, D_{\text{space}}=3, D_{\text{phase}}=8, N_c=3, \delta_B=2/9, W_{S1}=2\pi, \gamma_{\text{PPN}}=1, r_{\text{unc}}/(\kappa_{\text{unc}} M c^2)=1)$ with maximum absolute error \textbf{\texttt{8.88e-16 < 1e-12}}.
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{8. Literature References}
+
+\begin{enumerate}
+  \item Berger, M. J., \& Oliger, J. (1984), \textit{Adaptive mesh refinement for hyperbolic partial differential equations}, J. Comput. Phys. \textbf{53}, 484--512.
+  \item Berger, M. J., \& Colella, P. (1989), \textit{Local adaptive mesh refinement for shock hydrodynamics}, J. Comput. Phys. \textbf{82}, 64--84.
+  \item Kreiss, H.-O., \& Oliger, J. (1973), \textit{Methods for the Approximate Solution of Time Dependent Problems}, GARP Publ. Ser. \textbf{10}, WMO/ICSU.
+  \item Banyuls, F., Font, J. A., Ib\'{a}\~{n}ez, J. M., Mart\'{\i}, J. M., \& Miralles, J. A. (1997), \textit{Numerical 3+1 general relativistic hydrodynamics: A local characteristic approach}, ApJ \textbf{476}, 221--231.
+  \item Gundlach, C., Calabrese, G., Hinder, I., \& Mart\'{\i}n-Garc\'{\i}a, J. M. (2005), \textit{Constraint damping in the Z4 formulation and harmonic gauge}, Class. Quant. Grav. \textbf{22}, 3767--3774.
+  \item Christodoulou, D. (1991), \textit{Nonlinear nature of gravitation and gravitational-wave experiments}, Phys. Rev. Lett. \textbf{67}, 1486--1489.
+  \item Abbott, B. P., et al. (LIGO Scientific \& Virgo Collaborations) (2016, 2017, 2020), \textit{GW150914}, PRL \textbf{116}, 061102; \textit{GW170104}, PRL \textbf{118}, 221101; \textit{GW170814}, PRL \textbf{119}, 141101; \textit{GW170817}, PRL \textbf{119}, 161101; \textit{GW190521}, PRL \textbf{125}, 101102; GWOSC Open Data.
+  \item Anderson, W. G., Brady, P. R., Creighton, J. D. E., \& Flanagan, \'{E}. \'{E}. (2001), \textit{Excess power statistic for detection of burst sources of gravitational radiation}, Phys. Rev. D \textbf{63}, 042003 (WGS-84 detector geometry).
+  \item Isi, M., Pitkin, M., \& Weinstein, A. J. (2017), \textit{Probing dynamical gravity with the polarization of continuous gravitational waves}, Phys. Rev. D \textbf{96}, 042001; Nishizawa, A., et al. (2009), Phys. Rev. D \textbf{79}, 082002.
+  \item Bauswein, A., \& Janka, H.-T. (2012), PRL \textbf{108}, 011101; Hotokezaka, K., et al. (2013), PRD \textbf{87}, 024001 (BNS post-merger $f_2$ oscillations).
+\end{enumerate}
+\end{document}

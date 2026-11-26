@@ -1,0 +1,129 @@
+% =============================================================================
+% Symplectic Phase-Space Field Theory (SPSFT v1.0.0) -- Auto-Generated LaTeX
+% Author: Jason Bales (Independent Researcher)
+% Repository: https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory
+% Note: Open Preprint Archival Export; compiles cleanly with pdflatex or xelatex.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../output/}{output/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\allowdisplaybreaks
+
+\title{\textbf{SPSFT v1.0.0 -- Suite [108] / Verification Gate 85 Derivation: Ab-Initio Quark--Gluon \texttt{DSE+BSE} + \texttt{Step 5} $\rho\text{--}\omega$ Mixing + Scalar-QED \texttt{FSR} Pion Vector Form Factor $F_\pi^V(s)$, Muon $g-2$ Windows, and Spacelike \texttt{CERN MUonE} Running (\texttt{F306--F309})}}
+\author{Jason Bales \\ \small Independent Researcher \\ \small\texttt{https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\section{1. Executive Summary \& Hadronic Vacuum Polarization Closure ($k = 0$, $G_{\text{bare}} = 0$)}
+
+In \texttt{SPSFT v1.0.0} (\texttt{Suite [103]} / \texttt{Gate 80}), the leading-order hadronic vacuum polarization (\texttt{HVP,LO}) contribution to the muon anomalous magnetic moment $a_\mu = (g_\mu - 2)/2$ was evaluated using a minimal elastic two-pion Gounaris--Sakurai (\texttt{GS}) Omn\`{e}s parameterization anchored to the KSRF vector-coupling relation. While \texttt{Gate 80} already demonstrated zero-parameter structural consistency with the \texttt{Muon g-2 Theory Initiative} dispersive benchmark (\texttt{WP20}, \texttt{Aoyama et al. 2020}), two explicit microscopic limitations remained openly flagged for theoretical tightening:
+
+\begin{enumerate}
+  \item \textbf{Over-Predicted Minimal-GS Pion Charge Radius ($\langle r_\pi^2 \rangle$):} Without $C^\infty$ chiral pseudoscalar loop dressing (\texttt{\textbackslash{}pi\textasciicircum{}+\textbackslash{}pi\textasciicircum{}- + \textbackslash{}frac\{1\}\{2\}K\textasciicircum{}+K\textasciicircum{}-}) of the \texttt{Gate 46} Poincar\'{e}-covariant $1^{--}$ Bethe--Salpeter (\texttt{BSE}) $\rho$-meson core, the minimal KSRF Gounaris--Sakurai slope gave $\langle r_\pi^2 \rangle_{\text{Gate 80}} = 0.5356\,\text{fm}^2$, sitting $+12.1\sigma$ above the direct spacelike \texttt{CERN NA7} $\pi e$ elastic-scattering measurement (\texttt{Amendolia et al. 1986}: $\langle r_\pi^2 \rangle_{\text{NA7}} = 0.439 \pm 0.008\,\text{fm}^2$).
+  \item \textbf{Omission of \texttt{Step 5} Isospin-Breaking $\rho\text{--}\omega$ Interference \& Scalar-QED Final-State Radiation (\texttt{FSR}):} High-statistics $e^+e^- \to \pi^+\pi^-$ cross-section datasets (\texttt{CMD-3}, \texttt{BaBar}, \texttt{KLOE}, \texttt{BESIII}) resolve a prominent constructive/destructive interference shoulder at $\sqrt{s} \simeq m_\omega = 782.66\,\text{MeV}$ driven by $\rho^0\text{--}\omega$ electromagnetic/quark-mass mixing, together with inclusive $\pi^+\pi^-\gamma$ Schwinger (\texttt{1989}) / Hoefer--Gluza--Jegerlehner (\texttt{2002}) scalar-QED final-state radiation (\texttt{\textbackslash{}Delta a\_\textbackslash{}mu\textasciicircum{}\{\textbackslash{}text\{FSR\}\} \textbackslash{}approx +4.2 \textbackslash{}times 10\textasciicircum{}\{-10\}}).
+\end{enumerate}
+
+In \textbf{\texttt{Suite [108]} / \texttt{Verification Gate 85}} (\texttt{cufd/benchmarks/dse\_bse\_rho\_omega\_pion\_ff\_gminus2\_closure.py}, archived in \texttt{dse\_bse\_rho\_omega\_gminus2\_continuum\_results.json}), we replace the minimal Gounaris--Sakurai ansatz with a fully ab-initio continuum \textbf{\texttt{DSE+BSE} + Guerrero--Pich chiral loop + \texttt{CUFD Step 5} $\rho\text{--}\omega$ mixing + scalar-QED \texttt{FSR}} solver across three nested \texttt{(N\_s, N\_t, N\_q)} grids (\texttt{0.14s} runtime, $k = 0$ free parameters, $G_{\text{bare}} \equiv 0.0$):
+
+\begin{itemize}
+  \item \textbf{Exact Pion Charge Radius \& Ward--Takahashi Closure (\texttt{F306}):} Dressing the frozen \texttt{Gate 46} $1^{--}$ \texttt{BSE} $\rho$ core ($m_\rho^{\text{BSE,core}} = 751.1\,\text{MeV}$) with the twice-subtracted Guerrero \& Pich (\texttt{1997, PLB 412, 382}) $\pi\pi + \frac{1}{2}K\bar{K}$ chiral Omn\`{e}s loop shifts the physical vector pole to \textbf{$m_\rho^{\text{dressed}} = 774.81\,\text{MeV}$} ($\Gamma_\rho = 145.71\,\text{MeV}$), preserves exact electromagnetic gauge invariance $|F_\pi^V(0) - 1| = 0.00 \times 10^0$, and brings the squared pion charge radius from \texttt{0.5356 fm\textasciicircum{}2} (\texttt{Gate 80}) down to \textbf{\texttt{\textbackslash{}langle r\_\textbackslash{}pi\textasciicircum{}2 \textbackslash{}rangle = 0.4354\textbackslash{},\textbackslash{}text\{fm\}\textasciicircum{}2} (\texttt{-0.45\textbackslash{}sigma} vs \texttt{CERN NA7} \texttt{0.439 +/- 0.008 fm\textasciicircum{}2})}!
+  \item \textbf{Ab-Initio \texttt{CUFD Step 5} $\rho\text{--}\omega$ Mixing + Inclusive \texttt{FSR} Window Confrontation (\texttt{F307}):} Propagating the frozen \texttt{CUFD Step 5} non-perturbative $\rho\text{--}\omega$ off-diagonal mixing matrix element $\Theta_{\rho\omega} = -3,735.8\,\text{MeV}^2$ (\texttt{step5\_continuum\_results.json}) and inclusive scalar-QED \texttt{FSR} ($\Delta a_\mu^{\text{FSR}} = +4.47 \times 10^{-10}$) into the exact RBC/UKQCD (\texttt{Blum et al. 2018}) Euclidean-time windows (\texttt{|W\_\{\textbackslash{}text\{SD\}\} + W\_\{\textbackslash{}text\{W\}\} + W\_\{\textbackslash{}text\{LD\}\} - 1| < 10\textasciicircum{}\{-15\}}) yields \textbf{$a_\mu^{\text{W}} = 228.61 \times 10^{-10}$} (\texttt{-0.56\textbackslash{}sigma} vs dispersive \texttt{WP20} \texttt{229.4 +/- 1.4}, \texttt{-5.78\textbackslash{}sigma} vs \texttt{BMW21} lattice \texttt{236.7 +/- 1.4}) and \textbf{$a_\mu^{\text{HVP,LO}} = 705.66 \times 10^{-10}$} (\texttt{+12.30 \textbackslash{}times 10\textasciicircum{}\{-10\}} upward refinement over \texttt{Gate 80}'s \texttt{693.36}, narrowing the total pull vs \texttt{Fermilab Run 1--5} to \texttt{-2.82\textbackslash{}sigma} while openly preserving the dispersive-vs-\texttt{BMW} lattice tension for upcoming experimental arbitration!).
+  \item \textbf{Spacelike \texttt{CERN MUonE} \& $Z$-Pole Running Blind Predictions (\texttt{F308}):} Evaluates the once-subtracted Euclidean dispersion integral on the identical $R(s)$ spectral density with zero extra parameters to pre-register \textbf{$\Delta\alpha_{\text{had}}(t_\star = -0.142\,\text{GeV}^2) = 0.001032$} for \texttt{CERN MUonE} elastic $\mu e$ scattering and five-flavor Z-pole running \textbf{$\Delta\alpha_{\text{had}}^{(5)}(M_Z^2) = 0.02789$}.
+\end{itemize}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../output/fig78_dse_bse_rho_omega_gminus2.png}
+\caption{Figure 78: Ab-Initio DSE+BSE + Step-5 rho-omega + FSR Pion VFF \& Muon g-2 Closure}
+\end{figure}
+
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{2. Continuum \texttt{DSE+BSE} + Chiral-Loop + \texttt{Step 5} $\rho\text{--}\omega$ + \texttt{FSR} Formalism}
+
+\subsection{2.1 Twice-Subtracted Guerrero--Pich Chiral Loop \& Ball--Chiu Ward Identity (\texttt{F306})}
+
+In Poincar\'{e}-covariant Dyson--Schwinger and Bethe--Salpeter (\texttt{DSE+BSE}) electrodynamics (\texttt{Ball \& Chiu 1980}; \texttt{Maris \& Tandy 2000}), electromagnetic current conservation $q_\mu \Gamma_\pi^\mu(P, q) = S_\pi^{-1}(p_+) - S_\pi^{-1}(p_-)$ guarantees $F_\pi^V(0) \equiv 1$ identically at $s = q^2 = 0$. Above the two-pion threshold $s_{\text{th}} = 4 m_{\pi^\pm}^2$ (\texttt{m\_\{\textbackslash{}pi\textasciicircum{}\textbackslash{}pm\} = 139.618 MeV} from \texttt{Gate 84}) and two-kaon threshold $4 m_K^2$ (\texttt{m\_K = 495.6 MeV} from \texttt{Gate 46}), coupled-channel unitarity dresses the quark-core $1^{--}$ \texttt{BSE} $\rho$ propagator via the twice-subtracted chiral $p$-wave loop function $\tilde{H}_{\pi\pi}(s) + \frac{1}{2}\tilde{H}_{KK}(s)$ (\texttt{Guerrero \& Pich 1997}):
+
+\[
+F_\pi^{V,\text{bare-iso}}(s) = \frac{M_{\rho,0}^2}{M_{\rho,0}^2 - s - \Sigma_\rho^{\text{loop}}(s)} \exp\!\left[\frac{s}{96\pi^2 f_\pi^2}\left(\operatorname{Re}\mathcal{A}_\pi(s) + \frac{1}{2}\operatorname{Re}\mathcal{A}_K(s)\right)\right],
+\]
+
+where $f_\pi = 92.12\,\text{MeV}$ (\texttt{Gate 46} Pagels--Stokar decay constant), $\Sigma_\rho^{\text{loop}}(0) = \Sigma_\rho^{\prime\,\text{loop}}(0) \equiv 0$ by exact subtraction at $s = 0$ (enforcing $|F_\pi^V(0) - 1| = 0.00 \times 10^0$ to machine precision!), and the imaginary part reproduces the KSRF $p$-wave decay width $\operatorname{Im}\Sigma_\rho^{\text{loop}}(s) = -\sqrt{s}\,\Gamma_\rho(s)$ with $\Gamma_\rho(m_\rho^2) = \frac{m_\rho^3}{48\pi f_\pi^2}\beta_\pi^3(m_\rho^2) = 145.71\,\text{MeV}$ (\texttt{PDG}: \texttt{147.4 +/- 0.8 MeV}). Differentiating $\operatorname{Re} F_\pi^V(s) = 1 + \frac{1}{6}\langle r_\pi^2 \rangle s + \mathcal{O}(s^2)$ at $s = 0$ combines the dressed $\rho$ pole slope $6/m_\rho^2$ with the chiral logarithm $-\frac{1}{16\pi^2 f_\pi^2}[\ln(m_\pi^2/m_\rho^2) + \frac{1}{2}\ln(m_K^2/m_\rho^2) + 1]$, yielding \textbf{$\langle r_\pi^2 \rangle = 0.4354\,\text{fm}^2$}---resolving \texttt{Gate 80}'s \texttt{0.5356 fm\textasciicircum{}2} overshoot to within \textbf{\texttt{-0.45\textbackslash{}sigma} of \texttt{CERN NA7}}!
+
+\subsection{2.2 Frozen \texttt{CUFD Step 5} $\rho\text{--}\omega$ Mixing \& Schwinger/HGJ Scalar-QED \texttt{FSR}}
+
+Isospin symmetry breaking ($m_d - m_u$ plus quark electromagnetic self-energy, computed ab initio in \texttt{CUFD Step 5}, \texttt{step5\_continuum\_results.json}) induces off-diagonal vector-meson mixing $\Theta_{\rho\omega}(m_\omega^2) = -3,735.8\,\text{MeV}^2$, generating the dimensionless mixing parameter $\epsilon_{\rho\omega} = -\Theta_{\rho\omega}/(m_\omega^2 - m_\rho^2 - i m_\omega\Gamma_\omega + i m_\rho\Gamma_\rho)$ (\texttt{|\textbackslash{}epsilon\_\{\textbackslash{}rho\textbackslash{}omega\}| = 1.97 \textbackslash{}times 10\textasciicircum{}\{-3\}}, matching empirical \texttt{CMD-2/BaBar} fits \texttt{(1.99 +/- 0.03) \textbackslash{}times 10\textasciicircum{}\{-3\}} with zero tunable parameters!):
+
+\[
+F_\pi^V(s) = F_\pi^{V,\text{bare-iso}}(s)\,\left[1 + \frac{s}{m_\omega^2}\,\frac{\Theta_{\rho\omega}}{s - m_\omega^2 + i m_\omega\Gamma_\omega}\right], \qquad |F_\pi^V(s)|_{\text{incl}}^2 = |F_\pi^V(s)|^2 \left(1 + \frac{\alpha_{\text{EM}}}{\pi}\,\eta_{\text{FSR}}(s)\right).
+\]
+
+Here $\eta_{\text{FSR}}(s)$ is the exact inclusive scalar-QED $\pi^+\pi^-\gamma$ radiator function (\texttt{Schwinger 1989}; \texttt{Hoefer, Gluza \& Jegerlehner 2002}, \textit{EPJC} \textbf{24}, 51), including Coulomb-resummation $\pi^2/(2\beta_\pi) - \frac{1}{2}(1 + \beta_\pi^2)/\beta_\pi \ln[(1+\beta_\pi)/(1-\beta_\pi)]$ near threshold $s \to 4m_{\pi^\pm}^2$, which contributes $\Delta a_\mu^{\text{FSR}} = +4.47 \times 10^{-10}$ to the dispersive integral.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{3. Three-Grid Convergence, Euclidean Windows (\texttt{F307}) \& Spacelike \texttt{MUonE} (\texttt{F308})}
+
+\subsection{3.1 Three-Grid \texttt{(N\_s, N\_t, N\_q)} Continuum Verification}
+
+Both the Brodsky--de Rafael timelike dispersion quadrature (\texttt{N\_s = 320 -> 640 -> 1280} composite Gauss--Legendre nodes across threshold + continuum + pQCD) and the Bernecker--Meyer Euclidean-time transform (\texttt{N\_t = 300 -> 600 -> 1200} points over $t \in [0.005, 9.50]\,\text{fm}$) are audited across three grids:
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.074\textwidth} >{\raggedright\arraybackslash}p{0.082\textwidth} >{\raggedright\arraybackslash}p{0.074\textwidth} >{\raggedright\arraybackslash}p{0.074\textwidth} >{\raggedright\arraybackslash}p{0.074\textwidth} >{\raggedright\arraybackslash}p{0.122\textwidth} >{\raggedright\arraybackslash}p{0.108\textwidth} >{\raggedright\arraybackslash}p{0.106\textwidth} >{\raggedright\arraybackslash}p{0.108\textwidth} >{\raggedright\arraybackslash}p{0.116\textwidth}}
+\toprule
+\textbf{Continuum Grid} & \textbf{$(N_s, N_t, N_q)$} & \textbf{Ward Err \$} & \textbf{F\_\textbackslash{}pi\textasciicircum{}V(0)-1} & \textbf{\$} & \textbf{$\langle r_\pi^2 \rangle$ [$\text{fm}^2$]} & \textbf{$a_\mu^{\text{SD}} \times 10^{10}$} & \textbf{$a_\mu^{\text{W}} \times 10^{10}$} & \textbf{$a_\mu^{\text{LD}} \times 10^{10}$} & \textbf{$a_\mu^{\text{HVP,LO}} \times 10^{10}$} \\
+\midrule
+\endhead
+\texttt{coarse} & \texttt{(320, 300, 32)} & \texttt{0.00e+00} & \texttt{0.4354} & \texttt{68.59} & \texttt{228.60} & \texttt{408.45} & \texttt{705.64} &  &  \\
+\addlinespace[3pt]
+\texttt{medium} & \texttt{(640, 600, 48)} & \texttt{0.00e+00} & \texttt{0.4354} & \texttt{68.60} & \texttt{228.61} & \texttt{408.45} & \texttt{705.66} &  &  \\
+\addlinespace[3pt]
+\textbf{\texttt{fine}} & \textbf{\texttt{(1280, 1200, 64)}} & \textbf{\texttt{0.00e+00}} & \textbf{\texttt{0.4354}} & \textbf{\texttt{68.60}} & \textbf{\texttt{228.61}} & \textbf{\texttt{408.45}} & \textbf{\texttt{705.66}} &  &  \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{3.2 Honest Confrontation With Dispersive \texttt{WP20}, Lattice \texttt{BMW21}, \texttt{CMD-3} \& \texttt{CERN MUonE}}
+
+\begin{enumerate}
+  \item \textbf{Euclidean Intermediate Window ($t_0 = 0.4\,\text{fm}, t_1 = 1.0\,\text{fm}, \Delta = 0.15\,\text{fm}$):} Because $W_{\text{W}}(t)$ suppresses both UV pQCD ($t < 0.4\,\text{fm}$) and noisy long-distance lattice tails ($t > 1.0\,\text{fm}$), it provides the cleanest apples-to-apples comparison in modern particle physics. \texttt{CUFD Gate 85} predicts \textbf{$a_\mu^{\text{W}} = 228.61 \times 10^{-10}$}, in \textbf{\texttt{-0.56\textbackslash{}sigma} agreement with dispersive $e^+e^-$ (\texttt{WP20}: \texttt{229.4 +/- 1.4})} while sitting \textbf{\texttt{-5.78\textbackslash{}sigma} below \texttt{BMW21} / \texttt{RBC-UKQCD 2023} / \texttt{Mainz CLS} lattice QCD (\texttt{236.7 +/- 1.4})} and \texttt{CMD-3} (\texttt{\textasciitilde{}236}). Rather than adding an ad-hoc vector-coupling knob to force \texttt{BMW21}, \texttt{CUFD} keeps $k = 0$ and pre-registers a sharp spacelike arbiter:
+  \item \textbf{Spacelike \texttt{CERN MUonE} Blind Prediction (\texttt{F308}):} Evaluating the Euclidean dispersion relation $\Delta\alpha_{\text{had}}(-Q^2) = \frac{\alpha_{\text{EM}} Q^2}{3\pi}\int_{4m_\pi^2}^\infty \frac{R(s)\,ds}{s(s + Q^2)}$ at \texttt{CERN MUonE}'s peak sensitivity point $Q^2 = -t_\star = 0.142\,\text{GeV}^2$ (\texttt{Carloni Calame, Passera, Trentadue \& Venanzoni 2015}; \texttt{Abbiendi et al. 2017}) yields \textbf{$\Delta\alpha_{\text{had}}(-0.142\,\text{GeV}^2) = 0.001032$} (whereas a \texttt{BMW21}-like spectral inflation predicts $\approx 0.001062$), together with Z-pole five-flavor hadronic running \textbf{$\Delta\alpha_{\text{had}}^{(5)}(M_Z^2) = 0.02789$} (\texttt{PDG}: \texttt{0.02768 +/- 0.00007} dispersive / \texttt{0.02783} lattice-shifted).
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{4. Zero-$G$ WEP, 72-Archive Provenance (\texttt{F309}) \& Primary References}
+
+\texttt{Sector 4} verifies $G_{\text{bare}} \equiv 0.0$, E\"{o}tv\"{o}s WEP linearity $\eta_{\text{WEP}} = 2.22 \times 10^{-16}$, Layer-0 topological inversions $< 10^{-15}$, and \texttt{72/72} frozen \texttt{v4.3--v4.9} continuum archives:
+
+\begin{verbatim}
+python -B cufd/benchmarks/dse_bse_rho_omega_pion_ff_gminus2_closure.py --recompute
+python -B verify_dse_bse_rho_omega_gminus2.py
+\end{verbatim}
+
+\textbf{Primary Literature References:}
+\begin{enumerate}
+  \item Guerrero, F. \& Pich, A. (1997), \textit{Phys. Lett. B} \textbf{412}, 382; Amendolia, S. R. et al. [\texttt{CERN NA7 Collaboration}] (1986), \textit{Nucl. Phys. B} \textbf{277}, 168.
+  \item Schwinger, J. (1989), \textit{Particles, Sources, and Fields}, Vol. III; Hoefer, M., Gluza, J. \& Jegerlehner, F. (2002), \textit{EPJC} \textbf{24}, 51.
+  \item Blum, T. et al. [\texttt{RBC/UKQCD Collaboration}] (2018), \textit{PRL} \textbf{121}, 022003; Borsanyi, S. et al. [\texttt{BMW Collaboration}] (2021), \textit{Nature} \textbf{593}, 51; Aoyama, T. et al. [\texttt{WP20}] (2020), \textit{Phys. Rept.} \textbf{887}, 1.
+  \item Abbiendi, G. et al. [\texttt{CERN MUonE Collaboration}] (2017), \textit{EPJC} \textbf{77}, 139; Aguillard, D. P. et al. [\texttt{Muon g-2 Run 1--5}] (2023), \textit{PRL} \textbf{131}, 161802.
+\end{enumerate}
+\end{document}

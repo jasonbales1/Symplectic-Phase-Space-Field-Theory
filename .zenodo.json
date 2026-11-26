@@ -1,0 +1,24 @@
+{
+  "title": "Symplectic Phase-Space Field Theory (SPSFT v1.0.0): Covariant Cotangent-Bundle Gravitation, Emergent Zero-Parameter Effective-LambdaCDM Cosmology, and the Subatomic Hierarchy",
+  "upload_type": "software",
+  "description": "First-principles theoretical formulation, 85-manuscript trilogy/companion/technical suite (Markdown + pure 7-bit ASCII LaTeX exports + compiled vector PDF monograph + 5 standalone open preprints in the SPSFT Preprint Series Papers I-V), standalone Zero-G microscopic path-integral & macroscopic virial laboratory (future_research/), interactive 3D HTML5 explorers, and modular numerical verification codebase investigating whether canonical symplectic geometry on the 8-dimensional cotangent bundle (T*M_4, Omega_AB) coupled to the Standard Model (hbar, c, SU(3)_C x SU(2)_L x U(1)_Y, and nucleon mass anchor M_N = 938.9187 MeV) can account for gravitational, galactic, cosmological, and subatomic observations without bare Einstein-Hilbert curvature (G_bare = 0), dark-matter particles (Omega_CDM_particle = 0), or a bare UV cosmological constant (Lambda_bare = 0). Includes Williamson's (1936) symplectic eigenvalue proof of opposite-sign metric exponents, variational and Burke-Thorne derivation of binary-pulsar 2.5PN quadrupole radiation (C_rad = 1/5, scalar cancellation to 1.26e-17), Boonserm-Visser throat Hubble-time freeze-out and LVK O3+O4a 2PN phasing, first-order Friedrichs symmetric hyperbolicity (Hughes-Kato-Marsden H^s Cauchy well-posedness), pure-vacuum 3+1D two-throat coalescence convergence and Cartan-Hadamard SL(3,R)/SO(3) supercritical wave-map dispersion, covariant 3+1D Hamilton-Jacobi dust-to-QUMOND unification, Wetterich functional-RG 6-field action derivation, zero-knob Gunn-Gott macroscopic cluster threshold (psi_crit^EdS = 9*pi^2*alpha_EM^2*Omega_b^3 = 5.668e-7), native CAMB-free Peebles-Seager-Chluba recombination and 13-point DESI DR2 BAO integration for the emergent effective-LambdaCDM linear FLRW sector (Omega_b = 4/81, Omega_m_eff = 8*pi/81), 24-walker affine-invariant Bayesian MCMC parameter-relaxation null test, 256^3 (64 Mpc)^3 baryon-only hydrodynamics, direct 4-loop MS-bar QCD confrontation with FLAG 2024 alongside self-contained 14^4 and multi-beta 16^4 pure-gauge SU(3)_C checks and un-clamped 8^4 staggered HMC reversibility audit, order-alpha_EM dispersive Cottingham hadronic uncertainty quantification and 3-loop SM electroweak Delta r, few-body and mean-field nuclear binding (Steps 1-25), non-circular (4+274)D Spin^c orbifold & Gross-Perry-Sorkin Hopf worldline path-integral audits (Paper V), PEP 621 pyproject.toml (spsft 1.0.0), GitHub Actions CI, and 40 automated unittest/pytest verification suites.",
+  "creators": [
+    {
+      "name": "Bales, Jason",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-11-26",
+  "license": "MIT",
+  "keywords": [
+    "symplectic geometry",
+    "emergent gravitation",
+    "cotangent bundle",
+    "effective LambdaCDM cosmology",
+    "galactic dynamics",
+    "Standard Model mass hierarchy",
+    "reproducible computational physics"
+  ],
+  "notes": "Canonical repository: https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory (Python package `spsft` / module `cufd`). Software code (*.py) is licensed under the MIT License; theoretical manuscripts (*.md, latex/*.tex), figures (output/*.png), and repository-generated verification outputs (output/*.json, output/*.html) are licensed under CC-BY-4.0. Public third-party observational datasets in cufd/data/ belong to their original collaborations: SPARC (Lelli, McGaugh & Schombert 2016, AJ 152, 157, VizieR J/AJ/152/157), X-COP (Ettori et al. 2019, A&A 621, A39; Eckert et al. 2019, A&A 621, A40), Planck PR3/PR4 & NPIPE CMB lensing (Aghanim et al. 2020, A&A 641, A5-A8; Tristram et al. 2022, 2024; Carron, Mirmelstein & Lewis 2022), ACT DR6 CMB-only & Lensing v1.2 (Louis et al. 2025; Calabrese et al. 2025; Madhavacheril et al. 2024; Qu et al. 2024), SPT-3G D1 candl T&E-lite (Camphuis et al. 2025, arXiv:2506.20707), Pantheon+SH0ES (Brout et al. 2022; Scolnic et al. 2022), SDSS-IV BOSS DR12, eBOSS DR16 & DESI DR2 BAO (Alam et al. 2017, 2021; Abdul-Karim et al. 2025), LIGO/Virgo/KAGRA GWOSC O1-O4 strain (Abbott et al. 2016-2024), AT2017gfo & AME2020/NUBASE2020 tables (Prantzos et al. 2020; Waxman et al. 2018; Villar et al. 2017; Watson et al. 2019; Wang et al. 2021; Kondev et al. 2021), FLAG 2024 (Aoki et al. 2024), and SIDDHARTA kaonic hydrogen (Bazzi et al. 2011). Run `python -B -m unittest discover -s tests -v` to execute the modular verification suite."
+}

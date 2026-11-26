@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CUFD 3D Multiscale &amp; Cosmic-Time Universe Explorer</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script>
+    // Standalone browser dark-cosmos fallback when opened directly outside IDE theme host
+    (function() {
+      const s = getComputedStyle(document.documentElement);
+      if (!s.getPropertyValue('--background').trim()) {
+        const r = document.documentElement.style;
+        r.setProperty('--background', '#070b14');
+        r.setProperty('--foreground', '#e2e8f0');
+        r.setProperty('--card', '#0f172a');
+        r.setProperty('--border', '#1e293b');
+        r.setProperty('--muted-foreground', '#94a3b8');
+        r.setProperty('--primary', '#38bdf8');
+        r.setProperty('--primary-foreground', '#04101d');
+        r.setProperty('--secondary', '#162033');
+        r.setProperty('--secondary-foreground', '#cbd5e1');
+        r.setProperty('--warning', '#fbbf24');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 md:p-4 select-none">
+  <div class="max-w-7xl mx-auto space-y-3">
+    <!-- Top Header & Scale Quick-Jump Bar -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 shadow-sm space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              CUFD v4.0.0 • 3D WebGL2 Multiscale Engine (64 Suites • 39 Gates)
+            </span>
+            <span class="text-xs text-[var(--muted-foreground)]">
+              Drag to orbit 3D • Scroll or <kbd class="px-1 py-0.5 rounded bg-[var(--secondary)] font-mono">W</kbd>/<kbd class="px-1 py-0.5 rounded bg-[var(--secondary)] font-mono">S</kbd> or <kbd class="px-1 py-0.5 rounded bg-[var(--secondary)] font-mono">+</kbd>/<kbd class="px-1 py-0.5 rounded bg-[var(--secondary)] font-mono">-</kbd> to zoom 61.5 decades • Scrub Cosmic Time below
+            </span>
+          </div>
+          <h1 class="text-base md:text-lg font-bold mt-1">
+            From the UV Planck Core &amp; Quark Flux Tubes to the Closed S³ Cosmic Web
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btnTour" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition hover:opacity-90">
+            ▶ Auto-Zoom Tour
+          </button>
+          <button id="btnAutoRot" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] transition">
+            ⟳ Orbit: ON
+          </button>
+          <button id="btnClouds" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] transition">
+            ☁ Fields: ON
+          </button>
+          <button id="btnLines" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] transition">
+            ∿ Flux/Web: ON
+          </button>
+          <button id="btnResetCam" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] transition">
+            Reset View
+          </button>
+        </div>
+      </div>
+
+      <!-- 9 Scale Landmark Pills -->
+      <div id="scalePills" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-1.5 pt-1 border-t border-[var(--border)]"></div>
+
+      <!-- Continuous Logarithmic Scale Scrubber -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2 text-xs">
+        <span class="font-mono text-[var(--muted-foreground)] shrink-0">ℓ_UV (10⁻³⁵ m)</span>
+        <input id="zoomSlider" type="range" min="0" max="8000" value="2000" class="w-full accent-[var(--primary)] cursor-pointer" />
+        <span class="font-mono text-[var(--muted-foreground)] shrink-0">S³ Cosmos (10²⁶ m)</span>
+      </div>
+    </div>
+
+    <!-- Main 3D Viewport + Live Physics Telemetry Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-3">
+      <!-- 3D WebGL2 Canvas Card -->
+      <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm relative">
+        <canvas id="glCanvas" class="w-full block cursor-grab active:cursor-grabbing" style="height: 500px; background: #060a14;"></canvas>
+
+        <!-- Top-Left Floating Scale Badge over Canvas -->
+        <div class="absolute top-3 left-3 pointer-events-none bg-[var(--card)]/90 backdrop-blur-md border border-[var(--border)] rounded-lg px-3 py-2 max-w-xs sm:max-w-md shadow">
+          <div class="flex items-center gap-2">
+            <span id="hudScaleBadge" class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">SCALE 3 / 9</span>
+            <span id="hudLengthHuman" class="text-xs font-mono font-semibold">1.00 fm (10⁻¹⁵.⁰ m)</span>
+          </div>
+          <div id="hudLayerTitle" class="text-sm font-bold mt-0.5">Proton Chiral Dirac Cavity &amp; Quark Flux Tubes</div>
+          <div id="hudEpochAlert" class="text-xs text-[var(--warning)] font-medium mt-0.5 hidden"></div>
+        </div>
+
+        <!-- Bottom-Left Camera & E-fold Readout -->
+        <div class="absolute bottom-3 left-3 pointer-events-none bg-[var(--card)]/85 backdrop-blur-md border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs font-mono space-x-3">
+          <span id="hudEfolds">e-folds: 46.05 / 140.29</span>
+          <span id="hudFps" class="text-[var(--muted-foreground)]">60 FPS</span>
+        </div>
+      </div>
+
+      <!-- Right-Side Live CUFD Physics Telemetry Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 shadow-sm flex flex-col justify-between space-y-3">
+        <div class="space-y-2.5">
+          <div class="pb-2 border-b border-[var(--border)]">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">Active Scale Physics</div>
+            <div id="sideTitle" class="text-sm font-bold mt-0.5">Proton Dirac Cavity (1 fm)</div>
+          </div>
+
+          <div class="bg-[var(--secondary)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">Governing Zero-Knob Equation</div>
+            <div id="sideFormula" class="text-xs font-mono font-semibold mt-1 break-words leading-relaxed">
+              j₀(x₀) = j₁(x₀), x₀ = 2.0428; σ_unc = 2M_N²/(π²ħc)
+            </div>
+          </div>
+
+          <div class="bg-[var(--secondary)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">Derived CUFD Invariants</div>
+            <div id="sideMetrics" class="text-xs font-mono mt-1 leading-relaxed">
+              M_N = 938.92 MeV • B_QCD = 60.20 MeV/fm³ • r_p = 0.841 fm
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1">What You Are Seeing in 3D</div>
+            <p id="sideDesc" class="text-xs text-[var(--foreground)] leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Cosmic Time Telemetry Box -->
+        <div class="pt-2.5 border-t border-[var(--border)] space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">Cosmic State</span>
+            <span id="sideCosmicScale" class="text-xs font-mono font-semibold">a(t) = 1.000</span>
+          </div>
+          <div id="sideEpochName" class="text-xs font-bold">Present Cosmic Web Era (13.80 Gyr)</div>
+          <p id="sideEpochDesc" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Cosmic Time Machine Bar -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 shadow-sm space-y-2">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <button id="btnPlayTime" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition hover:opacity-90 shrink-0">
+            ▶ Play Cosmic Time
+          </button>
+          <button id="btnNowTime" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] transition shrink-0">
+            Jump to Today (13.80 Gyr)
+          </button>
+          <div class="text-xs">
+            <span class="font-semibold">Cosmic Chronology:</span>
+            <span id="timeReadout" class="font-mono ml-1">t = 13.80 Gyr • z = 0.00 • T_CMB = 2.725 K</span>
+          </div>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] font-mono">
+          Zero Singularity Bounce (t_UV) → Present Web → Unitary S³ Recurrence
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 text-xs">
+        <span class="font-mono text-[var(--muted-foreground)] shrink-0">t_UV Bounce</span>
+        <input id="timeSlider" type="range" min="0" max="1000" value="720" class="w-full accent-[var(--primary)] cursor-pointer" />
+        <span class="font-mono text-[var(--muted-foreground)] shrink-0">S³ Recurrence</span>
+      </div>
+
+      <!-- Epoch Tick Labels -->
+      <div class="grid grid-cols-5 sm:grid-cols-10 gap-1 text-center text-xs text-[var(--muted-foreground)] pt-0.5">
+        <button onclick="setTimePct(0)" class="hover:text-[var(--foreground)] truncate">0% Bounce</button>
+        <button onclick="setTimePct(10)" class="hover:text-[var(--foreground)] truncate">10% 66-eFold</button>
+        <button onclick="setTimePct(18)" class="hover:text-[var(--foreground)] truncate">18% Higgs EW</button>
+        <button onclick="setTimePct(26)" class="hover:text-[var(--foreground)] truncate">26% QGP→Had</button>
+        <button onclick="setTimePct(34)" class="hover:text-[var(--foreground)] truncate">34% BBN</button>
+        <button onclick="setTimePct(44)" class="hover:text-[var(--foreground)] truncate">44% CMB z*</button>
+        <button onclick="setTimePct(58)" class="hover:text-[var(--foreground)] truncate">58% JWST z=12</button>
+        <button onclick="setTimePct(72)" class="hover:text-[var(--foreground)] font-semibold text-[var(--foreground)] truncate">72% Today</button>
+        <button onclick="setTimePct(88)" class="hover:text-[var(--foreground)] truncate">88% Void Sat.</button>
+        <button onclick="setTimePct(100)" class="hover:text-[var(--foreground)] truncate">100% S³ Cycle</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CUFD 9-SCALE MULTIVERSE METADATA & 10-EPOCH COSMIC CHRONOLOGY
+    // =========================================================================
+    const SCALES = [
+      {
+        idx: 0,
+        short: "1. Planck Core",
+        logM: -34.79,
+        unitStr: "1.62×10⁻³⁵ m (ℓ_UV)",
+        title: "UV Planck-Sphere Saturation Core & 8 Chiral Octants",
+        formula: "g_eff = g_pair · [1 − (ℓ_UV/r)²],  ρ_UV = 1.231×10⁹⁶ kg/m³",
+        metrics: "ℓ_UV = 1.616×10⁻³⁵ m • M_UV = 21.76 μg • Tr(I₁₂₈⊕I₉) = 137",
+        desc: "At the smallest causal length ℓ_UV, speed-c phase-space clearing hits 100% bandwidth. Compression halts into an incompressible, nonsingular Planck sphere surrounded by the 2³ = 8 spatial chiral octant lobes and standing bounce waves."
+      },
+      {
+        idx: 1,
+        short: "2. Gluon Sea",
+        logM: -17.20,
+        unitStr: "6.3×10⁻¹⁸ m (EW/QCD)",
+        title: "SU(3)_C Gluon Color Sea & Higgs Chiral Condensate",
+        formula: "v_EW = 2(128 + π)M_N = 246.26 GeV,  m_g(0) = 444.26 MeV",
+        metrics: "sin²θ_W⁽⁰⁾ = 3/13 • M_H = 125.25 GeV • α_s(M_Z) = 0.11796",
+        desc: "Swirling red, green, and blue chromoelectric gluon clouds self-interact inside the golden Higgs radial chiral mist. Unlike SU(5) GUTs, the gauge sectors form a Landau-pole-free direct sum with zero proton decay."
+      },
+      {
+        idx: 2,
+        short: "3. Proton 1 fm",
+        logM: -15.00,
+        unitStr: "1.00 fm (10⁻¹⁵ m)",
+        title: "Proton Chiral Dirac Cavity & Y-Junction Flux Tubes",
+        formula: "j₀(x₀) = j₁(x₀) (x₀ = 2.0428),  σ_unc = 2M_N²/(π²ħc) = 905 MeV/fm",
+        metrics: "M_N = 938.92 MeV • B_QCD = 60.20 MeV/fm³ • μ_p = +2.7928 μ_N",
+        desc: "Three relativistic valence quarks (u, u, d) orbit inside the translucent spherical chiral-reflection horizon, tethered by animated Y-junction chromoelectric flux tubes and dressed by a rose-gold Yukawa pion cloud."
+      },
+      {
+        idx: 3,
+        short: "4. Nucleus",
+        logM: -13.92,
+        unitStr: "12.0 fm (1.2×10⁻¹⁴ m)",
+        title: "Polyhedral α-Cluster Atomic Nucleus & Pion Bridges",
+        formula: "B(²H) = 2.226 MeV,  B(⁴He) = 28.30 MeV,  r_core = 0.45 fm",
+        metrics: "N_q^max(1S₁/₂) = 12 • E_πN = m_π²/M_N = 20.33 MeV • δ_B = 2/9",
+        desc: "Protons and neutrons avoid collapse via the 0.45 fm Pauli-Compton bounce barrier while binding through pulsing one- and two-pion tensor exchange bridges into geometric 3D α-boson polyhedra (¹⁶O tetrahedron)."
+      },
+      {
+        idx: 4,
+        short: "5. Atom 1 Å",
+        logM: -10.00,
+        unitStr: "1.00 Å (10⁻¹⁰ m)",
+        title: "Quantum Atom & 3D Phase-Colored Electron Orbitals",
+        formula: "α_EM⁻¹(0) = 137 + (δ_l/2π)(1 + δ_l/4π) = 137.035999",
+        metrics: "m_e = 0.51100 MeV • a_0 = 0.5292 Å • I₁(He) = 24.5874 eV",
+        desc: "Shrinking the glowing α-clustered nucleus to a central jewel reveals volumetric 1s, 2p, and 3d Dirac-Schrödinger electron probability clouds rotating with azimuthal quantum phase exp(i m φ) and QED vacuum ripples."
+      },
+      {
+        idx: 5,
+        short: "6. Lab / Lattice",
+        logM: -1.50,
+        unitStr: "3.16 cm (Macroscopic)",
+        title: "Wigner-Squeezed Lattice & Overlapping ψ Wavepackets",
+        formula: "a_pair = −c² r_unc(M)/r² r̂,   r_unc(M) = (M/M_UV)ℓ_UV (G = 0)",
+        metrics: "ΔxΔp ≥ ½ħ/√(1−r_xp²) • Casimir δ_p(Au) = 21.9 nm • EFE Earth = 1.0",
+        desc: "Atoms lock into a 3D fcc crystal cage while macroscopic spheres project translucent 1/r phase-space uncertainty envelopes ψ(x). Where two envelopes overlap, their cross-gradient 2∇ψ_A·∇ψ_B creates emergent gravity."
+      },
+      {
+        idx: 6,
+        short: "7. Solar System",
+        logM: 11.48,
+        unitStr: "2.00 AU (3.0×10¹¹ m)",
+        title: "Solar System Refractive Funnel & Speed-c Wavefronts",
+        formula: "ds² = −e⁻²ψ c²dt² + e⁺²ψ dx²,   n_opt(r) = exp(2 R_☉,unc / r)",
+        metrics: "R_☉,unc = 1476.67 m • L_☉ = 3.97×10²⁶ W • Δφ_Merc = 42.98″/cy",
+        desc: "The Sun's uncertainty localization warps optical phase space into an exponential refractive funnel (γ_PPN = β_PPN = 1) with outward speed-c wavefront ripples, while high acceleration (g ≫ a₀) screens horizon modes to 10⁻¹⁰⁰."
+      },
+      {
+        idx: 7,
+        short: "8. Spiral Galaxy",
+        logM: 20.78,
+        unitStr: "20.0 kpc (6.2×10²⁰ m)",
+        title: "Milky Way & Local Group in Bose–Einstein Overlap Halo",
+        formula: "g_CUFD = g_bar / [1 − exp(−√(g_bar/a₀))],   a₀ = cH₀/(π√3)",
+        metrics: "a₀ = 1.203×10⁻¹⁰ m/s² • V_flat⁴ = c² r_unc(M_b) a₀ • Ω_CDM = 0",
+        desc: "Where accelerations drop below a₀ in galactic outskirts, stimulated Bose–Einstein horizon overlap awakens as a luminous cyan halo—locking spiral arms onto a flat rotation curve and bridging the Local Group with zero dark matter."
+      },
+      {
+        idx: 8,
+        short: "9. S³ Cosmic Web",
+        logM: 26.14,
+        unitStr: "14.5 Gly Horizon on S³",
+        title: "Closed S³ Universe Sphere, 2π Holonomy Cords & Void Anti-Spheres",
+        formula: "Ω_b = 4/81,  Ω_m,eff = 2π Ω_b = 8π/81,  Ω_hor = 1 − 8π/81 = 0.6897",
+        metrics: "H₀ = 67.37 km/s/Mpc • R_S³ = 269.9 L_H0 • Ω_k,0 = −1.37×10⁻⁵",
+        desc: "Across the global closed 3-sphere S³, galaxies string along glowing 3D cosmic cords wrapped in helical 2π S¹ holonomy ribbons, while evacuated Cosmic Void 'anti-spheres' diffuse outward (S_void = e⁻√y) to expand space with Λ = 0."
+      }
+    ];
+
+    const EPOCHS = [
+      { maxPct: 5,  name: "UV Planck-Sphere Turnaround Bounce", time: "t = 5.39×10⁻⁴⁴ s • z ~ 10³² • T ~ 10³² K", aScale: 0.16, webVis: 0.0, voidVis: 0.0, cmbVis: 0.0, fireVis: 1.0, starDim: 1.0, desc: "All matter-radiation saturates ρ_UV inside a nonsingular closed S³ bounce core (H_bounce = 0, zero curvature singularity)." },
+      { maxPct: 14, name: "UV-Plateau Decompression (66.02 e-folds)", time: "t ~ 10⁻³⁶–10⁻³² s • n_s = 0.9645 • r = 0.00297", aScale: 0.28, webVis: 0.0, voidVis: 0.0, cmbVis: 0.15, fireVis: 0.85, starDim: 1.0, desc: "Phase-space saturation plateau V₀(1 − e⁻√(8/9)φ)² drives 66 e-folds of primordial decompression, seeding acoustic ripples." },
+      { maxPct: 22, name: "Electroweak Higgs Condensation & B−L Freeze-Out", time: "t ~ 10⁻¹¹ s • T = 246.26 GeV • Ω_b = 4/81", aScale: 0.36, webVis: 0.0, voidVis: 0.0, cmbVis: 0.25, fireVis: 0.70, starDim: 1.0, desc: "Higgs doublet condenses (v_EW = 246.26 GeV), shutting off SU(2)_L sphalerons and locking in baryon fraction Ω_b = (2/9)² = 4/81." },
+      { maxPct: 30, name: "QCD Confinement Crossover (QGP → Hadrons)", time: "t ~ 20 μs • T_c = 155.35 MeV", aScale: 0.44, webVis: 0.0, voidVis: 0.0, cmbVis: 0.40, fireVis: 0.50, starDim: 1.0, desc: "Deconfined quark-gluon plasma cools below 155.35 MeV; quarks snap into color-singlet Y-junction protons, neutrons, and pions." },
+      { maxPct: 39, name: "Primordial Nucleosynthesis (BBN)", time: "t = 3 min • T ~ 70 keV • Y_p(⁴He) = 0.250", aScale: 0.52, webVis: 0.0, voidVis: 0.0, cmbVis: 0.65, fireVis: 0.25, starDim: 1.0, desc: "Protons and neutrons fuse via the 2.226 MeV deuteron bottleneck into ⁴He (25%), ²H, ³He, and Pauli-Wigner suppressed ⁷Li." },
+      { maxPct: 49, name: "Recombination & CMB Last Scattering", time: "t = 380,000 yr • z_* = 1089.9 • T = 2,970 K", aScale: 0.63, webVis: 0.12, voidVis: 0.08, cmbVis: 1.0, fireVis: 0.0, starDim: 1.0, desc: "Electrons bind to nuclei into neutral atoms; the glowing orange CMB acoustic horizon shell clears (100 θ_* = 1.0398)." },
+      { maxPct: 64, name: "Cosmic Dawn & Early JWST Galaxies", time: "t ~ 300–600 Myr • z = 14 → 8 • ε_* = 14/81", aScale: 0.80, webVis: 0.62, voidVis: 0.45, cmbVis: 0.18, fireVis: 0.0, starDim: 1.0, desc: "Low-acceleration Bose–Einstein boost rapidly collapses baryons into luminous early z = 10–14 galaxies along nascent cosmic cords." },
+      { maxPct: 80, name: "Present Cosmic Web & Solar Era", time: "t = 13.80 Gyr • z = 0.00 • T_CMB = 2.725 K", aScale: 1.00, webVis: 1.00, voidVis: 1.00, cmbVis: 0.06, fireVis: 0.0, starDim: 1.0, desc: "2π S¹ holonomy locks cosmic cords (Ω_m,eff = 8π/81 = 0.310) while void anti-spheres diffuse outward (Ω_hor = 0.690, H₀ = 67.37)." },
+      { maxPct: 93, name: "Late Void Saturation & Red-Dwarf Twilight", time: "t ~ 100 Gyr – 10¹⁴ yr • f_void → 0.777 (Λ = 0)", aScale: 1.24, webVis: 0.82, voidVis: 1.25, cmbVis: 0.0, fireVis: 0.0, starDim: 0.48, desc: "Unlike ΛCDM eternal runaway, Λ = 0 void diffusion saturates smoothly; stars cool to amber embers and black holes evaporate toward M_UV." },
+      { maxPct: 101, name: "Unitary Planck Remnants & S³ Recurrence", time: "t → exp(2.26×10¹²²) yr • S_rad → 0 (Unitary)", aScale: 0.92, webVis: 0.55, voidVis: 0.40, cmbVis: 0.25, fireVis: 0.35, starDim: 0.75, desc: "Black holes halt at stable 21.76 μg Planck spheres; finite S_hor/k_B = 2.26×10¹²² on compact S³ drives unitary phase recurrence." }
+    ];
+
+    // =========================================================================
+    // 2. UI STATE & CONTROLS
+    // =========================================================================
+    const state = {
+      uScale: 2.0,          // Continuous scale index [0.0 .. 8.0] (default 2.0 = Proton 1 fm)
+      uTarget: 2.0,
+      timePct: 72.0,        // Cosmic time [0 .. 100] (72% = Today 13.80 Gyr)
+      playingTime: false,
+      touringZoom: false,
+      tourDir: 1,
+      autoRotate: true,
+      showClouds: true,
+      showLines: true,
+      yaw: 0.55,
+      pitch: 0.32,
+      velYaw: 0.0,
+      velPitch: 0.0,
+      panX: 0.0,
+      panY: 0.0,
+      dragging: false,
+      dragMode: "orbit",
+      lastX: 0,
+      lastY: 0
+    };
+
+    const pillContainer = document.getElementById("scalePills");
+    SCALES.forEach((sc) => {
+      const btn = document.createElement("button");
+      btn.className = "px-2 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] truncate transition text-center";
+      btn.textContent = sc.short;
+      btn.onclick = () => {
+        state.touringZoom = false;
+        updateTourBtn();
+        state.uTarget = sc.idx;
+      };
+      pillContainer.appendChild(btn);
+    });
+
+    const zoomSlider = document.getElementById("zoomSlider");
+    zoomSlider.addEventListener("input", (e) => {
+      state.touringZoom = false;
+      updateTourBtn();
+      state.uTarget = parseFloat(e.target.value) / 1000.0;
+      state.uScale = state.uTarget;
+    });
+
+    const timeSlider = document.getElementById("timeSlider");
+    timeSlider.addEventListener("input", (e) => {
+      state.playingTime = false;
+      updatePlayTimeBtn();
+      state.timePct = parseFloat(e.target.value) / 10.0;
+    });
+
+    window.setTimePct = function(pct) {
+      state.playingTime = false;
+      updatePlayTimeBtn();
+      state.timePct = pct;
+      timeSlider.value = Math.round(pct * 10);
+    };
+
+    function updateTourBtn() {
+      const b = document.getElementById("btnTour");
+      b.textContent = state.touringZoom ? "⏸ Pause Tour" : "▶ Auto-Zoom Tour";
+    }
+    function updatePlayTimeBtn() {
+      const b = document.getElementById("btnPlayTime");
+      b.textContent = state.playingTime ? "⏸ Pause Time" : "▶ Play Cosmic Time";
+    }
+
+    document.getElementById("btnTour").onclick = () => {
+      state.touringZoom = !state.touringZoom;
+      if (state.touringZoom && state.uScale > 7.8) state.tourDir = -1;
+      else if (state.touringZoom && state.uScale < 0.2) state.tourDir = 1;
+      updateTourBtn();
+    };
+    document.getElementById("btnPlayTime").onclick = () => {
+      state.playingTime = !state.playingTime;
+      if (state.playingTime && state.timePct >= 99.5) state.timePct = 0.0;
+      updatePlayTimeBtn();
+    };
+    document.getElementById("btnNowTime").onclick = () => window.setTimePct(72.0);
+    document.getElementById("btnAutoRot").onclick = (e) => {
+      state.autoRotate = !state.autoRotate;
+      e.target.textContent = state.autoRotate ? "⟳ Orbit: ON" : "⟳ Orbit: OFF";
+    };
+    document.getElementById("btnClouds").onclick = (e) => {
+      state.showClouds = !state.showClouds;
+      e.target.textContent = state.showClouds ? "☁ Fields: ON" : "☁ Fields: OFF";
+    };
+    document.getElementById("btnLines").onclick = (e) => {
+      state.showLines = !state.showLines;
+      e.target.textContent = state.showLines ? "∿ Flux/Web: ON" : "∿ Flux/Web: OFF";
+    };
+    document.getElementById("btnResetCam").onclick = () => {
+      state.yaw = 0.55;
+      state.pitch = 0.32;
+      state.velYaw = 0;
+      state.velPitch = 0;
+      state.panX = 0;
+      state.panY = 0;
+    };
+
+    // Interpolate physical log10(L/m) from continuous u in [0, 8]
+    function getLogMeters(u) {
+      const uc = Math.max(0.0, Math.min(8.0, u));
+      const i = Math.min(7, Math.floor(uc));
+      const f = uc - i;
+      return SCALES[i].logM * (1.0 - f) + SCALES[i + 1].logM * f;
+    }
+
+    function formatPhysicalScale(logM) {
+      const m = Math.pow(10, logM);
+      if (logM < -24) return `${m.toExponential(2)} m`;
+      if (logM < -13.5) return `${(m * 1e15).toFixed(2)} fm (10^${logM.toFixed(1)} m)`;
+      if (logM < -8.5) return `${(m * 1e10).toFixed(2)} Å (10^${logM.toFixed(1)} m)`;
+      if (logM < -4.5) return `${(m * 1e6).toFixed(2)} μm`;
+      if (logM < 2.5) return `${m.toFixed(2)} m`;
+      if (logM < 8.5) return `${(m / 1e3).toFixed(1)} km`;
+      if (logM < 14.5) return `${(m / 1.49598e11).toFixed(2)} AU`;
+      if (logM < 18.5) return `${(m / 9.4607e15).toFixed(2)} ly`;
+      if (logM < 22.3) return `${(m / 3.0857e19).toFixed(1)} kpc`;
+      if (logM < 25.2) return `${(m / 3.0857e22).toFixed(1)} Mpc`;
+      return `${(m / 9.4607e24).toFixed(2)} Gly`;
+    }
+
+    function getEpoch(pct) {
+      for (let i = 0; i < EPOCHS.length; i++) {
+        if (pct <= EPOCHS[i].maxPct) return EPOCHS[i];
+      }
+      return EPOCHS[EPOCHS.length - 1];
+    }
+
+    // =========================================================================
+    // 3. CANVAS INPUT: 3D MOUSE / TOUCH ORBIT, PAN, WHEEL & KEYBOARD ZOOM
+    // =========================================================================
+    const canvas = document.getElementById("glCanvas");
+
+    canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+    canvas.addEventListener("pointerdown", (e) => {
+      state.dragging = true;
+      state.dragMode = (e.button === 2 || e.shiftKey) ? "pan" : "orbit";
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!state.dragging) return;
+      const dx = e.clientX - state.lastX;
+      const dy = e.clientY - state.lastY;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      if (state.dragMode === "orbit") {
+        state.velYaw = -dx * 0.0065;
+        state.velPitch = dy * 0.0065;
+        state.yaw += state.velYaw;
+        state.pitch = Math.max(-1.48, Math.min(1.48, state.pitch + state.velPitch));
+      } else {
+        state.panX += dx * 0.0035;
+        state.panY -= dy * 0.0035;
+      }
+    });
+    canvas.addEventListener("pointerup", (e) => {
+      state.dragging = false;
+      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      state.touringZoom = false;
+      updateTourBtn();
+      const step = Math.sign(e.deltaY) * Math.min(0.32, Math.max(0.05, Math.abs(e.deltaY) * 0.0012));
+      state.uTarget = Math.max(0.0, Math.min(8.0, state.uTarget + step));
+    }, { passive: false });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.key === "+" || e.key === "=" || e.key === "s" || e.key === "S" || e.key === "ArrowDown") {
+        e.preventDefault();
+        state.touringZoom = false; updateTourBtn();
+        state.uTarget = Math.min(8.0, state.uTarget + 0.16);
+      } else if (e.key === "-" || e.key === "_" || e.key === "w" || e.key === "W" || e.key === "ArrowUp") {
+        e.preventDefault();
+        state.touringZoom = false; updateTourBtn();
+        state.uTarget = Math.max(0.0, state.uTarget - 0.16);
+      } else if (e.key === "ArrowRight" || e.key === "]") {
+        state.timePct = Math.min(100.0, state.timePct + 1.5);
+        timeSlider.value = Math.round(state.timePct * 10);
+      } else if (e.key === "ArrowLeft" || e.key === "[") {
+        state.timePct = Math.max(0.0, state.timePct - 1.5);
+        timeSlider.value = Math.round(state.timePct * 10);
+      } else if (e.key === " ") {
+        e.preventDefault();
+        state.playingTime = !state.playingTime;
+        updatePlayTimeBtn();
+      } else if (e.key >= "1" && e.key <= "9") {
+        state.touringZoom = false; updateTourBtn();
+        state.uTarget = parseInt(e.key, 10) - 1;
+      } else if (e.key === "r" || e.key === "R") {
+        document.getElementById("btnResetCam").click();
+      }
+    });
+
+    // =========================================================================
+    // 4. WEBGL2 VOLUMETRIC CLOUD & ANIMATED FLUX-RIBBON SHADER ENGINE
+    // =========================================================================
+    const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, premultipliedAlpha: false });
+
+    function compileShader(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        console.error(gl.getShaderInfoLog(sh));
+      }
+      return sh;
+    }
+
+    function linkProgram(vsSrc, fsSrc) {
+      const p = gl.createProgram();
+      gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vsSrc));
+      gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fsSrc));
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+        console.error(gl.getProgramInfoLog(p));
+      }
+      return p;
+    }
+
+    // Volumetric Billboard Shader (procedural GPU FBM swirling clouds, cores, rings & void shells)
+    const vsCloud = `#version 300 es
+    precision highp float;
+    layout(location = 0) in vec3 a_pos;
+    layout(location = 1) in vec4 a_color;
+    layout(location = 2) in float a_size;
+    layout(location = 3) in float a_seed;
+    layout(location = 4) in float a_kind;
+
+    uniform mat4 u_mvp;
+    uniform float u_scale;
+    uniform float u_alpha;
+    uniform float u_vh;
+    uniform float u_time;
+    uniform float u_swirl;
+
+    out vec4 v_color;
+    out float v_seed;
+    out float v_kind;
+
+    void main() {
+      vec3 p = a_pos;
+      if (u_swirl > 0.0) {
+        float ang = u_swirl * u_time * (0.35 + 0.65 * fract(a_seed * 13.7));
+        float ca = cos(ang), sa = sin(ang);
+        p.xz = mat2(ca, -sa, sa, ca) * p.xz;
+      }
+      vec4 clip = u_mvp * vec4(p * u_scale, 1.0);
+      gl_Position = clip;
+      float dist = max(clip.w, 0.08);
+      gl_PointSize = clamp(a_size * u_scale * (u_vh * 0.55) / dist, 1.4, 240.0);
+      v_color = vec4(a_color.rgb, a_color.a * u_alpha);
+      v_seed = a_seed;
+      v_kind = a_kind;
+    }`;
+
+    const fsCloud = `#version 300 es
+    precision highp float;
+    in vec4 v_color;
+    in float v_seed;
+    in float v_kind;
+    uniform float u_time;
+    out vec4 outColor;
+
+    float hash21(vec2 p) {
+      p = fract(p * vec2(123.34, 456.21));
+      p += dot(p, p + 45.32);
+      return fract(p.x * p.y);
+    }
+
+    float noise2(vec2 p) {
+      vec2 i = floor(p);
+      vec2 f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      float a = hash21(i);
+      float b = hash21(i + vec2(1.0, 0.0));
+      float c = hash21(i + vec2(0.0, 1.0));
+      float d = hash21(i + vec2(1.0, 1.0));
+      return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+    }
+
+    float fbm(vec2 p) {
+      float v = 0.0;
+      float amp = 0.55;
+      mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+      for (int i = 0; i < 3; i++) {
+        v += amp * noise2(p);
+        p = rot * p * 2.05 + vec2(1.7, 9.2);
+        amp *= 0.5;
+      }
+      return v;
+    }
+
+    void main() {
+      vec2 uv = gl_PointCoord * 2.0 - 1.0;
+      float r2 = dot(uv, uv);
+      if (r2 > 1.0) discard;
+      float r = sqrt(r2);
+
+      float alpha = 0.0;
+      vec3 col = v_color.rgb;
+
+      if (v_kind < 0.5) {
+        // Incandescent particle / star / quark core
+        float core = exp(-r2 * 7.5);
+        float halo = pow(max(0.0, 1.0 - r), 2.6) * 0.65;
+        alpha = core + halo;
+        col = mix(col, vec3(1.0, 0.98, 0.95), core * 0.72);
+      } else if (v_kind < 1.5) {
+        // Textured animated volumetric FBM field cloud
+        float ang = u_time * 0.35 * (mod(v_seed, 2.0) > 1.0 ? 1.0 : -1.0) + v_seed * 6.28;
+        mat2 m = mat2(cos(ang), -sin(ang), sin(ang), cos(ang));
+        vec2 q = m * uv * 2.4 + vec2(v_seed * 11.3, u_time * 0.18);
+        float n = fbm(q);
+        float radial = pow(max(0.0, 1.0 - r2), 1.85);
+        alpha = radial * (0.38 + 0.85 * n);
+        col *= (0.80 + 0.55 * n);
+      } else if (v_kind < 2.5) {
+        // Wavefront / interference shell ring
+        float ring = exp(-pow((r - 0.72) * 7.5, 2.0));
+        float inner = pow(max(0.0, 1.0 - r), 3.0) * 0.22;
+        alpha = ring + inner;
+      } else {
+        // Cosmic Void "Anti-Sphere" expanding cavity rim
+        float rim = smoothstep(0.32, 0.76, r) * pow(max(0.0, 1.0 - r), 1.35) * 2.1;
+        alpha = rim;
+      }
+
+      outColor = vec4(col * alpha * v_color.a, alpha * v_color.a);
+    }`;
+
+    // Animated 3D Flux-Tube / Holonomy-Ribbon / Wireframe Line Shader
+    const vsLine = `#version 300 es
+    precision highp float;
+    layout(location = 0) in vec3 a_pos;
+    layout(location = 1) in vec4 a_color;
+    layout(location = 2) in float a_phase;
+
+    uniform mat4 u_mvp;
+    uniform float u_scale;
+    uniform float u_alpha;
+
+    out vec4 v_color;
+    out float v_phase;
+
+    void main() {
+      gl_Position = u_mvp * vec4(a_pos * u_scale, 1.0);
+      v_color = vec4(a_color.rgb, a_color.a * u_alpha);
+      v_phase = a_phase;
+    }`;
+
+    const fsLine = `#version 300 es
+    precision highp float;
+    in vec4 v_color;
+    in float v_phase;
+    uniform float u_time;
+    uniform float u_pulse;
+    out vec4 outColor;
+
+    void main() {
+      float wave = 1.0;
+      if (u_pulse > 0.0) {
+        wave = 0.45 + 0.75 * pow(0.5 + 0.5 * sin(v_phase * 14.0 - u_time * u_pulse), 2.0);
+      }
+      float a = v_color.a * wave;
+      outColor = vec4(v_color.rgb * a, a);
+    }`;
+
+    const progCloud = linkProgram(vsCloud, fsCloud);
+    const progLine = linkProgram(vsLine, fsLine);
+
+    const locCloud = {
+      mvp: gl.getUniformLocation(progCloud, "u_mvp"),
+      scale: gl.getUniformLocation(progCloud, "u_scale"),
+      alpha: gl.getUniformLocation(progCloud, "u_alpha"),
+      vh: gl.getUniformLocation(progCloud, "u_vh"),
+      time: gl.getUniformLocation(progCloud, "u_time"),
+      swirl: gl.getUniformLocation(progCloud, "u_swirl")
+    };
+    const locLine = {
+      mvp: gl.getUniformLocation(progLine, "u_mvp"),
+      scale: gl.getUniformLocation(progLine, "u_scale"),
+      alpha: gl.getUniformLocation(progLine, "u_alpha"),
+      time: gl.getUniformLocation(progLine, "u_time"),
+      pulse: gl.getUniformLocation(progLine, "u_pulse")
+    };
+
+    // Deterministic PRNG so structures are reproducible
+    let rngState = 137035999;
+    function rand() {
+      rngState = (rngState * 1664525 + 1013904223) >>> 0;
+      return rngState / 4294967296.0;
+    }
+    function randGauss() {
+      const u1 = Math.max(1e-7, rand());
+      const u2 = rand();
+      return Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(6.2831853 * u2);
+    }
+
+    function createCloudBuffer(pts, dynamic = false) {
+      // stride = 10 floats: x,y,z, r,g,b,a, size, seed, kind
+      const data = new Float32Array(pts);
+      const vao = gl.createVertexArray();
+      const vbo = gl.createBuffer();
+      gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, data, dynamic ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+      const stride = 10 * 4;
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0);
+      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, stride, 12);
+      gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.FLOAT, false, stride, 28);
+      gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, stride, 32);
+      gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 1, gl.FLOAT, false, stride, 36);
+      gl.bindVertexArray(null);
+      return { vao, vbo, count: data.length / 10, data };
+    }
+
+    function createLineBuffer(verts, dynamic = false) {
+      // stride = 8 floats: x,y,z, r,g,b,a, phase
+      const data = new Float32Array(verts);
+      const vao = gl.createVertexArray();
+      const vbo = gl.createBuffer();
+      gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, data, dynamic ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+      const stride = 8 * 4;
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0);
+      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, stride, 12);
+      gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.FLOAT, false, stride, 28);
+      gl.bindVertexArray(null);
+      return { vao, vbo, count: data.length / 8, data };
+    }
+
+    function pushPoint(arr, x, y, z, r, g, b, a, size, seed, kind) {
+      arr.push(x, y, z, r, g, b, a, size, seed, kind);
+    }
+    function pushSeg(arr, x1, y1, z1, x2, y2, z2, r, g, b, a, p1, p2) {
+      arr.push(x1, y1, z1, r, g, b, a, p1, x2, y2, z2, r, g, b, a, p2);
+    }
+    function addSphereWireframe(arr, radius, latN, lonN, r, g, b, a) {
+      const segs = 48;
+      for (let i = 1; i < latN; i++) {
+        const th = (Math.PI * i) / latN;
+        const y = radius * Math.cos(th);
+        const rr = radius * Math.sin(th);
+        for (let s = 0; s < segs; s++) {
+          const p1 = (6.2831853 * s) / segs, p2 = (6.2831853 * (s + 1)) / segs;
+          pushSeg(arr, rr * Math.cos(p1), y, rr * Math.sin(p1), rr * Math.cos(p2), y, rr * Math.sin(p2), r, g, b, a, s / segs, (s + 1) / segs);
+        }
+      }
+      for (let j = 0; j < lonN; j++) {
+        const phi = (Math.PI * j) / lonN;
+        for (let s = 0; s < segs; s++) {
+          const t1 = (6.2831853 * s) / segs, t2 = (6.2831853 * (s + 1)) / segs;
+          pushSeg(
+            arr,
+            radius * Math.sin(t1) * Math.cos(phi), radius * Math.cos(t1), radius * Math.sin(t1) * Math.sin(phi),
+            radius * Math.sin(t2) * Math.cos(phi), radius * Math.cos(t2), radius * Math.sin(t2) * Math.sin(phi),
+            r, g, b, a, s / segs, (s + 1) / segs
+          );
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. BUILD PROCEDURAL 3D GEOMETRY FOR ALL 9 CUFD SCALES
+    // =========================================================================
+    const layers = [];
+
+    // --- LAYER 0: UV PLANCK CORE & 8 CHIRAL OCTANTS ---
+    {
+      const pts = [], lns = [];
+      pushPoint(pts, 0, 0, 0, 1.0, 0.94, 0.68, 0.95, 1.35, 0.1, 0);
+      pushPoint(pts, 0, 0, 0, 0.65, 0.45, 1.0, 0.55, 2.5, 0.4, 2);
+      const octColors = [
+        [1.0, 0.45, 0.65], [0.35, 0.85, 1.0], [0.95, 0.78, 0.30], [0.55, 0.95, 0.65],
+        [0.75, 0.50, 1.0], [1.0, 0.58, 0.30], [0.30, 0.95, 0.88], [0.90, 0.45, 0.95]
+      ];
+      let oi = 0;
+      for (let sx = -1; sx <= 1; sx += 2) {
+        for (let sy = -1; sy <= 1; sy += 2) {
+          for (let sz = -1; sz <= 1; sz += 2) {
+            const c = octColors[oi++];
+            for (let k = 0; k < 42; k++) {
+              const rx = sx * (0.45 + 0.65 * rand()) + 0.18 * randGauss();
+              const ry = sy * (0.45 + 0.65 * rand()) + 0.18 * randGauss();
+              const rz = sz * (0.45 + 0.65 * rand()) + 0.18 * randGauss();
+              pushPoint(pts, rx, ry, rz, c[0], c[1], c[2], 0.24, 0.75 + 0.55 * rand(), rand() * 10, 1);
+            }
+          }
+        }
+      }
+      addSphereWireframe(lns, 0.82, 6, 6, 1.0, 0.86, 0.45, 0.55);
+      addSphereWireframe(lns, 1.65, 4, 4, 0.52, 0.78, 1.0, 0.24);
+      // Octant axes
+      pushSeg(lns, -2.1, 0, 0, 2.1, 0, 0, 0.7, 0.85, 1.0, 0.45, 0, 1);
+      pushSeg(lns, 0, -2.1, 0, 0, 2.1, 0, 0.7, 0.85, 1.0, 0.45, 0, 1);
+      pushSeg(lns, 0, 0, -2.1, 0, 0, 2.1, 0.7, 0.85, 1.0, 0.45, 0, 1);
+      layers.push({ cloud: createCloudBuffer(pts), line: createLineBuffer(lns), swirl: 0.45, pulse: 3.5 });
+    }
+
+    // --- LAYER 1: GLUON COLOR SEA & HIGGS CONDENSATE ---
+    {
+      const pts = [], lns = [];
+      const rgb = [[1.0, 0.24, 0.36], [0.20, 0.95, 0.52], [0.26, 0.62, 1.0]];
+      for (let i = 0; i < 650; i++) {
+        const c = rgb[i % 3];
+        const th = rand() * 6.2831853, ph = Math.acos(2 * rand() - 1);
+        const rad = 0.35 + 1.85 * Math.pow(rand(), 0.65);
+        const x = rad * Math.sin(ph) * Math.cos(th);
+        const y = rad * Math.cos(ph) * 0.78;
+        const z = rad * Math.sin(ph) * Math.sin(th);
+        pushPoint(pts, x, y, z, c[0], c[1], c[2], 0.22, 0.72 + 0.7 * rand(), rand() * 20, 1);
+      }
+      // Golden Higgs chiral mist + virtual quark sparks
+      for (let i = 0; i < 180; i++) {
+        const th = rand() * 6.2831853, rad = 0.25 + 1.9 * rand();
+        pushPoint(pts, rad * Math.cos(th), 0.8 * randGauss(), rad * Math.sin(th), 1.0, 0.82, 0.34, 0.18, 0.55 + 0.4 * rand(), rand() * 10, i % 3 === 0 ? 0 : 1);
+      }
+      // Toroidal gluon self-coupling vortex loops
+      for (let loop = 0; loop < 9; loop++) {
+        const c = rgb[loop % 3];
+        const tilt = (loop / 9.0) * Math.PI;
+        const R = 0.95 + 0.45 * (loop % 3);
+        const segs = 56;
+        for (let s = 0; s < segs; s++) {
+          const a1 = (6.2831853 * s) / segs, a2 = (6.2831853 * (s + 1)) / segs;
+          const x1 = (R + 0.22 * Math.cos(3 * a1)) * Math.cos(a1);
+          const y1 = 0.22 * Math.sin(3 * a1) * Math.cos(tilt) + R * 0.35 * Math.sin(a1) * Math.sin(tilt);
+          const z1 = (R + 0.22 * Math.cos(3 * a1)) * Math.sin(a1);
+          const x2 = (R + 0.22 * Math.cos(3 * a2)) * Math.cos(a2);
+          const y2 = 0.22 * Math.sin(3 * a2) * Math.cos(tilt) + R * 0.35 * Math.sin(a2) * Math.sin(tilt);
+          const z2 = (R + 0.22 * Math.cos(3 * a2)) * Math.sin(a2);
+          pushSeg(lns, x1, y1, z1, x2, y2, z2, c[0], c[1], c[2], 0.50, s / segs, (s + 1) / segs);
+        }
+      }
+      layers.push({ cloud: createCloudBuffer(pts), line: createLineBuffer(lns), swirl: 0.75, pulse: 5.0 });
+    }
+
+    // --- LAYER 2: PROTON CHIRAL DIRAC CAVITY & DYNAMIC Y-JUNCTION FLUX TUBES ---
+    let protonDynCloud = null, protonDynLine = null, protonStaticLineCount = 0;
+    {
+      const pts = [], lns = [];
+      // First 33 points reserved for dynamic 3 valence quarks + flux-tube gluon clouds
+      for (let i = 0; i < 33; i++) pushPoint(pts, 0, 0, 0, 1, 1, 1, 0.9, 0.5, i * 0.7, 0);
+      // Rose-gold pion Yukawa cloud + interior chiral sea
+      for (let i = 0; i < 420; i++) {
+        const th = rand() * 6.2831853, ph = Math.acos(2 * rand() - 1);
+        const outer = i > 240;
+        const rad = outer ? (1.35 + 0.65 * rand()) : (0.25 + 1.05 * Math.pow(rand(), 0.6));
+        const x = rad * Math.sin(ph) * Math.cos(th);
+        const y = rad * Math.cos(ph);
+        const z = rad * Math.sin(ph) * Math.sin(th);
+        if (outer) {
+          pushPoint(pts, x, y, z, 1.0, 0.55, 0.72, 0.16, 0.85 + 0.45 * rand(), rand() * 10, 1);
+        } else {
+          const qc = i % 3 === 0 ? [1.0, 0.32, 0.42] : (i % 3 === 1 ? [0.25, 0.95, 0.58] : [0.32, 0.68, 1.0]);
+          pushPoint(pts, x, y, z, qc[0], qc[1], qc[2], 0.18, 0.65 + 0.4 * rand(), rand() * 10, 1);
+        }
+      }
+      // Static Dirac chiral reflection horizon sphere (j_0(x_0) = j_1(x_0))
+      addSphereWireframe(lns, 1.38, 7, 8, 0.48, 0.86, 1.0, 0.30);
+      protonStaticLineCount = lns.length / 8;
+      // Reserve 3 * 16 = 48 segments (96 vertices) for dynamic Y-junction flux tubes
+      for (let s = 0; s < 48; s++) pushSeg(lns, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0.9, 0, 1);
+
+      protonDynCloud = createCloudBuffer(pts, true);
+      protonDynLine = createLineBuffer(lns, true);
+      layers.push({ cloud: protonDynCloud, line: protonDynLine, swirl: 0.22, pulse: 6.0, isProton: true });
+    }
+
+    // --- LAYER 3: POLYHEDRAL ALPHA-CLUSTER NUCLEUS (16O TETRAHEDRON + PION BRIDGES) ---
+    {
+      const pts = [], lns = [];
+      const tet = [
+        [0.85, 0.85, 0.85], [0.85, -0.85, -0.85],
+        [-0.85, 0.85, -0.85], [-0.85, -0.85, 0.85]
+      ];
+      const subOff = [
+        [0.24, 0.24, 0.24], [0.24, -0.24, -0.24],
+        [-0.24, 0.24, -0.24], [-0.24, -0.24, 0.24]
+      ];
+      const nucPositions = [];
+      tet.forEach((c) => {
+        // Alpha cluster misty halo
+        for (let k = 0; k < 32; k++) {
+          pushPoint(pts, c[0] + 0.28 * randGauss(), c[1] + 0.28 * randGauss(), c[2] + 0.28 * randGauss(), 0.95, 0.72, 0.35, 0.20, 0.75, rand() * 10, 1);
+        }
+        subOff.forEach((o, j) => {
+          const nx = c[0] + o[0], ny = c[1] + o[1], nz = c[2] + o[2];
+          nucPositions.push([nx, ny, nz]);
+          const isProton = j < 2;
+          const col = isProton ? [1.0, 0.36, 0.42] : [0.35, 0.75, 1.0];
+          pushPoint(pts, nx, ny, nz, col[0], col[1], col[2], 0.95, 0.48, j + rand(), 0);
+          pushPoint(pts, nx, ny, nz, col[0], col[1], col[2], 0.35, 0.72, j + 2.0, 2);
+        });
+      });
+      // Inter-alpha & intra-alpha pion-exchange bridges
+      for (let i = 0; i < tet.length; i++) {
+        for (let j = i + 1; j < tet.length; j++) {
+          const segs = 18;
+          for (let s = 0; s < segs; s++) {
+            const t1 = s / segs, t2 = (s + 1) / segs;
+            pushSeg(
+              lns,
+              tet[i][0] * (1 - t1) + tet[j][0] * t1, tet[i][1] * (1 - t1) + tet[j][1] * t1, tet[i][2] * (1 - t1) + tet[j][2] * t1,
+              tet[i][0] * (1 - t2) + tet[j][0] * t2, tet[i][1] * (1 - t2) + tet[j][1] * t2, tet[i][2] * (1 - t2) + tet[j][2] * t2,
+              1.0, 0.78, 0.38, 0.65, t1, t2
+            );
+          }
+        }
+      }
+      for (let i = 0; i < nucPositions.length; i++) {
+        for (let j = i + 1; j < nucPositions.length; j++) {
+          const dx = nucPositions[i][0] - nucPositions[j][0];
+          const dy = nucPositions[i][1] - nucPositions[j][1];
+          const dz = nucPositions[i][2] - nucPositions[j][2];
+          const d = Math.hypot(dx, dy, dz);
+          if (d < 0.82) {
+            pushSeg(lns, nucPositions[i][0], nucPositions[i][1], nucPositions[i][2], nucPositions[j][0], nucPositions[j][1], nucPositions[j][2], 0.55, 0.95, 0.78, 0.45, 0, 1);
+          }
+        }
+      }
+      layers.push({ cloud: createCloudBuffer(pts), line: createLineBuffer(lns), swirl: 0.18, pulse: 4.5 });
+    }
+
+    // --- LAYER 4: QUANTUM ATOM & 3D PHASE-COLORED ORBITALS (1s, 2p, 3d) ---
+    {
+      const pts = [], lns = [];
+      // Pinpoint glowing nucleus jewel
+      pushPoint(pts, 0, 0, 0, 1.0, 0.85, 0.50, 1.0, 0.32, 0.2, 0);
+      // 3D volumetric 2p_z (polar lobes) + 3d_{x^2-y^2} / 2p_{x,y} equatorial phase torus
+      let count = 0;
+      while (count < 1450) {
+        const x = (rand() * 2 - 1) * 2.3;
+        const y = (rand() * 2 - 1) * 2.3;
+        const z = (rand() * 2 - 1) * 2.3;
+        const r = Math.hypot(x, y, z);
+        if (r < 0.08 || r > 2.3) continue;
+        const cosT = y / r;
+        const sinT = Math.hypot(x, z) / r;
+        // Superposition of 2p_0 polar lobes + 2p_+-1 / 3d equatorial phase ring
+        const pPolar = (r * r) * Math.exp(-r * 1.65) * (cosT * cosT);
+        const pEquat = Math.pow(r, 2.4) * Math.exp(-r * 1.45) * Math.pow(sinT, 2.0);
+        const prob = 1.35 * pPolar + 1.15 * pEquat;
+        if (rand() * 0.42 < prob) {
+          const phi = Math.atan2(z, x);
+          const cPhase = 0.5 + 0.5 * Math.cos(phi * 2.0);
+          const col = pPolar > pEquat
+            ? [0.28 + 0.25 * cPhase, 0.78, 1.0]
+            : [0.68 + 0.32 * cPhase, 0.38 + 0.30 * (1 - cPhase), 1.0];
+          pushPoint(pts, x, y, z, col[0], col[1], col[2], 0.22, 0.58 + 0.45 * rand(), rand() * 15, 1);
+          count++;
+        }
+      }
+      // Bohr / de Broglie standing-wave phase rings
+      for (let ring = 0; ring < 3; ring++) {
+        const rad = 0.85 + ring * 0.55;
+        const segs = 72;
+        for (let s = 0; s < segs; s++) {
+          const a1 = (6.2831853 * s) / segs, a2 = (6.2831853 * (s + 1)) / segs;
+          const w1 = 0.06 * Math.sin((ring + 3) * a1), w2 = 0.06 * Math.sin((ring + 3) * a2);
+          pushSeg(
+            lns,
+            (rad + w1) * Math.cos(a1), 0.14 * Math.sin(2 * a1 + ring), (rad + w1) * Math.sin(a1),
+            (rad + w2) * Math.cos(a2), 0.14 * Math.sin(2 * a2 + ring), (rad + w2) * Math.sin(a2),
+            0.42, 0.88, 1.0, 0.35, s / segs, (s + 1) / segs
+          );
+        }
+      }
+      layers.push({ cloud: createCloudBuffer(pts), line: createLineBuffer(lns), swirl: 0.38, pulse: 3.2 });
+    }
+
+    // --- LAYER 5: WIGNER CRYSTAL LATTICE & OVERLAPPING MACROSCOPIC ψ ENVELOPES ---
+    {
+      const pts = [], lns = [];
+      // 3x3x3 fcc-style cage around two macroscopic interacting spheres
+      for (let ix = -1; ix <= 1; ix++) {
+        for (let iy = -1; iy <= 1; iy++) {
+          for (let iz = -1; iz <= 1; iz++) {
+            const x = ix * 1.15, y = iy * 1.15, z = iz * 1.15;
+            pushPoint(pts, x, y, z, 0.55, 0.82, 1.0, 0.45, 0.22, ix + iy + iz, 0);
+            if (ix < 1) pushSeg(lns, x, y, z, (ix + 1) * 1.15, y, z, 0.35, 0.58, 0.85, 0.22, 0, 1);
+            if (iy < 1) pushSeg(lns, x, y, z, x, (iy + 1) * 1.15, z, 0.35, 0.58, 0.85, 0.22, 0, 1);
+            if (iz < 1) pushSeg(lns, x, y, z, x, y, (iz + 1) * 1.15, 0.35, 0.58, 0.85, 0.22, 0, 1);
+          }
+        }
+      }
+      // Two macroscopic masses A and B with overlapping 2∇ψ_A·∇ψ_B cyan-emerald bridge
+      const bodyA = [-0.72, 0.0, 0.0], bodyB = [0.72, 0.0, 0.0];
+      [bodyA, bodyB].forEach((b, idx) => {
+        pushPoint(pts, b[0], b[1], b[2], 0.35, 0.95, 0.82, 0.95, 0.62, idx, 0);
+        pushPoint(pts, b[0], b[1], b[2], 0.25, 0.85, 1.0, 0.42, 1.65, idx + 1, 2);
+      });
+      for (let i = 0; i < 260; i++) {
+        const t = rand();
+        const x = -0.85 + 1.70 * t + 0.22 * randGauss();
+        const mid = Math.exp(-x * x * 3.5);
+        const y = (0.38 - 0.16 * mid) * randGauss();
+        const z = (0.38 - 0.16 * mid) * randGauss();
+        pushPoint(pts, x, y, z, 0.22, 0.95, 0.78 + 0.2 * mid, 0.16 + 0.22 * mid, 0.65 + 0.4 * mid, rand() * 10, 1);
+      }
+      layers.push({ cloud: createCloudBuffer(pts), line: createLineBuffer(lns), swirl: 0.12, pulse: 2.8 });
+    }
+
+    // --- LAYER 6: SOLAR SYSTEM & EXPONENTIAL REFRACTIVE METRIC FUNNEL ---
+    let solarDynCloud = null;
+    const planetRadii = [0.42, 0.62, 0.86, 1.12, 1.52, 1.92, 2.28, 2.60];
+    const planetSpeeds = [2.6, 1.9, 1.45, 1.1, 0.62, 0.42, 0.28, 0.20];
+    const planetColors = [
+      [0.78, 0.75, 0.72], [0.95, 0.82, 0.55], [0.28, 0.68, 1.0], [0.95, 0.45, 0.32],
+      [0.92, 0.72, 0.52], [0.95, 0.86, 0.58], [0.48, 0.88, 0.92], [0.32, 0.55, 1.0]
+    ];
+    {
+      const pts = [], lns = [];
+      // Reserve 8 planet cores + 8 planet ψ halos = 16 dynamic points at start
+      for (let i = 0; i < 16; i++) pushPoint(pts, 0, 0, 0, 1, 1, 1, 1, 0.3, i, 0);
+      // Blazing Sun + Solar Corona + Speed-c wavefront shells
+      pushPoint(pts, 0, 0, 0, 1.0, 0.92, 0.45, 1.0, 0.78, 0.1, 0);
+      pushPoint(pts, 0, 0, 0, 1.0, 0.68, 0.22, 0.55, 1.55, 0.5, 1);
+      pushPoint(pts, 0, 0, 0, 1.0, 0.82, 0.35, 0.30, 2.60, 0.9, 2);
+      // Curved 3D exponential-metric n_opt = exp(2ψ) gravity funnel grid below ecliptic
+      const gN = 18, gSpan = 2.65;
+      for (let i = -gN; i <= gN; i += 2) {
+        const coord = (i / gN) * gSpan;
+        for (let s = -gN; s < gN; s++) {
+          const c1 = (s / gN) * gSpan, c2 = ((s + 1) / gN) * gSpan;
+          const r1 = Math.hypot(coord, c1), r2 = Math.hypot(coord, c2);
+          const y1 = -0.14 - 0.62 / (r1 + 0.38), y2 = -0.14 - 0.62 / (r2 + 0.38);
+          pushSeg(lns, coord, y1, c1, coord, y2, c2, 0.26, 0.65, 0.95, 0.22, (s + gN) / (2 * gN), (s + 1 + gN) / (2 * gN));
+          pushSeg(lns, c1, y1, coord, c2, y2, coord, 0.26, 0.65, 0.95, 0.22, (s + gN) / (2 * gN), (s + 1 + gN) / (2 * gN));
+        }
+      }
+      // Planetary orbital paths
+      planetRadii.forEach((pr, idx) => {
+        const c = planetColors[idx];
+        const segs = 80;
+        for (let s = 0; s < segs; s++) {
+          const a1 = (6.2831853 * s) / segs, a2 = (6.2831853 * (s + 1)) / segs;
+          pushSeg(lns, pr * Math.cos(a1), 0, pr * Math.sin(a1), pr * Math.cos(a2), 0, pr * Math.sin(a2), c[0], c[1], c[2], 0.35, s / segs, (s + 1) / segs);
+        }
+      });
+      solarDynCloud = createCloudBuffer(pts, true);
+      layers.push({ cloud: solarDynCloud, line: createLineBuffer(lns), swirl: 0.0, pulse: 2.2, isSolar: true });
+    }
+
+    // --- LAYER 7: MILKY WAY & LOCAL GROUP IN BOSE-EINSTEIN OVERLAP HALO ---
+    {
+      const pts = [], lns = [];
+      // Warm galactic core
+      pushPoint(pts, 0, 0, 0, 1.0, 0.92, 0.72, 0.95, 0.85, 0.1, 0);
+      // 4-arm grand-design spiral disk
+      for (let i = 0; i < 1650; i++) {
+        const arm = i % 4;
+        const r = 0.12 + 2.15 * Math.pow(rand(), 0.72);
+        const theta = arm * 1.5708 + r * 2.45 + randGauss() * (0.18 + 0.08 * r);
+        const x = r * Math.cos(theta);
+        const z = r * Math.sin(theta);
+        const y = randGauss() * 0.07 * Math.exp(-r * 0.45);
+        const isHII = i % 9 === 0 && r > 0.45;
+        const col = isHII
+          ? [1.0, 0.42, 0.68]
+          : (r < 0.55 ? [1.0, 0.86, 0.62] : [0.52 + 0.25 * rand(), 0.78, 1.0]);
+        pushPoint(pts, x, y, z, col[0], col[1], col[2], isHII ? 0.32 : 0.68, isHII ? 0.45 : (0.12 + 0.14 * rand()), rand() * 20, isHII ? 1 : 0);
+      }
+      // Cyan-emerald Bose-Einstein ν(y) = 1/(1 - e^{-√y}) phase-space envelope (Zero Dark Matter!)
+      for (let i = 0; i < 360; i++) {
+        const th = rand() * 6.2831853, ph = Math.acos(2 * rand() - 1);
+        const rad = 0.85 + 1.85 * rand();
+        pushPoint(pts, rad * Math.sin(ph) * Math.cos(th), rad * Math.cos(ph) * 0.62, rad * Math.sin(ph) * Math.sin(th), 0.18, 0.88, 0.82, 0.11, 1.15 + 0.6 * rand(), rand() * 10, 1);
+      }
+      // Companion Andromeda (M31) + Local Group Bose-Einstein filament bridge
+      const m31 = [2.45, 0.68, -1.55];
+      pushPoint(pts, m31[0], m31[1], m31[2], 1.0, 0.90, 0.68, 0.90, 0.45, 3.1, 0);
+      for (let i = 0; i < 240; i++) {
+        const r = 0.08 + 0.68 * Math.pow(rand(), 0.7);
+        const th = (i % 2) * Math.PI + r * 3.8 + 0.22 * randGauss();
+        const lx = r * Math.cos(th), lz = r * Math.sin(th);
+        pushPoint(pts, m31[0] + lx, m31[1] + 0.38 * lz, m31[2] + 0.92 * lz, 0.68, 0.84, 1.0, 0.55, 0.12, i, 0);
+      }
+      for (let s = 0; s < 28; s++) {
+        const t1 = s / 28, t2 = (s + 1) / 28;
+        pushSeg(lns, m31[0] * t1, m31[1] * t1, m31[2] * t1, m31[0] * t2, m31[1] * t2, m31[2] * t2, 0.25, 0.92, 0.85, 0.35, t1, t2);
+      }
+      layers.push({ cloud: createCloudBuffer(pts), line: createLineBuffer(lns), swirl: 0.14, pulse: 2.0 });
+    }
+
+    // --- LAYER 8: CLOSED S³ UNIVERSE SPHERE, 3D COSMIC CORDS & VOID ANTI-SPHERES ---
+    let cosmicWebCloud = null, cosmicWebLine = null, cosmicShellLine = null, cosmicFireballCloud = null;
+    {
+      const webPts = [], webLns = [], shellLns = [], firePts = [];
+      const R_S3 = 2.45;
+
+      // 44 Supercluster nodes inside the 3D S³ ball
+      const nodes = [[0.0, 0.0, 0.0]]; // Local Group at center so zoom-out lands right on a cosmic cord!
+      while (nodes.length < 44) {
+        const x = (rand() * 2 - 1) * R_S3 * 0.88;
+        const y = (rand() * 2 - 1) * R_S3 * 0.88;
+        const z = (rand() * 2 - 1) * R_S3 * 0.88;
+        const d0 = Math.hypot(x, y, z);
+        if (d0 > R_S3 * 0.88 || d0 < 0.42) continue;
+        let ok = true;
+        for (const n of nodes) {
+          if (Math.hypot(x - n[0], y - n[1], z - n[2]) < 0.52) { ok = false; break; }
+        }
+        if (ok) nodes.push([x, y, z]);
+      }
+
+      // Connect nearby supercluster nodes with glowing cosmic cords + helical 2π S¹ holonomy ribbons
+      nodes.forEach((n, idx) => {
+        pushPoint(webPts, n[0], n[1], n[2], 0.85, 0.95, 1.0, 0.92, idx === 0 ? 0.42 : 0.30, idx, 0);
+        pushPoint(webPts, n[0], n[1], n[2], 0.25, 0.88, 0.95, 0.28, 0.85, idx + 0.5, 1);
+      });
+
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2];
+          const dist = Math.hypot(dx, dy, dz);
+          if (dist < 1.18) {
+            // Orthogonal basis for 2π S¹ helical ribbon around filament
+            const ux = dx / dist, uy = dy / dist, uz = dz / dist;
+            let px = -uz, py = 0.0, pz = ux;
+            if (Math.hypot(px, py, pz) < 0.1) { px = 1.0; py = 0.0; pz = 0.0; }
+            const pl = Math.hypot(px, py, pz); px /= pl; py /= pl; pz /= pl;
+            const qx = uy * pz - uz * py, qy = uz * px - ux * pz, qz = ux * py - uy * px;
+
+            const segs = 16;
+            for (let s = 0; s < segs; s++) {
+              const t1 = s / segs, t2 = (s + 1) / segs;
+              const bow1 = 0.06 * Math.sin(Math.PI * t1), bow2 = 0.06 * Math.sin(Math.PI * t2);
+              const cx1 = a[0] + dx * t1 + px * bow1, cy1 = a[1] + dy * t1 + py * bow1, cz1 = a[2] + dz * t1 + pz * bow1;
+              const cx2 = a[0] + dx * t2 + px * bow2, cy2 = a[1] + dy * t2 + py * bow2, cz2 = a[2] + dz * t2 + pz * bow2;
+              // Core baryon cord
+              pushSeg(webLns, cx1, cy1, cz1, cx2, cy2, cz2, 0.42, 0.86, 1.0, 0.62, t1, t2);
+              // Helical 2π S¹ holonomy thread
+              const h1 = 6.2831853 * 2.0 * t1 + i, h2 = 6.2831853 * 2.0 * t2 + i;
+              const hr = 0.045;
+              pushSeg(
+                webLns,
+                cx1 + hr * (px * Math.cos(h1) + qx * Math.sin(h1)),
+                cy1 + hr * (py * Math.cos(h1) + qy * Math.sin(h1)),
+                cz1 + hr * (pz * Math.cos(h1) + qz * Math.sin(h1)),
+                cx2 + hr * (px * Math.cos(h2) + qx * Math.sin(h2)),
+                cy2 + hr * (py * Math.cos(h2) + qy * Math.sin(h2)),
+                cz2 + hr * (pz * Math.cos(h2) + qz * Math.sin(h2)),
+                0.22, 0.96, 0.76, 0.42, t1, t2
+              );
+              if (s % 2 === 1) {
+                pushPoint(webPts, cx1, cy1, cz1, 0.30, 0.80, 1.0, 0.16, 0.46, i + t1, 1);
+              }
+            }
+          }
+        }
+      }
+
+      // 18 Expanding Cosmic Void "Anti-Spheres" in the underdense pockets between cords
+      for (let v = 0; v < 18; v++) {
+        const th = rand() * 6.2831853, ph = Math.acos(2 * rand() - 1);
+        const rad = 0.65 + 1.35 * rand();
+        pushPoint(webPts, rad * Math.sin(ph) * Math.cos(th), rad * Math.cos(ph), rad * Math.sin(ph) * Math.sin(th), 0.96, 0.56, 0.28, 0.22, 1.05 + 0.45 * rand(), v * 1.3, 3);
+      }
+
+      // Closed S³ Hypersphere boundary meridians + L_H causal horizon shell
+      addSphereWireframe(shellLns, R_S3, 8, 10, 0.52, 0.72, 1.0, 0.32);
+      addSphereWireframe(shellLns, R_S3 * 0.92, 5, 5, 1.0, 0.76, 0.38, 0.16);
+
+      // Early-universe CMB / QGP / Bounce plasma cloud for early Cosmic Time
+      for (let i = 0; i < 320; i++) {
+        const th = rand() * 6.2831853, ph = Math.acos(2 * rand() - 1);
+        const rad = R_S3 * Math.pow(rand(), 0.45);
+        pushPoint(firePts, rad * Math.sin(ph) * Math.cos(th), rad * Math.cos(ph), rad * Math.sin(ph) * Math.sin(th), 1.0, 0.68 + 0.25 * rand(), 0.28, 0.26, 0.95 + 0.5 * rand(), rand() * 12, 1);
+      }
+
+      cosmicWebCloud = createCloudBuffer(webPts);
+      cosmicWebLine = createLineBuffer(webLns);
+      cosmicShellLine = createLineBuffer(shellLns);
+      cosmicFireballCloud = createCloudBuffer(firePts);
+      layers.push({ cloud: cosmicWebCloud, line: cosmicWebLine, shell: cosmicShellLine, fire: cosmicFireballCloud, swirl: 0.03, pulse: 1.6, isCosmic: true });
+    }
+
+    // =========================================================================
+    // 6. DYNAMIC PER-FRAME PHYSICS UPDATES (PROTON Y-FLUX & SOLAR ORBITS)
+    // =========================================================================
+    function updateDynamicProton(tSec, isDeconfinedQGP) {
+      const cData = protonDynCloud.data;
+      const lData = protonDynLine.data;
+      const qColors = [[1.0, 0.28, 0.38], [0.22, 0.96, 0.55], [0.28, 0.68, 1.0]];
+      const spread = isDeconfinedQGP ? 1.85 : 0.78;
+      const qPos = [];
+      for (let q = 0; q < 3; q++) {
+        const base = q * 2.094395 + tSec * 1.45;
+        const wob = 0.28 * Math.sin(tSec * 2.3 + q * 1.7);
+        const x = spread * Math.cos(base) * Math.cos(wob);
+        const y = spread * Math.sin(wob + 0.45 * Math.cos(tSec * 1.7 + q));
+        const z = spread * Math.sin(base) * Math.cos(wob);
+        qPos.push([x, y, z]);
+        const o = q * 10;
+        cData[o] = x; cData[o + 1] = y; cData[o + 2] = z;
+        cData[o + 3] = qColors[q][0]; cData[o + 4] = qColors[q][1]; cData[o + 5] = qColors[q][2];
+        cData[o + 6] = 1.0; cData[o + 7] = 0.62; cData[o + 8] = q; cData[o + 9] = 0.0;
+      }
+      // Y-junction center (centroid)
+      const jx = (qPos[0][0] + qPos[1][0] + qPos[2][0]) / 3.0 + 0.06 * Math.sin(tSec * 3.1);
+      const jy = (qPos[0][1] + qPos[1][1] + qPos[2][1]) / 3.0 + 0.06 * Math.cos(tSec * 2.7);
+      const jz = (qPos[0][2] + qPos[1][2] + qPos[2][2]) / 3.0;
+
+      // 30 gluon mist points along the 3 Y-strings
+      let pIdx = 3;
+      for (let q = 0; q < 3; q++) {
+        for (let k = 0; k < 10; k++) {
+          const f = (k + 0.5) / 10.0;
+          const o = (pIdx++) * 10;
+          cData[o] = jx + (qPos[q][0] - jx) * f;
+          cData[o + 1] = jy + (qPos[q][1] - jy) * f;
+          cData[o + 2] = jz + (qPos[q][2] - jz) * f;
+          cData[o + 3] = 0.92; cData[o + 4] = 0.96; cData[o + 5] = 1.0;
+          cData[o + 6] = isDeconfinedQGP ? 0.08 : 0.42;
+          cData[o + 7] = 0.34; cData[o + 8] = k * 0.3; cData[o + 9] = 1.0;
+        }
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, protonDynCloud.vbo);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, cData.subarray(0, 330));
+
+      // Update dynamic 48 line segments of Y-junction flux tubes
+      let vCursor = protonStaticLineCount * 8;
+      for (let q = 0; q < 3; q++) {
+        const col = qColors[q];
+        for (let s = 0; s < 16; s++) {
+          const t1 = s / 16.0, t2 = (s + 1) / 16.0;
+          const vib1 = 0.045 * Math.sin(Math.PI * t1) * Math.sin(tSec * 7.0 + s + q);
+          const vib2 = 0.045 * Math.sin(Math.PI * t2) * Math.sin(tSec * 7.0 + s + 1 + q);
+          lData[vCursor++] = jx + (qPos[q][0] - jx) * t1;
+          lData[vCursor++] = jy + (qPos[q][1] - jy) * t1 + vib1;
+          lData[vCursor++] = jz + (qPos[q][2] - jz) * t1;
+          lData[vCursor++] = col[0]; lData[vCursor++] = col[1]; lData[vCursor++] = col[2];
+          lData[vCursor++] = isDeconfinedQGP ? 0.12 : 0.88; lData[vCursor++] = t1;
+
+          lData[vCursor++] = jx + (qPos[q][0] - jx) * t2;
+          lData[vCursor++] = jy + (qPos[q][1] - jy) * t2 + vib2;
+          lData[vCursor++] = jz + (qPos[q][2] - jz) * t2;
+          lData[vCursor++] = col[0]; lData[vCursor++] = col[1]; lData[vCursor++] = col[2];
+          lData[vCursor++] = isDeconfinedQGP ? 0.12 : 0.88; lData[vCursor++] = t2;
+        }
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, protonDynLine.vbo);
+      gl.bufferSubData(gl.ARRAY_BUFFER, protonStaticLineCount * 8 * 4, lData.subarray(protonStaticLineCount * 8));
+    }
+
+    function updateDynamicSolar(tSec) {
+      const d = solarDynCloud.data;
+      for (let i = 0; i < 8; i++) {
+        const ang = tSec * planetSpeeds[i] * 0.55 + i * 1.1;
+        const x = planetRadii[i] * Math.cos(ang);
+        const z = planetRadii[i] * Math.sin(ang);
+        const c = planetColors[i];
+        const sz = (i === 4 || i === 5) ? 0.34 : 0.22;
+        const o1 = i * 10;
+        d[o1] = x; d[o1 + 1] = 0.0; d[o1 + 2] = z;
+        d[o1 + 3] = c[0]; d[o1 + 4] = c[1]; d[o1 + 5] = c[2];
+        d[o1 + 6] = 1.0; d[o1 + 7] = sz; d[o1 + 8] = i; d[o1 + 9] = 0.0;
+
+        const o2 = (i + 8) * 10;
+        d[o2] = x; d[o2 + 1] = 0.0; d[o2 + 2] = z;
+        d[o2 + 3] = 0.35; d[o2 + 4] = 0.85; d[o2 + 5] = 1.0;
+        d[o2 + 6] = 0.32; d[o2 + 7] = sz * 2.4; d[o2 + 8] = i + 0.5; d[o2 + 9] = 2.0;
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, solarDynCloud.vbo);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, d.subarray(0, 160));
+    }
+
+    // =========================================================================
+    // 7. 3D PERSPECTIVE CAMERA MATRIX MATH & MAIN RENDER LOOP
+    // =========================================================================
+    function makePerspective(fovRad, aspect, near, far) {
+      const f = 1.0 / Math.tan(fovRad * 0.5);
+      const nf = 1.0 / (near - far);
+      return new Float32Array([
+        f / aspect, 0, 0, 0,
+        0, f, 0, 0,
+        0, 0, (far + near) * nf, -1,
+        0, 0, (2 * far * near) * nf, 0
+      ]);
+    }
+
+    function makeLookAt(eye, target, up) {
+      let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+      let zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
+      let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+      let xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+      const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+      return new Float32Array([
+        xx, yx, zx, 0,
+        xy, yy, zy, 0,
+        xz, yz, zz, 0,
+        -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+        -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+        -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+        1
+      ]);
+    }
+
+    function mulMat4(a, b) {
+      const out = new Float32Array(16);
+      for (let c = 0; c < 4; c++) {
+        for (let r = 0; r < 4; r++) {
+          out[c * 4 + r] =
+            a[0 * 4 + r] * b[c * 4 + 0] +
+            a[1 * 4 + r] * b[c * 4 + 1] +
+            a[2 * 4 + r] * b[c * 4 + 2] +
+            a[3 * 4 + r] * b[c * 4 + 3];
+        }
+      }
+      return out;
+    }
+
+    let lastTime = performance.now();
+    let fpsSmoothed = 60.0;
+    let lastHudUpdate = 0;
+
+    function render(now) {
+      const dt = Math.min(0.05, (now - lastTime) * 0.001);
+      lastTime = now;
+      const tSec = now * 0.001;
+      fpsSmoothed = fpsSmoothed * 0.92 + (1.0 / Math.max(dt, 0.001)) * 0.08;
+
+      // Resize canvas cleanly to devicePixelRatio
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.floor(canvas.clientWidth * dpr);
+      const ch = Math.floor(canvas.clientHeight * dpr);
+      if (canvas.width !== cw || canvas.height !== ch) {
+        canvas.width = cw;
+        canvas.height = ch;
+      }
+
+      // Smooth zoom & tour updates
+      if (state.touringZoom) {
+        state.uTarget += state.tourDir * dt * 0.42;
+        if (state.uTarget >= 8.0) { state.uTarget = 8.0; state.tourDir = -1; }
+        if (state.uTarget <= 0.0) { state.uTarget = 0.0; state.tourDir = 1; }
+      }
+      state.uScale += (state.uTarget - state.uScale) * Math.min(1.0, dt * 8.5);
+      if (state.touringZoom || Math.abs(state.uTarget - state.uScale) > 0.0005) {
+        zoomSlider.value = Math.round(state.uScale * 1000);
+      }
+
+      // Cosmic time playback
+      if (state.playingTime) {
+        state.timePct += dt * 4.2;
+        if (state.timePct >= 100.0) {
+          state.timePct = 100.0;
+          state.playingTime = false;
+          updatePlayTimeBtn();
+        }
+        timeSlider.value = Math.round(state.timePct * 10);
+      }
+
+      // Camera orbit inertia & gentle auto-orbit
+      if (!state.dragging) {
+        state.yaw += state.velYaw + (state.autoRotate ? dt * 0.22 : 0.0);
+        state.pitch = Math.max(-1.48, Math.min(1.48, state.pitch + state.velPitch));
+        state.velYaw *= 0.90;
+        state.velPitch *= 0.90;
+      }
+
+      const epoch = getEpoch(state.timePct);
+      const isQGP = state.timePct < 25.0;
+      const isPreRecomb = state.timePct < 43.0;
+      const isPreGalaxy = state.timePct < 52.0;
+
+      updateDynamicProton(tSec, isQGP);
+      updateDynamicSolar(tSec);
+
+      // Clear deep cosmic canvas (slightly warm glow near Cosmic Bounce!)
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      const bgGlow = epoch.fireVis * 0.14;
+      gl.clearColor(0.024 + bgGlow, 0.038 + bgGlow * 0.5, 0.078 + bgGlow * 0.2, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      // Additive volumetric glow blending
+      gl.disable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+
+      const camDist = 4.6;
+      const cx = camDist * Math.cos(state.pitch) * Math.sin(state.yaw) + state.panX;
+      const cy = camDist * Math.sin(state.pitch) + state.panY;
+      const cz = camDist * Math.cos(state.pitch) * Math.cos(state.yaw);
+      const proj = makePerspective(0.82, canvas.width / Math.max(1, canvas.height), 0.04, 140.0);
+      const view = makeLookAt([cx, cy, cz], [state.panX, state.panY, 0.0], [0, 1, 0]);
+      const mvp = mulMat4(proj, view);
+
+      // Render nested scales simultaneously for seamless zoom cross-fading
+      for (let k = 0; k < layers.length; k++) {
+        const du = state.uScale - k;
+        if (Math.abs(du) > 1.72) continue;
+
+        let alpha = Math.pow(Math.cos((du / 1.72) * 1.570796), 1.45);
+        let layerScale = Math.pow(5.8, -du);
+
+        // Couple Cosmic Time physics to scales!
+        if (k === 3 && isQGP) alpha *= 0.18;             // Nuclei not yet bound in QGP
+        if (k === 4 && isPreRecomb) alpha *= 0.25;       // Atoms ionized before Recombination
+        if ((k === 5 || k === 6) && isPreGalaxy) alpha *= 0.15;
+        if (k === 7) alpha *= isPreGalaxy ? 0.15 : epoch.starDim;
+        if (k === 8) layerScale *= epoch.aScale;         // Closed S³ sphere expands & bounces with a(t)!
+
+        const L = layers[k];
+
+        if (L.isCosmic) {
+          // 1. S³ Hypersphere shell (always visible at cosmic scale)
+          if (state.showLines) {
+            gl.useProgram(progLine);
+            gl.uniformMatrix4fv(locLine.mvp, false, mvp);
+            gl.uniform1f(locLine.scale, layerScale);
+            gl.uniform1f(locLine.alpha, alpha * 0.95);
+            gl.uniform1f(locLine.time, tSec);
+            gl.uniform1f(locLine.pulse, 1.2);
+            gl.bindVertexArray(L.shell.vao);
+            gl.drawArrays(gl.LINES, 0, L.shell.count);
+          }
+          // 2. Cosmic Web Cords & Holonomy Ribbons (fade in after Recombination)
+          if (state.showLines && epoch.webVis > 0.02) {
+            gl.useProgram(progLine);
+            gl.uniformMatrix4fv(locLine.mvp, false, mvp);
+            gl.uniform1f(locLine.scale, layerScale);
+            gl.uniform1f(locLine.alpha, alpha * epoch.webVis);
+            gl.uniform1f(locLine.time, tSec);
+            gl.uniform1f(locLine.pulse, L.pulse);
+            gl.bindVertexArray(L.line.vao);
+            gl.drawArrays(gl.LINES, 0, L.line.count);
+          }
+          // 3. Supercluster clouds & Void Anti-Spheres
+          if (state.showClouds && epoch.webVis > 0.02) {
+            gl.useProgram(progCloud);
+            gl.uniformMatrix4fv(locCloud.mvp, false, mvp);
+            gl.uniform1f(locCloud.scale, layerScale);
+            gl.uniform1f(locCloud.alpha, alpha * Math.min(1.15, epoch.webVis));
+            gl.uniform1f(locCloud.vh, canvas.height);
+            gl.uniform1f(locCloud.time, tSec);
+            gl.uniform1f(locCloud.swirl, L.swirl);
+            gl.bindVertexArray(L.cloud.vao);
+            gl.drawArrays(gl.POINTS, 0, L.cloud.count);
+          }
+          // 4. Primordial Bounce / QGP / CMB plasma glow inside S³ at early Cosmic Time
+          const earlyGlow = Math.max(epoch.fireVis, epoch.cmbVis * 0.75);
+          if (state.showClouds && earlyGlow > 0.03) {
+            gl.useProgram(progCloud);
+            gl.uniformMatrix4fv(locCloud.mvp, false, mvp);
+            gl.uniform1f(locCloud.scale, layerScale);
+            gl.uniform1f(locCloud.alpha, alpha * earlyGlow);
+            gl.uniform1f(locCloud.vh, canvas.height);
+            gl.uniform1f(locCloud.time, tSec);
+            gl.uniform1f(locCloud.swirl, 0.32);
+            gl.bindVertexArray(L.fire.vao);
+            gl.drawArrays(gl.POINTS, 0, L.fire.count);
+          }
+        } else {
+          if (state.showLines && L.line.count > 0) {
+            gl.useProgram(progLine);
+            gl.uniformMatrix4fv(locLine.mvp, false, mvp);
+            gl.uniform1f(locLine.scale, layerScale);
+            gl.uniform1f(locLine.alpha, alpha);
+            gl.uniform1f(locLine.time, tSec);
+            gl.uniform1f(locLine.pulse, L.pulse);
+            gl.bindVertexArray(L.line.vao);
+            gl.drawArrays(gl.LINES, 0, L.line.count);
+          }
+          if (state.showClouds && L.cloud.count > 0) {
+            gl.useProgram(progCloud);
+            gl.uniformMatrix4fv(locCloud.mvp, false, mvp);
+            gl.uniform1f(locCloud.scale, layerScale);
+            gl.uniform1f(locCloud.alpha, alpha);
+            gl.uniform1f(locCloud.vh, canvas.height);
+            gl.uniform1f(locCloud.time, tSec);
+            gl.uniform1f(locCloud.swirl, L.swirl);
+            gl.bindVertexArray(L.cloud.vao);
+            gl.drawArrays(gl.POINTS, 0, L.cloud.count);
+          }
+        }
+      }
+
+      // Throttle DOM HUD updates to ~15 Hz for crisp responsiveness
+      if (now - lastHudUpdate > 65) {
+        lastHudUpdate = now;
+        const nearIdx = Math.max(0, Math.min(8, Math.round(state.uScale)));
+        const sc = SCALES[nearIdx];
+        const logM = getLogMeters(state.uScale);
+        const efolds = Math.max(0.0, (logM - (-34.7915)) * 2.302585);
+
+        document.getElementById("hudScaleBadge").textContent = `SCALE ${nearIdx + 1} / 9`;
+        document.getElementById("hudLengthHuman").textContent = formatPhysicalScale(logM);
+        document.getElementById("hudLayerTitle").textContent = sc.title;
+        document.getElementById("hudEfolds").textContent = `e-folds: ${efolds.toFixed(2)} / 140.29`;
+        document.getElementById("hudFps").textContent = `${Math.round(fpsSmoothed)} FPS`;
+
+        const alertEl = document.getElementById("hudEpochAlert");
+        if (nearIdx === 2 && isQGP) {
+          alertEl.textContent = "Cosmic Time < 20 μs (T > 155 MeV): Hadron cavity melted into Quark–Gluon Plasma!";
+          alertEl.classList.remove("hidden");
+        } else if (nearIdx === 4 && isPreRecomb) {
+          alertEl.textContent = "Cosmic Time < 380 kyr (z > 1090): Plasma ionized prior to CMB Recombination!";
+          alertEl.classList.remove("hidden");
+        } else {
+          alertEl.classList.add("hidden");
+        }
+
+        document.getElementById("sideTitle").textContent = `${sc.short.slice(3)} (${sc.unitStr})`;
+        document.getElementById("sideFormula").textContent = sc.formula;
+        document.getElementById("sideMetrics").textContent = sc.metrics;
+        document.getElementById("sideDesc").textContent = sc.desc;
+
+        document.getElementById("sideCosmicScale").textContent = `R_S³ scale = ${epoch.aScale.toFixed(2)}×`;
+        document.getElementById("sideEpochName").textContent = epoch.name;
+        document.getElementById("sideEpochDesc").textContent = epoch.desc;
+        document.getElementById("timeReadout").textContent = epoch.time;
+
+        const btns = pillContainer.children;
+        for (let i = 0; i < btns.length; i++) {
+          if (i === nearIdx) {
+            btns[i].className = "px-2 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--primary)] truncate transition text-center";
+          } else {
+            btns[i].className = "px-2 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] truncate transition text-center hover:opacity-85";
+          }
+        }
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>

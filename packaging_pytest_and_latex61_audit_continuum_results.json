@@ -1,0 +1,191 @@
+{
+  "suite": "Suite [106] \u2014 PEP 621 Packaging, Modular Pytest/Unittest Harness & LaTeX Corpus Audit",
+  "suite_number": 106,
+  "gate_number": 83,
+  "version": "4.9.0",
+  "theory_framework": "CUFD Zero-G Open-Science Packaging, Reproducibility & Manuscript Verification",
+  "k_free_parameters": 0,
+  "g_bare": 0.0,
+  "kappa_unc_si": 8.262717824091859e-45,
+  "gate_passed": true,
+  "all_gate83_passed": true,
+  "wall_seconds": 7.6246,
+  "gate_checks": {
+    "sector1_pep621_pyproject_toml_and_python_ast_audit": true,
+    "sector2_modular_unittest_pytest_harness_zero_failures": true,
+    "sector3_latex_pure_ascii_balanced_ast_and_figure_audit": true,
+    "sector4_zero_g_wep_layer0_and_64_frozen_archives": true
+  },
+  "sector1_pyproject_and_python_ast": {
+    "pyproject_exists": true,
+    "pyproject_pure_lf": true,
+    "project_name": "cufd",
+    "project_version": "4.9.0",
+    "has_pytest_ini_options": true,
+    "cufd_python_modules_scanned": 96,
+    "cufd_total_ast_functions": 2781,
+    "cufd_total_source_lines": 215423,
+    "ast_syntax_errors": [],
+    "zero_ast_errors": true
+  },
+  "sector2_modular_unittest_harness": {
+    "exit_code": 0,
+    "tests_discovered_and_ran": 12,
+    "unittest_passed": true
+  },
+  "sector3_latex_and_figures_audit": {
+    "n_latex_manuscripts": 61,
+    "n_output_figures_png": 76,
+    "total_latex_ascii_bytes": 3772200,
+    "total_includegraphics_verified": 72,
+    "encoding_or_crlf_issues": [],
+    "document_structure_issues": [],
+    "environment_stack_issues": [],
+    "brace_balance_issues": [],
+    "missing_graphics_issues": [],
+    "all_tex_structurally_valid": true
+  },
+  "sector4_wep_layer0_and_provenance": {
+    "g_bare": 0.0,
+    "kappa_unc_si": 8.262717824091859e-45,
+    "max_wep_eotvos_rel_err": 1.207664478887298e-16,
+    "max_layer0_inversion_err": 8.881784197001252e-16,
+    "layer0_inversions": {
+      "inverted_values": {
+        "D_space": 3.0,
+        "D_st": 4.0,
+        "D_phase": 8.0,
+        "N_c": 3.0,
+        "delta_B": 0.2222222222222222,
+        "W_S1": 6.283185307179585,
+        "gamma_PPN": 0.9999999999999999,
+        "kappa_unc_r_unc_ratio": 0.9999999999999999
+      },
+      "inversion_abs_errors": {
+        "D_space_abs_err": 0.0,
+        "D_st_abs_err": 0.0,
+        "D_phase_abs_err": 0.0,
+        "N_c_abs_err": 0.0,
+        "delta_B_abs_err": 0.0,
+        "W_S1_abs_err": 8.881784197001252e-16,
+        "gamma_PPN_abs_err": 1.1102230246251565e-16,
+        "kappa_unc_r_unc_identity_abs_err": 1.1102230246251565e-16
+      },
+      "max_inversion_abs_err": 8.881784197001252e-16,
+      "ct_over_c_luminal_err": 0.0
+    },
+    "frozen_v48_archive_check": {
+      "manifest_count": 64,
+      "verified_count": 64,
+      "all_64_verified": true,
+      "mismatches": []
+    }
+  },
+  "plot_arrays": {
+    "reproducibility_pillars": {
+      "Python Modules": 96,
+      "Frozen Archives": 64,
+      "LaTeX Papers": 61,
+      "Diagnostic PNGs": 76,
+      "Modular Unit Tests": 12
+    },
+    "hygiene_defects": {
+      "AST Syntax Errors": 0,
+      "LaTeX Env Errors": 0,
+      "LaTeX Brace Errors": 0,
+      "Missing PNG Refs": 0,
+      "SHA-256 Mismatches": 0
+    }
+  },
+  "documented_physics_constants": {
+    "PEP_STANDARD": "PEP 621 / PEP 517",
+    "FROZEN_V48_COUNT": 64
+  },
+  "causal_ledger_entries": [
+    {
+      "id": "F298_G83_PEP621_PYPROJECT_AND_ZEROG_AST_AUDIT",
+      "layer_num": 8,
+      "symbol": "PEP621_Pyproject_and_ZeroG_AST_Audit",
+      "name": "PEP 621 pyproject.toml Packaging Schema & Full cufd/ Python AST Syntax/Hygiene Audit",
+      "layer": "Layer 8: Cross-Suite Multi-Grid Audit & Frozen Archive Provenance",
+      "depends_on": [
+        "F0",
+        "F35",
+        "F265_G74_PACKET_CONSERVATION_ZERO_G_WEP_AND_56_ARCHIVES"
+      ],
+      "cause": "Standard-library tomllib PEP 621 verification + ast.parse across all cufd/ modules.",
+      "mathematical_origin": "Standard-library tomllib PEP 621 verification + ast.parse across all cufd/ modules.",
+      "double_count_check": "Static AST parse inspects source syntax without mutating runtime physics state.",
+      "status": "VERIFIED (pyproject.toml v4.9.0 and 0 Python AST errors)",
+      "physical_meaning": "Verifies pyproject.toml v4.9.0 and 96 Python modules (2781 functions, 0 AST errors).",
+      "value": 96.0
+    },
+    {
+      "id": "F299_G83_MODULAR_UNITTEST_PYTEST_GATE_HARNESS",
+      "layer_num": 8,
+      "symbol": "Modular_Unittest_Pytest_Gate_Harness",
+      "name": "Dual unittest/pytest Modular Automated Test Harness Execution (EXIT = 0)",
+      "layer": "Layer 8: Cross-Suite Multi-Grid Audit & Frozen Archive Provenance",
+      "depends_on": [
+        "F273_G76_ATOMIC_ZERO_G_WEP_AND_64_ARCHIVES",
+        "F277_G77_STEP26_ISOBAR_ZERO_G_WEP_AND_64_ARCHIVES",
+        "F281_G78_CRYSTAL_ZERO_G_WEP_AND_64_ARCHIVES",
+        "F285_G79_COSMOLOGY_ZERO_G_WEP_AND_64_ARCHIVES",
+        "F289_G80_HADRONIC_ZERO_G_WEP_AND_64_ARCHIVES",
+        "F293_G81_GALACTIC_ZERO_G_WEP_AND_64_ARCHIVES",
+        "F297_G82_COMPACTMERGER_ZERO_G_WEP_AND_64_ARCHIVES",
+        "F298_G83_PEP621_PYPROJECT_AND_ZEROG_AST_AUDIT"
+      ],
+      "cause": "Isolated clean-subprocess execution of tests/test_cufd_gates.py.",
+      "mathematical_origin": "Isolated clean-subprocess execution of tests/test_cufd_gates.py.",
+      "double_count_check": "Subprocess guard prevents recursive invocation while auditing all v4.9.0 gates.",
+      "status": "VERIFIED (all 12 modular unit and gate tests pass with EXIT = 0)",
+      "physical_meaning": "Executes 12 modular unit & gate tests with EXIT = 0.",
+      "value": 12.0
+    },
+    {
+      "id": "F300_G83_LATEX61_COMPILER_AND_FIGURE76_AUDIT",
+      "layer_num": 8,
+      "symbol": "LaTeX_Corpus_Compiler_and_Figure_Audit",
+      "name": "Full Pure-ASCII LaTeX Environment/Brace/Graphics Structural Compilation Audit",
+      "layer": "Layer 8: Cross-Suite Multi-Grid Audit & Frozen Archive Provenance",
+      "depends_on": [
+        "F298_G83_PEP621_PYPROJECT_AND_ZEROG_AST_AUDIT",
+        "F299_G83_MODULAR_UNITTEST_PYTEST_GATE_HARNESS"
+      ],
+      "cause": "Stack-based LaTeX environment matcher, unescaped brace balancer, 7-bit ASCII/LF verifier, and \\includegraphics target resolver.",
+      "mathematical_origin": "Stack-based LaTeX environment matcher, unescaped brace balancer, 7-bit ASCII/LF verifier, and \\includegraphics target resolver.",
+      "double_count_check": "Audits 100% of generated latex/*.tex manuscripts and output/fig*.png figures without duplication.",
+      "status": "VERIFIED (61 pure-ASCII .tex papers & 76 PNG figures with 0 defects)",
+      "physical_meaning": "Verifies 61 pure-ASCII .tex papers and 76 PNG figures with 0 brace/env/graphics errors.",
+      "value": 61.0
+    },
+    {
+      "id": "F301_G83_MASTER_PROVENANCE_AND_64_ARCHIVES",
+      "layer_num": 8,
+      "symbol": "Gate83_Master_Provenance_and_64_Archives",
+      "name": "CUFD v4.9.0 Master Zero-G WEP, Layer-0 Bijective & 64/64 Frozen Archive Closure",
+      "layer": "Layer 8: Cross-Suite Multi-Grid Audit & Frozen Archive Provenance",
+      "depends_on": [
+        "F0",
+        "F34",
+        "F35",
+        "F297_G82_COMPACTMERGER_ZERO_G_WEP_AND_64_ARCHIVES",
+        "F298_G83_PEP621_PYPROJECT_AND_ZEROG_AST_AUDIT",
+        "F299_G83_MODULAR_UNITTEST_PYTEST_GATE_HARNESS",
+        "F300_G83_LATEX61_COMPILER_AND_FIGURE76_AUDIT"
+      ],
+      "cause": "Master SHA-256 verification of all 64 frozen v4.3-v4.8 continuum archives.",
+      "mathematical_origin": "Master SHA-256 verification of all 64 frozen v4.3-v4.8 continuum archives.",
+      "double_count_check": "G_bare = 0.0 identically; all 64 frozen SHA-256 digests verified byte-for-byte.",
+      "status": "VERIFIED (master v4.9.0 provenance and 64/64 frozen archives intact)",
+      "physical_meaning": "Verifies G_bare = 0.0, WEP = 1.21e-16, and 64/64 frozen archives.",
+      "value": 1.207664478887298e-16
+    }
+  ],
+  "data_provenance_sha256": {
+    "frozen_v48_manifest_count": 64,
+    "frozen_v48_all_64_ok": true
+  },
+  "archive_sha256": "86d464466ae1816eeccbd96c79b1c03d3949884225fcd83a86ffdc45349c3b29"
+}

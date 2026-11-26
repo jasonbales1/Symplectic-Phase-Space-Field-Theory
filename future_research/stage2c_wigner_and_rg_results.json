@@ -1,0 +1,89 @@
+{
+  "piece1_symplectic_worldline_derivation_of_exp_minus_tau0_over_tau": {
+    "worldline_born_reciprocity_relative_err": {
+      "p_eq_1_padmanabhan_zero_point_length": 7.187047618780328e-15,
+      "p_eq_2_stretched_cutoff": 1.0,
+      "sharp_proper_time_step": 1.0,
+      "exact_u_to_minus_u_reciprocity_unique_to_p_eq_1": true
+    },
+    "stretched_exponential_sensitivity_scan": [
+      {
+        "p_exponent": 0.9,
+        "tilde_x_star": 1.113127,
+        "log10_R_over_lP": 0.19226,
+        "log10_alpha_EM_inv_TrQ2_26": -0.94559
+      },
+      {
+        "p_exponent": 0.95,
+        "tilde_x_star": 1.299515,
+        "log10_R_over_lP": 0.49192,
+        "log10_alpha_EM_inv_TrQ2_26": -0.34625
+      },
+      {
+        "p_exponent": 1.0,
+        "tilde_x_star": 1.513381,
+        "log10_R_over_lP": 1.74834,
+        "log10_alpha_EM_inv_TrQ2_26": 2.16657
+      },
+      {
+        "p_exponent": 1.05,
+        "tilde_x_star": 1.741406,
+        "log10_R_over_lP": 3.1566,
+        "log10_alpha_EM_inv_TrQ2_26": 4.9831
+      },
+      {
+        "p_exponent": 1.25,
+        "tilde_x_star": 2.706296,
+        "log10_R_over_lP": 7.66791,
+        "log10_alpha_EM_inv_TrQ2_26": 14.00572
+      },
+      {
+        "p_exponent": 2.0,
+        "tilde_x_star": 6.158362,
+        "log10_R_over_lP": 16.54738,
+        "log10_alpha_EM_inv_TrQ2_26": 31.76466
+      }
+    ]
+  },
+  "piece2_rg_running_from_mu_KK_to_low_energy": {
+    "mu_KK_GeV": "2.17941E+17",
+    "stage2b_zero_param_uv_embeddings_at_mu_KK": {
+      "E0_48_chiral_only_TrQ2_16": 90.3068,
+      "E2_48_plus_10_SO10_TrQ2_56_over_3": 105.358,
+      "E1_48_plus_5_Q1_pairs_TrQ2_26": 146.7486
+    },
+    "pure_SM_extrapolation_to_mu_KK": {
+      "alpha_EM_inv_mu_KK_1loop_SM": 107.2868,
+      "alpha_EM_inv_mu_KK_2loop_SM": 106.5706,
+      "E2_105p36_implied_alpha_EM_inv_0_via_2loop_SM": 135.8233,
+      "E2_implied_alpha_EM_inv_0_rel_err_pct": 0.885,
+      "E1_146p75_pure_abelian_no_go": {
+        "implied_alpha_EM_inv_0_if_abelian": 176.498,
+        "implied_sin2_theta_W_MZ_if_abelian": 0.09568,
+        "ruled_out_without_non_abelian_unification": true
+      }
+    },
+    "non_susy_spin10_pati_salam_unification_chains": {
+      "seesaw_DeltaR_chain": {
+        "model": "PS_seesaw_DeltaR_10bar_1_3",
+        "log10_M_R_GeV": 11.7519,
+        "log10_M_GUT_GeV": 16.0482,
+        "alpha_GUT_inv_at_M_GUT": 45.6715,
+        "alpha_EM_inv_at_M_GUT": 121.7908,
+        "extrapolated_alpha_EM_inv_at_mu_KK": 151.21,
+        "diff_vs_Stage2b_E1_146p75_pct": 3.04,
+        "diff_vs_Stage2b_E2_105p36_pct": 43.52
+      },
+      "minimal_chiR_chain": {
+        "model": "PS_minimal_chiR_4_1_2",
+        "log10_M_R_GeV": 13.625,
+        "log10_M_GUT_GeV": 15.3799,
+        "alpha_GUT_inv_at_M_GUT": 45.0512,
+        "alpha_EM_inv_at_M_GUT": 120.1366,
+        "extrapolated_alpha_EM_inv_at_mu_KK": 161.6048,
+        "diff_vs_Stage2b_E1_146p75_pct": 10.124,
+        "diff_vs_Stage2b_E2_105p36_pct": 53.386
+      }
+    }
+  }
+}

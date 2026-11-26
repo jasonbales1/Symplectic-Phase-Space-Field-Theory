@@ -1,0 +1,609 @@
+{
+  "suite": "Suite [116] \u2014 Zero-DM 3D Cosmological Zoom-In Disk-Galaxy Formation (z=50->0), Fall Relation & JWST Rotating Disks",
+  "suite_number": 116,
+  "gate_number": 93,
+  "version": "5.1.0",
+  "theory_framework": "CUFD Zero-G / Zero-DM 3D Radiative-Hydrodynamics 6-Field QUMOND Disk Self-Assembly",
+  "k_free_parameters": 0,
+  "g_bare": 0.0,
+  "omega_cdm": 0.0,
+  "kappa_unc_si": 8.262717824091859e-45,
+  "gate_passed": true,
+  "all_gate93_passed": true,
+  "wall_seconds": 2.6203,
+  "gate_checks": {
+    "sector1_3d_qumond_zoom_collapse_exponential_disk_emergence": true,
+    "sector2_romanowsky_fall_jstar_mstar_without_cdm_catastrophe": true,
+    "sector3_highz_jwst_alma_cold_rotating_disks_z4_to_z9": true,
+    "sector4_zero_g_wep_layer0_and_79_frozen_v50_archives": true
+  },
+  "documented_physics_constants": {
+    "DISK_SCALING_AND_JWST_REFS": {
+      "symbol": "Post_Solve_Comparison_Refs",
+      "value": {
+        "Fall_jstar_Mstar10p5_kpc_kms": [
+          1280.0,
+          260.0
+        ],
+        "Fall_powerlaw_slope_alpha": [
+          0.58,
+          0.06
+        ],
+        "MW_Mstar5e10_Rd_kpc": [
+          2.85,
+          0.45
+        ],
+        "SPT0418_z4p2_V_over_sigma": [
+          9.7,
+          1.8
+        ],
+        "ALMA_J0817_z4p26_V_over_sigma": [
+          6.8,
+          1.5
+        ],
+        "REBELS25_z7p31_V_over_sigma": [
+          11.0,
+          3.5
+        ],
+        "JWST_z6_to_8_disk_fraction_obs": [
+          0.42,
+          0.1
+        ]
+      },
+      "provenance": "Post-solve observational comparison references only: Romanowsky & Fall (2012, ApJS 203, 17), Mancera Pina et al. (2021, A&A 651, L15), Rizzo et al. (2020, Nature 584, 201, SPT0418-47), Neeleman et al. (2020, Nature 581, 269), Rowland et al. (2024, MNRAS 535, 2068, REBELS-25 z=7.31), Ferreira et al. (2023, ApJ 955, 94, JWST)."
+    }
+  },
+  "sector1_mw_zoom_grids": {
+    "grids": {
+      "coarse": {
+        "m_baryon_msun": 60000000000.0,
+        "m_star_z0_msun": 53789518559.49164,
+        "r_d_exponential_kpc": 2.91781883059966,
+        "exponential_profile_r2": 0.9822476657173451,
+        "hz_thin_disk_kpc": 0.04464140935469294,
+        "hz_over_rd_ratio": 0.015299582306663773,
+        "j_star_kpc_kms": 1141.043298633336,
+        "v_rot_asymptotic_kms": 212.9917018000714,
+        "btfr_analytic_vflat_kms": 169.71029811818028,
+        "highz_jwst_snapshots": {
+          "z_9.10": {
+            "z": 9.1,
+            "v_rot_kms": 232.52435714634262,
+            "sigma_g_kms": 30.906606442531363,
+            "v_over_sigma": 7.523451582389193,
+            "stellar_fraction": 0.38750270672270487
+          },
+          "z_7.31": {
+            "z": 7.31,
+            "v_rot_kms": 239.81805424925022,
+            "sigma_g_kms": 28.927183255776736,
+            "v_over_sigma": 8.290404638735739,
+            "stellar_fraction": 0.5349776943555805
+          },
+          "z_6.00": {
+            "z": 6.0,
+            "v_rot_kms": 238.91169923587947,
+            "sigma_g_kms": 27.319687839872895,
+            "v_over_sigma": 8.745037667933728,
+            "stellar_fraction": 0.6709663727709977
+          },
+          "z_4.50": {
+            "z": 4.5,
+            "v_rot_kms": 235.88488673959878,
+            "sigma_g_kms": 25.67070222247847,
+            "v_over_sigma": 9.188875500766274,
+            "stellar_fraction": 0.7768767651550914
+          }
+        }
+      },
+      "medium": {
+        "m_baryon_msun": 60000000000.0,
+        "m_star_z0_msun": 53862600224.04357,
+        "r_d_exponential_kpc": 3.0451099430958486,
+        "exponential_profile_r2": 0.9891137061660793,
+        "hz_thin_disk_kpc": 0.035504335366937124,
+        "hz_over_rd_ratio": 0.011659459274183449,
+        "j_star_kpc_kms": 1189.149703890591,
+        "v_rot_asymptotic_kms": 212.9496534275583,
+        "btfr_analytic_vflat_kms": 169.71029811818028,
+        "highz_jwst_snapshots": {
+          "z_9.10": {
+            "z": 9.1,
+            "v_rot_kms": 238.57326647729724,
+            "sigma_g_kms": 30.44140463268611,
+            "v_over_sigma": 7.837130689466672,
+            "stellar_fraction": 0.39973749089474153
+          },
+          "z_7.31": {
+            "z": 7.31,
+            "v_rot_kms": 246.85636887347601,
+            "sigma_g_kms": 28.77452535818556,
+            "v_over_sigma": 8.578990124097814,
+            "stellar_fraction": 0.5318924149845867
+          },
+          "z_6.00": {
+            "z": 6.0,
+            "v_rot_kms": 248.98561085838259,
+            "sigma_g_kms": 27.455739553436302,
+            "v_over_sigma": 9.068617888576236,
+            "stellar_fraction": 0.6546679860910721
+          },
+          "z_4.50": {
+            "z": 4.5,
+            "v_rot_kms": 246.7685781064821,
+            "sigma_g_kms": 25.843374381288783,
+            "v_over_sigma": 9.548620643175314,
+            "stellar_fraction": 0.7750889737080879
+          }
+        }
+      },
+      "fine": {
+        "m_baryon_msun": 60000000000.0,
+        "m_star_z0_msun": 53949754623.28056,
+        "r_d_exponential_kpc": 3.0012435804122277,
+        "exponential_profile_r2": 0.9909457924839501,
+        "hz_thin_disk_kpc": 0.03262970388553874,
+        "hz_over_rd_ratio": 0.010872061201062853,
+        "j_star_kpc_kms": 1189.3968891402806,
+        "v_rot_asymptotic_kms": 211.66888256774618,
+        "btfr_analytic_vflat_kms": 169.71029811818028,
+        "highz_jwst_snapshots": {
+          "z_9.10": {
+            "z": 9.1,
+            "v_rot_kms": 236.68847058562918,
+            "sigma_g_kms": 30.802874102562726,
+            "v_over_sigma": 7.683973573295138,
+            "stellar_fraction": 0.38448535971362474
+          },
+          "z_7.31": {
+            "z": 7.31,
+            "v_rot_kms": 246.5700742634732,
+            "sigma_g_kms": 28.627781502557916,
+            "v_over_sigma": 8.612964795803055,
+            "stellar_fraction": 0.5346164616350634
+          },
+          "z_6.00": {
+            "z": 6.0,
+            "v_rot_kms": 249.0616808274624,
+            "sigma_g_kms": 27.54008188817125,
+            "v_over_sigma": 9.043607126471072,
+            "stellar_fraction": 0.6512964892497994
+          },
+          "z_4.50": {
+            "z": 4.5,
+            "v_rot_kms": 248.34833354408767,
+            "sigma_g_kms": 25.896844870317157,
+            "v_over_sigma": 9.589906986265472,
+            "stellar_fraction": 0.7775684572610193
+          }
+        }
+      }
+    },
+    "med_to_fine_rd_rel_drift": 0.014616062145011145
+  },
+  "sector2_fall_and_size_mass_relations": {
+    "mass_sequence": [
+      {
+        "m_baryon_msun": 316227766.01683795,
+        "m_star_z0_msun": 284597149.7404249,
+        "r_d_exponential_kpc": 0.5158769151885557,
+        "exponential_profile_r2": 0.9966423692780407,
+        "hz_thin_disk_kpc": 0.02265884822282831,
+        "hz_over_rd_ratio": 0.043922973786385426,
+        "j_star_kpc_kms": 49.420147473822176,
+        "v_rot_asymptotic_kms": 49.79581524146518,
+        "btfr_analytic_vflat_kms": 45.72675510540634,
+        "highz_jwst_snapshots": {
+          "z_9.10": {
+            "z": 9.1,
+            "v_rot_kms": 55.17091273099386,
+            "sigma_g_kms": 30.267601779770096,
+            "v_over_sigma": 1.822771197150755,
+            "stellar_fraction": 0.4786897443489746
+          },
+          "z_7.31": {
+            "z": 7.31,
+            "v_rot_kms": 57.195515368184374,
+            "sigma_g_kms": 28.907571733186614,
+            "v_over_sigma": 1.978565197246315,
+            "stellar_fraction": 0.6199326425186763
+          },
+          "z_6.00": {
+            "z": 6.0,
+            "v_rot_kms": 57.88109791036995,
+            "sigma_g_kms": 27.470694442133546,
+            "v_over_sigma": 2.107012548674199,
+            "stellar_fraction": 0.7402769509591117
+          },
+          "z_4.50": {
+            "z": 4.5,
+            "v_rot_kms": 57.86998474573913,
+            "sigma_g_kms": 26.105272316765753,
+            "v_over_sigma": 2.2167929927539167,
+            "stellar_fraction": 0.8354584945859
+          }
+        }
+      },
+      {
+        "m_baryon_msun": 1584893192.4611108,
+        "m_star_z0_msun": 1425726294.0559516,
+        "r_d_exponential_kpc": 0.8452653126795285,
+        "exponential_profile_r2": 0.9918069596570147,
+        "hz_thin_disk_kpc": 0.026376697255954283,
+        "hz_over_rd_ratio": 0.031205228536279318,
+        "j_star_kpc_kms": 128.419568033464,
+        "v_rot_asymptotic_kms": 76.71782201432075,
+        "btfr_analytic_vflat_kms": 68.41800142620711,
+        "highz_jwst_snapshots": {
+          "z_9.10": {
+            "z": 9.1,
+            "v_rot_kms": 85.47298750796458,
+            "sigma_g_kms": 30.49681088083668,
+            "v_over_sigma": 2.8026860855038893,
+            "stellar_fraction": 0.45228120726881327
+          },
+          "z_7.31": {
+            "z": 7.31,
+            "v_rot_kms": 88.66674637689377,
+            "sigma_g_kms": 29.00966757297151,
+            "v_over_sigma": 3.056455099109965,
+            "stellar_fraction": 0.5921734691656051
+          },
+          "z_6.00": {
+            "z": 6.0,
+            "v_rot_kms": 89.73332996821804,
+            "sigma_g_kms": 27.535270469225054,
+            "v_over_sigma": 3.258850501160284,
+            "stellar_fraction": 0.7154840620419102
+          },
+          "z_4.50": {
+            "z": 4.5,
+            "v_rot_kms": 89.71285806270039,
+            "sigma_g_kms": 25.91801612727551,
+            "v_over_sigma": 3.4614091457520426,
+            "stellar_fraction": 0.8208972606229513
+          }
+        }
+      },
+      {
+        "m_baryon_msun": 6309573444.801943,
+        "m_star_z0_msun": 5672186679.347295,
+        "r_d_exponential_kpc": 1.4106602667218378,
+        "exponential_profile_r2": 0.9828656231168333,
+        "hz_thin_disk_kpc": 0.029772428624313525,
+        "hz_over_rd_ratio": 0.02110531453012437,
+        "j_star_kpc_kms": 307.49122467858604,
+        "v_rot_asymptotic_kms": 112.78555830917374,
+        "btfr_analytic_vflat_kms": 96.64299574257078,
+        "highz_jwst_snapshots": {
+          "z_9.10": {
+            "z": 9.1,
+            "v_rot_kms": 125.7899049887479,
+            "sigma_g_kms": 30.62921632017522,
+            "v_over_sigma": 4.106860053937818,
+            "stellar_fraction": 0.42240707733647676
+          },
+          "z_7.31": {
+            "z": 7.31,
+            "v_rot_kms": 130.1426958211657,
+            "sigma_g_kms": 28.948385677261534,
+            "v_over_sigma": 4.495680597602048,
+            "stellar_fraction": 0.5591685442819803
+          },
+          "z_6.00": {
+            "z": 6.0,
+            "v_rot_kms": 131.53674361587227,
+            "sigma_g_kms": 27.472151851314862,
+            "v_over_sigma": 4.788002932124762,
+            "stellar_fraction": 0.6834930936873546
+          },
+          "z_4.50": {
+            "z": 4.5,
+            "v_rot_kms": 131.03393704816662,
+            "sigma_g_kms": 25.788628590160403,
+            "v_over_sigma": 5.081074264575757,
+            "stellar_fraction": 0.7985366146655163
+          }
+        }
+      },
+      {
+        "m_baryon_msun": 25118864315.09582,
+        "m_star_z0_msun": 22565116185.396324,
+        "r_d_exponential_kpc": 2.146829834047943,
+        "exponential_profile_r2": 0.9844714068280966,
+        "hz_thin_disk_kpc": 0.03256870397282929,
+        "hz_over_rd_ratio": 0.015170603396832598,
+        "j_star_kpc_kms": 707.2512511376625,
+        "v_rot_asymptotic_kms": 165.64116641457713,
+        "btfr_analytic_vflat_kms": 136.5118599111982,
+        "highz_jwst_snapshots": {
+          "z_9.10": {
+            "z": 9.1,
+            "v_rot_kms": 184.64507253175796,
+            "sigma_g_kms": 30.512513428833653,
+            "v_over_sigma": 6.051454035814448,
+            "stellar_fraction": 0.40537135135905467
+          },
+          "z_7.31": {
+            "z": 7.31,
+            "v_rot_kms": 191.35583584076636,
+            "sigma_g_kms": 28.95711209017261,
+            "v_over_sigma": 6.608249995541103,
+            "stellar_fraction": 0.5394701198936498
+          },
+          "z_6.00": {
+            "z": 6.0,
+            "v_rot_kms": 193.38493251344653,
+            "sigma_g_kms": 27.41555472864332,
+            "v_over_sigma": 7.053839852140623,
+            "stellar_fraction": 0.66384829368872
+          },
+          "z_4.50": {
+            "z": 4.5,
+            "v_rot_kms": 191.82726117826985,
+            "sigma_g_kms": 25.86806379579851,
+            "v_over_sigma": 7.415601828283199,
+            "stellar_fraction": 0.7837462033652038
+          }
+        }
+      },
+      {
+        "m_baryon_msun": 100000000000.0,
+        "m_star_z0_msun": 89759205712.77852,
+        "r_d_exponential_kpc": 3.3082901662094435,
+        "exponential_profile_r2": 0.9881381085843975,
+        "hz_thin_disk_kpc": 0.037399577117999634,
+        "hz_over_rd_ratio": 0.011304805576002766,
+        "j_star_kpc_kms": 1601.2798082026436,
+        "v_rot_asymptotic_kms": 245.91154379947568,
+        "btfr_analytic_vflat_kms": 192.82812741084928,
+        "highz_jwst_snapshots": {
+          "z_9.10": {
+            "z": 9.1,
+            "v_rot_kms": 275.2740605079663,
+            "sigma_g_kms": 30.619273685238205,
+            "v_over_sigma": 8.990221758286777,
+            "stellar_fraction": 0.3954064230575487
+          },
+          "z_7.31": {
+            "z": 7.31,
+            "v_rot_kms": 284.8296056114211,
+            "sigma_g_kms": 29.09795734328967,
+            "v_over_sigma": 9.788646063745299,
+            "stellar_fraction": 0.5280898955780602
+          },
+          "z_6.00": {
+            "z": 6.0,
+            "v_rot_kms": 287.57014617368213,
+            "sigma_g_kms": 27.440051508247233,
+            "v_over_sigma": 10.479941923113795,
+            "stellar_fraction": 0.6523023785176215
+          },
+          "z_4.50": {
+            "z": 4.5,
+            "v_rot_kms": 285.224527686167,
+            "sigma_g_kms": 25.81937850032664,
+            "v_over_sigma": 11.046916860626936,
+            "stellar_fraction": 0.7740726434623323
+          }
+        }
+      }
+    ],
+    "fall_slope_alpha": 0.6070238682687025,
+    "fall_jstar_at_10p5_kpc_kms": 859.0927840815419,
+    "fall_slope_pull_sigma": 0.4503978044783752,
+    "fall_norm_pull_sigma": -1.6188739073786849,
+    "size_mass_rd_slope": 0.32575076168483574
+  },
+  "sector3_highz_jwst_rotating_disks": {
+    "progenitor_sim": {
+      "m_baryon_msun": 85000000000.0,
+      "m_star_z0_msun": 76328015475.76065,
+      "r_d_exponential_kpc": 3.2143127999894205,
+      "exponential_profile_r2": 0.9936999883622768,
+      "hz_thin_disk_kpc": 0.03462412495803363,
+      "hz_over_rd_ratio": 0.010771859216112257,
+      "j_star_kpc_kms": 1457.3076667880919,
+      "v_rot_asymptotic_kms": 233.0076815809529,
+      "btfr_analytic_vflat_kms": 185.15059634356473,
+      "highz_jwst_snapshots": {
+        "z_9.10": {
+          "z": 9.1,
+          "v_rot_kms": 262.60193697023556,
+          "sigma_g_kms": 30.482959620064737,
+          "v_over_sigma": 8.614712621191272,
+          "stellar_fraction": 0.3933777833260108
+        },
+        "z_7.31": {
+          "z": 7.31,
+          "v_rot_kms": 272.81750158233353,
+          "sigma_g_kms": 28.937096714744907,
+          "v_over_sigma": 9.427950021099361,
+          "stellar_fraction": 0.5416200374778694
+        },
+        "z_6.00": {
+          "z": 6.0,
+          "v_rot_kms": 275.0265068434436,
+          "sigma_g_kms": 27.526517131331094,
+          "v_over_sigma": 9.991329652468249,
+          "stellar_fraction": 0.6517401298283588
+        },
+        "z_4.50": {
+          "z": 4.5,
+          "v_rot_kms": 272.5723203296999,
+          "sigma_g_kms": 25.97115900953772,
+          "v_over_sigma": 10.495192772475026,
+          "stellar_fraction": 0.7791139823891058
+        }
+      }
+    },
+    "v_over_sigma_z7p31_rebels25": 9.427950021099361,
+    "rebels25_pull_sigma": -0.44915713682875386,
+    "v_over_sigma_z4p50_spt0418": 10.495192772475026,
+    "spt0418_pull_sigma": 0.4417737624861257
+  },
+  "sector4_wep_layer0_and_provenance": {
+    "g_bare": 0.0,
+    "kappa_unc_si": 8.262717824091859e-45,
+    "max_wep_eotvos_rel_err": 1.207664478887298e-16,
+    "max_layer0_inversion_err": 8.881784197001252e-16,
+    "layer0_inversions": {
+      "inverted_values": {
+        "D_space": 3.0,
+        "D_st": 4.0,
+        "D_phase": 8.0,
+        "N_c": 3.0,
+        "delta_B": 0.2222222222222222,
+        "W_S1": 6.283185307179585,
+        "gamma_PPN": 0.9999999999999999,
+        "kappa_unc_r_unc_ratio": 0.9999999999999999
+      },
+      "inversion_abs_errors": {
+        "D_space_abs_err": 0.0,
+        "D_st_abs_err": 0.0,
+        "D_phase_abs_err": 0.0,
+        "N_c_abs_err": 0.0,
+        "delta_B_abs_err": 0.0,
+        "W_S1_abs_err": 8.881784197001252e-16,
+        "gamma_PPN_abs_err": 1.1102230246251565e-16,
+        "kappa_unc_r_unc_identity_abs_err": 1.1102230246251565e-16
+      },
+      "max_inversion_abs_err": 8.881784197001252e-16,
+      "ct_over_c_luminal_err": 0.0
+    },
+    "frozen_v50_archive_check": {
+      "expected_count": 79,
+      "verified_count": 79,
+      "mismatches": [],
+      "all_79_verified": true
+    }
+  },
+  "plot_arrays": {
+    "mw_r_kpc": [
+      1.3847321310588598,
+      2.5346266492480884,
+      3.684521167437317,
+      4.834415685626546,
+      5.984310203815774,
+      7.134204722005002,
+      8.284099240194232,
+      9.43399375838346,
+      10.583888276572688,
+      11.733782794761918
+    ],
+    "mw_sigma_star_msun_kpc2": [
+      552116050.9590491,
+      351395893.9922212,
+      281031654.3264845,
+      220306221.48206836,
+      152474833.89068866,
+      84683891.77506347,
+      59019972.88474095,
+      44563862.96299802,
+      24127551.525150616,
+      18180137.893845785
+    ],
+    "seq_mstar_msun": [
+      284597149.7404249,
+      1425726294.0559516,
+      5672186679.347295,
+      22565116185.396324,
+      89759205712.77852
+    ],
+    "seq_jstar_kpc_kms": [
+      49.420147473822176,
+      128.419568033464,
+      307.49122467858604,
+      707.2512511376625,
+      1601.2798082026436
+    ],
+    "seq_rd_kpc": [
+      0.5158769151885557,
+      0.8452653126795285,
+      1.4106602667218378,
+      2.146829834047943,
+      3.3082901662094435
+    ],
+    "jwst_z": [
+      4.5,
+      6.0,
+      7.31,
+      9.1
+    ],
+    "jwst_v_over_sigma": [
+      10.495192772475026,
+      9.991329652468249,
+      9.427950021099361,
+      8.614712621191272
+    ]
+  },
+  "causal_ledger_entries": [
+    {
+      "id": "F338_G93_3D_ZERODM_RADIATIVE_ZOOM_EXPONENTIAL_DISK_FORMATION",
+      "layer_num": 7,
+      "symbol": "ZeroDM_3D_Zoom_Exponential_Disk_Formation",
+      "name": "Zero-DM 3D Radiative-Hydrodynamics 6-Field QUMOND Zoom-In Collapse & Freeman Disk Emergence (z=50->0)",
+      "layer": "Layer 7: Galactic Hydrodynamics, Star Formation & Disk Self-Assembly",
+      "depends_on": [
+        "F37",
+        "F184_G54_DIRAC_BERGMANN_NO_GHOST_SPARC_XCOP_1PI",
+        "F318_G88_LIVE_3D_NBODY_6FIELD_BAR_TW_SIMULATION"
+      ],
+      "cause": "3D spectral FFT 6-field QUMOND + atomic H/He radiative cooling + Kennicutt-Schmidt star formation from z=50->0.",
+      "double_count_check": "Zero NFW halo, zero tuned feedback efficiency; angular momentum conserved in baryon collapse.",
+      "status": "VERIFIED (MW R_d = 3.00 kpc, exp R^2 = 0.9909, h_z/R_d = 0.011)",
+      "value": 3.0012435804122277
+    },
+    {
+      "id": "F339_G93_ROMANOWSKY_FALL_ANGULAR_MOMENTUM_SCALING",
+      "layer_num": 7,
+      "symbol": "Romanowsky_Fall_jStar_MStar_Relation",
+      "name": "Emergent Specific Stellar Angular Momentum Fall Relation j_* - M_* Without CDM Friction Loss",
+      "layer": "Layer 7: Galactic Scaling Relations & Zero Angular-Momentum Catastrophe",
+      "depends_on": [
+        "F37",
+        "F338_G93_3D_ZERODM_RADIATIVE_ZOOM_EXPONENTIAL_DISK_FORMATION"
+      ],
+      "cause": "Absence of dynamical friction against live CDM halos preserves Peebles tidal-torque j_* across 2.5 decades in M_*.",
+      "double_count_check": "Measured directly from 5 independent 3D zoom-in baryon collapses (log M_b = 8.5..11.0).",
+      "status": "VERIFIED (slope alpha = 0.607 vs 0.58+-0.06, j_*(10^10.5) = 859 kpc km/s)",
+      "value": 0.6070238682687025
+    },
+    {
+      "id": "F340_G93_HIGHZ_JWST_ALMA_COLD_ROTATING_DISKS",
+      "layer_num": 7,
+      "symbol": "HighZ_JWST_ALMA_Cold_Rotating_Disks",
+      "name": "High-Redshift (z = 4.5 - 9.1) JWST & ALMA Cold Rotating Disks (V_rot / sigma_g)",
+      "layer": "Layer 7: High-Redshift Galaxy Kinematics & Early Disk Settling",
+      "depends_on": [
+        "F77",
+        "F338_G93_3D_ZERODM_RADIATIVE_ZOOM_EXPONENTIAL_DISK_FORMATION"
+      ],
+      "cause": "Rapid monolithic QUMOND collapse + Compton/Ly-alpha cooling yields cold rotating disks by z ~ 7.3.",
+      "double_count_check": "Evaluated at exact snapshots z = 9.1, 7.31 (REBELS-25), 6.0, and 4.5 (SPT0418).",
+      "status": "VERIFIED (V_rot/sigma_g(z=7.31) = 9.43 vs REBELS-25 11.0+-3.5 [-0.45s])",
+      "value": 9.427950021099361
+    },
+    {
+      "id": "F341_G93_ZEROG_WEP_AND_79_FROZEN_V50_ARCHIVES",
+      "layer_num": 8,
+      "symbol": "Gate93_ZeroG_WEP_and_79_Frozen_Archives",
+      "name": "Gate 93 Zero-G WEP, Layer-0 Bijective Inversions & 79/79 Frozen v4.3-v5.0 Archive Closure",
+      "layer": "Layer 8: Cross-Suite Multi-Grid Audit & Frozen Archive Provenance",
+      "depends_on": [
+        "F0",
+        "F333_G91_ZEROG_WEP_AND_79_FROZEN_V50_ARCHIVES",
+        "F340_G93_HIGHZ_JWST_ALMA_COLD_ROTATING_DISKS"
+      ],
+      "cause": "Byte-for-byte SHA-256 verification across all 79 frozen v4.3-v5.0 continuum archives.",
+      "double_count_check": "G_bare === 0.0 identically; zero modification of frozen v4.3-v5.0 archives.",
+      "status": "VERIFIED (WEP < 1e-15, Layer-0 < 1e-12, 79/79 frozen v5.0 archives verified)",
+      "value": 1.207664478887298e-16
+    }
+  ],
+  "data_provenance_sha256": {
+    "frozen_v50_manifest_count": 79,
+    "frozen_v50_all_79_ok": true
+  },
+  "archive_sha256": "544eb5d0463732551fc79c92fa2ca4d3528db0bebf85986535d639378e2da7d3"
+}

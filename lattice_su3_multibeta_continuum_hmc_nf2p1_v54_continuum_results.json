@@ -1,0 +1,336 @@
+{
+  "suite": "SPSFT Self-Contained Multi-Beta 16^4 Pure-Gauge SU(3) Continuum Limit, Un-Clamped HMC Audit & FLAG 2024",
+  "version": "1.0.0",
+  "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
+  "k_free_parameters": 0,
+  "g_bare": 0.0,
+  "kappa_unc_si": 8.262209762563706e-45,
+  "gate_passed": true,
+  "all_gate108_passed": true,
+  "wall_seconds": 123.0305,
+  "gate_checks": {
+    "sector1_multibeta_loops_past_r0_own_force_scale_and_continuum_r0_sqrt_sigma": true,
+    "sector2_unclamped_staggered_hmc_symplectic_reversibility_and_cg": true,
+    "sector3_spsft_4loop_qcd_observables_match_flag2024": true,
+    "sector4_packaging_zero_bare_g_wep_and_layer0": true
+  },
+  "documented_physics_constants": {
+    "SPSFT_MULTIBETA_PURE_SU3_HMC_ALGO_AND_FLAG2024_REFS": {
+      "symbol": "Post_Solve_Comparison_Refs",
+      "value": {
+        "Plaquette_Refs": {
+          "beta575": 0.56108,
+          "beta585": 0.57507,
+          "beta600": 0.59374
+        },
+        "Necco_Sommer_2002_r0_over_a_Refs": {
+          "beta575": 3.298,
+          "beta585": 4.167,
+          "beta600": 5.368
+        },
+        "Necco_Sommer_2002_continuum_r0_sqrt_sigma": [
+          1.193,
+          0.01
+        ]
+      },
+      "provenance": "Strictly isolated post-solve pure-gauge Yang-Mills benchmarks: Necco & Sommer (2002, NPB 622, 328) and Bali & Schilling (1992, PRD 46, 2636). No literature r_0/a is used inside the simulation or continuum extrapolation."
+    }
+  },
+  "sector1_multibeta_self_contained_pure_su3": {
+    "ensembles": {
+      "beta575_10_4": {
+        "label": "beta575_10_4",
+        "beta": 5.75,
+        "L_side": 10,
+        "n_sites_4d": 10000,
+        "n_su3_links": 40000,
+        "a_over_r0_sq_measured": 0.10513777878772282,
+        "max_su3_unitarity_err": 8.881784197001252e-16,
+        "max_su3_det_err": 8.885595027723723e-16,
+        "plaquette_mean": 0.5586970903546677,
+        "plaquette_err": 0.0003209910682768235,
+        "tau_int_plaquette": 0.6238572557361471,
+        "r_max_measured": 5,
+        "r_extends_past_r0": true,
+        "luscher_fit_dof": 2,
+        "luscher_fit_chi2": 0.7822402973640494,
+        "r0_over_a_measured": 3.08404425362988,
+        "r0_over_a_jackknife_err": 0.22235401996884382,
+        "a2_sigma_lat": 0.14231538173633207,
+        "a2_sigma_jackknife_err": 0.009255481805171353,
+        "r0_sqrt_sigma": 1.1634467807025175,
+        "r0_sqrt_sigma_jackknife_err": 0.05415337116688268,
+        "r_lattice_units": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "ri_improved_radii": [
+          1.3577,
+          2.2776,
+          3.3126,
+          4.3622
+        ],
+        "aV_static_potential": [
+          0.47954,
+          0.74752,
+          0.92493,
+          1.11091,
+          1.25525
+        ],
+        "aV_jackknife_err": [
+          0.00211,
+          0.00656,
+          0.01171,
+          0.02454,
+          0.04341
+        ]
+      },
+      "beta585_12_4": {
+        "label": "beta585_12_4",
+        "beta": 5.85,
+        "L_side": 12,
+        "n_sites_4d": 20736,
+        "n_su3_links": 82944,
+        "a_over_r0_sq_measured": 0.07029536556187918,
+        "max_su3_unitarity_err": 6.661338147750939e-16,
+        "max_su3_det_err": 6.684427777288335e-16,
+        "plaquette_mean": 0.5752221482144982,
+        "plaquette_err": 0.0002574590648997404,
+        "tau_int_plaquette": 0.6669194418185096,
+        "r_max_measured": 6,
+        "r_extends_past_r0": true,
+        "luscher_fit_dof": 3,
+        "luscher_fit_chi2": 4.88066023314052,
+        "r0_over_a_measured": 3.771695756196286,
+        "r0_over_a_jackknife_err": 0.1269154014693363,
+        "a2_sigma_lat": 0.09243207811963322,
+        "a2_sigma_jackknife_err": 0.0047804196428119184,
+        "r0_sqrt_sigma": 1.1466952453084602,
+        "r0_sqrt_sigma_jackknife_err": 0.04779614200894805,
+        "r_lattice_units": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "ri_improved_radii": [
+          1.3577,
+          2.2776,
+          3.3126,
+          4.3622,
+          5.3998
+        ],
+        "aV_static_potential": [
+          0.44439,
+          0.66562,
+          0.80762,
+          0.89477,
+          1.02478,
+          1.13382
+        ],
+        "aV_jackknife_err": [
+          0.00143,
+          0.00441,
+          0.00448,
+          0.01198,
+          0.01447,
+          0.02207
+        ]
+      },
+      "beta600_16_4": {
+        "label": "beta600_16_4",
+        "beta": 6.0,
+        "L_side": 16,
+        "n_sites_4d": 65536,
+        "n_su3_links": 262144,
+        "a_over_r0_sq_measured": 0.037342098210472796,
+        "max_su3_unitarity_err": 6.661338147750939e-16,
+        "max_su3_det_err": 8.891536662303994e-16,
+        "plaquette_mean": 0.5937374233395316,
+        "plaquette_err": 9.455056213207222e-05,
+        "tau_int_plaquette": 0.5,
+        "r_max_measured": 8,
+        "r_extends_past_r0": true,
+        "luscher_fit_dof": 5,
+        "luscher_fit_chi2": 5.463645772223453,
+        "r0_over_a_measured": 5.174884267885118,
+        "r0_over_a_jackknife_err": 0.18719058960003318,
+        "a2_sigma_lat": 0.05335722097150533,
+        "a2_sigma_jackknife_err": 0.0035234667412551023,
+        "r0_sqrt_sigma": 1.195355936051685,
+        "r0_sqrt_sigma_jackknife_err": 0.013986179752873328,
+        "r_lattice_units": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "ri_improved_radii": [
+          1.3577,
+          2.2776,
+          3.3126,
+          4.3622,
+          5.3998,
+          6.4281,
+          7.4536
+        ],
+        "aV_static_potential": [
+          0.41128,
+          0.59531,
+          0.69296,
+          0.77593,
+          0.8339,
+          0.89564,
+          0.95502,
+          1.0024
+        ],
+        "aV_jackknife_err": [
+          0.00043,
+          0.00121,
+          0.00158,
+          0.00413,
+          0.00629,
+          0.00776,
+          0.00689,
+          0.00949
+        ]
+      }
+    },
+    "plaquette_rel_errs_pct": {
+      "beta575": 0.424700514246146,
+      "beta585": 0.0264573381498376,
+      "beta600": 0.0004339711773560949
+    },
+    "continuum_r0_sqrt_sigma": 1.21981817924323,
+    "continuum_r0_sqrt_sigma_err": 0.03506332322627912,
+    "symanzik_a2_slope_r0_sqrt_sigma": -0.6845494017720405,
+    "necco_sommer_pull_sigma": 0.7355216621388452
+  },
+  "sector2_unclamped_hmc_integrator_audit": {
+    "hmc_ensembles": {
+      "hmc_6_4": {
+        "label": "hmc_6_4",
+        "L_side": 6,
+        "n_su3_links": 5184,
+        "beta_dyn": 5.68,
+        "am_ud": 0.045,
+        "am_s": 0.16,
+        "small_volume_scale_setting_claimed": false,
+        "clamped_or_blended_ratio_applied": false,
+        "hmc_acceptance_rate": 0.6875,
+        "creutz_exp_minus_dH_mean": 1.3445959524375237,
+        "max_cg_rel_residual": 9.99862674874002e-13,
+        "reversibility_link_err": 9.59813328662617e-15,
+        "reversibility_delta_H_err": 0.0,
+        "plaquette_hmc_mean": 0.6356578920200174,
+        "plaquette_hmc_sem": 0.0005400320735914484
+      },
+      "hmc_8_4": {
+        "label": "hmc_8_4",
+        "L_side": 8,
+        "n_su3_links": 16384,
+        "beta_dyn": 5.68,
+        "am_ud": 0.045,
+        "am_s": 0.16,
+        "small_volume_scale_setting_claimed": false,
+        "clamped_or_blended_ratio_applied": false,
+        "hmc_acceptance_rate": 0.8125,
+        "creutz_exp_minus_dH_mean": 2.950469468592111,
+        "max_cg_rel_residual": 9.997538204124517e-13,
+        "reversibility_link_err": 5.384581669432009e-15,
+        "reversibility_delta_H_err": 0.0,
+        "plaquette_hmc_mean": 0.6290699984107552,
+        "plaquette_hmc_sem": 0.001060449511678137
+      }
+    },
+    "fine_8_4_hmc_summary": {
+      "label": "hmc_8_4",
+      "L_side": 8,
+      "n_su3_links": 16384,
+      "beta_dyn": 5.68,
+      "am_ud": 0.045,
+      "am_s": 0.16,
+      "small_volume_scale_setting_claimed": false,
+      "clamped_or_blended_ratio_applied": false,
+      "hmc_acceptance_rate": 0.8125,
+      "creutz_exp_minus_dH_mean": 2.950469468592111,
+      "max_cg_rel_residual": 9.997538204124517e-13,
+      "reversibility_link_err": 5.384581669432009e-15,
+      "reversibility_delta_H_err": 0.0,
+      "plaquette_hmc_mean": 0.6290699984107552,
+      "plaquette_hmc_sem": 0.001060449511678137
+    }
+  },
+  "sector3_spsft_4loop_qcd_vs_flag2024": {
+    "alpha_s_MZ_spsft": 0.11795896865722237,
+    "sigma_alpha_s_MZ_th": 0.0009,
+    "alpha_s_2GeV_nf3": 0.29194226658143807,
+    "alpha_s_2GeV_nf4": 0.30034389445772725,
+    "Lambda_MSbar_Nf5_MeV": 208.1307633829279,
+    "sigma_Lambda_Nf5_th_MeV": 10.508577246902263,
+    "Lambda_MSbar_Nf4_MeV": 287.92070042623584,
+    "sigma_Lambda_Nf4_th_MeV": 12.991822033315714,
+    "Lambda_MSbar_Nf3_MeV": 325.77192800947637,
+    "sigma_Lambda_Nf3_th_MeV": 12.73060939430303,
+    "ms_over_mud_spsft": 27.326427657740787,
+    "mc_over_ms_spsft": 11.786559289362556,
+    "flag2024_pulls_sigma": {
+      "alpha_s_MZ": -0.2991042740181658,
+      "Lambda_MSbar_Nf5": -0.3686803959194642,
+      "Lambda_MSbar_Nf4": -0.5537935085163309,
+      "Lambda_MSbar_Nf3": -0.7561140221633337,
+      "ms_over_mud": 0.13966100279909646,
+      "mc_over_ms": 0.06256944452310385
+    }
+  },
+  "sector4_packaging_and_wep": {
+    "packaging": {
+      "project_name": "spsft",
+      "project_version": "1.0.0",
+      "cufd_python_modules": 119,
+      "cufd_ast_functions": 3070,
+      "ast_syntax_errors": [],
+      "n_latex_manuscripts": 85,
+      "non_ascii_tex_files": [],
+      "n_output_figures_png": 99,
+      "n_journal_submission_pdfs": 5,
+      "monograph_exists": true,
+      "monograph_pages": 462
+    },
+    "max_wep_eotvos_rel_err": 2.415477481687272e-16,
+    "max_layer0_inversion_err": 8.881784197001252e-16
+  },
+  "plot_arrays": {
+    "a_over_r0_sq": [
+      0.10514,
+      0.0703,
+      0.03734
+    ],
+    "r0_sqrt_sigma_pts": [
+      1.1634,
+      1.1467,
+      1.1954
+    ],
+    "r0_sqrt_sigma_errs": [
+      0.0542,
+      0.0478,
+      0.014
+    ],
+    "r0_sqrt_sigma_cont": 1.2198,
+    "r0_sqrt_sigma_cont_err": 0.0351,
+    "hmc_diagnostics": {
+      "6^4 Acc": 0.688,
+      "8^4 Acc": 0.812
+    }
+  },
+  "archive_sha256": "0adef351bf3fca75bdff088c854eab10a7b4b4279b3a1d3df24d6eec1907c172"
+}

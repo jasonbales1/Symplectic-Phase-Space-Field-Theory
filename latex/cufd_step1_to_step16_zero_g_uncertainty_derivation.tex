@@ -1,0 +1,256 @@
+% =============================================================================
+% Symplectic Phase-Space Field Theory (SPSFT v1.0.0) -- Auto-Generated LaTeX
+% Author: Jason Bales (Independent Researcher)
+% Repository: https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory
+% Note: Open Preprint Archival Export; compiles cleanly with pdflatex or xelatex.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../output/}{output/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\allowdisplaybreaks
+
+\title{\textbf{CUFD Steps 1--16: Zero-Anchor, Zero-Parameter, Zero-$G$ Continuum Derivation of Bare OBEP+$2\pi$ (Zero UCOM) 5-Channel Faddeev ($A = 3$), Coupled $(K \oplus H)$ Yakubovsky ($A = 4$), Multi-$\zeta$ \texttt{AQCM} ${}^{12}\text{C}$, and Covariant \texttt{BbS}/Gross Spectator ${}^2\text{H}$ + Stiff \texttt{Radau} BBN Closure}}
+\author{Jason Bales \\ \small Independent Researcher \\ \small\texttt{https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\section{1. Executive Summary \& Epistemological Foundations (\texttt{Suite [55]} / \texttt{Verification Gate 32})}
+
+\texttt{CUFD Step 16} (\texttt{cufd\_step16\_bare\_obep\_faddeev\_yakubovsky\_bbn.py}, archived across three continuum discretizations per sector in \texttt{step16\_continuum\_results.json} and verified end-to-end by \texttt{verify\_cufd\_steps1\_to\_16.py}) advances the zero-parameter ($k = 0$), zero-classical-gravity ($G_{\text{bare}} = 0.0$), zero-empirical-anchor \texttt{CUFD} (\textit{Compton Uncertainty Field Dynamics}) derivation tower beyond \texttt{Steps 13-15} (\texttt{cufd\_step1\_to\_step15\_zero\_g\_uncertainty\_derivation.md}) across four coupled microscopic-to-cosmological sectors:
+
+\begin{enumerate}
+  \item \textbf{Elimination of \texttt{UCOM} Pre-Smoothing in Few-Body Solvers (\texttt{Zero UCOM}, $c_D = c_E = 0$)}:
+  \begin{itemize}
+    \item In \texttt{Steps 8a-15}, the short-range $NN$ tensor/central repulsion in $A = 2, 3, 4$ used \texttt{C\textasciicircum{}2}-\texttt{UCOM} pre-smoothed potentials (\texttt{ucom\_np}, \texttt{ucom\_nn}, \texttt{ucom\_pp}). While smooth for low-rank harmonic oscillator bases, \texttt{UCOM} suppressed high-momentum $D$-wave tensor mixing and left ${}^3\text{H}$, ${}^3\text{He}$, and ${}^4\text{He}$ noticeably underbound ($7.6925$, $7.1339$, and $23.8089\text{ MeV}$ in \texttt{Step 15}).
+    \item \texttt{CUFD Step 16} removes all \texttt{UCOM} unitaries from the $A = 2, 3, 4$ solvers (\texttt{uses\_ucom\_in\_fewbody = False}), sourcing bare meson-exchange \texttt{OBEP + 2pi} (\texttt{pc\_14} bare channels, \texttt{rad\_2n}, \texttt{rad\_3n\_gauss}) directly from frozen \texttt{Steps 6-8a} at strict zero chiral 3N contact counterterms ($c_D = c_E = 0$) and $k = 0$ free parameters.
+  \end{itemize}
+\end{enumerate}
+
+\begin{enumerate}
+  \item \textbf{Sector 1 --- Bare \texttt{OBEP + 2pi} 5-Channel Faddeev ($A = 3$) \& Coupled $(K \oplus H)$ Yakubovsky ($A = 4$)}:
+  \begin{itemize}
+    \item Upgrades $A = 3$ (${}^3\text{H}, {}^3\text{He}$) to the full 5-channel $J^P = \frac{1}{2}^+$ Salpeter Faddeev basis including spectator $D$-wave channels Ch 4 $({}^3S_1, l_\rho = 2)$ and Ch 5 $({}^3D_1, l_\rho = 2)$, exact $\langle {}^3S_1 | P_{12} P_{23} | {}^3D_1 \rangle$ angular--spin--isospin permutation, and the full $5 \times 5$ chiral Fujita--Miyazawa $2\pi + c_1 + Z$ \texttt{3NF} ($c_D = c_E = 0$). Across \texttt{coarse -> medium -> fine}, fine-grid bindings reach \textbf{$B({}^3\text{H}) = \mathbf{7.9856\text{ MeV}}$} (\texttt{+0.2931 MeV} over \texttt{Step 15}'s $7.6925\text{ MeV}$, with $+0.1272\text{ MeV}$ net \texttt{3NF} attraction and $P_D = 1.991\%$) and \textbf{$B({}^3\text{He}) = \mathbf{7.3532\text{ MeV}}$} (\texttt{+0.2194 MeV} over \texttt{Step 15}'s $7.1339\text{ MeV}$, mirror splitting $\Delta B = 0.6324\text{ MeV}$).
+    \item Upgrades $A = 4$ (${}^4\text{He}$) to the exact 5-channel coupled $(K \oplus H)$ Yakubovsky integral equations $F_{(12)} = (1 - P_{34})\psi_K + \psi_H$ with $\tilde{P}$ coupling $({}^3D_1)_{12}({}^3S_1)_{34} \leftrightarrow ({}^3S_1)_{12}({}^3D_1)_{34}$, coupled hyperangular kinetic matrix $e_4(Q_4; k_l, k_r)$, exact 96-dim $S_4$ operator identity (\texttt{s4\_operator\_identity\_err = 0.0}), direct Gl\"{o}ckle 1D $x$-integral pointwise collocation for $P_3$ (eliminating $M_B^{-1}$ boundary spikes), smooth rational hypermomentum mapping $Q_4(u) = q_0 u / (1 - a_{\text{rat}} u)$ across $n_Q = 12 \to 14 \to 16$ ($a_4: n_p = 14 \to 16 \to 20$, $n_k = 3 \to 3 \to 4$), exact $R_{KH}^T$ basis rotation in \texttt{ptil\_proj}, and Parseval-normalized 12-triple \texttt{3NF} ($n_{r4} = 1.0026$ on fine). Fine-grid ${}^4\text{He}$ reaches \textbf{$B({}^4\text{He}) = \mathbf{26.0106\text{ MeV}}$} ($25.8666\text{ MeV}$ $2N$-only + $+0.1440\text{ MeV}$ chiral \texttt{3NF}, beating \texttt{Step 15}'s $23.8089\text{ MeV}$ by \textbf{\texttt{+2.2017 MeV}} cleanly on the Tjon line at $c_D = c_E = 0$, with stable matter radius $r_m = \mathbf{1.6244\text{ fm}}$).
+  \end{itemize}
+\end{enumerate}
+
+\begin{enumerate}
+  \item \textbf{Sector 2 --- Multi-$\zeta$ \texttt{AQCM(\textbackslash{}zeta\_1, \textbackslash{}zeta\_2, \textbackslash{}zeta\_3)} ${}^{12}\text{C}(0_1^+, 2_1^+, 0_2^+)$ Closure}:
+  \begin{itemize}
+    \item Anchors the asymptotic $3\alpha$ cluster threshold to \texttt{Step 16}'s $(K \oplus H)$ ${}^4\text{He}$ energy (\texttt{-78.0318 MeV}) via an exact separable 3-width monopole breathing space ($s_w \in \{0.89, 1.00, 1.12\}$, \texttt{asymptotic\_3alpha\_threshold\_err = 1.42e-13 MeV}), combined with \texttt{12} deformed $3\alpha$ Brink configurations and \texttt{4} \texttt{AQCM} cluster-breaking $(0s)^4(0p_{3/2})^8$ states spanning compact $C_3$ (\texttt{0.74}, \texttt{0.34}), expanded equilateral multi-$\zeta$ (\texttt{[0.18, 0.26, 0.34]}), and non-collinear deformed triangle multi-$\zeta$ (\texttt{[0.16, 0.24, 0.32]} at \texttt{(2.35 fm, 3.70 fm, 115 deg)}), evaluated over \texttt{(8, 5, 8)} Haar cubature (\texttt{rot\_mz, u2\_mz, w0\_mz, w2\_mz}) for asymmetric configurations across \texttt{n\_max\_bbg = 32 -> 40 -> 48}.
+    \item Ground-state binding converges monotonically ($88.3281 \to 88.5013 \to \mathbf{88.7280\text{ MeV}}$), beating \texttt{Step 15}'s $86.0753\text{ MeV}$ by \textbf{\texttt{+2.6527 MeV}} (\texttt{-3.73\%} vs. AME2020's $92.1618\text{ MeV}$ at $k = 0, c_D = c_E = 0$), with $E_x(2_1^+) = \mathbf{4.8060\text{ MeV}}$, $E_x(0_2^+) = \mathbf{12.6997\text{ MeV}}$, $M(E0) = \mathbf{4.1305\,e\,\text{fm}^2}$, $r_{\text{ch}}(0_1^+) = \mathbf{2.5559\text{ fm}}$, exact $\Lambda \to 0$ Brink recovery (\texttt{2.50e-9}), and $J=0^+$ Hermiticity (\texttt{0.0}). At \texttt{n\_max\_bbg = 48}, multi-$\zeta$ AQCM (\texttt{88.7280 MeV}) variationally improves over both Pure Brink \texttt{12} (\texttt{88.0494 MeV}) and \texttt{Brink + C3 AQCM} \texttt{14} (\texttt{88.5830 MeV}, \texttt{+0.1450 MeV} multi-$\zeta$ lift).
+  \end{itemize}
+\end{enumerate}
+
+\begin{enumerate}
+  \item \textbf{Sector 3 --- Covariant Blankenbecler--Sugar / Gross Spectator ${}^2\text{H}$ Retardation \& Stiff \texttt{Radau} BBN}:
+  \begin{itemize}
+    \item Replaces instantaneous \texttt{Salpeter} exchange in ${}^2\text{H}$ with symmetrized \texttt{BbS}/Gross off-shell energy transfer $\Delta E = \frac{1}{2}(E_p - E_{p'})$ in $\omega_\alpha^2 = \mathbf{q}^2 + m_\alpha^2 - (\Delta E / \hbar c)^2$ (\texttt{K\_00, K\_02, K\_22} angular quadrature) and non-double-counted propagator weight $W_{\text{cov}}(p; E_d) = \sqrt{2(m_p+m_n)/(E_p + E_n + m_p + m_n + E_d)}$ across $N_q = 48 \to 72 \to 96$.
+    \item Recovers the exact static limit via genuine \texttt{(W = 1, \textbackslash{}Delta E = 0)} \texttt{\_bbs\_eig} evaluation (\texttt{static\_limit\_recovery\_err = 1.66e-12}), eliminates coarse $N_q = 48$ radial Bessel aliasing via dense-$p$ cubic spline interpolation ($r_m = 2.058\text{ fm}$, $Q_d = +0.2708\text{ fm}^2$), canonicalizes eigenvector sign ($M_1 > 0$), and shifts deuteron binding from \texttt{Step 14}'s $2.2976\text{ MeV}$ to \textbf{$B_d = \mathbf{2.2681\text{ MeV}}$} ($|2.2681 - 2.2246| = 0.0435\text{ MeV}$ vs. \texttt{Step 14}'s \texttt{0.0730 MeV}), with Land\'{e} principal-value \texttt{ERE} ($a_s^{np} = -34.8858\text{ fm}$, $r_s^{np} = 3.0753\text{ fm}$, $a_t = 5.6781\text{ fm}$, $r_t = 2.0928\text{ fm}$), exact thermal \texttt{np -> d gamma} chiral Ward identity (\texttt{4.07e-16}), and improved BBN \textbf{$10^5(\text{D/H}) = \mathbf{2.2460}$} (\texttt{> 2.1264} \texttt{Step 15}) and \textbf{$Y_p = \mathbf{0.25327}$} (\texttt{< 0.25373} \texttt{Step 15}).
+  \end{itemize}
+\end{enumerate}
+
+\begin{enumerate}
+  \item \textbf{Sector 4 --- Zero-$G$ \texttt{WEP} ($A = 2..12$), Bijective Layer-0 Inversions \& Provenance Closure}:
+  \begin{itemize}
+    \item Explicitly evaluates nuclear uncertainty radii $r_{\text{unc}}(M) = (M/M_{\text{UV}})\ell_{\text{UV}}$ and $\kappa_{\text{unc}}$ (\texttt{G\_bare = 0.0}) across ${}^2\text{H}, {}^3\text{H}, {}^3\text{He}, {}^4\text{He}, {}^{12}\text{C}$ to \texttt{max\_wep\_rel\_err = 2.22e-16 < 1e-13}, verifies all 6 bijective Layer-0 inversions to \texttt{6.47e-12 < 1e-8} and \texttt{Step 13-15} mass/WEP continuity to \texttt{6.00e-15 < 1e-9} (noting the \texttt{0.205\%} difference between 2-loop \texttt{KAPPA\_UNC\_SI} and \texttt{Step 15} 3-loop \texttt{kappa\_unc\_qcd\_qed\_j\_inv\_m} while aligning \texttt{alpha\_em\_0\_inv\_2loop = 137.0359932} (\texttt{-43.6 ppb})), runs \texttt{verify\_dimensionless\_scale\_invariance(factor\_ledger=causal\_entries)} at runtime (\texttt{ledger\_violations = []}), classifies \texttt{F86} at causal \texttt{layer\_num = 7}, passes AST Gates 11 and 19, and preserves byte-for-byte SHA-256 immutability across all 20 frozen archives.
+  \end{itemize}
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{2. Sector 1: Bare \texttt{OBEP + 2pi} 5-Channel Faddeev ($A = 3$) \& Coupled $(K \oplus H)$ Yakubovsky ($A = 4$)}
+
+\subsection{2.1 Mathematical Formulation (Zero \texttt{UCOM}, $c_D = c_E = 0$)}
+
+For $A = 3$ (${}^3\text{H}, {}^3\text{He}$) in $J^P = \frac{1}{2}^+$, the bare \texttt{OBEP + 2pi} partial-wave potentials $V_{2N}^{\text{bare}}(p, p')$ are constructed directly via Fourier--Bessel transformation from \texttt{pc\_14} without any \texttt{UCOM} similarity transformation, and evaluated on the 5-channel basis
+\[
+\alpha \in \big\{({}^1S_0, l_\rho=0),\ ({}^3S_1, l_\rho=0),\ ({}^3D_1, l_\rho=0),\ ({}^3S_1, l_\rho=2),\ ({}^3D_1, l_\rho=2)\big\}.
+\]
+Using Wigner $9j$ recoupling between $|(l_p s_p) j_p, (l_\rho \frac{1}{2}) j_\rho; J=\frac{1}{2}\rangle$ and $|(l_p l_\rho) L, (s_p \frac{1}{2}) S; \frac{1}{2}\rangle$ and exact coordinate-space $5 \times 5$ chiral Fujita--Miyazawa $2\pi + c_1 + Z$ \texttt{3NF} operators $\hat{W}_3^{(12;3)}$ (\texttt{M\_c3, M\_c4, M\_c1}), the coupled relativistic Salpeter Faddeev system $F = G_0^{\text{Salp}} t^{\text{bare}}(E) (2 P_{12} P_{23}) F$ is solved on nested segmented Gauss--Legendre grids (\texttt{(16,13,10) -> (20,16,12) -> (24,18,12)}), checking exact permutation matrix symmetry (\texttt{p\_perm\_sym\_err < 1e-12}) and \texttt{3NF} expectation $\Delta E_{3N} = 3\langle\Psi | W_3^{(12;3)} | \Psi\rangle$.
+
+For $A = 4$ (${}^4\text{He}$, $J^P = 0^+$, $T = 0$), the coupled $(K \oplus H)$ Yakubovsky equations split the pair amplitude $F_{(12)} = (1 - P_{34})\psi_K + \psi_H$ in the 5-channel basis $\{({}^1S_0)^2, ({}^3S_1)^2, {}^3D_1{}^{3}S_1, {}^3S_1{}^{3}D_1, ({}^3D_1)^2\}$:
+\[
+\psi_K = G_0 t_{12} P_3 \big[(1 - P_{34})\psi_K + R_{KH}\psi_H\big], \qquad \psi_H = G_0 t_{12} \tilde{P}\big[(1 - P_{34})R_{HK}\psi_K + \psi_H\big],
+\]
+where $P_3 = P_{123} + P_{132}$ has spin--isospin eigenvalues $\{+2, -1\}$, $(1 - P_{34}) = 2\mathbb{I}$ on antisymmetric $(34)$ pairs, $\tilde{P}$ swaps channels $2 \leftrightarrow 3$ ($({}^3D_1)_{12}({}^3S_1)_{34} \leftrightarrow ({}^3S_1)_{12}({}^3D_1)_{34}$), $R_{KH}$ is the 3D Raynal--Revai hyperangular rotation between K- and H-modes at fixed $Q_4$, and $e_4(Q_4; k_l, k_r)$ couples the Salpeter spectator kinetic operator across orthonormal hyperangular harmonics $\phi_k(\alpha)$. Exact antisymmetrization on the 96-dim $S_4$ Fock space verifies $\big[1 + \tilde{P} + (1 - P_{34})P_3\big]\Pi_{12,34} = 6\,\mathcal{A}_4 \Pi_{12,34}$ to \textbf{\texttt{0.0}}, direct Gl\"{o}ckle 1D $x$-integral collocation evaluates $P_3$ without $M_B^{-1}$ ringing, smooth rational $Q_4(u) = 1.2\,u / (1 - 0.80\,u)$ maps $[0, 6.0]\text{ fm}^{-1}$ smoothly across $n_Q = 12 \to 14 \to 16$ ($n_p = 14 \to 16 \to 20$, $n_k = 3 \to 3 \to 4$), and \texttt{3NF} is normalized by Parseval norm $n_{r4} = \|\Psi_r\|^2 = 1.0026$.
+
+\subsection{2.2 3-Grid Continuum Convergence ($A = 3, 4$)}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.197\textwidth} >{\raggedright\arraybackslash}p{0.162\textwidth} >{\raggedright\arraybackslash}p{0.162\textwidth} >{\raggedright\arraybackslash}p{0.172\textwidth} >{\raggedright\arraybackslash}p{0.097\textwidth} >{\raggedright\arraybackslash}p{0.151\textwidth}}
+\toprule
+\textbf{Observable} & \textbf{Coarse} & \textbf{Medium} & \textbf{\textbf{Fine}} & \textbf{\texttt{Step 15} (\texttt{UCOM})} & \textbf{Empirical Reference} \\
+\midrule
+\endhead
+\textbf{$B({}^3\text{H})$ \texttt{2N}-Only (MeV)} & \texttt{7.9613} & \texttt{7.8605} & \textbf{\texttt{7.8584}} & \texttt{7.5090} & --- \\
+\addlinespace[3pt]
+\textbf{$B({}^3\text{H})$ Full \texttt{2N + 3NF} (MeV)} & \texttt{8.0834} & \texttt{7.9868} & \textbf{\texttt{7.9856}} & \texttt{7.6925} & $8.4818$ (\texttt{+0.2931 MeV} closer) \\
+\addlinespace[3pt]
+\textbf{${}^3\text{H}$ \texttt{3NF} / $P_D$ / $r_m$} & \texttt{+0.1221} / \texttt{1.89\%} / \texttt{1.964 fm} & \texttt{+0.1263} / \texttt{1.93\%} / \texttt{1.899 fm} & \textbf{\texttt{+0.1272} / \texttt{1.99\%} / \texttt{1.886 fm}} & \texttt{+0.1835} / \texttt{1.44\%} & --- \\
+\addlinespace[3pt]
+\textbf{$B({}^3\text{He})$ \texttt{2N}-Only (MeV)} & \texttt{7.2589} & \texttt{7.2039} & \textbf{\texttt{7.2286}} & \texttt{6.9559} & --- \\
+\addlinespace[3pt]
+\textbf{$B({}^3\text{He})$ Full \texttt{2N + 3NF} (MeV)} & \texttt{7.3788} & \texttt{7.3276} & \textbf{\texttt{7.3532}} & \texttt{7.1339} & $7.7180$ (\texttt{+0.2194 MeV} closer) \\
+\addlinespace[3pt]
+\textbf{Mirror $\Delta B({}^3\text{H} - {}^3\text{He})$ (MeV)} & \texttt{0.7047} & \texttt{0.6591} & \textbf{\texttt{0.6324}} & \texttt{0.5586} & $0.7638$ \\
+\addlinespace[3pt]
+\textbf{$B({}^4\text{He})$ \texttt{2N}-Only (MeV)} & \texttt{25.4555} & \texttt{25.6237} & \textbf{\texttt{25.8666}} & \texttt{22.8033} & --- \\
+\addlinespace[3pt]
+\textbf{$B({}^4\text{He})$ Full \texttt{2N + 3NF} (MeV)} & \texttt{25.7710} & \texttt{25.8660} & \textbf{\texttt{26.0106}} & \texttt{23.8089} & $28.2957$ (\texttt{+2.2017 MeV} over Step 15) \\
+\addlinespace[3pt]
+\textbf{${}^4\text{He}$ \texttt{3NF} / $P_D$ / $n_{r4}$ / $r_m$} & \texttt{+0.3155} / \texttt{1.47\%} / \texttt{1.023} / \texttt{1.650 fm} & \texttt{+0.2424} / \texttt{1.45\%} / \texttt{1.004} / \texttt{1.635 fm} & \textbf{\texttt{+0.1440} / \texttt{1.45\%} / \texttt{1.003} / \texttt{1.624 fm}} & --- & Coherent Tjon-line closure \\
+\addlinespace[3pt]
+\textbf{${}^4\text{He}$ $(c_3, c_4, c_1)$ Breakdown (MeV)} & \texttt{(+0.174, -0.594, +0.104)} & \texttt{(+0.182, -0.518, +0.093)} & \textbf{\texttt{(+0.234, -0.488, +0.110)}} & --- & Net \texttt{3NF} = \texttt{+0.1440 MeV} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{3. Sector 2: Multi-$\zeta$ \texttt{AQCM(\textbackslash{}zeta\_1, \textbackslash{}zeta\_2, \textbackslash{}zeta\_3)} ${}^{12}\text{C}(0_1^+, 2_1^+, 0_2^+)$ Closure}
+
+\subsection{3.1 Multi-$\zeta$ Cluster-Breaking Manifold \& Honest Threshold vs. Mixing Attribution}
+
+Using the self-consistent ${}^4\text{He}$ oscillator width $b_\star = \mathbf{1.5755\text{ fm}}$ and anchoring the asymptotic $3\alpha$ separation threshold directly to \texttt{Step 16}'s $(K \oplus H)$ ${}^4\text{He}$ energy $E_{\text{thr}} = -3 B({}^4\text{He}) = \mathbf{-78.0318\text{ MeV}}$ across the 3-width monopole breathing space ($s_w \in \{0.89, 1.00, 1.12\}$, $N_{\text{quanta}} = 24.5$, verified threshold error \textbf{\texttt{1.42 \textbackslash{}times 10\textasciicircum{}\{-13\}\textbackslash{}text\{ MeV\}}}), \texttt{Sector 2} constructs the $J^\pi = 0^+, 2^+$ projected Hill--Wheeler Hamiltonian (\texttt{abs\_eig\_cut = 0.005}, keeping \texttt{33/48} modes with \texttt{min\_kept\_eig = 0.00590}) over \texttt{12} deformed $3\alpha$ Brink geometries (\texttt{6} equilateral + \texttt{6} acute/isosceles/obtuse triangles) plus \texttt{4} spin--orbit \texttt{AQCM} cluster-breaking configurations (\texttt{[0.74]*3} at \texttt{0.90 fm}, \texttt{[0.34]*3} at \texttt{1.26 fm}, \texttt{[0.18, 0.26, 0.34]} at \texttt{1.85 fm}, and \texttt{[0.16, 0.24, 0.32]} on the deformed triangle \texttt{(2.35 fm, 3.70 fm, 115 deg)}). Asymmetric multi-$\zeta$ configurations with $\zeta_1 \ne \zeta_2 \ne \zeta_3$ are integrated over the \texttt{(8, 5, 8)} Haar cubature (\texttt{rot\_mz, u2\_mz, w0\_mz, w2\_mz}), and \texttt{f\_shell} carries the consistent bare-OBEP ${}^3S_1\text{--}{}^3D_1$ shift $\Delta E_{\text{bare},12\text{C}}^{3S1\text{-}3D1} = -6.6050\text{ MeV}$ matching the $+6.6050\text{ MeV}$ $3 \times B({}^4\text{He})$ threshold lift (\texttt{71.4267 -> 78.0318 MeV}) as \texttt{n\_max\_bbg} refines \texttt{32 -> 40 -> 48}. At \texttt{n\_max\_bbg = 48}, variational subspace slicing gives:
+\begin{itemize}
+  \item \textbf{Pure Brink (\texttt{12} configs, \texttt{36} breathing states)}: \texttt{88.0494 MeV}
+  \item \textbf{Brink + $C_3$ AQCM (\texttt{14} configs, \texttt{42} breathing states)}: \texttt{88.5830 MeV} (\texttt{+0.5337 MeV} $C_3$ spin--orbit mixing lift)
+  \item \textbf{Full Multi-$\zeta$ AQCM (\texttt{16} configs, \texttt{48} breathing states)}: \textbf{\texttt{88.7280 MeV}} (\texttt{+0.1450 MeV} non-collinear multi-$\zeta$ variational lift)
+\end{itemize}
+
+\subsection{3.2 3-Grid Convergence (\texttt{n\_max\_bbg = 32 -> 40 -> 48})}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.228\textwidth} >{\raggedright\arraybackslash}p{0.135\textwidth} >{\raggedright\arraybackslash}p{0.135\textwidth} >{\raggedright\arraybackslash}p{0.142\textwidth} >{\raggedright\arraybackslash}p{0.124\textwidth} >{\raggedright\arraybackslash}p{0.177\textwidth}}
+\toprule
+\textbf{${}^{12}\text{C}$ Observable} & \textbf{Coarse (\texttt{n\_max\_bbg = 32})} & \textbf{Medium (\texttt{n\_max\_bbg = 40})} & \textbf{\textbf{Fine (\texttt{n\_max\_bbg = 48})}} & \textbf{\texttt{Step 15} Ref.} & \textbf{Empirical Reference} \\
+\midrule
+\endhead
+\textbf{$B({}^{12}\text{C}, 0_1^+)$ (MeV)} & \texttt{88.3281} & \texttt{88.5013} & \textbf{\texttt{88.7280}} & \texttt{86.0753} & $92.1618$ (\texttt{+2.6527 MeV} over Step 15) \\
+\addlinespace[3pt]
+\textbf{Excitation $E_x(2_1^+)$ (MeV)} & \texttt{4.8014} & \texttt{4.8031} & \textbf{\texttt{4.8060}} & \texttt{3.9764} & $4.4389$ \\
+\addlinespace[3pt]
+\textbf{Hoyle Box $E_x(0_2^+)$ (MeV)} & \texttt{12.6994} & \texttt{12.6995} & \textbf{\texttt{12.6997}} & $7.2008 + B_{3\alpha}$ & $7.6542$ (\texttt{2.003 MeV} above $3\alpha$) \\
+\addlinespace[3pt]
+\textbf{Monopole $M(E0, 0_2^+ \to 0_1^+)$ ($e\,\text{fm}^2$)} & \texttt{4.1283} & \texttt{4.1309} & \textbf{\texttt{4.1305}} & \texttt{7.2870} & $5.47 \pm 0.09$ \\
+\addlinespace[3pt]
+\textbf{Matter / Charge Radius $(r_m, r_{\text{ch}})$ (fm)} & \texttt{2.4719 / 2.5564} & \texttt{2.4718 / 2.5563} & \textbf{\texttt{2.4714 / 2.5559}} & \texttt{-- / 2.6784} & \texttt{r\_ch = 2.4702(22)} \\
+\addlinespace[3pt]
+\textbf{$\Lambda \to 0$ Brink Recovery / $J=0^+$ Hermiticity} & \texttt{-- / 0.0} & \texttt{-- / 0.0} & \textbf{\texttt{2.50e-9 / 0.0}} & \texttt{2.53e-9 / 0.0} & Exact limits (\texttt{J=2+}: \texttt{9.08e-5}) \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{4. Sector 3: Covariant \texttt{BbS}/Gross Spectator ${}^2\text{H}$ Retardation, \texttt{ERE}, \texttt{MEC} \& Stiff \texttt{Radau} BBN}
+
+\subsection{4.1 Covariant Retardation Kernel \& Land\'{e} Principal-Value \texttt{LS} Scattering}
+
+Replacing instantaneous \texttt{Salpeter} exchange in ${}^2\text{H}$ with symmetrized \texttt{BbS}/Gross off-shell retardation $\Delta E_{p p'} = \frac{1}{2}(E_{\text{rel}}(p) - E_{\text{rel}}(p'))$ in $\omega_\alpha^2 = q^2 + m_\alpha^2 - (\Delta E/\hbar c)^2$ across partial-wave angular quadratures \texttt{(K\_00, K\_02, K\_22)} and solving the self-consistent eigenvalue $E_d = \lambda_0[T_{\text{Salp}} + W_{\text{cov}}(E_d) V_{\text{ret}} W_{\text{cov}}(E_d)]$ with non-double-counted weight $W_{\text{cov}}(p; E_d) = \sqrt{2(m_p+m_n)/(E_p + E_n + m_p + m_n + E_d)}$ yields genuine static-limit recovery (\texttt{static\_limit\_recovery\_err = 1.66e-12} via \texttt{\_bbs\_eig} at \texttt{W = 1, \textbackslash{}Delta E = 0}) while moving $B_d$ cleanly from \texttt{Step 14}'s $2.2976\text{ MeV}$ down to \textbf{$B_d = \mathbf{2.2681\text{ MeV}}$} ($|2.2681 - 2.2246| = 0.0435\text{ MeV} < 0.0730\text{ MeV}$ \texttt{Step 14}). Dense-$p$ cubic-spline interpolation (\texttt{48 + 48} knots) before Fourier--Bessel transformation eliminates coarse $N_q = 48$ radial aliasing (\texttt{r\_m = 2.058 fm}, \texttt{Q\_d = +0.2708 fm\textasciicircum{}2}), and sign canonicalization ($u_d(2\,\text{fm}) \ge 0$) ensures positive thermal $M_1$ capture overlap across all grids. Effective-range parameters in ${}^1S_0$ ($np, nn$) and coupled ${}^3S_1\text{--}{}^3D_1$ are computed via exact Land\'{e}/Haftel--Tabakin principal-value subtraction over $[0, 22\text{ fm}^{-1}]$ across $N_q = 48 \to 72 \to 96$ (converging to 7 digits), and thermal $np \to d\gamma$ capture verifies the chiral \texttt{MEC} Ward--Takahashi identity (\texttt{4.07 \textbackslash{}times 10\textasciicircum{}\{-16\}}).
+
+\subsection{4.2 3-Grid Convergence ($N_q = 48 \to 72 \to 96$) \& \texttt{Steps 14-16} BBN Progression}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.208\textwidth} >{\raggedright\arraybackslash}p{0.146\textwidth} >{\raggedright\arraybackslash}p{0.146\textwidth} >{\raggedright\arraybackslash}p{0.171\textwidth} >{\raggedright\arraybackslash}p{0.119\textwidth} >{\raggedright\arraybackslash}p{0.151\textwidth}}
+\toprule
+\textbf{${}^2\text{H}$ / \texttt{ERE} / BBN Observable} & \textbf{Coarse ($N_q = 48$)} & \textbf{Medium ($N_q = 72$)} & \textbf{\textbf{Fine ($N_q = 96$)}} & \textbf{\texttt{Step 14 / 15} Baseline} & \textbf{Empirical / Planck Ref.} \\
+\midrule
+\endhead
+\textbf{Covariant $B_d$ (MeV)} & \texttt{2.26812} & \texttt{2.26814} & \textbf{\texttt{2.26811}} & \texttt{2.29760} (\texttt{Step 14}) & $2.22457$ (\texttt{40\%} smaller error!) \\
+\addlinespace[3pt]
+\textbf{Static Salpeter $B_d^{\text{stat}}$ (MeV)} & \texttt{2.51151} & \texttt{2.51151} & \textbf{\texttt{2.51151}} & --- & \texttt{static\_lim\_err = 1.66e-12} \\
+\addlinespace[3pt]
+\textbf{Deuteron $P_D$ / $r_m$ / $Q_d$} & \texttt{3.477\%} / \texttt{2.058 fm} / \texttt{+0.2708} & \texttt{3.477\%} / \texttt{2.057 fm} / \texttt{+0.2707} & \textbf{\texttt{3.477\%} / \texttt{2.057 fm} / \texttt{+0.2706 fm\textasciicircum{}2}} & --- & $r_m \approx 1.975$, $Q_d = 0.2859$ \\
+\addlinespace[3pt]
+\textbf{Singlet $a_s^{np}$ / $r_s^{np}$ (fm)} & \texttt{-34.88598 / 3.07534} & \texttt{-34.88575 / 3.07528} & \textbf{\texttt{-34.88575 / 3.07528}} & \texttt{-32.21 / --} (\texttt{Step 14}) & $-23.74 / 2.77$ \\
+\addlinespace[3pt]
+\textbf{Triplet $a_t^{np}$ / $r_t^{np}$ (fm)} & \texttt{5.67814 / 2.09269} & \texttt{5.67812 / 2.09276} & \textbf{\texttt{5.67812 / 2.09276}} & --- & $5.424 / 1.759$ \\
+\addlinespace[3pt]
+\textbf{Thermal $np \to d\gamma$ $M_1$ / $\sigma_{\text{th}}$} & \texttt{+109.38 / 455.57 mb} & \texttt{+109.84 / 459.42 mb} & \textbf{\texttt{+110.14 fm\textasciicircum{}(3/2) / 461.92 mb}} & --- & Positive $M_1$ on all grids \\
+\addlinespace[3pt]
+\textbf{$10^5(\text{D/H})$} & \texttt{2.24600} & \texttt{2.24593} & \textbf{\texttt{2.24603}} & \texttt{2.12637} (\texttt{Step 15}) & $2.547 \pm 0.025$ (\texttt{+0.120} closer) \\
+\addlinespace[3pt]
+\textbf{$Y_p$ (${}^4\text{He}$ mass fraction)} & \texttt{0.253275} & \texttt{0.253276} & \textbf{\texttt{0.253274}} & \texttt{0.253731} (\texttt{Step 15}) & $0.2453 \pm 0.0034$ (improved) \\
+\addlinespace[3pt]
+\textbf{$10^5({}^3\text{He/H})$ / $10^{10}({}^7\text{Li/H})$} & \texttt{1.00608 / 3.0134} & \texttt{1.00607 / 3.0137} & \textbf{\texttt{1.00609 / 3.0134}} & \texttt{1.0240 / 3.0629} & \texttt{1.10(20)} / \texttt{1.6-2.2} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{5. Sector 4: Zero-$G$ Equivalence (\texttt{WEP}), Bijective Layer-0 Inversions \& Gate 32 Audit Ledger}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.255\textwidth} >{\raggedright\arraybackslash}p{0.343\textwidth} >{\raggedright\arraybackslash}p{0.343\textwidth}}
+\toprule
+\textbf{Audit / Mathematical Identity} & \textbf{Requirement} & \textbf{Verified \texttt{Step 16} Result} \\
+\midrule
+\endhead
+\textbf{Zero Bare Newton Constant \& Fitted Knobs} & $G_{\text{bare}} = 0.0$, $k = 0$, $c_D = c_E = 0$, zero \texttt{UCOM} in $A=2..4$ & \textbf{\texttt{g\_bare = 0.0} / \texttt{k = 0} / \texttt{uses\_ucom\_in\_fewbody = False}} \\
+\addlinespace[3pt]
+\textbf{Zero-$G$ Nuclear \texttt{WEP} ($A = 2, 3, 4, 12$)} & \$\textbackslash{}max\_A \textbackslash{}left & \textbackslash{}frac\{r\_\{\textbackslash{}text\{unc\}\}(A)/M\_A\}\{r\_\{\textbackslash{}text\{unc\}\}(p)/M\_p\} - 1\textbackslash{}right \\
+\addlinespace[3pt]
+\textbf{Exact $S_4$ Yakubovsky Projector Identity} & $\big\|\big[1 + \tilde{P} + (1 - P_{34})P_3 - 6\mathcal{A}_4\big]\Pi_{12,34}\big\|_\infty = 0$ & \textbf{Exact \texttt{0.0}} \\
+\addlinespace[3pt]
+\textbf{$A=3$ Permutation Symmetry \& Static $2\text{H}$ Limit} & \texttt{p\_perm\_sym\_err < 1e-12}, \texttt{static\_limit\_recovery\_err < 1e-10} & \textbf{\texttt{2.12 \textbackslash{}times 10\textasciicircum{}\{-15\}} / \texttt{1.66 \textbackslash{}times 10\textasciicircum{}\{-12\}}} \\
+\addlinespace[3pt]
+\textbf{Thermal \texttt{np -> d gamma} Chiral Ward Identity} & Relative Ward--Takahashi residual \texttt{< 1e-12} & \textbf{\texttt{4.07 \textbackslash{}times 10\textasciicircum{}\{-16\}}} \\
+\addlinespace[3pt]
+\textbf{BBN Baryon Conservation Sum} & \$ & X\_p + X\_n + X\_d + X\_\{3\textbackslash{}text\{H\}\} + X\_\{3\textbackslash{}text\{He\}\} + X\_\{4\textbackslash{}text\{He\}\} + X\_\{7\textbackslash{}text\{Li\}\} + X\_\{7\textbackslash{}text\{Be\}\} - 1 \\
+\addlinespace[3pt]
+\textbf{Bijective Layer-0 Inversions (All 6 Invariants)} & $D_{\text{space}} = 3, D_{\text{st}} = 4, N_c = 3, \delta_B = \frac{2}{9}, W_{S^1} = 2\pi, D_{\text{phase}} = 8$ & \textbf{\texttt{max\_err = 6.47 \textbackslash{}times 10\textasciicircum{}\{-12\} < 10\textasciicircum{}\{-8\}}} \\
+\addlinespace[3pt]
+\textbf{\texttt{Step 13-15} Anchor Continuity} & Proton/neutron mass \& $B=2..12$ WEP continuity \texttt{< 1e-9} ($\Delta_{\text{rel}}\kappa_{\text{unc}} = 0.205\%$ 2L vs 3L) & \textbf{\texttt{max\_err = 6.00 \textbackslash{}times 10\textasciicircum{}\{-15\} < 10\textasciicircum{}\{-9\}}} \\
+\addlinespace[3pt]
+\textbf{Dimensional-Invariance Verifier \& \texttt{DAG} Layering} & Runtime \texttt{verify\_dimensionless\_scale\_invariance(factor\_ledger=...)}, \texttt{F86} at \texttt{layer\_num = 7} & \textbf{\texttt{numerology\_expressly\_disallowed = True}, \texttt{0} violations} \\
+\addlinespace[3pt]
+\textbf{AST Gates 11 \& 19 + 20 Frozen Archive SHA-256} & Zero banned optimizers/shifts/target literals; 20 frozen archives untouched & \textbf{All \texttt{PASSED} (\texttt{20/20} SHA-256 matched)} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{6. Residual Analysis \& Open Frontier Directions}
+
+\begin{enumerate}
+  \item \textbf{${}^4\text{He}$ Binding \& $c_D, c_E$ Sensitivity}: Removing \texttt{UCOM} boosts bare ${}^3\text{H}$, ${}^3\text{He}$, and ${}^4\text{He}$ bindings cleanly past \texttt{Step 15} ($7.9856, 7.3532, 26.0106\text{ MeV}$), placing \texttt{Step 16} directly on the zero-contact ($c_D = c_E = 0$) Tjon correlation line ($-2.285\text{ MeV}$ below AME2020's $28.2957\text{ MeV}$) with converged matter radius $r_m = 1.6244\text{ fm}$ and Parseval norm $n_{r4} = 1.0026$. Closing the final $2.29\text{ MeV}$ gap in ${}^4\text{He}$ (and $0.50\text{ MeV}$ in ${}^3\text{H}$) points naturally to higher-order \texttt{N2LO/N3LO} chiral $3N$ short-range contact and subleading $2\pi$ exchanges beyond strict $c_D = c_E = 0$.
+  \item \textbf{${}^{12}\text{C}$ Spectrum \& Residual \texttt{D/H} Offset}: In ${}^{12}\text{C}$, binding reaches $88.7280\text{ MeV}$ (\texttt{-3.73\%} vs. AME2020) and $E_x(2_1^+) = 4.8060\text{ MeV}$ (\texttt{+8.3\%} vs. $4.4389\text{ MeV}$), while discrete localized Gaussians confine the $0_2^+$ Hoyle box state (\texttt{12.6997 MeV}, $2.003\text{ MeV}$ above $3\alpha$), pointing toward future Continuum Resonating Group (\texttt{RGM}) / complex-scaling treatments. In Sector 3, covariant retardation narrows the deuteron error by \texttt{40\%} ($2.2681$ vs. $2.2246\text{ MeV}$) and raises $10^5(\text{D/H})$ to $2.2460$, with the residual $-11.8\%$ vs. Cooke et al. ($2.547$) tracing directly to the remaining $+0.0435\text{ MeV}$ in $B_d$ and singlet virtual scattering length ($-34.89$ vs. $-23.74\text{ fm}$).
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{7. Reproducibility \& Verification Commands}
+
+\begin{verbatim}
+# Recompute Steps 1-16 end-to-end (including Steps 1-15 cascade, Gate 19, deterministic check, and Gate 32):
+C:\Users\jason\AppData\Local\Programs\Python\Python313\python.exe -B -W error::SyntaxWarning verify_cufd_steps1_to_16.py --recompute
+
+# Fast cached verification (< 0.5 s; verifies step16_continuum_results.json, AST Gates 11/19, Zero-G, and 20 frozen SHA-256 digests):
+C:\Users\jason\AppData\Local\Programs\Python\Python313\python.exe -B -W error::SyntaxWarning verify_cufd_steps1_to_16.py
+\end{verbatim}
+\end{document}

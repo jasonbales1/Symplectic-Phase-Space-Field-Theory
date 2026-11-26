@@ -1,0 +1,53 @@
+{
+  "part1_democratic_sm_fermion_threshold_selection": {
+    "neutrinos_Q_eq_0_dual_weight": 0.0,
+    "quark_log10_relative_weights_vs_electron": {
+      "u": -55.92,
+      "d": -354.5,
+      "s": -357.1,
+      "c": -60.21,
+      "b": -351.61,
+      "t": -59.86
+    },
+    "alpha_EM_inv_at_m_mu": 136.08144,
+    "muon_relative_contribution_ppm": 47.858,
+    "tau_relative_contribution_ppm": 1.1979,
+    "total_mu_plus_tau_democratic_shift_ppm": 49.056,
+    "electron_dominance_fraction_pct": 99.995095
+  },
+  "part2_onshell_uehling_schwinger_and_scheme_closure": {
+    "schwinger_2loop_a_e": 0.0011596374,
+    "pure_onshell_CODATA_QED_with_uehling_profiles": {
+      "gaussian_1D_compton_sigma_eq_lambdaC": {
+        "mean_Delta_alpha_inv": 0.0093197,
+        "uehling_enhancement_ppm": 7014.3,
+        "G_pred_SI": "6.676672E-11",
+        "diff_vs_CODATA_ppm": 355.4,
+        "diff_vs_CODATA_pct": 0.0355
+      },
+      "yukawa_exp_minus_r_over_lambdaC": {
+        "mean_Delta_alpha_inv": 0.0039078,
+        "uehling_enhancement_ppm": 2935.1,
+        "G_pred_SI": "6.649627E-11",
+        "diff_vs_CODATA_ppm": -3696.7,
+        "diff_vs_CODATA_pct": -0.3697
+      },
+      "yukawa_hydrogenic_exp_minus_2r_over_lambdaC": {
+        "mean_Delta_alpha_inv": 0.0133706,
+        "uehling_enhancement_ppm": 10078.4,
+        "G_pred_SI": "6.696988E-11",
+        "diff_vs_CODATA_ppm": 3399.3,
+        "diff_vs_CODATA_pct": 0.3399
+      }
+    },
+    "textbook_2loop_MSbar_plus_Schwinger_plus_mutau": {
+      "G_pred_SI": "6.671349E-11",
+      "diff_vs_CODATA_ppm": -442.1
+    },
+    "spsft_koide_quadrature_plus_democratic_mutau": {
+      "G_pred_SI": "6.674184E-11",
+      "diff_vs_CODATA_ppm": -17.3,
+      "within_CODATA_1sigma_22p5_ppm": true
+    }
+  }
+}

@@ -1,0 +1,3654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<title>CUFD 3D Universe Explorer — Zero-G Phase-Space Dynamics (10⁻³⁵ m to 10⁺²⁶·⁵ m)</title>
+<style>
+  :root {
+    --bg-deep: #030610;
+    --glass: rgba(8, 14, 28, 0.78);
+    --glass-strong: rgba(6, 11, 24, 0.90);
+    --border: rgba(96, 165, 250, 0.24);
+    --border-bright: rgba(56, 189, 248, 0.55);
+    --text: #eef4ff;
+    --muted: #93a8c9;
+    --cyan: #38bdf8;
+    --indigo: #818cf8;
+    --gold: #fbbf24;
+    --emerald: #34d399;
+    --rose: #fb7185;
+    --violet: #c084fc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg-deep); color: var(--text);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    user-select: none; -webkit-user-select: none;
+  }
+  #glCanvas {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    display: block; cursor: grab; touch-action: none;
+  }
+  #glCanvas:active { cursor: grabbing; }
+
+  /* HUD Layout */
+  .hud-layer {
+    position: fixed; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px 14px; z-index: 10;
+    transition: opacity 0.35s ease;
+  }
+  .hud-layer.hidden { opacity: 0; pointer-events: none !important; }
+  .hud-layer.hidden * { pointer-events: none !important; }
+
+  .panel {
+    pointer-events: auto;
+    background: var(--glass);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+
+  /* Top Bar */
+  .top-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 14px; flex-wrap: wrap;
+  }
+  .brand-block { display: flex; align-items: center; gap: 11px; }
+  .brand-orb {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: radial-gradient(circle at 32% 32%, #7dd3fc, #3b82f6 48%, #312e81 85%);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.7);
+    position: relative; flex-shrink: 0;
+  }
+  .brand-orb::after {
+    content: ""; position: absolute; inset: -4px; border-radius: 50%;
+    border: 1.5px solid rgba(251, 191, 36, 0.65);
+    transform: rotateX(62deg) rotateZ(24deg);
+  }
+  .brand-title { font-size: 14px; font-weight: 700; letter-spacing: 0.3px; color: #f8fbff; }
+  .brand-sub { font-size: 11px; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .pill-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 600;
+    background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd;
+  }
+  .pill-badge.gold {
+    background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.4); color: #fde68a;
+  }
+  .pill-badge.emerald {
+    background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.4); color: #a7f3d0;
+  }
+
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .btn {
+    pointer-events: auto;
+    background: rgba(30, 46, 78, 0.65);
+    color: var(--text);
+    border: 1px solid rgba(125, 175, 255, 0.28);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 11.5px; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: inline-flex; align-items: center; gap: 5px;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    background: rgba(56, 189, 248, 0.22);
+    border-color: var(--border-bright);
+    transform: translateY(-1px);
+  }
+  .btn.active {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.42), rgba(99, 102, 241, 0.45));
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+  }
+  .btn.gold-active {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.40), rgba(217, 119, 6, 0.45));
+    border-color: #fcd34d; color: #fffbeb;
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+  }
+
+  /* Middle Side Columns */
+  .mid-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 12px; flex: 1; margin: 10px 0; min-height: 0;
+  }
+  .left-dock {
+    width: 256px; max-height: calc(100vh - 235px);
+    overflow-y: auto; padding: 10px;
+    display: flex; flex-direction: column; gap: 8px;
+    scrollbar-width: thin; scrollbar-color: rgba(56,189,248,0.35) transparent;
+  }
+  .right-dock {
+    width: 325px; max-height: calc(100vh - 235px);
+    overflow-y: auto; padding: 12px;
+    display: flex; flex-direction: column; gap: 9px;
+    scrollbar-width: thin; scrollbar-color: rgba(56,189,248,0.35) transparent;
+  }
+  .dock-header {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.9px; color: var(--cyan);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .regime-list { display: flex; flex-direction: column; gap: 3.5px; }
+  .regime-btn {
+    text-align: left; width: 100%;
+    padding: 5.5px 8px; border-radius: 7px;
+    background: rgba(17, 27, 48, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    color: #cbd5e1; cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    font-size: 11px;
+  }
+  .regime-btn:hover {
+    background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.4); color: #fff;
+  }
+  .regime-btn.current {
+    background: linear-gradient(90deg, rgba(14, 165, 233, 0.34), rgba(79, 70, 229, 0.28));
+    border-color: var(--cyan); color: #ffffff; font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--cyan);
+  }
+  .regime-scale-tag {
+    font-family: "Consolas", "SFMono-Regular", monospace;
+    font-size: 10px; color: #93c5fd; flex-shrink: 0;
+  }
+
+  /* Contextual Subcontrols */
+  .subcontrol-box {
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    padding-top: 8px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .sub-btn-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sub-btn {
+    flex: 1 1 auto; padding: 4px 7px; font-size: 10.5px; font-weight: 600;
+    border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(15, 23, 42, 0.7); color: #cbd5e1; cursor: pointer;
+    text-align: center; transition: all 0.14s;
+  }
+  .sub-btn:hover { border-color: var(--cyan); color: #fff; }
+  .sub-btn.active {
+    background: rgba(56, 189, 248, 0.28); border-color: var(--cyan); color: #fff;
+  }
+
+  /* Right Telemetry */
+  .readout-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  }
+  .metric-card {
+    background: rgba(11, 19, 36, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 8px; padding: 6px 8px;
+  }
+  .metric-label { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .metric-val {
+    font-family: "Consolas", "SFMono-Regular", monospace;
+    font-size: 12.5px; font-weight: 700; color: #f8fafc; margin-top: 2px;
+  }
+  .metric-val.cyan { color: #7dd3fc; }
+  .metric-val.gold { color: #fde68a; }
+  .metric-val.emerald { color: #6ee7b7; }
+
+  .regime-title-card {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(99, 102, 241, 0.15));
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 9px; padding: 8px 10px;
+  }
+  .regime-title-card h2 { font-size: 13.5px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+  .regime-title-card p { font-size: 11.2px; line-height: 1.42; color: #dbeafe; }
+
+  .eq-box {
+    background: rgba(5, 10, 22, 0.84);
+    border: 1px solid rgba(129, 140, 248, 0.30);
+    border-radius: 8px; padding: 7px 9px;
+    font-family: "Consolas", "SFMono-Regular", monospace;
+    font-size: 11px; line-height: 1.48; color: #e0e7ff;
+  }
+  .eq-box .eq-hl { color: #fde68a; font-weight: 700; }
+  .eq-box .eq-cy { color: #7dd3fc; }
+  .eq-box .eq-em { color: #6ee7b7; }
+
+  .epoch-banner {
+    background: rgba(245, 158, 11, 0.11);
+    border: 1px solid rgba(251, 191, 36, 0.32);
+    border-radius: 8px; padding: 7px 9px;
+    font-size: 11px; line-height: 1.38; color: #fef3c7;
+  }
+  .epoch-banner strong { color: #fde68a; }
+
+  /* Bottom Dual Scrubbers */
+  .bottom-dock {
+    padding: 9px 14px 10px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .scrubber-row {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .scrubber-label {
+    width: 138px; flex-shrink: 0;
+    font-size: 11px; font-weight: 700; color: #e2e8f0;
+    display: flex; flex-direction: column;
+  }
+  .scrubber-label span {
+    font-size: 9.5px; font-weight: 500; color: var(--muted);
+  }
+  .slider-wrap { flex: 1; display: flex; flex-direction: column; gap: 3px; position: relative; }
+
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 6px; border-radius: 999px;
+    background: linear-gradient(90deg, #6366f1 0%, #0ea5e9 45%, #10b981 75%, #f59e0b 100%);
+    outline: none; cursor: pointer;
+  }
+  input[type="range"]#timeSlider {
+    background: linear-gradient(90deg, #f43f5e 0%, #fb923c 22%, #facc15 48%, #38bdf8 78%, #818cf8 100%);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #ffffff; border: 2.5px solid var(--cyan);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+    cursor: grab;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #ffffff; border: 2.5px solid var(--cyan);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+    cursor: grab;
+  }
+  .ticks-row {
+    display: flex; justify-content: space-between;
+    font-size: 9.5px; color: var(--muted);
+    padding: 0 2px;
+  }
+  .tick-link {
+    cursor: pointer; transition: color 0.14s;
+    padding: 1px 3px; border-radius: 4px;
+  }
+  .tick-link:hover { color: #fff; background: rgba(56, 189, 248, 0.2); }
+  .tick-link.active { color: var(--gold); font-weight: 700; }
+
+  /* Floating Reveal HUD button when hidden */
+  #showHudBtn {
+    position: fixed; top: 14px; right: 14px; z-index: 25;
+    display: none;
+  }
+  #showHudBtn.visible { display: inline-flex; }
+
+  /* Subtle Help Toast */
+  .controls-hint {
+    font-size: 10px; color: var(--muted);
+    text-align: center; letter-spacing: 0.2px;
+  }
+  .kbd {
+    display: inline-block; padding: 0 4px; border-radius: 4px;
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18);
+    font-family: monospace; font-size: 9.5px; color: #e2e8f0;
+  }
+
+  /* Error fallback */
+  #errorOverlay {
+    position: fixed; inset: 0; background: rgba(4,8,18,0.95);
+    color: #fecdd3; display: none; align-items: center; justify-content: center;
+    padding: 24px; z-index: 100; font-family: monospace; white-space: pre-wrap;
+  }
+
+  @media (max-width: 960px) {
+    .left-dock { width: 210px; }
+    .right-dock { width: 255px; }
+    .scrubber-label { width: 105px; }
+  }
+  @media (max-width: 720px) {
+    .mid-row { flex-direction: column; overflow-y: auto; }
+    .left-dock, .right-dock { width: 100%; max-height: 170px; }
+  }
+</style>
+</head>
+<body data-webgl-status="INIT">
+
+<canvas id="glCanvas"></canvas>
+<canvas id="labelCanvas" style="position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:5;"></canvas>
+
+<button id="showHudBtn" class="btn panel" onclick="toggleHUD()">Show HUD (H)</button>
+
+<div id="hudRoot" class="hud-layer">
+  <!-- TOP HEADER -->
+  <div class="panel top-bar">
+    <div class="brand-block">
+      <div class="brand-orb"></div>
+      <div>
+        <div class="brand-title">CUFD v4.0.0 3D Universe Exhibit — Causal Uncertainty-Field Dynamics</div>
+        <div class="brand-sub">
+          <span class="pill-badge">G<sub>bare</sub> = 0</span>
+          <span class="pill-badge gold">Zero Dark Matter (ν<sub>BE</sub>)</span>
+          <span class="pill-badge emerald">Zero Λ (k = 0 · 64 Suites · 39 Gates)</span>
+          <span id="perfBadge" style="font-family:monospace;font-size:10px;color:#94a3b8;">60 FPS · WebGL2</span>
+        </div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btnCufdToggle" class="btn active" onclick="toggleCufdOverlap()" title="Compare full CUFD phase-space overlap & 2π holonomy vs. naive unamplified baryons">
+        CUFD ν<sub>BE</sub> &amp; 2π: ON
+      </button>
+      <button id="btnTour" class="btn" onclick="toggleTour()" title="Automated 3D fly-through across 62 orders of magnitude">
+        &#9654; Cinematic Tour (T)
+      </button>
+      <button id="btnFlyMode" class="btn" onclick="toggleWASDMode()" title="Switch W/S keys between Scale Zoom and 3D Free-Fly">
+        WASD: Orbit+Zoom
+      </button>
+      <button class="btn active" id="btnLabels" onclick="toggleLabels()" title="Toggle 3D projected physics callout labels">
+        3D Labels (L)
+      </button>
+      <button class="btn" onclick="resetCamera()" title="Re-center 3D pan & camera orientation">
+        Reset Cam (R)
+      </button>
+      <button class="btn" onclick="togglePanelsCompact()" id="btnCompact" title="Collapse side docks">
+        Panels
+      </button>
+      <button class="btn" onclick="toggleHUD()" title="Fullscreen pure 3D view">
+        Hide HUD (H)
+      </button>
+    </div>
+  </div>
+
+  <!-- MIDDLE DOCKS -->
+  <div class="mid-row" id="midPanels">
+    <!-- LEFT: 10 PHYSICAL REGIMES + CONTEXTUAL CONTROLS -->
+    <div class="panel left-dock">
+      <div class="dock-header">
+        <span>10 Nested 3D Regimes</span>
+        <span style="font-size:9.5px;color:#94a3b8;">62 Decades</span>
+      </div>
+      <div class="regime-list" id="regimeBtnList"></div>
+
+      <!-- Contextual Inspector Controls -->
+      <div class="subcontrol-box" id="subControlContainer">
+        <div class="dock-header"><span id="subControlTitle">3D Scene Inspector</span></div>
+        <div id="subControlBody" class="sub-btn-row"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: LIVE TELEMETRY & VERIFIED ZERO-G EQUATIONS -->
+    <div class="panel right-dock">
+      <div class="dock-header">
+        <span>Zero-G Telemetry &amp; Equations</span>
+        <span id="efoldReadout" style="font-family:monospace;color:#fde68a;">N = 140.3 e-folds</span>
+      </div>
+
+      <div class="readout-grid">
+        <div class="metric-card">
+          <div class="metric-label">Spatial Scale L</div>
+          <div class="metric-val cyan" id="scaleMetersVal">1.37 × 10²⁶ m</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Domain Unit</div>
+          <div class="metric-val gold" id="scaleDomainVal">4.45 Gpc (R_H)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Cosmic Time / z</div>
+          <div class="metric-val emerald" id="cosmicTimeVal">13.80 Gyr (z = 0)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Void / Phase State</div>
+          <div class="metric-val" id="voidStateVal">f_void = 77.69%</div>
+        </div>
+      </div>
+
+      <div class="regime-title-card">
+        <h2 id="regimeCardTitle">10. The 3D Cosmic Web &amp; Horizon Sphere</h2>
+        <p id="regimeCardDesc"></p>
+      </div>
+
+      <div class="eq-box" id="regimeEqBox"></div>
+
+      <div style="background:rgba(5,10,22,0.82);border:1px solid rgba(56,189,248,0.26);border-radius:8px;padding:5px 7px;">
+        <div id="miniPlotTitle" style="font-size:9.5px;font-weight:700;color:#7dd3fc;margin-bottom:3px;letter-spacing:0.3px;">LIVE CUFD PROFILE</div>
+        <canvas id="miniPlotCanvas" width="286" height="82" style="width:100%;height:76px;display:block;"></canvas>
+      </div>
+
+      <div class="epoch-banner" id="epochBannerBox"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM DUAL SCRUBBERS -->
+  <div class="panel bottom-dock">
+    <!-- Spatial Scale Scrubber -->
+    <div class="scrubber-row">
+      <div class="scrubber-label">
+        <div>Spatial Scale (log₁₀ m)</div>
+        <span id="logScaleMini">10⁻³⁵ m &rarr; 10⁺²⁶·⁵ m</span>
+      </div>
+      <button class="btn" onclick="stepScale(-1.2)" title="Zoom In (-)">&minus;</button>
+      <div class="slider-wrap">
+        <input id="scaleSlider" type="range" min="-35.0" max="26.5" step="0.01" value="-10.28" />
+        <div class="ticks-row" id="scaleTicksRow">
+          <span class="tick-link" onclick="jumpToRegime(0)">10⁻³⁵ Planck</span>
+          <span class="tick-link" onclick="jumpToRegime(1)">10⁻¹⁶ Gluon/q</span>
+          <span class="tick-link" onclick="jumpToRegime(2)">10⁻¹⁴ ¹²C/⁴He</span>
+          <span class="tick-link" onclick="jumpToRegime(3)">10⁻¹⁰ Atom</span>
+          <span class="tick-link" onclick="jumpToRegime(4)">10⁰ Macro ψ</span>
+          <span class="tick-link" onclick="jumpToRegime(5)">10⁷ Planet/BH</span>
+          <span class="tick-link" onclick="jumpToRegime(6)">10¹³ Solar</span>
+          <span class="tick-link" onclick="jumpToRegime(7)">10²¹ Galaxy</span>
+          <span class="tick-link" onclick="jumpToRegime(8)">10²³ Cluster</span>
+          <span class="tick-link" onclick="jumpToRegime(9)">10²⁶·⁵ Web S²</span>
+        </div>
+      </div>
+      <button class="btn" onclick="stepScale(1.2)" title="Zoom Out (+)">&#43;</button>
+    </div>
+
+    <!-- Cosmic Time Scrubber -->
+    <div class="scrubber-row">
+      <div class="scrubber-label">
+        <div>Cosmic Chronology</div>
+        <span id="epochMiniName">Present Day (13.80 Gyr)</span>
+      </div>
+      <button id="btnPlayTime" class="btn" onclick="toggleTimePlay()" style="min-width:68px;justify-content:center;">
+        &#9654; Play
+      </button>
+      <div class="slider-wrap">
+        <input id="timeSlider" type="range" min="0.0" max="1.0" step="0.001" value="0.82" />
+        <div class="ticks-row" id="epochTicksRow">
+          <span class="tick-link" onclick="jumpToEpoch(0.00)">t=0 UV Bounce</span>
+          <span class="tick-link" onclick="jumpToEpoch(0.16)">1–10 μs QGP</span>
+          <span class="tick-link" onclick="jumpToEpoch(0.32)">3 min BBN</span>
+          <span class="tick-link" onclick="jumpToEpoch(0.48)">380 kyr CMB z*</span>
+          <span class="tick-link" onclick="jumpToEpoch(0.65)">Cosmic Dawn</span>
+          <span class="tick-link active" onclick="jumpToEpoch(0.82)">13.8 Gyr Today</span>
+          <span class="tick-link" onclick="jumpToEpoch(1.00)">100+ Gyr Equil.</span>
+        </div>
+      </div>
+      <button class="btn" id="btnTimeSpeed" onclick="cycleTimeSpeed()" title="Playback speed">1&times;</button>
+    </div>
+
+    <div class="controls-hint">
+      <span class="kbd">Left-Drag</span> 3D Orbit &nbsp;&middot;&nbsp;
+      <span class="kbd">Right-Drag</span> / <span class="kbd">Shift+Drag</span> 3D Pan &nbsp;&middot;&nbsp;
+      <span class="kbd">Wheel</span> / <span class="kbd">+</span> <span class="kbd">&minus;</span> / <span class="kbd">&uarr;</span> <span class="kbd">&darr;</span> Continuous Zoom &nbsp;&middot;&nbsp;
+      <span class="kbd">WASD</span> <span class="kbd">QE</span> Fly/Orbit &nbsp;&middot;&nbsp;
+      <span class="kbd">Space</span> Play Cosmic Time &nbsp;&middot;&nbsp;
+      <span class="kbd">T</span> Tour
+    </div>
+  </div>
+</div>
+
+<div id="errorOverlay"></div>
+
+<script>
+"use strict";
+
+/* ============================================================================
+ * 1. VERIFIED CUFD ZERO-G CONSTANTS, 10 REGIMES & 7 COSMIC EPOCHS
+ * ============================================================================ */
+const CUFD = {
+  L_UV: 1.616255e-35,
+  LOG_L_UV: -34.79149,
+  M_UV_KG: 2.176434e-8,
+  T_UV_S: 5.391247e-44,
+  C_UV: 137,
+  ALPHA_EM_INV: 137.035999,
+  DELTA_B: 2.0 / 9.0,
+  SQRT_SIGMA_MEV: 441.5,
+  M_N_MEV: 938.9187,
+  A0_BOHR_M: 5.291772e-11,
+  R_SUN_UNC_M: 1476.625,
+  H0_KMS_MPC: 67.37,
+  A0_1D: 1.041734e-10,
+  A0_3D: 1.202891e-10,
+  OMEGA_B: 4.0 / 81.0,
+  OMEGA_M_EFF: (8.0 * Math.PI) / 81.0,
+  F_VOID_0: 1.0 - Math.exp(-1.5),
+  L_H_M: 1.3720e26,
+  Z_STAR: 1089.9
+};
+
+const REGIMES = [
+  {
+    id: 0,
+    short: "1. UV Planck Cell",
+    scaleTag: "10⁻³⁵ m",
+    anchorLogM: -35.0,
+    rangeLog: [-35.0, -25.5],
+    title: "1. UV Planck Phase-Space Cell (ℓ_UV = 1.616×10⁻³⁵ m)",
+    desc: "8-octant Cl(4,3) ⊕ End(ℂ³_C) symplectic phase-space foam at C_UV = 128 + 9 = 137 with G_bare = 0. Repulsive UV bandwidth saturation [1 − (ℓ_UV/r)²] = 0 halts all collapse at a finite non-singular core.",
+    eqHtml: `<span class="eq-hl">C_UV = Tr(𝕀_128 ⊕ 𝕀_9) = 128 + 9 = 137</span> &nbsp;|&nbsp; G_bare = 0<br>` +
+            `<span class="eq-cy">ℓ_UV = λ_{C,e}√α_unc^(2B) = 1.616255×10⁻³⁵ m</span><br>` +
+            `<span class="eq-em">F_UV(r) ∝ [1 − (ℓ_UV / r)²] &rarr; 0 at r = ℓ_UV (No Singularity)</span>`
+  },
+  {
+    id: 1,
+    short: "2. Gluons & Quarks",
+    scaleTag: "10⁻¹⁶ m",
+    anchorLogM: -16.2,
+    rangeLog: [-25.5, -15.1],
+    title: "2. Gluon Cloud & SU(3)_C Quark Confinement (10⁻¹⁸ – 10⁻¹⁵·³ m)",
+    desc: "Volumetric SU(3)_C chromoelectric gluon turbulence in RGB color-charge octets. Valence quarks (u, u, d + meson q q̄) orbit the S¹ refractive color ring (δ_B = 2/9), pulling vibrating 3D Y-junction color flux tubes and exchanging π⁺, π⁰, π⁻ pions.",
+    eqHtml: `<span class="eq-hl">√σ_unc = 441.5 MeV</span> &nbsp;|&nbsp; <span class="eq-cy">δ_B = 2/9</span> &nbsp;|&nbsp; α_s(M_Z) = 0.11796<br>` +
+            `m_g(0) = (4/3)Λ_MS^(3) = 444.3 MeV &nbsp;|&nbsp; j_0(x_0) = j_1(x_0)<br>` +
+            `<span class="eq-em">3D Steiner Y-Junction Flux Tubes + Yukawa π⁺/π⁰/π⁻ Exchange</span>`
+  },
+  {
+    id: 2,
+    short: "3. Hadron & ¹²C Hoyle",
+    scaleTag: "10⁻¹⁴ m",
+    anchorLogM: -14.2,
+    rangeLog: [-15.1, -12.3],
+    title: "3. Hadron & Nuclear Binding: ²H, ⁴He & ¹²C Hoyle 0₂⁺ (10⁻¹⁵ – 10⁻¹³·⁵ m)",
+    desc: "Protons & neutrons bind into the prolate deuteron (²H), symmetric alpha (⁴He) tetrahedron, and deformed 3α Carbon-12 + breathing Hoyle 0₂⁺ (7.65 MeV) resonance inside translucent Yukawa (σ, ω, π, ρ) meson-overlap clouds.",
+    eqHtml: `<span class="eq-hl">M_N = 938.9187 MeV</span> &nbsp;|&nbsp; <span class="eq-cy">B(²H) = 2.226 MeV · B(⁴He) = 28.3 MeV</span><br>` +
+            `¹²C Breathing 3α Hoyle 0₂⁺ = 7.654 MeV &nbsp;|&nbsp; V_NN = V_σ + V_ω + V_π + V_ρ<br>` +
+            `<span class="eq-em">Zero-Anchor Salpeter + DBHF Nuclear Saturation n_0 = 0.1628 fm⁻³</span>`
+  },
+  {
+    id: 3,
+    short: "4. Atomic Orbitals",
+    scaleTag: "10⁻¹⁰ m",
+    anchorLogM: -10.28,
+    rangeLog: [-12.3, -6.5],
+    title: "4. Atomic Dirac–Coulomb Orbitals (a₀ = 5.29×10⁻¹¹ m)",
+    desc: "3D volumetric raymarched probability clouds of 1s, 2p, and 3d Dirac–Coulomb orbitals colored by live azimuthal quantum phase currents exp(i m φ − i ω t) amidst twinkling virtual e⁺e⁻ QED vacuum polarization pairs.",
+    eqHtml: `<span class="eq-hl">α_EM⁻¹(0) = 137.035999</span> &nbsp;|&nbsp; <span class="eq-cy">a_0 = ħ / (m_e c α_EM) = 5.2918×10⁻¹¹ m</span><br>` +
+            `Ψ_{nlm}(r,θ,φ) = R_{nl}(r) Y_l^m(θ) e^{i(mφ − E_n t/ħ)}<br>` +
+            `<span class="eq-em">21-cm HFS = 1420.33 MHz · 2S–2P Lamb = 1057.84 MHz</span>`
+  },
+  {
+    id: 4,
+    short: "5. Macro ψ-Overlap",
+    scaleTag: "10⁰ m",
+    anchorLogM: -1.0,
+    rangeLog: [-6.5, 4.5],
+    title: "5. Molecules & Macroscopic Uncertainty Overlap (10⁻⁸ – 10⁺³ m)",
+    desc: "Molecular lattice and macroscopic spheres immersed in constructive overlapping quantum uncertainty envelopes ψ_unc = Σ r_unc,i / |x − x_i|. Speed-c wavefronts refract by n_opt = exp(2ψ_unc), producing exact 1/r² attraction with G = 0.",
+    eqHtml: `<span class="eq-hl">ψ_unc(x) = Σ r_unc(M_i) / |x − x_i|</span> &nbsp;|&nbsp; <span class="eq-cy">r_unc(M) = (M/M_UV) ℓ_UV</span><br>` +
+            `g_pair = c² ∇(2∇ψ_A·∇ψ_B) &rarr; c² r_unc / r² &nbsp;(+U_AB − 2U_AB = −U_AB)<br>` +
+            `<span class="eq-em">Optical Wavefront Bending: n_opt(x) = exp(2 ψ_unc(x)) · G = 0</span>`
+  },
+  {
+    id: 5,
+    short: "6. Planet & Core",
+    scaleTag: "10⁷ m",
+    anchorLogM: 7.3,
+    rangeLog: [4.5, 10.0],
+    title: "6. Planetary Metric & Horizonless Planck-Core Object (10⁺⁶ – 10⁺⁹ m)",
+    desc: "3D planet + orbiting Moon inside nested exponential refractive shells, curved 3D Σ_μν spatial funnel, and poloidal GP-B gravitomagnetic frame-dragging streamlines. Use Inspector to toggle the EHT Horizonless Planck-Core Object!",
+    eqHtml: `<span class="eq-hl">ds² = −e^{−2ψ} c² dt² + e^{+2ψ} dx²</span> &nbsp;|&nbsp; <span class="eq-cy">g_eff[Σ_μν] = η exp(2Ψ̂)</span><br>` +
+            `GP-B Frame Drag Σ_{0i}^T &nbsp;|&nbsp; γ_PPN = β_PPN = 1 · |c_T/c − 1| = 0<br>` +
+            `<span class="eq-em">Compact Core: r_ph = 2 r_unc · Shadow b_crit = 2 e r_unc (No Horizon)</span>`
+  },
+  {
+    id: 6,
+    short: "7. Solar System",
+    scaleTag: "10¹³ m",
+    anchorLogM: 12.6,
+    rangeLog: [10.0, 16.6],
+    title: "7. Solar System Metrology & Cassini Screening (10⁺¹¹ – 10⁺¹⁴ m)",
+    desc: "Turbulent 3D Sun (r_☉,unc = 1476.625 m) and all 8 planets on 3D orbits: Mercury's 42.98''/cy perihelion rosette, Saturn at 9.58 AU with 0.0 MOND drift, and bent grazing Cassini light rays (γ_PPN = 1).",
+    eqHtml: `<span class="eq-hl">r_☉,unc = 1476.625 m</span> &nbsp;|&nbsp; <span class="eq-cy">Mercury Δω = 42.98''/cy</span><br>` +
+            `Saturn (9.58 AU): ν_BE(y) = 1 + O(10⁻⁵³) &rarr; 0.0 Anomalous Drift<br>` +
+            `<span class="eq-em">Cassini Grazing Rays: γ_PPN = 1 · 2PN Limb a_2^CUFD = 2 (11.68 μas)</span>`
+  },
+  {
+    id: 7,
+    short: "8. Spiral Galaxy",
+    scaleTag: "10²¹ m",
+    anchorLogM: 20.7,
+    rangeLog: [16.6, 21.9],
+    title: "8. Spiral Galaxy & Bose–Einstein Overlap Halo (~15 kpc)",
+    desc: "Grand-design barred spiral galaxy of 8,500+ stars and HII nebulae encased in a cyan/indigo Bose–Einstein uncertainty-overlap halo ν_BE(y) = [1 − exp(−√y)]⁻¹, yielding flat outer rotation curves with zero dark matter.",
+    eqHtml: `<span class="eq-hl">ν_BE(y) = [1 − exp(−√y)]⁻¹</span> &nbsp;|&nbsp; <span class="eq-cy">a_0,1D = cH_0/2π · a_0,3D = cH_0/(π√3)</span><br>` +
+            `Flat Outer Speed: v_f⁴ = c² r_unc(M_b) a_0 &nbsp;(BTFR Slope = 4)<br>` +
+            `<span class="eq-em">175 SPARC Galaxies RAR Scatter = 0.0157 dex · Ω_CDM = 0</span>`
+  },
+  {
+    id: 8,
+    short: "9. Cluster & Group",
+    scaleTag: "10²³ m",
+    anchorLogM: 23.0,
+    rangeLog: [21.9, 24.4],
+    title: "9. Local Group & X-COP Galaxy Cluster Envelope (1–10 Mpc)",
+    desc: "Milky Way–Andromeda (M31) infall, dwarf satellites, and nearby rich X-COP galaxy cluster hot X-ray ICM bridged by the switch-free 6-field bi-Helmholtz screening envelope (p = D_st = 4).",
+    eqHtml: `<span class="eq-hl">ℒ_CUFD[ψ, ψ_b, ψ_well, φ_coh] · p = D_st = 4</span><br>` +
+            `<span class="eq-cy">L_UV = 39 kpc (halo) / 255 kpc · L_IR = 1.41–1.60 Mpc</span><br>` +
+            `<span class="eq-em">12 X-COP Clusters χ²_ν = 0.199 · Bullet Offset Δx = 236.7 kpc</span>`
+  },
+  {
+    id: 9,
+    short: "10. Cosmic Web S²",
+    scaleTag: "10²⁶·⁵ m",
+    anchorLogM: 26.14,
+    rangeLog: [24.4, 26.5],
+    title: "10. The 3D Cosmic Web & S² CMB Horizon Sphere (R_H ≈ 4.45 Gpc)",
+    desc: "Rotatable 3D S² CMB acoustic shell (z_* = 1089.9) enclosing a 3D ball woven with glowing cosmic cords (W_{S¹} = 2π holonomy, Ω_m,eff = 8π/81 = 0.3103) around dark percolating voids (f_void,0 = 77.69%) with Λ = 0 and G = 0.",
+    eqHtml: `<span class="eq-hl">W_{S¹} = 2π &rArr; Ω_m,eff = 2π Ω_b = 8π/81 = 0.3103</span><br>` +
+            `<span class="eq-cy">f_void,0 = 1 − e^{−3/2} = 0.7769</span> &nbsp;|&nbsp; R_31^CMB = 0.4401 (z_* = 1089.9)<br>` +
+            `<span class="eq-em">Zero Λ · Zero G · 2,038-pt PR4+ACT Global ΔBIC = −15.67</span>`
+  }
+];
+
+const EPOCHS = [
+  {
+    tau: 0.00,
+    short: "t = 0 UV Bounce",
+    timeStr: "t = 0 (5.39×10⁻⁴⁴ s)",
+    zStr: "a_min = ℓ_UV > 0",
+    voidStr: "ρ = ρ_UV (Bounce)",
+    banner: "<strong>Beginning (t = 0, Zero-G UV Planck Bounce):</strong> Repulsive phase-space saturation [1 − (ℓ_UV/r)²] = 0 halts contraction at finite radius a_min = ℓ_UV > 0 — zero Big Bang point singularity and 100% unitary preservation!"
+  },
+  {
+    tau: 0.16,
+    short: "1–10 μs QGP",
+    timeStr: "t ~ 1–10 μs (T > 156.5 MeV)",
+    zStr: "z ~ 2×10¹²",
+    voidStr: "Deconfined QGP",
+    banner: "<strong>Quark–Gluon Plasma (t ~ 1–10 μs, T > T_c = 156.5 MeV):</strong> Quarks and gluons swim in a hot deconfined SU(3)_C chromoelectric plasma; scrubbing past 10 μs condenses 3D Y-flux tubes into nucleons!"
+  },
+  {
+    tau: 0.32,
+    short: "t ~ 3 min BBN",
+    timeStr: "t = 246 s (~3 min)",
+    zStr: "T = 72.5 keV",
+    voidStr: "Y_p = 0.245 · ⁷Li OK",
+    banner: "<strong>Big Bang Nucleosynthesis (t ~ 3 min):</strong> Stiff 10-state Radau network fuses protons & neutrons into ²H (D/H = 2.55×10⁻⁵) and ⁴He tetrahedra (Y_p = 0.245–0.250, ⁷Li/H = 1.60×10⁻¹⁰ matching Spite plateau)."
+  },
+  {
+    tau: 0.48,
+    short: "380 kyr Recomb.",
+    timeStr: "t = 380 kyr",
+    zStr: "z_* = 1089.9",
+    voidStr: "CMB S² Shell Lit",
+    banner: "<strong>Recombination (t = 380 kyr, z_* = 1089.9):</strong> Ionized plasma condenses into crisp 1s/2p/3d Dirac–Coulomb atomic orbitals while the S² CMB acoustic holonomy boundary illuminates across the sky!"
+  },
+  {
+    tau: 0.65,
+    short: "Cosmic Dawn",
+    timeStr: "t = 300–900 Myr",
+    zStr: "z = 14 → 6",
+    voidStr: "ν_BE JWST Boost",
+    banner: "<strong>Cosmic Dawn (z = 14 → 6, t = 300–900 Myr):</strong> Bose–Einstein ν_BE overlap boosts halo collapse 24.4×, rapidly assembling cosmic cords, early JWST galaxies (JADES-GS-z14-0), and stellar ¹²C Hoyle nuclei!"
+  },
+  {
+    tau: 0.82,
+    short: "Present (13.8 Gyr)",
+    timeStr: "t₀ = 13.80 Gyr",
+    zStr: "z = 0.00",
+    voidStr: "f_void = 77.69%",
+    banner: "<strong>Present Day (t₀ = 13.80 Gyr, z = 0):</strong> Mature W_{S¹} = 2π cosmic cords, 77.69% percolating cosmic voids, rotating ν_BE spiral disks, and our 8-planet Solar System with zero Dark Matter and zero Λ."
+  },
+  {
+    tau: 1.00,
+    short: "Far Future Equil.",
+    timeStr: "t → 100+ Gyr",
+    zStr: "z → −1 (Equil.)",
+    voidStr: "f_void → 1 (No Rip)",
+    banner: "<strong>Far Future (t → 100+ Gyr, z → −1):</strong> Smooth saturation to Asymptotic Constant-Horizon Equilibrium (f_void → 1, zero Λ Big Rip) and unitary Planck-core Hawking Page-curve recovery (R_core → ℓ_UV)."
+  }
+];
+
+/* ============================================================================
+ * 2. APPLICATION & INTERACTIVE CAMERA STATE
+ * ============================================================================ */
+const state = {
+  logScale: -10.28,       // Current smoothed log10(meters)
+  targetLogScale: -10.28, // Target log10(meters)
+  cosmicTau: 0.82,        // Current smoothed cosmic time [0..1]
+  targetCosmicTau: 0.82,
+  playingTime: false,
+  timeSpeed: 1.0,
+  tourActive: false,
+  tourClock: 0.0,
+  cufdOverlapOn: true,
+  wasdFreeFly: false,
+  labelsOn: true,
+  hudHidden: false,
+  panelsCompact: false,
+
+  // Sub-inspectors
+  nuclearMode: 0,   // 0: Trio (2H+4He+12C), 1: 2H, 2: 4He, 3: 12C Hoyle 0_2+
+  orbitalMode: 3,   // 0: 1s, 1: 2p (m=1), 2: 3d (m=2 + dz2), 3: Hybrid 1s+2p+3d
+  compactCore: false, // Regime 6 toggle: Planet+GP-B vs Horizonless Planck Core
+  cmbCutaway: true,   // Regime 10 cutaway hemisphere to inspect interior 3D cords
+  s3WavePulse: 0.85,  // Great-circle S^3 wave polar angle chi / pi
+  s3WavePlaying: false,
+
+  // 3D Moveable Camera
+  yaw: 0.58,
+  pitch: 0.36,
+  yawVel: 0.0,
+  pitchVel: 0.0,
+  camDist: 4.4,
+  targetCamDist: 4.4,
+  pan: [0.0, 0.0, 0.0],
+  targetPan: [0.0, 0.0, 0.0],
+
+  // Input tracking
+  dragging: false,
+  dragButton: 0,
+  shiftDown: false,
+  lastMouseX: 0,
+  lastMouseY: 0,
+  pinchDist: 0,
+  keys: {},
+
+  // Timing
+  simTime: 0.0,
+  fps: 60,
+  frameCount: 0,
+  fpsTimer: 0
+};
+
+// Start at Regime 9 (Cosmic Web S^2) or Regime 3? Let's start at Regime 9 (+26.15) with a majestic 3D Cosmic Web & S^2 sphere view so opening index.html immediately stuns the viewer, or let tour glide across all 10!
+state.logScale = 25.95;
+state.targetLogScale = 25.95;
+
+/* ============================================================================
+ * 3. CONTINUOUS SCALE <-> REGIME COORDINATE SPLINE u(logScale)
+ * ============================================================================ */
+function logScaleToRegimeU(logM) {
+  if (logM <= REGIMES[0].anchorLogM) return 0.0;
+  const lastIdx = REGIMES.length - 1;
+  if (logM >= REGIMES[lastIdx].anchorLogM) {
+    // Allow zooming slightly outside the S^2 Horizon Sphere up to +26.5 m
+    return lastIdx + 0.42 * (logM - REGIMES[lastIdx].anchorLogM) / (26.5 - REGIMES[lastIdx].anchorLogM);
+  }
+  for (let i = 0; i < lastIdx; i++) {
+    const a = REGIMES[i].anchorLogM;
+    const b = REGIMES[i + 1].anchorLogM;
+    if (logM >= a && logM <= b) {
+      const t = (logM - a) / (b - a);
+      return i + t;
+    }
+  }
+  return 0.0;
+}
+
+function getActiveRegimeIndex(u) {
+  return Math.max(0, Math.min(9, Math.round(u)));
+}
+
+function regimeVisibility(k, u) {
+  const diff = k - u; // < 0 means inner scale shrinking into core; > 0 means outer scale emerging
+  if (diff < -1.85 || diff > 1.55) return { visible: false, scale: 1.0, alpha: 0.0 };
+  const scale = Math.pow(5.6, diff);
+  let alpha = 1.0;
+  if (diff < 0.0) {
+    // Inner scale remains bright as it contracts into the core, fading smoothly past -1.1
+    const t = Math.max(0.0, Math.min(1.0, (-diff - 0.55) / 1.25));
+    alpha = 1.0 - t * t * (3.0 - 2.0 * t);
+  } else {
+    // Outer scale fades in smoothly as we zoom out toward it
+    const t = Math.max(0.0, Math.min(1.0, (diff - 0.35) / 1.15));
+    alpha = 1.0 - t * t * (3.0 - 2.0 * t);
+  }
+  return { visible: alpha > 0.008, scale, alpha };
+}
+
+/* ============================================================================
+ * 4. SEEDED PRNG & 3D MATRIX / VECTOR MATH UTILITIES
+ * ============================================================================ */
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function vec3Sub(a, b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
+function vec3Add(a, b) { return [a[0]+b[0], a[1]+b[1], a[2]+b[2]]; }
+function vec3Scale(a, s) { return [a[0]*s, a[1]*s, a[2]*s]; }
+function vec3Dot(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+function vec3Cross(a, b) {
+  return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+}
+function vec3Len(a) { return Math.hypot(a[0], a[1], a[2]); }
+function vec3Norm(a) {
+  const l = Math.hypot(a[0], a[1], a[2]) || 1.0;
+  return [a[0]/l, a[1]/l, a[2]/l];
+}
+
+function mat4Identity() {
+  const m = new Float32Array(16);
+  m[0] = m[5] = m[10] = m[15] = 1.0;
+  return m;
+}
+function mat4Perspective(fovRad, aspect, near, far) {
+  const f = 1.0 / Math.tan(fovRad * 0.5);
+  const nf = 1.0 / (near - far);
+  const m = new Float32Array(16);
+  m[0] = f / aspect;
+  m[5] = f;
+  m[10] = (far + near) * nf;
+  m[11] = -1.0;
+  m[14] = (2.0 * far * near) * nf;
+  return m;
+}
+function mat4LookAt(eye, center, up) {
+  const z = vec3Norm(vec3Sub(eye, center));
+  const x = vec3Norm(vec3Cross(up, z));
+  const y = vec3Cross(z, x);
+  const m = new Float32Array(16);
+  m[0] = x[0]; m[4] = x[1]; m[8]  = x[2]; m[12] = -vec3Dot(x, eye);
+  m[1] = y[0]; m[5] = y[1]; m[9]  = y[2]; m[13] = -vec3Dot(y, eye);
+  m[2] = z[0]; m[6] = z[1]; m[10] = z[2]; m[14] = -vec3Dot(z, eye);
+  m[3] = 0;    m[7] = 0;    m[11] = 0;    m[15] = 1.0;
+  return m;
+}
+function mat4Mul(a, b) {
+  const out = new Float32Array(16);
+  for (let c = 0; c < 4; c++) {
+    for (let r = 0; r < 4; r++) {
+      out[c*4 + r] =
+        a[0*4 + r] * b[c*4 + 0] +
+        a[1*4 + r] * b[c*4 + 1] +
+        a[2*4 + r] * b[c*4 + 2] +
+        a[3*4 + r] * b[c*4 + 3];
+    }
+  }
+  return out;
+}
+function mat4TRS(tx, ty, tz, rx, ry, rz, sx, sy, sz) {
+  const cx = Math.cos(rx), sxn = Math.sin(rx);
+  const cy = Math.cos(ry), syn = Math.sin(ry);
+  const cz = Math.cos(rz), szn = Math.sin(rz);
+  const m = new Float32Array(16);
+  m[0] = (cy*cz) * sx;
+  m[1] = (cy*szn) * sx;
+  m[2] = (-syn) * sx;
+  m[3] = 0;
+  m[4] = (sxn*syn*cz - cx*szn) * sy;
+  m[5] = (sxn*syn*szn + cx*cz) * sy;
+  m[6] = (sxn*cy) * sy;
+  m[7] = 0;
+  m[8] = (cx*syn*cz + sxn*szn) * sz;
+  m[9] = (cx*syn*szn - sxn*cz) * sz;
+  m[10] = (cx*cy) * sz;
+  m[11] = 0;
+  m[12] = tx; m[13] = ty; m[14] = tz; m[15] = 1.0;
+  return m;
+}
+function mat4Invert(m) {
+  const inv = new Float32Array(16);
+  inv[0] = m[5]*m[10]*m[15] - m[5]*m[11]*m[14] - m[9]*m[6]*m[15] + m[9]*m[7]*m[14] + m[13]*m[6]*m[11] - m[13]*m[7]*m[10];
+  inv[4] = -m[4]*m[10]*m[15] + m[4]*m[11]*m[14] + m[8]*m[6]*m[15] - m[8]*m[7]*m[14] - m[12]*m[6]*m[11] + m[12]*m[7]*m[10];
+  inv[8] = m[4]*m[9]*m[15] - m[4]*m[11]*m[13] - m[8]*m[5]*m[15] + m[8]*m[7]*m[13] + m[12]*m[5]*m[11] - m[12]*m[7]*m[9];
+  inv[12] = -m[4]*m[9]*m[14] + m[4]*m[10]*m[13] + m[8]*m[5]*m[14] - m[8]*m[6]*m[13] - m[12]*m[5]*m[10] + m[12]*m[6]*m[9];
+  inv[1] = -m[1]*m[10]*m[15] + m[1]*m[11]*m[14] + m[9]*m[2]*m[15] - m[9]*m[3]*m[14] - m[13]*m[2]*m[11] + m[13]*m[3]*m[10];
+  inv[5] = m[0]*m[10]*m[15] - m[0]*m[11]*m[14] - m[8]*m[2]*m[15] + m[8]*m[3]*m[14] + m[12]*m[2]*m[11] - m[12]*m[3]*m[10];
+  inv[9] = -m[0]*m[9]*m[15] + m[0]*m[11]*m[13] + m[8]*m[1]*m[15] - m[8]*m[3]*m[13] - m[12]*m[1]*m[11] + m[12]*m[3]*m[9];
+  inv[13] = m[0]*m[9]*m[14] - m[0]*m[10]*m[13] - m[8]*m[1]*m[14] + m[8]*m[2]*m[13] + m[12]*m[1]*m[10] - m[12]*m[2]*m[9];
+  inv[2] = m[1]*m[6]*m[15] - m[1]*m[7]*m[14] - m[5]*m[2]*m[15] + m[5]*m[3]*m[14] + m[13]*m[2]*m[7] - m[13]*m[3]*m[6];
+  inv[6] = -m[0]*m[6]*m[15] + m[0]*m[7]*m[14] + m[4]*m[2]*m[15] - m[4]*m[3]*m[14] - m[12]*m[2]*m[7] + m[12]*m[3]*m[6];
+  inv[10] = m[0]*m[5]*m[15] - m[0]*m[7]*m[13] - m[4]*m[1]*m[15] + m[4]*m[3]*m[13] + m[12]*m[1]*m[7] - m[12]*m[3]*m[5];
+  inv[14] = -m[0]*m[5]*m[14] + m[0]*m[6]*m[13] + m[4]*m[1]*m[14] - m[4]*m[2]*m[13] - m[12]*m[1]*m[6] + m[12]*m[2]*m[5];
+  inv[3] = -m[1]*m[6]*m[11] + m[1]*m[7]*m[10] + m[5]*m[2]*m[11] - m[5]*m[3]*m[10] - m[9]*m[2]*m[7] + m[9]*m[3]*m[6];
+  inv[7] = m[0]*m[6]*m[11] - m[0]*m[7]*m[10] - m[4]*m[2]*m[11] + m[4]*m[3]*m[10] + m[8]*m[2]*m[7] - m[8]*m[3]*m[6];
+  inv[11] = -m[0]*m[5]*m[11] + m[0]*m[7]*m[9] + m[4]*m[1]*m[11] - m[4]*m[3]*m[9] - m[8]*m[1]*m[7] + m[8]*m[3]*m[5];
+  inv[15] = m[0]*m[5]*m[10] - m[0]*m[6]*m[9] - m[4]*m[1]*m[10] + m[4]*m[2]*m[9] + m[8]*m[1]*m[6] - m[8]*m[2]*m[5];
+  let det = m[0]*inv[0] + m[1]*inv[4] + m[2]*inv[8] + m[3]*inv[12];
+  if (Math.abs(det) < 1e-12) return mat4Identity();
+  det = 1.0 / det;
+  for (let i = 0; i < 16; i++) inv[i] *= det;
+  return inv;
+}
+
+/* ============================================================================
+ * 5. WEBGL2 INITIALIZATION & CUSTOM GLSL (#version 300 es) SHADERS
+ * ============================================================================ */
+const canvas = document.getElementById("glCanvas");
+const gl = canvas.getContext("webgl2", {
+  antialias: true, alpha: false, depth: true, powerPreference: "high-performance"
+});
+
+function reportFatalError(msg) {
+  console.error(msg);
+  document.body.dataset.webglStatus = "ERROR";
+  const el = document.getElementById("errorOverlay");
+  el.style.display = "flex";
+  el.textContent = "WebGL2 / GLSL Initialization Error:\n\n" + msg;
+}
+
+if (!gl) {
+  reportFatalError("WebGL2 is not available in this browser.");
+}
+
+function compileShader(type, src, label) {
+  const sh = gl.createShader(type);
+  gl.shaderSource(sh, src);
+  gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+    const info = gl.getShaderInfoLog(sh);
+    throw new Error("Shader compile failed [" + label + "]:\n" + info);
+  }
+  return sh;
+}
+
+function createProgram(vsSrc, fsSrc, label) {
+  const vs = compileShader(gl.VERTEX_SHADER, vsSrc, label + "_VS");
+  const fs = compileShader(gl.FRAGMENT_SHADER, fsSrc, label + "_FS");
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    const info = gl.getProgramInfoLog(prog);
+    throw new Error("Program link failed [" + label + "]:\n" + info);
+  }
+  gl.deleteShader(vs);
+  gl.deleteShader(fs);
+  const uniforms = {};
+  const nU = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < nU; i++) {
+    const info = gl.getActiveUniform(prog, i);
+    const cleanName = info.name.replace(/\[0\]$/, "");
+    uniforms[cleanName] = gl.getUniformLocation(prog, cleanName);
+  }
+  return { prog, u: uniforms };
+}
+
+/* --- SHADER 1: 3D SKYBOX / COSMIC PLASMA / DEEP STARFIELD --- */
+const SKY_VS = `#version 300 es
+precision highp float;
+const vec2 POS[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
+out vec2 vNdc;
+void main() {
+  vNdc = POS[gl_VertexID];
+  gl_Position = vec4(vNdc, 0.9999, 1.0);
+}
+`;
+
+const SKY_FS = `#version 300 es
+precision highp float;
+in vec2 vNdc;
+out vec4 fragColor;
+uniform mat4 uInvVP;
+uniform vec3 uCamPos;
+uniform float uTime;
+uniform float uCosmicTau;
+uniform float uRegimeU;
+
+float hash13(vec3 p3) {
+  p3 = fract(p3 * 0.1031);
+  p3 += dot(p3, p3.zyx + 31.32);
+  return fract((p3.x + p3.y) * p3.z);
+}
+
+float noise3(vec3 p) {
+  vec3 i = floor(p);
+  vec3 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float n000 = hash13(i + vec3(0,0,0));
+  float n100 = hash13(i + vec3(1,0,0));
+  float n010 = hash13(i + vec3(0,1,0));
+  float n110 = hash13(i + vec3(1,1,0));
+  float n001 = hash13(i + vec3(0,0,1));
+  float n101 = hash13(i + vec3(1,0,1));
+  float n011 = hash13(i + vec3(0,1,1));
+  float n111 = hash13(i + vec3(1,1,1));
+  float nx00 = mix(n000, n100, f.x);
+  float nx10 = mix(n010, n110, f.x);
+  float nx01 = mix(n001, n101, f.x);
+  float nx11 = mix(n011, n111, f.x);
+  return mix(mix(nx00, nx10, f.y), mix(nx01, nx11, f.y), f.z);
+}
+
+void main() {
+  vec4 nearP = uInvVP * vec4(vNdc, -1.0, 1.0);
+  vec4 farP  = uInvVP * vec4(vNdc,  1.0, 1.0);
+  vec3 ro = nearP.xyz / nearP.w;
+  vec3 fp = farP.xyz / farP.w;
+  vec3 rd = normalize(fp - ro);
+
+  // Base obsidian cosmic gradient
+  float band = exp(-4.5 * rd.y * rd.y);
+  float neb = noise3(rd * 3.4 + vec3(0.0, uTime * 0.015, 0.0)) * 0.6 +
+              noise3(rd * 7.8 - vec3(uTime * 0.01, 0.0, 0.0)) * 0.4;
+  vec3 col = vec3(0.010, 0.018, 0.042) + band * vec3(0.016, 0.032, 0.072) * neb;
+
+  // Subatomic/Planck backdrop subtle Clifford grid glow when uRegimeU < 2.5
+  float subMix = 1.0 - smoothstep(1.2, 3.2, uRegimeU);
+  if (subMix > 0.01) {
+    float oct = abs(sin(rd.x * 12.0 + uTime * 0.4) * sin(rd.y * 12.0 - uTime * 0.3) * sin(rd.z * 12.0));
+    col += subMix * vec3(0.04, 0.09, 0.18) * pow(oct, 2.0);
+  }
+
+  // Early-universe plasma bath before Recombination (uCosmicTau < 0.48)
+  float preRecomb = 1.0 - smoothstep(0.44, 0.51, uCosmicTau);
+  if (preRecomb > 0.005) {
+    float qgpPhase = 1.0 - smoothstep(0.10, 0.25, uCosmicTau);
+    vec3 plasmaTint = mix(vec3(0.55, 0.22, 0.06), vec3(0.52, 0.10, 0.45), qgpPhase);
+    float bounceFlash = exp(-pow(uCosmicTau / 0.055, 2.0));
+    plasmaTint = mix(plasmaTint, vec3(0.95, 0.80, 0.38), bounceFlash * 0.75);
+    col += preRecomb * plasmaTint * (0.28 + 0.25 * neb);
+  }
+
+  // Crisp 3D procedural background stars (visible post-recombination at macro/cosmic scales)
+  float starVis = smoothstep(0.45, 0.56, uCosmicTau) * smoothstep(2.5, 5.2, uRegimeU);
+  if (starVis > 0.01) {
+    vec3 sg = rd * 155.0;
+    vec3 id = floor(sg);
+    vec3 fr = fract(sg) - 0.5;
+    float h = hash13(id);
+    if (h > 0.968) {
+      float d = length(fr);
+      float spark = smoothstep(0.28, 0.0, d) * (0.65 + 0.35 * sin(uTime * 2.5 + h * 90.0));
+      vec3 sCol = mix(vec3(0.68, 0.84, 1.0), vec3(1.0, 0.88, 0.68), fract(h * 31.7));
+      // Far future stellar reddening
+      float futureCool = smoothstep(0.88, 1.0, uCosmicTau);
+      sCol = mix(sCol, vec3(1.0, 0.45, 0.25), futureCool * 0.65);
+      col += starVis * sCol * spark * 1.15;
+    }
+  }
+
+  fragColor = vec4(col, 1.0);
+}
+`;
+
+/* --- SHADER 2: LIT / IRIDESCENT / PROCEDURAL 3D MESH SHADER --- */
+const MESH_VS = `#version 300 es
+precision highp float;
+layout(location = 0) in vec3 aPos;
+layout(location = 1) in vec3 aNorm;
+layout(location = 2) in vec2 aUv;
+
+uniform mat4 uVP;
+uniform mat4 uModel;
+
+out vec3 vWorldPos;
+out vec3 vLocalPos;
+out vec3 vWorldNorm;
+out vec2 vUv;
+
+void main() {
+  vec4 wp = uModel * vec4(aPos, 1.0);
+  vWorldPos = wp.xyz;
+  vLocalPos = aPos;
+  vWorldNorm = normalize(mat3(uModel) * aNorm);
+  vUv = aUv;
+  gl_Position = uVP * wp;
+}
+`;
+
+const MESH_FS = `#version 300 es
+precision highp float;
+in vec3 vWorldPos;
+in vec3 vLocalPos;
+in vec3 vWorldNorm;
+in vec2 vUv;
+out vec4 fragColor;
+
+uniform vec3 uCamPos;
+uniform vec4 uBaseColor;
+uniform int uMatMode;
+uniform float uTime;
+uniform float uParamA;
+uniform float uParamB;
+
+float hash13(vec3 p3) {
+  p3 = fract(p3 * 0.1031);
+  p3 += dot(p3, p3.zyx + 31.32);
+  return fract((p3.x + p3.y) * p3.z);
+}
+float noise3(vec3 p) {
+  vec3 i = floor(p);
+  vec3 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(mix(hash13(i), hash13(i+vec3(1,0,0)), f.x),
+        mix(hash13(i+vec3(0,1,0)), hash13(i+vec3(1,1,0)), f.x), f.y),
+    mix(mix(hash13(i+vec3(0,0,1)), hash13(i+vec3(1,0,1)), f.x),
+        mix(hash13(i+vec3(0,1,1)), hash13(i+vec3(1,1,1)), f.x), f.y), f.z);
+}
+float fbm3(vec3 p) {
+  float v = 0.0, a = 0.5;
+  for (int i = 0; i < 4; i++) {
+    v += a * noise3(p);
+    p = p * 2.07 + vec3(1.7, -1.2, 0.9);
+    a *= 0.5;
+  }
+  return v;
+}
+
+void main() {
+  vec3 N = normalize(vWorldNorm);
+  vec3 V = normalize(uCamPos - vWorldPos);
+  float ndv = abs(dot(N, V));
+  float fres = pow(1.0 - clamp(ndv, 0.0, 1.0), 2.6);
+  vec3 L = normalize(vec3(0.6, 0.75, 0.5));
+  float diff = 0.35 + 0.65 * max(dot(N, L), 0.0);
+
+  if (uMatMode == 1) {
+    // Mode 1: Iridescent Cl(4,3) (+) End(C^3_C) Planck Phase-Space Cell / Octant
+    vec3 p = normalize(vLocalPos + 1e-5);
+    float octSign = sign(p.x) * sign(p.y) * sign(p.z);
+    float wave128 = sin(16.0 * atan(p.z, p.x) + uTime * 2.2) * cos(12.0 * asin(clamp(p.y, -1.0, 1.0)) - uTime * 1.7);
+    float color9  = sin(9.0 * (p.x + p.y + p.z) + uTime * 3.1);
+    vec3 irid = 0.55 + 0.45 * cos(vec3(0.0, 2.1, 4.2) + wave128 * 2.2 + color9 * 0.9 + fres * 3.5 + octSign * 0.6);
+    vec3 col = mix(uBaseColor.rgb, irid, 0.72) * (0.55 + 0.75 * fres + 0.25 * diff);
+    fragColor = vec4(col, uBaseColor.a);
+    return;
+  }
+
+  if (uMatMode == 2) {
+    // Mode 2: Glowing Valence Quark / Nucleon / Meson Yukawa Shell
+    vec3 col = uBaseColor.rgb * (0.5 + 0.55 * diff) + vec3(0.45, 0.7, 1.0) * fres * 0.85;
+    float ripple = 0.88 + 0.12 * sin(length(vLocalPos) * 14.0 - uTime * 4.0 + vLocalPos.x * 6.0);
+    fragColor = vec4(col * ripple, uBaseColor.a * (0.38 + 0.62 * fres));
+    return;
+  }
+
+  if (uMatMode == 3) {
+    // Mode 3: Textured 3D Planet (Continents, Oceans, Clouds, Atmosphere)
+    vec3 p = normalize(vLocalPos);
+    float cont = fbm3(p * 3.6 + vec3(0.4, 1.1, -0.7));
+    float ice = smoothstep(0.72, 0.92, abs(p.y));
+    vec3 ocean = vec3(0.05, 0.22, 0.55);
+    vec3 land  = mix(vec3(0.12, 0.46, 0.22), vec3(0.58, 0.48, 0.30), smoothstep(0.55, 0.78, cont));
+    vec3 surf  = mix(ocean, land, smoothstep(0.48, 0.53, cont));
+    surf = mix(surf, vec3(0.92, 0.96, 1.0), ice);
+    float clouds = smoothstep(0.54, 0.75, fbm3(p * 5.2 + vec3(uTime * 0.04, 0.0, -uTime * 0.02)));
+    surf = mix(surf, vec3(0.96, 0.98, 1.0), clouds * 0.55);
+    vec3 sunDir = normalize(vec3(0.85, 0.35, 0.45));
+    float sunLit = max(dot(N, sunDir), 0.0);
+    float night = smoothstep(0.08, -0.22, dot(N, sunDir));
+    float cities = smoothstep(0.50, 0.56, cont) * smoothstep(0.62, 0.90, noise3(p * 24.0));
+    vec3 col = surf * (0.09 + 0.95 * sunLit) + vec3(1.0, 0.76, 0.35) * night * cities * 0.65;
+    col += vec3(0.25, 0.62, 1.0) * fres * 0.75;
+    fragColor = vec4(col, uBaseColor.a);
+    return;
+  }
+
+  if (uMatMode == 4) {
+    // Mode 4: Turbulent 3D Sun / Star Photosphere
+    vec3 p = normalize(vLocalPos);
+    float gran = fbm3(p * 8.5 + vec3(uTime * 0.22, -uTime * 0.16, uTime * 0.12));
+    vec3 hot = mix(vec3(0.92, 0.26, 0.04), vec3(1.0, 0.86, 0.32), smoothstep(0.28, 0.76, gran));
+    hot = mix(hot, vec3(1.0, 0.98, 0.88), pow(gran, 3.0));
+    // Cool toward amber-red in far future (uParamA = cosmicTau)
+    float cool = smoothstep(0.88, 1.0, uParamA);
+    hot = mix(hot, vec3(0.95, 0.30, 0.10), cool * 0.65);
+    vec3 col = hot + vec3(1.0, 0.58, 0.15) * fres * 1.1;
+    fragColor = vec4(col, uBaseColor.a);
+    return;
+  }
+
+  if (uMatMode == 5) {
+    // Mode 5: Refractive Exponential Shell n_opt = exp(2*psi) / Bi-Helmholtz Envelope
+    float rings = 0.72 + 0.28 * sin(vUv.y * 31.4159 - uTime * 2.4);
+    vec3 col = uBaseColor.rgb * rings * (0.45 + 1.15 * fres);
+    float alpha = uBaseColor.a * (0.16 + 0.84 * fres);
+    fragColor = vec4(col, alpha);
+    return;
+  }
+
+  if (uMatMode == 6) {
+    // Mode 6: Horizonless UV Planck-Core Compact Object (r_ph = 2 r_unc, b_crit = 2 e r_unc)
+    float ringGlow = pow(fres, 1.4);
+    float corePulse = 0.55 + 0.45 * sin(uTime * 3.8 + vLocalPos.y * 8.0);
+    // Deep gravitational redshift e^{-psi} > 0 at core + blazing EHT photon ring at limb
+    vec3 coreCol = vec3(0.14, 0.05, 0.26) + vec3(0.25, 0.55, 0.95) * 0.18 * corePulse;
+    vec3 ehtRing = mix(vec3(1.0, 0.48, 0.08), vec3(1.0, 0.92, 0.55), ringGlow);
+    vec3 col = mix(coreCol, ehtRing * 1.45, smoothstep(0.15, 0.88, ringGlow));
+    fragColor = vec4(col, uBaseColor.a);
+    return;
+  }
+
+  if (uMatMode == 7) {
+    // Mode 7: S^2 CMB z_* = 1089.9 Acoustic Holonomy Shell (with optional cutaway!)
+    vec3 p = normalize(vLocalPos);
+    if (uParamA > 0.5 && p.z > 0.12 && p.x > -0.15) {
+      discard; // Cutaway window so user sees inside the 3D Cosmic Web ball!
+    }
+    // Acoustic multipole peaks (l_1 = 220, R_31 = 0.4401)
+    float dt = (fbm3(p * 6.5) - 0.5) * 1.1 + (noise3(p * 18.0) - 0.5) * 0.55 + (noise3(p * 36.0) - 0.5) * 0.28;
+    // If CUFD 2pi holonomy is toggled off (uParamB < 0.5), damp high-l acoustic contrast
+    dt *= mix(0.46, 1.0, uParamB);
+    vec3 cold = vec3(0.06, 0.28, 0.78);
+    vec3 mid  = vec3(0.18, 0.72, 0.92);
+    vec3 warm = vec3(0.98, 0.72, 0.20);
+    vec3 hot  = vec3(0.92, 0.26, 0.12);
+    float tNorm = clamp(dt * 1.45 + 0.5, 0.0, 1.0);
+    vec3 cmb = tNorm < 0.5
+      ? mix(cold, mid, tNorm * 2.0)
+      : mix(warm, hot, (tNorm - 0.5) * 2.0);
+
+    // S^3 Great-circle wavefront pulse highlight along polar angle chi
+    float chi = acos(clamp(p.y, -1.0, 1.0)) / 3.14159265;
+    float wavePulse = exp(-pow((chi - fract(uTime * 0.11)) / 0.045, 2.0));
+    cmb += vec3(0.55, 0.92, 1.0) * wavePulse * 0.85;
+
+    float alpha = uBaseColor.a * (0.34 + 0.55 * fres);
+    fragColor = vec4(cmb * (0.75 + 0.45 * fres), alpha);
+    return;
+  }
+
+  if (uMatMode == 8) {
+    // Mode 8: Saturn Rings (radial bands + Cassini division)
+    float r = length(vLocalPos.xz);
+    float band = 0.65 + 0.35 * sin(r * 42.0) * cos(r * 17.0);
+    float cassiniGap = 1.0 - 0.75 * exp(-pow((r - 0.78) / 0.035, 2.0));
+    vec3 col = uBaseColor.rgb * band * cassiniGap;
+    fragColor = vec4(col, uBaseColor.a * cassiniGap);
+    return;
+  }
+
+  // Mode 0: Standard lit body (planets, moons, nucleons)
+  vec3 specH = normalize(L + V);
+  float spec = pow(max(dot(N, specH), 0.0), 28.0) * 0.4;
+  vec3 col = uBaseColor.rgb * diff + vec3(spec) + uBaseColor.rgb * fres * 0.35;
+  fragColor = vec4(col, uBaseColor.a);
+}
+`;
+
+/* --- SHADER 3: TRUE 3D VOLUMETRIC RAYMARCHING SHADER --- */
+const VOL_VS = `#version 300 es
+precision highp float;
+layout(location = 0) in vec3 aPos;
+uniform mat4 uVP;
+uniform mat4 uModel;
+out vec3 vWorldPos;
+out vec3 vLocalPos;
+void main() {
+  vec4 wp = uModel * vec4(aPos, 1.0);
+  vWorldPos = wp.xyz;
+  vLocalPos = aPos;
+  gl_Position = uVP * wp;
+}
+`;
+
+const VOL_FS = `#version 300 es
+precision highp float;
+in vec3 vWorldPos;
+in vec3 vLocalPos;
+out vec4 fragColor;
+
+uniform mat4 uInvModel;
+uniform vec3 uCamPos;
+uniform int uVolMode;
+uniform float uTime;
+uniform float uAlpha;
+uniform float uParamA;
+uniform float uParamB;
+uniform float uParamC;
+
+float hash12(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+float hash13(vec3 p3) {
+  p3 = fract(p3 * 0.1031);
+  p3 += dot(p3, p3.zyx + 31.32);
+  return fract((p3.x + p3.y) * p3.z);
+}
+float noise3(vec3 p) {
+  vec3 i = floor(p);
+  vec3 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(mix(hash13(i), hash13(i+vec3(1,0,0)), f.x),
+        mix(hash13(i+vec3(0,1,0)), hash13(i+vec3(1,1,0)), f.x), f.y),
+    mix(mix(hash13(i+vec3(0,0,1)), hash13(i+vec3(1,0,1)), f.x),
+        mix(hash13(i+vec3(0,1,1)), hash13(i+vec3(1,1,1)), f.x), f.y), f.z);
+}
+float fbm3(vec3 p) {
+  float v = 0.0, a = 0.5;
+  for (int i = 0; i < 3; i++) {
+    v += a * noise3(p);
+    p = p * 2.05 + vec3(1.3, -0.9, 1.1);
+    a *= 0.5;
+  }
+  return v;
+}
+
+vec2 intersectSphere(vec3 ro, vec3 rd, float rad) {
+  float b = dot(ro, rd);
+  float c = dot(ro, ro) - rad * rad;
+  float h = b * b - c;
+  if (h < 0.0) return vec2(1.0, -1.0);
+  h = sqrt(h);
+  return vec2(-b - h, -b + h);
+}
+
+vec3 hsv2rgb(vec3 c) {
+  vec4 K = vec4(1.0, 2.0/3.0, 1.0/3.0, 3.0);
+  vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
+  return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
+}
+
+void main() {
+  vec3 ro = (uInvModel * vec4(uCamPos, 1.0)).xyz;
+  vec3 pExit = vLocalPos;
+  vec3 rd = normalize(pExit - ro);
+
+  vec2 hit = intersectSphere(ro, rd, 1.42);
+  if (hit.x > hit.y || hit.y <= 0.0) discard;
+
+  float tStart = max(hit.x, 0.005);
+  float tEnd   = min(hit.y, length(pExit - ro) + 0.02);
+  if (tEnd <= tStart) discard;
+
+  const int STEPS = 36;
+  float dt = (tEnd - tStart) / float(STEPS);
+  float jitter = hash12(gl_FragCoord.xy) * dt;
+
+  vec3 accumCol = vec3(0.0);
+  float accumAlpha = 0.0;
+
+  for (int i = 0; i < STEPS; i++) {
+    float t = tStart + jitter + float(i) * dt;
+    if (t > tEnd || accumAlpha > 0.96) break;
+    vec3 p = ro + rd * t;
+    float r = length(p);
+
+    float dens = 0.0;
+    vec3 sampleCol = vec3(0.0);
+
+    if (uVolMode == 1) {
+      // Mode 1: Volumetric SU(3)_C Chromoelectric Gluon Cloud (RGB color-charge octets)
+      float qgpExpand = mix(1.38, 1.0, uParamA); // uParamA = confinement [0..1]
+      float rn = r / qgpExpand;
+      if (rn < 1.35) {
+        float ang = uTime * 0.75;
+        vec3 q = vec3(p.x * cos(ang) - p.z * sin(ang), p.y, p.x * sin(ang) + p.z * cos(ang));
+        float turb = fbm3(q * 3.1 + vec3(0.0, uTime * 0.45, 0.0));
+        float shell = exp(-2.4 * rn * rn) * smoothstep(1.35, 0.35, rn);
+        dens = shell * (0.35 + 1.25 * turb) * 1.45;
+
+        // RGB SU(3)_C chromoelectric sector hues neutralizing toward white-cyan singlet core
+        float phi = atan(p.z, p.x) + turb * 2.2 + uTime * 0.5;
+        vec3 rgbCharge = vec3(
+          0.55 + 0.45 * cos(phi),
+          0.55 + 0.45 * cos(phi - 2.0944),
+          0.55 + 0.45 * cos(phi + 2.0944)
+        );
+        // Hot QGP plasma glow when deconfined (uParamA < 0.5)
+        rgbCharge = mix(vec3(1.0, 0.42, 0.72) * 1.25, rgbCharge, uParamA);
+        sampleCol = mix(rgbCharge, vec3(0.85, 0.96, 1.0), exp(-5.0 * rn * rn) * uParamA);
+      }
+    }
+    else if (uVolMode == 2) {
+      // Mode 2: True 3D Dirac-Coulomb Atomic Orbitals (1s, 2p, 3d + e^{i m phi} phase current)
+      // uParamA = orbitalMode (0:1s, 1:2p, 2:3d, 3:Hybrid), uParamB = recombination bound fraction [0..1]
+      float boundFrac = uParamB;
+      if (boundFrac < 0.15) {
+        // Pre-recombination ionized plasma cloud (t < 380 kyr)
+        float haze = exp(-1.7 * r * r) * (0.5 + 0.5 * fbm3(p * 3.5 + uTime * 0.6));
+        dens = haze * 0.9;
+        sampleCol = vec3(1.0, 0.58, 0.24);
+      } else {
+        float rr = max(r * 4.4, 1e-4);
+        float cosT = p.y / max(r, 1e-4);
+        float sinT = length(p.xz) / max(r, 1e-4);
+        float phi  = atan(p.z, p.x);
+
+        // 1s: exp(-2 r/a0)
+        float psi1s = 2.0 * exp(-1.15 * rr);
+        // 2p (m=+1): r exp(-r/2a0) sin(theta)
+        float psi2p = 1.35 * rr * exp(-0.68 * rr) * sinT;
+        // 3d: 3d_z2 + 3d_{m=+2}
+        float psi3dz = 0.36 * rr * rr * exp(-0.48 * rr) * (3.0 * cosT * cosT - 1.0);
+        float psi3dm = 0.42 * rr * rr * exp(-0.48 * rr) * sinT * sinT;
+
+        float prob = 0.0;
+        float phaseAngle = 0.0;
+        int mode = int(uParamA + 0.5);
+        if (mode == 0) {
+          prob = psi1s * psi1s;
+          phaseAngle = -uTime * 1.4 + rr * 0.25;
+        } else if (mode == 1) {
+          prob = psi2p * psi2p * 1.45;
+          phaseAngle = phi - uTime * 2.2;
+        } else if (mode == 2) {
+          prob = (psi3dz * psi3dz * 0.85 + psi3dm * psi3dm * 1.15) * 1.6;
+          phaseAngle = 2.0 * phi - uTime * 2.6 + (psi3dz < 0.0 ? 3.14159 : 0.0);
+        } else {
+          // Coherent quantum superposition 1s + 2p + 3d with rotating phase current
+          float re = 0.42 * psi1s + 0.68 * psi2p * cos(phi - uTime * 1.8) + 0.62 * psi3dm * cos(2.0 * phi - uTime * 2.5) + 0.48 * psi3dz;
+          float im = 0.68 * psi2p * sin(phi - uTime * 1.8) + 0.62 * psi3dm * sin(2.0 * phi - uTime * 2.5);
+          prob = re * re + im * im;
+          phaseAngle = atan(im, re);
+        }
+
+        dens = clamp(prob * 1.65, 0.0, 2.8) * smoothstep(1.40, 0.95, r);
+        float hue = fract(phaseAngle / 6.2831853 + 0.55);
+        vec3 phaseRgb = hsv2rgb(vec3(hue, 0.72, 1.0));
+        sampleCol = mix(vec3(0.32, 0.78, 1.0), phaseRgb, 0.78);
+        // Ionization blend near z_* = 1089.9
+        sampleCol = mix(vec3(1.0, 0.62, 0.25), sampleCol, boundFrac);
+      }
+    }
+    else if (uVolMode == 3) {
+      // Mode 3: Macroscopic Constructive Uncertainty Overlap psi_unc = sum r_unc,i / |x - x_i|
+      float sep = 0.52 + 0.14 * sin(uTime * 0.7);
+      vec3 pA = vec3(-sep, 0.0, 0.0);
+      vec3 pB = vec3( sep, 0.0, 0.0);
+      float dA = max(length(p - pA), 0.12);
+      float dB = max(length(p - pB), 0.12);
+      float psiA = 0.16 / dA;
+      float psiB = 0.16 / dB;
+      float crossOverlap = 2.0 * psiA * psiB; // 2 grad(psi_A).grad(psi_B) constructive bridge!
+      float tot = (psiA + psiB) * 0.42 + crossOverlap * 2.6;
+      float shells = 0.78 + 0.22 * sin((psiA + psiB) * 26.0 - uTime * 3.0);
+      dens = clamp((tot - 0.16) * 1.35, 0.0, 2.2) * smoothstep(1.40, 0.85, r) * shells;
+      sampleCol = mix(vec3(0.16, 0.65, 0.98), vec3(1.0, 0.82, 0.30), clamp(crossOverlap * 3.8, 0.0, 1.0));
+    }
+    else if (uVolMode == 4) {
+      // Mode 4: Spiral Galaxy Bose-Einstein Overlap Halo nu_BE(y) = [1 - exp(-sqrt(y))]^-1
+      // uParamA = cufdOverlapOn [0..1]
+      float diskR = length(p.xz);
+      float haloR = length(vec3(p.x, p.y * 1.45, p.z));
+      if (haloR < 1.38) {
+        float swirl = fbm3(p * 2.8 + vec3(0.0, uTime * 0.18, 0.0));
+        // Outer halo 1/r density characteristic of isothermal-like nu_BE envelope
+        float beShell = exp(-2.1 * haloR * haloR) * (0.45 + 0.55 / (0.25 + diskR * 1.8));
+        float wave = 0.82 + 0.18 * sin(haloR * 14.0 - uTime * 1.9 + atan(p.z, p.x) * 2.0);
+        dens = beShell * (0.65 + 0.55 * swirl) * wave * 0.88 * (0.12 + 0.88 * uParamA);
+        sampleCol = mix(vec3(0.24, 0.28, 0.88), vec3(0.15, 0.86, 0.98), smoothstep(1.15, 0.25, haloR));
+      }
+    }
+    else if (uVolMode == 5) {
+      // Mode 5: X-COP Cluster Hot ICM X-Ray Gas + 6-Field Bi-Helmholtz Bridge
+      vec3 cCluster = vec3(0.42, 0.06, -0.18);
+      vec3 cLG      = vec3(-0.48, -0.05, 0.15);
+      float dCl = length((p - cCluster) * vec3(1.0, 1.25, 1.1));
+      float dLG = length(p - cLG);
+      float icm = exp(-4.8 * dCl * dCl) * 1.65 + exp(-7.5 * dLG * dLG) * 0.75;
+      // Filament bridge between Local Group and rich cluster
+      vec3 seg = cCluster - cLG;
+      float h = clamp(dot(p - cLG, seg) / dot(seg, seg), 0.0, 1.0);
+      float dBridge = length(p - (cLG + seg * h));
+      float bridge = exp(-14.0 * dBridge * dBridge) * 0.65 * uParamA;
+      float turb = 0.75 + 0.45 * fbm3(p * 4.2 + uTime * 0.15);
+      dens = (icm + bridge) * turb * smoothstep(1.40, 0.95, r);
+      sampleCol = mix(vec3(0.32, 0.58, 1.0), vec3(0.92, 0.28, 0.68), clamp(icm * 0.85, 0.0, 1.0));
+    }
+
+    if (dens > 0.002) {
+      float stepA = 1.0 - exp(-dens * dt * 2.2);
+      accumCol += (1.0 - accumAlpha) * sampleCol * stepA * 1.35;
+      accumAlpha += (1.0 - accumAlpha) * stepA;
+    }
+  }
+
+  if (accumAlpha < 0.004) discard;
+  fragColor = vec4(accumCol * uAlpha, accumAlpha * uAlpha);
+}
+`;
+
+/* --- SHADER 4: 3D TUBES, POLYLINES, WAVEFRONTS, ORBITS & COSMIC CORDS --- */
+const LINE_VS = `#version 300 es
+precision highp float;
+layout(location = 0) in vec3 aPos;
+layout(location = 1) in vec4 aCol;
+uniform mat4 uVP;
+uniform mat4 uModel;
+out vec4 vCol;
+out vec3 vLocalPos;
+void main() {
+  vCol = aCol;
+  vLocalPos = aPos;
+  gl_Position = uVP * (uModel * vec4(aPos, 1.0));
+}
+`;
+
+const LINE_FS = `#version 300 es
+precision highp float;
+in vec4 vCol;
+in vec3 vLocalPos;
+out vec4 fragColor;
+uniform float uAlpha;
+uniform float uPulseSpeed;
+uniform float uTime;
+void main() {
+  float pulse = 1.0;
+  if (uPulseSpeed > 0.01) {
+    pulse = 0.72 + 0.38 * sin(length(vLocalPos) * 10.0 - uTime * uPulseSpeed);
+  }
+  fragColor = vec4(vCol.rgb * pulse, vCol.a * uAlpha);
+}
+`;
+
+/* --- SHADER 5: GPU PARTICLE / STAR / NEBULA / VACUUM SPARKLE BILLBOARDS --- */
+const PARTICLE_VS = `#version 300 es
+precision highp float;
+layout(location = 0) in vec3 aPos;
+layout(location = 1) in vec4 aCol;
+layout(location = 2) in vec3 aMeta; // x: size, y: phase/seed, z: radial/orbit param
+
+uniform mat4 uVP;
+uniform mat4 uModel;
+uniform float uViewportH;
+uniform float uTime;
+uniform int uMotionMode;
+uniform float uParamA;
+uniform float uParamB;
+
+out vec4 vCol;
+out float vSeed;
+
+void main() {
+  vec3 p = aPos;
+  vSeed = aMeta.y;
+
+  if (uMotionMode == 1) {
+    // Differential Spiral Galaxy Rotation: CUFD flat outer speed v_f vs Keplerian r^-1/2
+    float r = max(length(p.xz), 0.04);
+    float vFlat = 0.42;
+    float vKep  = 0.20 / sqrt(r);
+    float vCirc = mix(vKep, vFlat, uParamA); // uParamA = cufdOverlapOn [0..1]
+    float omega = vCirc / max(r, 0.14);
+    // Cosmic Dawn clumpy spin-up
+    float ang = -uTime * omega * 0.55;
+    float ca = cos(ang), sa = sin(ang);
+    p.xz = vec2(p.x * ca - p.z * sa, p.x * sa + p.z * ca);
+  } else if (uMotionMode == 2) {
+    // Twinkling QED virtual e+e- pairs / Planck quanta
+    p += 0.035 * vec3(
+      sin(uTime * 3.1 + aMeta.y * 19.0),
+      cos(uTime * 2.7 + aMeta.y * 23.0),
+      sin(uTime * 3.5 + aMeta.y * 13.0)
+    );
+  } else if (uMotionMode == 3) {
+    // Cosmic Web Void Expansion modulation with cosmic time (uParamB = cosmic structure growth)
+    p *= (0.94 + 0.08 * uParamB);
+  }
+
+  vec4 wp = uModel * vec4(p, 1.0);
+  vec4 clip = uVP * wp;
+  gl_Position = clip;
+
+  float dist = max(clip.w, 0.15);
+  float twinkle = 0.82 + 0.18 * sin(uTime * 3.2 + aMeta.y * 47.0);
+  gl_PointSize = clamp(aMeta.x * (uViewportH / 720.0) * (3.8 / dist) * twinkle, 1.2, 42.0);
+  vCol = aCol;
+}
+`;
+
+const PARTICLE_FS = `#version 300 es
+precision highp float;
+in vec4 vCol;
+in float vSeed;
+out vec4 fragColor;
+uniform float uAlpha;
+void main() {
+  vec2 uv = gl_PointCoord * 2.0 - 1.0;
+  float r2 = dot(uv, uv);
+  if (r2 > 1.0) discard;
+  float core = exp(-4.8 * r2);
+  float halo = pow(1.0 - r2, 2.0) * 0.55;
+  float a = (core + halo) * vCol.a * uAlpha;
+  vec3 c = mix(vCol.rgb, vec3(1.0), core * 0.55);
+  fragColor = vec4(c * a, a);
+}
+`;
+
+let skyProg, meshProg, volProg, lineProg, partProg;
+try {
+  skyProg  = createProgram(SKY_VS, SKY_FS, "Sky");
+  meshProg = createProgram(MESH_VS, MESH_FS, "Mesh");
+  volProg  = createProgram(VOL_VS, VOL_FS, "Volumetric");
+  lineProg = createProgram(LINE_VS, LINE_FS, "LineTube");
+  partProg = createProgram(PARTICLE_VS, PARTICLE_FS, "Particles");
+} catch (err) {
+  reportFatalError(err.message);
+}
+
+/* ============================================================================
+ * 6. PROCEDURAL 3D GEOMETRY & SCENE ASSETS (ZERO EXTERNAL FILES)
+ * ============================================================================ */
+function uploadMesh(positions, normals, uvs, indices) {
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+
+  const pb = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, pb);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+
+  const nb = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, nb);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(normals), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(1);
+  gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+
+  const ub = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, ub);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uvs), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(2);
+  gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 0, 0);
+
+  const ib = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(indices), gl.STATIC_DRAW);
+
+  gl.bindVertexArray(null);
+  return { vao, count: indices.length };
+}
+
+function buildSphere(latSegs, lonSegs, radius) {
+  const pos = [], norm = [], uv = [], idx = [];
+  for (let y = 0; y <= latSegs; y++) {
+    const v = y / latSegs;
+    const theta = v * Math.PI;
+    const st = Math.sin(theta), ct = Math.cos(theta);
+    for (let x = 0; x <= lonSegs; x++) {
+      const u = x / lonSegs;
+      const phi = u * Math.PI * 2.0;
+      const nx = st * Math.cos(phi);
+      const ny = ct;
+      const nz = st * Math.sin(phi);
+      pos.push(nx * radius, ny * radius, nz * radius);
+      norm.push(nx, ny, nz);
+      uv.push(u, v);
+    }
+  }
+  for (let y = 0; y < latSegs; y++) {
+    for (let x = 0; x < lonSegs; x++) {
+      const i0 = y * (lonSegs + 1) + x;
+      const i1 = i0 + lonSegs + 1;
+      idx.push(i0, i1, i0 + 1, i0 + 1, i1, i1 + 1);
+    }
+  }
+  return uploadMesh(pos, norm, uv, idx);
+}
+
+function buildTorus(majR, minR, majSegs, minSegs) {
+  const pos = [], norm = [], uv = [], idx = [];
+  for (let i = 0; i <= majSegs; i++) {
+    const u = i / majSegs;
+    const a = u * Math.PI * 2.0;
+    const ca = Math.cos(a), sa = Math.sin(a);
+    for (let j = 0; j <= minSegs; j++) {
+      const v = j / minSegs;
+      const b = v * Math.PI * 2.0;
+      const cb = Math.cos(b), sb = Math.sin(b);
+      const nx = ca * cb, ny = sb, nz = sa * cb;
+      pos.push((majR + minR * cb) * ca, minR * sb, (majR + minR * cb) * sa);
+      norm.push(nx, ny, nz);
+      uv.push(u, v);
+    }
+  }
+  for (let i = 0; i < majSegs; i++) {
+    for (let j = 0; j < minSegs; j++) {
+      const i0 = i * (minSegs + 1) + j;
+      const i1 = i0 + minSegs + 1;
+      idx.push(i0, i1, i0 + 1, i0 + 1, i1, i1 + 1);
+    }
+  }
+  return uploadMesh(pos, norm, uv, idx);
+}
+
+function buildDiscRing(innerR, outerR, segs) {
+  const pos = [], norm = [], uv = [], idx = [];
+  for (let i = 0; i <= segs; i++) {
+    const u = i / segs;
+    const a = u * Math.PI * 2.0;
+    const ca = Math.cos(a), sa = Math.sin(a);
+    pos.push(ca * innerR, 0.0, sa * innerR, ca * outerR, 0.0, sa * outerR);
+    norm.push(0, 1, 0, 0, 1, 0);
+    uv.push(u, 0.0, u, 1.0);
+  }
+  for (let i = 0; i < segs; i++) {
+    const b = i * 2;
+    idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2);
+  }
+  return uploadMesh(pos, norm, uv, idx);
+}
+
+function buildVolProxyCube(halfExtent) {
+  const h = halfExtent;
+  const p = [
+    -h,-h,-h,  h,-h,-h,  h, h,-h, -h, h,-h,
+    -h,-h, h,  h,-h, h,  h, h, h, -h, h, h
+  ];
+  const idx = [
+    0,2,1, 0,3,2,  4,5,6, 4,6,7,
+    0,1,5, 0,5,4,  2,3,7, 2,7,6,
+    0,4,7, 0,7,3,  1,2,6, 1,6,5
+  ];
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  const pb = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, pb);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(p), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+  const ib = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+  gl.bindVertexArray(null);
+  return { vao, count: idx.length };
+}
+
+function createLineBuffer(interleavedFloats, dynamic = false, mode = gl.LINES) {
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  const vbo = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+  const arr = interleavedFloats instanceof Float32Array ? interleavedFloats : new Float32Array(interleavedFloats);
+  gl.bufferData(gl.ARRAY_BUFFER, arr, dynamic ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0);
+  gl.enableVertexAttribArray(1);
+  gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 28, 12);
+  gl.bindVertexArray(null);
+  return { vao, vbo, count: arr.length / 7, mode };
+}
+
+// Extrudes 3D cylindrical tubes along polylines into a single triangle-strip/triangle buffer using LINE_VS (pos + rgba)
+function appendTubeSegment(outTriFloats, p0, p1, r0, r1, col0, col1, sides) {
+  const dir = vec3Norm(vec3Sub(p1, p0));
+  const ref = Math.abs(dir[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+  const n1 = vec3Norm(vec3Cross(dir, ref));
+  const n2 = vec3Cross(dir, n1);
+  for (let i = 0; i < sides; i++) {
+    const a0 = (i / sides) * Math.PI * 2.0;
+    const a1 = ((i + 1) / sides) * Math.PI * 2.0;
+    const ca0 = Math.cos(a0), sa0 = Math.sin(a0);
+    const ca1 = Math.cos(a1), sa1 = Math.sin(a1);
+
+    const v00 = [p0[0] + (n1[0]*ca0 + n2[0]*sa0)*r0, p0[1] + (n1[1]*ca0 + n2[1]*sa0)*r0, p0[2] + (n1[2]*ca0 + n2[2]*sa0)*r0];
+    const v01 = [p0[0] + (n1[0]*ca1 + n2[0]*sa1)*r0, p0[1] + (n1[1]*ca1 + n2[1]*sa1)*r0, p0[2] + (n1[2]*ca1 + n2[2]*sa1)*r0];
+    const v10 = [p1[0] + (n1[0]*ca0 + n2[0]*sa0)*r1, p1[1] + (n1[1]*ca0 + n2[1]*sa0)*r1, p1[2] + (n1[2]*ca0 + n2[2]*sa0)*r1];
+    const v11 = [p1[0] + (n1[0]*ca1 + n2[0]*sa1)*r1, p1[1] + (n1[1]*ca1 + n2[1]*sa1)*r1, p1[2] + (n1[2]*ca1 + n2[2]*sa1)*r1];
+
+    outTriFloats.push(
+      v00[0],v00[1],v00[2], col0[0],col0[1],col0[2],col0[3],
+      v10[0],v10[1],v10[2], col1[0],col1[1],col1[2],col1[3],
+      v01[0],v01[1],v01[2], col0[0],col0[1],col0[2],col0[3],
+
+      v01[0],v01[1],v01[2], col0[0],col0[1],col0[2],col0[3],
+      v10[0],v10[1],v10[2], col1[0],col1[1],col1[2],col1[3],
+      v11[0],v11[1],v11[2], col1[0],col1[1],col1[2],col1[3]
+    );
+  }
+}
+
+function createParticleSystem(particlesArray) {
+  // 10 floats per particle: x,y,z, r,g,b,a, size,seed,param
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  const vbo = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+  const arr = particlesArray instanceof Float32Array ? particlesArray : new Float32Array(particlesArray);
+  gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 40, 0);
+  gl.enableVertexAttribArray(1);
+  gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 40, 12);
+  gl.enableVertexAttribArray(2);
+  gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 40, 28);
+  gl.bindVertexArray(null);
+  return { vao, count: arr.length / 10 };
+}
+
+/* --- BUILD SHARED & REGIME-SPECIFIC 3D ASSETS --- */
+const skyVao = gl.createVertexArray();
+const sphereHi = buildSphere(42, 64, 1.0);
+const sphereMed = buildSphere(22, 32, 1.0);
+const torusThin = buildTorus(1.0, 0.028, 64, 14);
+const saturnRingMesh = buildDiscRing(0.56, 1.02, 72);
+const volCube = buildVolProxyCube(1.48);
+
+// 1. Planck Octant Axes + Hopf Rings + 137 Quanta
+const planckParticles = (() => {
+  const rng = mulberry32(137);
+  const out = [];
+  for (let i = 0; i < 420; i++) {
+    const u = rng() * Math.PI * 2.0;
+    const v = Math.acos(2.0 * rng() - 1.0);
+    const r = 0.45 + 1.15 * Math.pow(rng(), 0.7);
+    const x = r * Math.sin(v) * Math.cos(u);
+    const y = r * Math.cos(v);
+    const z = r * Math.sin(v) * Math.sin(u);
+    const oct = (x > 0 ? 1 : 0) + (y > 0 ? 2 : 0) + (z > 0 ? 4 : 0);
+    const hueCols = [
+      [0.35,0.85,1.0], [0.65,0.45,1.0], [1.0,0.78,0.28], [0.25,0.95,0.68],
+      [1.0,0.42,0.65], [0.45,0.68,1.0], [0.95,0.92,0.48], [0.38,0.95,0.92]
+    ][oct];
+    out.push(x, y, z, hueCols[0], hueCols[1], hueCols[2], 0.85, i < 137 ? 8.5 : 4.5, rng(), r);
+  }
+  return createParticleSystem(out);
+})();
+
+const planckAxesLines = (() => {
+  const d = [];
+  const R = 1.55;
+  const axes = [[R,0,0],[-R,0,0],[0,R,0],[0,-R,0],[0,0,R],[0,0,-R]];
+  for (let i = 0; i < 6; i += 2) {
+    d.push(axes[i][0],axes[i][1],axes[i][2], 0.45,0.85,1.0,0.65,
+           axes[i+1][0],axes[i+1][1],axes[i+1][2], 0.85,0.55,1.0,0.65);
+  }
+  // 3 orthogonal circles
+  const N = 64;
+  for (let plane = 0; plane < 3; plane++) {
+    for (let i = 0; i < N; i++) {
+      const a0 = (i / N) * Math.PI * 2, a1 = ((i + 1) / N) * Math.PI * 2;
+      const p0 = plane===0 ? [Math.cos(a0)*1.3, Math.sin(a0)*1.3, 0] : plane===1 ? [Math.cos(a0)*1.3, 0, Math.sin(a0)*1.3] : [0, Math.cos(a0)*1.3, Math.sin(a0)*1.3];
+      const p1 = plane===0 ? [Math.cos(a1)*1.3, Math.sin(a1)*1.3, 0] : plane===1 ? [Math.cos(a1)*1.3, 0, Math.sin(a1)*1.3] : [0, Math.cos(a1)*1.3, Math.sin(a1)*1.3];
+      d.push(p0[0],p0[1],p0[2], 1.0,0.82,0.35,0.55, p1[0],p1[1],p1[2], 0.38,0.88,1.0,0.55);
+    }
+  }
+  return createLineBuffer(d, false, gl.LINES);
+})();
+
+// 2. Dynamic Buffer for Vibrating 3D SU(3)_C Y-Junction Color Flux Tubes & Pion Arcs
+const dynFluxTubeBuf = createLineBuffer(new Float32Array(1800 * 7), true, gl.TRIANGLES);
+
+// 3. Dynamic Buffer for 3D Nuclear Chiral Bonds (2H, 4He Tetrahedron, 12C Breathing 3-Alpha Hoyle)
+const dynNuclearBuf = createLineBuffer(new Float32Array(1600 * 7), true, gl.TRIANGLES);
+
+// 4. QED Vacuum Sparkle Particles (Regime 4 Atomic)
+const qedSparkles = (() => {
+  const rng = mulberry32(137036);
+  const out = [];
+  for (let i = 0; i < 320; i++) {
+    const u = rng() * Math.PI * 2, v = Math.acos(2 * rng() - 1);
+    const r = 0.35 + 1.15 * rng();
+    const isPositron = i % 2 === 0;
+    const c = isPositron ? [1.0, 0.52, 0.78] : [0.42, 0.88, 1.0];
+    out.push(r*Math.sin(v)*Math.cos(u), r*Math.cos(v), r*Math.sin(v)*Math.sin(u),
+             c[0], c[1], c[2], 0.72, 4.8, rng(), r);
+  }
+  return createParticleSystem(out);
+})();
+
+// 5. Molecular Crystal Lattice + Dynamic Refractive Wavefront Sheet Buffer (Regime 5)
+const macroWaveBuf = createLineBuffer(new Float32Array(2200 * 7), true, gl.LINES);
+
+// 6. Curved 3D Sigma_munu Metric Funnel Grid + Poloidal GP-B Streamlines + EHT Bent Null Rays (Regime 6)
+const planetFunnelLines = (() => {
+  const d = [];
+  const N = 26, span = 1.85;
+  function funnelY(x, z) {
+    const r = Math.hypot(x, z);
+    return -0.28 - 0.62 / (0.34 + r * 1.45);
+  }
+  for (let i = 0; i <= N; i++) {
+    const u = -span + (2 * span * i) / N;
+    for (let j = 0; j < N; j++) {
+      const v0 = -span + (2 * span * j) / N;
+      const v1 = -span + (2 * span * (j + 1)) / N;
+      const yA0 = funnelY(u, v0), yA1 = funnelY(u, v1);
+      const glowA = Math.min(1.0, 0.35 + 0.55 / (0.3 + Math.hypot(u, v0)));
+      d.push(u, yA0, v0, 0.25, 0.72*glowA, 1.0, 0.48*glowA,
+             u, yA1, v1, 0.25, 0.72*glowA, 1.0, 0.48*glowA);
+      const yB0 = funnelY(v0, u), yB1 = funnelY(v1, u);
+      d.push(v0, yB0, u, 0.32, 0.62*glowA, 0.98, 0.48*glowA,
+             v1, yB1, u, 0.32, 0.62*glowA, 0.98, 0.48*glowA);
+    }
+  }
+  // Poloidal + Frame-Dragged GP-B Gravitomagnetic Streamlines (Sigma_{0i}^T)
+  const nLoops = 8, segs = 56;
+  for (let k = 0; k < nLoops; k++) {
+    const basePhi = (k / nLoops) * Math.PI * 2.0;
+    for (let s = 0; s < segs; s++) {
+      const t0 = (s / segs) * Math.PI, t1 = ((s + 1) / segs) * Math.PI;
+      const r0 = 1.05 * Math.pow(Math.sin(t0), 2) + 0.36;
+      const r1 = 1.05 * Math.pow(Math.sin(t1), 2) + 0.36;
+      // Frame-dragging azimuthal twist near equator!
+      const twist0 = basePhi + 0.48 * Math.sin(t0) / (0.25 + r0);
+      const twist1 = basePhi + 0.48 * Math.sin(t1) / (0.25 + r1);
+      const p0 = [r0*Math.sin(t0)*Math.cos(twist0), r0*Math.cos(t0)*0.85, r0*Math.sin(t0)*Math.sin(twist0)];
+      const p1 = [r1*Math.sin(t1)*Math.cos(twist1), r1*Math.cos(t1)*0.85, r1*Math.sin(t1)*Math.sin(twist1)];
+      d.push(p0[0],p0[1],p0[2], 0.52,0.88,1.0,0.68, p1[0],p1[1],p1[2], 0.85,0.58,1.0,0.68);
+    }
+  }
+  return createLineBuffer(d, false, gl.LINES);
+})();
+
+const ehtGeodesicLines = (() => {
+  const d = [];
+  // Grazing null rays bending around photon sphere r_ph = 2 r_unc (scaled to 0.46) and critical shadow b_crit = 2 e r_unc
+  const impacts = [-0.95, -0.78, -0.66, -0.58, 0.58, 0.66, 0.78, 0.95];
+  for (let b of impacts) {
+    const signB = Math.sign(b);
+    const absB = Math.abs(b);
+    const pts = [];
+    const N = 70;
+    for (let i = 0; i <= N; i++) {
+      const s = -1.9 + (3.8 * i) / N;
+      // Smooth strong-field exponential deflection curve around compact core
+      const closest = Math.max(absB, 0.44);
+      const bend = (0.42 / (closest * closest)) * (0.5 + 0.5 * Math.tanh(s * 1.8));
+      const x = s;
+      const z = b - signB * bend * (s + 1.9) * 0.48;
+      const y = 0.08 * Math.sin(s * 1.5) * (0.6 / closest);
+      pts.push([x, y, z]);
+    }
+    for (let i = 0; i < N; i++) {
+      d.push(pts[i][0],pts[i][1],pts[i][2], 1.0,0.78,0.28,0.82,
+             pts[i+1][0],pts[i+1][1],pts[i+1][2], 1.0,0.52,0.16,0.82);
+    }
+  }
+  return createLineBuffer(d, false, gl.LINES);
+})();
+
+// 7. Solar System 8 Planet Orbits + Mercury 42.98''/cy Precession Rosette + Bent Cassini Grazing Light Rays
+const PLANETS = [
+  { name: "Mercury", au: 0.387, visR: 0.34, size: 0.026, speed: 3.40, inc: 0.12, col: [0.76, 0.72, 0.68] },
+  { name: "Venus",   au: 0.723, visR: 0.49, size: 0.036, speed: 2.15, inc: 0.06, col: [0.96, 0.84, 0.58] },
+  { name: "Earth",   au: 1.000, visR: 0.63, size: 0.039, speed: 1.60, inc: 0.00, col: [0.22, 0.62, 0.98] },
+  { name: "Mars",    au: 1.524, visR: 0.79, size: 0.031, speed: 1.15, inc: 0.03, col: [0.92, 0.42, 0.24] },
+  { name: "Jupiter", au: 5.204, visR: 1.06, size: 0.078, speed: 0.58, inc: 0.02, col: [0.90, 0.74, 0.54] },
+  { name: "Saturn",  au: 9.582, visR: 1.32, size: 0.068, speed: 0.38, inc: 0.04, col: [0.94, 0.84, 0.58], rings: true },
+  { name: "Uranus",  au: 19.19, visR: 1.56, size: 0.050, speed: 0.24, inc: 0.02, col: [0.52, 0.88, 0.94] },
+  { name: "Neptune", au: 30.07, visR: 1.78, size: 0.048, speed: 0.17, inc: 0.03, col: [0.28, 0.48, 0.96] }
+];
+
+const solarLines = (() => {
+  const d = [];
+  // 8 Keplerian Orbits (Saturn highlighted cyan-emerald for 0.0 MOND drift quarantine!)
+  for (let pIdx = 0; pIdx < PLANETS.length; pIdx++) {
+    const p = PLANETS[pIdx];
+    const segs = 96;
+    const ecc = pIdx === 0 ? 0.205 : 0.03;
+    const isSaturn = pIdx === 5;
+    const col = isSaturn ? [0.22, 0.95, 0.76, 0.85] : [0.45, 0.65, 0.92, 0.38];
+    for (let i = 0; i < segs; i++) {
+      const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
+      const r0 = p.visR * (1 - ecc * ecc) / (1 + ecc * Math.cos(a0));
+      const r1 = p.visR * (1 - ecc * ecc) / (1 + ecc * Math.cos(a1));
+      const x0 = r0 * Math.cos(a0), z0 = r0 * Math.sin(a0), y0 = x0 * Math.sin(p.inc);
+      const x1 = r1 * Math.cos(a1), z1 = r1 * Math.sin(a1), y1 = x1 * Math.sin(p.inc);
+      d.push(x0,y0,z0, col[0],col[1],col[2],col[3], x1,y1,z1, col[0],col[1],col[2],col[3]);
+    }
+  }
+  // Mercury Precessing 3D Perihelion Rosette (illustrating 42.98''/cy 1PN relativistic advance)
+  const rosSteps = 360;
+  for (let i = 0; i < rosSteps; i++) {
+    const t0 = (i / rosSteps) * Math.PI * 14.0;
+    const t1 = ((i + 1) / rosSteps) * Math.PI * 14.0;
+    const r0 = 0.33 * (1 - 0.07) / (1 + 0.26 * Math.cos(t0 * 0.86));
+    const r1 = 0.33 * (1 - 0.07) / (1 + 0.26 * Math.cos(t1 * 0.86));
+    const x0 = r0 * Math.cos(t0), z0 = r0 * Math.sin(t0), y0 = x0 * 0.11;
+    const x1 = r1 * Math.cos(t1), z1 = r1 * Math.sin(t1), y1 = x1 * 0.11;
+    d.push(x0,y0,z0, 1.0,0.78,0.25,0.52, x1,y1,z1, 1.0,0.62,0.18,0.52);
+  }
+  // Bent Grazing Cassini Radio/Light Rays (gamma_PPN = 1, n_opt = exp(2*psi_sun))
+  for (let side of [-1.0, 1.0]) {
+    const N = 64;
+    for (let i = 0; i < N; i++) {
+      const s0 = -1.85 + (3.7 * i) / N;
+      const s1 = -1.85 + (3.7 * (i + 1)) / N;
+      const z0 = side * 0.21 - side * 0.085 * (0.5 + 0.5 * Math.tanh(s0 * 2.4)) * (s0 + 1.85) * 0.55;
+      const z1 = side * 0.21 - side * 0.085 * (0.5 + 0.5 * Math.tanh(s1 * 2.4)) * (s1 + 1.85) * 0.55;
+      d.push(s0, 0.03*side, z0, 0.45,0.96,1.0,0.88, s1, 0.03*side, z1, 1.0,0.92,0.42,0.88);
+    }
+  }
+  return createLineBuffer(d, false, gl.LINES);
+})();
+
+// 8. Grand-Design Barred Spiral Galaxy Stars + HII Nebulae (8,600 3D particles)
+const galaxyParticles = (() => {
+  const rng = mulberry32(67370);
+  const out = [];
+  const N = 8600;
+  for (let i = 0; i < N; i++) {
+    let x, y, z, rCol, gCol, bCol, aCol, sz;
+    const u = rng();
+    if (u < 0.18) {
+      // Golden central barred bulge
+      const rad = Math.pow(rng(), 1.6) * 0.34;
+      const ang = rng() * Math.PI * 2.0;
+      const barStretch = 1.55;
+      x = rad * Math.cos(ang) * barStretch;
+      z = rad * Math.sin(ang) * 0.72;
+      y = (rng() - 0.5) * 0.14 * Math.exp(-rad * 3.0);
+      rCol = 1.0; gCol = 0.84 - 0.18 * rng(); bCol = 0.52; aCol = 0.88;
+      sz = 3.2 + 3.2 * rng();
+    } else if (u < 0.94) {
+      // 4-arm logarithmic grand-design spiral + HII star-forming knots
+      const arm = i % 4;
+      const armWeight = (arm % 2 === 0) ? 1.0 : 0.72; // 2 primary + 2 secondary arms
+      const rad = 0.16 + Math.pow(rng(), 0.82) * 1.22;
+      const wind = 3.35 * Math.log(rad / 0.16 + 0.35);
+      const scatter = (rng() + rng() - 1.0) * (0.14 + 0.16 * rad);
+      const ang = (arm * Math.PI * 0.5) + wind + scatter;
+      x = rad * Math.cos(ang);
+      z = rad * Math.sin(ang);
+      y = (rng() + rng() - 1.0) * 0.045 * (1.0 - 0.45 * rad);
+
+      const isHII = rng() < 0.11 * armWeight;
+      if (isHII) {
+        // Luminous magenta-rose HII emission nebula knot
+        rCol = 1.0; gCol = 0.32 + 0.18 * rng(); bCol = 0.72; aCol = 0.82;
+        sz = 6.5 + 5.0 * rng();
+      } else {
+        const blueYoung = Math.exp(-Math.abs(scatter) * 4.5);
+        rCol = 0.62 + 0.38 * (1.0 - blueYoung);
+        gCol = 0.78 + 0.16 * blueYoung;
+        bCol = 1.0;
+        aCol = 0.78 * armWeight + 0.18;
+        sz = 2.4 + 2.8 * rng();
+      }
+    } else {
+      // Outer 3D halo globular clusters & halo stars
+      const th = rng() * Math.PI * 2, ph = Math.acos(2 * rng() - 1);
+      const rad = 0.35 + 1.05 * rng();
+      x = rad * Math.sin(ph) * Math.cos(th);
+      y = rad * Math.cos(ph) * 0.65;
+      z = rad * Math.sin(ph) * Math.sin(th);
+      rCol = 0.72; gCol = 0.86; bCol = 1.0; aCol = 0.65;
+      sz = 3.0 + 2.5 * rng();
+    }
+    out.push(x, y, z, rCol, gCol, bCol, aCol, sz, rng(), Math.hypot(x, z));
+  }
+  return createParticleSystem(out);
+})();
+
+// 9. Local Group (MW + M31 + Satellites) & Nearby Cluster Particles + Bi-Helmholtz Filaments
+const clusterAssets = (() => {
+  const rng = mulberry32(255200);
+  const parts = [];
+  const lines = [];
+  const pMW  = [-0.62, -0.06,  0.22];
+  const pM31 = [-0.28,  0.04, -0.02];
+  const pCl  = [ 0.46,  0.07, -0.20];
+
+  // Mini spiral particles for MW, M31, and Cluster BCG/members
+  function addMiniDisk(center, scale, tiltX, tiltZ, nStars, tint) {
+    for (let i = 0; i < nStars; i++) {
+      const r = Math.pow(rng(), 0.85) * scale;
+      const arm = (i % 2) * Math.PI + 3.0 * Math.log(r / (0.15*scale) + 0.5) + (rng()-0.5)*0.45;
+      let lx = r * Math.cos(arm), ly = (rng()-0.5)*0.08*scale, lz = r * Math.sin(arm);
+      // Tilt
+      const cy = ly * Math.cos(tiltX) - lz * Math.sin(tiltX);
+      const cz = ly * Math.sin(tiltX) + lz * Math.cos(tiltX);
+      const cx = lx * Math.cos(tiltZ) - cy * Math.sin(tiltZ);
+      const fy = lx * Math.sin(tiltZ) + cy * Math.cos(tiltZ);
+      parts.push(center[0]+cx, center[1]+fy, center[2]+cz, tint[0], tint[1], tint[2], 0.88, 3.6 + 2.6*rng(), rng(), r);
+    }
+  }
+  addMiniDisk(pMW,  0.16, 0.35, -0.20, 650, [0.58, 0.84, 1.0]);
+  addMiniDisk(pM31, 0.20, -0.52, 0.40, 800, [0.78, 0.88, 1.0]);
+
+  // Rich X-COP Cluster galaxy swarm around pCl
+  for (let i = 0; i < 950; i++) {
+    const th = rng() * Math.PI * 2, ph = Math.acos(2*rng()-1);
+    const rad = Math.pow(rng(), 1.3) * 0.55;
+    parts.push(
+      pCl[0] + rad*Math.sin(ph)*Math.cos(th),
+      pCl[1] + rad*Math.cos(ph)*0.82,
+      pCl[2] + rad*Math.sin(ph)*Math.sin(th),
+      1.0, 0.78 + 0.16*rng(), 0.48, 0.84, 3.2 + 3.8*rng(), rng(), rad
+    );
+  }
+  // Local Group satellites (LMC, SMC, M33, Fornax, Crater II, Dragonfly 44...)
+  for (let i = 0; i < 140; i++) {
+    const th = rng()*Math.PI*2, ph = Math.acos(2*rng()-1), rad = 0.18 + 0.52*rng();
+    parts.push(
+      -0.44 + rad*Math.sin(ph)*Math.cos(th),
+      -0.01 + rad*Math.cos(ph)*0.7,
+      0.10 + rad*Math.sin(ph)*Math.sin(th),
+      0.48, 0.92, 0.88, 0.78, 4.2, rng(), rad
+    );
+  }
+
+  // Bi-Helmholtz filament bridges + MW-M31 infall trajectory
+  const anchors = [pMW, pM31, pCl, [-0.85, 0.25, -0.35], [0.15, -0.38, 0.52], [0.88, -0.18, 0.28], [0.35, 0.52, -0.58]];
+  const pairs = [[0,1], [1,2], [0,3], [1,4], [2,4], [2,5], [2,6]];
+  for (const [ia, ib] of pairs) {
+    const A = anchors[ia], B = anchors[ib];
+    const segs = 28;
+    for (let s = 0; s < segs; s++) {
+      const t0 = s / segs, t1 = (s + 1) / segs;
+      const bow0 = Math.sin(t0 * Math.PI) * 0.06, bow1 = Math.sin(t1 * Math.PI) * 0.06;
+      const x0 = A[0]*(1-t0)+B[0]*t0, y0 = A[1]*(1-t0)+B[1]*t0 + bow0, z0 = A[2]*(1-t0)+B[2]*t0;
+      const x1 = A[0]*(1-t1)+B[0]*t1, y1 = A[1]*(1-t1)+B[1]*t1 + bow1, z1 = A[2]*(1-t1)+B[2]*t1;
+      lines.push(x0,y0,z0, 0.35,0.85,1.0,0.72, x1,y1,z1, 0.72,0.52,1.0,0.72);
+    }
+  }
+  return {
+    particles: createParticleSystem(parts),
+    lines: createLineBuffer(lines, false, gl.LINES),
+    pMW, pM31, pCl
+  };
+})();
+
+// 10. THE 3D COSMIC WEB & HORIZON SPHERE (Voronoi Percolating Voids + W_{S^1} = 2pi Glowing 3D Cords!)
+const cosmicWebAssets = (() => {
+  const rng = mulberry32(803103);
+  const R_BALL = 1.24;
+
+  // 58 Void Centers inside the 3-ball (f_void,0 = 77.69%)
+  const voids = [];
+  const golden = Math.PI * (3.0 - Math.sqrt(5.0));
+  for (let i = 0; i < 58; i++) {
+    const t = (i + 0.5) / 58;
+    const rad = R_BALL * 0.84 * Math.cbrt(t);
+    const y = 1.0 - 2.0 * ((i * 0.6180339887) % 1.0);
+    const rr = Math.sqrt(Math.max(0.0, 1.0 - y * y));
+    const phi = i * golden * 3.0 + (rng() - 0.5) * 0.4;
+    voids.push([
+      rad * rr * Math.cos(phi) + (rng() - 0.5) * 0.10,
+      rad * y + (rng() - 0.5) * 0.10,
+      rad * rr * Math.sin(phi) + (rng() - 0.5) * 0.10
+    ]);
+  }
+
+  // Generate 210 supercluster knots pushed onto Voronoi vertices/ridges between voids!
+  const knots = [[0.0, 0.0, 0.0]]; // Anchor node 0 near Laniakea/Local Group center!
+  for (let i = 1; i < 210; i++) {
+    const th = rng() * Math.PI * 2, ph = Math.acos(2 * rng() - 1);
+    const rad = R_BALL * 0.94 * Math.cbrt(rng());
+    let p = [rad * Math.sin(ph) * Math.cos(th), rad * Math.cos(ph), rad * Math.sin(ph) * Math.sin(th)];
+    // Relax away from nearest void interior onto Voronoi ridge!
+    for (let it = 0; it < 6; it++) {
+      let bestD = 1e9, bestV = voids[0];
+      for (let v of voids) {
+        const d = Math.hypot(p[0]-v[0], p[1]-v[1], p[2]-v[2]);
+        if (d < bestD) { bestD = d; bestV = v; }
+      }
+      if (bestD < 0.30) {
+        const push = vec3Norm(vec3Sub(p, bestV));
+        p = vec3Add(bestV, vec3Scale(push, 0.31));
+      }
+      const rLen = vec3Len(p);
+      if (rLen > R_BALL * 0.95) p = vec3Scale(p, (R_BALL * 0.95) / rLen);
+    }
+    knots.push(p);
+  }
+
+  // Connect Voronoi ridge knots into 3D Cosmic Cords (bowed smoothly around voids!)
+  const cordTris = [];
+  const galParts = [];
+  const edges = [];
+
+  for (let i = 0; i < knots.length; i++) {
+    // Find closest neighbors
+    const dists = [];
+    for (let j = i + 1; j < knots.length; j++) {
+      const d = vec3Len(vec3Sub(knots[i], knots[j]));
+      if (d > 0.08 && d < 0.44) dists.push({ j, d });
+    }
+    dists.sort((a, b) => a.d - b.d);
+    const maxLinks = Math.min(dists.length, 3);
+    for (let m = 0; m < maxLinks; m++) {
+      const j = dists[m].j;
+      const A = knots[i], B = knots[j];
+      const mid = vec3Scale(vec3Add(A, B), 0.5);
+      // Push midpoint slightly away from closest void so every cord arcs organically around dark voids!
+      let nearV = voids[0], nearD = 1e9;
+      for (let v of voids) {
+        const dv = vec3Len(vec3Sub(mid, v));
+        if (dv < nearD) { nearD = dv; nearV = v; }
+      }
+      const bowDir = vec3Norm(vec3Sub(mid, nearV));
+      const ctrl = vec3Add(mid, vec3Scale(bowDir, Math.max(0.0, 0.27 - nearD) * 0.85 + 0.03));
+      edges.push({ A, B, ctrl });
+
+      const subSegs = 6;
+      for (let s = 0; s < subSegs; s++) {
+        const t0 = s / subSegs, t1 = (s + 1) / subSegs;
+        const u0 = 1 - t0, u1 = 1 - t1;
+        const p0 = [
+          u0*u0*A[0] + 2*u0*t0*ctrl[0] + t0*t0*B[0],
+          u0*u0*A[1] + 2*u0*t0*ctrl[1] + t0*t0*B[1],
+          u0*u0*A[2] + 2*u0*t0*ctrl[2] + t0*t0*B[2]
+        ];
+        const p1 = [
+          u1*u1*A[0] + 2*u1*t1*ctrl[0] + t1*t1*B[0],
+          u1*u1*A[1] + 2*u1*t1*ctrl[1] + t1*t1*B[1],
+          u1*u1*A[2] + 2*u1*t1*ctrl[2] + t1*t1*B[2]
+        ];
+        const rEnd0 = 0.0045 + 0.0055 * Math.pow(Math.cos((t0 - 0.5) * Math.PI), 0.6);
+        const rEnd1 = 0.0045 + 0.0055 * Math.pow(Math.cos((t1 - 0.5) * Math.PI), 0.6);
+        const knotGlow0 = 1.0 - Math.sin(t0 * Math.PI) * 0.55;
+        const knotGlow1 = 1.0 - Math.sin(t1 * Math.PI) * 0.55;
+        const c0 = [0.25 + 0.68*knotGlow0, 0.72 + 0.16*knotGlow0, 1.0 - 0.35*knotGlow0, 0.62];
+        const c1 = [0.25 + 0.68*knotGlow1, 0.72 + 0.16*knotGlow1, 1.0 - 0.35*knotGlow1, 0.62];
+        appendTubeSegment(cordTris, p0, p1, rEnd0, rEnd1, c0, c1, 4);
+      }
+    }
+  }
+
+  // Populate 9,800 glowing galaxies woven tightly along the 3D Cosmic Cords & Supercluster Knots!
+  for (let i = 0; i < 9800; i++) {
+    const e = edges[Math.floor(rng() * edges.length)];
+    // Bias slightly toward supercluster endpoints
+    const raw = rng();
+    const t = raw < 0.32 ? raw * 0.3 : (raw > 0.68 ? 1.0 - (1.0 - raw) * 0.3 : rng());
+    const u = 1.0 - t;
+    const spread = 0.022 * (0.4 + 0.8 * Math.sin(t * Math.PI));
+    const gx = u*u*e.A[0] + 2*u*t*e.ctrl[0] + t*t*e.B[0] + (rng() - 0.5) * spread;
+    const gy = u*u*e.A[1] + 2*u*t*e.ctrl[1] + t*t*e.B[1] + (rng() - 0.5) * spread;
+    const gz = u*u*e.A[2] + 2*u*t*e.ctrl[2] + t*t*e.B[2] + (rng() - 0.5) * spread;
+    if (Math.hypot(gx, gy, gz) > R_BALL * 0.97) continue;
+
+    const isKnot = (t < 0.12 || t > 0.88);
+    const col = isKnot
+      ? [1.0, 0.84, 0.42, 0.92]
+      : (rng() < 0.5 ? [0.38, 0.86, 1.0, 0.78] : [0.62, 0.58, 1.0, 0.75]);
+    galParts.push(gx, gy, gz, col[0], col[1], col[2], col[3], isKnot ? 4.4 : 2.5, rng(), t);
+  }
+
+  return {
+    cordMesh: createLineBuffer(cordTris, false, gl.TRIANGLES),
+    galaxies: createParticleSystem(galParts),
+    radius: R_BALL
+  };
+})();
+
+/* ============================================================================
+ * 7. DYNAMIC PER-FRAME 3D GEOMETRY UPDATERS (Y-FLUX TUBES & WAVEFRONTS)
+ * ============================================================================ */
+function computeSteinerJunction3D(p1, p2, p3) {
+  // Exact 3D Fermat-Torricelli Y-junction point minimizing |J-p1| + |J-p2| + |J-p3|
+  let J = [(p1[0]+p2[0]+p3[0])/3, (p1[1]+p2[1]+p3[1])/3, (p1[2]+p2[2]+p3[2])/3];
+  for (let it = 0; it < 8; it++) {
+    const d1 = Math.max(vec3Len(vec3Sub(J, p1)), 1e-4);
+    const d2 = Math.max(vec3Len(vec3Sub(J, p2)), 1e-4);
+    const d3 = Math.max(vec3Len(vec3Sub(J, p3)), 1e-4);
+    const w1 = 1/d1, w2 = 1/d2, w3 = 1/d3, ws = w1 + w2 + w3;
+    J = [(p1[0]*w1 + p2[0]*w2 + p3[0]*w3)/ws, (p1[1]*w1 + p2[1]*w2 + p3[1]*w3)/ws, (p1[2]*w1 + p2[2]*w2 + p3[2]*w3)/ws];
+  }
+  return J;
+}
+
+function updateDynamicGluonTubes(time, confinement) {
+  // Returns quark positions + updates dynFluxTubeBuf with vibrating 3D Y-junction color flux tubes & pion arcs
+  const rRing = 0.62 * (1.0 + 0.35 * (1.0 - confinement));
+  const quarks = [];
+  const qColors = [
+    [1.0, 0.25, 0.34, 0.95], // Red color charge
+    [0.20, 0.96, 0.54, 0.95], // Green color charge
+    [0.26, 0.58, 1.0,  0.95]  // Blue color charge
+  ];
+  for (let k = 0; k < 3; k++) {
+    const phi = time * 1.65 + k * (Math.PI * 2.0 / 3.0);
+    const bob = 0.16 * Math.sin(time * 2.7 + k * 2.1);
+    quarks.push([rRing * Math.cos(phi), bob, rRing * Math.sin(phi)]);
+  }
+  const J = computeSteinerJunction3D(quarks[0], quarks[1], quarks[2]);
+
+  // Orbiting Meson q-qbar pair outside S^1 ring
+  const mAng = -time * 1.15;
+  const mCenter = [1.02 * Math.cos(mAng), 0.22 * Math.sin(mAng * 2.0), 1.02 * Math.sin(mAng)];
+  const mq1 = [mCenter[0] + 0.17 * Math.cos(time * 3.8), mCenter[1] + 0.08, mCenter[2] + 0.17 * Math.sin(time * 3.8)];
+  const mq2 = [mCenter[0] - 0.17 * Math.cos(time * 3.8), mCenter[1] - 0.08, mCenter[2] - 0.17 * Math.sin(time * 3.8)];
+
+  const tris = [];
+  if (confinement > 0.03) {
+    const segs = 10;
+    const whiteJunction = [0.92, 0.98, 1.0, 0.95 * confinement];
+    for (let k = 0; k < 3; k++) {
+      const Q = quarks[k];
+      const qCol = [qColors[k][0], qColors[k][1], qColors[k][2], 0.92 * confinement];
+      let prev = J;
+      for (let s = 1; s <= segs; s++) {
+        const t = s / segs;
+        // Luscher transverse flux-tube vibration sin(pi * t)
+        const vib = 0.045 * Math.sin(Math.PI * t) * Math.sin(time * 9.5 + k * 2.0 + t * 6.0);
+        const cur = [
+          J[0]*(1-t) + Q[0]*t,
+          J[1]*(1-t) + Q[1]*t + vib,
+          J[2]*(1-t) + Q[2]*t + vib * 0.6
+        ];
+        const c0 = s === 1 ? whiteJunction : qCol;
+        appendTubeSegment(tris, prev, cur, 0.024, 0.022, c0, qCol, 5);
+        prev = cur;
+      }
+    }
+    // Meson q-qbar flux tube
+    let prevM = mq1;
+    for (let s = 1; s <= 6; s++) {
+      const t = s / 6;
+      const curM = [
+        mq1[0]*(1-t) + mq2[0]*t,
+        mq1[1]*(1-t) + mq2[1]*t + 0.03 * Math.sin(Math.PI * t) * Math.cos(time * 11.0),
+        mq1[2]*(1-t) + mq2[2]*t
+      ];
+      appendTubeSegment(tris, prevM, curM, 0.018, 0.018, [1.0,0.45,0.82,0.88*confinement], [0.35,0.95,0.88,0.88*confinement], 4);
+      prevM = curM;
+    }
+  }
+
+  gl.bindBuffer(gl.ARRAY_BUFFER, dynFluxTubeBuf.vbo);
+  const f32 = new Float32Array(tris);
+  gl.bufferSubData(gl.ARRAY_BUFFER, 0, f32);
+  dynFluxTubeBuf.count = f32.length / 7;
+
+  return { quarks, qColors, J, mq1, mq2 };
+}
+
+function updateMacroWavefronts(time, sep) {
+  // Animated speed-c wavefront planes refracting inward across the two masses by n_opt = exp(2*psi_unc)
+  const lines = [];
+  const nPlanes = 7, nPts = 28;
+  for (let w = 0; w < nPlanes; w++) {
+    const zBase = -1.35 + ((w / nPlanes + time * 0.22) % 1.0) * 2.70;
+    const fade = Math.sin(((zBase + 1.35) / 2.70) * Math.PI);
+    for (let i = 0; i < nPts; i++) {
+      const x0 = -1.45 + (2.90 * i) / nPts;
+      const x1 = -1.45 + (2.90 * (i + 1)) / nPts;
+      const psi0 = 0.14 / Math.hypot(x0 + sep, zBase, 0.18) + 0.14 / Math.hypot(x0 - sep, zBase, 0.18);
+      const psi1 = 0.14 / Math.hypot(x1 + sep, zBase, 0.18) + 0.14 / Math.hypot(x1 - sep, zBase, 0.18);
+      // Refractive retardation delta_z ~ -2 * psi_unc
+      const z0 = zBase - 0.34 * psi0;
+      const z1 = zBase - 0.34 * psi1;
+      const y0 = -0.18 * psi0;
+      const y1 = -0.18 * psi1;
+      lines.push(x0, y0, z0, 0.38, 0.88, 1.0, 0.65 * fade,
+                 x1, y1, z1, 1.0, 0.84, 0.38, 0.65 * fade);
+    }
+  }
+  const f32 = new Float32Array(lines);
+  gl.bindBuffer(gl.ARRAY_BUFFER, macroWaveBuf.vbo);
+  gl.bufferSubData(gl.ARRAY_BUFFER, 0, f32);
+  macroWaveBuf.count = f32.length / 7;
+}
+
+/* ============================================================================
+ * 8. DRAWING HELPERS FOR EACH OF THE 10 NESTED 3D REGIMES
+ * ============================================================================ */
+function drawMesh(mesh, vp, model, camPos, color, matMode, paramA = 0.0, paramB = 1.0) {
+  gl.useProgram(meshProg.prog);
+  gl.uniformMatrix4fv(meshProg.u.uVP, false, vp);
+  gl.uniformMatrix4fv(meshProg.u.uModel, false, model);
+  gl.uniform3fv(meshProg.u.uCamPos, camPos);
+  gl.uniform4fv(meshProg.u.uBaseColor, color);
+  gl.uniform1i(meshProg.u.uMatMode, matMode);
+  gl.uniform1f(meshProg.u.uTime, state.simTime);
+  gl.uniform1f(meshProg.u.uParamA, paramA);
+  gl.uniform1f(meshProg.u.uParamB, paramB);
+  gl.bindVertexArray(mesh.vao);
+  gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_INT, 0);
+}
+
+function drawVolumetric(vp, model, camPos, volMode, alpha, paramA = 0.0, paramB = 1.0, paramC = 0.0) {
+  if (alpha <= 0.008) return;
+  const invModel = mat4Invert(model);
+  gl.useProgram(volProg.prog);
+  gl.uniformMatrix4fv(volProg.u.uVP, false, vp);
+  gl.uniformMatrix4fv(volProg.u.uModel, false, model);
+  gl.uniformMatrix4fv(volProg.u.uInvModel, false, invModel);
+  gl.uniform3fv(volProg.u.uCamPos, camPos);
+  gl.uniform1i(volProg.u.uVolMode, volMode);
+  gl.uniform1f(volProg.u.uTime, state.simTime);
+  gl.uniform1f(volProg.u.uAlpha, alpha);
+  gl.uniform1f(volProg.u.uParamA, paramA);
+  gl.uniform1f(volProg.u.uParamB, paramB);
+  gl.uniform1f(volProg.u.uParamC, paramC);
+
+  gl.enable(gl.CULL_FACE);
+  gl.cullFace(gl.FRONT); // Back-face raymarching works seamlessly from outside AND inside!
+  gl.depthMask(false);
+  gl.bindVertexArray(volCube.vao);
+  gl.drawElements(gl.TRIANGLES, volCube.count, gl.UNSIGNED_SHORT, 0);
+  gl.cullFace(gl.BACK);
+  gl.disable(gl.CULL_FACE);
+}
+
+function drawLines(buf, vp, model, alpha, pulseSpeed = 0.0) {
+  if (alpha <= 0.008 || buf.count === 0) return;
+  gl.useProgram(lineProg.prog);
+  gl.uniformMatrix4fv(lineProg.u.uVP, false, vp);
+  gl.uniformMatrix4fv(lineProg.u.uModel, false, model);
+  gl.uniform1f(lineProg.u.uAlpha, alpha);
+  gl.uniform1f(lineProg.u.uPulseSpeed, pulseSpeed);
+  gl.uniform1f(lineProg.u.uTime, state.simTime);
+  gl.bindVertexArray(buf.vao);
+  gl.drawArrays(buf.mode, 0, buf.count);
+}
+
+function drawParticles(ps, vp, model, alpha, motionMode = 0, paramA = 1.0, paramB = 1.0) {
+  if (alpha <= 0.008) return;
+  gl.useProgram(partProg.prog);
+  gl.uniformMatrix4fv(partProg.u.uVP, false, vp);
+  gl.uniformMatrix4fv(partProg.u.uModel, false, model);
+  gl.uniform1f(partProg.u.uViewportH, canvas.height);
+  gl.uniform1f(partProg.u.uTime, state.simTime);
+  gl.uniform1i(partProg.u.uMotionMode, motionMode);
+  gl.uniform1f(partProg.u.uParamA, paramA);
+  gl.uniform1f(partProg.u.uParamB, paramB);
+  gl.uniform1f(partProg.u.uAlpha, alpha);
+  gl.bindVertexArray(ps.vao);
+  gl.drawArrays(gl.POINTS, 0, ps.count);
+}
+
+/* --- MASTER 10-REGIME 3D RENDER PASS --- */
+function renderRegime(k, vis, u, vp, camPos) {
+  const S = vis.scale;
+  const A = vis.alpha;
+  const t = state.simTime;
+  const tau = state.cosmicTau;
+
+  // Global UV Planck Bounce compression factor near t = 0 (tau -> 0): finite minimum radius a_min > 0!
+  const bounceFactor = 0.34 + 0.66 * Math.min(1.0, tau / 0.08);
+  const cufdFlag = state.cufdOverlapOn ? 1.0 : 0.0;
+  const confinement = Math.max(0.0, Math.min(1.0, (tau - 0.17) / 0.06)); // Condenses across t = 10 us!
+  const bbnFused    = Math.max(0.0, Math.min(1.0, (tau - 0.28) / 0.06)); // BBN at t ~ 3 min
+  const recombBound = Math.max(0.0, Math.min(1.0, (tau - 0.45) / 0.06)); // Recombination at t = 380 kyr
+  const dawnGrowth  = Math.max(0.0, Math.min(1.0, (tau - 0.54) / 0.18)); // Cosmic Dawn galaxy assembly
+
+  if (k === 0) {
+    // === REGIME 1: UV PLANCK PHASE-SPACE CELL (10^-35 m, Cl(4,3) (+) End(C^3_C), C_UV = 137) ===
+    gl.depthMask(true);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    // Finite non-singular UV Planck Bounce Core (r = l_UV)
+    const coreR = S * (0.42 + 0.03 * Math.sin(t * 3.4));
+    drawMesh(sphereHi, vp, mat4TRS(0,0,0, t*0.35, t*0.52, 0, coreR, coreR, coreR),
+             camPos, [0.35, 0.82, 1.0, A], 1);
+
+    // Transparent 8-octant symplectic shell + rotating Hopf rings
+    gl.depthMask(false);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    drawMesh(sphereMed, vp, mat4TRS(0,0,0, -t*0.2, t*0.3, 0.2, S*1.08, S*1.08, S*1.08),
+             camPos, [0.45, 0.65, 1.0, 0.34 * A], 1);
+    for (let rIdx = 0; rIdx < 3; rIdx++) {
+      const mRing = mat4TRS(0,0,0, t*0.6 + rIdx*1.05, t*0.45 - rIdx*0.8, rIdx*0.7, S*0.86, S*0.86, S*0.86);
+      drawMesh(torusThin, vp, mRing, camPos, [1.0, 0.80, 0.32, 0.75 * A], 1);
+    }
+    drawLines(planckAxesLines, vp, mat4TRS(0,0,0, 0, t*0.12, 0, S, S, S), A, 3.0);
+    drawParticles(planckParticles, vp, mat4TRS(0,0,0, 0, t*0.18, 0, S, S, S), A, 2);
+  }
+
+  else if (k === 1) {
+    // === REGIME 2: GLUON CLOUD & SU(3)_C QUARK CONFINEMENT (10^-18 to 10^-15.3 m) ===
+    const gData = updateDynamicGluonTubes(t, confinement);
+    const effS = S * bounceFactor;
+
+    // Solid valence quarks (u, u, d) + meson (q, q_bar) + flying pion
+    gl.depthMask(true);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    for (let q = 0; q < 3; q++) {
+      const qp = gData.quarks[q];
+      const qc = gData.qColors[q];
+      drawMesh(sphereMed, vp, mat4TRS(qp[0]*effS, qp[1]*effS, qp[2]*effS, 0,0,0, 0.105*effS, 0.105*effS, 0.105*effS),
+               camPos, [qc[0], qc[1], qc[2], A], 2);
+    }
+    // Meson q-qbar spheres
+    drawMesh(sphereMed, vp, mat4TRS(gData.mq1[0]*effS, gData.mq1[1]*effS, gData.mq1[2]*effS, 0,0,0, 0.072*effS, 0.072*effS, 0.072*effS),
+             camPos, [1.0, 0.42, 0.82, A], 2);
+    drawMesh(sphereMed, vp, mat4TRS(gData.mq2[0]*effS, gData.mq2[1]*effS, gData.mq2[2]*effS, 0,0,0, 0.072*effS, 0.072*effS, 0.072*effS),
+             camPos, [0.28, 0.96, 0.86, A], 2);
+
+    // Exchanged pions (pi+, pi0, pi-) hopping between core & meson ring
+    for (let piIdx = 0; piIdx < 3; piIdx++) {
+      const hop = (t * 0.95 + piIdx / 3.0) % 1.0;
+      const pAng = hop * Math.PI * 2.0 + piIdx * 2.09;
+      const pr = (0.35 + 0.62 * Math.sin(hop * Math.PI)) * effS;
+      const py = 0.28 * Math.sin(hop * Math.PI * 2.0) * effS;
+      drawMesh(sphereMed, vp, mat4TRS(pr*Math.cos(pAng), py, pr*Math.sin(pAng), 0,0,0, 0.048*effS, 0.048*effS, 0.048*effS),
+               camPos, [1.0, 0.86, 0.32, A * confinement], 2);
+    }
+
+    // S^1 Refractive Color Ring (delta_B = 2/9) + Vibrating 3D Y-Junction Flux Tubes + Volumetric Gluon Cloud
+    gl.depthMask(false);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    if (confinement > 0.05) {
+      drawMesh(torusThin, vp, mat4TRS(0,0,0, 0, t*0.5, 0, 0.62*effS, 0.62*effS, 0.62*effS),
+               camPos, [0.45, 0.88, 1.0, 0.55 * A * confinement], 5);
+      drawLines(dynFluxTubeBuf, vp, mat4TRS(0,0,0, 0,0,0, effS, effS, effS), A, 6.0);
+    }
+    drawVolumetric(vp, mat4TRS(0,0,0, 0,0,0, effS, effS, effS), camPos, 1, A * 0.92, confinement);
+  }
+
+  else if (k === 2) {
+    // === REGIME 3: HADRON & NUCLEAR SCALE (2H Deuteron, 4He Tetrahedron, 12C Breathing Hoyle 0_2+) ===
+    const effS = S * bounceFactor;
+    const spread = 1.0 + 1.8 * (1.0 - bbnFused); // Before BBN (t < 3 min), nucleons swim apart unfused!
+    const mode = state.nuclearMode;
+
+    gl.depthMask(true);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+    const drawNucleon = (x, y, z, isProton, rad) => {
+      const col = isProton ? [1.0, 0.36, 0.38, A] : [0.32, 0.80, 1.0, A];
+      drawMesh(sphereMed, vp, mat4TRS(x*effS, y*effS, z*effS, 0,0,0, rad*effS, rad*effS, rad*effS), camPos, col, 0);
+    };
+
+    const bondTris = [];
+
+    // 1) Deuteron (2H)
+    if (mode === 0 || mode === 1) {
+      const cx = mode === 0 ? -1.12 : 0.0;
+      const dSep = 0.20 * spread;
+      const rot = t * 1.1;
+      const pA = [cx + dSep*Math.cos(rot), 0.04*Math.sin(t*2), dSep*Math.sin(rot)];
+      const pB = [cx - dSep*Math.cos(rot), -0.04*Math.sin(t*2), -dSep*Math.sin(rot)];
+      drawNucleon(pA[0], pA[1], pA[2], true, 0.13);
+      drawNucleon(pB[0], pB[1], pB[2], false, 0.13);
+      if (bbnFused > 0.05) {
+        appendTubeSegment(bondTris, pA, pB, 0.026, 0.026, [0.42,0.92,1.0,0.85*bbnFused], [1.0,0.68,0.45,0.85*bbnFused], 5);
+      }
+    }
+
+    // 2) Alpha (4He) Tetrahedron
+    if (mode === 0 || mode === 2) {
+      const cx = mode === 0 ? 1.12 : 0.0;
+      const tet = [
+        [ 1,  1,  1, true],
+        [ 1, -1, -1, true],
+        [-1,  1, -1, false],
+        [-1, -1,  1, false]
+      ];
+      const sc = 0.115 * spread;
+      const ry = t * 0.75;
+      const nodes4 = [];
+      for (const [tx, ty, tz, isP] of tet) {
+        const rx = tx*Math.cos(ry) - tz*Math.sin(ry);
+        const rz = tx*Math.sin(ry) + tz*Math.cos(ry);
+        const np = [cx + rx*sc, ty*sc, rz*sc];
+        nodes4.push(np);
+        drawNucleon(np[0], np[1], np[2], isP, 0.125);
+      }
+      if (bbnFused > 0.05) {
+        for (let a = 0; a < 4; a++) {
+          for (let b = a + 1; b < 4; b++) {
+            appendTubeSegment(bondTris, nodes4[a], nodes4[b], 0.018, 0.018, [0.35,0.98,0.75,0.78*bbnFused], [0.45,0.86,1.0,0.78*bbnFused], 4);
+          }
+        }
+      }
+    }
+
+    // 3) Deformed 3-Alpha Carbon-12 + Breathing Hoyle 0_2^+ Resonance (Center Hero!)
+    if (mode === 0 || mode === 3) {
+      const hoyleBreath = 1.0 + 0.26 * Math.sin(t * 2.8); // Radial breathing mode of 0_2^+ Hoyle state!
+      const cSpread = (tau < 0.52 && mode === 0) ? 1.45 : 1.0; // Stellar triple-alpha matures at Cosmic Dawn
+      const rCluster = 0.42 * hoyleBreath * spread * cSpread;
+      const tet = [[1,1,1,true],[1,-1,-1,true],[-1,1,-1,false],[-1,-1,1,false]];
+      // Bent-arm / obtuse triangle characteristic of ab-initio 12C Hoyle 0_2+ resonance
+      const alphaAngles = [0.0, 2.02 + 0.14*Math.sin(t*1.9), -2.02 - 0.14*Math.sin(t*1.9)];
+      const alphaCenters = [];
+      for (let aIdx = 0; aIdx < 3; aIdx++) {
+        const ang = alphaAngles[aIdx] + t * 0.35;
+        const ax = rCluster * Math.cos(ang);
+        const az = rCluster * Math.sin(ang);
+        const ay = (aIdx === 0 ? 0.06 : -0.03) * hoyleBreath;
+        alphaCenters.push([ax, ay, az]);
+        for (const [tx, ty, tz, isP] of tet) {
+          drawNucleon(ax + tx*0.088, ay + ty*0.088, az + tz*0.088, isP, 0.102);
+        }
+      }
+      if (bbnFused > 0.05) {
+        for (let a = 0; a < 3; a++) {
+          const b = (a + 1) % 3;
+          appendTubeSegment(bondTris, alphaCenters[a], alphaCenters[b], 0.024, 0.024, [1.0,0.82,0.32,0.82*bbnFused], [1.0,0.52,0.28,0.82*bbnFused], 5);
+        }
+      }
+    }
+
+    // Translucent Yukawa (sigma, omega, pi, rho) Meson-Overlap Uncertainty Envelopes + Chiral Bond Tubes
+    gl.depthMask(false);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    if (bondTris.length > 0) {
+      const f32 = new Float32Array(bondTris);
+      gl.bindBuffer(gl.ARRAY_BUFFER, dynNuclearBuf.vbo);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, f32);
+      dynNuclearBuf.count = f32.length / 7;
+      drawLines(dynNuclearBuf, vp, mat4TRS(0,0,0, 0,0,0, effS, effS, effS), A, 5.0);
+    }
+    if (mode === 0 || mode === 1) {
+      const cx = (mode === 0 ? -1.12 : 0.0) * effS;
+      drawMesh(sphereMed, vp, mat4TRS(cx, 0, 0, 0, t*0.8, 0, 0.44*effS, 0.34*effS, 0.44*effS),
+               camPos, [0.35, 0.85, 1.0, 0.42 * A * bbnFused], 2);
+    }
+    if (mode === 0 || mode === 2) {
+      const cx = (mode === 0 ? 1.12 : 0.0) * effS;
+      drawMesh(sphereMed, vp, mat4TRS(cx, 0, 0, 0, -t*0.7, 0, 0.40*effS, 0.40*effS, 0.40*effS),
+               camPos, [0.42, 0.96, 0.72, 0.44 * A * bbnFused], 2);
+    }
+    if (mode === 0 || mode === 3) {
+      const hb = 1.0 + 0.20 * Math.sin(t * 2.8);
+      drawMesh(sphereHi, vp, mat4TRS(0, 0, 0, 0, t*0.35, 0, 0.78*effS*hb, 0.46*effS, 0.78*effS*hb),
+               camPos, [1.0, 0.72, 0.30, 0.38 * A * bbnFused], 2);
+    }
+  }
+
+  else if (k === 3) {
+    // === REGIME 4: ATOMIC SCALE (1s, 2p, 3d Dirac-Coulomb Volumetric Orbitals + QED Sparkles) ===
+    const effS = S * bounceFactor;
+    gl.depthMask(true);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    // Tiny glowing central nucleus
+    drawMesh(sphereMed, vp, mat4TRS(0,0,0, 0,0,0, 0.042*effS, 0.042*effS, 0.042*effS),
+             camPos, [1.0, 0.65, 0.35, A], 2);
+
+    gl.depthMask(false);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    drawParticles(qedSparkles, vp, mat4TRS(0,0,0, 0, t*0.08, 0, effS, effS, effS), A * 0.75, 2);
+    drawVolumetric(vp, mat4TRS(0,0,0, 0,0,0, effS*1.18, effS*1.18, effS*1.18),
+                   camPos, 2, A, state.orbitalMode, recombBound);
+  }
+
+  else if (k === 4) {
+    // === REGIME 5: MOLECULES & MACROSCOPIC UNCERTAINTY OVERLAP (psi_unc, n_opt = exp(2*psi), G = 0) ===
+    const effS = S * bounceFactor;
+    const sep = 0.52 + 0.14 * Math.sin(t * 0.7);
+    updateMacroWavefronts(t, sep);
+
+    gl.depthMask(true);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    // Two macroscopic spheres experiencing emergent 1/r^2 drift via 2 grad(psi_A).grad(psi_B)
+    drawMesh(sphereHi, vp, mat4TRS(-sep*effS, 0, 0, 0, t*0.5, 0, 0.16*effS, 0.16*effS, 0.16*effS),
+             camPos, [0.38, 0.78, 1.0, A], 0);
+    drawMesh(sphereHi, vp, mat4TRS( sep*effS, 0, 0, 0, -t*0.5, 0, 0.16*effS, 0.16*effS, 0.16*effS),
+             camPos, [1.0, 0.76, 0.36, A], 0);
+
+    // Inner FCC molecular crystal lattice nodes near origin bridging atomic -> macro scale
+    const latSc = 0.09 * effS;
+    for (let ix = -1; ix <= 1; ix += 2) {
+      for (let iy = -1; iy <= 1; iy += 2) {
+        for (let iz = -1; iz <= 1; iz += 2) {
+          drawMesh(sphereMed, vp, mat4TRS(ix*latSc, iy*latSc, iz*latSc, 0,0,0, 0.022*effS, 0.022*effS, 0.022*effS),
+                   camPos, [0.42, 0.95, 0.78, A * 0.85], 0);
+        }
+      }
+    }
+
+    gl.depthMask(false);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    drawLines(macroWaveBuf, vp, mat4TRS(0,0,0, 0,0,0, effS, effS, effS), A * 0.9, 4.0);
+    drawVolumetric(vp, mat4TRS(0,0,0, 0,0,0, effS*1.12, effS*1.12, effS*1.12), camPos, 3, A * 0.88);
+  }
+
+  else if (k === 5) {
+    // === REGIME 6: PLANETARY METRIC + GP-B FRAME DRAG OR HORIZONLESS COMPACT PLANCK-CORE OBJECT ===
+    const effS = S * bounceFactor;
+    gl.depthMask(true);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+    if (!state.compactCore) {
+      // Textured 3D Planet + Orbiting Moon
+      drawMesh(sphereHi, vp, mat4TRS(0,0,0, 0.18, t*0.38, 0, 0.34*effS, 0.34*effS, 0.34*effS),
+               camPos, [1, 1, 1, A], 3);
+      const mAng = t * 0.85;
+      const mx = 1.18 * Math.cos(mAng) * effS, mz = 1.18 * Math.sin(mAng) * effS, my = 0.16 * Math.sin(mAng) * effS;
+      drawMesh(sphereMed, vp, mat4TRS(mx, my, mz, 0, mAng, 0, 0.088*effS, 0.088*effS, 0.088*effS),
+               camPos, [0.76, 0.79, 0.85, A], 0);
+
+      // Nested glowing exponential refractive shells n_opt = exp(2*psi) + curved Sigma_munu funnel + GP-B lines
+      gl.depthMask(false);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      drawLines(planetFunnelLines, vp, mat4TRS(0,0,0, 0, t*0.14, 0, effS, effS, effS), A * 0.85, 3.5);
+      for (const shR of [0.52, 0.78, 1.08]) {
+        drawMesh(sphereMed, vp, mat4TRS(0,0,0, 0, -t*0.2, 0, shR*effS, shR*effS, shR*effS),
+                 camPos, [0.28, 0.76, 1.0, 0.24 * A], 5);
+      }
+    } else {
+      // Horizonless UV-Saturated Compact Core Object!
+      // In Far Future (tau -> 1), illustrate Hawking shrink toward Planck ground state!
+      const hawkingShrink = 1.0 - 0.52 * Math.max(0.0, (tau - 0.88) / 0.12);
+      const cRad = 0.23 * effS * hawkingShrink;
+      drawMesh(sphereHi, vp, mat4TRS(0,0,0, 0, t*0.9, 0, cRad, cRad, cRad),
+               camPos, [1, 1, 1, A], 6);
+
+      gl.depthMask(false);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      // Photon sphere r_ph = 2 r_unc (golden glowing shell) + Critical shadow ring b_crit = 2 e r_unc
+      const rPh = 0.46 * effS * hawkingShrink;
+      const bCrit = 0.46 * Math.E * 0.5 * effS * hawkingShrink * 2.0; // 2 e r_unc scaled
+      drawMesh(sphereHi, vp, mat4TRS(0,0,0, 0, -t*0.6, 0, rPh, rPh, rPh),
+               camPos, [1.0, 0.68, 0.22, 0.42 * A], 5);
+      drawMesh(torusThin, vp, mat4TRS(0,0,0, 0.35, t*0.4, 0.15, bCrit*0.72, bCrit*0.72, bCrit*0.72),
+               camPos, [1.0, 0.85, 0.38, 0.82 * A], 5);
+      drawLines(planetFunnelLines, vp, mat4TRS(0,0,0, 0, t*0.3, 0, effS, effS*1.35, effS), A * 0.75, 5.0);
+      drawLines(ehtGeodesicLines, vp, mat4TRS(0,0,0, 0, 0, 0, effS, effS, effS), A * 0.95, 6.5);
+    }
+  }
+
+  else if (k === 6) {
+    // === REGIME 7: SOLAR SYSTEM SCALE (Turbulent Sun + 8 Planets + Mercury Rosette + Saturn 0-MOND + Cassini) ===
+    const effS = S * bounceFactor;
+    gl.depthMask(true);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+    // Turbulent 3D Sun (r_sun,unc = 1476.625 m)
+    drawMesh(sphereHi, vp, mat4TRS(0,0,0, 0, t*0.25, 0, 0.17*effS, 0.17*effS, 0.17*effS),
+             camPos, [1, 1, 1, A], 4, tau);
+
+    // All 8 Planets on 3D Keplerian Orbits
+    for (let pIdx = 0; pIdx < PLANETS.length; pIdx++) {
+      const p = PLANETS[pIdx];
+      const ecc = pIdx === 0 ? 0.205 : 0.03;
+      const ang = t * p.speed * 0.45 + pIdx * 1.15;
+      const rad = p.visR * (1 - ecc * ecc) / (1 + ecc * Math.cos(ang));
+      const px = rad * Math.cos(ang) * effS;
+      const pz = rad * Math.sin(ang) * effS;
+      const py = px * Math.sin(p.inc);
+      const ps = p.size * effS;
+      drawMesh(sphereMed, vp, mat4TRS(px, py, pz, 0, t, 0, ps, ps, ps),
+               camPos, [p.col[0], p.col[1], p.col[2], A], pIdx === 2 ? 3 : 0);
+      if (p.rings) {
+        gl.depthMask(false);
+        drawMesh(saturnRingMesh, vp, mat4TRS(px, py, pz, 0.42, 0.2, 0.1, ps*2.35, ps*2.35, ps*2.35),
+                 camPos, [0.95, 0.86, 0.62, 0.85 * A], 8);
+        gl.depthMask(true);
+      }
+    }
+
+    gl.depthMask(false);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    // Solar corona glow + 8 Orbits + Mercury Rosette + Cassini Grazing Light Rays
+    drawMesh(sphereMed, vp, mat4TRS(0,0,0, 0, -t*0.15, 0, 0.26*effS, 0.26*effS, 0.26*effS),
+             camPos, [1.0, 0.65, 0.22, 0.40 * A], 5);
+    drawLines(solarLines, vp, mat4TRS(0,0,0, 0,0,0, effS, effS, effS), A * 0.92, 3.0);
+  }
+
+  else if (k === 7) {
+    // === REGIME 8: SPIRAL GALAXY & BOSE-EINSTEIN OVERLAP HALO (~15 kpc, Zero Dark Matter) ===
+    // Smoothly nest Solar System into the Orion Spur spiral arm when zooming between k=6 and k=7!
+    const armShift = Math.max(0.0, Math.min(1.0, (7.0 - u) / 0.85));
+    const gx = -0.58 * armShift * S;
+    const gz = -0.22 * armShift * S;
+    const diskGrowth = (0.35 + 0.65 * dawnGrowth) * bounceFactor;
+    const effS = S * diskGrowth;
+
+    gl.depthMask(false);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    const mGal = mat4TRS(gx, 0, gz, 0, 0, 0, effS, effS, effS);
+    drawParticles(galaxyParticles, vp, mGal, A * (0.25 + 0.75 * recombBound), 1, cufdFlag);
+    // Volumetric Cyan/Indigo Bose-Einstein Long-Wavelength Uncertainty Halo nu_BE(y)
+    drawVolumetric(vp, mat4TRS(gx, 0, gz, 0, 0, 0, effS*1.16, effS*1.16, effS*1.16),
+                   camPos, 4, A * 0.85 * (0.2 + 0.8 * recombBound), cufdFlag);
+  }
+
+  else if (k === 8) {
+    // === REGIME 9: LOCAL GROUP (MW + M31 INFALL) & X-COP GALAXY CLUSTER BI-HELMHOLTZ ENVELOPE ===
+    const lgShift = Math.max(0.0, Math.min(1.0, (8.0 - u) / 0.85));
+    // Shift so Milky Way aligns with origin as u transitions 7 -> 8!
+    const ox = -clusterAssets.pMW[0] * lgShift * S;
+    const oy = -clusterAssets.pMW[1] * lgShift * S;
+    const oz = -clusterAssets.pMW[2] * lgShift * S;
+    const effS = S * bounceFactor * (0.45 + 0.55 * dawnGrowth);
+
+    gl.depthMask(false);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    const mCl = mat4TRS(ox, oy, oz, 0, t*0.03, 0, effS, effS, effS);
+    drawLines(clusterAssets.lines, vp, mCl, A * 0.75 * (0.3 + 0.7 * cufdFlag), 2.5);
+    drawParticles(clusterAssets.particles, vp, mCl, A * (0.25 + 0.75 * recombBound), 0);
+
+    // 6-Field Bi-Helmholtz Screening Shells (L_UV & L_IR) around Cluster & Local Group
+    if (state.cufdOverlapOn) {
+      drawMesh(sphereMed, vp, mat4TRS(ox + clusterAssets.pCl[0]*effS, oy + clusterAssets.pCl[1]*effS, oz + clusterAssets.pCl[2]*effS, 0, t*0.1, 0, 0.58*effS, 0.50*effS, 0.54*effS),
+               camPos, [0.42, 0.68, 1.0, 0.26 * A], 5);
+    }
+    drawVolumetric(vp, mCl, camPos, 5, A * 0.82 * (0.3 + 0.7 * recombBound), cufdFlag);
+  }
+
+  else if (k === 9) {
+    // === REGIME 10: THE 3D COSMIC WEB & S^2 HORIZON SPHERE (R_H ~ 4.45 Gpc, W_{S^1} = 2pi, f_void = 77.69%) ===
+    // Expand smoothly from finite Planck bounce radius at tau=0 to constant horizon at tau>=0.48!
+    const cosmicScale = (0.28 + 0.72 * Math.pow(Math.max(0.02, tau), 0.38)) * S;
+    const webContrast = (0.15 + 0.85 * dawnGrowth) * (0.35 + 0.65 * cufdFlag);
+    const voidStretch = Math.max(0.0, (tau - 0.65) / 0.35);
+
+    gl.depthMask(false);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    const mWeb = mat4TRS(0, 0, 0, 0, t * 0.025, 0, cosmicScale, cosmicScale, cosmicScale);
+
+    // 1) Glowing 3D Cosmic Cords & Threads (W_{S^1} = 2*pi cylindrical holonomy) around Dark Percolating Voids!
+    drawLines(cosmicWebAssets.cordMesh, vp, mWeb, A * webContrast * 0.78, 1.8);
+
+    // 2) 9,800+ Supercluster & Filament Galaxies woven along the 3D cords
+    drawParticles(cosmicWebAssets.galaxies, vp, mWeb, A * webContrast * 0.95, 3, cufdFlag, voidStretch);
+
+    // 3) Optional Live S^3 Great-Circle Wavefront Shell propagating inside the Horizon Ball!
+    if (state.s3WavePlaying) {
+      const chi = (t * 0.22) % 1.0; // 0 -> 1 (Origin -> Equator -> Antipode refocus!)
+      const waveR = Math.max(0.04, Math.sin(chi * Math.PI)) * cosmicWebAssets.radius * cosmicScale;
+      const waveY = Math.cos(chi * Math.PI) * cosmicWebAssets.radius * 0.35 * cosmicScale;
+      drawMesh(sphereMed, vp, mat4TRS(0, waveY, 0, 0, t*0.3, 0, waveR, waveR, waveR),
+               camPos, [0.42, 0.94, 1.0, 0.36 * A], 5);
+    }
+
+    // 4) Rotatable 3D S^2 CMB z_* = 1089.9 Acoustic Holonomy Boundary Sphere!
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    const cmbVis = 0.20 + 0.80 * Math.max(0.0, Math.min(1.0, (tau - 0.42) / 0.08));
+    const rShell = cosmicWebAssets.radius * 1.02 * cosmicScale;
+    drawMesh(sphereHi, vp, mat4TRS(0, 0, 0, 0, t * 0.025, 0, rShell, rShell, rShell),
+             camPos, [1.0, 1.0, 1.0, 0.76 * A * cmbVis], 7, state.cmbCutaway ? 1.0 : 0.0, cufdFlag);
+
+    // Subtle glowing Horizon Equatorial Ring (R_H = c / H_0 = 4.45 Gpc)
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    drawMesh(torusThin, vp, mat4TRS(0, 0, 0, 0, t * 0.025, 0, rShell, rShell, rShell),
+             camPos, [0.38, 0.86, 1.0, 0.55 * A], 5);
+  }
+}
+
+/* ============================================================================
+ * 9. CAMERA INPUTS, KEYBOARD FLY/ZOOM, CINEMATIC TOUR & HUD TELEMETRY
+ * ============================================================================ */
+function stopTourOnManual() {
+  if (state.tourActive) {
+    state.tourActive = false;
+    document.getElementById("btnTour").classList.remove("gold-active");
+    document.getElementById("btnTour").innerHTML = "&#9654; Cinematic Tour (T)";
+  }
+}
+
+canvas.addEventListener("contextmenu", e => e.preventDefault());
+
+canvas.addEventListener("mousedown", e => {
+  state.dragging = true;
+  state.dragButton = e.button;
+  state.shiftDown = e.shiftKey;
+  state.lastMouseX = e.clientX;
+  state.lastMouseY = e.clientY;
+});
+
+window.addEventListener("mouseup", () => { state.dragging = false; });
+
+window.addEventListener("mousemove", e => {
+  if (!state.dragging) return;
+  const dx = e.clientX - state.lastMouseX;
+  const dy = e.clientY - state.lastMouseY;
+  state.lastMouseX = e.clientX;
+  state.lastMouseY = e.clientY;
+
+  if (state.dragButton === 2 || state.dragButton === 1 || e.shiftKey) {
+    // 3D Screen-Space Pan!
+    stopTourOnManual();
+    const panScale = 0.0022 * state.camDist;
+    const right = [Math.cos(state.yaw), 0, -Math.sin(state.yaw)];
+    const fwd   = [-Math.cos(state.pitch)*Math.sin(state.yaw), -Math.sin(state.pitch), -Math.cos(state.pitch)*Math.cos(state.yaw)];
+    const camUp = vec3Norm(vec3Cross(right, fwd));
+    state.targetPan[0] -= (right[0] * dx - camUp[0] * dy) * panScale;
+    state.targetPan[1] -= (right[1] * dx - camUp[1] * dy) * panScale;
+    state.targetPan[2] -= (right[2] * dx - camUp[2] * dy) * panScale;
+  } else {
+    // 3D Trackball / Orbital Rotation with smooth angular inertia
+    state.yawVel   = -dx * 0.0052;
+    state.pitchVel =  dy * 0.0052;
+    state.yaw   += state.yawVel;
+    state.pitch  = Math.max(-1.52, Math.min(1.52, state.pitch + state.pitchVel));
+  }
+});
+
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  stopTourOnManual();
+  const delta = Math.sign(e.deltaY) * Math.min(Math.abs(e.deltaY), 120) / 100.0;
+  if (e.altKey) {
+    // Local 3D camera dolly within current regime
+    state.targetCamDist = Math.max(1.3, Math.min(11.0, state.targetCamDist * (1.0 + delta * 0.14)));
+  } else {
+    // Continuous Logarithmic Scale Zoom across 62 decades!
+    // Adaptive step size: faster across wide scale gaps, finer near intricate nuclear/solar scales
+    const u = logScaleToRegimeU(state.targetLogScale);
+    const i0 = Math.max(0, Math.min(8, Math.floor(u)));
+    const span = REGIMES[i0 + 1].anchorLogM - REGIMES[i0].anchorLogM;
+    const stepLog = delta * Math.max(0.28, span * 0.11);
+    state.targetLogScale = Math.max(-35.0, Math.min(26.5, state.targetLogScale + stepLog));
+  }
+}, { passive: false });
+
+// Touch gestures (1-finger 3D orbit, 2-finger pinch scale zoom + 3D pan)
+canvas.addEventListener("touchstart", e => {
+  if (e.touches.length === 1) {
+    state.dragging = true;
+    state.lastMouseX = e.touches[0].clientX;
+    state.lastMouseY = e.touches[0].clientY;
+  } else if (e.touches.length === 2) {
+    state.dragging = false;
+    state.pinchDist = Math.hypot(
+      e.touches[0].clientX - e.touches[1].clientX,
+      e.touches[0].clientY - e.touches[1].clientY
+    );
+  }
+}, { passive: true });
+
+canvas.addEventListener("touchmove", e => {
+  e.preventDefault();
+  if (e.touches.length === 1 && state.dragging) {
+    const dx = e.touches[0].clientX - state.lastMouseX;
+    const dy = e.touches[0].clientY - state.lastMouseY;
+    state.lastMouseX = e.touches[0].clientX;
+    state.lastMouseY = e.touches[0].clientY;
+    state.yaw -= dx * 0.006;
+    state.pitch = Math.max(-1.52, Math.min(1.52, state.pitch + dy * 0.006));
+  } else if (e.touches.length === 2) {
+    stopTourOnManual();
+    const d = Math.hypot(
+      e.touches[0].clientX - e.touches[1].clientX,
+      e.touches[0].clientY - e.touches[1].clientY
+    );
+    const diff = (state.pinchDist - d) * 0.035;
+    state.pinchDist = d;
+    state.targetLogScale = Math.max(-35.0, Math.min(26.5, state.targetLogScale + diff));
+  }
+}, { passive: false });
+
+window.addEventListener("keydown", e => {
+  if (e.target && e.target.tagName === "INPUT") return;
+  const k = e.key.toLowerCase();
+  state.keys[k] = true;
+  if (k === " ") { e.preventDefault(); toggleTimePlay(); }
+  else if (k === "t") { toggleTour(); }
+  else if (k === "r") { resetCamera(); }
+  else if (k === "l") { toggleLabels(); }
+  else if (k === "h") { toggleHUD(); }
+  else if (k >= "1" && k <= "9") { jumpToRegime(parseInt(k, 10) - 1); }
+  else if (k === "0") { jumpToRegime(9); }
+});
+
+window.addEventListener("keyup", e => {
+  state.keys[e.key.toLowerCase()] = false;
+});
+
+/* --- UI CONTROLS & CALLBACKS --- */
+const scaleSliderEl = document.getElementById("scaleSlider");
+const timeSliderEl  = document.getElementById("timeSlider");
+
+scaleSliderEl.addEventListener("input", e => {
+  stopTourOnManual();
+  state.targetLogScale = parseFloat(e.target.value);
+});
+
+timeSliderEl.addEventListener("input", e => {
+  state.playingTime = false;
+  updatePlayTimeBtn();
+  state.targetCosmicTau = parseFloat(e.target.value);
+});
+
+function stepScale(dir) {
+  stopTourOnManual();
+  const u = logScaleToRegimeU(state.targetLogScale);
+  const nextU = Math.max(0.0, Math.min(9.35, u + dir * 0.35));
+  // Invert u -> logScale
+  if (nextU >= 9.0) {
+    state.targetLogScale = REGIMES[9].anchorLogM + ((nextU - 9.0) / 0.42) * (26.5 - REGIMES[9].anchorLogM);
+  } else {
+    const idx = Math.floor(nextU);
+    const frac = nextU - idx;
+    state.targetLogScale = REGIMES[idx].anchorLogM + frac * (REGIMES[idx + 1].anchorLogM - REGIMES[idx].anchorLogM);
+  }
+}
+
+function jumpToRegime(idx) {
+  stopTourOnManual();
+  state.targetLogScale = idx === 9 ? 26.05 : REGIMES[idx].anchorLogM;
+  state.targetPan = [0.0, 0.0, 0.0];
+  state.targetCamDist = idx === 9 ? 4.25 : 4.0;
+}
+
+function jumpToEpoch(tau) {
+  state.playingTime = false;
+  updatePlayTimeBtn();
+  state.targetCosmicTau = tau;
+}
+
+function toggleTimePlay() {
+  state.playingTime = !state.playingTime;
+  if (state.playingTime && state.targetCosmicTau >= 0.995) {
+    state.targetCosmicTau = 0.0;
+    state.cosmicTau = 0.0;
+  }
+  updatePlayTimeBtn();
+}
+
+function updatePlayTimeBtn() {
+  const btn = document.getElementById("btnPlayTime");
+  if (state.playingTime) {
+    btn.classList.add("active");
+    btn.innerHTML = "&#10074;&#10074; Pause";
+  } else {
+    btn.classList.remove("active");
+    btn.innerHTML = "&#9654; Play";
+  }
+}
+
+function cycleTimeSpeed() {
+  const speeds = [0.5, 1.0, 2.0, 4.0];
+  const idx = (speeds.indexOf(state.timeSpeed) + 1) % speeds.length;
+  state.timeSpeed = speeds[idx];
+  document.getElementById("btnTimeSpeed").innerHTML = state.timeSpeed + "&times;";
+}
+
+function toggleCufdOverlap() {
+  state.cufdOverlapOn = !state.cufdOverlapOn;
+  const btn = document.getElementById("btnCufdToggle");
+  if (state.cufdOverlapOn) {
+    btn.classList.add("active");
+    btn.innerHTML = "CUFD &nu;<sub>BE</sub> &amp; 2&pi;: ON";
+  } else {
+    btn.classList.remove("active");
+    btn.innerHTML = "CUFD &nu;<sub>BE</sub> &amp; 2&pi;: OFF (Baryon Only)";
+  }
+}
+
+function toggleTour() {
+  state.tourActive = !state.tourActive;
+  const btn = document.getElementById("btnTour");
+  if (state.tourActive) {
+    state.tourClock = 0.0;
+    state.targetPan = [0, 0, 0];
+    state.targetCamDist = 4.1;
+    btn.classList.add("gold-active");
+    btn.innerHTML = "&#9632; Stop Tour (T)";
+  } else {
+    btn.classList.remove("gold-active");
+    btn.innerHTML = "&#9654; Cinematic Tour (T)";
+  }
+}
+
+function toggleWASDMode() {
+  state.wasdFreeFly = !state.wasdFreeFly;
+  const btn = document.getElementById("btnFlyMode");
+  btn.textContent = state.wasdFreeFly ? "WASD: 3D Free-Fly" : "WASD: Orbit+Zoom";
+  btn.classList.toggle("active", state.wasdFreeFly);
+}
+
+function resetCamera() {
+  state.targetPan = [0, 0, 0];
+  state.targetCamDist = 4.2;
+  state.yaw = 0.58;
+  state.pitch = 0.36;
+  state.yawVel = 0;
+  state.pitchVel = 0;
+}
+
+function toggleHUD() {
+  state.hudHidden = !state.hudHidden;
+  document.getElementById("hudRoot").classList.toggle("hidden", state.hudHidden);
+  document.getElementById("showHudBtn").classList.toggle("visible", state.hudHidden);
+}
+
+function togglePanelsCompact() {
+  state.panelsCompact = !state.panelsCompact;
+  document.getElementById("midPanels").style.display = state.panelsCompact ? "none" : "flex";
+  document.getElementById("btnCompact").classList.toggle("active", state.panelsCompact);
+}
+
+/* --- POPULATE LEFT REGIME BUTTONS & CONTEXTUAL INSPECTOR --- */
+const regimeBtnListEl = document.getElementById("regimeBtnList");
+REGIMES.forEach((r, idx) => {
+  const b = document.createElement("button");
+  b.className = "regime-btn";
+  b.id = "regBtn_" + idx;
+  b.onclick = () => jumpToRegime(idx);
+  b.innerHTML = `<span>${r.short}</span><span class="regime-scale-tag">${r.scaleTag}</span>`;
+  regimeBtnListEl.appendChild(b);
+});
+
+let lastRenderedInspectorRegime = -1;
+let lastRenderedInspectorSig = "";
+
+function refreshSubControls(activeIdx) {
+  const sig = `${activeIdx}_${state.nuclearMode}_${state.orbitalMode}_${state.compactCore}_${state.cmbCutaway}_${state.s3WavePlaying}`;
+  if (sig === lastRenderedInspectorSig) return;
+  lastRenderedInspectorSig = sig;
+  lastRenderedInspectorRegime = activeIdx;
+
+  const titleEl = document.getElementById("subControlTitle");
+  const bodyEl  = document.getElementById("subControlBody");
+  bodyEl.innerHTML = "";
+
+  const addBtn = (label, isActive, fn) => {
+    const b = document.createElement("button");
+    b.className = "sub-btn" + (isActive ? " active" : "");
+    b.innerHTML = label;
+    b.onclick = fn;
+    bodyEl.appendChild(b);
+  };
+
+  if (activeIdx === 2) {
+    titleEl.textContent = "Nuclear Cluster Selector";
+    addBtn("All (²H+⁴He+¹²C)", state.nuclearMode === 0, () => { state.nuclearMode = 0; });
+    addBtn("²H Deuteron", state.nuclearMode === 1, () => { state.nuclearMode = 1; });
+    addBtn("⁴He Tetra", state.nuclearMode === 2, () => { state.nuclearMode = 2; });
+    addBtn("¹²C Hoyle 0₂⁺", state.nuclearMode === 3, () => { state.nuclearMode = 3; });
+  } else if (activeIdx === 3) {
+    titleEl.textContent = "Dirac–Coulomb Orbital";
+    addBtn("1s", state.orbitalMode === 0, () => { state.orbitalMode = 0; });
+    addBtn("2p (e^{iφ})", state.orbitalMode === 1, () => { state.orbitalMode = 1; });
+    addBtn("3d (e^{2iφ})", state.orbitalMode === 2, () => { state.orbitalMode = 2; });
+    addBtn("1s+2p+3d", state.orbitalMode === 3, () => { state.orbitalMode = 3; });
+  } else if (activeIdx === 5) {
+    titleEl.textContent = "Central Body Inspector";
+    addBtn("Planet + GP-B Drag", !state.compactCore, () => { state.compactCore = false; });
+    addBtn("EHT Planck Core (r_ph=2r_u)", state.compactCore, () => { state.compactCore = true; });
+  } else if (activeIdx === 9) {
+    titleEl.textContent = "Cosmic Sphere S² / S³";
+    addBtn("CMB S² Cutaway", state.cmbCutaway, () => { state.cmbCutaway = !state.cmbCutaway; });
+    addBtn("S³ Wave Pulse (v=c)", state.s3WavePlaying, () => { state.s3WavePlaying = !state.s3WavePlaying; });
+  } else {
+    titleEl.textContent = "Quick Physics Jumps";
+    addBtn("¹²C Hoyle", false, () => { state.nuclearMode = 3; jumpToRegime(2); });
+    addBtn("3d Orbital", false, () => { state.orbitalMode = 2; jumpToRegime(3); });
+    addBtn("Planck Core", false, () => { state.compactCore = true; jumpToRegime(5); });
+    addBtn("Cosmic S²", false, () => { jumpToRegime(9); });
+  }
+}
+
+/* --- FORMAT PHYSICAL SCALES & UPDATE HUD --- */
+function formatPhysicalScale(logM) {
+  const exp = Math.floor(logM);
+  const mant = Math.pow(10, logM - exp);
+  const supDigits = { "-":"⁻", "0":"⁰", "1":"¹", "2":"²", "3":"³", "4":"⁴", "5":"⁵", "6":"⁶", "7":"⁷", "8":"⁸", "9":"⁹" };
+  const expSup = String(exp).split("").map(c => supDigits[c] || c).join("");
+  const mStr = `${mant.toFixed(2)} × 10${expSup} m`;
+
+  const val = Math.pow(10, logM);
+  let dom = "";
+  if (logM < -30.0) dom = `${(val / CUFD.L_UV).toExponential(2)} ℓ_UV`;
+  else if (logM < -12.5) dom = `${(val * 1e15).toFixed(2)} fm`;
+  else if (logM < -8.5)  dom = `${(val * 1e10).toFixed(2)} Å (${(val / CUFD.A0_BOHR_M).toFixed(1)} a₀)`;
+  else if (logM < -5.5)  dom = `${(val * 1e9).toFixed(2)} nm`;
+  else if (logM < -2.0)  dom = `${(val * 1e3).toFixed(2)} mm`;
+  else if (logM < 3.0)   dom = `${val.toFixed(2)} m`;
+  else if (logM < 9.5)   dom = `${(val / 1e3).toExponential(2)} km`;
+  else if (logM < 15.5)  dom = `${(val / 1.4959787e11).toFixed(2)} AU`;
+  else if (logM < 19.2)  dom = `${(val / 9.4607e15).toFixed(1)} ly`;
+  else if (logM < 21.8)  dom = `${(val / 3.0856776e19).toFixed(2)} kpc`;
+  else if (logM < 24.8)  dom = `${(val / 3.0856776e22).toFixed(2)} Mpc`;
+  else                   dom = `${(val / 3.0856776e25).toFixed(2)} Gpc`;
+
+  const efolds = Math.max(0.0, (logM - CUFD.LOG_L_UV) * Math.LN10);
+  return { mStr, dom, efolds };
+}
+
+let lastHudRegime = -1;
+let lastHudEpochIdx = -1;
+
+function updateHUD(u) {
+  const activeIdx = getActiveRegimeIndex(u);
+  const { mStr, dom, efolds } = formatPhysicalScale(state.logScale);
+
+  document.getElementById("scaleMetersVal").textContent = mStr;
+  document.getElementById("scaleDomainVal").textContent = dom;
+  document.getElementById("efoldReadout").textContent = `N = ${efolds.toFixed(1)} / 140.3 e-folds`;
+  document.getElementById("logScaleMini").textContent = `log₁₀(L/m) = ${state.logScale.toFixed(2)}`;
+
+  if (Math.abs(parseFloat(scaleSliderEl.value) - state.logScale) > 0.02) {
+    scaleSliderEl.value = state.logScale.toFixed(2);
+  }
+  if (Math.abs(parseFloat(timeSliderEl.value) - state.cosmicTau) > 0.002) {
+    timeSliderEl.value = state.cosmicTau.toFixed(3);
+  }
+
+  if (activeIdx !== lastHudRegime) {
+    lastHudRegime = activeIdx;
+    const reg = REGIMES[activeIdx];
+    document.getElementById("regimeCardTitle").textContent = reg.title;
+    document.getElementById("regimeCardDesc").textContent = reg.desc;
+    document.getElementById("regimeEqBox").innerHTML = reg.eqHtml;
+
+    for (let i = 0; i < 10; i++) {
+      document.getElementById("regBtn_" + i).classList.toggle("current", i === activeIdx);
+    }
+    const sTicks = document.getElementById("scaleTicksRow").children;
+    for (let i = 0; i < sTicks.length; i++) {
+      sTicks[i].classList.toggle("active", i === activeIdx);
+    }
+  }
+
+  // Nearest cosmic epoch readout
+  let bestE = 0, bestDist = 999;
+  for (let i = 0; i < EPOCHS.length; i++) {
+    const d = Math.abs(state.cosmicTau - EPOCHS[i].tau);
+    if (d < bestDist) { bestDist = d; bestE = i; }
+  }
+  const ep = EPOCHS[bestE];
+  document.getElementById("cosmicTimeVal").textContent = `${ep.timeStr}`;
+  document.getElementById("voidStateVal").textContent = ep.voidStr;
+  document.getElementById("epochMiniName").textContent = `${ep.short} · ${ep.zStr}`;
+
+  if (bestE !== lastHudEpochIdx) {
+    lastHudEpochIdx = bestE;
+    document.getElementById("epochBannerBox").innerHTML = ep.banner;
+    const eTicks = document.getElementById("epochTicksRow").children;
+    for (let i = 0; i < eTicks.length; i++) {
+      eTicks[i].classList.toggle("active", i === bestE);
+    }
+  }
+
+  refreshSubControls(activeIdx);
+}
+
+/* ============================================================================
+ * 10. MAIN 60-FPS RENDER & PHYSICS ANIMATION LOOP
+ * ============================================================================ */
+let prevNow = performance.now();
+let firstFrameVerified = false;
+
+function handleKeyboardContinuous(dt) {
+  const k = state.keys;
+  // Explicit scale zoom keys (+ / = / - / _ / ArrowUp / ArrowDown)
+  let zoomDir = 0;
+  if (k["="] || k["+"] || k["arrowdown"] || k["pagedown"]) zoomDir += 1;
+  if (k["-"] || k["_"] || k["arrowup"]   || k["pageup"])   zoomDir -= 1;
+
+  if (!state.wasdFreeFly) {
+    if (k["s"]) zoomDir += 1;
+    if (k["w"]) zoomDir -= 1;
+    if (k["a"] || k["arrowleft"])  state.yaw -= 1.35 * dt;
+    if (k["d"] || k["arrowright"]) state.yaw += 1.35 * dt;
+    if (k["q"]) state.targetPan[1] += 1.5 * dt;
+    if (k["e"]) state.targetPan[1] -= 1.5 * dt;
+  } else {
+    // Full 3D WASD Free-Fly through current scale!
+    const right = [Math.cos(state.yaw), 0, -Math.sin(state.yaw)];
+    const fwd   = [-Math.cos(state.pitch)*Math.sin(state.yaw), -Math.sin(state.pitch), -Math.cos(state.pitch)*Math.cos(state.yaw)];
+    const speed = 2.2 * dt;
+    if (k["w"]) { state.targetPan = vec3Add(state.targetPan, vec3Scale(fwd, speed)); }
+    if (k["s"]) { state.targetPan = vec3Add(state.targetPan, vec3Scale(fwd, -speed)); }
+    if (k["d"]) { state.targetPan = vec3Add(state.targetPan, vec3Scale(right, speed)); }
+    if (k["a"]) { state.targetPan = vec3Add(state.targetPan, vec3Scale(right, -speed)); }
+    if (k["e"]) { state.targetPan[1] += speed; }
+    if (k["q"]) { state.targetPan[1] -= speed; }
+  }
+
+  if (zoomDir !== 0) {
+    stopTourOnManual();
+    const u = logScaleToRegimeU(state.targetLogScale);
+    const i0 = Math.max(0, Math.min(8, Math.floor(u)));
+    const span = REGIMES[i0 + 1].anchorLogM - REGIMES[i0].anchorLogM;
+    state.targetLogScale = Math.max(-35.0, Math.min(26.5, state.targetLogScale + zoomDir * Math.max(1.2, span * 0.42) * dt));
+  }
+}
+
+function resizeCanvasIfNeeded() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+  const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+  const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+}
+
+function tick(now) {
+  requestAnimationFrame(tick);
+  if (!gl || !skyProg) return;
+
+  const dt = Math.min(0.05, Math.max(0.001, (now - prevNow) * 0.001));
+  prevNow = now;
+  state.simTime += dt;
+
+  // FPS Counter
+  state.frameCount++;
+  state.fpsTimer += dt;
+  if (state.fpsTimer >= 0.5) {
+    state.fps = Math.round(state.frameCount / state.fpsTimer);
+    state.frameCount = 0;
+    state.fpsTimer = 0;
+    document.getElementById("perfBadge").textContent = `${state.fps} FPS · WebGL2`;
+  }
+
+  handleKeyboardContinuous(dt);
+
+  // Automated Cinematic Fly-Through Tour across all 62 orders of magnitude!
+  if (state.tourActive) {
+    state.tourClock += dt * 0.14;
+    // Smooth ping-pong across u in [0, 9.25]
+    const cyc = state.tourClock % 2.0;
+    const normU = (cyc <= 1.0 ? cyc : 2.0 - cyc) * 9.22;
+    if (normU >= 9.0) {
+      state.targetLogScale = REGIMES[9].anchorLogM + ((normU - 9.0) / 0.42) * (26.5 - REGIMES[9].anchorLogM);
+    } else {
+      const idx = Math.floor(normU);
+      const frac = normU - idx;
+      state.targetLogScale = REGIMES[idx].anchorLogM + frac * (REGIMES[idx + 1].anchorLogM - REGIMES[idx].anchorLogM);
+    }
+    state.yaw += dt * 0.28;
+    state.pitch = 0.30 + 0.18 * Math.sin(state.simTime * 0.35);
+  } else if (!state.dragging) {
+    // Gentle inertial damping + subtle ambient drift
+    state.yaw   += state.yawVel;
+    state.pitch  = Math.max(-1.52, Math.min(1.52, state.pitch + state.pitchVel));
+    state.yawVel   *= Math.pow(0.04, dt);
+    state.pitchVel *= Math.pow(0.04, dt);
+    state.yaw += dt * 0.035;
+  }
+
+  // Cosmic Time Playback
+  if (state.playingTime) {
+    state.targetCosmicTau += dt * 0.045 * state.timeSpeed;
+    if (state.targetCosmicTau >= 1.0) {
+      state.targetCosmicTau = 1.0;
+      state.playingTime = false;
+      updatePlayTimeBtn();
+    }
+  }
+
+  // Smooth exponential interpolation of camera & scrubbers
+  const lerpK = 1.0 - Math.exp(-8.5 * dt);
+  state.logScale  += (state.targetLogScale - state.logScale) * lerpK;
+  state.cosmicTau += (state.targetCosmicTau - state.cosmicTau) * lerpK;
+  state.camDist   += (state.targetCamDist - state.camDist) * lerpK;
+  state.pan[0]    += (state.targetPan[0] - state.pan[0]) * lerpK;
+  state.pan[1]    += (state.targetPan[1] - state.pan[1]) * lerpK;
+  state.pan[2]    += (state.targetPan[2] - state.pan[2]) * lerpK;
+
+  const u = logScaleToRegimeU(state.logScale);
+  updateHUD(u);
+
+  // Setup WebGL2 Viewport & Camera Matrices
+  resizeCanvasIfNeeded();
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.clearColor(0.012, 0.020, 0.045, 1.0);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+  const aspect = canvas.width / canvas.height;
+  const proj = mat4Perspective(50.0 * Math.PI / 180.0, aspect, 0.04, 120.0);
+  const camPos = [
+    state.pan[0] + state.camDist * Math.cos(state.pitch) * Math.sin(state.yaw),
+    state.pan[1] + state.camDist * Math.sin(state.pitch),
+    state.pan[2] + state.camDist * Math.cos(state.pitch) * Math.cos(state.yaw)
+  ];
+  const view = mat4LookAt(camPos, state.pan, [0, 1, 0]);
+  const vp = mat4Mul(proj, view);
+  const invVP = mat4Invert(vp);
+
+  // 1) Render 3D Skybox / Early-Universe Plasma / Deep Starfield
+  gl.disable(gl.DEPTH_TEST);
+  gl.depthMask(false);
+  gl.disable(gl.BLEND);
+  gl.useProgram(skyProg.prog);
+  gl.uniformMatrix4fv(skyProg.u.uInvVP, false, invVP);
+  gl.uniform3fv(skyProg.u.uCamPos, camPos);
+  gl.uniform1f(skyProg.u.uTime, state.simTime);
+  gl.uniform1f(skyProg.u.uCosmicTau, state.cosmicTau);
+  gl.uniform1f(skyProg.u.uRegimeU, u);
+  gl.bindVertexArray(skyVao);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  // 2) Render Nested 3D Physical Regimes (Inner Core -> Active Hero -> Emerging Outer Shell)
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LEQUAL);
+  gl.enable(gl.BLEND);
+
+  for (let k = 0; k < 10; k++) {
+    const vis = regimeVisibility(k, u);
+    if (vis.visible) {
+      renderRegime(k, vis, u, vp, camPos);
+    }
+  }
+
+  gl.depthMask(true);
+
+  render3DLabelsAndMiniPlot(u, vp);
+
+  if (!firstFrameVerified) {
+    if (window.location.search.indexOf("selftest=1") !== -1) {
+      try {
+        for (let testK = 0; testK < 10; testK++) {
+          renderRegime(testK, { visible: true, scale: 1.0, alpha: 1.0 }, testK, vp, camPos);
+        }
+        state.compactCore = true;
+        renderRegime(5, { visible: true, scale: 1.0, alpha: 1.0 }, 5, vp, camPos);
+        state.compactCore = false;
+        state.s3WavePlaying = true;
+        renderRegime(9, { visible: true, scale: 1.0, alpha: 1.0 }, 9, vp, camPos);
+        state.s3WavePlaying = false;
+        for (const testTau of [0.0, 0.16, 0.32, 0.48, 0.65, 0.82, 1.0]) {
+          state.cosmicTau = testTau;
+          updateHUD(u);
+          renderRegime(1, { visible: true, scale: 1.0, alpha: 1.0 }, 1, vp, camPos);
+          renderRegime(2, { visible: true, scale: 1.0, alpha: 1.0 }, 2, vp, camPos);
+          renderRegime(3, { visible: true, scale: 1.0, alpha: 1.0 }, 3, vp, camPos);
+        }
+        state.cosmicTau = 0.82;
+        updateHUD(u);
+        render3DLabelsAndMiniPlot(u, vp);
+        const err = gl.getError();
+        document.body.dataset.webglStatus = (err === gl.NO_ERROR) ? "SELFTEST_ALL_10_OK" : ("GL_ERR_" + err);
+      } catch (e) {
+        reportFatalError("Self-test exception: " + e.message);
+      }
+    } else {
+      const err = gl.getError();
+      document.body.dataset.webglStatus = (err === gl.NO_ERROR) ? "OK" : ("GL_ERR_" + err);
+    }
+    firstFrameVerified = true;
+  }
+}
+
+/* ============================================================================
+ * 11. 3D WORLD-SPACE PROJECTED ANNOTATIONS & LIVE MINI PHYSICS PLOT
+ * ============================================================================ */
+const labelCanvas = document.getElementById("labelCanvas");
+const lctx = labelCanvas.getContext("2d");
+const miniCanvas = document.getElementById("miniPlotCanvas");
+const mctx = miniCanvas.getContext("2d");
+
+function toggleLabels() {
+  state.labelsOn = !state.labelsOn;
+  document.getElementById("btnLabels").classList.toggle("active", state.labelsOn);
+  if (!state.labelsOn) {
+    lctx.clearRect(0, 0, labelCanvas.width, labelCanvas.height);
+  }
+}
+
+function projectWorldToScreen(pt, vp, w, h) {
+  const x = pt[0], y = pt[1], z = pt[2];
+  const cx = vp[0]*x + vp[4]*y + vp[8]*z  + vp[12];
+  const cy = vp[1]*x + vp[5]*y + vp[9]*z  + vp[13];
+  const cz = vp[2]*x + vp[6]*y + vp[10]*z + vp[14];
+  const cw = vp[3]*x + vp[7]*y + vp[11]*z + vp[15];
+  if (cw <= 0.08) return null;
+  const ndcX = cx / cw;
+  const ndcY = cy / cw;
+  const ndcZ = cz / cw;
+  if (ndcZ < -1.0 || ndcZ > 1.0 || Math.abs(ndcX) > 1.08 || Math.abs(ndcY) > 1.08) return null;
+  return {
+    sx: (ndcX * 0.5 + 0.5) * w,
+    sy: (0.5 - ndcY * 0.5) * h
+  };
+}
+
+function drawCalloutPill(sx, sy, dx, dy, text, accent) {
+  const tx = sx + dx, ty = sy + dy;
+  lctx.save();
+  lctx.strokeStyle = accent;
+  lctx.lineWidth = 1.25;
+  lctx.beginPath();
+  lctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
+  lctx.fillStyle = accent;
+  lctx.fill();
+  lctx.beginPath();
+  lctx.moveTo(sx, sy);
+  lctx.lineTo(tx, ty);
+  lctx.stroke();
+
+  lctx.font = "600 11px 'Segoe UI', sans-serif";
+  const padX = 7;
+  const tw = lctx.measureText(text).width + padX * 2;
+  const th = 20;
+  const bx = dx >= 0 ? tx : tx - tw;
+  const by = ty - th * 0.5;
+
+  lctx.fillStyle = "rgba(6, 12, 26, 0.82)";
+  lctx.strokeStyle = accent;
+  lctx.lineWidth = 1.0;
+  lctx.beginPath();
+  if (lctx.roundRect) lctx.roundRect(bx, by, tw, th, 5);
+  else lctx.rect(bx, by, tw, th);
+  lctx.fill();
+  lctx.stroke();
+
+  lctx.fillStyle = "#f1f5f9";
+  lctx.textBaseline = "middle";
+  lctx.fillText(text, bx + padX, ty + 0.5);
+  lctx.restore();
+}
+
+function render3DLabelsAndMiniPlot(u, vp) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+  const cssW = window.innerWidth, cssH = window.innerHeight;
+  if (labelCanvas.width !== Math.floor(cssW * dpr) || labelCanvas.height !== Math.floor(cssH * dpr)) {
+    labelCanvas.width = Math.floor(cssW * dpr);
+    labelCanvas.height = Math.floor(cssH * dpr);
+  }
+  lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  lctx.clearRect(0, 0, cssW, cssH);
+
+  const activeIdx = getActiveRegimeIndex(u);
+  const vis = regimeVisibility(activeIdx, u);
+  const S = vis.scale;
+  const t = state.simTime;
+  const tau = state.cosmicTau;
+  const bounceFactor = 0.34 + 0.66 * Math.min(1.0, tau / 0.08);
+
+  if (state.labelsOn && !state.hudHidden && vis.alpha > 0.35) {
+    const items = [];
+    if (activeIdx === 0) {
+      items.push({ p: [0, 0, 0], d: [26, -28], txt: "UV Bounce Core: r = ℓ_UV = 1.616×10⁻³⁵ m (G_bare = 0)", col: "#38bdf8" });
+      items.push({ p: [0.85*S, 0.55*S, 0], d: [22, -16], txt: "Cl(4,3) ⊕ End(ℂ³_C) · C_UV = 128 + 9 = 137", col: "#fbbf24" });
+      items.push({ p: [-0.9*S, -0.5*S, 0.3*S], d: [-20, 20], txt: "Repulsive Floor [1 − (ℓ_UV/r)²] = 0", col: "#34d399" });
+    } else if (activeIdx === 1) {
+      const es = S * bounceFactor;
+      const conf = tau >= 0.20;
+      items.push({ p: [0, 0, 0], d: [26, -30], txt: conf ? "Steiner Y-Junction · √σ_unc = 441.5 MeV" : "Deconfined QGP (T > 156.5 MeV)", col: "#fbbf24" });
+      items.push({ p: [0.62*Math.cos(t*1.65)*es, 0.16*Math.sin(t*2.7)*es, 0.62*Math.sin(t*1.65)*es], d: [20, -18], txt: "Valence Quark (S¹ Color Ring δ_B = 2/9)", col: "#fb7185" });
+      items.push({ p: [1.02*Math.cos(-t*1.15)*es, 0.18*es, 1.02*Math.sin(-t*1.15)*es], d: [18, 18], txt: "Meson q q̄ + π⁺/π⁰/π⁻ Exchange", col: "#38bdf8" });
+    } else if (activeIdx === 2) {
+      const es = S * bounceFactor;
+      if (state.nuclearMode === 0) {
+        items.push({ p: [-1.12*es, 0.22*es, 0], d: [-16, -24], txt: "²H Deuteron (B_d = 2.226 MeV)", col: "#38bdf8" });
+        items.push({ p: [0, 0.45*es, 0], d: [22, -26], txt: "¹²C Deformed 3α + Breathing Hoyle 0₂⁺ (7.65 MeV)", col: "#fbbf24" });
+        items.push({ p: [1.12*es, 0.22*es, 0], d: [16, -24], txt: "⁴He Alpha Tetrahedron (28.3 MeV)", col: "#34d399" });
+      } else {
+        const lbls = ["", "²H Deuteron · Salpeter + Chiral 1π+2π", "⁴He Tetrahedron · Yukawa (σ,ω,π,ρ) Cloud", "¹²C Breathing 3α Hoyle 0₂⁺ Resonance"];
+        items.push({ p: [0, 0.35*es, 0], d: [24, -26], txt: lbls[state.nuclearMode], col: "#fbbf24" });
+      }
+    } else if (activeIdx === 3) {
+      const es = S * bounceFactor;
+      const mNames = ["1s Ground", "2p Toroidal Current e^{iφ}", "3d Quadrupole + e^{2iφ}", "1s + 2p + 3d Superposition"];
+      items.push({ p: [0, 0, 0], d: [26, -32], txt: "Nucleus · α_EM⁻¹ = 137.035999", col: "#fbbf24" });
+      items.push({ p: [0.65*es, 0.35*es, 0], d: [20, -16], txt: `Dirac–Coulomb ${mNames[state.orbitalMode]} (a₀ = 5.29×10⁻¹¹ m)`, col: "#38bdf8" });
+      items.push({ p: [-0.75*es, -0.45*es, 0.2*es], d: [-18, 18], txt: "Virtual e⁺e⁻ QED Vacuum Pairs", col: "#f472b6" });
+    } else if (activeIdx === 4) {
+      const es = S * bounceFactor;
+      const sep = 0.52 + 0.14 * Math.sin(t * 0.7);
+      items.push({ p: [-sep*es, 0.18*es, 0], d: [-18, -24], txt: "Mass A: r_unc = (M/M_UV) ℓ_UV", col: "#38bdf8" });
+      items.push({ p: [0, 0, 0], d: [20, -28], txt: "Constructive 2∇ψ_A·∇ψ_B Bridge (G = 0)", col: "#fbbf24" });
+      items.push({ p: [0.7*es, -0.22*es, 0.6*es], d: [18, 20], txt: "Refracted Wavefronts: n_opt = exp(2ψ_unc)", col: "#34d399" });
+    } else if (activeIdx === 5) {
+      const es = S * bounceFactor;
+      if (!state.compactCore) {
+        items.push({ p: [0, 0.36*es, 0], d: [24, -24], txt: "Optical Metric ds² = −e^{−2ψ}c²dt² + e^{+2ψ}dx²", col: "#38bdf8" });
+        items.push({ p: [0.8*es, 0.2*es, 0], d: [20, 16], txt: "Poloidal GP-B Frame-Dragging Σ_{0i}^T", col: "#c084fc" });
+        items.push({ p: [-0.85*es, -0.52*es, 0.4*es], d: [-18, 20], txt: "Curved 3D Σ_μν Spatial Funnel", col: "#34d399" });
+      } else {
+        items.push({ p: [0, 0, 0], d: [26, -32], txt: "Horizonless UV Core (R_core ≥ ℓ_UV, e^{−2ψ} > 0)", col: "#c084fc" });
+        items.push({ p: [0.46*es, 0.15*es, 0], d: [22, -14], txt: "EHT Photon Sphere r_ph = 2 r_unc", col: "#fbbf24" });
+        items.push({ p: [-0.9*es, -0.2*es, 0.4*es], d: [-18, 22], txt: "Critical Shadow b_crit = 2 e r_unc", col: "#fb923c" });
+      }
+    } else if (activeIdx === 6) {
+      const es = S * bounceFactor;
+      const satAng = t * PLANETS[5].speed * 0.45 + 5 * 1.15;
+      items.push({ p: [0, 0.20*es, 0], d: [22, -26], txt: "Sun: r_☉,unc = 1476.625 m", col: "#fbbf24" });
+      items.push({ p: [0.33*es, 0.04*es, 0], d: [-20, -22], txt: "Mercury 42.98''/cy Rosette", col: "#fde68a" });
+      items.push({ p: [1.32*Math.cos(satAng)*es, 0.05*es, 1.32*Math.sin(satAng)*es], d: [20, -18], txt: "Saturn 9.58 AU: ν_BE − 1 ~ O(10⁻⁵³) → 0.0 MOND Drift", col: "#34d399" });
+      items.push({ p: [0.95*es, 0.03*es, 0.16*es], d: [18, 22], txt: "Cassini Grazing Light Rays (γ_PPN = 1)", col: "#38bdf8" });
+    } else if (activeIdx === 7) {
+      const es = S * bounceFactor;
+      items.push({ p: [0, 0.12*es, 0], d: [22, -26], txt: "Barred Spiral Bulge + HII Star-Forming Arms", col: "#fbbf24" });
+      items.push({ p: [0.95*es, 0.15*es, 0.25*es], d: [20, -18], txt: state.cufdOverlapOn ? "ν_BE(y) Halo → Flat v_f⁴ = c² r_unc a₀ (Zero DM)" : "CUFD OFF: Falling Keplerian v ∝ r^{−1/2}", col: "#38bdf8" });
+      items.push({ p: [-0.58*es, 0, -0.22*es], d: [-18, 22], txt: "Orion Spur (~8 kpc Solar Neighborhood)", col: "#34d399" });
+    } else if (activeIdx === 8) {
+      const es = S * bounceFactor;
+      items.push({ p: [-0.62*es, 0, 0.22*es], d: [-16, -24], txt: "Milky Way", col: "#38bdf8" });
+      items.push({ p: [-0.28*es, 0.1*es, -0.02*es], d: [-14, 22], txt: "Andromeda (M31) Radial Infall", col: "#818cf8" });
+      items.push({ p: [0.46*es, 0.16*es, -0.20*es], d: [20, -22], txt: "X-COP Cluster Hot ICM + Bi-Helmholtz (L_IR = 1.41 Mpc)", col: "#f472b6" });
+    } else if (activeIdx === 9) {
+      const cs = (0.28 + 0.72 * Math.pow(Math.max(0.02, tau), 0.38)) * S;
+      items.push({ p: [0, 1.24*cs, 0], d: [20, -20], txt: "S² CMB Boundary (z_* = 1089.9 · R_H ≈ 4.45 Gpc)", col: "#fbbf24" });
+      items.push({ p: [0.15*cs, 0.08*cs, 0.12*cs], d: [22, -16], txt: "3D Cosmic Cords: W_{S¹} = 2π (Ω_m,eff = 8π/81 = 0.3103)", col: "#38bdf8" });
+      items.push({ p: [-0.55*cs, -0.35*cs, 0.40*cs], d: [-18, 20], txt: "Percolating Voids: f_void,0 = 77.69% (Λ = 0, G = 0)", col: "#34d399" });
+    }
+
+    for (const it of items) {
+      const scr = projectWorldToScreen(it.p, vp, cssW, cssH);
+      if (scr && scr.sx > 240 && scr.sx < cssW - 310 && scr.sy > 65 && scr.sy < cssH - 140) {
+        drawCalloutPill(scr.sx, scr.sy, it.d[0], it.d[1], it.txt, it.col);
+      }
+    }
+  }
+
+  // Render Live Quantitative CUFD Profile Curve in Right Dock (#miniPlotCanvas)
+  const mw = miniCanvas.width, mh = miniCanvas.height;
+  mctx.clearRect(0, 0, mw, mh);
+  mctx.strokeStyle = "rgba(148,163,184,0.22)";
+  mctx.lineWidth = 1;
+  mctx.beginPath();
+  mctx.moveTo(24, mh - 14); mctx.lineTo(mw - 8, mh - 14);
+  mctx.moveTo(24, 8);       mctx.lineTo(24, mh - 14);
+  mctx.stroke();
+
+  const plotTitleEl = document.getElementById("miniPlotTitle");
+  const drawCurve = (fn, color, dashed = false) => {
+    mctx.save();
+    mctx.strokeStyle = color;
+    mctx.lineWidth = 1.8;
+    if (dashed) mctx.setLineDash([4, 3]);
+    mctx.beginPath();
+    const N = 64;
+    for (let i = 0; i <= N; i++) {
+      const xNorm = i / N;
+      const yNorm = Math.max(0.0, Math.min(1.0, fn(xNorm)));
+      const px = 25 + xNorm * (mw - 34);
+      const py = (mh - 15) - yNorm * (mh - 26);
+      if (i === 0) mctx.moveTo(px, py); else mctx.lineTo(px, py);
+    }
+    mctx.stroke();
+    mctx.restore();
+  };
+
+  if (activeIdx === 0) {
+    plotTitleEl.textContent = "UV FORCE FACTOR [1 − (ℓ_UV / r)²] (ZERO SINGULARITY)";
+    drawCurve(x => 0.35, "rgba(148,163,184,0.45)", true);
+    drawCurve(x => { const r = 0.65 + x * 2.8; return 0.35 + 0.55 * (1.0 - 1.0/(r*r)); }, "#38bdf8");
+  } else if (activeIdx === 1) {
+    plotTitleEl.textContent = "CORNELL + SU(3)_C FLUX-TUBE POTENTIAL V(r) = −4α_s/3r + σr";
+    drawCurve(x => { const r = 0.15 + x * 1.8; return (0.28 + 0.45 * r - 0.06 / r); }, "#fb7185");
+  } else if (activeIdx === 2) {
+    plotTitleEl.textContent = "¹²C 0₁⁺ GROUND vs. BREATHING 3α HOYLE 0₂⁺ (7.65 MeV)";
+    drawCurve(x => 0.55 * Math.exp(-Math.pow((x - 0.28)/0.10, 2)) + 0.85 * Math.exp(-Math.pow((x - 0.68)/0.14, 2)), "#fbbf24");
+  } else if (activeIdx === 3) {
+    plotTitleEl.textContent = "RADIAL PROBABILITY r²|R_nl(r)|² (1s cyan · 2p gold · 3d rose)";
+    drawCurve(x => { const r = x * 10; return 1.35 * r*r * Math.exp(-2*r); }, "#38bdf8");
+    drawCurve(x => { const r = x * 12; return 0.10 * Math.pow(r,4) * Math.exp(-r); }, "#fbbf24");
+    drawCurve(x => { const r = x * 16; return 0.0024 * Math.pow(r,6) * Math.exp(-0.67*r); }, "#fb7185");
+  } else if (activeIdx === 4) {
+    plotTitleEl.textContent = "OPTICAL REFRACTIVE INDEX n_opt(x) = exp(2 ψ_unc) BRIDGE";
+    drawCurve(x => {
+      const d1 = Math.abs(x - 0.32) + 0.09, d2 = Math.abs(x - 0.68) + 0.09;
+      return 0.08 / d1 + 0.08 / d2;
+    }, "#34d399");
+  } else if (activeIdx === 5) {
+    plotTitleEl.textContent = state.compactCore ? "HORIZONLESS LAPSE e^{−2ψ(r)} > 0 (CYAN) vs. GR HORIZON (DASH)" : "GRAVITATIONAL CLOCK RATE dτ/dt = exp(−r_unc / r)";
+    drawCurve(x => Math.max(0, 1.0 - 0.32 / (0.12 + x)), "#fb7185", true);
+    drawCurve(x => Math.exp(-0.32 / (0.12 + x)), "#38bdf8");
+  } else if (activeIdx === 6) {
+    plotTitleEl.textContent = "SOLAR SYSTEM SCREENING: log₁₀(ν_BE − 1) → 0 AT SATURN";
+    drawCurve(x => Math.exp(-5.5 * (1.0 - x)), "#34d399");
+  } else if (activeIdx === 7) {
+    plotTitleEl.textContent = "ROTATION CURVE v(R): CUFD ν_BE FLAT (CYAN) vs. BARYONS (DASH)";
+    drawCurve(x => { const r = 0.08 + x * 2.5; return 0.72 * (r / (0.22 + r)) * Math.pow(0.35 + r, -0.45) * 1.35; }, "#fbbf24", true);
+    if (state.cufdOverlapOn) {
+      drawCurve(x => { const r = 0.08 + x * 2.5; return 0.82 * (1.0 - Math.exp(-r * 3.8)); }, "#38bdf8");
+    }
+  } else if (activeIdx === 8) {
+    plotTitleEl.textContent = "X-COP CLUSTER HYDROSTATIC PROFILE: 6-FIELD BI-HELMHOLTZ";
+    drawCurve(x => 0.25 * Math.exp(-2.2 * x), "#94a3b8", true);
+    drawCurve(x => state.cufdOverlapOn ? 0.86 * Math.exp(-0.75 * x) : 0.25 * Math.exp(-2.2 * x), "#c084fc");
+  } else {
+    plotTitleEl.textContent = "CMB ACOUSTIC PEAKS D_ℓ (W_{S¹}=2π · R_31 = 0.4401 AT z*=1089.9)";
+    drawCurve(x => {
+      const p1 = 0.92 * Math.exp(-Math.pow((x - 0.18)/0.08, 2));
+      const p2 = 0.44 * Math.exp(-Math.pow((x - 0.42)/0.07, 2));
+      const p3 = (state.cufdOverlapOn ? 0.41 : 0.19) * Math.exp(-Math.pow((x - 0.64)/0.07, 2));
+      const tail = 0.16 * Math.exp(-Math.pow((x - 0.84)/0.10, 2));
+      return p1 + p2 + p3 + tail;
+    }, "#38bdf8");
+  }
+}
+
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

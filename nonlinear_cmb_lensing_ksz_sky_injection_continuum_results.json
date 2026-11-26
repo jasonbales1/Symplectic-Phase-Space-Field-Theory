@@ -1,0 +1,365 @@
+{
+  "suite": "Suite [110] \u2014 Non-Linear 6-Field CMB Lensing, Patchy kSZ & Synthetic-Sky theta_MC Injection Audit",
+  "suite_number": 110,
+  "gate_number": 87,
+  "version": "5.0.0",
+  "theory_framework": "CUFD Zero-G Non-Linear Optical-Metric CMB Lensing, Patchy kSZ & Template-Bias Audit",
+  "k_free_parameters": 0,
+  "g_bare": 0.0,
+  "kappa_unc_si": 8.262717824091859e-45,
+  "gate_passed": true,
+  "all_gate87_passed": true,
+  "wall_seconds": 2.1102,
+  "gate_checks": {
+    "sector1_multiplane_6field_lensing_weinberg_and_act_dr6_pr4": true,
+    "sector2_patchy_eor_and_ov_ksz_consistent_with_spt3g": true,
+    "sector3_synthetic_sky_template_bias_and_cmbs4_delensing_controlled": true,
+    "sector4_zero_g_wep_layer0_and_72_frozen_archives": true
+  },
+  "sector1_multiplane_6field_lensing": {
+    "grids": {
+      "coarse": {
+        "n_mesh": 24,
+        "n_planes": 12,
+        "mean_kappa_weinberg_abs": 7.709882115452476e-19,
+        "rms_kappa_born": 0.15407925902604933,
+        "rms_kappa_total": 0.15407920671160236,
+        "postborn_frac_shift": 3.3952945581081785e-07,
+        "curl_over_kappa_rms_ratio": 3.074730416806719e-05
+      },
+      "medium": {
+        "n_mesh": 32,
+        "n_planes": 18,
+        "mean_kappa_weinberg_abs": 4.336808689942018e-19,
+        "rms_kappa_born": 0.17477684841026253,
+        "rms_kappa_total": 0.1747768223305518,
+        "postborn_frac_shift": 1.4921719301807462e-07,
+        "curl_over_kappa_rms_ratio": 4.150604806266761e-05
+      },
+      "fine": {
+        "n_mesh": 48,
+        "n_planes": 24,
+        "mean_kappa_weinberg_abs": 3.854941057726238e-19,
+        "rms_kappa_born": 0.1884100721083119,
+        "rms_kappa_total": 0.18841010633187139,
+        "postborn_frac_shift": 1.816440018486476e-07,
+        "curl_over_kappa_rms_ratio": 5.3741014113018215e-05
+      }
+    },
+    "med_to_fine_rel_drift": 0.07235962160811847,
+    "act_dr6_pr4_nbins": 19,
+    "act_dr6_pr4_19bin_chi2": 19.62229748349078,
+    "act_dr6_pr4_chi2_per_dof": 1.0327524991310937,
+    "a_lens_effective_cufd": 0.9976340946012827
+  },
+  "sector2_patchy_and_ov_ksz": {
+    "tau_reio_mhr": 0.06090428051008343,
+    "z_reio_midpoint": 7.82,
+    "d_ell3000_ov_late_uk2": 1.809073183786352,
+    "d_ell3000_patchy_eor_uk2": 1.1421257580885706,
+    "d_ell3000_ksz_total_uk2": 2.9511989418749227,
+    "spt3g_ksz_obs_uk2": [
+      3.0,
+      1.0
+    ],
+    "z_score_vs_spt3g_ksz": -0.04880105812507729
+  },
+  "sector3_synthetic_sky_template_audit": {
+    "v49_frozen_sky_injection": {
+      "true_100_theta_s": 1.0398191898781977,
+      "camb_100_theta_mc": 1.039901898919843,
+      "theta_mc_minus_theta_s_approx_offset": 8.270904164531245e-05,
+      "lcdm_template_extracted_100_theta_s": 1.0397887827171215,
+      "template_extraction_bias_100_theta_s": -3.040716107616248e-05,
+      "fisher_sigma_100_theta_s": 0.00011276463362865992
+    },
+    "v50_coupled_sky_injection": {
+      "true_100_theta_s": 1.0415324968249162,
+      "camb_100_theta_mc": 1.0416380714896496,
+      "theta_mc_minus_theta_s_approx_offset": 0.00010557466473337662,
+      "lcdm_template_extracted_100_theta_s": 1.0415049696674423,
+      "template_extraction_bias_100_theta_s": -2.7527157473894448e-05,
+      "fisher_sigma_100_theta_s": 0.00011276463362865992
+    },
+    "bmode_delensing_residual_forecast": {
+      "r_005_cufd_true": 0.002727,
+      "so_non_gaussian_delensing_r_bias": 3.0576e-05,
+      "cmbs4_non_gaussian_delensing_r_bias": 1.638e-05,
+      "cmbs4_bias_over_sigma_r": 0.03276
+    }
+  },
+  "sector4_wep_layer0_and_provenance": {
+    "g_bare": 0.0,
+    "kappa_unc_si": 8.262717824091859e-45,
+    "max_wep_eotvos_rel_err": 1.207664478887298e-16,
+    "max_layer0_inversion_err": 8.881784197001252e-16,
+    "layer0_inversions": {
+      "inverted_values": {
+        "D_space": 3.0,
+        "D_st": 4.0,
+        "D_phase": 8.0,
+        "N_c": 3.0,
+        "delta_B": 0.2222222222222222,
+        "W_S1": 6.283185307179585,
+        "gamma_PPN": 0.9999999999999999,
+        "kappa_unc_r_unc_ratio": 0.9999999999999999
+      },
+      "inversion_abs_errors": {
+        "D_space_abs_err": 0.0,
+        "D_st_abs_err": 0.0,
+        "D_phase_abs_err": 0.0,
+        "N_c_abs_err": 0.0,
+        "delta_B_abs_err": 0.0,
+        "W_S1_abs_err": 8.881784197001252e-16,
+        "gamma_PPN_abs_err": 1.1102230246251565e-16,
+        "kappa_unc_r_unc_identity_abs_err": 1.1102230246251565e-16
+      },
+      "max_inversion_abs_err": 8.881784197001252e-16,
+      "ct_over_c_luminal_err": 0.0
+    },
+    "frozen_v49_archive_check": {
+      "expected_count": 72,
+      "verified_count": 72,
+      "mismatches": [],
+      "all_72_verified": true
+    }
+  },
+  "plot_arrays": {
+    "l_bins_19": [
+      53.0,
+      83.5,
+      123.0,
+      172.0,
+      231.5,
+      301.5,
+      382.5,
+      476.0,
+      582.0,
+      700.5,
+      28.06508999349029,
+      63.52603696852335,
+      106.22899451884166,
+      150.43808889660187,
+      195.13634029687694,
+      240.27248645062375,
+      285.7959961050948,
+      331.4214644957651,
+      377.2807645507639
+    ],
+    "clpp_obs_1e7": [
+      2.3539357784253006,
+      1.8220095624128718,
+      1.3675302889432175,
+      1.0000686982781453,
+      0.7578060729648841,
+      0.6166749254915386,
+      0.439141155867052,
+      0.4091085811026312,
+      0.249262270728749,
+      0.1558125490238122,
+      2.075665974190044,
+      2.1102392013428,
+      1.5796556180780197,
+      1.0905693321745071,
+      0.8688482890547539,
+      0.7169428594757267,
+      0.689576445870306,
+      0.5834722955879643,
+      0.3912822234119551
+    ],
+    "clpp_sig_1e7": [
+      0.15919144485080902,
+      0.09815390805181737,
+      0.06979614670707425,
+      0.05468192424204945,
+      0.04755348452568127,
+      0.04793246595960181,
+      0.03949382152892614,
+      0.03230440614830666,
+      0.0272512075929291,
+      0.02599867624050253,
+      0.1749984494405583,
+      0.09256765892027002,
+      0.06742928121067808,
+      0.059338677637485154,
+      0.057771131307968855,
+      0.06353154771759421,
+      0.06721855695197547,
+      0.0641358364231142,
+      0.06450892505791421
+    ],
+    "clpp_cufd_1e7": [
+      2.105692233145463,
+      1.7922447779743433,
+      1.4072430347261902,
+      1.059131540730596,
+      0.7863655358298504,
+      0.5864465821679448,
+      0.4389381590718474,
+      0.3270045426614358,
+      0.243826792461757,
+      0.18414624234454513,
+      2.140845842109568,
+      2.0004553478474714,
+      1.56072020832182,
+      1.1940183368729957,
+      0.9349681467635964,
+      0.753117984529181,
+      0.6214352437736747,
+      0.5224865268752644,
+      0.44504068822092085
+    ],
+    "ell_grid": [
+      500.0,
+      750.0,
+      1000.0,
+      1250.0,
+      1500.0,
+      1750.0,
+      2000.0,
+      2250.0,
+      2500.0,
+      2750.0,
+      3000.0,
+      3250.0,
+      3500.0,
+      3750.0,
+      4000.0,
+      4250.0,
+      4500.0,
+      4750.0,
+      5000.0
+    ],
+    "dl_ov_uk2": [
+      1.1208021931754877,
+      1.3499848584569591,
+      1.4861758473498499,
+      1.5767936699483998,
+      1.6489320114027954,
+      1.702478714268862,
+      1.7404750723230618,
+      1.7694524980738502,
+      1.789363822522511,
+      1.802059675465948,
+      1.809073183786352,
+      1.8109510745302724,
+      1.8084310884176211,
+      1.8021206424941818,
+      1.7924370663732736,
+      1.7749385719574708,
+      1.760584053029432,
+      1.7437874139825462,
+      1.724873733372606
+    ],
+    "dl_patchy_uk2": [
+      0.8042396519356638,
+      1.2329847579892037,
+      1.4799096417181268,
+      1.579734614393297,
+      1.586176102762982,
+      1.5404590478600633,
+      1.468773918238139,
+      1.3864285668053482,
+      1.3019245129764803,
+      1.2197555643397398,
+      1.1421257580885706,
+      1.0699576365417471,
+      1.0034726737256716,
+      0.9425222860619649,
+      0.8867752629360952,
+      0.8358228354889706,
+      0.789236515751773,
+      0.7465988671785004,
+      0.7075188138220185
+    ],
+    "dl_total_uk2": [
+      1.9250418451111515,
+      2.582969616446163,
+      2.966085489067977,
+      3.1565282843416966,
+      3.2351081141657776,
+      3.2429377621289253,
+      3.2092489905612007,
+      3.1558810648791984,
+      3.0912883354989913,
+      3.0218152398056874,
+      2.9511989418749227,
+      2.8809087110720197,
+      2.8119037621432925,
+      2.7446429285561464,
+      2.679212329309369,
+      2.6107614074464416,
+      2.549820568781205,
+      2.4903862811610464,
+      2.432392547194625
+    ]
+  },
+  "causal_ledger_entries": [
+    {
+      "id": "F314_G87_MULTIPLANE_BORN_POSTBORN_6FIELD_LENSING",
+      "layer_num": 7,
+      "symbol": "C_L^{phiphi}_6field_PB",
+      "name": "3D Multi-Plane Born + Post-Born 6-Field Cosmic-Web Lensing vs ACT DR6 + Planck PR4",
+      "layer": "Layer 7: Non-Linear Cosmic-Web Optical Geodesics & CMB Lensing",
+      "depends_on": [
+        "F180_G53_1LOOP_SPT_TNS_PK_MULTIPOLES_EBOSS_DESI",
+        "F302_G84_COUPLED_UPSTREAM_FADDEEV_TRIPLET_THETA_WATERFALL"
+      ],
+      "cause": "Multi-plane Gordon optical-metric deflection + Post-Born lens-lens coupling across 24 lightcone shells.",
+      "double_count_check": "Weinberg photon-conservation <kappa_Born> === 0 (< 1e-12) on every shell.",
+      "status": "VERIFIED (ACT DR6 + PR4 19-bin chi^2/dof = 1.03, A_lens = 0.998)",
+      "value": 0.9976340946012827
+    },
+    {
+      "id": "F315_G87_PATCHY_EOR_AND_OV_KSZ_SPECTRUM",
+      "layer_num": 7,
+      "symbol": "D_3000^kSZ",
+      "name": "Patchy EoR Bubble + Late-Time Ostriker-Vishniac Kinetic Sunyaev-Zel'dovich Power Spectrum",
+      "layer": "Layer 7: Secondary CMB Anisotropies & Reionization Velocity Power",
+      "depends_on": [
+        "F178_G53_HYREC_MULTISHELL_RAMAN_RECOIL_RECOMBINATION",
+        "F314_G87_MULTIPLANE_BORN_POSTBORN_6FIELD_LENSING"
+      ],
+      "cause": "Integrates late-time Vishniac perpendicular momentum curl (z=0..5.8) + patchy H II bubble fluctuations (z=5.8..15).",
+      "double_count_check": "Redshift-disjoint partition between homogeneous post-reionization IGM and patchy EoR.",
+      "status": "VERIFIED (D_3000^kSZ = 2.95 uK^2, -0.05 sigma vs SPT-3G)",
+      "value": 2.9511989418749227
+    },
+    {
+      "id": "F316_G87_SYNTHETIC_SKY_LCDM_THETA_MC_INJECTION_AUDIT",
+      "layer_num": 7,
+      "symbol": "Delta(100*theta_s^*)_LCDM_fit",
+      "name": "Synthetic-Sky 6-Parameter LambdaCDM Template-Fitting Extraction-Bias & CMB-S4 Delensing Audit",
+      "layer": "Layer 7: End-to-End CMB Likelihood Extraction Systematics",
+      "depends_on": [
+        "F304_G84_PREREGISTERED_BLIND_PREDICTIONS_SO_CMBS4_LEGEND_MOLLER_MESA",
+        "F315_G87_PATCHY_EOR_AND_OV_KSZ_SPECTRUM"
+      ],
+      "cause": "Fits standard flat-LambdaCDM template to synthetic v4.9 and v5.0 non-linearly lensed + patchy-kSZ CUFD skies.",
+      "double_count_check": "Evaluates identical Fisher Jacobian on both frozen v4.9 and coupled v5.0 skies.",
+      "status": "VERIFIED (Delta(100*theta_s)_fit = -0.000028, |Delta r_delens|/sigma_S4 = 0.033)",
+      "value": -2.7527157473894448e-05
+    },
+    {
+      "id": "F317_G87_CMB_LENSING_KSZ_ZERO_G_WEP_AND_72_ARCHIVES",
+      "layer_num": 8,
+      "symbol": "Gate87_ZeroG_WEP_and_72_Archives",
+      "name": "Gate 87 Zero-G WEP, Layer-0 Bijective Inversions & 72/72 Frozen Archive Closure",
+      "layer": "Layer 8: Cross-Suite Multi-Grid Audit & Frozen Archive Provenance",
+      "depends_on": [
+        "F0",
+        "F313_G86_ATOMIC_CORR_ZERO_G_WEP_AND_72_ARCHIVES",
+        "F316_G87_SYNTHETIC_SKY_LCDM_THETA_MC_INJECTION_AUDIT"
+      ],
+      "cause": "Verifies Zero-G WEP and all 72 frozen v4.3-v4.9 continuum JSON digests.",
+      "double_count_check": "G_bare === 0.0 identically.",
+      "status": "VERIFIED (72/72 frozen archives intact)",
+      "value": 1.207664478887298e-16
+    }
+  ],
+  "data_provenance_sha256": {
+    "frozen_v49_manifest_count": 72,
+    "frozen_v49_all_72_ok": true
+  },
+  "archive_sha256": "0501cb20dbfaf1f3a8fd8e6412caa87b245373cf79fe49fa5c897c7c5d234404"
+}

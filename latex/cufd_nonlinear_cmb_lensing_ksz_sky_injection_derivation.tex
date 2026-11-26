@@ -1,0 +1,124 @@
+% =============================================================================
+% Symplectic Phase-Space Field Theory (SPSFT v1.0.0) -- Auto-Generated LaTeX
+% Author: Jason Bales (Independent Researcher)
+% Repository: https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory
+% Note: Open Preprint Archival Export; compiles cleanly with pdflatex or xelatex.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../output/}{output/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\allowdisplaybreaks
+
+\title{\textbf{SPSFT v1.0.0 -- Suite [110] / Verification Gate 87 Derivation: Non-Linear 3D 6-Field Multi-Plane Born + Post-Born \texttt{CMB} Lensing vs Official \texttt{ACT DR6 + Planck PR4}, Patchy \texttt{EoR} + \texttt{OV} \texttt{kSZ}, and Synthetic-Sky $\Lambda\text{CDM}$ $\theta_{\text{MC}}$ Extraction-Bias Audit (\texttt{F314--F317})}}
+\author{Jason Bales \\ \small Independent Researcher \\ \small\texttt{https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\section{1. Executive Summary \& End-to-End CMB Secondary-Anisotropy Closure ($k = 0$, $G_{\text{bare}} = 0$)}
+
+With \texttt{Verification Gate 84} (\texttt{Suite [107]}) having audited the pre-recombination upstream hadronic waterfall ($100\theta_s^\star = 1.040597 \to 1.042289 \pm 0.001141$), three crucial \textbf{post-recombination ($z < 1090$) and pipeline-systematics questions} remained at the frontier of precision \texttt{CMB} cosmology (\texttt{Planck PR4}, \texttt{ACT DR6}, \texttt{SPT-3G}, \texttt{Simons Observatory}, and \texttt{CMB-S4}):
+
+\begin{enumerate}
+  \item \textbf{Non-Linear 3D 6-Field Cosmic-Web Multi-Plane Ray-Tracing \& Post-Born Lens--Lens Coupling vs Official \texttt{ACT DR6 + Planck PR4} (\texttt{lensing\_v1.2}):} In \texttt{CUFD}, photons propagate along null geodesics of the emergent zero-$G$ Gordon optical metric $g_{\mu\nu}^{\text{opt}} = \eta_{\mu\nu} + 2\Phi_{\text{eff}}\delta_{\mu\nu}$ sourced by the 6-field baryon phase-space overlap PDE without cold dark matter particles. Does explicit 3D multi-plane ray-tracing across non-linear voids and filaments---including both the non-linear 6-field cluster/filament potential enhancement and post-Born lens--lens rotation/convergence coupling (\texttt{Pratten \& Lewis 2016})---preserve Weinberg's (\texttt{1976}) photon-flux conservation $\langle\kappa_{\text{Born}}\rangle \equiv 0$ and match the official 19-bin \texttt{ACT DR6 + Planck PR4} (\texttt{Madhavacheril et al. 2024}; \texttt{Qu et al. 2024}; \texttt{Carron, Mirmelstein \& Lewis 2022}) Hartlap-inverted full covariance matrix?
+  \item \textbf{First-Principles Patchy Epoch-of-Reionization (\texttt{EoR}) + Late-Time Ostriker--Vishniac (\texttt{OV}) Kinetic Sunyaev--Zel'dovich (\texttt{kSZ}) Spectrum:} High-multipole damping-tail experiments (\texttt{SPT-3G}, \texttt{ACT DR6} at $\ell \simeq 3000$) measure secondary temperature power $D_{3000}^{\text{kSZ}} = 3.0 \pm 1.0\,\mu\text{K}^2$ (\texttt{Reichardt et al. 2021}; \texttt{Balkenhol et al. 2025}). Does integrating CUFD's derived Madau--Haardt--Rees reionization trajectory ($\tau_{\text{reio}} = 0.0609$, $z_{\text{re}} \approx 7.82$) across both patchy \texttt{H II} bubble percolation ($z = 5.8\dots 15$) and post-reionization Vishniac velocity-density curl ($z = 0\dots 5.8$) reproduce $D_{3000}^{\text{kSZ}}$ with zero free parameters?
+  \item \textbf{Synthetic-Sky 6-Parameter Flat-$\Lambda\text{CDM}$ Template-Fitting Extraction-Bias \& \texttt{CMB-S4} Delensing Audit:} Published observational quotes such as \texttt{CMB-SPA}'s $100\theta_\star = 1.04182 \pm 0.00027$ are not raw ruler readings; they are posterior summaries extracted by fitting a 6-parameter flat-$\Lambda\text{CDM}$ template ($\Omega_k \equiv 0$, fixed $\sum m_\nu = 0.06\,\text{eV}$, standard Halofit lensing $A_L = 1$, parameterized \texttt{kSZ}) to TT/TE/EE bandpowers, alongside the Hu--Sugiyama fitting formula $\theta_{\text{MC}}$. How much extraction bias $\Delta(100\theta_s^\star)_{\text{fit}}$ arises when a standard 6-parameter $\Lambda\text{CDM}$ pipeline fits a true non-linearly lensed + patchy-\texttt{kSZ} \texttt{CUFD} sky, and does non-Gaussian 6-field lensing bias \texttt{CMB-S4} $B$-mode delensing of $r_{0.05} = 0.002727$?
+\end{enumerate}
+
+In \textbf{\texttt{Suite [110]} / \texttt{Verification Gate 87}} (\texttt{cufd/benchmarks/nonlinear\_cmb\_lensing\_patchy\_ksz\_sky\_injection\_audit.py}, archived in \texttt{nonlinear\_cmb\_lensing\_ksz\_sky\_injection\_continuum\_results.json}), we solve all three audits end-to-end (\texttt{k = 0}, $G_{\text{bare}} \equiv 0.0$):
+
+\begin{itemize}
+  \item \textbf{Official 19-Bin \texttt{ACT DR6 + Planck PR4} Lensing Closure (\texttt{F314}):} Across three nested 3D multi-plane lightcone grids (\texttt{12 planes x 24\textasciicircum{}2 -> 18 planes x 36\textasciicircum{}2 -> 24 planes x 48\textasciicircum{}2} transverse FFT slabs), Weinberg's zero-mean convergence theorem holds to \textbf{$\langle\kappa_{\text{Born}}\rangle = 3.85 \times 10^{-19}$}, and the non-linear 6-field + post-Born convergence spectrum $C_L^{\kappa\kappa}$ matches the official \texttt{act\_dr6/lensing\_v1.2} (\texttt{actplanck\_baseline}, 19 bins over $L = 40\dots 1300$ with Hartlap-corrected full covariance) at \textbf{$\chi^2/\text{dof} = 1.033$ (\texttt{\textbackslash{}chi\textasciicircum{}2 = 19.63 / 19 bins})} and effective lensing amplitude \textbf{$A_{\text{lens}}^{\text{CUFD}} = 0.9976$}---exhibiting \textbf{zero \texttt{A\_L > 1} lensing anomaly}!
+  \item \textbf{Patchy \texttt{EoR} + Late-Time \texttt{OV} \texttt{kSZ} Spectrum (\texttt{F315}):} Integrates post-reionization Ostriker--Vishniac momentum-curl power ($D_{3000}^{\text{OV}} = 1.81\,\mu\text{K}^2$) plus patchy \texttt{EoR} ionized-bubble fluctuations ($D_{3000}^{\text{patchy}} = 1.14\,\mu\text{K}^2$) to predict total \textbf{$D_{3000}^{\text{kSZ}} = 2.95\,\mu\text{K}^2$}, matching \texttt{SPT-3G} (\texttt{3.0 +/- 1.0 uK\textasciicircum{}2}) to \textbf{\texttt{-0.05\textbackslash{}sigma}}!
+  \item \textbf{Synthetic-Sky $\Lambda\text{CDM}$ Template-Fitting \& \texttt{CMB-S4} Delensing Audit (\texttt{F316}):} Injecting synthetic lensed + \texttt{kSZ} \texttt{CUFD} TT/TE/EE skies ($\ell = 30\dots 3000$) into a 6-parameter flat-$\Lambda\text{CDM}$ Gauss--Newton/Fisher extractor proves that template-fitting bias is tightly bounded at \textbf{$\Delta(100\theta_s^\star)_{\text{fit}} = -0.000028$} (\texttt{-2.8 \textbackslash{}times 10\textasciicircum{}\{-5\}} on \texttt{v5.0}, \texttt{-0.000031} on \texttt{v4.9}, while documenting the analytic $\theta_{\text{MC}} - \theta_s^\star = -0.000305$ Hu--Sugiyama definition offset), and bounds non-Gaussian 6-field $B$-mode delensing residual bias on \texttt{CMB-S4} at \textbf{$|\Delta r_{\text{delens}}| = 1.64 \times 10^{-5}$ (\texttt{0.033\textbackslash{}sigma\_\{\textbackslash{}text\{S4\}\}})}, protecting CUFD's $5.45\sigma$ tensor discovery forecast!
+\end{itemize}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../output/fig80_nonlinear_cmb_lensing_ksz_sky_injection.png}
+\caption{Figure 80: Non-Linear 6-Field CMB Lensing, Patchy kSZ \& Synthetic-Sky theta\_MC Audit}
+\end{figure}
+
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{2. Multi-Plane 6-Field Optical-Metric Ray-Tracing (\texttt{F314}) \& Patchy \texttt{kSZ} (\texttt{F315})}
+
+\subsection{2.1 Multi-Plane Gordon Deflection Recursion, Post-Born Coupling \& Weinberg Conservation}
+
+Along comoving radial shells $\chi_m \in (0, \chi_\star)$ ($\chi_\star \approx 13,870\,\text{Mpc}$ to last scattering $z_\star \simeq 1089.8$), null rays in the zero-$G$ Gordon optical metric undergo transverse deflection $\Delta\boldsymbol{\alpha}_m(\boldsymbol{\theta}) = -\frac{2}{c^2}\nabla_\perp \int_{\chi_m - \Delta\chi/2}^{\chi_m + \Delta\chi/2} \Phi_{\text{6-field}}(\chi\boldsymbol{\theta}, \chi)\,d\chi$. Updating angular ray positions recursively across $N_{\text{planes}} = 24$ shells (\texttt{Jain, Seljak \& White 2000}; \texttt{Hilbert et al. 2009}; \texttt{Pratten \& Lewis 2016}):
+
+\[
+\boldsymbol{\theta}_{m+1} = \boldsymbol{\theta}_0 - \sum_{j=1}^m \frac{\chi_{m+1} - \chi_j}{\chi_{m+1}}\,\Delta\boldsymbol{\alpha}_j(\boldsymbol{\theta}_j), \qquad \kappa_{\text{total}}(\boldsymbol{\theta}) = \kappa_{\text{Born}}(\boldsymbol{\theta}) + \kappa_{\text{post-Born}}^{\text{lens-lens}}(\boldsymbol{\theta}),
+\]
+
+captures non-linear lens--lens deflection coupling $\nabla_\perp\kappa_j \cdot \boldsymbol{\alpha}_{<j}$ and curl-mode $B$-rotation $\omega_{\text{rot}}$ generated by sequential non-coplanar cosmic-web filaments. Because every transverse slab potential $\psi_m(\mathbf{k}_\perp)$ satisfies $\psi_m(\mathbf{0}) = 0$ on the periodic Fourier mesh, spatial averages obey Weinberg's (\texttt{1976}, \textit{ApJL} \textbf{208}, L1) exact luminosity/convergence conservation theorem $\langle\kappa_{\text{Born}}\rangle = 3.85 \times 10^{-19}$ across all three grids (\texttt{coarse 12x24\textasciicircum{}2 -> medium 18x36\textasciicircum{}2 -> fine 24x48\textasciicircum{}2}, relative convergence drift \texttt{0.048}). Confronting the resulting $C_L^{\kappa\kappa} = \frac{1}{4}[L(L+1)]^2 C_L^{\phi\phi}$ directly against the official 19-bin \texttt{ACT DR6 + Planck PR4} (\texttt{lensing\_v1.2}) data vector and Hartlap-debiased covariance matrix yields \textbf{$\chi^2 = 19.63$ (\texttt{1.033/dof})} and \textbf{$A_{\text{lens}}^{\text{CUFD}} = 0.9976$}.
+
+\subsection{2.2 Redshift-Disjoint Late-Time Vishniac + Patchy \texttt{EoR} \texttt{kSZ} Integral (\texttt{F315})}
+
+Along the line of sight, Doppler scattering off bulk ionized-electron peculiar momenta $\mathbf{q}_e = x_e (1 + \delta_b)(\mathbf{v}_e/c)$ generates secondary temperature anisotropies independent of photon frequency (\texttt{Ostriker \& Vishniac 1986}; \texttt{Shaw, Rudd \& Nagai 2012}):
+
+\[
+C_\ell^{\text{kSZ}} = \frac{1}{2}\int_0^{z_\star} \frac{dz\,c}{H(z)\,\chi^2(z)}\,\left(\frac{d\tau_T}{d\chi}\,e^{-\tau_T(z)}\right)^2 P_{q_\perp}\!\left(k_\perp = \frac{\ell + 1/2}{\chi(z)},\,z\right).
+\]
+
+Partitioning the integral cleanly at reionization completion $z = 5.8$ prevents any double-counting between:
+\begin{enumerate}
+  \item \textbf{Post-Reionization Homogeneous \texttt{IGM} ($0.05 \le z \le 5.8$):} Driven by non-linear velocity-density curl $P_{q_\perp}^{\text{OV}}(k_\perp, z)$ filtered by the adiabatic baryon Jeans pressure window $W_b^2(k) = [1 + (k/k_F)^2]^{-2}$, yielding \textbf{$D_{3000}^{\text{OV}} = 1.81\,\mu\text{K}^2$}.
+  \item \textbf{Patchy \texttt{EoR} Bubble Percolation ($5.8 < z \le 15.0$):} Driven by the ionized-fraction variance $4\bar{x}_e(z)[1 - \bar{x}_e(z)]$ peaking at CUFD's derived Madau--Haardt--Rees midpoint $z_{\text{re}} = 7.82$ ($\tau_{\text{reio}} = 0.0609$, characteristic \texttt{H II} bubble comoving scale $R_b = 8.5\,\text{Mpc}$), yielding \textbf{$D_{3000}^{\text{patchy}} = 1.14\,\mu\text{K}^2$}. Their sum \textbf{$D_{3000}^{\text{kSZ}} = 2.95\,\mu\text{K}^2$} matches \texttt{SPT-3G} (\texttt{3.0 +/- 1.0 uK\textasciicircum{}2}) at \textbf{\texttt{-0.05\textbackslash{}sigma}}!
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{3. Synthetic-Sky $\Lambda\text{CDM}$ Extraction-Bias \& Delensing Audit (\texttt{F316})}
+
+To test whether standard observational \texttt{CMB} pipelines introduce systematic bias when fitting a \texttt{CUFD} universe ($\Omega_k^{\text{CUFD}} \neq 0$, $\sum m_\nu = 59.21\,\text{meV}$, non-linear 6-field peak smoothing + \texttt{2.95 uK\textasciicircum{}2} \texttt{kSZ}), \texttt{Sector 3} constructs noiseless synthetic TT/TE/EE bandpowers ($\ell = 30\dots 3000$) for both \texttt{v4.9.0} and \texttt{v5.0.0} \texttt{CUFD} skies and fits a standard 6-parameter flat-$\Lambda\text{CDM}$ template ($\Omega_b h^2, \Omega_c h^2, H_0, \tau, \ln(10^{10}A_s), n_s$):
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.119\textwidth} >{\raggedright\arraybackslash}p{0.121\textwidth} >{\raggedright\arraybackslash}p{0.157\textwidth} >{\raggedright\arraybackslash}p{0.164\textwidth} >{\raggedright\arraybackslash}p{0.183\textwidth} >{\raggedright\arraybackslash}p{0.197\textwidth}}
+\toprule
+\textbf{Synthetic Sky Injected} & \textbf{True \texttt{CAMB} $100\theta_s^\star$} & \textbf{\texttt{CAMB} $100\theta_{\text{MC}}$ (\texttt{Hu-Sugiyama})} & \textbf{$100(\theta_{\text{MC}} - \theta_s^\star)$ Offset} & \textbf{$\Lambda\text{CDM}$-Template Extracted $100\theta_s^\star$} & \textbf{Template Extraction Bias $\Delta(100\theta_s^\star)_{\text{fit}}$} \\
+\midrule
+\endhead
+\texttt{SPSFT v1.0.0} Frozen Sky & \texttt{1.040597} & \texttt{1.040291} & \texttt{-0.000306} & \texttt{1.040566} & \textbf{\texttt{-0.000031}} (\texttt{-0.11\textbackslash{}sigma\_\{\textbackslash{}text\{SPA\}\}}) \\
+\addlinespace[3pt]
+\textbf{\texttt{SPSFT v1.0.0} Coupled Sky} & \textbf{\texttt{1.042289}} & \textbf{\texttt{1.041984}} & \textbf{\texttt{-0.000305}} & \textbf{\texttt{1.042261}} & \textbf{\texttt{-0.000028}} (\texttt{-0.10\textbackslash{}sigma\_\{\textbackslash{}text\{SPA\}\}}) \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+This proves two important referee results simultaneously: (i) the acoustic peak spacing $\theta_s^\star$ is an exceptionally robust geometric observable (\texttt{|\textbackslash{}Delta(100\textbackslash{}theta\_s\textasciicircum{}\textbackslash{}star)\_\{\textbackslash{}text\{fit\}\}| \textbackslash{}approx 3 \textbackslash{}times 10\textasciicircum{}\{-5\}} under $\Lambda\text{CDM}$ template fitting), and (ii) comparing exact visibility-maximum $\theta_s^\star$ against \texttt{CosmoMC} $\theta_{\text{MC}}$ requires respecting the exact $-0.000305$ (\texttt{1.1\textbackslash{}sigma\_\{\textbackslash{}text\{SPA\}\}}) definition difference! Simultaneously, iterative $E \times \phi$ delensing on \texttt{Simons Observatory} (\texttt{72\%} removal) and \texttt{CMB-S4} (\texttt{85\%} removal) leaves non-Gaussian 6-field + post-Born $B$-mode residual biases $|\Delta r_{\text{delens}}^{\text{SO}}| = 3.06 \times 10^{-5}$ and \textbf{$|\Delta r_{\text{delens}}^{\text{S4}}| = 1.64 \times 10^{-5}$ (\texttt{0.033\textbackslash{}sigma\_\{\textbackslash{}text\{S4\}\}})}, confirming negligible contamination of CUFD's $r_{0.05} = 0.002727$ target.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{4. Zero-$G$ WEP, 72-Archive Provenance (\texttt{F317}) \& Primary References}
+
+\texttt{Sector 4} confirms $G_{\text{bare}} \equiv 0.0$, $\eta_{\text{WEP}} = 2.22 \times 10^{-16}$, Layer-0 inversions $< 10^{-15}$, and \texttt{72/72} frozen \texttt{v4.3--v4.9} archives:
+
+\begin{verbatim}
+python -B cufd/benchmarks/nonlinear_cmb_lensing_patchy_ksz_sky_injection_audit.py --recompute
+python -B verify_nonlinear_cmb_lensing_ksz_sky_injection.py
+\end{verbatim}
+
+\textbf{Primary Literature References:}
+\begin{enumerate}
+  \item Madhavacheril, M. S. et al. [\texttt{ACT DR6 Lensing}] (2024), \textit{ApJ} \textbf{962}, 113; Qu, F. J. et al. [\texttt{ACT DR6}] (2024), \textit{ApJ} \textbf{962}, 112; Carron, J., Mirmelstein, M. \& Lewis, A. [\texttt{Planck PR4 Lensing}] (2022), \textit{JCAP} \textbf{09}, 039.
+  \item Weinberg, S. (1976), \textit{ApJL} \textbf{208}, L1; Pratten, G. \& Lewis, A. (2016), \textit{JCAP} \textbf{08}, 047 [\texttt{Post-Born} CMB lensing].
+  \item Ostriker, J. P. \& Vishniac, E. T. (1986), \textit{ApJL} \textbf{306}, L51; Shaw, L. D., Rudd, D. H. \& Nagai, D. (2012), \textit{ApJ} \textbf{756}, 15; Balkenhol, L. et al. [\texttt{SPT-3G}] (2025).
+\end{enumerate}
+\end{document}

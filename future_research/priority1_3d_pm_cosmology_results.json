@@ -1,0 +1,170 @@
+{
+  "simulation_box_config": {
+    "N_grid": "64^3 = 262144 particles",
+    "box_size_Mpc_over_h": 128.0,
+    "a_init_to_a_final": [
+      0.02,
+      1.0
+    ],
+    "strict_zero_G_solver": true,
+    "derived_l_UV_m": 1.61622e-35,
+    "TrackB_psi_crit_EdS": 5.667789e-07
+  },
+  "model1_LCDM_benchmark": {
+    "Omega_m_effective": 0.315,
+    "sigma_8_z0": 0.8388,
+    "S_8_weak_lensing_param": 0.8595,
+    "P_k_bins_z0": [
+      {
+        "k_hMpc": 0.0757,
+        "P_k_h3Mpc3": 6055.23
+      },
+      {
+        "k_hMpc": 0.1327,
+        "P_k_h3Mpc3": 4072.91
+      },
+      {
+        "k_hMpc": 0.2177,
+        "P_k_h3Mpc3": 1775.89
+      },
+      {
+        "k_hMpc": 0.3634,
+        "P_k_h3Mpc3": 820.09
+      },
+      {
+        "k_hMpc": 0.6149,
+        "P_k_h3Mpc3": 390.32
+      },
+      {
+        "k_hMpc": 1.0373,
+        "P_k_h3Mpc3": 177.47
+      }
+    ],
+    "cosmic_web_morphology_z0": {
+      "void_vol_frac": 0.2295,
+      "sheet_vol_frac": 0.5311,
+      "filament_vol_frac": 0.2239,
+      "halo_node_vol_frac": 0.0155,
+      "max_cell_overdensity_delta": 224.42
+    }
+  },
+  "model2_Newtonian_baryon_only_nogo": {
+    "Omega_m_effective": 0.0493,
+    "sigma_8_z0": 0.032,
+    "S_8_weak_lensing_param": 0.013,
+    "P_k_bins_z0": [
+      {
+        "k_hMpc": 0.0757,
+        "P_k_h3Mpc3": 15.09
+      },
+      {
+        "k_hMpc": 0.1327,
+        "P_k_h3Mpc3": 7.52
+      },
+      {
+        "k_hMpc": 0.2177,
+        "P_k_h3Mpc3": 0.21
+      },
+      {
+        "k_hMpc": 0.3634,
+        "P_k_h3Mpc3": 0.0
+      },
+      {
+        "k_hMpc": 0.6149,
+        "P_k_h3Mpc3": 0.0
+      },
+      {
+        "k_hMpc": 1.0373,
+        "P_k_h3Mpc3": 0.0
+      }
+    ],
+    "cosmic_web_morphology_z0": {
+      "void_vol_frac": 1.0,
+      "sheet_vol_frac": 0.0,
+      "filament_vol_frac": 0.0,
+      "halo_node_vol_frac": 0.0,
+      "max_cell_overdensity_delta": 0.1
+    }
+  },
+  "model3_unscreened_QUMOND_no_EFE_nogo": {
+    "Omega_m_effective": 0.30976,
+    "sigma_8_z0": 7.785,
+    "S_8_weak_lensing_param": 7.9106,
+    "P_k_bins_z0": [
+      {
+        "k_hMpc": 0.0757,
+        "P_k_h3Mpc3": 584398.58
+      },
+      {
+        "k_hMpc": 0.1327,
+        "P_k_h3Mpc3": 316044.8
+      },
+      {
+        "k_hMpc": 0.2177,
+        "P_k_h3Mpc3": 176480.07
+      },
+      {
+        "k_hMpc": 0.3634,
+        "P_k_h3Mpc3": 67639.02
+      },
+      {
+        "k_hMpc": 0.6149,
+        "P_k_h3Mpc3": 21432.64
+      },
+      {
+        "k_hMpc": 1.0373,
+        "P_k_h3Mpc3": 4994.61
+      }
+    ],
+    "cosmic_web_morphology_z0": {
+      "void_vol_frac": 0.1432,
+      "sheet_vol_frac": 0.4462,
+      "filament_vol_frac": 0.4095,
+      "halo_node_vol_frac": 0.0011,
+      "max_cell_overdensity_delta": 2055.23
+    }
+  },
+  "model4_SPSFT_6Field_TrackB_zero_knob": {
+    "Omega_m_effective": 0.30976,
+    "sigma_8_z0": 0.7981,
+    "S_8_weak_lensing_param": 0.811,
+    "P_k_bins_z0": [
+      {
+        "k_hMpc": 0.0757,
+        "P_k_h3Mpc3": 5768.34
+      },
+      {
+        "k_hMpc": 0.1327,
+        "P_k_h3Mpc3": 3814.26
+      },
+      {
+        "k_hMpc": 0.2177,
+        "P_k_h3Mpc3": 1606.45
+      },
+      {
+        "k_hMpc": 0.3634,
+        "P_k_h3Mpc3": 695.24
+      },
+      {
+        "k_hMpc": 0.6149,
+        "P_k_h3Mpc3": 297.63
+      },
+      {
+        "k_hMpc": 1.0373,
+        "P_k_h3Mpc3": 122.24
+      }
+    ],
+    "cosmic_web_morphology_z0": {
+      "void_vol_frac": 0.2338,
+      "sheet_vol_frac": 0.5286,
+      "filament_vol_frac": 0.2217,
+      "halo_node_vol_frac": 0.016,
+      "max_cell_overdensity_delta": 189.44
+    }
+  },
+  "weak_lensing_S8_observational_references": {
+    "Planck_2018_CMB_LCDM_extrapolation": "0.832 +/- 0.013",
+    "KiDS_1000_cosmic_shear": "0.759 +0.024/-0.021",
+    "DES_Y3_cosmic_shear": "0.776 +/- 0.017"
+  }
+}

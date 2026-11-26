@@ -1,0 +1,285 @@
+{
+  "benchmark": "SPSFT Variational & Symplectic-Constraint Derivation of Binary-Pulsar Quadrupole Radiation",
+  "version": "1.0.0",
+  "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
+  "k_free_parameters": 0,
+  "g_bare": 0.0,
+  "kappa_unc_si": 8.262209762563706e-45,
+  "benchmark_passed": true,
+  "gate_passed": true,
+  "wall_seconds": 0.6124,
+  "checks": {
+    "sector1_variational_16pi_and_crad_one_fifth_derived": true,
+    "sector2_symplectic_divergence_cancels_scalar_quadrupole_radiation": true,
+    "sector3_burke_thorne_matches_b1913_j0737_and_j1141": true,
+    "sector4_zero_bare_g_and_exact_wep": true
+  },
+  "gate_checks": {
+    "sector1_variational_16pi_and_crad_one_fifth_derived": true,
+    "sector2_symplectic_divergence_cancels_scalar_quadrupole_radiation": true,
+    "sector3_burke_thorne_matches_b1913_j0737_and_j1141": true,
+    "sector4_zero_bare_g_and_exact_wep": true
+  },
+  "sector1_variational_tt_normalization": {
+    "grids": {
+      "coarse": {
+        "n_theta": 32,
+        "n_phi": 64,
+        "kinetic_16pi_vs_64pi_equiv_err": 0.0,
+        "wave_eq_source_coeff_derived": 50.26548245742203,
+        "wave_eq_coeff_rel_err": 2.916215247937438e-13,
+        "greens_quadrupole_coeff_derived": 1.9999999999994167,
+        "isaacson_flux_coeff_derived": 0.009947183943246361,
+        "c_rad_5mode_mean": 0.1999999999999417,
+        "c_rad_5mode_isotropy_err": 3.3306690738754696e-16,
+        "c_rad_vs_one_fifth_abs_err": 5.831446436843635e-14
+      },
+      "medium": {
+        "n_theta": 64,
+        "n_phi": 128,
+        "kinetic_16pi_vs_64pi_equiv_err": 0.0,
+        "wave_eq_source_coeff_derived": 50.26548245742203,
+        "wave_eq_coeff_rel_err": 2.916215247937438e-13,
+        "greens_quadrupole_coeff_derived": 1.9999999999994167,
+        "isaacson_flux_coeff_derived": 0.009947183943246361,
+        "c_rad_5mode_mean": 0.19999999999994172,
+        "c_rad_5mode_isotropy_err": 1.1657341758564144e-15,
+        "c_rad_vs_one_fifth_abs_err": 5.828670879282072e-14
+      },
+      "fine": {
+        "n_theta": 128,
+        "n_phi": 256,
+        "kinetic_16pi_vs_64pi_equiv_err": 0.0,
+        "wave_eq_source_coeff_derived": 50.26548245742203,
+        "wave_eq_coeff_rel_err": 2.916215247937438e-13,
+        "greens_quadrupole_coeff_derived": 1.9999999999994167,
+        "isaacson_flux_coeff_derived": 0.009947183943246361,
+        "c_rad_5mode_mean": 0.19999999999994172,
+        "c_rad_5mode_isotropy_err": 2.0261570199409107e-15,
+        "c_rad_vs_one_fifth_abs_err": 5.828670879282072e-14
+      }
+    },
+    "fine_summary": {
+      "n_theta": 128,
+      "n_phi": 256,
+      "kinetic_16pi_vs_64pi_equiv_err": 0.0,
+      "wave_eq_source_coeff_derived": 50.26548245742203,
+      "wave_eq_coeff_rel_err": 2.916215247937438e-13,
+      "greens_quadrupole_coeff_derived": 1.9999999999994167,
+      "isaacson_flux_coeff_derived": 0.009947183943246361,
+      "c_rad_5mode_mean": 0.19999999999994172,
+      "c_rad_5mode_isotropy_err": 2.0261570199409107e-15,
+      "c_rad_vs_one_fifth_abs_err": 5.828670879282072e-14
+    }
+  },
+  "sector2_symplectic_divergence_vs_scalar_ablation": {
+    "grids": {
+      "coarse": {
+        "eccentricity_tested": 0.6171334,
+        "p_tt_dimless_orbit_avg": 75.88335248601993,
+        "symplectic_non_tt_power_fraction": 1.0859188065887089e-17,
+        "unconstrained_scalar_wave_excess_fraction": 0.16830183018946168,
+        "unconstrained_scalar_pdot_ratio": 1.1683018301894617,
+        "unconstrained_ablation_b1913_sigma": 106.25114386841355,
+        "unconstrained_ablation_j0737_sigma": 2672.044923642248
+      },
+      "medium": {
+        "eccentricity_tested": 0.6171334,
+        "p_tt_dimless_orbit_avg": 75.8833524860187,
+        "symplectic_non_tt_power_fraction": 1.4617232491148118e-17,
+        "unconstrained_scalar_wave_excess_fraction": 0.16830183018946235,
+        "unconstrained_scalar_pdot_ratio": 1.1683018301894623,
+        "unconstrained_ablation_b1913_sigma": 106.25114386841396,
+        "unconstrained_ablation_j0737_sigma": 2672.0449236422583
+      },
+      "fine": {
+        "eccentricity_tested": 0.6171334,
+        "p_tt_dimless_orbit_avg": 75.88335248602019,
+        "symplectic_non_tt_power_fraction": 1.2552405605244653e-17,
+        "unconstrained_scalar_wave_excess_fraction": 0.16830183018945913,
+        "unconstrained_scalar_pdot_ratio": 1.1683018301894592,
+        "unconstrained_ablation_b1913_sigma": 106.25114386841203,
+        "unconstrained_ablation_j0737_sigma": 2672.044923642209
+      }
+    },
+    "fine_summary": {
+      "eccentricity_tested": 0.6171334,
+      "p_tt_dimless_orbit_avg": 75.88335248602019,
+      "symplectic_non_tt_power_fraction": 1.2552405605244653e-17,
+      "unconstrained_scalar_wave_excess_fraction": 0.16830183018945913,
+      "unconstrained_scalar_pdot_ratio": 1.1683018301894592,
+      "unconstrained_ablation_b1913_sigma": 106.25114386841203,
+      "unconstrained_ablation_j0737_sigma": 2672.044923642209
+    }
+  },
+  "sector3_burke_thorne_binary_pulsars": {
+    "grids": {
+      "coarse": {
+        "PSR_B1913_16": {
+          "m1_msun": 1.4398,
+          "m2_msun": 1.3886,
+          "pb_days": 0.322997448918,
+          "ecc": 0.6171334,
+          "pdot_spsft_burke_thorne": -2.4024351906192776e-12,
+          "pdot_gr_ref": -2.4025602348838773e-12,
+          "ratio_spsft_over_gr": 0.9999479537441833,
+          "pdot_intrinsic_obs": -2.40263e-12,
+          "pdot_intrinsic_sigma": 3.85e-15,
+          "obs_pull_sigma": 0.05059983914864418,
+          "citation": "Weisberg & Huang (2016, ApJ 829, 55)"
+        },
+        "PSR_J0737_3039AB": {
+          "m1_msun": 1.338185,
+          "m2_msun": 1.248868,
+          "pb_days": 0.1022515592973,
+          "ecc": 0.087777023,
+          "pdot_spsft_burke_thorne": -1.2477454345979531e-12,
+          "pdot_gr_ref": -1.247810378456156e-12,
+          "ratio_spsft_over_gr": 0.9999479537441552,
+          "pdot_intrinsic_obs": -1.247782e-12,
+          "pdot_intrinsic_sigma": 7.9e-17,
+          "obs_pull_sigma": 0.46285319046529805,
+          "citation": "Kramer et al. (2021, PRX 11, 041050)"
+        },
+        "PSR_J1141_6545": {
+          "m1_msun": 1.27,
+          "m2_msun": 1.02,
+          "pb_days": 0.1976509593,
+          "ecc": 0.171884,
+          "pdot_spsft_burke_thorne": -3.8669557931354376e-13,
+          "pdot_gr_ref": -3.867157064181374e-13,
+          "ratio_spsft_over_gr": 0.9999479537441598,
+          "pdot_intrinsic_obs": -4.03e-13,
+          "pdot_intrinsic_sigma": 2.5e-14,
+          "obs_pull_sigma": 0.6521768274582495,
+          "citation": "Bhat, Bailes & Verbiest (2008, PRD 77, 124017); Venkatraman Krishnan et al. (2020, Science 367, 577)"
+        }
+      },
+      "medium": {
+        "PSR_B1913_16": {
+          "m1_msun": 1.4398,
+          "m2_msun": 1.3886,
+          "pb_days": 0.322997448918,
+          "ecc": 0.6171334,
+          "pdot_spsft_burke_thorne": -2.4024351906192065e-12,
+          "pdot_gr_ref": -2.4025602348838773e-12,
+          "ratio_spsft_over_gr": 0.9999479537441538,
+          "pdot_intrinsic_obs": -2.40263e-12,
+          "pdot_intrinsic_sigma": 3.85e-15,
+          "obs_pull_sigma": 0.05059983916710803,
+          "citation": "Weisberg & Huang (2016, ApJ 829, 55)"
+        },
+        "PSR_J0737_3039AB": {
+          "m1_msun": 1.338185,
+          "m2_msun": 1.248868,
+          "pb_days": 0.1022515592973,
+          "ecc": 0.087777023,
+          "pdot_spsft_burke_thorne": -1.2477454345979495e-12,
+          "pdot_gr_ref": -1.247810378456156e-12,
+          "ratio_spsft_over_gr": 0.9999479537441524,
+          "pdot_intrinsic_obs": -1.247782e-12,
+          "pdot_intrinsic_sigma": 7.9e-17,
+          "obs_pull_sigma": 0.46285319051131163,
+          "citation": "Kramer et al. (2021, PRX 11, 041050)"
+        },
+        "PSR_J1141_6545": {
+          "m1_msun": 1.27,
+          "m2_msun": 1.02,
+          "pb_days": 0.1976509593,
+          "ecc": 0.171884,
+          "pdot_spsft_burke_thorne": -3.8669557931354094e-13,
+          "pdot_gr_ref": -3.867157064181374e-13,
+          "ratio_spsft_over_gr": 0.9999479537441525,
+          "pdot_intrinsic_obs": -4.03e-13,
+          "pdot_intrinsic_sigma": 2.5e-14,
+          "obs_pull_sigma": 0.6521768274583625,
+          "citation": "Bhat, Bailes & Verbiest (2008, PRD 77, 124017); Venkatraman Krishnan et al. (2020, Science 367, 577)"
+        }
+      },
+      "fine": {
+        "PSR_B1913_16": {
+          "m1_msun": 1.4398,
+          "m2_msun": 1.3886,
+          "pb_days": 0.322997448918,
+          "ecc": 0.6171334,
+          "pdot_spsft_burke_thorne": -2.402435190619244e-12,
+          "pdot_gr_ref": -2.4025602348838773e-12,
+          "ratio_spsft_over_gr": 0.9999479537441693,
+          "pdot_intrinsic_obs": -2.40263e-12,
+          "pdot_intrinsic_sigma": 3.85e-15,
+          "obs_pull_sigma": 0.05059983915735156,
+          "citation": "Weisberg & Huang (2016, ApJ 829, 55)"
+        },
+        "PSR_J0737_3039AB": {
+          "m1_msun": 1.338185,
+          "m2_msun": 1.248868,
+          "pb_days": 0.1022515592973,
+          "ecc": 0.087777023,
+          "pdot_spsft_burke_thorne": -1.2477454345979511e-12,
+          "pdot_gr_ref": -1.247810378456156e-12,
+          "ratio_spsft_over_gr": 0.9999479537441537,
+          "pdot_intrinsic_obs": -1.247782e-12,
+          "pdot_intrinsic_sigma": 7.9e-17,
+          "obs_pull_sigma": 0.46285319049086115,
+          "citation": "Kramer et al. (2021, PRX 11, 041050)"
+        },
+        "PSR_J1141_6545": {
+          "m1_msun": 1.27,
+          "m2_msun": 1.02,
+          "pb_days": 0.1976509593,
+          "ecc": 0.171884,
+          "pdot_spsft_burke_thorne": -3.866955793135425e-13,
+          "pdot_gr_ref": -3.867157064181374e-13,
+          "ratio_spsft_over_gr": 0.9999479537441566,
+          "pdot_intrinsic_obs": -4.03e-13,
+          "pdot_intrinsic_sigma": 2.5e-14,
+          "obs_pull_sigma": 0.6521768274583,
+          "citation": "Bhat, Bailes & Verbiest (2008, PRD 77, 124017); Venkatraman Krishnan et al. (2020, Science 367, 577)"
+        }
+      }
+    },
+    "fine_summary": {
+      "PSR_B1913_16": {
+        "m1_msun": 1.4398,
+        "m2_msun": 1.3886,
+        "pb_days": 0.322997448918,
+        "ecc": 0.6171334,
+        "pdot_spsft_burke_thorne": -2.402435190619244e-12,
+        "pdot_gr_ref": -2.4025602348838773e-12,
+        "ratio_spsft_over_gr": 0.9999479537441693,
+        "pdot_intrinsic_obs": -2.40263e-12,
+        "pdot_intrinsic_sigma": 3.85e-15,
+        "obs_pull_sigma": 0.05059983915735156,
+        "citation": "Weisberg & Huang (2016, ApJ 829, 55)"
+      },
+      "PSR_J0737_3039AB": {
+        "m1_msun": 1.338185,
+        "m2_msun": 1.248868,
+        "pb_days": 0.1022515592973,
+        "ecc": 0.087777023,
+        "pdot_spsft_burke_thorne": -1.2477454345979511e-12,
+        "pdot_gr_ref": -1.247810378456156e-12,
+        "ratio_spsft_over_gr": 0.9999479537441537,
+        "pdot_intrinsic_obs": -1.247782e-12,
+        "pdot_intrinsic_sigma": 7.9e-17,
+        "obs_pull_sigma": 0.46285319049086115,
+        "citation": "Kramer et al. (2021, PRX 11, 041050)"
+      },
+      "PSR_J1141_6545": {
+        "m1_msun": 1.27,
+        "m2_msun": 1.02,
+        "pb_days": 0.1976509593,
+        "ecc": 0.171884,
+        "pdot_spsft_burke_thorne": -3.866955793135425e-13,
+        "pdot_gr_ref": -3.867157064181374e-13,
+        "ratio_spsft_over_gr": 0.9999479537441566,
+        "pdot_intrinsic_obs": -4.03e-13,
+        "pdot_intrinsic_sigma": 2.5e-14,
+        "obs_pull_sigma": 0.6521768274583,
+        "citation": "Bhat, Bailes & Verbiest (2008, PRD 77, 124017); Venkatraman Krishnan et al. (2020, Science 367, 577)"
+      }
+    }
+  },
+  "max_wep_rel_err": 2.415477481687272e-16,
+  "archive_sha256": "5f5f3912673bafda187ae921315e7483e880efa66f97d440f6dff9270af45159"
+}

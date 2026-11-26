@@ -1,0 +1,129 @@
+{
+  "gate1_oneill_hopf_submersion_curvature_S275_vs_CP137": {
+    "R_CP137_unit_radius": 75624,
+    "ONeill_integrability_norm_sq_2N": 274,
+    "R_S275_total_space_unit_radius": 75350,
+    "exact_rational_ratio_276_over_275": 1.003636364,
+    "R_star_over_l_UV_base_A2b": 56.0193,
+    "R_star_over_l_UV_Hopf_S275": 56.12106,
+    "E2_alpha_EM_inv_UV_base": 105.358,
+    "E2_alpha_EM_inv_UV_Hopf": 105.7411,
+    "E1_alpha_EM_inv_UV_base": 146.7486,
+    "E1_alpha_EM_inv_UV_Hopf": 147.2822
+  },
+  "gate2_kk_threshold_and_msbar_scale_matching": {
+    "bessel_K0_to_MSbar_asymptotic_err": 2.8475000135586015e-11,
+    "zero_G_M_UV_GeV": 1.220901e+19,
+    "physical_KK_scale_multipliers_M_times_R": {
+      "worldline_l0_MSbar": 0.8497,
+      "inverse_radius_1_over_R": 1.0,
+      "exact_scale_for_137p036_on_Hopf_S275": 4.03046,
+      "spectral_cutoff_Lambda_MSbar_exp_minus_gamma_x_star": 9.98174,
+      "Z3_twisted_10_SO10_mass_M_twist": 13.58103,
+      "untwisted_first_KK_Dirac_mass_M_01": 23.49468
+    },
+    "threshold_matching_prescriptions": {
+      "StageA2c_baseline_CP137_mu_1_over_R": {
+        "matching_scale_over_inv_R": 1.0,
+        "matching_scale_GeV": 2.1755e+17,
+        "UV_alpha_EM_inv_start": 105.358,
+        "KK_twisted_threshold_shift": 0.0,
+        "SM_2loop_running_shift": 21.3793,
+        "predicted_alpha_EM_inv_0": 135.8223,
+        "rel_err_vs_CODATA_137p036_pct": -0.8857
+      },
+      "Hopf_S275_mu_1_over_R": {
+        "matching_scale_over_inv_R": 1.0,
+        "matching_scale_GeV": 2.1755e+17,
+        "UV_alpha_EM_inv_start": 105.7411,
+        "KK_twisted_threshold_shift": 0.0,
+        "SM_2loop_running_shift": 21.3793,
+        "predicted_alpha_EM_inv_0": 136.2054,
+        "rel_err_vs_CODATA_137p036_pct": -0.6061
+      },
+      "Hopf_S275_worldline_l0_MSbar": {
+        "matching_scale_over_inv_R": 0.8497,
+        "matching_scale_GeV": 1.8485e+17,
+        "UV_alpha_EM_inv_start": 105.7411,
+        "KK_twisted_threshold_shift": 0.0,
+        "SM_2loop_running_shift": 21.2822,
+        "predicted_alpha_EM_inv_0": 136.1083,
+        "rel_err_vs_CODATA_137p036_pct": -0.677
+      },
+      "Hopf_S275_spectral_Lambda_MSbar": {
+        "matching_scale_over_inv_R": 9.98174,
+        "matching_scale_GeV": 2.1715e+18,
+        "UV_alpha_EM_inv_start": 105.7411,
+        "KK_twisted_threshold_shift": 0.0,
+        "SM_2loop_running_shift": 22.7502,
+        "predicted_alpha_EM_inv_0": 137.5763,
+        "rel_err_vs_CODATA_137p036_pct": 0.3943
+      },
+      "Hopf_S275_twisted_Z3_shell_decoupling": {
+        "matching_scale_over_inv_R": 13.58103,
+        "matching_scale_GeV": 2.9545e+18,
+        "UV_alpha_EM_inv_start": 105.7411,
+        "KK_twisted_threshold_shift": 0.3102,
+        "SM_2loop_running_shift": 22.9336,
+        "predicted_alpha_EM_inv_0": 138.0699,
+        "rel_err_vs_CODATA_137p036_pct": 0.7544
+      },
+      "Hopf_S275_first_KK_Dirac_shell_M01": {
+        "matching_scale_over_inv_R": 23.49468,
+        "matching_scale_GeV": 5.1112e+18,
+        "UV_alpha_EM_inv_start": 105.7411,
+        "KK_twisted_threshold_shift": 0.0,
+        "SM_2loop_running_shift": 23.2601,
+        "predicted_alpha_EM_inv_0": 138.0862,
+        "rel_err_vs_CODATA_137p036_pct": 0.7663
+      }
+    }
+  },
+  "gate3_zero_coupling_stageA2_plus_A3c_G_closure": {
+    "observed_log10_G_me2_over_hbar_c": -44.756513,
+    "propagated_zero_coupling_G_hierarchy_by_scheme": {
+      "StageA2c_baseline_CP137_mu_1_over_R": {
+        "input_zero_param_alpha_EM_inv_0": 135.8223,
+        "predicted_log10_G_me2_over_hbar_c": -44.3612,
+        "decade_error_vs_observed": 0.39531,
+        "hierarchy_decades_recovered_pct": 99.117,
+        "linear_factor_ratio_G_pred_over_G_obs": 2.4849
+      },
+      "Hopf_S275_mu_1_over_R": {
+        "input_zero_param_alpha_EM_inv_0": 136.2054,
+        "predicted_log10_G_me2_over_hbar_c": -44.48599,
+        "decade_error_vs_observed": 0.27052,
+        "hierarchy_decades_recovered_pct": 99.396,
+        "linear_factor_ratio_G_pred_over_G_obs": 1.8643
+      },
+      "Hopf_S275_worldline_l0_MSbar": {
+        "input_zero_param_alpha_EM_inv_0": 136.1083,
+        "predicted_log10_G_me2_over_hbar_c": -44.45436,
+        "decade_error_vs_observed": 0.30215,
+        "hierarchy_decades_recovered_pct": 99.325,
+        "linear_factor_ratio_G_pred_over_G_obs": 2.0052
+      },
+      "Hopf_S275_spectral_Lambda_MSbar": {
+        "input_zero_param_alpha_EM_inv_0": 137.5763,
+        "predicted_log10_G_me2_over_hbar_c": -44.93253,
+        "decade_error_vs_observed": -0.17602,
+        "hierarchy_decades_recovered_pct": 99.607,
+        "linear_factor_ratio_G_pred_over_G_obs": 0.6668
+      },
+      "Hopf_S275_twisted_Z3_shell_decoupling": {
+        "input_zero_param_alpha_EM_inv_0": 138.0699,
+        "predicted_log10_G_me2_over_hbar_c": -45.09332,
+        "decade_error_vs_observed": -0.3368,
+        "hierarchy_decades_recovered_pct": 99.247,
+        "linear_factor_ratio_G_pred_over_G_obs": 0.4605
+      },
+      "Hopf_S275_first_KK_Dirac_shell_M01": {
+        "input_zero_param_alpha_EM_inv_0": 138.0862,
+        "predicted_log10_G_me2_over_hbar_c": -45.09863,
+        "decade_error_vs_observed": -0.34211,
+        "hierarchy_decades_recovered_pct": 99.236,
+        "linear_factor_ratio_G_pred_over_G_obs": 0.4549
+      }
+    }
+  }
+}

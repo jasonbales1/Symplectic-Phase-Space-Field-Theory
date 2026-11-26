@@ -1,0 +1,85 @@
+{
+  "gate1_fubini_study_zero_mode_overlap_and_koide_sqrt2": {
+    "u3_gen_orthonormal_norms": {
+      "Tr_e0_sq": 1.0,
+      "Tr_ehop_sq": 1.0
+    },
+    "fubini_study_wick_mc_vs_exact_rel_err": 0.02151,
+    "derived_kappa_from_u3_equipartition": 1.414213562373,
+    "koide_Q_at_u3_equipartition_exact_2_over_3_err": 1.1102230246251565e-16,
+    "predicted_m_mu_over_m_e_at_u3_equipartition": 206.7703,
+    "candid_su138_traceless_singlet_kappa": 1.75119,
+    "candid_su138_traceless_koide_Q_signed": 0.844444,
+    "candid_su138_traceless_m_mu_over_m_e_spoiled": 6.5021,
+    "selection_conclusion": "Singlet baseline I_3 must couple via Spin^c U(1) / U(3)_gen trace (giving exact kappa = sqrt(2), Q = 2/3, m_mu/m_e = 206.77) rather than a traceless su(138) generator (which flips sign of z_e and collapses m_mu/m_e -> 17.5)."
+  },
+  "gate2_hosotani_no_go_vs_heisenberg_weyl_2_over_9_phase": {
+    "pure_S1_hosotani_minimum_rad": 1.047198,
+    "pure_S1_locks_to_pi_over_3_err": 0.0,
+    "pure_S1_cannot_mix_pi_and_rational_radians_without_symplectic_flux": true,
+    "CODATA_koide_Q_obs": 0.66666051,
+    "CODATA_koide_Q_vs_2_over_3_ppm": 9.23,
+    "empirical_lepton_phase_delta_obs_rad": 0.222221102,
+    "heisenberg_weyl_phase_2_over_9_rad": 0.222222222,
+    "delta_obs_vs_2_over_9_ppm": 5.04,
+    "predicted_m_mu_MeV_from_me_and_2_over_9": 105.65941,
+    "observed_m_mu_MeV": 105.6583755,
+    "m_mu_rel_err_ppm": 9.83,
+    "predicted_m_tau_MeV_from_me_and_2_over_9": 1776.985,
+    "observed_m_tau_MeV": 1776.86,
+    "m_tau_sigma_vs_PDG_0p12_MeV": 1.04
+  },
+  "gate3_circulant_no_go_and_3x3_fritzsch_ckm_test": {
+    "pure_circulant_commutator_norm_Yu_Yd": 3.474098830836899e-17,
+    "pure_circulant_gives_trivial_V_CKM_eq_I3": true,
+    "koide_tree_quark_mass_ratios": {
+      "sqrt_md_over_ms": 0.14376,
+      "sqrt_ms_over_mb": 0.22344,
+      "sqrt_mu_over_mc": 0.01327,
+      "sqrt_mc_over_mt": 0.26287
+    },
+    "explicit_3x3_fritzsch_from_koide_eigenvalues": {
+      "V_us": 0.14306,
+      "V_cb": 0.03939,
+      "V_ub": 0.00176,
+      "V_td": 0.00405,
+      "Jarlskog_J_CP": 3.4473e-06
+    },
+    "explicit_3x3_fritzsch_from_PDG_MZ_masses": {
+      "V_us": 0.22789,
+      "V_cb": 0.07342,
+      "V_ub": 0.00337,
+      "V_td": 0.01702,
+      "Jarlskog_J_CP": 5.4708e-05
+    },
+    "PDG_2024_CKM_reference": {
+      "V_us": 0.225,
+      "V_cb": 0.04182,
+      "V_ub": 0.00369,
+      "V_td": 0.00857,
+      "Jarlskog_J_CP": 3.08e-05
+    }
+  },
+  "gate4_seesaw_pmns_trimaximal_emergence": {
+    "F3_diagonalizes_charged_lepton_circulant_err": 7.965243049200627e-16,
+    "quark_F3_cancellation_gives_small_CKM": true,
+    "lepton_seesaw_preserves_F3_giving_TM1": true,
+    "TM1_at_psi_2_over_9_maximal_CP": {
+      "psi_rad": 0.222222,
+      "sin2_theta_12": 0.32236,
+      "sin2_theta_23": 0.5,
+      "sin2_theta_13": 0.01619
+    },
+    "TM1_at_psi_0p25_and_CP_minus_pi_half_plus_2_over_9": {
+      "psi_rad": 0.25,
+      "sin2_theta_12": 0.31945,
+      "sin2_theta_23": 0.54404,
+      "sin2_theta_13": 0.0204
+    },
+    "NuFIT_2024_normal_ordering_reference": {
+      "sin2_theta_12": "0.307 +/- 0.012",
+      "sin2_theta_23": "0.546 +/- 0.021 (or 0.454 in lower octant)",
+      "sin2_theta_13": "0.02224 +/- 0.00057"
+    }
+  }
+}

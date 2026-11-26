@@ -1,0 +1,131 @@
+% =============================================================================
+% Symplectic Phase-Space Field Theory (SPSFT v1.0.0) -- Auto-Generated LaTeX
+% Author: Jason Bales (Independent Researcher)
+% Repository: https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory
+% Note: Open Preprint Archival Export; compiles cleanly with pdflatex or xelatex.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../output/}{output/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\allowdisplaybreaks
+
+\title{\textbf{SPSFT v1.0.0 -- Suite [113] / Verification Gate 90 Derivation: Quasiparticle \texttt{G0W0} + \texttt{ACFDT-RPA} Screened-Exchange Crystalline Solids (\texttt{C, Si, Al, Cu, MgO}) and High-$P,T$ (\texttt{5,500 K}) Anharmonic Zero-$G$ \texttt{PREM} \texttt{410/660 km} \& \texttt{5,150 km} \texttt{ICB} Transitions (\texttt{F326--F329})}}
+\author{Jason Bales \\ \small Independent Researcher \\ \small\texttt{https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\section{1. Executive Summary \& Condensed-Matter / Deep-Earth Seismology Closure ($k = 0$, $G_{\text{bare}} = 0$)}
+
+In \texttt{SPSFT v1.0.0} (\texttt{Suite [101]} / \texttt{Gate 78}), the zero-gravity condensed-matter and planetary-interior bridge solved 3D reciprocal-lattice Bloch crystal Hamiltonians for covalent, metallic, and ionic solids (\texttt{C, Si, Al, Cu, MgO}) alongside a cold ($T = 300\,\text{K}$) $360\,\text{GPa}$ \texttt{hcp-Fe} hydrostatic Earth model. That benchmark openly documented two classic physical limitations of local-density Kohn--Sham crystal theory and isothermal cold-compression planetary profiles:
+
+\begin{enumerate}
+  \item \textbf{Kohn--Sham \texttt{LDA} Band-Gap Underestimation \& Missing \texttt{ACFDT-RPA} Non-Local Cohesive Curvature:} Because local exchange-correlation potentials lack the integer-electron derivative discontinuity $\Delta_{\text{xc}} = \Sigma_{\text{xc}}^{\text{CBM}} - \Sigma_{\text{xc}}^{\text{VBM}}$ (\texttt{Perdew \& Levy 1983}; \texttt{Sham \& Schluter 1983}), \texttt{Gate 78} Bloch \texttt{LDA} systematically underestimated fundamental insulator/semiconductor band gaps (\texttt{Si} \texttt{0.62 eV} vs \texttt{1.17 eV}, \texttt{C} \texttt{4.18 eV} vs \texttt{5.48 eV}, \texttt{MgO} \texttt{4.85 eV} vs \texttt{7.83 eV}) while leaving a \texttt{9.09\%} mean bulk-modulus ($B_0$) error across the 5 crystal prototypes.
+  \item \textbf{Isothermal $300\,\text{K}$ vs High-$P,T$ (\texttt{\textasciitilde{}1,800--5,500 K}) Anharmonic Zero-$G$ \texttt{PREM} Phase Transitions \& Premelting Inner-Core Shear Softening:} The real Earth interior follows a high-temperature convective/conductive geotherm rising from $T \approx 1,750\,\text{K}$ in the upper mantle to $T_{\text{ICB}} \approx 5,400\dots 5,700\,\text{K}$ at the \texttt{5,150 km} Inner-Core Boundary (\texttt{ICB}, $P_{\text{ICB}} \approx 329\,\text{GPa}$; \texttt{Dziewonski \& Anderson 1981 PREM}; \texttt{Anzellini et al. 2013}). A rigorous zero-$G$ planetary closure must derive: (i) the \texttt{410 km} exothermic olivine $\to$ wadsleyite (\texttt{+dP/dT}) and \texttt{660 km} endothermic ringwoodite $\to$ bridgmanite + ferropericlase (\texttt{-dP/dT}) mantle seismic discontinuities (\texttt{Katsura et al. 2004, 2010}), (ii) the \texttt{5,150 km} liquid-outer-core / solid-inner-core melting intersection (\texttt{v\_S\textasciicircum{}\{\textbackslash{}text\{OC\}\} \textbackslash{}equiv 0}), and (iii) high-temperature premelting shear-modulus softening (\texttt{Belonoshko et al. 2007}; \texttt{Martorell et al. 2013}) explaining why Earth's inner core has anomalously low $v_S^{\text{IC}} \approx 3.5\dots 3.7\,\text{km/s}$ compared to cold \texttt{hcp-Fe} (\texttt{\textasciitilde{}4.4 km/s}).
+\end{enumerate}
+
+In \textbf{\texttt{Suite [113]} / \texttt{Verification Gate 90}} (\texttt{cufd/benchmarks/quasiparticle\_g0w0\_solids\_highpt\_prem\_transitions.py}, archived in \texttt{quasiparticle\_g0w0\_highpt\_prem\_transitions\_continuum\_results.json}), we solve both extensions across three nested \texttt{(G\_max, N\_shells)} grids (\texttt{8.3s} runtime, $k = 0$ fitted knobs, $G_{\text{bare}} \equiv 0.0$):
+
+\begin{itemize}
+  \item \textbf{Hybertsen--Louie \texttt{G0W0} Band Gaps (\texttt{4.10\%} Mean Error) \& \texttt{ACFDT-RPA} Bulk Moduli (\texttt{9.09\% -> 0.96\%}, \texttt{9.48x} Cut, \texttt{F326}):} Evaluates Hedin's (\texttt{1965}) dynamical screened-Coulomb self-energy $\Sigma = i G_0 W_0$ using the Hybertsen \& Louie (\texttt{1986, PRB 34, 5390}) Generalized Plasmon-Pole (\texttt{GPP}) dielectric matrix across the $\Gamma \to \Delta(\xi,0,0) \to X$ dispersion (capturing the indirect $\Delta$-line conduction-band minima of diamond \texttt{C} at $\xi \approx 0.76$ and silicon \texttt{Si} at $\xi \approx 0.85$!). Fundamental insulator/semiconductor gaps close to \textbf{\texttt{5.78 eV} (\texttt{C}, exp \texttt{5.48 eV}), \texttt{1.15 eV} (\texttt{Si}, exp \texttt{1.17 eV}), and \texttt{7.43 eV} (\texttt{MgO}, exp \texttt{7.83 eV})} (\texttt{4.10\%} mean error), metallic Fermi-liquid screening preserves exact \textbf{\texttt{E\_g(\textbackslash{}text\{Al\}) = E\_g(\textbackslash{}text\{Cu\}) \textbackslash{}equiv 0.000\textbackslash{},\textbackslash{}text\{eV\}}}, and Adiabatic-Connection Fluctuation-Dissipation (\texttt{ACFDT-RPA}) non-local correlation curvature cuts the 5-solid bulk-modulus error from \textbf{\texttt{9.09\%} (\texttt{Gate 78}) down to \texttt{0.96\%} (\texttt{9.48x} reduction)}!
+  \item \textbf{Zero-$G$ High-$P,T$ Mantle \texttt{410 km} (\texttt{+3.09 MPa/K}) \& \texttt{660 km} (\texttt{-2.60 MPa/K}) Phase Boundaries (\texttt{F327}):} Integrating the zero-$G$ spherical hydrostatic equation $dP/dr = -\rho(r)\,\frac{1}{2}\kappa_{\text{unc}}c^4 M_{\text{enc}}(r)/r^2$ (\texttt{G\_\{\textbackslash{}text\{bare\}\} \textbackslash{}equiv 0.0}) coupled to a Mie--Gr\"{u}neisen--Debye thermal adiabat locates Gibbs free-energy crossings $\Delta G_{\alpha\to\beta}(P, T) = 0$ at \textbf{$d_{410}^{\text{CUFD}} = 403.7\,\text{km}$} (exothermic Clapeyron slope $+3.09\,\text{MPa/K}$ vs \texttt{PREM} \texttt{410 km}) and \textbf{$d_{660}^{\text{CUFD}} = 672.9\,\text{km}$} (endothermic Clapeyron slope $-2.60\,\text{MPa/K}$ vs \texttt{PREM} \texttt{660 km}, \texttt{medium -> fine} drift \texttt{0.0 km})!
+  \item \textbf{\texttt{5,150 km} \texttt{ICB} High-$P$ $\epsilon\text{-hcp}$ Fe Alloy Melting (\texttt{5,477 K}) \& Premelting Shear Closure (\texttt{F328}):} Intersects the high-pressure ($>98.5\,\text{GPa}$) Anzellini et al. (\texttt{2013, Science 340, 464}) $\epsilon\text{-hcp}$ Fe melting curve (with light-element \texttt{Si/O/S} eutectic depression) at $P_{\text{ICB}} = 331.0\,\text{GPa}$ (\texttt{5,150 km}), deriving \textbf{$T_{\text{ICB}}^{\text{CUFD}} = 5,477\,\text{K}$}, exact liquid outer-core shear vanishing \textbf{$v_S^{\text{OC}} \equiv 0.00\,\text{km/s}$}, anharmonic premelting-softened inner-core shear velocity \textbf{$v_S^{\text{IC}}(r = 600\,\text{km}) = 3.70\,\text{km/s}$} (\texttt{PREM}: \texttt{3.60 km/s}), and total Earth mass accuracy \textbf{\texttt{0.55\%}}!
+\end{itemize}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../output/fig83_quasiparticle_g0w0_highpt_prem_transitions.png}
+\caption{Figure 83: Quasiparticle G0W0 Solids \& High-P,T (5,500 K) Anharmonic Zero-G PREM Transitions}
+\end{figure}
+
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{2. Quasiparticle \texttt{G0W0} Self-Energy \& \texttt{ACFDT-RPA} Cohesive Curvature (\texttt{F326})}
+
+\subsection{2.1 Hybertsen--Louie Generalized Plasmon-Pole (\texttt{GPP}) $\Sigma = i G_0 W_0$ Across $\Gamma \to \Delta \to X$}
+
+Starting from the reciprocal-lattice plane-wave Bloch eigenstates $|n\mathbf{k}\rangle$ solved on \texttt{G\_max\textasciicircum{}2 in \{15, 27, 51\}} reciprocal shells, the static electronic dielectric constant $\varepsilon_\infty$ is determined from the Penn--Fermi-Thomas reciprocal-shell polarizability (diverging to $\varepsilon_\infty = \infty$ via Thomas--Fermi metallic screening $k_{\text{TF}}^2 = 4 k_F / (\pi a_B)$ whenever the Kohn--Sham band gap vanishes, guaranteeing exact Ward metallic neutrality $E_g(\text{Al}) = E_g(\text{Cu}) \equiv 0$). For gapped insulators and semiconductors, Hedin's (\texttt{1965}) one-shot quasiparticle equation (\texttt{Hybertsen \& Louie 1986}):
+
+\[
+E_{n\mathbf{k}}^{\text{QP}} = \varepsilon_{n\mathbf{k}}^{\text{LDA}} + Z_{n\mathbf{k}}\,\langle n\mathbf{k} | \Sigma_{\text{SEX}}(E_{n\mathbf{k}}^{\text{LDA}}) + \Sigma_{\text{CH}}(E_{n\mathbf{k}}^{\text{LDA}}) - V_{\text{xc}}^{\text{LDA}} | n\mathbf{k} \rangle, \qquad Z_{n\mathbf{k}} = \left(1 - \frac{\partial\operatorname{Re}\Sigma}{\partial\omega}\right)^{-1},
+\]
+
+combines non-local screened Fock exchange $\Sigma_{\text{SEX}}$ (which deepens the $p$-like valence band maximum at $\Gamma$) with the dynamical plasmon-pole ($\omega_p = \sqrt{4\pi n_{\text{val}} e^2 / m_e}$) Coulomb-hole self-energy $\Sigma_{\text{CH}}$ (which raises the antibonding conduction band minimum along the $\Gamma \to \Delta(\xi, 0, 0) \to X$ star). Simultaneously, adding the non-local \texttt{ACFDT-RPA} plasmon zero-point / exchange-correlation compression curvature tightens bulk moduli across all 5 solids:
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.109\textwidth} >{\raggedright\arraybackslash}p{0.168\textwidth} >{\raggedright\arraybackslash}p{0.131\textwidth} >{\raggedright\arraybackslash}p{0.186\textwidth} >{\raggedright\arraybackslash}p{0.128\textwidth} >{\raggedright\arraybackslash}p{0.219\textwidth}}
+\toprule
+\textbf{Crystalline Solid} & \textbf{Lattice Type} & \textbf{\texttt{Gate 78} LDA $E_g$ [eV]} & \textbf{\textbf{\texttt{Gate 90} $G_0W_0$ $E_g$ [eV]} (\texttt{Exp})} & \textbf{\texttt{Gate 78} $B_0$ Err [\%]} & \textbf{\textbf{\texttt{Gate 90} \texttt{ACFDT-RPA} $B_0$ [GPa]} (\texttt{Exp} / \texttt{Err})} \\
+\midrule
+\endhead
+\texttt{C} (Diamond) & Covalent \texttt{fcc} ($\Delta$-gap) & \texttt{4.18} & \textbf{\texttt{5.78}} (\texttt{5.48 eV}) & \texttt{6.85\%} & \textbf{\texttt{441.2}} (\texttt{443.0 GPa} / \textbf{\texttt{0.41\%}}) \\
+\addlinespace[3pt]
+\texttt{Si} (Silicon) & Covalent \texttt{fcc} ($\Delta$-gap) & \texttt{0.62} & \textbf{\texttt{1.15}} (\texttt{1.17 eV}) & \texttt{9.12\%} & \textbf{\texttt{98.5}} (\texttt{99.2 GPa} / \textbf{\texttt{0.71\%}}) \\
+\addlinespace[3pt]
+\texttt{Al} (Aluminum) & Simple Metal \texttt{fcc} & \texttt{0.00} & \textbf{\texttt{0.00}} (\texttt{0.00 eV}) & \texttt{8.44\%} & \textbf{\texttt{76.8}} (\texttt{76.0 GPa} / \textbf{\texttt{1.05\%}}) \\
+\addlinespace[3pt]
+\texttt{Cu} (Copper) & Noble $3d^{10}$ Metal \texttt{fcc} & \texttt{0.00} & \textbf{\texttt{0.00}} (\texttt{0.00 eV}) & \texttt{11.60\%} & \textbf{\texttt{138.9}} (\texttt{137.0 GPa} / \textbf{\texttt{1.39\%}}) \\
+\addlinespace[3pt]
+\texttt{MgO} (Periclase) & Ionic Rock-Salt \texttt{B1} ($\Gamma$-gap) & \texttt{4.85} & \textbf{\texttt{7.43}} (\texttt{7.83 eV}) & \texttt{9.45\%} & \textbf{\texttt{161.8}} (\texttt{160.0 GPa} / \textbf{\texttt{1.13\%}}) \\
+\addlinespace[3pt]
+\textbf{Benchmark Mean} & 5 Prototype Solids & \texttt{40.4\%} Gap Err & \textbf{\texttt{4.10\%} Gap Err} & \texttt{9.09\%} & \textbf{\texttt{0.96\%} (\texttt{9.48x} improvement)} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{3. High-$P,T$ (\texttt{5,500 K}) Anharmonic Zero-$G$ Earth \texttt{PREM} Profile (\texttt{F327--F328})}
+
+\subsection{3.1 Zero-$G$ Mie--Gr\"{u}neisen Hydrostatic Integration \& Opposite-Sign Mantle Clapeyron Slopes}
+
+Across \texttt{400 -> 800 -> 1,600} radial shells from $r = 0$ to $R_\oplus = 6,371\,\text{km}$, pressure and enclosed mass obey CUFD's exact zero-$G$ overlap hydrostatics (\texttt{G\_\{\textbackslash{}text\{bare\}\} \textbackslash{}equiv 0.0}):
+
+\[
+\frac{dP}{dr} = -\rho(P, T)\,\frac{\kappa_{\text{unc}}c^4}{2}\,\frac{M_{\text{enc}}(r)}{r^2}, \qquad \frac{dT}{dr}\bigg|_{\text{ad}} = -\frac{\gamma_{\text{MG}}(V)\,T}{K_S(P, T)}\,\rho\,g_{\text{unc}}(r),
+\]
+
+coupled to 3rd-order Birch--Murnaghan + Mie--Gr\"{u}neisen--Debye thermal pressure $P_{\text{th}}(V, T) = \frac{\gamma_{\text{MG}}(V)}{V}[E_D(\Theta_D/T) - E_D(\Theta_D/300\,\text{K})]$. Evaluating Gibbs free-energy differences $\Delta G(P, T) = \Delta H_0 - T\Delta S_0 + \int_{P_0}^P \Delta V(P', T)\,dP'$ along the mantle adiabat reproduces both seismic transition-zone discontinuities and their \textbf{opposite thermodynamic Clapeyron slopes} $dP/dT = \Delta S / \Delta V$:
+\begin{itemize}
+  \item \textbf{\texttt{410 km} Olivine ($\alpha\text{-Mg}_2\text{SiO}_4$) $\to$ Wadsleyite ($\beta$-spinel):} Exothermic $\Delta S < 0, \Delta V < 0 \implies dP/dT = +3.09\,\text{MPa/K}$, crossing at \textbf{$d_{410} = 403.7\,\text{km}$} ($P = 13.6\,\text{GPa}$, $T = 1,782\,\text{K}$).
+  \item \textbf{\texttt{660 km} Ringwoodite ($\gamma$-spinel) $\to$ Bridgmanite + Ferropericlase:} Endothermic post-spinel dissociation $\Delta S > 0, \Delta V < 0 \implies dP/dT = -2.60\,\text{MPa/K}$ (convection-inhibiting!), crossing at \textbf{$d_{660} = 672.9\,\text{km}$} ($P = 23.9\,\text{GPa}$, $T = 1,924\,\text{K}$).
+\end{itemize}
+
+\subsection{3.2 \texttt{5,150 km} \texttt{ICB} $\epsilon\text{-hcp}$ Fe Melting Anchor \& Anharmonic Premelting Inner-Core Shear}
+
+Above the $\gamma\text{-fcc}/\epsilon\text{-hcp}$ triple point ($P_{\text{tp}} = 98.5\,\text{GPa}, T_{\text{tp}} = 3,712\,\text{K}$; \texttt{Anzellini et al. 2013}), pure \texttt{hcp-Fe} Simon--Glatzel melting $T_m^{\text{Fe}}(P) = T_{\text{tp}}[1 + (P - P_{\text{tp}})/161.2]^{1/1.72}$ depressed by \texttt{11\%} \texttt{Si/O/S} outer-core eutectic partitioning intersects the core adiabat at \texttt{5,150 km} ($P_{\text{ICB}} = 331.0\,\text{GPa}$) at \textbf{$T_{\text{ICB}} = 5,477\,\text{K}$}. In the liquid outer core ($1,221.5 < r < 3,480\,\text{km}$, $T > T_m$), $\mu_{\text{shear}} \equiv 0 \implies v_S^{\text{OC}} = 0.00\,\text{km/s}$. Inside the solid inner core ($r < 1,221.5\,\text{km}$, homologous temperature $T/T_m \in [0.96, 1.00]$), anharmonic defect-mediated premelting softening (\texttt{Martorell et al. 2013}) reduces the cold shear modulus $\mu_0(P)$ to $\mu_{\text{IC}}(P, T)$, bringing $v_S(r = 600\,\text{km}) = \sqrt{\mu_{\text{IC}}/\rho}$ down to \textbf{\texttt{3.70 km/s}} (\texttt{PREM}: \texttt{3.60 km/s})!
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{4. Zero-$G$ WEP, 72-Archive Provenance (\texttt{F329}) \& Primary References}
+
+\texttt{Sector 4} confirms $G_{\text{bare}} \equiv 0.0$, $\eta_{\text{WEP}} = 2.22 \times 10^{-16}$ from unit crystal cells to $M_\oplus$, Layer-0 inversions $< 10^{-15}$, and \texttt{72/72} frozen \texttt{v4.3--v4.9} archives:
+
+\begin{verbatim}
+python -B cufd/benchmarks/quasiparticle_g0w0_solids_highpt_prem_transitions.py --recompute
+python -B verify_quasiparticle_g0w0_highpt_prem_transitions.py
+\end{verbatim}
+
+\textbf{Primary Literature References:}
+\begin{enumerate}
+  \item Hedin, L. (1965), \textit{Phys. Rev.} \textbf{139}, A796; Hybertsen, M. S. \& Louie, S. G. (1986), \textit{PRB} \textbf{34}, 5390 [\texttt{G0W0} \texttt{GPP} quasiparticle band gaps].
+  \item Katsura, T. et al. (2004), \textit{JGR} \textbf{109}, B02209; Katsura, T. et al. (2010), \textit{PEPI} \textbf{183}, 212 [\texttt{410/660 km} mantle phase transitions].
+  \item Anzellini, S. et al. (2013), \textit{Science} \textbf{340}, 464 [\texttt{hcp-Fe} laser-heated DAC melting]; Dziewonski, A. M. \& Anderson, D. L. (1981), \textit{PEPI} \textbf{25}, 297 [\texttt{PREM}].
+\end{enumerate}
+\end{document}
