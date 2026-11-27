@@ -175,16 +175,16 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
         "title": "Symplectic Phase-Space Field Theory V: Microscopic (4+274)D Spin^c Orbifold Spectral Action, Gross-Perry-Sorkin Hopf Worldline Instantons, Yukawa Overlap Textures, and Seesaw Baryogenesis",
         "abstract": (
             "Audits the UV topological boundary conditions of Paper IV via explicit, non-circular Zero-G quantum "
-            "path integrals and spectral geometry (Stages A1-A7, independent of standalone Papers I-III): proves "
+            "path integrals and spectral geometry (Stages A1-A8, independent of standalone Papers I-III): proves "
             "(4+274)D Spin^c Weyl reduction on CP^137/Z_3 with 1-loop Hosotani global minimum (48, 45, 45) yielding "
             "3 x 16 chiral SM generations (zero mirrors, all 6 anomalies = 0) and Theorem A1-3 (sin^2 theta_W = 3/13); "
-            "evaluates the 164,400-branch S^275/Z_3 Sakharov saddle (falsifying bare tree G != 0 by 6.4e-53, 279D boson "
-            "shift < 3e-37) with UV-finite Wigner Bessel 2*K_0(2*M*l_0) matching to narrow alpha_EM^-1(0) into "
-            "[136.854, 137.214] (+-0.13%, midpoint -15.6 ppm); converges G on smooth Gross-Perry-Sorkin Hopf solitons "
-            "at 2-loop QED (-22.39 ppm, inside CODATA 1-sigma); proves symplectic moment-map equivalence (< 10^-16) to "
-            "Gate 96, left-handed 1-loop SM CKM RGE, and Spin(10) Gauge-Higgs Unification v_EW/M_N in [258.8, 266.9] "
-            "(+0.24% on FLAG 2024 alpha_s); and closes CP^47_fix Majorana pullback seesaw eta_B = 6.202e-10 (+1.61%) "
-            "and Zeldovich 2-loop chiral-pion H_0 and Omega_b(z=0) in [0.04911, 0.05001]."
+            "evaluates the 164,400-branch S^275/Z_3 Sakharov saddle (G_bare != 0 falsified by 6.4e-53, 279D boson shift "
+            "< 3e-37) across all 45 generators of so(10) with UV-finite Wigner Bessel K_0 matching to predict "
+            "alpha_EM^-1(0) = 137.03755 (+11.3 ppm 1L) to 137.11636 (+586 ppm 2L); converges G on Gross-Perry-Sorkin "
+            "Hopf solitons at 2-loop QED (-22.39 ppm, inside CODATA 1-sigma); proves moment-map equivalence (< 10^-16) "
+            "to Gate 96, closes all 7 CKM observables < 1 sigma (RMS = 0.535 sigma) via 2-loop SM + Pati-Salam RGE, and "
+            "closes Spin(10) Gauge-Higgs v_EW/M_N (+0.24%) and M_H in [124.63, 126.04] GeV; and closes CP^47_fix "
+            "Majorana pullback seesaw eta_B = 6.202e-10 (+1.61%) and Zeldovich 2-loop H_0 and Omega_b(z=0)."
         ),
         "chapters": [
             "spsft_paper5_microscopic_orbifold_path_integral_program.md",
