@@ -313,46 +313,46 @@
     "journal_submissions": [
       {
         "filename": "SPSFT_Journal_I_Foundations_Symplectic_Action_and_Relativistic_Gravity.pdf",
-        "n_pages": 55,
+        "n_pages": 109,
         "n_bookmarks": 12,
-        "file_size_bytes": 2350079,
-        "pdf_sha256": "11b905f182791ae63cfa2d4a4361315c0b2ba6671918a7de6c6c5fad24c6f3d1"
+        "file_size_bytes": 11184289,
+        "pdf_sha256": "5d472e4b310bf560f833802ef8940e9d834a860f67de109f82e43cd78e40b51a"
       },
       {
         "filename": "SPSFT_Journal_II_Cosmology_Wavefront_Holonomy_and_Bayesian_Null_Test.pdf",
         "n_pages": 44,
         "n_bookmarks": 11,
-        "file_size_bytes": 1796635,
-        "pdf_sha256": "3eacd85975fd498c517598b7786afb26fe75ec8f5d46985578ed239994452d11"
+        "file_size_bytes": 1796654,
+        "pdf_sha256": "51cc295b4f15910b0f9bef713c27db4da8af271a7051e91d82de64863f0fdcae"
       },
       {
         "filename": "SPSFT_Journal_III_Galactic_Dynamics_256Cubed_Hydro_GSMF_and_Satellites.pdf",
-        "n_pages": 42,
+        "n_pages": 75,
         "n_bookmarks": 9,
-        "file_size_bytes": 2365894,
-        "pdf_sha256": "383b2239f61fed3469baa14afa0fe346e16b76f84387964aff3c3db3f4079f07"
+        "file_size_bytes": 8981695,
+        "pdf_sha256": "bab6d4d25f643ea5cb15e66b6e3b63b5eb81bbcf36e15c673816ab4ee1db6517"
       },
       {
         "filename": "SPSFT_Journal_IV_Subatomic_Hierarchy_FLAG_QCD_and_Nuclear_Foundation.pdf",
-        "n_pages": 80,
+        "n_pages": 149,
         "n_bookmarks": 16,
-        "file_size_bytes": 2410862,
-        "pdf_sha256": "1e63d7b2f565ffb253ab66ceadc8f0acc39196dfd8fcca507b1b305cc84f53dd"
+        "file_size_bytes": 14245554,
+        "pdf_sha256": "cc1908e98b771a4b9bba440defdc7311104d799eb82670338f5595932233222d"
       },
       {
         "filename": "SPSFT_Journal_V_Microscopic_Orbifold_Path_Integral_Program.pdf",
-        "n_pages": 15,
+        "n_pages": 18,
         "n_bookmarks": 3,
-        "file_size_bytes": 380576,
-        "pdf_sha256": "ac09b56ea02a55a8136a1b39fe44c3ee18158f8e58ec7f21a014cd51c1adde66"
+        "file_size_bytes": 1004863,
+        "pdf_sha256": "a6b6c650352fd9963300d5910f384b11f97b464d66fc364aaed15855c8d37de9"
       }
     ],
     "spsft_compiled_pdf_monograph": {
       "exists": true,
-      "n_pages": 462,
+      "n_pages": 465,
       "n_outline_bookmarks": 86,
-      "file_size_bytes": 12091223,
-      "pdf_sha256": "257763fac910cf8cbedacc7acfb9c39aafad2a555a6c1b31d374fd452fcdbf4d"
+      "file_size_bytes": 12712180,
+      "pdf_sha256": "2109371bcbf2f2cf628205e6dddd0bb2fc7535a148c6a817f4fbc5d2c10cb812"
     }
   },
   "sector4_wep_and_layer0": {
@@ -405,5 +405,5 @@
       "FLAG24 Nf=5": 213.0
     }
   },
-  "archive_sha256": "ba7651351815beac57b1e49bdb32535a6d404338ef8e83f68a141862b121f5f7"
+  "archive_sha256": "52074f72d8ec543f95e62b7fce5eeac9cddfb9d40e8acf7c53278e50272b32c1"
 }

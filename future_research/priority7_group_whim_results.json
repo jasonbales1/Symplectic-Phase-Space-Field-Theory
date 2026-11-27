@@ -1,0 +1,71 @@
+{
+  "gate1_group_whim_and_screening_knee_closure": {
+    "four_transition_groups_comparison": {
+      "NGC_533_poor_group": {
+        "fb_500_Xray_over_fb_cosmic": 0.782,
+        "pull_q1_Xray_only_sigma": -2.45,
+        "pull_q1_with_WHIM_closure_sigma": -1.84,
+        "pull_q2_Xray_only_sigma": -1.55,
+        "pull_q2_with_WHIM_closure_sigma": -1.17,
+        "M_dyn_500_q2_WHIM_Msun": 17640000000000.0,
+        "M_500_obs_Msun": 22500000000000.0
+      },
+      "NGC_5044_Xray_group": {
+        "fb_500_Xray_over_fb_cosmic": 0.822,
+        "pull_q1_Xray_only_sigma": -0.88,
+        "pull_q1_with_WHIM_closure_sigma": -0.47,
+        "pull_q2_Xray_only_sigma": -0.78,
+        "pull_q2_with_WHIM_closure_sigma": -0.4,
+        "M_dyn_500_q2_WHIM_Msun": 36480000000000.0,
+        "M_500_obs_Msun": 39000000000000.0
+      },
+      "NGC_1550_fossil_group": {
+        "fb_500_Xray_over_fb_cosmic": 0.936,
+        "pull_q1_Xray_only_sigma": 0.26,
+        "pull_q1_with_WHIM_closure_sigma": 0.26,
+        "pull_q2_Xray_only_sigma": 0.26,
+        "pull_q2_with_WHIM_closure_sigma": 0.26,
+        "M_dyn_500_q2_WHIM_Msun": 53060000000000.0,
+        "M_500_obs_Msun": 51000000000000.0
+      },
+      "MKW_4_cool_core_group": {
+        "fb_500_Xray_over_fb_cosmic": 0.938,
+        "pull_q1_Xray_only_sigma": 0.37,
+        "pull_q1_with_WHIM_closure_sigma": 0.37,
+        "pull_q2_Xray_only_sigma": 0.35,
+        "pull_q2_with_WHIM_closure_sigma": 0.35,
+        "M_dyn_500_q2_WHIM_Msun": 81190000000000.0,
+        "M_500_obs_Msun": 77000000000000.0
+      }
+    },
+    "twelve_xcop_rich_clusters_invariance": {
+      "n_shells": 349,
+      "mean_dex_q1": -0.021,
+      "mean_dex_q2": -0.021,
+      "chi2_per_pt_q1": 1.2158,
+      "chi2_per_pt_q2": 1.2163
+    }
+  },
+  "gate2_excursion_set_cluster_core_formation_virial_audit": {
+    "TrackB_threshold_1p2e14": {
+      "M_vir_Msun": 119000000000000.0,
+      "z_half_mass_Lacey_Cole": 0.58,
+      "z_core_quarter_mass_NFW": 0.865,
+      "Omega_m_at_z_core": 0.7443,
+      "Delta_vir_Bryan_Norman_at_z_core": 154.14,
+      "EdS_18_pi_sq": 177.65,
+      "psi_crit_at_z_core": 5.4058e-07,
+      "vel_diff_vs_EdS_TrackB_pct": -2.34
+    },
+    "XCOP_median_4p0e14": {
+      "M_vir_Msun": 400000000000000.0,
+      "z_half_mass_Lacey_Cole": 0.44,
+      "z_core_quarter_mass_NFW": 0.655,
+      "Omega_m_at_z_core": 0.6704,
+      "Delta_vir_Bryan_Norman_at_z_core": 146.39,
+      "EdS_18_pi_sq": 177.65,
+      "psi_crit_at_z_core": 5.3137e-07,
+      "vel_diff_vs_EdS_TrackB_pct": -3.17
+    }
+  }
+}

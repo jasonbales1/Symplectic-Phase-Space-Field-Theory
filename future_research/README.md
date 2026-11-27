@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **Runtime Quarantine From Core `cufd/` Solvers & Synthesis in `SPSFT Paper V`:**  
-> Every script in `future_research/` executes as a standalone strict **Zero-$G$** solver (`zero` imports from `cufd/`) so open microscopic investigations never introduce circular dependencies into the core `cufd/` benchmark suite. The mathematical theorems, non-circular closures, and candid open UV threshold brackets established across these `42` files (`Stages A1–A5b`, `Track B`, and `Priorities #1–#6`) are synthesized in root manuscript [`../spsft_paper5_microscopic_orbifold_path_integral_program.md`](../spsft_paper5_microscopic_orbifold_path_integral_program.md) (**`SPSFT Paper V`** of the `SPSFT v1.0.0` Open Preprint Series).
+> Every script in `future_research/` executes as a standalone strict **Zero-$G$** solver (`zero` imports from `cufd/`) so open microscopic investigations never introduce circular dependencies into the core `cufd/` benchmark suite. The mathematical theorems, non-circular closures, and candid open UV threshold brackets established across these `47` files (`Stages A1–A6`, `Track B`, and `Priorities #1–#7`) are synthesized in root manuscript [`../spsft_paper5_microscopic_orbifold_path_integral_program.md`](../spsft_paper5_microscopic_orbifold_path_integral_program.md) (**`SPSFT Paper V`** of the `SPSFT v1.0.0` Open Preprint Series).
 
 ---
 
@@ -50,6 +50,11 @@
 - [`priority5_ew_ckm_and_2loop_qed_results.json`](priority5_ew_ckm_and_2loop_qed_results.json) — Deterministic JSON output of Priority `#5`.
 - [`priority6_group_cluster_transition_catalog_audit.py`](priority6_group_cluster_transition_catalog_audit.py) — **Priority `#6` (20-System Zero-$G$ SPARC + Chandra/XMM Group + 12-XCOP Cluster Catalog Audit):** End-to-end zero-knob `Track B` 6-field PDE verification across 4 SPARC spirals (`< 5 ppm` on `DDO 154`/`NGC 3198`), 4 Chandra/XMM transition groups, and all 12 official X-COP rich clusters (`349` radial shells, `-0.0210 dex`, $\chi^2/\mathrm{pt} = 1.2158$).
 - [`priority6_group_cluster_catalog_results.json`](priority6_group_cluster_catalog_results.json) — Deterministic JSON output of Priority `#6`.
+- [`stage6_unified_gauge_yukawa_bogomolnyi_ew_closure.py`](stage6_unified_gauge_yukawa_bogomolnyi_ew_closure.py) — **Stage A6 Unified Subatomic, Gauge, Moment-Map & Electroweak Closure:** Unifies Embeddings `E1` ($3/13$) and `E2` ($3/8$) with simultaneous 2-loop $(\alpha_{\mathrm{EM}}, \sin^2\theta_W, \alpha_s)$ prediction (`Gate 1`), proves `< 10^-16` symplectic moment-map $\to$ 8D Bogomol'nyi `Gate 96` equivalence (`Gate 2`), evolves the 4-zero CKM texture under exact left-handed 1-loop SM RGE (`Gate 3`), and audits 2-loop Higgs $\mu_{\mathrm{KK}}$ near-criticality (`Gate 4`).
+- [`stage6_unified_closure_results.json`](stage6_unified_closure_results.json) — Deterministic JSON output of Stage A6.
+- [`priority7_group_whim_and_holonomy_knee_closure.py`](priority7_group_whim_and_holonomy_knee_closure.py) — **Priority `#7` (Poor-Group Circumgalactic `WHIM` Closure, Two-Body Holonomy Screening & Lacey–Cole Core Formation Audit):** Lifts `NGC 533` from `-2.45σ` to `-1.84σ` (`WHIM` closure, zero PDE change) / `-1.17σ` ($q=2$ screening, keeping all 12 X-COP clusters invariant at `-0.0210 dex`) and proves $z_{\mathrm{core}} = 0.865$ ($\Omega_m = 0.744$, within `-2.34%` in $\sigma_{\mathrm{crit}}$ of EdS $\Delta_{\mathrm{vir}} = 18\pi^2$).
+- [`priority7_group_whim_results.json`](priority7_group_whim_results.json) — Deterministic JSON output of Priority `#7`.
+- [`generate_paper5_overview_figure.py`](generate_paper5_overview_figure.py) — Deterministic generator for the 6-panel publication figure [`../output/paper5_microscopic_orbifold_overview.png`](../output/paper5_microscopic_orbifold_overview.png).
 
 ---
 

@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   spsft-verification-suite:
-    name: SPSFT v1.0.0 Unit Suite, Frozen Archives & 81-Manuscript LaTeX AST
+    name: SPSFT v1.0.0 Unit Suite, Frozen Archives & 85-Manuscript LaTeX AST
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -51,7 +51,7 @@ jobs:
           pytest -q
           python -B -m unittest discover -s tests -v
 
-      - name: Verify LaTeX pure-ASCII structural AST across all 81 manuscripts
+      - name: Verify LaTeX pure-ASCII structural AST across all 85 manuscripts
         run: |
           python -B export_latex.py
           python -B verify_eight_dim_holonomy_yukawa_ci_pdf_monograph.py

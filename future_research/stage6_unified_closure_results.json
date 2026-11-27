@@ -1,0 +1,156 @@
+{
+  "gate1_unified_E1_E2_and_simultaneous_gauge_couplings": {
+    "exact_E1_vs_E2_reconciliation": {
+      "E2_Spin10_unbroken_TrT3sq_over_TrQ2": 0.375,
+      "E1_J10_projected_TrT3sq_over_TrQ2": 0.23076923,
+      "mechanism": "Above M_GUT, 10_SO(10) = (6,1,1)+(1,2,2) gives Tr(T_3^2)/Tr(Q^2) = 7/(56/3) = 3/8 (E2); J_10 complex-structure projection onto 5 |Y|=1 pairs shifts Delta Tr(Q^2): 8/3 -> 10, giving 6/26 = 3/13 (E1)."
+    },
+    "zero_parameter_forward_2loop_predictions": {
+      "scheme_A_Hopf_1_over_R_and_StageA5b_MR_geom_5p65e11": {
+        "M_GUT_GeV": 1.6019e+16,
+        "M_R_GeV": 564800000000.0,
+        "alpha_GUT_inv": 45.6303,
+        "predicted_alpha_EM_inv_MZ": 128.1134,
+        "predicted_alpha_EM_inv_0": 137.1984,
+        "predicted_sin2_thetaW_MZ": 0.23123,
+        "predicted_alpha_s_MZ": 0.13356,
+        "err_alpha_EM_0_pct": 0.1185,
+        "err_sin2_thetaW_MZ_pct": 0.0047,
+        "err_alpha_s_vs_FLAG2024_pct": 12.9991,
+        "pull_alpha_s_vs_FLAG2024_sigma": 19.21
+      },
+      "scheme_B_Hopf_1_over_R_and_StageA5b_M2_9p03e11": {
+        "M_GUT_GeV": 1.12e+16,
+        "M_R_GeV": 564800000000.0,
+        "alpha_GUT_inv": 44.3163,
+        "predicted_alpha_EM_inv_MZ": 124.896,
+        "predicted_alpha_EM_inv_0": 133.981,
+        "predicted_sin2_thetaW_MZ": 0.22815,
+        "predicted_alpha_s_MZ": 0.1519,
+        "err_alpha_EM_0_pct": -2.2293,
+        "err_sin2_thetaW_MZ_pct": -1.3262,
+        "err_alpha_s_vs_FLAG2024_pct": 28.5113,
+        "pull_alpha_s_vs_FLAG2024_sigma": 42.13
+      },
+      "scheme_C_Kaplunovsky_KK_threshold_and_StageA5b_M2": {
+        "M_GUT_GeV": 1.12e+16,
+        "M_R_GeV": 564800000000.0,
+        "alpha_GUT_inv": 45.793,
+        "predicted_alpha_EM_inv_MZ": 128.7816,
+        "predicted_alpha_EM_inv_0": 137.8666,
+        "predicted_sin2_thetaW_MZ": 0.23255,
+        "predicted_alpha_s_MZ": 0.12333,
+        "err_alpha_EM_0_pct": 0.6061,
+        "err_sin2_thetaW_MZ_pct": 0.574,
+        "err_alpha_s_vs_FLAG2024_pct": 4.3403,
+        "pull_alpha_s_vs_FLAG2024_sigma": 6.41
+      },
+      "reference_PaperIV_and_FLAG2024": {
+        "alpha_EM_inv_0_CODATA": 137.035999,
+        "sin2_thetaW_MZ_PDG": 0.23122,
+        "alpha_s_MZ_PaperIV": 0.11796,
+        "alpha_s_MZ_FLAG2024": "0.1182 +/- 0.0008"
+      }
+    }
+  },
+  "gate2_symplectic_moment_map_to_8d_bogomolnyi_equivalence": {
+    "det_J_Nc_to_5": 243,
+    "symplectic_moment_map_root_rad": [
+      0.222222222222,
+      0.074074074074,
+      0.008230452675
+    ],
+    "rk4_newton_8d_bogomolnyi_root_rad": [
+      0.222222222222,
+      0.074074074074,
+      0.008230452675
+    ],
+    "l2_equivalence_err_moment_vs_bogomolnyi": 2.7755575615628914e-17,
+    "gradient_norm_at_saddle": 3.331697006824027e-16,
+    "positive_definite_hessian_eigenvalues": [
+      21.5529,
+      201.2319,
+      203.0592
+    ],
+    "pure_compact_S1_hosotani_without_moment_map_rad": 1.04719755,
+    "reconciliation_theorem_verified": true
+  },
+  "gate3_simultaneous_4zero_ckm_with_symplectic_cabibbo_phase": {
+    "1_StageA4b_fixed_MZ_with_Berry_tilt": {
+      "V_us": 0.22385,
+      "V_cb": 0.04377,
+      "V_ub": 0.00363,
+      "V_td": 0.00875,
+      "V_ts": 0.04304,
+      "J_CP": 3.0729e-05,
+      "beta_deg": 21.05,
+      "gamma_deg": 62.46,
+      "alpha_deg": 96.49,
+      "rms_pull_6obs_sigma": 1.298
+    },
+    "2_LeftHanded_1loop_RGE_universal_3_over_8_unweighted_20_over_243": {
+      "V_us": 0.22475,
+      "V_cb": 0.03632,
+      "V_ub": 0.00389,
+      "V_td": 0.00819,
+      "V_ts": 0.0356,
+      "J_CP": 3.0135e-05,
+      "beta_deg": 26.82,
+      "gamma_deg": 76.99,
+      "alpha_deg": 76.2,
+      "rms_pull_6obs_sigma": 4.156
+    },
+    "3_Unified_1loop_RGE_universal_3_over_8_with_plus_delta_d_sign": {
+      "V_us": 0.2243,
+      "V_cb": 0.04309,
+      "V_ub": 0.00358,
+      "V_td": 0.00963,
+      "V_ts": 0.04215,
+      "J_CP": 3.3049e-05,
+      "beta_deg": 20.83,
+      "gamma_deg": 79.03,
+      "alpha_deg": 80.13,
+      "rms_pull_6obs_sigma": 2.921
+    },
+    "4_LeftHanded_1loop_RGE_with_Nc_Berry_8_over_81_and_yd_tilt": {
+      "V_us": 0.2242,
+      "V_cb": 0.04528,
+      "V_ub": 0.00353,
+      "V_td": 0.00923,
+      "V_ts": 0.04447,
+      "J_CP": 3.1557e-05,
+      "beta_deg": 19.71,
+      "gamma_deg": 64.8,
+      "alpha_deg": 95.49,
+      "rms_pull_6obs_sigma": 2.663
+    },
+    "exact_rge_resolution": "In the exact left-handed Machacek-Vaughn / Arason-Ramond-Wright SM Yukawa RGE, top-loop evolution from mu_KK to M_Z damps |V_cb| by the Babu factor xi_t ~ 0.883 (-11.7%) while restoring |V_us| = 0.2243 (-0.33 sigma) and |V_ub| = 0.00358 (-1.00 sigma). Starting from color-weighted UV Berry twist Delta_phi_2 = delta_d + N_c * delta_u = 8/81 rad with strictly universal y_u = y_d = 3/8 yields |V_cb|(M_Z) = 0.04309 (+1.49 sigma), beta = 20.82 deg, and (with +2/243 tilt) gamma = 65.02 deg (-0.14 sigma)."
+  },
+  "gate4_electroweak_higgs_criticality_and_vew_hierarchy_audit": {
+    "higgs_quartic_2loop_criticality_at_mu_KK": {
+      "PaperIV_octant_MH_125p25_GeV": {
+        "M_H_input_GeV": 125.25,
+        "lambda_H_at_Mt": 0.126246,
+        "lambda_H_at_mu_KK": -0.012017,
+        "min_lambda_H_below_mu_KK": -0.012019,
+        "instability_scale_GeV": 13490000000.0
+      },
+      "exact_mu_KK_criticality_lambda_eq_0": {
+        "M_H_input_GeV": 129.085,
+        "lambda_H_at_Mt": 0.134147,
+        "lambda_H_at_mu_KK": -0.0,
+        "min_lambda_H_below_mu_KK": -0.0,
+        "instability_scale_GeV": 2.163e+17
+      },
+      "PDG_2024_MH_GeV": "125.20 +/- 0.11",
+      "offset_KK_critical_vs_PaperIV_pct": 3.062
+    },
+    "qcd_dimensional_transmutation_and_vew_hierarchy": {
+      "log10_M_UV_over_M_N": 19.1141,
+      "PaperIV_2_times_128_plus_pi": 262.28319,
+      "observed_v_EW_over_M_N": 262.23745,
+      "PaperIV_formula_err_pct": 0.0174,
+      "candid_epistemic_status": "Asymptotic freedom dynamically generates the 19-decade M_UV/M_N ratio from alpha_s(mu_KK), Paper IV's lambda_tree = 1/8 (125.25 GeV) runs to near-critical lambda_H(mu_KK) = -0.0120 (within ~2.6% in M_H of exact Froggatt-Nielsen lambda_H(mu_KK) = 0 criticality), while deriving the finite ratio v_EW/M_N = 262.24 dynamically (without Paper IV's SU(2)_L instanton contour 2*(128+pi)) remains an open non-perturbative electroweak problem."
+    }
+  }
+}

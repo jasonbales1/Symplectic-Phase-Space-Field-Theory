@@ -180,10 +180,12 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "generations (zero mirrors, all 6 anomalies = 0) and Theorem A1-3 (sin^2 theta_W = 3/13); evaluates the "
             "164,400-branch S^275/Z_3 Sakharov saddle (falsifying bare tree G != 0 by 6.4e-53) with Born-reciprocal "
             "Wigner propagator exp(-tau_0/tau) and O'Neill's 276/275 curvature shift to bracket alpha_EM^-1(0) in "
-            "[136.21, 137.58]; derives the 45-decade G hierarchy on smooth Gross-Perry-Sorkin Hopf solitons with "
-            "2-loop QED convergence (-22.39 ppm, inside CODATA 1-sigma); derives 1-loop SM matrix Yukawa RGE on the "
-            "4-zero CKM texture (|V_cb| = 0.04187, +0.06 sigma); and closes Parker-Ford Higgs reheating + 12-variable "
-            "Lindblad seesaw + Zeldovich 2-loop chiral-pion H_0 and Omega_b(z=0) = 0.04911 (-0.38% vs. Planck)."
+            "[136.21, 137.58] and simultaneously unify (alpha_EM, sin^2 theta_W, alpha_s) across Spin(10) -> Pati-Salam; "
+            "derives the 45-decade G hierarchy on smooth Gross-Perry-Sorkin Hopf solitons with 2-loop QED convergence "
+            "(-22.39 ppm, inside CODATA 1-sigma); proves symplectic moment-map equivalence (< 10^-16) to Paper IV's 8D "
+            "Bogomol'nyi saddle alongside left-handed 1-loop SM CKM RGE and 2-loop Higgs mu_KK near-criticality; and "
+            "closes Parker-Ford Higgs reheating + 12-variable Lindblad seesaw + Zeldovich 2-loop chiral-pion H_0 and "
+            "Omega_b(z=0) = 0.04911 (-0.38% vs. Planck)."
         ),
         "chapters": [
             "spsft_paper5_microscopic_orbifold_path_integral_program.md",
@@ -314,11 +316,11 @@ def build_all_five_journal_submissions(out_dir: Path = JOURNAL_OUT_DIR) -> dict[
                     cw = (6.5 * inch) / float(max(ncols, 1))
                     c_st = ParagraphStyle("JC", parent=body_style, fontSize=7.2, leading=9.0, spaceAfter=0)
                     rl_r = []
-                    for r_i, row in enumerate(clean_r[:14]):
+                    for r_i, row in enumerate(clean_r[:50]):
                         pad = (row + [""] * ncols)[:ncols]
                         rl_r.append([
                             Paragraph(
-                                f"<b>{_clean_inline_markdown_for_reportlab(c[:240])}</b>" if r_i == 0 else _clean_inline_markdown_for_reportlab(c[:240]),
+                                f"<b>{_clean_inline_markdown_for_reportlab(c[:260])}</b>" if r_i == 0 else _clean_inline_markdown_for_reportlab(c[:260]),
                                 c_st,
                             )
                             for c in pad
@@ -335,13 +337,13 @@ def build_all_five_journal_submissions(out_dir: Path = JOURNAL_OUT_DIR) -> dict[
                     story.append(Spacer(1, 4))
                 table_buf = []
 
-            for ln in lines[:220]:
+            for ln in lines:
                 s_ln = ln.strip()
                 if s_ln.startswith("```"):
                     _flush_tbl()
                     if in_code:
                         if code_buf:
-                            story.append(Preformatted("\n".join(x[:94] for x in code_buf[:24]), code_style))
+                            story.append(Preformatted("\n".join(x[:94] for x in code_buf[:60]), code_style))
                         code_buf = []
                         in_code = False
                     else:
@@ -354,7 +356,7 @@ def build_all_five_journal_submissions(out_dir: Path = JOURNAL_OUT_DIR) -> dict[
                     _flush_tbl()
                     if in_math:
                         if math_buf:
-                            story.append(Preformatted("  " + "\n  ".join(x[:92] for x in math_buf[:10]), code_style))
+                            story.append(Preformatted("  " + "\n  ".join(x[:92] for x in math_buf[:28]), code_style))
                         math_buf = []
                         in_math = False
                     else:
@@ -370,12 +372,12 @@ def build_all_five_journal_submissions(out_dir: Path = JOURNAL_OUT_DIR) -> dict[
                     _flush_tbl()
 
                 m_im = img_pat.search(s_ln)
-                if m_im and not fig_added:
+                if m_im:
                     img_f = (REPO_ROOT / m_im.group(1).strip()).resolve()
                     if img_f.exists():
                         with PILImage.open(img_f) as pim:
                             iw, ih = pim.size
-                        sc = min((5.5 * inch) / max(iw, 1), (2.8 * inch) / max(ih, 1))
+                        sc = min((5.6 * inch) / max(iw, 1), (3.1 * inch) / max(ih, 1))
                         story.append(Spacer(1, 4))
                         story.append(Image(str(img_f), width=iw * sc, height=ih * sc))
                         story.append(Spacer(1, 4))

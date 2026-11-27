@@ -304,7 +304,7 @@
       "n_output_figures_png": 99,
       "n_journal_submission_pdfs": 5,
       "monograph_exists": true,
-      "monograph_pages": 462
+      "monograph_pages": 465
     },
     "max_wep_eotvos_rel_err": 2.415477481687272e-16,
     "max_layer0_inversion_err": 8.881784197001252e-16
@@ -332,5 +332,5 @@
       "8^4 Acc": 0.812
     }
   },
-  "archive_sha256": "0adef351bf3fca75bdff088c854eab10a7b4b4279b3a1d3df24d6eec1907c172"
+  "archive_sha256": "66b0643a19aec121342c438aaa912c001cd7cca6837ee25defd3f4e970f767a3"
 }
