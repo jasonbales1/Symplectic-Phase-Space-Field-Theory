@@ -1,0 +1,118 @@
+{
+  "gate1_279d_graviton_suppression_and_wigner_k0_alpha_closure": {
+    "exact_279D_boson_to_spinor_suppression_theorem": {
+      "D_total_spacetime": 279,
+      "TT_graviton_polarizations": 38502,
+      "Spin10_bulk_vector_polarizations": 12465,
+      "total_bosonic_DOF": 50967,
+      "Spinc_spinor_components_2_to_137": 1.74225e+41,
+      "boson_to_spinor_ratio": 2.92536e-37,
+      "Rubin_Ordonez_min_TT_graviton_eigenvalue": 550,
+      "Matsushima_Killing_1form_eigenvalue_2N": 274,
+      "R_star_shift_from_bulk_279D_gravitons_and_vectors": "< 3.0e-37 (exact invariance)"
+    },
+    "uv_finite_wigner_bessel_K0_threshold_closure": {
+      "pinned_worldline_scale_mu_WL_over_invR": 0.849702,
+      "pinned_worldline_scale_mu_WL_GeV": 1.84851e+17,
+      "untwisted_first_KK_shell_K0_suppression": 7.3416e-15,
+      "SM_only_baseline_at_mu_WL": 136.1083,
+      "H10_fixed_locus_1loop_screening_shift": 1.9506,
+      "scheme_W1_PS_coset_Hopf_harmonic_1_over_R": {
+        "coset_antiscreening_shift": -1.2048,
+        "predicted_alpha_EM_inv_0": 136.8542,
+        "rel_err_vs_CODATA_pct": -0.1327
+      },
+      "scheme_W2_SU5_coset_Killing_norm_sqrt2_over_R": {
+        "coset_antiscreening_shift": -0.8454,
+        "predicted_alpha_EM_inv_0": 137.2136,
+        "rel_err_vs_CODATA_pct": 0.1296
+      },
+      "coset_bracket_midpoint_alpha_EM_inv_0": 137.0339,
+      "midpoint_offset_vs_CODATA_ppm": -15.6,
+      "bracket_narrowing_factor_vs_Priority3": 3.8
+    }
+  },
+  "gate2_h10_radiative_mass_and_spin10_ghu_vew_closure": {
+    "H10_twisted_pairs_1loop_hosotani_mass": {
+      "tree_level_mass_on_CP44_fixed_locus_GeV": 0.0,
+      "E2_ABQ_1loop_radiative_mass_GeV": 5893900000000000.0,
+      "E1_Wigner_1loop_radiative_mass_GeV": 6403900000000000.0,
+      "dynamically_generates_1e16_GUT_threshold": true
+    },
+    "electroweak_scale_mechanisms_audit": {
+      "pure_SM_1loop_Coleman_Weinberg_no_go": {
+        "B_CW_quartic_coeff": -0.00436177,
+        "status": "FALSIFIED (B_CW < 0 from -4 m_t^4 gives UV maximum, not minimum)"
+      },
+      "QCD_running_Pagels_Stokar_top_condensate": {
+        "predicted_v_EW_GeV": 223.96,
+        "rel_err_pct": -9.04
+      },
+      "Spin10_Hosotani_Gauge_Higgs_Unification_y_t_eq_g10_over_sqrt2": {
+        "scheme_A_1_over_R_twisted_MGUT": {
+          "y_t_UV_g10_over_sqrt2": 0.33729,
+          "y_t_MSbar_at_Mt": 0.95034,
+          "alpha_s_at_Mt": 0.11095,
+          "predicted_v_EW_GeV": 242.96,
+          "predicted_v_EW_over_M_N": 258.766,
+          "rel_err_vs_observed_262p24_pct": -1.324
+        },
+        "scheme_C_Wigner_KK_matched": {
+          "y_t_UV_g10_over_sqrt2": 0.33286,
+          "y_t_MSbar_at_Mt": 0.92149,
+          "alpha_s_at_Mt": 0.10417,
+          "predicted_v_EW_GeV": 250.568,
+          "predicted_v_EW_over_M_N": 266.869,
+          "rel_err_vs_observed_262p24_pct": 1.766
+        },
+        "FLAG2024_alpha_s_matched_trajectory": {
+          "y_t_UV_g10_over_sqrt2": 0.33505,
+          "y_t_MSbar_at_Mt": 0.93552,
+          "alpha_s_at_Mt": 0.10745,
+          "predicted_v_EW_GeV": 246.811,
+          "predicted_v_EW_over_M_N": 262.867,
+          "rel_err_vs_observed_262p24_pct": 0.24
+        },
+        "observed_v_EW_over_M_N": 262.23745,
+        "PaperIV_2_times_128_plus_pi": 262.28319
+      }
+    }
+  },
+  "gate3_cp47_fubini_study_majorana_overlap_seesaw_closure": {
+    "CP47_fix_O2_Majorana_overlap_verification": {
+      "complex_dim_M": 47,
+      "exact_sym_projector_denom_48x49": 2352,
+      "analytic_diag_2_over_2352": 0.00085034,
+      "S95_Monte_Carlo_diag": 0.00084262,
+      "diag_mc_rel_err": 0.00908,
+      "analytic_offdiag_1_over_2352": 0.00042517,
+      "S95_Monte_Carlo_offdiag": 0.00042094,
+      "offdiag_mc_rel_err": 0.00994,
+      "kahler_pullback_rank_ratio_48_over_138": 0.34782609
+    },
+    "lindblad_12var_CP47_pullback_closures": {
+      "primary_O2_vs_O11_Chern_diff_pullback": {
+        "K_1_washout": 0.3828,
+        "eta_B_predicted": 6.2021e-10,
+        "rel_err_vs_Planck_6p104_pct": 1.61,
+        "implied_ZeroG_Omega_b_z0": 0.05001,
+        "err_Omega_b_vs_Planck_0p04930_pct": 1.44
+      },
+      "CP47_pullback_of_StageA5b_Spin10_Berry": {
+        "K_1_washout": 0.6256,
+        "eta_B_predicted": 6.4501e-10,
+        "rel_err_vs_Planck_6p104_pct": 5.67,
+        "implied_ZeroG_Omega_b_z0": 0.05201,
+        "err_Omega_b_vs_Planck_0p04930_pct": 5.5
+      },
+      "CP47_O2_trace_3_over_49_pullback": {
+        "K_1_washout": 0.5235,
+        "eta_B_predicted": 6.3964e-10,
+        "rel_err_vs_Planck_6p104_pct": 4.79,
+        "implied_ZeroG_Omega_b_z0": 0.05158,
+        "err_Omega_b_vs_Planck_0p04930_pct": 4.62
+      },
+      "bracket_collapse_summary": "Upper seesaw spread narrowed from +24.06% (ambient CP^137) to +1.57% (+5.63% max across all CP^47_fix pullbacks)."
+    }
+  }
+}

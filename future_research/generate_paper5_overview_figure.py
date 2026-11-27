@@ -25,14 +25,15 @@ def main() -> None:
     p3 = json.loads((fr_dir / "priority3_kk_threshold_results.json").read_text(encoding="utf-8"))
     p5 = json.loads((fr_dir / "priority5_ew_ckm_and_2loop_qed_results.json").read_text(encoding="utf-8"))
     s6 = json.loads((fr_dir / "stage6_unified_closure_results.json").read_text(encoding="utf-8"))
+    s7 = json.loads((fr_dir / "stage7_uv_three_closures_results.json").read_text(encoding="utf-8"))
     s5b = json.loads((fr_dir / "stage5b_closure_results.json").read_text(encoding="utf-8"))
     p7 = json.loads((fr_dir / "priority7_group_whim_results.json").read_text(encoding="utf-8"))
 
     plt.rcParams.update({"font.size": 9.0, "axes.titlesize": 9.8, "axes.labelsize": 8.8})
     fig, axes = plt.subplots(2, 3, figsize=(15.5, 9.2), dpi=220)
     fig.suptitle(
-        "SPSFT Paper V — Microscopic (4+274)D Spin^c Orbifold Spectral Action, Hopf Instantons & Zero-Knob Track B Summary",
-        fontsize=12.2,
+        "SPSFT Paper V (Stages A1-A7) — (4+274)D Spin^c Orbifold, Wigner K_0 alpha_EM, Hopf G, GHU v_EW & Track B Summary",
+        fontsize=11.8,
         fontweight="bold",
         y=0.98,
     )
@@ -57,27 +58,27 @@ def main() -> None:
                 fontsize=8.0, fontweight="bold", color="#1b4f72")
     ax.grid(axis="y", alpha=0.3)
 
-    # Panel (b): Priority #3 & Stage A6 alpha_EM^-1(0) UV Threshold Matching Bracket
+    # Panel (b): Priority #3 & Stage A7 UV-Finite Wigner Bessel K_0 Closure of alpha_EM^-1(0)
     ax = axes[0, 1]
     presc = p3["gate2_kk_threshold_and_msbar_scale_matching"]["threshold_matching_prescriptions"]
-    labels_b = ["l0 MSbar\n(0.85/R*)", "1 / R*\n(1.00/R*)", "E1 Spin(10)->PS\n(Stage A6)", "Lambda_MS\n(9.98/R*)"]
+    w7 = s7["gate1_279d_graviton_suppression_and_wigner_k0_alpha_closure"]["uv_finite_wigner_bessel_K0_threshold_closure"]
+    labels_b = ["1 / R*\n(Prior #3)", "Stage A7 W1\n(PS K0)", "Stage A7 Mid\n(-15.6 ppm)", "Stage A7 W2\n(SU5 K0)", "Lambda_MS\n(Prior #3)"]
     vals_b = [
-        presc["Hopf_S275_worldline_l0_MSbar"]["predicted_alpha_EM_inv_0"],
         presc["Hopf_S275_mu_1_over_R"]["predicted_alpha_EM_inv_0"],
-        s6["gate1_unified_E1_E2_and_simultaneous_gauge_couplings"]["zero_parameter_forward_2loop_predictions"][
-            "scheme_A_Hopf_1_over_R_and_StageA5b_MR_geom_5p65e11"
-        ]["predicted_alpha_EM_inv_0"],
+        w7["scheme_W1_PS_coset_Hopf_harmonic_1_over_R"]["predicted_alpha_EM_inv_0"],
+        w7["coset_bracket_midpoint_alpha_EM_inv_0"],
+        w7["scheme_W2_SU5_coset_Killing_norm_sqrt2_over_R"]["predicted_alpha_EM_inv_0"],
         presc["Hopf_S275_spectral_Lambda_MSbar"]["predicted_alpha_EM_inv_0"],
     ]
-    ax.plot(range(4), vals_b, "o-", color="#1f618d", lw=1.8, markersize=7, label="S^275/Z_3 Sakharov + 2L RG")
+    ax.plot(range(5), vals_b, "o-", color="#1f618d", lw=1.8, markersize=6.5, label="S^275/Z_3 + Wigner K_0 + 2L RG")
     ax.axhline(137.035999, color="#c0392b", ls="--", lw=1.4, label="CODATA 2022 (137.036)")
-    ax.fill_between(range(4), 136.205, 137.576, color="#aed6f1", alpha=0.28, label="Zero-Param UV Band [-0.61%, +0.39%]")
-    ax.set_xticks(range(4))
-    ax.set_xticklabels(labels_b, fontsize=7.6)
+    ax.fill_between(range(5), 136.854, 137.214, color="#82e0aa", alpha=0.40, label="Stage A7 Wigner K_0 [+-0.13%]")
+    ax.set_xticks(range(5))
+    ax.set_xticklabels(labels_b, fontsize=7.1)
     ax.set_ylabel(r"Predicted $\alpha_{\mathrm{EM}}^{-1}(0)$")
-    ax.set_title(r"(b) Priority #3 & Stage A6: $\alpha_{\mathrm{EM}}^{-1}(0)$ UV Bracket")
-    ax.set_ylim(135.6, 138.1)
-    ax.legend(fontsize=7.3, loc="lower right")
+    ax.set_title(r"(b) Stage A7: Wigner $K_0$ $\alpha_{\mathrm{EM}}^{-1}(0)$ Closure ($\pm 0.13\%$)")
+    ax.set_ylim(135.9, 137.9)
+    ax.legend(fontsize=7.0, loc="lower right")
     ax.grid(alpha=0.3)
 
     # Panel (c): Priority #5B 0L -> 1L -> 2L QED Convergence on Emergent G

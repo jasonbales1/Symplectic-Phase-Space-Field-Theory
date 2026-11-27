@@ -316,43 +316,43 @@
         "n_pages": 109,
         "n_bookmarks": 12,
         "file_size_bytes": 11184289,
-        "pdf_sha256": "5d472e4b310bf560f833802ef8940e9d834a860f67de109f82e43cd78e40b51a"
+        "pdf_sha256": "b529e37d886f9ab6b36775d0fcda818134bcd29ead83363ea82f03c479160264"
       },
       {
         "filename": "SPSFT_Journal_II_Cosmology_Wavefront_Holonomy_and_Bayesian_Null_Test.pdf",
         "n_pages": 44,
         "n_bookmarks": 11,
         "file_size_bytes": 1796654,
-        "pdf_sha256": "51cc295b4f15910b0f9bef713c27db4da8af271a7051e91d82de64863f0fdcae"
+        "pdf_sha256": "34bf1d6f2c4e7d3d8975f7ba0e69da7f1d72acd14ec57dd740f6303b28e77a33"
       },
       {
         "filename": "SPSFT_Journal_III_Galactic_Dynamics_256Cubed_Hydro_GSMF_and_Satellites.pdf",
         "n_pages": 75,
         "n_bookmarks": 9,
         "file_size_bytes": 8981695,
-        "pdf_sha256": "bab6d4d25f643ea5cb15e66b6e3b63b5eb81bbcf36e15c673816ab4ee1db6517"
+        "pdf_sha256": "55c36fa81cf04d8736c7df8692a4bbde97da4d7b271ce1978b67154bb4efbee3"
       },
       {
         "filename": "SPSFT_Journal_IV_Subatomic_Hierarchy_FLAG_QCD_and_Nuclear_Foundation.pdf",
         "n_pages": 149,
         "n_bookmarks": 16,
-        "file_size_bytes": 14245554,
-        "pdf_sha256": "cc1908e98b771a4b9bba440defdc7311104d799eb82670338f5595932233222d"
+        "file_size_bytes": 14245607,
+        "pdf_sha256": "020cd1358c6af2bc9cbbd42870217b4bbf8adb72d2dfa3e13c8e6d5d0880ab1a"
       },
       {
         "filename": "SPSFT_Journal_V_Microscopic_Orbifold_Path_Integral_Program.pdf",
         "n_pages": 18,
         "n_bookmarks": 3,
-        "file_size_bytes": 1004863,
-        "pdf_sha256": "a6b6c650352fd9963300d5910f384b11f97b464d66fc364aaed15855c8d37de9"
+        "file_size_bytes": 1025838,
+        "pdf_sha256": "96fca3f06d9af3f961451f5bd6c00a90eb1bdfd3fbe4963040e232b4a12a194f"
       }
     ],
     "spsft_compiled_pdf_monograph": {
       "exists": true,
       "n_pages": 465,
       "n_outline_bookmarks": 86,
-      "file_size_bytes": 12712180,
-      "pdf_sha256": "2109371bcbf2f2cf628205e6dddd0bb2fc7535a148c6a817f4fbc5d2c10cb812"
+      "file_size_bytes": 12732583,
+      "pdf_sha256": "6761cc754013acbda577e6db616321d38d19f7bedfc4be8fa69317914ef23d77"
     }
   },
   "sector4_wep_and_layer0": {
@@ -405,5 +405,5 @@
       "FLAG24 Nf=5": 213.0
     }
   },
-  "archive_sha256": "52074f72d8ec543f95e62b7fce5eeac9cddfb9d40e8acf7c53278e50272b32c1"
+  "archive_sha256": "5d7147977a411982b10060b99c68c6abfed8ab73715f196680a5dd26d92b8df1"
 }
