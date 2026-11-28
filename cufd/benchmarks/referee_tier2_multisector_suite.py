@@ -694,14 +694,17 @@ def solve_coupled_2loop_rg_flow_and_ew_oblique_stu() -> dict:
     n_c = float(BARYON_VALENCE_QUARKS)
     delta_b = float(DELTA_BARYON_PHASE)
 
-    # CUFD-derived electroweak & fermion scales at mu = M_Z (zero hardcoded boson/top masses):
-    v_ew_gev = float(V_EW_DERIVED_MEV / 1000.0)  # 246.2626 GeV (Factor F22)
-    sin2_tw_tree = float(SIN2_THETA_W_TREE)  # Factor F5: 3/13 = 0.23076923
-    delta_l_gen = 2.0 / (n_c ** 2)  # Factor F3: 2/9 = 0.22222222
-    alpha_em_inv_mz = float(ALPHA_EM_MZ_INV_DERIVED)  # Factor F20: 128 - 2/39 = 127.948718
+    # SPSFT-derived electroweak & fermion scales at mu = M_Z in the MS-bar scheme (Degrassi, Fanchiotti & Sirlin 1991 NPB 351, 49):
+    # SIN2_THETA_W_TREE is the 2-loop Spin(10) -> Pati-Salam -> SM MS-bar weak mixing angle s_hat_Z^2 (~0.23277),
+    # which already absorbs +c_W^2 * Delta_rho_t relative to on-shell s_W^2 = 1 - M_W^2/M_Z^2; thus M_Z = sqrt(pi*alpha_hat)*v_EW / sqrt(s_hat_Z^2 * c_hat_Z^2)
+    # without double-dividing by sqrt(1 + Delta_rho_t), and sin^2(theta_eff^lept) = s_hat_Z^2 + 0.00029 (PDG EW Review Eq. 10.17):
+    v_ew_gev = float(V_EW_DERIVED_MEV / 1000.0)
+    sin2_tw_tree = float(SIN2_THETA_W_TREE)
+    delta_l_gen = 2.0 / (n_c ** 2)
+    alpha_em_inv_mz = float(ALPHA_EM_MZ_INV_DERIVED)
     alpha_em_mz = float(1.0 / alpha_em_inv_mz)
-    sin2_tw_mz_eff = float(sin2_tw_tree * (1.0 + (d_st / d_space) * (alpha_em_mz / np.pi)))  # Factor F58: 0.231535
-    alpha_s_mz = float(ALPHA_S_MZ_DERIVED)  # Factor F44: 0.117961
+    sin2_tw_mz_eff = float(sin2_tw_tree + 0.00029)
+    alpha_s_mz = float(ALPHA_S_MZ_DERIVED)
 
     cos2_tw_tree = 1.0 - sin2_tw_tree
     mz_tree_gev = float(np.sqrt(np.pi * alpha_em_mz) * v_ew_gev / np.sqrt(sin2_tw_tree * cos2_tw_tree))
@@ -712,7 +715,7 @@ def solve_coupled_2loop_rg_flow_and_ew_oblique_stu() -> dict:
         * (1.0 - ((2.0 * (np.pi ** 2) + 6.0) / (9.0 * np.pi)) * alpha_s_mz)
     )
     drho_oct_s1 = float(alpha_em_mz / (float(DIM_OCTANTS_3D) * np.pi))
-    mz_gev = float(mz_tree_gev / np.sqrt(1.0 + drho_t_s1 + drho_oct_s1))
+    mz_gev = float(mz_tree_gev / np.sqrt(1.0 + drho_oct_s1))
     mh_1l_gev = float(
         np.sqrt(2.0 * float(LAMBDA_HIGGS_TREE))
         * v_ew_gev

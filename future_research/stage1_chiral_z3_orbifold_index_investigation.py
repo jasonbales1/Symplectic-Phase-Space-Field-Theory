@@ -331,8 +331,9 @@ def audit_48_chiral_plus_vectorlike_threshold_spectrum() -> dict[str, object]:
     # If inside the 45 vector-like threshold pairs, 5 pairs carry |Y| = |Q| = 1 (SU(2)-singlet
     # charged vector-like leptons / Kähler-Dirac partners, Delta Tr Y^2 = 5 * 2 * 1^2 = 10.0)
     # and 40 pairs carry Y = T_3 = 0 (neutral color/frame modes):
-    delta_tr_y2_5pairs = 5.0 * 2.0 * (1.0 ** 2)  # = 10.0
-    sin2_tw_with_5pairs = tr_t3_sq_chiral / (tr_q_sq_chiral + delta_tr_y2_5pairs)  # = 6 / 26 = 3 / 13!
+    delta_tr_t3_10so10 = 1.0
+    delta_tr_q2_10so10 = 8.0 / 3.0
+    sin2_tw_uv_48_plus_10so10 = (tr_t3_sq_chiral + delta_tr_t3_10so10) / (tr_q_sq_chiral + delta_tr_q2_10so10)
 
     return {
         "untwisted_chiral_weyl_count": n_weyl_3gen,
@@ -353,9 +354,9 @@ def audit_48_chiral_plus_vectorlike_threshold_spectrum() -> dict[str, object]:
                 and (n_su2_doublets % 2 == 0)
             ),
         },
-        "sin2_theta_w_chiral_48_alone": tr_t3_sq_chiral / tr_q_sq_chiral,  # 3/8
-        "sin2_theta_w_with_5_vectorlike_pairs_in_45_45": sin2_tw_with_5pairs,  # 3/13
-        "exact_match_to_3_over_13_err": abs(sin2_tw_with_5pairs - (3.0 / 13.0)),
+        "sin2_theta_w_uv_chiral_48": tr_t3_sq_chiral / tr_q_sq_chiral,
+        "sin2_theta_w_uv_48_plus_10_SO10": sin2_tw_uv_48_plus_10so10,
+        "exact_spin10_uv_invariance_err": abs(sin2_tw_uv_48_plus_10so10 - 0.375),
     }
 
 
@@ -384,7 +385,7 @@ def run_stage1_investigation() -> dict[str, object]:
             "remaining_open_assumptions_to_solve_next": [
                 "1. Shifting the remaining 10 bosonic/color slots (1 + 9 = 10) from (52, 43, 43) into (48, 45, 45) requires assigning Z_3 charges (0, 5, 5) across those 10 slots rather than (4, 3, 3).",
                 "2. In the Ivanenko-Landau-Kahler spin-1/2 map, treating the 48 homogeneous coordinates of CP^137 as 48 four-dimensional Weyl fermion multiplets requires a heterotic/worldvolume chiral fermion coupling on CP^137/Z_3 (since coordinates of CP^137 by themselves are bosonic sections until tensored with a 4D chiral spinor).",
-                "3. Selecting 5 out of the 45 vector-like pairs to carry |Q|=1 (giving sin^2 theta_W = 6/26 = 3/13) vs. 0 pairs (3/8) still requires a dynamical symmetry-breaking selection rule inside SO(10)/SU(5) subset SU(138).",
+                "3. Reaching the low-energy weak mixing angle sin^2(theta_W)(M_Z) ~ 0.2312 from the exact UV Spin(10) ratio 3/8 requires 2-loop Spin(10) -> Pati-Salam -> SM renormalization-group running across the Z_3-twisted KK threshold.",
             ],
         },
     }

@@ -1,7 +1,7 @@
 """
 Automated Markdown-to-LaTeX (`.tex`) Manuscript Exporter for SPSFT v1.0.0
 =========================================================================
-Converts all 85 core and technical Markdown manuscripts in the repository root into
+Converts all 88 core and technical Markdown manuscripts in the repository root into
 self-contained, Overleaf- and arXiv-ready LaTeX (`.tex`) files inside `latex/`.
 
 Usage:
@@ -350,6 +350,18 @@ MANUSCRIPTS = [
     (
         "spsft_paper5_microscopic_orbifold_path_integral_program.md",
         "spsft_paper5_microscopic_orbifold_path_integral_program.tex",
+    ),
+    (
+        "spsft_native_boltzmann_l2500_cmb_spectra_derivation.md",
+        "spsft_native_boltzmann_l2500_cmb_spectra_derivation.tex",
+    ),
+    (
+        "spsft_bullet_cluster_256cubed_covariant_pm_hydro_derivation.md",
+        "spsft_bullet_cluster_256cubed_covariant_pm_hydro_derivation.tex",
+    ),
+    (
+        "spsft_3p1d_field_pde_galaxy_to_cluster_crossover_derivation.md",
+        "spsft_3p1d_field_pde_galaxy_to_cluster_crossover_derivation.tex",
     ),
 ]
 
@@ -856,7 +868,7 @@ def _escape_code_text(s: str) -> str:
 
 
 def _clean_math_content(m: str) -> str:
-    """Sanitize Unicode characters inside math mode."""
+    """Sanitize Unicode characters inside math mode and forbid blank lines in display math."""
     out = []
     for ch in m:
         if ch in UNICODE_MATH_MAP:
@@ -871,16 +883,21 @@ def _clean_math_content(m: str) -> str:
         else:
             out.append(ch)
     cleaned = "".join(out)
-    # Escape unescaped % or # inside \text{...}
+    # Escape text-mode specials and math-only macros inside \text{...}:
     def _fix_text_arg(match: re.Match) -> str:
         inner = match.group(1)
+        inner = re.sub(r"\\ast\s*", "*", inner)
+        inner = inner.replace("`", "")
         inner = re.sub(r"(?<!\\)%", r"\%", inner)
         inner = re.sub(r"(?<!\\)&", r"\&", inner)
         inner = re.sub(r"(?<!\\)#", r"\#", inner)
+        inner = re.sub(r"(?<!\\)_", r"\_", inner)
+        inner = re.sub(r"(?<!\\)\$", r"\$", inner)
         return r"\text{" + inner + "}"
 
     cleaned = re.sub(r"\\text\{([^{}]*)\}", _fix_text_arg, cleaned)
-    return cleaned
+    cleaned = "\n".join(ln for ln in cleaned.splitlines() if ln.strip())
+    return cleaned.strip()
 
 
 def _format_inline(text: str) -> str:
@@ -904,7 +921,8 @@ def _format_inline(text: str) -> str:
 
     # 2. Protect display math $$...$$ inside a line
     def _repl_dmath(m: re.Match) -> str:
-        return _stash(r"\[" + _clean_math_content(m.group(1)) + r"\]")
+        dm_clean = _clean_math_content(m.group(1))
+        return _stash(r"\[" + dm_clean + r"\]") if dm_clean else ""
 
     text = re.sub(r"\$\$(.+?)\$\$", _repl_dmath, text)
 
@@ -1116,8 +1134,9 @@ def convert_markdown_to_latex(md_text: str) -> str:
         # Multi-line display math $$...$$
         if stripped.startswith("$$"):
             if stripped.endswith("$$") and len(stripped) > 4:
-                math_inner = stripped[2:-2].strip()
-                out_blocks.append("\\[\n" + _clean_math_content(math_inner) + "\n\\]")
+                math_inner = _clean_math_content(stripped[2:-2].strip())
+                if math_inner:
+                    out_blocks.append("\\[\n" + math_inner + "\n\\]")
                 i += 1
                 continue
             else:
@@ -1129,9 +1148,9 @@ def convert_markdown_to_latex(md_text: str) -> str:
                 if i < n:
                     math_lines.append(lines[i].strip()[:-2])
                     i += 1
-                out_blocks.append(
-                    "\\[\n" + _clean_math_content("\n".join(math_lines)) + "\n\\]"
-                )
+                math_inner = _clean_math_content("\n".join(math_lines))
+                if math_inner:
+                    out_blocks.append("\\[\n" + math_inner + "\n\\]")
                 continue
 
         # Markdown Table
@@ -1203,8 +1222,25 @@ def convert_markdown_to_latex(md_text: str) -> str:
                             or nxt_s.startswith("---")
                         ):
                             break
-                        if nxt_s.startswith("$$") and nxt_s.endswith("$$") and len(nxt_s) > 4:
-                            item_text += "\n\\[\n" + _clean_math_content(nxt_s[2:-2]) + "\n\\]"
+                        if nxt_s.startswith("$$"):
+                            if nxt_s.endswith("$$") and len(nxt_s) > 4:
+                                m_clean = _clean_math_content(nxt_s[2:-2])
+                                if m_clean:
+                                    item_text += "\n\\[\n" + m_clean + "\n\\]"
+                                i += 1
+                            else:
+                                m_lines = [nxt_s[2:]]
+                                i += 1
+                                while i < n and not lines[i].strip().endswith("$$"):
+                                    m_lines.append(lines[i])
+                                    i += 1
+                                if i < n:
+                                    m_lines.append(lines[i].strip()[:-2])
+                                    i += 1
+                                m_clean = _clean_math_content("\n".join(m_lines))
+                                if m_clean:
+                                    item_text += "\n\\[\n" + m_clean + "\n\\]"
+                            continue
                         else:
                             item_text += " " + nxt_s
                         i += 1

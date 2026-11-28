@@ -153,12 +153,12 @@ def audit_piece1_symplectic_worldline_derivation() -> dict[str, object]:
         xs = 0.5 * (a + b)
         li2, _ = ln_i2_i3_p(xs)
         ln_r2 = 2.0 * math.log(xs) - math.log(24.0 * math.pi) + li2
-        log10_alpha_26 = (math.log(26.0 / (4.0 * 139.0)) + ln_r2) * math.log10(math.e)
+        log10_alpha_spin10 = (math.log((56.0 / 3.0) / (4.0 * 139.0)) + ln_r2) * math.log10(math.e)
         return {
             "p_exponent": p_exp,
             "tilde_x_star": round(xs, 6),
             "log10_R_over_lP": round(0.5 * ln_r2 * math.log10(math.e), 5),
-            "log10_alpha_EM_inv_TrQ2_26": round(log10_alpha_26, 5),
+            "log10_alpha_EM_inv_Spin10_TrQ2_56_over_3": round(log10_alpha_spin10, 5),
         }
 
     p_scan = [eval_stretched_p(pv) for pv in (0.90, 0.95, 1.00, 1.05, 1.25, 2.00)]
@@ -172,6 +172,11 @@ def audit_piece1_symplectic_worldline_derivation() -> dict[str, object]:
                 rel_err_p1 < 1e-14 and rel_err_p2 > 0.9 and rel_err_sharp > 0.9
             ),
         },
+        "schwinger_macdonald_propagator_note": (
+            "w(T) = exp(-l_0^2 / T) (p = 1 identically) is the exact Schwinger integral of shifting the "
+            "Euclidean geodesic interval sigma^2 -> sigma^2 + 4*l_0^2; high-dimension CP^137 sensitivity to "
+            "non-Gaussian deformations p != 1 is explicitly retained as a UV fragility disclosure."
+        ),
         "stretched_exponential_sensitivity_scan": p_scan,
     }
 

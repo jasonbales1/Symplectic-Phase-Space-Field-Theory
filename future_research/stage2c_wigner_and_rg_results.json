@@ -6,42 +6,43 @@
       "sharp_proper_time_step": 1.0,
       "exact_u_to_minus_u_reciprocity_unique_to_p_eq_1": true
     },
+    "schwinger_macdonald_propagator_note": "w(T) = exp(-l_0^2 / T) (p = 1 identically) is the exact Schwinger integral of shifting the Euclidean geodesic interval sigma^2 -> sigma^2 + 4*l_0^2; high-dimension CP^137 sensitivity to non-Gaussian deformations p != 1 is explicitly retained as a UV fragility disclosure.",
     "stretched_exponential_sensitivity_scan": [
       {
         "p_exponent": 0.9,
         "tilde_x_star": 1.113127,
         "log10_R_over_lP": 0.19226,
-        "log10_alpha_EM_inv_TrQ2_26": -0.94559
+        "log10_alpha_EM_inv_Spin10_TrQ2_56_over_3": -1.0895
       },
       {
         "p_exponent": 0.95,
         "tilde_x_star": 1.299515,
         "log10_R_over_lP": 0.49192,
-        "log10_alpha_EM_inv_TrQ2_26": -0.34625
+        "log10_alpha_EM_inv_Spin10_TrQ2_56_over_3": -0.49016
       },
       {
         "p_exponent": 1.0,
         "tilde_x_star": 1.513381,
         "log10_R_over_lP": 1.74834,
-        "log10_alpha_EM_inv_TrQ2_26": 2.16657
+        "log10_alpha_EM_inv_Spin10_TrQ2_56_over_3": 2.02266
       },
       {
         "p_exponent": 1.05,
         "tilde_x_star": 1.741406,
         "log10_R_over_lP": 3.1566,
-        "log10_alpha_EM_inv_TrQ2_26": 4.9831
+        "log10_alpha_EM_inv_Spin10_TrQ2_56_over_3": 4.83919
       },
       {
         "p_exponent": 1.25,
         "tilde_x_star": 2.706296,
         "log10_R_over_lP": 7.66791,
-        "log10_alpha_EM_inv_TrQ2_26": 14.00572
+        "log10_alpha_EM_inv_Spin10_TrQ2_56_over_3": 13.86181
       },
       {
         "p_exponent": 2.0,
         "tilde_x_star": 6.158362,
         "log10_R_over_lP": 16.54738,
-        "log10_alpha_EM_inv_TrQ2_26": 31.76466
+        "log10_alpha_EM_inv_Spin10_TrQ2_56_over_3": 31.62076
       }
     ]
   },

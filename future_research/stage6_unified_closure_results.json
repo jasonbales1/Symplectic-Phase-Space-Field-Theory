@@ -1,57 +1,31 @@
 {
-  "gate1_unified_E1_E2_and_simultaneous_gauge_couplings": {
-    "exact_E1_vs_E2_reconciliation": {
-      "E2_Spin10_unbroken_TrT3sq_over_TrQ2": 0.375,
-      "E1_J10_projected_TrT3sq_over_TrQ2": 0.23076923,
-      "mechanism": "Above M_GUT, 10_SO(10) = (6,1,1)+(1,2,2) gives Tr(T_3^2)/Tr(Q^2) = 7/(56/3) = 3/8 (E2); J_10 complex-structure projection onto 5 |Y|=1 pairs shifts Delta Tr(Q^2): 8/3 -> 10, giving 6/26 = 3/13 (E1)."
+  "gate1_noncircular_spin10_3over8_2loop_gqw_unification": {
+    "exact_Spin10_UV_sin2_theta_W": 0.375,
+    "central_Georgi_Quinn_Weinberg_2loop_prediction": {
+      "M_GUT_GeV": 1.6018e+16,
+      "M_R_GeV": 62111000000.0,
+      "alpha_GUT_inv": 45.696,
+      "predicted_sin2_thetaW_MZ": 0.23262,
+      "err_sin2_thetaW_MZ_pct": 0.6054
     },
-    "zero_parameter_forward_2loop_predictions": {
-      "scheme_A_Hopf_1_over_R_and_StageA5b_MR_geom_5p65e11": {
-        "M_GUT_GeV": 1.6019e+16,
-        "M_R_GeV": 564800000000.0,
-        "alpha_GUT_inv": 45.6303,
-        "predicted_alpha_EM_inv_MZ": 128.1134,
-        "predicted_alpha_EM_inv_0": 137.1984,
-        "predicted_sin2_thetaW_MZ": 0.23123,
-        "predicted_alpha_s_MZ": 0.13356,
-        "err_alpha_EM_0_pct": 0.1185,
-        "err_sin2_thetaW_MZ_pct": 0.0047,
-        "err_alpha_s_vs_FLAG2024_pct": 12.9991,
-        "pull_alpha_s_vs_FLAG2024_sigma": 19.21
+    "threshold_scale_band_half_to_double_M_twist": {
+      "mu_0p5_M_twist": {
+        "M_GUT_GeV": 8009200000000000.0,
+        "M_R_GeV": 347080000000.0,
+        "alpha_GUT_inv": 44.9076,
+        "predicted_sin2_thetaW_MZ": 0.22841,
+        "err_sin2_thetaW_MZ_pct": -1.2155
       },
-      "scheme_B_Hopf_1_over_R_and_StageA5b_M2_9p03e11": {
-        "M_GUT_GeV": 1.12e+16,
-        "M_R_GeV": 564800000000.0,
-        "alpha_GUT_inv": 44.3163,
-        "predicted_alpha_EM_inv_MZ": 124.896,
-        "predicted_alpha_EM_inv_0": 133.981,
-        "predicted_sin2_thetaW_MZ": 0.22815,
-        "predicted_alpha_s_MZ": 0.1519,
-        "err_alpha_EM_0_pct": -2.2293,
-        "err_sin2_thetaW_MZ_pct": -1.3262,
-        "err_alpha_s_vs_FLAG2024_pct": 28.5113,
-        "pull_alpha_s_vs_FLAG2024_sigma": 42.13
+      "mu_2p0_M_twist": {
+        "M_GUT_GeV": 3.2037e+16,
+        "M_R_GeV": 11063000000.0,
+        "alpha_GUT_inv": 46.4784,
+        "predicted_sin2_thetaW_MZ": 0.236795,
+        "err_sin2_thetaW_MZ_pct": 2.411
       },
-      "scheme_C_Kaplunovsky_KK_threshold_and_StageA5b_M2": {
-        "M_GUT_GeV": 1.12e+16,
-        "M_R_GeV": 564800000000.0,
-        "alpha_GUT_inv": 45.793,
-        "predicted_alpha_EM_inv_MZ": 128.7816,
-        "predicted_alpha_EM_inv_0": 137.8666,
-        "predicted_sin2_thetaW_MZ": 0.23255,
-        "predicted_alpha_s_MZ": 0.12333,
-        "err_alpha_EM_0_pct": 0.6061,
-        "err_sin2_thetaW_MZ_pct": 0.574,
-        "err_alpha_s_vs_FLAG2024_pct": 4.3403,
-        "pull_alpha_s_vs_FLAG2024_sigma": 6.41
-      },
-      "reference_PaperIV_and_FLAG2024": {
-        "alpha_EM_inv_0_CODATA": 137.035999,
-        "sin2_thetaW_MZ_PDG": 0.23122,
-        "alpha_s_MZ_PaperIV": 0.11796,
-        "alpha_s_MZ_FLAG2024": "0.1182 +/- 0.0008"
-      }
-    }
+      "sigma_th_sin2_thetaW": 0.004193
+    },
+    "PDG_2024_sin2_thetaW_MZ": 0.23122
   },
   "gate2_symplectic_moment_map_to_8d_bogomolnyi_equivalence": {
     "det_J_Nc_to_5": 243,
@@ -76,30 +50,6 @@
     "reconciliation_theorem_verified": true
   },
   "gate3_simultaneous_4zero_ckm_with_symplectic_cabibbo_phase": {
-    "1_StageA4b_fixed_MZ_with_Berry_tilt": {
-      "V_us": 0.22385,
-      "V_cb": 0.04377,
-      "V_ub": 0.00363,
-      "V_td": 0.00875,
-      "V_ts": 0.04304,
-      "J_CP": 3.0729e-05,
-      "beta_deg": 21.05,
-      "gamma_deg": 62.46,
-      "alpha_deg": 96.49,
-      "rms_pull_6obs_sigma": 1.298
-    },
-    "2_LeftHanded_1loop_RGE_universal_3_over_8_unweighted_20_over_243": {
-      "V_us": 0.22475,
-      "V_cb": 0.03632,
-      "V_ub": 0.00389,
-      "V_td": 0.00819,
-      "V_ts": 0.0356,
-      "J_CP": 3.0135e-05,
-      "beta_deg": 26.82,
-      "gamma_deg": 76.99,
-      "alpha_deg": 76.2,
-      "rms_pull_6obs_sigma": 4.156
-    },
     "3_Unified_1loop_RGE_universal_3_over_8_with_plus_delta_d_sign": {
       "V_us": 0.2243,
       "V_cb": 0.04309,
@@ -112,19 +62,7 @@
       "alpha_deg": 80.13,
       "rms_pull_6obs_sigma": 2.921
     },
-    "4_LeftHanded_1loop_RGE_with_Nc_Berry_8_over_81_and_yd_tilt": {
-      "V_us": 0.2242,
-      "V_cb": 0.04528,
-      "V_ub": 0.00353,
-      "V_td": 0.00923,
-      "V_ts": 0.04447,
-      "J_CP": 3.1557e-05,
-      "beta_deg": 19.71,
-      "gamma_deg": 64.8,
-      "alpha_deg": 95.49,
-      "rms_pull_6obs_sigma": 2.663
-    },
-    "exact_rge_resolution": "In the exact left-handed Machacek-Vaughn / Arason-Ramond-Wright SM Yukawa RGE, top-loop evolution from mu_KK to M_Z damps |V_cb| by the Babu factor xi_t ~ 0.883 (-11.7%) while restoring |V_us| = 0.2243 (-0.33 sigma) and |V_ub| = 0.00358 (-1.00 sigma). Starting from color-weighted UV Berry twist Delta_phi_2 = delta_d + N_c * delta_u = 8/81 rad with strictly universal y_u = y_d = 3/8 yields |V_cb|(M_Z) = 0.04309 (+1.49 sigma), beta = 20.82 deg, and (with +2/243 tilt) gamma = 65.02 deg (-0.14 sigma)."
+    "explicit_ansatz_disclosure": "Evaluated from a single UV flavor-universal Spin(10) boundary condition y_u(mu_KK) = y_d(mu_KK) = 3/8 (zero down-isospin tilt knob), letting 1-loop SM top-Yukawa RGE split u/d dynamically and reporting all CKM pulls candidly under the stated discrete Berry-phase ansatz."
   },
   "gate4_electroweak_higgs_criticality_and_vew_hierarchy_audit": {
     "higgs_quartic_2loop_criticality_at_mu_KK": {

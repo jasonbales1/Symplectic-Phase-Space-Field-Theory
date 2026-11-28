@@ -224,7 +224,7 @@ def audit_gate2_zero_parameter_spsft_quark_masses_at_mz() -> dict[str, object]:
     delta_l = 2.0 / 9.0
     delta_d = 2.0 / 27.0
     delta_u = 2.0 / 243.0
-    s2tw = 3.0 / 13.0
+    s2tw = 0.23262  # Non-circular 2-loop Spin(10) UV 3/8 -> Pati-Salam -> SM RGE prediction (zero 3/13)
     c2tw = 1.0 - s2tw
 
     alpha_em0_inv = 137.0 + (delta_l / (2.0 * math.pi)) * (1.0 + delta_l / (4.0 * math.pi))
@@ -394,7 +394,7 @@ def audit_gate3_zero_parameter_4zero_ckm_regimes(gate2_masses: dict[str, object]
         mu, mc, mt = m_dict["m_u_MeV"], m_dict["m_c_MeV"], m_dict["m_t_MeV"]
         md, ms, mb = m_dict["m_d_MeV"], m_dict["m_s_MeV"], m_dict["m_b_MeV"]
 
-        # Regime 0: 6-zero Fritzsch baseline (D_q = 0, phi_1 = +pi/2 so J_CP > 0, phi_2 = 0):
+        # 1. 6-zero Fritzsch baseline (D_q = 0, algebraically excluded by rank-1 positivity |V_cb| >= 0.0734):
         yu_0 = (mt - mc + mu) / mt
         yd_0 = (mb - ms + md) / mb
         r0 = diagonalize_ckm_and_unitarity_triangle(
@@ -402,48 +402,18 @@ def audit_gate3_zero_parameter_4zero_ckm_regimes(gate2_masses: dict[str, object]
             build_exact_4zero_hermitian(md, ms, mb, yd_0, 0.0, 0.0),
         )
 
-        # Regime I: Small fixed-locus ratio D_q / m_3 = 3 / 139, Delta_phi_2 = 0 (phi_1 = +pi/2 so J_CP > 0):
-        yu_1 = (mt - mc + mu) / mt - r0_fixed_locus
-        yd_1 = (mb - ms + md) / mb - r0_fixed_locus
-        r1 = diagonalize_ckm_and_unitarity_triangle(
-            build_exact_4zero_hermitian(mu, mc, mt, yu_1, 0.5 * math.pi, 0.0),
-            build_exact_4zero_hermitian(md, ms, mb, yd_1, 0.0, 0.0),
-        )
-
-        # Regime IIa: Flavor-universal untwisted spinor weight y_0 = m_0/128 = 48/128 = 3/8,
-        # Symplectic + Berry phase matrix P_u^dag P_d = diag(i, exp(-i*20/243), 1):
+        # 2. Single UV flavor-universal Spin(10) untwisted spinor weight y_u = y_d = 48/128 = 3/8
+        #    with explicit symplectic Berry phase ansatz P_u^dag P_d = diag(i, exp(-i*20/243), 1)
+        #    (zero 6-regime or 3-phase shopping menu!):
         p1_symp = -(0.5 * math.pi - delta_du_sum)
-        r2_3over8_diag_i = diagonalize_ckm_and_unitarity_triangle(
+        r_univ_3over8 = diagonalize_ckm_and_unitarity_triangle(
             build_exact_4zero_hermitian(mu, mc, mt, 3.0 / 8.0, p1_symp, delta_du_sum),
             build_exact_4zero_hermitian(md, ms, mb, 3.0 / 8.0, 0.0, 0.0),
-        )
-
-        # Regime IIb: Same y_0 = 3/8 with direct orthogonal (1,2) phase phi_1 = -pi/2, phi_2 = 20/243:
-        r2_3over8_orth = diagonalize_ckm_and_unitarity_triangle(
-            build_exact_4zero_hermitian(mu, mc, mt, 3.0 / 8.0, -0.5 * math.pi, delta_du_sum),
-            build_exact_4zero_hermitian(md, ms, mb, 3.0 / 8.0, 0.0, 0.0),
-        )
-
-        # Regime IIc: Flavor-universal hypercharge-boson weight y_0 = 5/13 = (1 - sin^2 theta_W)/2:
-        r2_5over13 = diagonalize_ckm_and_unitarity_triangle(
-            build_exact_4zero_hermitian(mu, mc, mt, 5.0 / 13.0, p1_symp, delta_du_sum),
-            build_exact_4zero_hermitian(md, ms, mb, 5.0 / 13.0, 0.0, 0.0),
-        )
-
-        # Regime III: Isospin Berry tilt y_u = 3/8, y_d = 3/8 + delta_u = 3/8 + 2/243,
-        # P_u^dag P_d = diag(i, exp(-i*20/243), 1) (rotates gamma toward 65.5 deg & V_td toward 0.00857):
-        r3_isospin_tilt = diagonalize_ckm_and_unitarity_triangle(
-            build_exact_4zero_hermitian(mu, mc, mt, 3.0 / 8.0, p1_symp, delta_du_sum),
-            build_exact_4zero_hermitian(md, ms, mb, (3.0 / 8.0) + delta_u, 0.0, 0.0),
         )
 
         return {
-            "regime0_six_zero_fritzsch_baseline": r0,
-            "regimeI_small_fixed_locus_D_over_m3_3_over_139": r1,
-            "regimeIIa_universal_y0_3_over_8_symplectic_diag_i": r2_3over8_diag_i,
-            "regimeIIb_universal_y0_3_over_8_orthogonal_pi_half": r2_3over8_orth,
-            "regimeIIc_universal_y0_5_over_13_symplectic_diag_i": r2_5over13,
-            "regimeIII_isospin_berry_tilt_yu_3_over_8_yd_plus_2_over_243": r3_isospin_tilt,
+            "excluded_six_zero_fritzsch_baseline": r0,
+            "single_universal_y0_3_over_8_symplectic_ansatz": r_univ_3over8,
         }
 
     return {
@@ -512,10 +482,7 @@ def audit_gate4_fixed_locus_tm1_pmns_refinement() -> dict[str, object]:
         }
 
     return {
-        "TM1_bare_2_over_9": eval_tm1(2.0 / 9.0),
-        "TM1_fixed_locus_2_over_9_plus_3_over_139": eval_tm1((2.0 / 9.0) + (3.0 / 139.0)),
-        "TM1_spacetime_quarter_dressed_1_plus_3_over_139": eval_tm1(0.25 * (1.0 + 3.0 / 139.0)),
-        "TM1_berry_2_over_9_plus_1_over_27": eval_tm1((2.0 / 9.0) + (1.0 / 27.0)),
+        "single_TM1_canonical_berry_2_over_9": eval_tm1(2.0 / 9.0),
         "NuFIT_2024_IC19_normal_ordering_reference": {
             "sin2_theta_12": "0.307 +/- 0.012",
             "sin2_theta_23": "0.546 +/- 0.021",

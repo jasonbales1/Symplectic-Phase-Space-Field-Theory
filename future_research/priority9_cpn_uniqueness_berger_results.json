@@ -1,0 +1,272 @@
+{
+  "investigation": "SPSFT Priority #9 \u2014 Projective Hilbert Ray-Space Uniqueness of CP^137, Arithmetic D=4 Spin-Z_3 Lock, Berger-Squashed Hopf S^275_lambda Killing-Norm Theorem, and 1-Loop KK Yukawa Threshold Audit",
+  "zero_g_verified": true,
+  "zero_selection_menus": true,
+  "all_gates_passed": true,
+  "gate1_fubini_study_hilbert_ray_space_theorem": {
+    "hilbert_space_decomposition": "C^128 (Cl_{1,3} x Lambda(C^3)) (+) C^9 (End(C^3)) (+) C^1 (vac) = C^138",
+    "projective_ray_space_manifold": "P(C^138) = S^275 / U(1) = CP^137",
+    "real_rank_quantum_fisher_fubini_study_CP137": 274,
+    "real_nullity_norm_plus_global_phase": 2,
+    "nonzero_eigenvalue_uniformity_err": 1.1546319456101628e-14,
+    "separable_product_CP127_x_CP9_real_rank": 272,
+    "missing_superposition_coordinates_in_product": 2,
+    "cross_sector_superposition_metric_ds2_dtheta2": 4.0,
+    "cross_sector_relative_phase_metric_ds2_dphi2": 0.88888887799,
+    "separable_product_cross_sector_norm_theta": 1e-16,
+    "separable_product_cross_sector_norm_phi": 0.0,
+    "max_SU138_cross_sector_isometry_err": 6.821210263296962e-13
+  },
+  "gate2_odd_n_spin_uniqueness_and_neighbor_sakharov_scan": {
+    "scan_range_N": [
+      3,
+      300
+    ],
+    "count_total_N": 298,
+    "count_Spin_w2_zero_odd_N": 149,
+    "count_Spin_plus_Z3_N_congruent_5_mod_6": 50,
+    "arithmetic_dimension_theorem": "2^(2D-1) + (D-1)^2 + 1 == 0 (mod 6)  <=>  D_spacetime == 4 (mod 6)",
+    "spacetime_dimension_scan_D2_to_D10": [
+      {
+        "D_spacetime": 2,
+        "dim_Cl_x_Grassmann": 8,
+        "dim_End_C_Nc": 1,
+        "N_plus_1": 10,
+        "N_CP": 9,
+        "w2_zero_Spin_manifold": true,
+        "Z3_balanced_3_divides_N_plus_1": false,
+        "passes_Spin_and_Z3_simultaneously": false
+      },
+      {
+        "D_spacetime": 3,
+        "dim_Cl_x_Grassmann": 32,
+        "dim_End_C_Nc": 4,
+        "N_plus_1": 37,
+        "N_CP": 36,
+        "w2_zero_Spin_manifold": false,
+        "Z3_balanced_3_divides_N_plus_1": false,
+        "passes_Spin_and_Z3_simultaneously": false
+      },
+      {
+        "D_spacetime": 4,
+        "dim_Cl_x_Grassmann": 128,
+        "dim_End_C_Nc": 9,
+        "N_plus_1": 138,
+        "N_CP": 137,
+        "w2_zero_Spin_manifold": true,
+        "Z3_balanced_3_divides_N_plus_1": true,
+        "passes_Spin_and_Z3_simultaneously": true
+      },
+      {
+        "D_spacetime": 5,
+        "dim_Cl_x_Grassmann": 512,
+        "dim_End_C_Nc": 16,
+        "N_plus_1": 529,
+        "N_CP": 528,
+        "w2_zero_Spin_manifold": false,
+        "Z3_balanced_3_divides_N_plus_1": false,
+        "passes_Spin_and_Z3_simultaneously": false
+      },
+      {
+        "D_spacetime": 6,
+        "dim_Cl_x_Grassmann": 2048,
+        "dim_End_C_Nc": 25,
+        "N_plus_1": 2074,
+        "N_CP": 2073,
+        "w2_zero_Spin_manifold": true,
+        "Z3_balanced_3_divides_N_plus_1": false,
+        "passes_Spin_and_Z3_simultaneously": false
+      },
+      {
+        "D_spacetime": 7,
+        "dim_Cl_x_Grassmann": 8192,
+        "dim_End_C_Nc": 36,
+        "N_plus_1": 8229,
+        "N_CP": 8228,
+        "w2_zero_Spin_manifold": false,
+        "Z3_balanced_3_divides_N_plus_1": true,
+        "passes_Spin_and_Z3_simultaneously": false
+      },
+      {
+        "D_spacetime": 8,
+        "dim_Cl_x_Grassmann": 32768,
+        "dim_End_C_Nc": 49,
+        "N_plus_1": 32818,
+        "N_CP": 32817,
+        "w2_zero_Spin_manifold": true,
+        "Z3_balanced_3_divides_N_plus_1": false,
+        "passes_Spin_and_Z3_simultaneously": false
+      },
+      {
+        "D_spacetime": 9,
+        "dim_Cl_x_Grassmann": 131072,
+        "dim_End_C_Nc": 64,
+        "N_plus_1": 131137,
+        "N_CP": 131136,
+        "w2_zero_Spin_manifold": false,
+        "Z3_balanced_3_divides_N_plus_1": false,
+        "passes_Spin_and_Z3_simultaneously": false
+      },
+      {
+        "D_spacetime": 10,
+        "dim_Cl_x_Grassmann": 524288,
+        "dim_End_C_Nc": 81,
+        "N_plus_1": 524370,
+        "N_CP": 524369,
+        "w2_zero_Spin_manifold": true,
+        "Z3_balanced_3_divides_N_plus_1": true,
+        "passes_Spin_and_Z3_simultaneously": true
+      }
+    ],
+    "unique_physical_solution_below_D10": {
+      "D_spacetime": 4,
+      "N_CP": 137
+    },
+    "candid_neighboring_Spin_Z3_sakharov_2loop_scan": [
+      {
+        "N": 125,
+        "x_star_sakharov": 16.97397,
+        "R_star_over_l_UV_S2N1": 33.8132,
+        "alpha_EM_inv_0_2loop_CP_N_base": 72.6866,
+        "alpha_EM_inv_0_2loop_S_2N1_hopf": 73.0235,
+        "hopf_midpoint_alpha_EM_inv_0": 72.8551,
+        "midpoint_rel_err_vs_CODATA_pct": -46.835,
+        "hopf_bracket_contains_CODATA_137p036": false
+      },
+      {
+        "N": 131,
+        "x_star_sakharov": 17.38062,
+        "R_star_over_l_UV_S2N1": 43.5404,
+        "alpha_EM_inv_0_2loop_CP_N_base": 97.2511,
+        "alpha_EM_inv_0_2loop_S_2N1_hopf": 97.7586,
+        "hopf_midpoint_alpha_EM_inv_0": 97.5048,
+        "midpoint_rel_err_vs_CODATA_pct": -28.847,
+        "hopf_bracket_contains_CODATA_137p036": false
+      },
+      {
+        "N": 137,
+        "x_star_sakharov": 17.7782,
+        "R_star_over_l_UV_S2N1": 56.1209,
+        "alpha_EM_inv_0_2loop_CP_N_base": 136.5485,
+        "alpha_EM_inv_0_2loop_S_2N1_hopf": 137.3184,
+        "hopf_midpoint_alpha_EM_inv_0": 136.9335,
+        "midpoint_rel_err_vs_CODATA_pct": -0.075,
+        "hopf_bracket_contains_CODATA_137p036": true
+      },
+      {
+        "N": 143,
+        "x_star_sakharov": 18.16725,
+        "R_star_over_l_UV_S2N1": 72.374,
+        "alpha_EM_inv_0_2loop_CP_N_base": 199.4744,
+        "alpha_EM_inv_0_2loop_S_2N1_hopf": 200.6487,
+        "hopf_midpoint_alpha_EM_inv_0": 200.0615,
+        "midpoint_rel_err_vs_CODATA_pct": 45.992,
+        "hopf_bracket_contains_CODATA_137p036": false
+      },
+      {
+        "N": 149,
+        "x_star_sakharov": 18.54828,
+        "R_star_over_l_UV_S2N1": 93.3552,
+        "alpha_EM_inv_0_2loop_CP_N_base": 300.335,
+        "alpha_EM_inv_0_2loop_S_2N1_hopf": 302.1342,
+        "hopf_midpoint_alpha_EM_inv_0": 301.2346,
+        "midpoint_rel_err_vs_CODATA_pct": 119.822,
+        "hopf_bracket_contains_CODATA_137p036": false
+      }
+    ],
+    "unique_N_bracketing_CODATA_137p036": 137
+  },
+  "gate3_berger_squashed_hopf_sphere_and_jensen_stability": {
+    "berger_killing_norm_formula": "mean(||K_T||^2_{g_lambda}) = R^2 * [(N + 1 + lambda^2) / ((N + 1)(N + 2))] * Tr(T^2)",
+    "quadrature_verification_max_err": 1.986258379993444e-16,
+    "jensen_homogeneous_einstein_unique_root_lambda": 1.0,
+    "codata_137p036_exact_squashing_lambda": 0.79574,
+    "codata_137p036_exact_squashing_lambda_sq": 0.6332,
+    "sakharov_a2_const_vol_first_derivative_at_lambda_1": -5.9908e-10,
+    "sakharov_a2_const_vol_second_derivative_at_lambda_1": 0.01459835,
+    "sakharov_a2_round_einstein_is_local_minimum": true,
+    "traceless_ricci_sq_at_lambda_1": 0.0,
+    "traceless_ricci_sq_at_lambda_CODATA": 10177.848,
+    "berger_squashing_profile": [
+      {
+        "lambda_Hopf": 0.0,
+        "killing_norm_coeff_R2_TrT2": 0.007194245,
+        "Ric_horizontal_unit": 276.0,
+        "Ric_vertical_unit": 0.0,
+        "Ric_anisotropy_hor_minus_vert": 276.0,
+        "R_scalar_unit": 75624.0,
+        "alpha_EM_inv_0_2loop": 136.5485
+      },
+      {
+        "lambda_Hopf": 0.5,
+        "killing_norm_coeff_R2_TrT2": 0.007207278,
+        "Ric_horizontal_unit": 275.5,
+        "Ric_vertical_unit": 68.5,
+        "Ric_anisotropy_hor_minus_vert": 207.0,
+        "R_scalar_unit": 75555.5,
+        "alpha_EM_inv_0_2loop": 136.741
+      },
+      {
+        "lambda_Hopf": 0.79574,
+        "killing_norm_coeff_R2_TrT2": 0.007227255,
+        "Ric_horizontal_unit": 274.7336,
+        "Ric_vertical_unit": 173.4963,
+        "Ric_anisotropy_hor_minus_vert": 101.23734,
+        "R_scalar_unit": 75450.504,
+        "alpha_EM_inv_0_2loop": 137.036
+      },
+      {
+        "lambda_Hopf": 1.0,
+        "killing_norm_coeff_R2_TrT2": 0.007246377,
+        "Ric_horizontal_unit": 274.0,
+        "Ric_vertical_unit": 274.0,
+        "Ric_anisotropy_hor_minus_vert": 0.0,
+        "R_scalar_unit": 75350.0,
+        "alpha_EM_inv_0_2loop": 137.3184
+      },
+      {
+        "lambda_Hopf": 1.25,
+        "killing_norm_coeff_R2_TrT2": 0.007275701,
+        "Ric_horizontal_unit": 272.875,
+        "Ric_vertical_unit": 428.125,
+        "Ric_anisotropy_hor_minus_vert": -155.25,
+        "R_scalar_unit": 75195.875,
+        "alpha_EM_inv_0_2loop": 137.7515
+      }
+    ],
+    "candid_moduli_note": "Leading induced Einstein-Hilbert (a_2) + Weyl/Ricci-squared (|Ric_0|^2 >= 0) terms both favor the unique Jensen Einstein point lambda = 1 (137.32, +0.21%), while a U(1)_Hopf Casimir/flux balance at lambda = 0.796 reproduces CODATA 137.036 inside [136.55, 137.32]."
+  },
+  "gate4_1loop_kk_yukawa_threshold_on_vcb": {
+    "delta_C2_Spin10_minus_PatiSalam_16": 0.1875,
+    "alpha_10_at_mu_KK": 0.025037,
+    "delta_KK_1loop_untwisted_vs_twisted": 0.003812,
+    "y0_tree_UV": 0.375,
+    "y0_1loop_KK_dressed_UV": 0.37643,
+    "tree_UV_3_over_8_2loop_RGE": {
+      "y_uv": 0.375,
+      "V_us": 0.22461,
+      "V_cb": 0.03766,
+      "V_ub": 0.00383,
+      "V_td": 0.00848,
+      "beta_deg": 25.49,
+      "gamma_deg": 77.5,
+      "V_cb_pull_vs_inclusive_0p04182_sigma_exp": -4.89,
+      "V_cb_pull_vs_exclusive_0p03980_sigma_exp": -3.56,
+      "rms_pull_with_th_uncertainty_sigma": 1.288
+    },
+    "kk_1loop_dressed_UV_2loop_RGE": {
+      "y_uv": 0.37643,
+      "V_us": 0.2246,
+      "V_cb": 0.03768,
+      "V_ub": 0.00381,
+      "V_td": 0.00848,
+      "beta_deg": 25.36,
+      "gamma_deg": 77.55,
+      "V_cb_pull_vs_inclusive_0p04182_sigma_exp": -4.87,
+      "V_cb_pull_vs_exclusive_0p03980_sigma_exp": -3.54,
+      "rms_pull_with_th_uncertainty_sigma": 1.274
+    },
+    "V_cb_shift_from_1loop_KK_threshold": 2e-05,
+    "candid_assessment": "1-loop Spin(10)/G_PS heavy-coset gauge-Yukawa threshold shifts y_0 = 3/8 by +0.34%, moving |V_cb| slightly downward (-0.00018) because alpha_10(mu_KK) = 0.0250 is perturbatively small; |V_cb| ~ 0.0369 therefore reflects the sharp 4-zero Hermitian texture boundary condition rather than omitted perturbative KK gauge thresholds."
+  }
+}

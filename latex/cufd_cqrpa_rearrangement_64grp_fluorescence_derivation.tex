@@ -62,21 +62,15 @@
 
 For the microscopic nuclear Hamiltonian $H = T_{\text{bare}} + V_{NN}$ with center-of-mass-corrected $E1$ operator $D_z = \frac{N}{A}\sum_{p} z_p - \frac{Z}{A}\sum_{n} z_n$, the Thouless-Arima-Hyuga energy-weighted sum rule (\texttt{EWSR}) states:
 \[
-
 m_1 \equiv \int_0^\infty E\,S_{E1}(E)\,dE = \frac{1}{2}\langle 0 | [D_z, [T_{\text{bare}} + V_{NN}, D_z]] | 0 \rangle = m_1^{\text{bare}}\left(1 + \kappa_{\text{MEC}}^{\pi+\rho}\right) + \Delta m_1^{\text{BCS}},
-
 \]
 where $m_1^{\text{bare}} = \frac{\hbar^2}{2 M_N}\frac{NZ}{A}$ (with exact proton/neutron masses) and $\kappa_{\text{MEC}}^{\pi+\rho}$ is the proton-neutron space-exchange $(\pi + \rho)$ Slater double commutator:
 \[
-
 \Delta m_1^{\text{MEC}} = \frac{1}{D_{\text{space}}}\int d^3r\,\rho_p(r)\rho_n(r)\int_0^\infty 4\pi s^4\,ds\,V_{\text{MEC}}^{\text{UCOM}}(s)\,\ell(k_{F,p} s)\,\ell(k_{F,n} s), \qquad \ell(x) = \frac{3(\sin x - x\cos x)}{x^3}.
-
 \]
 Because the mean-field single-particle kinetic operator $-\nabla\cdot\beta_q(r)\nabla$ already generates $m_1^{(0)} = m_1^{\text{bare}}(1 + \kappa_{\text{eff-mass}}) + \Delta m_1^{\text{BCS}}$, Landau-Migdal Galilean/gauge invariance (\texttt{F\_1 / F\_1'} current backflow; Lipparini \& Stringari, \textit{Phys. Rep.} \textbf{175}, 103, 1989; Col\`{o} et al., \textit{Phys. Lett. B} \textbf{485}, 362, 2000) mandates that the residual time-odd current-current interaction $V_{\text{odd}}^{\text{IV}}$ supply \textbf{only the difference}
 \[
-
 \Delta m_1^{\text{backflow}} = m_1^{\text{bare}}\left(\kappa_{\text{MEC}}^{\pi+\rho} - \kappa_{\text{eff-mass}}\right), \qquad V_{\text{odd}}^{\text{IV}} = \frac{\Delta m_1^{\text{backflow}}}{2\left(m_1^{(0)}\right)^2}.
-
 \]
 This eliminates the 2x Fock velocity double-counting identically (\texttt{TRK} sum-rule closure verified to \texttt{< 3.5\%} across all 7 nuclei) and brings $E_{\text{GDR}}$ into \texttt{1\%--4\%} agreement across `${}^{16}\text{O}, {}^{40}\text{Ca}, {}^{48}\text{Ca}, {}^{90}\text{Zr}, {}^{120}\text{Sn}, {}^{132}\text{Sn}, {}^{208}\text{Pb}$ without a single free parameter.
 
@@ -95,8 +89,20 @@ This eliminates the 2x Fock velocity double-counting identically (\texttt{TRK} s
 
 In each 2D homologous ejecta cell $(v_i, \theta_j)$ and comoving step $\Delta t_{\text{cm}}$, let $b_g(T)$ ($\sum_{g=1}^{N_g} b_g(T) = 1$) denote the exact 8-node Gauss-Legendre normalized Planck energy fraction in frequency group $g$:
 \begin{enumerate}
-  \item \textbf{Safeguarded Newton-Bisection Gas-Radiation-Nebular Balance with Continuum Optical-Depth Trapping:} Solving for $T_{\text{gas}} \equiv T_k$ with continuum thermalization weights $w_{\text{th},g} = \Delta t_{\text{cm}} c \chi_{\text{tot},g} p_{\text{th},g}$ and gating nebular fine-structure / E1 cooling $Q_{\text{neb}}$ by the Planck-mean escape factor $f_{\text{esc}} = \exp(-\min(\tau_{\text{Planck}}, \tau_{\text{esc,max}}))$ where $\tau_{\text{Planck}} = \sum_g b_g(T_k)\tau_{\text{out},g}$: \[ Q_{\text{neb,esc}} = f_{\text{esc}}\,Q_{\text{neb}}, \qquad Q_{\text{neb,diff}} = (1 - f_{\text{esc}})\,Q_{\text{neb}}, \] \[ E_{r,g}^{\text{th}} = \frac{E_{r,g} + w_{\text{th},g} V a_{\text{rad}} T_k^4 b_g(T_k)}{1 + w_{\text{th},g}} + Q_{\text{neb,diff}}\,b_g(T_k), \qquad E_{\text{tot}}^{\text{th}} = \sum_{g=1}^{N_g} E_{r,g}^{\text{th}}. \]
-  \item \textbf{Color-Temperature $T_{\text{eq}} = \max(T_{\text{gas}}, T_{\text{color}})$ Kirchhoff-Planck Equilibrium \& Sobolev Escape Gating (Lucy 2002; Pinto \& Eastman 2000; Kasen+ 2013):} In homologous kilonova outer atmospheres (\texttt{v <= 0.65c}), geometrically diluted photospheric photons $E_{r,g} = W V a_{\text{rad}} T_c^4 b_g(T_c)$ ($W \ll 1$) stream through cooler gas ($T_{\text{gas}} < T_c$). Comparing $E_{r,g'}$ against $b_{g'}(T_{\text{gas}})$ alone would misclassify diluted blackbody optical photons as non-LTE UV excess. Inverting the strictly monotonic 64-group mean-frequency moment $M_1(T_c) = \sum_g \bar{\nu}_g b_g(T_c) = \bar{\nu}_{\text{rad}}$ defines $T_{\text{eq}} = \max(T_{\text{gas}}, T_c)$ and $b_g^{\text{eq}} = b_g(T_{\text{eq}})$, while two-step opposite-parity E1 lanthanide $4f$ cascades activate above \texttt{LANTHANIDE\_4F\_OPT\_NIR\_THR\_MULT} $= 2\Delta E_{\text{par},f} = 1.701\text{ eV}$ ($\lambda \le 7290\text{ \AA}$; Kasen+ 2013; Tanaka+ 2020): \[ \Delta E_{g'}^+ = \max\!\big(0,\, E_{r,g'}^{\text{th}} - E_{\text{tot}}^{\text{th}}\,b_{g'}^{\text{eq}}\big), \qquad \beta_{\text{esc},g} = \frac{1 - e^{-\tau_{\text{out},g}}}{\tau_{\text{out},g}}, \] \[ \Delta E_{g \leftarrow g'} = \frac{\big(f_d R^d_{g, g'} + f_f R^f_{g, g'}\big)\,\max(0, \beta_{\text{esc},g} - \beta_{\text{esc},g'})}{1 + w_{\text{th},g}}\,(1 - \beta_{\text{esc},g'})\,\big(1 - e^{-\Delta t_{\text{cm}} c (\chi_{d,g'} + \chi_{f,g'})(1 - p_{\text{th},g'})}\big)\,\Delta E_{g'}^+. \] \textbf{Exact Properties:}
+  \item \textbf{Safeguarded Newton-Bisection Gas-Radiation-Nebular Balance with Continuum Optical-Depth Trapping:} Solving for $T_{\text{gas}} \equiv T_k$ with continuum thermalization weights $w_{\text{th},g} = \Delta t_{\text{cm}} c \chi_{\text{tot},g} p_{\text{th},g}$ and gating nebular fine-structure / E1 cooling $Q_{\text{neb}}$ by the Planck-mean escape factor $f_{\text{esc}} = \exp(-\min(\tau_{\text{Planck}}, \tau_{\text{esc,max}}))$ where $\tau_{\text{Planck}} = \sum_g b_g(T_k)\tau_{\text{out},g}$:
+\[
+Q_{\text{neb,esc}} = f_{\text{esc}}\,Q_{\text{neb}}, \qquad Q_{\text{neb,diff}} = (1 - f_{\text{esc}})\,Q_{\text{neb}},
+\]
+\[
+E_{r,g}^{\text{th}} = \frac{E_{r,g} + w_{\text{th},g} V a_{\text{rad}} T_k^4 b_g(T_k)}{1 + w_{\text{th},g}} + Q_{\text{neb,diff}}\,b_g(T_k), \qquad E_{\text{tot}}^{\text{th}} = \sum_{g=1}^{N_g} E_{r,g}^{\text{th}}.
+\]
+  \item \textbf{Color-Temperature $T_{\text{eq}} = \max(T_{\text{gas}}, T_{\text{color}})$ Kirchhoff-Planck Equilibrium \& Sobolev Escape Gating (Lucy 2002; Pinto \& Eastman 2000; Kasen+ 2013):} In homologous kilonova outer atmospheres (\texttt{v <= 0.65c}), geometrically diluted photospheric photons $E_{r,g} = W V a_{\text{rad}} T_c^4 b_g(T_c)$ ($W \ll 1$) stream through cooler gas ($T_{\text{gas}} < T_c$). Comparing $E_{r,g'}$ against $b_{g'}(T_{\text{gas}})$ alone would misclassify diluted blackbody optical photons as non-LTE UV excess. Inverting the strictly monotonic 64-group mean-frequency moment $M_1(T_c) = \sum_g \bar{\nu}_g b_g(T_c) = \bar{\nu}_{\text{rad}}$ defines $T_{\text{eq}} = \max(T_{\text{gas}}, T_c)$ and $b_g^{\text{eq}} = b_g(T_{\text{eq}})$, while two-step opposite-parity E1 lanthanide $4f$ cascades activate above \texttt{LANTHANIDE\_4F\_OPT\_NIR\_THR\_MULT} $= 2\Delta E_{\text{par},f} = 1.701\text{ eV}$ ($\lambda \le 7290\text{ \AA}$; Kasen+ 2013; Tanaka+ 2020):
+\[
+\Delta E_{g'}^+ = \max\!\big(0,\, E_{r,g'}^{\text{th}} - E_{\text{tot}}^{\text{th}}\,b_{g'}^{\text{eq}}\big), \qquad \beta_{\text{esc},g} = \frac{1 - e^{-\tau_{\text{out},g}}}{\tau_{\text{out},g}},
+\]
+\[
+\Delta E_{g \leftarrow g'} = \frac{\big(f_d R^d_{g, g'} + f_f R^f_{g, g'}\big)\,\max(0, \beta_{\text{esc},g} - \beta_{\text{esc},g'})}{1 + w_{\text{th},g}}\,(1 - \beta_{\text{esc},g'})\,\big(1 - e^{-\Delta t_{\text{cm}} c (\chi_{d,g'} + \chi_{f,g'})(1 - p_{\text{th},g'})}\big)\,\Delta E_{g'}^+.
+\] \textbf{Exact Properties:}
 \end{enumerate}
 \begin{itemize}
   \item \textbf{Dual LTE \& Diluted-Photosphere Fixed Point:} Both undiluted LTE blackbody cores $E_{r,g} = V a_{\text{rad}} T^4 b_g(T_{\text{gas}})$ and diluted photospheric Planck fields $E_{r,g} = W V a_{\text{rad}} T_c^4 b_g(T_c)$ satisfy $\Delta E_{g'}^+ \equiv 0$ to \texttt{< 10\textasciicircum{}-13}.

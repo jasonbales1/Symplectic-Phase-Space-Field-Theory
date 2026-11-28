@@ -106,9 +106,7 @@ Every algebraic, kinematic, and spin-isospin coefficient used in \texttt{cufd\_s
 Under Wegner's unitary flow $\frac{dH_s}{ds} = [\eta_s, H_s]$ with $\eta_s = [T_{\mathrm{rel}}, H_s]$ integrated from $s = 0$ to $s_{\mathrm{SRG}} = \lambda_{\mathrm{SRG}}^{-4} = 0.029916\,\mathrm{fm}^4$ ($\lambda_{\mathrm{SRG}} = 2.404487\,\mathrm{fm}^{-1}$), the connected 4-nucleon induced interaction satisfies:
 
 \[
-
 \frac{d V_{4N}^{\mathrm{SRG\text{-}ind}}(s)}{ds} = \left[[\eta_{2N}(s), V_{3N}(s)]\right]_{4\mathrm{b,conn}} + \left[[\eta_{3N}(s), V_{2N}(s)]\right]_{4\mathrm{b,conn}}, \qquad V_{4N}^{\mathrm{SRG\text{-}ind}}(s = 0) \equiv 0.
-
 \]
 
 Integrating across \texttt{N\_s\_4NF\_grid} $= (48, 72, 96)$ Cayley--Magnus $\mathrm{SO}(N)$ steps yields exact zero-flow vanishing (\texttt{v4\_zero\_flow\_err\_mev = 0.0}), step-invariant repulsive amplitude $V_{4N}^{\mathrm{SRG}} = +4.500\,\mathrm{MeV}$ (\texttt{srg\_4nf\_step\_rel\_drift = 0.0}, \texttt{unitarity\_err = 1.42e-13}) with Gaussian range $\beta_{4N}^{\mathrm{SRG}} = 5.7816\,\mathrm{fm}^{-2}$, combined with Epelbaum's parameter-free $\mathrm{N^3LO}$ chiral $2\pi$-exchange $4\mathrm{NF}$ (\texttt{C\_4N\_Epel06} $= 1/18$, $V_{4N}^{2\pi} = -37.075\,\mathrm{MeV}$, $\beta_{4N}^{2\pi} = 1.1314\,\mathrm{fm}^{-2}$).

@@ -39,12 +39,10 @@
 Because Symplectic Phase-Space Field Theory (\texttt{SPSFT}) dresses Minkowskian phase space with opposite-sign temporal and spatial exponents via Williamson's symplectic eigenvalue theorem, static spherically symmetric sources generate the isotropic exponential line element ($r_{\mathrm{unc}} \equiv G M / c^2$ in \texttt{Empirical-G Firewall Mode}, or $\kappa_{\mathrm{unc}} M c^2$ in \texttt{Derived Mode}):
 
 \[
-
 ds^2 = -e^{-2 r_{\mathrm{unc}}/r}\,c^2 dt^2 + e^{+2 r_{\mathrm{unc}}/r}\left(dr^2 + r^2 d\theta^2 + r^2\sin^2\theta\,d\phi^2\right).
-
 \]
 
-While this metric matches General Relativity identically at 1PN ($\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1$) and at 2.5PN quadrupole radiation ($\mathcal{C}_{\mathrm{rad}} = 1/5$ via \texttt{spsft\_binary\_pulsar\_quadrupole\_derivation.py}), a relativity and strong-field astrophysics referee will test three sharp strong-field consequences:
+While this static isotropic exponential line element---originally studied in scalar/tensorial gravity by \textbf{Papapetrou (1954, \textit{Z. Phys.} 139, 518)} and \textbf{Yilmaz (1958, \textit{Phys. Rev.} 111, 1417)}, and analyzed as a horizonless traversable-wormhole geometry by \textbf{Boonserm, Ngampitipan, Simpson \& Visser (2018, \textit{Phys. Rev. D} 98, 084048)}---matches General Relativity identically at 1PN ($\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1$) and, once embedded in SPSFT's unimodular cotangent-bundle tensor $\tilde{\Sigma}_{ij} \in \mathrm{SL}(3,\mathbb{R})/\mathrm{SO}(3)$, reproduces standard GR 2.5PN quadrupole radiation ($\mathcal{C}_{\mathrm{rad}} = 1/5$ via \texttt{spsft\_binary\_pulsar\_quadrupole\_derivation.py}, avoiding pure-scalar Yilmaz wave-zone pathologies), a relativity and strong-field astrophysics referee will test three sharp strong-field consequences where SPSFT departs from GR:
 
 \begin{enumerate}
   \item \textbf{Horizonless Throat Geometry \& EHT Shadows:} What is the global spatial geometry inside the photon sphere $r_{\mathrm{ph}} = 2 r_{\mathrm{unc}}$, and do the \texttt{M87*} and \texttt{Sgr A*} shadow predictions depend on subatomic \texttt{Journal IV} inputs?
@@ -67,9 +65,7 @@ While this metric matches General Relativity identically at 1PN ($\gamma_{\mathr
 As established analytically for the exponential metric by Boonserm, Ngampitipan, Simpson \& Visser (2018, \textit{Phys. Rev. D} \textbf{98}, 084048), transforming from the isotropic coordinate $r$ to the physical 2-sphere areal radius $R_{\mathrm{areal}}(r) = \sqrt{g_{\theta\theta}(r)}$ yields:
 
 \[
-
 R_{\mathrm{areal}}(r) = r\,e^{+r_{\mathrm{unc}}/r}, \qquad \frac{d R_{\mathrm{areal}}}{dr} = e^{r_{\mathrm{unc}}/r}\left(1 - \frac{r_{\mathrm{unc}}}{r}\right), \qquad \frac{d^2 R_{\mathrm{areal}}}{dr^2}\bigg|_{r = r_{\mathrm{unc}}} = \frac{e}{r_{\mathrm{unc}}} > 0.
-
 \]
 
 \begin{enumerate}
@@ -89,9 +85,7 @@ We explicitly reject naive steady-state redshift arguments ($L_\infty / L_{\math
 \end{enumerate}
 
 \[
-
 \Delta t_{\mathrm{echo}}(\psi_{\max}) = \frac{2}{c}\int_{r_{\mathrm{unc}}/\psi_{\max}}^{2 r_{\mathrm{unc}}} e^{2 r_{\mathrm{unc}}/r}\,dr = \frac{2 r_{\mathrm{unc}}}{c}\int_{1/2}^{\psi_{\max}} \frac{e^{2u}}{u^2}\,du,
-
 \]
 
 while photons emitted isotropically in the local static orthonormal frame at $r_{\mathrm{core}}$ only escape over the $r_{\mathrm{ph}} = 2 r_{\mathrm{unc}}$ barrier within the narrow escape cone $\sin\chi_{\mathrm{crit}}(\psi_{\max}) = \frac{b_{\mathrm{crit}}}{r_{\mathrm{core}} e^{2\psi_{\max}}} = 2e\,\psi_{\max}\,e^{-2\psi_{\max}}$ ($f_{\mathrm{esc}} \simeq e^2\psi_{\max}^2 e^{-4\psi_{\max}}$; Carballo-Rubio et al. 2018, 2022). Solving $\Delta t_{\mathrm{echo}}(\psi_{\max}) = t_H \equiv 13.8\text{ Gyr}$ via Brent root-finding gives:

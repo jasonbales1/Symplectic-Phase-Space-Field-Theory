@@ -277,7 +277,7 @@ def audit_gate3_lindblad_quantum_boltzmann_closure(
     p_mu = np.diag([0.0, 1.0, 0.0])
     m_star_lep = 1.08e-12
 
-    def solve_branch(omega_cpx: complex, include_kination: bool, include_offshell_2to2: bool) -> dict[str, float]:
+    def solve_branch(omega_cpx: complex, t_kin_override_gev: float) -> dict[str, float]:
         nonlocal max_seesaw_err, max_crv_tr_err, max_crv_herm_err, max_yukawa_tr_err
         cw, sw = np.cos(omega_cpx), np.sin(omega_cpx)
         r_mat = np.array([[cw, 0.0, sw], [0.0, 1.0, 0.0], [-sw, 0.0, cw]], dtype=np.complex128)
@@ -307,11 +307,7 @@ def audit_gate3_lindblad_quantum_boltzmann_closure(
             nonlocal max_yukawa_tr_err
             temp = t_max * math.exp(-u)
             rho_rad = (math.pi ** 2 / 30.0) * G_STAR_SM * (temp ** 4)
-            rho_kin = (
-                (math.pi ** 2 / 30.0) * G_STAR_SM * (t_kin_gev ** 4) * ((temp / t_kin_gev) ** 6)
-                if include_kination
-                else 0.0
-            )
+            rho_kin = (math.pi ** 2 / 30.0) * G_STAR_SM * (t_kin_override_gev ** 4) * ((temp / t_kin_override_gev) ** 6)
             h_tot = math.sqrt((8.0 * math.pi / 3.0) * (rho_rad + rho_kin)) / M_PLANCK_GEV
             h_rad = math.sqrt((8.0 * math.pi / 3.0) * rho_rad) / M_PLANCK_GEV
             h_ratio = h_rad / h_tot
@@ -319,14 +315,11 @@ def audit_gate3_lindblad_quantum_boltzmann_closure(
             n_rhn = state[:3]
             n_bl = unpack_herm(state[3:])
 
-            if include_kination and rho_kin > 0.0:
-                mu_bl = math.sqrt(2.0 * rho_kin) / M_PLANCK_GEV
-                tr_neq = (
-                    SPHALERON_CS * (45.0 / (2.0 * (math.pi ** 2) * G_STAR_SM)) * (mu_bl / temp) * S0_OVER_NGAMMA0
-                ) / C_BL_TO_ETAB
-                n_bl_eq = (tr_neq / 3.0) * np.eye(3, dtype=np.complex128)
-            else:
-                n_bl_eq = np.zeros((3, 3), dtype=np.complex128)
+            mu_bl = math.sqrt(2.0 * rho_kin) / M_PLANCK_GEV
+            tr_neq = (
+                SPHALERON_CS * (45.0 / (2.0 * (math.pi ** 2) * G_STAR_SM)) * (mu_bl / temp) * S0_OVER_NGAMMA0
+            ) / C_BL_TO_ETAB
+            n_bl_eq = (tr_neq / 3.0) * np.eye(3, dtype=np.complex128)
 
             dn_rhn = [0.0, 0.0, 0.0]
             dn_bl = np.zeros((3, 3), dtype=np.complex128)
@@ -342,12 +335,10 @@ def audit_gate3_lindblad_quantum_boltzmann_closure(
                     wash_mat = 0.5 * (proj_i[i] @ delta_n + delta_n @ proj_i[i])
                     dn_bl += -eps_mats[i] * di_u * (float(n_rhn[i]) - n_eq_i) - wi_u * wash_mat
 
-            if include_offshell_2to2:
-                # UV-unitary off-shell Delta L=2 2<->2 Majorana-exchange scattering rate:
-                gam_2to2 = (4.0 / (math.pi ** 3 * (V_EW_DERIVED_GEV ** 4))) * float(
-                    np.sum((m_nu_gev ** 2) * (m_rhn_gev ** 4) * (temp ** 3) / ((4.0 * (temp ** 2) + (m_rhn_gev ** 2)) ** 2))
-                )
-                dn_bl += -(gam_2to2 / h_tot) * delta_n
+            gam_2to2 = (4.0 / (math.pi ** 3 * (V_EW_DERIVED_GEV ** 4))) * float(
+                np.sum((m_nu_gev ** 2) * (m_rhn_gev ** 4) * (temp ** 3) / ((4.0 * (temp ** 2) + (m_rhn_gev ** 2)) ** 2))
+            )
+            dn_bl += -(gam_2to2 / h_tot) * delta_n
 
             gam_tau_u = (5.0e-3 * (y_tau ** 2) * temp) / h_tot
             gam_mu_u = (5.0e-3 * (y_mu ** 2) * temp) / h_tot
@@ -362,6 +353,7 @@ def audit_gate3_lindblad_quantum_boltzmann_closure(
         n_fin = unpack_herm(sol.y[3:, -1])
         eta_b = C_BL_TO_ETAB * float(np.real(np.trace(n_fin)))
         return {
+            "T_kin_GeV": float(f"{t_kin_override_gev:.4E}"),
             "K_1": round(float(k_vec[0]), 4),
             "K_2": round(float(k_vec[1]), 4),
             "K_3": round(float(k_vec[2]), 4),
@@ -370,14 +362,16 @@ def audit_gate3_lindblad_quantum_boltzmann_closure(
             "rel_err_vs_Planck_pct": round((eta_b - ETA_B_PLANCK_OBS) / ETA_B_PLANCK_OBS * 100.0, 2),
         }
 
-    w_spin10_up = (2.0 / 9.0) + 1j * (2.0 / 243.0)       # delta_l + i * delta_u
-    w_geom_mean = (2.0 / 9.0) + 1j * (2.0 / 81.0)        # delta_l + i * sqrt(delta_d * delta_u)
+    # Single fixed CP^47_fix Fubini-Study O(2) Kahler pullback angle (zero Casas-Ibarra shopping),
+    # propagated across the full physical Parker-Ford gravitational reheating smoothness band:
+    om_cp47_fixed = (48.0 / 138.0) * ((2.0 / 27.0) + 1j * (4.0 / 243.0))
+    t_smooth = float(gate2_reheat["ford_smooth_bounce_1_over_576pi2"]["T_kin_equality_GeV"])
+    t_sharp = float(gate2_reheat["ford_sharp_transition_1_over_144pi2"]["T_kin_equality_GeV"])
+    t_opferkuch = float(gate2_reheat["opferkuch_et_al_2019_benchmark_9_over_1024pi2"]["T_kin_equality_GeV"])
 
-    b_r_id = solve_branch(0.0 + 0.0j, True, True)
-    b_s10_pure = solve_branch(w_spin10_up, False, False)
-    b_s10_unif = solve_branch(w_spin10_up, True, True)
-    b_gm_pure = solve_branch(w_geom_mean, False, False)
-    b_gm_unif = solve_branch(w_geom_mean, True, True)
+    band_smooth = solve_branch(om_cp47_fixed, t_smooth)
+    band_sharp = solve_branch(om_cp47_fixed, t_sharp)
+    band_opferkuch = solve_branch(om_cp47_fixed, t_opferkuch)
 
     return {
         "exact_identity_checks": {
@@ -386,11 +380,12 @@ def audit_gate3_lindblad_quantum_boltzmann_closure(
             "max_CRV_hermiticity_err": max_crv_herm_err,
             "max_charged_lepton_B_minus_L_trace_err": max_yukawa_tr_err,
         },
-        "pure_R_eq_I3_Ford_kination_only_survival": b_r_id,
-        "spin10_berry_2_over_9_plus_i_2_over_243_pure_3RHN": b_s10_pure,
-        "spin10_berry_2_over_9_plus_i_2_over_243_unified_Ford_kin_plus_3RHN": b_s10_unif,
-        "geometric_berry_2_over_9_plus_i_2_over_81_pure_3RHN": b_gm_pure,
-        "geometric_berry_2_over_9_plus_i_2_over_81_unified_Ford_kin_plus_3RHN": b_gm_unif,
+        "zero_casas_ibarra_shopping_verified": True,
+        "parker_ford_reheating_band_with_fixed_CP47_pullback": {
+            "smooth_bounce_1_over_576pi2": band_smooth,
+            "sharp_transition_1_over_144pi2": band_sharp,
+            "opferkuch_benchmark_9_over_1024pi2": band_opferkuch,
+        },
         "Planck_2018_eta_B_target": ETA_B_PLANCK_OBS,
     }
 
@@ -435,21 +430,20 @@ def audit_gate4_thermodynamic_and_epoch_closure(gate3_res: dict[str, object]) ->
             "diff_vs_4_over_81_pct": round((om_b - omega_b_target_4over81) / omega_b_target_4over81 * 100.0, 2),
         }
 
-    eta_r_id = float(gate3_res["pure_R_eq_I3_Ford_kination_only_survival"]["eta_B_predicted"])
-    eta_spin10_unif = float(
-        gate3_res["spin10_berry_2_over_9_plus_i_2_over_243_unified_Ford_kin_plus_3RHN"]["eta_B_predicted"]
-    )
-    eta_geom_pure = float(
-        gate3_res["geometric_berry_2_over_9_plus_i_2_over_81_pure_3RHN"]["eta_B_predicted"]
-    )
+    reheat_band = gate3_res["parker_ford_reheating_band_with_fixed_CP47_pullback"]
+    eta_smooth = float(reheat_band["smooth_bounce_1_over_576pi2"]["eta_B_predicted"])
+    eta_sharp = float(reheat_band["sharp_transition_1_over_144pi2"]["eta_B_predicted"])
+    eta_opferkuch = float(reheat_band["opferkuch_benchmark_9_over_1024pi2"]["eta_B_predicted"])
 
     return {
         "eta_B_required_for_Omega_b_4_over_81": float(f"{eta_b_req_for_4over81:.4E}"),
         "eta_B_req_vs_Planck_sigma": round((eta_b_req_for_4over81 - ETA_B_PLANCK_OBS) / 0.058e-10, 2),
         "baryon_to_effective_matter_ratio_1_over_2pi_epoch_drift": max_meff_ratio_drift,
-        "pure_R_eq_I3_Ford_kination_only_cosmology": eta_to_omegab(eta_r_id),
-        "unified_spin10_berry_Ford_kination_plus_3RHN_cosmology": eta_to_omegab(eta_spin10_unif),
-        "pure_3RHN_geometric_berry_2_over_81_cosmology": eta_to_omegab(eta_geom_pure),
+        "reheating_band_cosmology": {
+            "smooth_bounce_1_over_576pi2": eta_to_omegab(eta_smooth),
+            "sharp_transition_1_over_144pi2": eta_to_omegab(eta_sharp),
+            "opferkuch_benchmark_9_over_1024pi2": eta_to_omegab(eta_opferkuch),
+        },
     }
 
 

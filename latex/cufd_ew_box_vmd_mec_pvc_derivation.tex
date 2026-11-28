@@ -40,7 +40,7 @@
 \section{0. Foundational Axioms \& Forbidden-Parameter Ledger}
 
 \begin{itemize}
-  \item \textbf{Layer-0 Axioms} (\texttt{cufd/theory.py}): $D_{\text{spacetime}} = 4$, $D_{\text{space}} = 3$, $D_{\text{transverse}} = 2$, $N_c = 3$, $\delta_B = 2/9$, $\sin^2\theta_W^{(0)} = 3/13$, $D_{\text{bosonic}} = 13$, $\alpha_{\text{em}}^{-1}(0)$ (\texttt{ALPHA\_EM\_0\_DERIVED}), $\alpha_{\text{em}}^{-1}(M_Z)$ (\texttt{ALPHA\_EM\_MZ\_INV\_DERIVED}), $\mu_p$, $\mu_n$, $G_{\text{bare}} = 0$, $\kappa_{\text{unc}} = \text{KAPPA\_UNC\_SI}$, $r_{\text{unc}}(M) = \text{uncertainty\_radius\_m}(M)$.
+  \item \textbf{Layer-0 Axioms} (\texttt{cufd/theory.py}): $D_{\text{spacetime}} = 4$, $D_{\text{space}} = 3$, $D_{\text{transverse}} = 2$, $N_c = 3$, $\delta_B = 2/9$, $\mathrm{Spin}(10)$ UV $\sin^2\theta_W(M_{\mathrm{GUT}}) = 3/8 \xrightarrow{\text{2L RGE}} \sin^2\hat{\theta}_W(M_Z) = 0.23277$ (\texttt{SIN2\_THETA\_W\_UV\_SPIN10}, \texttt{SIN2\_THETA\_W\_TREE}), $D_{\text{bosonic}} = 13$, $\alpha_{\text{em}}^{-1}(0)$ (\texttt{ALPHA\_EM\_0\_DERIVED}), $\alpha_{\text{em}}^{-1}(M_Z)$ (\texttt{ALPHA\_EM\_MZ\_INV\_DERIVED}), $\mu_p$, $\mu_n$, $G_{\text{bare}} = 0$, $\kappa_{\text{unc}} = \text{KAPPA\_UNC\_SI}$, $r_{\text{unc}}(M) = \text{uncertainty\_radius\_m}(M)$.
   \item \textbf{Zero Fitted Parameters (\texttt{k = 0})}: Every hadron mass, coupling, meson form factor, and nuclear matter EOS curve is loaded exclusively from frozen prior CUFD continuum archives (\texttt{step5\_continuum\_results.json}, \texttt{step6\_continuum\_results.json}, \texttt{step12\_continuum\_results.json}, \texttt{step13\_continuum\_results.json}, \texttt{step14\_continuum\_results.json}, \texttt{step15\_continuum\_results.json}). No CODATA/PDG/CREX/RCNP empirical number enters any forward solver (\texttt{evaluate\_post\_solve\_confrontation} is strictly isolated).
 \end{itemize}
 
@@ -194,9 +194,9 @@ V_{\text{ind}}(p_a h_a^{-1}; p_b h_b^{-1}) = \sum_{\nu \in \{2^+, 3^-\}} \frac{2
     \item $D_{\text{spacetime}} = r_{p,\text{Compton}} \bar{m}_N / (\hbar c) = 4.0$ (from \texttt{s1\_f["r\_p\_compton\_fm"]}, \texttt{mp\_mev}, \texttt{mn\_mev})
     \item $N_c = g_{\rho\pi\gamma}^{\text{WZW}} \frac{24\sqrt{2}\pi^2 f_\pi^2}{m_\rho^2} = 3.0$ (from \texttt{s2\_f["g\_rhopigamma\_wzw"]})
     \item $N_c = \frac{C_{\text{GLS}}(Q_{\max}^2)}{4 M_3^{\text{pQCD}}(Q_{\max}^2)} = 3.0$ (from \texttt{s1\_f["c\_gls\_top"]}, \texttt{s1\_f["m3\_pqcd\_top"]})
-    \item $\sin^2\theta_W^{(0)} = 1 - (M_W / M_Z)^2 = 3/13$ (from \texttt{s1\_f["mw\_mev"]}, \texttt{s1\_f["mz\_mev"]})
+    \item $\sin^2\theta_W^{\text{arch}} = 1 - (M_W / M_Z)^2$ (inverted from frozen Step 5 archive \texttt{s1\_f["mw\_mev"]}, \texttt{s1\_f["mz\_mev"]})
     \item $\delta_B = \pi \frac{m_{S_{11}} - m_{D_{13}}}{m_{S_{11}} - \bar{m}_N} = 2/9$ (from \texttt{s1\_f["m\_s11\_mev"]}, \texttt{s1\_f["m\_d13\_mev"]}, \texttt{mp\_mev}, \texttt{mn\_mev})
-    \item $D_{\text{space}} = D_{\text{bosonic}} \sin^2\theta_W^{(0)} = 3.0$ (from \texttt{s1\_f["mw\_mev"]}, \texttt{s1\_f["mz\_mev"]})
+    \item $D_{\text{space}} = D_{\text{bosonic}} \sin^2\theta_W^{\text{arch}} = 3.0$ (from frozen Step 5 \texttt{s1\_f["mw\_mev"]}, \texttt{s1\_f["mz\_mev"]})
     \item $D_{\text{transverse}} = 1 / \alpha_R(0) = 2.0$ (from \texttt{s1\_f["alpha\_regge\_eff"]}).
   \end{enumerate}
 \end{itemize}

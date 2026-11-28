@@ -48,9 +48,7 @@ In Causal Uncertainty-Field Dynamics (\texttt{CUFD}), the universe is neither an
 \end{enumerate}
 
 \[
-
-   \ell_{\text{UV}} = \lambda_{C,e,\text{tree}}\sqrt{\alpha_{\text{unc}}^{\text{2-body}}} = \mathbf{1.61621 \times 10^{-35}\text{ m}}, \qquad t_{\text{UV}} = \frac{\ell_{\text{UV}}}{c} = \mathbf{5.391247 \times 10^{-44}\text{ s}},
-
+\ell_{\text{UV}} = \lambda_{C,e,\text{tree}}\sqrt{\alpha_{\text{unc}}^{\text{2-body}}} = \mathbf{1.61621 \times 10^{-35}\text{ m}}, \qquad t_{\text{UV}} = \frac{\ell_{\text{UV}}}{c} = \mathbf{5.391247 \times 10^{-44}\text{ s}},
 \]
 
 with saturation mass $M_{\text{UV}} = \frac{m_{e,\text{tree}}}{\sqrt{\alpha_{\text{unc}}^{\text{2-body}}}} = \mathbf{2.17650 \times 10^{-8}\text{ kg}}$. Because the effective force modifier $\left[1 - (\ell_{\text{UV}}/r)^2\right]$ vanishes at $r = \ell_{\text{UV}}$ and becomes \textbf{repulsive} for $r < \ell_{\text{UV}}$ (\texttt{uv\_planck\_bounce.py}), \textbf{no physical object, black hole core, or contracting universe can ever be compressed below a sphere of radius $\ell_{\text{UV}}$ and volume $V_{\text{core,min}} = \frac{4}{3}\pi\ell_{\text{UV}}^3 = 1.76885\times 10^{-104}\text{ m}^3$.} \textit{(Intuitively, because quantum phase-space uncertainty can only clear outward at the maximum speed of light $c$ through spherical shells of area $4\pi r^2$, a mass $M$ creates a radial informational bottleneck $\psi(r) = r_{\text{unc}}(M)/r$ that biases overlapping probability clouds to drift inward as their average position is recalculated; however, once a Planck cell of radius $\ell_{\text{UV}}$ hits $100\%$ clearing bandwidth at $M_{\text{UV}}$, no further uncertainty can be packed into that cell, halting collapse at a finite core instead of a zero-volume singularity.)}
@@ -60,9 +58,7 @@ with saturation mass $M_{\text{UV}} = \frac{m_{e,\text{tree}}}{\sqrt{\alpha_{\te
 \end{enumerate}
 
 \[
-
-   L_H = \frac{c}{H_0} = \mathbf{1.3720 \times 10^{26}\text{ m}} = \mathbf{4{,}446.3\text{ Mpc}} = \mathbf{14.502\text{ billion light-years (Gly)}}.
-
+L_H = \frac{c}{H_0} = \mathbf{1.3720 \times 10^{26}\text{ m}} = \mathbf{4{,}446.3\text{ Mpc}} = \mathbf{14.502\text{ billion light-years (Gly)}}.
 \]
 
 \begin{enumerate}
@@ -70,9 +66,7 @@ with saturation mass $M_{\text{UV}} = \frac{m_{e,\text{tree}}}{\sqrt{\alpha_{\te
 \end{enumerate}
 
 \[
-
-   N_{\text{tot}} = \ln\left(\frac{L_H}{\ell_{\text{UV}}}\right) = \ln\left(\frac{1.3720\times 10^{26}\text{ m}}{1.61621\times 10^{-35}\text{ m}}\right) = \mathbf{140.290\text{ e-folds}} \quad \left(\frac{L_H}{\ell_{\text{UV}}} = \mathbf{8.4888 \times 10^{60}}\right),
-
+N_{\text{tot}} = \ln\left(\frac{L_H}{\ell_{\text{UV}}}\right) = \ln\left(\frac{1.3720\times 10^{26}\text{ m}}{1.61621\times 10^{-35}\text{ m}}\right) = \mathbf{140.290\text{ e-folds}} \quad \left(\frac{L_H}{\ell_{\text{UV}}} = \mathbf{8.4888 \times 10^{60}}\right),
 \]
 
 partitioned into $N_{\text{inf}} = \mathbf{66.02\text{ e-folds}}$ of early UV phase-space decompression (\texttt{Factor F40}) and $N_{\text{post}} = \mathbf{74.27\text{ e-folds}}$ of post-reheating radiation, matter, and void-diffusion expansion.
@@ -214,17 +208,13 @@ How does CUFD untie those knots? Through \textbf{$\text{Zero-}G$ Bekenstein--Haw
 \end{enumerate}
 
 \[
-
-   \frac{S_{\text{BH}}(M)}{k_B} = \frac{A_H}{4\ell_{\text{UV}}^2} = 4\pi\left(\frac{M}{M_{\text{UV}}}\right)^2, \qquad k_B T_H(M) = \frac{\hbar c}{8\pi r_{\text{unc}}(M)} = \frac{M_{\text{UV}} c^2}{8\pi (M/M_{\text{UV}})},
-
+\frac{S_{\text{BH}}(M)}{k_B} = \frac{A_H}{4\ell_{\text{UV}}^2} = 4\pi\left(\frac{M}{M_{\text{UV}}}\right)^2, \qquad k_B T_H(M) = \frac{\hbar c}{8\pi r_{\text{unc}}(M)} = \frac{M_{\text{UV}} c^2}{8\pi (M/M_{\text{UV}})},
 \]
 
 reproducing $S_{\text{BH}}(M_\odot)/k_B = \mathbf{1.0488915\times 10^{77}}$ and $T_H(M_\odot) = \mathbf{61.7026\text{ nK}}$ to $0.02\text{ ppm}$ without Newton's constant $G$. Integrating the Stefan--Boltzmann quantum leakage rate $-\frac{d(Mc^2)}{dt} = \sigma_{\text{SB}} A_H T_H^4$ from initial mass $M$ down to the UV Planck-core floor $M_{\text{UV}}$ gives the exact $\text{zero-}G$ evaporation lifetime:
 
 \[
-
-   \tau_{\text{Hawking}}(M) = 5120\pi\left(\frac{M}{M_{\text{UV}}}\right)^3 t_{\text{UV}} \left[1 - \left(\frac{M_{\text{UV}}}{M}\right)^3\right] = \mathbf{2.097\times 10^{67}\text{ yr}} \times \left(\frac{M}{M_\odot}\right)^3.
-
+\tau_{\text{Hawking}}(M) = 5120\pi\left(\frac{M}{M_{\text{UV}}}\right)^3 t_{\text{UV}} \left[1 - \left(\frac{M_{\text{UV}}}{M}\right)^3\right] = \mathbf{2.097\times 10^{67}\text{ yr}} \times \left(\frac{M}{M_\odot}\right)^3.
 \]
 
 \begin{itemize}
@@ -239,9 +229,7 @@ reproducing $S_{\text{BH}}(M_\odot)/k_B = \mathbf{1.0488915\times 10^{77}}$ and 
 \end{enumerate}
 
 \[
-
-   r_{\text{unc}}(M_{\text{UV}}) = R_C(M_{\text{UV}}) = R_{\text{core,sat}}(M_{\text{UV}}) = \ell_{\text{UV}} = 1.61621\times 10^{-35}\text{ m}.
-
+r_{\text{unc}}(M_{\text{UV}}) = R_C(M_{\text{UV}}) = R_{\text{core,sat}}(M_{\text{UV}}) = \ell_{\text{UV}} = 1.61621\times 10^{-35}\text{ m}.
 \]
 
 At $r = \ell_{\text{UV}}$, the trapping gradient $\left[1 - (\ell_{\text{UV}}/r)^2\right]$ vanishes identically! Every black hole in the universe finishes its evaporation as a \textbf{tiny, nonsingular $\ell_{\text{UV}}$ Planck-sphere wavepacket} surrounded by a uniform bath of Hawking radiation.
@@ -260,9 +248,7 @@ At $r = \ell_{\text{UV}}$, the trapping gradient $\left[1 - (\ell_{\text{UV}}/r)
 \end{enumerate}
 
 \[
-
-   \tau_{\max}^{\text{horizon}} = 5120\pi\left(\frac{L_H}{2\ell_{\text{UV}}}\right)^3 t_{\text{UV}} = 640\pi\left(\frac{L_H}{\ell_{\text{UV}}}\right)^2 t_H = \mathbf{640\thinspace\left(\frac{S_{\text{hor}}}{k_B}\right)\thinspace t_H} = \mathbf{2.100 \times 10^{135}\text{ yr}}, \qquad \tau_{\max}^{\text{baryon}} = \left(\frac{4}{81}\right)^3 \tau_{\max}^{\text{horizon}} = \mathbf{2.528 \times 10^{131}\text{ yr}}.
-
+\tau_{\max}^{\text{horizon}} = 5120\pi\left(\frac{L_H}{2\ell_{\text{UV}}}\right)^3 t_{\text{UV}} = 640\pi\left(\frac{L_H}{\ell_{\text{UV}}}\right)^2 t_H = \mathbf{640\thinspace\left(\frac{S_{\text{hor}}}{k_B}\right)\thinspace t_H} = \mathbf{2.100 \times 10^{135}\text{ yr}}, \qquad \tau_{\max}^{\text{baryon}} = \left(\frac{4}{81}\right)^3 \tau_{\max}^{\text{horizon}} = \mathbf{2.528 \times 10^{131}\text{ yr}}.
 \]
 
 However, three physical distinctions are essential when interpreting this bound in CUFD:
@@ -277,9 +263,7 @@ However, three physical distinctions are essential when interpreting this bound 
 \end{enumerate}
 
 \[
-
-   \frac{d\tau_{\text{ship}}}{dt_{\text{cosmic}}} = e^{\psi(r)} = \exp\left(-\frac{r_{\text{unc}}(M)}{r}\right) = \frac{1}{\sqrt{n_{\text{opt}}(r)}} \ll 1 \qquad (\text{verified at weak field by GP-A \& Tokyo Skytree in Factor F59}).
-
+\frac{d\tau_{\text{ship}}}{dt_{\text{cosmic}}} = e^{\psi(r)} = \exp\left(-\frac{r_{\text{unc}}(M)}{r}\right) = \frac{1}{\sqrt{n_{\text{opt}}(r)}} \ll 1 \qquad (\text{verified at weak field by GP-A \& Tokyo Skytree in Factor F59}).
 \]
 
 Since CUFD black holes have \textbf{no one-way event horizon and no $r = 0$ singularity} ($e^{-2\psi(r)} > 0$ for all $r \ge \ell_{\text{UV}}$), a vessel parked deep inside the refractive halo of a supermassive black hole experiences an exponential time-forward multiplier $dt_{\text{cosmic}}/d\tau_{\text{ship}} = e^{+r_{\text{unc}}(M)/r}$. \textbf{However, Hawking radiation sets the absolute ceiling on any black hole time-forward shelter:} as cosmic time approaches $\tau_{\text{Hawking}}(M) \sim 10^{67}\text{--}10^{106}\text{ yr}$ (or $\le 2.10\times 10^{135}\text{ yr}$ in the worst-case single-horizon black hole bound), the black hole's refractive halo $r_{\text{unc}}(M)$ evaporates away beneath the vessel, shrinking the black hole to a tiny $\ell_{\text{UV}}$ Planck sphere and releasing the traveler directly into the homogenized pre-bounce era!
@@ -347,7 +331,7 @@ Because CUFD replaces mystery dark sectors and classical metric singularities wi
 \addlinespace[3pt]
 \textbf{4. Reactionless Space Drives (\texttt{EMDrive}) \& Perpetual Motion} & \textbf{DISFAVORED} & \texttt{Gate 1} Bianchi Identity $\Vert \nabla_\mu T^{\mu\nu}_ {\text{tot}}\Vert  = 3.59\times 10^{-16} = 0$; Self-Force Cancellation $\eta_{\text{CoM}} = 0.0$ (\texttt{Factor F65}) & Because the quasilinear uncertainty field equation $-\nabla\cdot(\mu\nabla\psi) = \text{source}$ is derived from a translation-invariant variational action, the internal stress-energy tensor $T^{\mu\nu}_ {\text{tot}}$ is covariantly conserved to machine precision, and the net self-force over any closed asymmetric body integrates to \textbf{zero} ($\eta_{\text{CoM}} = 0$). \\
 \addlinespace[3pt]
-\textbf{5. Jumping to a "Multiverse" With Different Laws of Physics} & \textbf{DISFAVORED} & \texttt{Gates 1-6} (\texttt{first\_principles.py}): Unique Layer 0 operator algebra ($\Delta L_{\text{MDL}} = +79.06\text{ bits}$) & Because $\alpha_{\text{EM}}^{-1}(0) = 137.035993$, $\sin^2\theta_W = 3/13$, and all 17 particle masses emerge from $3+1\text{D}$ Clifford/gauge algebra traces in the model, alternative vacua with shifted couplings or dimensions produce large structural tensions ($740.66\%$ mean deviation in \texttt{Gate 2}). \\
+\textbf{5. Jumping to a "Multiverse" With Different Laws of Physics} & \textbf{DISFAVORED} & \texttt{Gates 1-6} (\texttt{first\_principles.py}): Unique Layer 0 operator algebra ($\Delta L_{\text{MDL}} = +79.06\text{ bits}$) & Because $\alpha_{\text{EM}}^{-1}(0) = 137.035993$, $\mathrm{Spin}(10)$ UV $\sin^2\theta_W(M_{\mathrm{GUT}}) = 3/8 \to \sin^2\hat{\theta}_W(M_Z) = 0.2328$, and all 17 particle masses emerge from $3+1\text{D}$ Clifford/gauge algebra traces in the model, alternative vacua with shifted couplings or dimensions produce large structural tensions ($740.66\%$ mean deviation in \texttt{Gate 2}). \\
 \addlinespace[3pt]
 \bottomrule
 \end{longtable}

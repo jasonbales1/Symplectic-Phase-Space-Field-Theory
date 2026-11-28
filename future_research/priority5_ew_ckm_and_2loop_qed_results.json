@@ -17,8 +17,7 @@
       "y_u_UV_eq_y_d_UV": 0.375,
       "y_u_eff_MZ": 0.614023,
       "y_d_eff_MZ": 0.622755,
-      "radiative_Delta_y_d_minus_u_MZ": 0.008732,
-      "comparison_Berry_2_over_243": 0.00823
+      "radiative_Delta_y_d_minus_u_MZ": 0.008732
     },
     "ckm_comparison_at_MZ": {
       "1_Tree_universal_y_3_over_8_no_RG": {
@@ -45,18 +44,6 @@
         "alpha_deg": 74.89,
         "unitarity_triangle_sum_deg": 180.0
       },
-      "3_1Loop_SM_RGE_plus_UV_2_over_243_Berry_tilt": {
-        "V_us": 0.2208,
-        "V_cb": 0.04482,
-        "V_ub": 0.00432,
-        "V_td": 0.00884,
-        "V_ts": 0.04415,
-        "J_CP": 3.7152e-05,
-        "beta_deg": 25.18,
-        "gamma_deg": 63.2,
-        "alpha_deg": 91.62,
-        "unitarity_triangle_sum_deg": 180.0
-      },
       "PDG_2024_reference": {
         "V_us": "0.22500 +/- 0.00067",
         "V_cb": "0.04182 +/- 0.00085",
@@ -73,6 +60,7 @@
     "alpha_over_pi_squared_scale_ppm": 5.395,
     "mean_1loop_Uehling_Delta_alpha_inv": 0.0093197,
     "mean_2loop_Kallen_Sabry_Delta_alpha_inv": 4.218e-05,
+    "zero_koide_mass_and_zero_sqrt2_verified": true,
     "scheme1_pure_CODATA_onshell_Gaussian_Uehling_Kallen_Sabry": {
       "0_loop_tree": {
         "l_UV_m": 1.608997e-35,
@@ -109,24 +97,6 @@
       },
       "2loop_minus_1loop_shift_ppm": -15.13
     },
-    "scheme3_SPSFT_Koide_tree_plus_Wigner_quadrature_plus_mutau": {
-      "0_loop_tree": {
-        "l_UV_m": 1.6135533e-35,
-        "G_pred_SI": 6.6520049e-11,
-        "diff_vs_CODATA_ppm": -3340.44
-      },
-      "1_loop_QED": {
-        "l_UV_m": 1.616241e-35,
-        "G_pred_SI": 6.6741839e-11,
-        "diff_vs_CODATA_ppm": -17.39
-      },
-      "2_loop_QED": {
-        "l_UV_m": 1.6162369e-35,
-        "G_pred_SI": 6.6741506e-11,
-        "diff_vs_CODATA_ppm": -22.39
-      },
-      "2loop_minus_1loop_shift_ppm": -5.0,
-      "converged_inside_CODATA_1sigma_22p5_ppm": true
-    }
+    "scheme_uncertainty_half_spread_ppm": 414.6
   }
 }

@@ -1,0 +1,195 @@
+{
+  "benchmark": "SPSFT 256^3 3D Compressible HLLC + Live PM Covariant Holonomy Bullet Cluster (1E 0657-558)",
+  "target_journal": "SPSFT Paper III \u2014 Galactic & Cluster Dynamics",
+  "g_bare": 0.0,
+  "kappa_unc_si": 8.262209762563706e-45,
+  "k_free_parameters": 0,
+  "f_ballistic_gas_pasting_applied": false,
+  "benchmark_passed": true,
+  "wall_seconds": 409.412,
+  "checks": {
+    "strict_zero_g_and_zero_f_ballistic_pasting": true,
+    "clowe2006_kappa_separation_and_xray_segregation": true,
+    "bradac2006_aperture_masses_and_markevitch_bow_shock": true,
+    "covariant_spsft_beats_static_qumond_and_baryon_knockout": true
+  },
+  "documented_physics_constants": {
+    "BULLET_CLUSTER_OBSERVATIONAL_BENCHMARKS": {
+      "symbol": "1E0657_558_Refs",
+      "value": {
+        "z_lens": 0.296,
+        "z_source": 0.85,
+        "kappa_sep_kpc_obs": [
+          720.0,
+          25.0
+        ],
+        "mach_bow_shock_obs": [
+          3.0,
+          0.4
+        ],
+        "m_main_250kpc_e14_obs": [
+          2.8,
+          0.25
+        ],
+        "m_sub_250kpc_e14_obs": [
+          2.3,
+          0.25
+        ],
+        "min_xray_kappa_offset_kpc": 120.0
+      },
+      "provenance": "Clowe et al. (2006, ApJ 648, L109), Bradac et al. (2006, ApJ 652, 937), Markevitch et al. (2002, ApJ 567, L27; 2006, ESASP 604, 723), Mastropietro & Burkert (2008, MNRAS 389, 967), Lage & Farrar (2014, ApJ 787, 144)."
+    }
+  },
+  "resolution_ladder": [
+    {
+      "tier": "coarse_64",
+      "n_grid_3d": 64,
+      "n_hydro_cells": 262144,
+      "dx_kpc": 68.75,
+      "n_live_pm_particles_total": 131072,
+      "f_ballistic_gas_pasting_applied": false,
+      "gas_fraction_on_eulerian_grid": 1.0,
+      "n_steps": 195,
+      "t_collision_myr": 682.5,
+      "v_rel_init_turnaround_kms": 2673.9,
+      "v_rel_post_pericenter_kms": 3277.7,
+      "gas_mass_conservation_rel_drift": 0.017662,
+      "covariant_3p1d_spsft": {
+        "stellar_sep_kpc": 726.15,
+        "kappa_peak_sep_kpc": 685.94,
+        "xray_to_kappa_offset_main_kpc": 165.37,
+        "xray_to_kappa_offset_sub_kpc": 161.03,
+        "xray_to_kappa_offset_mean_kpc": 163.2,
+        "m_lens_main_250kpc_e14_msun": 2.872,
+        "m_lens_sub_250kpc_e14_msun": 1.966,
+        "bow_shock_mach_chandra_proj": 2.764,
+        "bow_shock_mach_3d_apex": 2.953,
+        "bow_shock_mach_3d": 2.764
+      },
+      "static_qumond_ablation_no_holonomy_memory": {
+        "kappa_peak_sep_kpc": 573.78,
+        "xray_to_kappa_offset_main_kpc": 100.65,
+        "xray_to_kappa_offset_sub_kpc": 112.9,
+        "xray_to_kappa_offset_mean_kpc": 106.78
+      },
+      "newtonian_baryon_only_knockout": {
+        "m_baryon_main_250kpc_e14_msun": 0.258,
+        "mass_deficit_ratio_spsft_over_baryon": 11.122
+      },
+      "wall_seconds_tier": 7.24
+    },
+    {
+      "tier": "medium_128",
+      "n_grid_3d": 128,
+      "n_hydro_cells": 2097152,
+      "dx_kpc": 34.375,
+      "n_live_pm_particles_total": 262144,
+      "f_ballistic_gas_pasting_applied": false,
+      "gas_fraction_on_eulerian_grid": 1.0,
+      "n_steps": 196,
+      "t_collision_myr": 686.0,
+      "v_rel_init_turnaround_kms": 2673.9,
+      "v_rel_post_pericenter_kms": 3064.4,
+      "gas_mass_conservation_rel_drift": 0.02048,
+      "covariant_3p1d_spsft": {
+        "stellar_sep_kpc": 722.94,
+        "kappa_peak_sep_kpc": 706.43,
+        "xray_to_kappa_offset_main_kpc": 172.34,
+        "xray_to_kappa_offset_sub_kpc": 199.89,
+        "xray_to_kappa_offset_mean_kpc": 186.12,
+        "m_lens_main_250kpc_e14_msun": 3.132,
+        "m_lens_sub_250kpc_e14_msun": 2.057,
+        "bow_shock_mach_chandra_proj": 3.234,
+        "bow_shock_mach_3d_apex": 3.834,
+        "bow_shock_mach_3d": 3.234
+      },
+      "static_qumond_ablation_no_holonomy_memory": {
+        "kappa_peak_sep_kpc": 547.87,
+        "xray_to_kappa_offset_main_kpc": 107.89,
+        "xray_to_kappa_offset_sub_kpc": 105.3,
+        "xray_to_kappa_offset_mean_kpc": 106.6
+      },
+      "newtonian_baryon_only_knockout": {
+        "m_baryon_main_250kpc_e14_msun": 0.27,
+        "mass_deficit_ratio_spsft_over_baryon": 11.584
+      },
+      "wall_seconds_tier": 31.443
+    },
+    {
+      "tier": "fine_256",
+      "n_grid_3d": 256,
+      "n_hydro_cells": 16777216,
+      "dx_kpc": 17.188,
+      "n_live_pm_particles_total": 524288,
+      "f_ballistic_gas_pasting_applied": false,
+      "gas_fraction_on_eulerian_grid": 1.0,
+      "n_steps": 290,
+      "t_collision_myr": 687.09,
+      "v_rel_init_turnaround_kms": 2673.9,
+      "v_rel_post_pericenter_kms": 2970.7,
+      "gas_mass_conservation_rel_drift": 0.02243,
+      "covariant_3p1d_spsft": {
+        "stellar_sep_kpc": 724.6,
+        "kappa_peak_sep_kpc": 708.04,
+        "xray_to_kappa_offset_main_kpc": 144.64,
+        "xray_to_kappa_offset_sub_kpc": 182.79,
+        "xray_to_kappa_offset_mean_kpc": 163.71,
+        "m_lens_main_250kpc_e14_msun": 3.213,
+        "m_lens_sub_250kpc_e14_msun": 2.109,
+        "bow_shock_mach_chandra_proj": 3.296,
+        "bow_shock_mach_3d_apex": 4.044,
+        "bow_shock_mach_3d": 3.296
+      },
+      "static_qumond_ablation_no_holonomy_memory": {
+        "kappa_peak_sep_kpc": 563.7,
+        "xray_to_kappa_offset_main_kpc": 83.86,
+        "xray_to_kappa_offset_sub_kpc": 99.08,
+        "xray_to_kappa_offset_mean_kpc": 91.47
+      },
+      "newtonian_baryon_only_knockout": {
+        "m_baryon_main_250kpc_e14_msun": 0.273,
+        "mass_deficit_ratio_spsft_over_baryon": 11.756
+      },
+      "wall_seconds_tier": 370.138
+    }
+  ],
+  "fine_256_summary": {
+    "tier": "fine_256",
+    "n_grid_3d": 256,
+    "n_hydro_cells": 16777216,
+    "dx_kpc": 17.188,
+    "n_live_pm_particles_total": 524288,
+    "f_ballistic_gas_pasting_applied": false,
+    "gas_fraction_on_eulerian_grid": 1.0,
+    "n_steps": 290,
+    "t_collision_myr": 687.09,
+    "v_rel_init_turnaround_kms": 2673.9,
+    "v_rel_post_pericenter_kms": 2970.7,
+    "gas_mass_conservation_rel_drift": 0.02243,
+    "covariant_3p1d_spsft": {
+      "stellar_sep_kpc": 724.6,
+      "kappa_peak_sep_kpc": 708.04,
+      "xray_to_kappa_offset_main_kpc": 144.64,
+      "xray_to_kappa_offset_sub_kpc": 182.79,
+      "xray_to_kappa_offset_mean_kpc": 163.71,
+      "m_lens_main_250kpc_e14_msun": 3.213,
+      "m_lens_sub_250kpc_e14_msun": 2.109,
+      "bow_shock_mach_chandra_proj": 3.296,
+      "bow_shock_mach_3d_apex": 4.044,
+      "bow_shock_mach_3d": 3.296
+    },
+    "static_qumond_ablation_no_holonomy_memory": {
+      "kappa_peak_sep_kpc": 563.7,
+      "xray_to_kappa_offset_main_kpc": 83.86,
+      "xray_to_kappa_offset_sub_kpc": 99.08,
+      "xray_to_kappa_offset_mean_kpc": 91.47
+    },
+    "newtonian_baryon_only_knockout": {
+      "m_baryon_main_250kpc_e14_msun": 0.273,
+      "mass_deficit_ratio_spsft_over_baryon": 11.756
+    },
+    "wall_seconds_tier": 370.138
+  },
+  "figure_path": "output/fig107_spsft_bullet_cluster_256cubed_covariant_pm_hydro.png",
+  "archive_sha256": "5ae557f62a66f22844f31036cf0ddceb9e993055416cec02bd703d3797f7c921"
+}

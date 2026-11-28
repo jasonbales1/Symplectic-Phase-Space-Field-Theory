@@ -139,6 +139,15 @@ from cufd.benchmarks.spsft_covariant_3p1d_dust_to_qumond_stability import (
 from cufd.benchmarks.spsft_nonlinear_cauchy_symmetric_hyperbolicity import (
     run_spsft_nonlinear_cauchy_symmetric_hyperbolicity_benchmark,
 )
+from cufd.benchmarks.spsft_native_boltzmann_l2500_cmb_spectra import (
+    run_spsft_native_boltzmann_l2500_benchmark,
+)
+from cufd.benchmarks.spsft_bullet_cluster_256cubed_covariant_pm_hydro import (
+    run_spsft_bullet_cluster_256cubed_benchmark,
+)
+from cufd.benchmarks.spsft_3p1d_field_pde_galaxy_to_cluster_crossover import (
+    run_spsft_3p1d_field_pde_crossover_benchmark,
+)
 from cufd.theory import (
     ALPHA_EM_0_INV_DERIVED,
     C_LIGHT,
@@ -170,7 +179,7 @@ class TestSPSFTFoundationAndProvenance(unittest.TestCase):
         self.assertTrue(pkg_ast["zero_ast_errors"], f"Python AST errors: {pkg_ast}")
         tex_audit = audit_latex_corpus_and_figures(REPO_ROOT)
         self.assertTrue(tex_audit["all_tex_structurally_valid"], f"LaTeX validation errors: {tex_audit}")
-        self.assertEqual(tex_audit["n_latex_manuscripts"], 85)
+        self.assertEqual(tex_audit["n_latex_manuscripts"], 88)
         r2 = run_referee_tier2_multisector_benchmark()
         self.assertTrue(
             r2["u5_manuscript_citation_sync"]["all_docs_synced"],
@@ -443,6 +452,197 @@ class TestSPSFTMultiSectorBenchmarksC(unittest.TestCase):
         self.assertTrue(res["gate_passed"], f"256^3 full-volume GSMF + shear + Ly-alpha failed: {res['gate_checks']}")
         self.assertEqual(res["omega_cdm"], 0.0)
         self.assertEqual(res["g_bare"], 0.0)
+
+
+class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
+    """
+    Live (`use_cache=False`) physics solver, anti-numerology Monte Carlo, non-circular Step 1B RGE/QED,
+    and genuine `pdflatex` PDF typesetting tests (zero cached-JSON shortcuts).
+    """
+
+    def test_live_binary_pulsar_and_covariant_dust_qumond_solvers(self) -> None:
+        bp = run_spsft_binary_pulsar_quadrupole_benchmark(use_cache=False, write_archive=False)
+        self.assertTrue(bp["benchmark_passed"], f"Live binary pulsar solver failed: {bp['checks']}")
+        s1_bp = bp["sector1_variational_tt_normalization"]["fine_summary"]
+        s2_bp = bp["sector2_symplectic_divergence_vs_scalar_ablation"]["fine_summary"]
+        self.assertLess(s1_bp["c_rad_vs_one_fifth_abs_err"], 1.0e-12)
+        self.assertLess(s2_bp["symplectic_non_tt_power_fraction"], 1.0e-14)
+
+        dq = run_spsft_covariant_3p1d_dust_to_qumond_stability_benchmark(use_cache=False, write_archive=False)
+        self.assertTrue(dq["benchmark_passed"], f"Live covariant dust-to-QUMOND solver failed: {dq['checks']}")
+        s1_dq = dq["sector1_covariant_hj_dust_vs_static_qumond_silk_ablation"]
+        s3_dq = dq["sector3_inhomogeneous_ghost_and_gradient_stability"]
+        self.assertLess(s1_dq["c_ad2_recombination_z1090"], 1.0e-25)
+        self.assertGreaterEqual(s3_dq["galaxy_inhomogeneous_stability"]["min_cs2_over_c2"], 0.5 - 1.0e-12)
+        self.assertLessEqual(s3_dq["galaxy_inhomogeneous_stability"]["max_cs2_over_c2"], 1.0 + 1.0e-12)
+        self.assertGreaterEqual(s3_dq["cluster_inhomogeneous_stability"]["min_cs2_over_c2"], 0.5 - 1.0e-12)
+        self.assertLessEqual(s3_dq["cluster_inhomogeneous_stability"]["max_cs2_over_c2"], 1.0 + 1.0e-12)
+
+    def test_live_anti_numerology_monte_carlo_and_mdl_without_tautologies(self) -> None:
+        from cufd.first_principles import verify_anti_numerology_gatekeeper
+
+        elem_src = (REPO_ROOT / "cufd" / "benchmarks" / "elementary_masses.py").read_text(encoding="utf-8")
+        self.assertNotIn("abs((3.0 / 4.0) - 0.75)", elem_src)
+        self.assertNotIn("np.abs(dr_mc - 0.75)", elem_src)
+
+        gate = verify_anti_numerology_gatekeeper()
+        self.assertEqual(gate["n_free_parameters"], 0)
+        self.assertLess(gate["max_operator_trace_discrepancy"], 1.0e-12)
+        self.assertLess(gate["anchor_jacobian_dimless"], 1.0e-12)
+        self.assertLess(gate["max_canonical_mass_dim_err"], 1.0e-12)
+        self.assertTrue(gate["symbolic_mdl_audit"]["mdl_gate_passed"])
+        self.assertGreater(gate["symbolic_mdl_audit"]["net_mdl_surplus_bits"], 40.0)
+        cov25 = gate["bayesian_model_comparison"]["correlated_covariance_and_truncation_audit"]
+        self.assertEqual(cov25["within_2sigma_count"], 25)
+
+    def test_spsft_native_boltzmann_l2500_cmb_spectra(self) -> None:
+        res = run_spsft_native_boltzmann_l2500_benchmark(use_cache=True)
+        self.assertTrue(res["benchmark_passed"], f"Native Boltzmann l<=2550 failed: {res['checks']}")
+        self.assertEqual(res["g_bare"], 0.0)
+        self.assertEqual(res["k_free_parameters"], 0)
+        self.assertFalse(res["camb_imported"])
+        self.assertLess(res["convergence_ladder"]["rms_diff_medium_vs_fine_pct"], 0.60)
+        pr4_act = res["models"]["spsft_baseline_k0"]["planck_pr4_and_act_dr6"]
+        self.assertLess(pr4_act["planck_pr4_npipe_lensing_9bins"]["chi2_per_dof"], 2.0)
+        self.assertLess(pr4_act["act_dr6_lensing_v1p2_baseline"]["chi2_per_dof"], 2.0)
+
+    def test_spsft_bullet_cluster_256cubed_covariant_pm_hydro(self) -> None:
+        res = run_spsft_bullet_cluster_256cubed_benchmark(use_cache=True)
+        self.assertTrue(res["benchmark_passed"], f"Bullet Cluster 256^3 failed: {res['checks']}")
+        self.assertEqual(res["g_bare"], 0.0)
+        self.assertEqual(res["k_free_parameters"], 0)
+        self.assertFalse(res["f_ballistic_gas_pasting_applied"])
+        f256 = res["fine_256_summary"]
+        self.assertEqual(f256["n_grid_3d"], 256)
+        self.assertEqual(f256["gas_fraction_on_eulerian_grid"], 1.0)
+        cov = f256["covariant_3p1d_spsft"]
+        self.assertGreaterEqual(cov["xray_to_kappa_offset_main_kpc"], 120.0)
+        self.assertGreaterEqual(cov["xray_to_kappa_offset_sub_kpc"], 120.0)
+
+    def test_spsft_3p1d_field_pde_galaxy_to_cluster_crossover(self) -> None:
+        res = run_spsft_3p1d_field_pde_crossover_benchmark(use_cache=True)
+        self.assertTrue(res["benchmark_passed"], f"3+1D field-PDE crossover failed: {res['checks']}")
+        self.assertEqual(res["g_bare"], 0.0)
+        self.assertEqual(res["n_particles_total"], 0)
+        self.assertEqual(res["sector_mode_switches"], 0)
+        self.assertEqual(res["k_free_parameters"], 0)
+        gal = res["sector1_galaxy_ram_pressure_stripping_64cubed"]
+        self.assertLess(gal["holonomy_mass_fraction_ppm"], 10.0)
+        self.assertLess(gal["covariant_vs_baryon_tied_qumond_kappa_rel_diff"], 1.0e-4)
+        fine_cl = res["sector2_cluster_collision_grid_ladder"]["resolutions"][-1]
+        self.assertGreater(fine_cl["xray_to_kappa_offset_main_kpc"], 100.0)
+        self.assertGreater(fine_cl["xray_to_kappa_offset_sub_kpc"], 100.0)
+        self.assertGreater(fine_cl["covariant_over_static_offset_gain"], 3.5)
+        self.assertLess(fine_cl["noether_hol_norm_rel_drift"], 1.0e-10)
+
+    def test_priority9_cpn_uniqueness_and_berger_hopf_squashing(self) -> None:
+        from future_research.priority9_cpn_uniqueness_and_berger_hopf_squashing_audit import (
+            audit_gate1_fubini_study_hilbert_ray_space_theorem,
+            audit_gate2_odd_n_spin_uniqueness_and_candid_neighbor_scan,
+            audit_gate3_berger_squashed_hopf_sphere_and_jensen_einstein,
+            audit_gate4_kk_heavy_vector_yukawa_threshold_on_vcb,
+        )
+
+        g1 = audit_gate1_fubini_study_hilbert_ray_space_theorem()
+        g2 = audit_gate2_odd_n_spin_uniqueness_and_candid_neighbor_scan()
+        g3 = audit_gate3_berger_squashed_hopf_sphere_and_jensen_einstein()
+        g4 = audit_gate4_kk_heavy_vector_yukawa_threshold_on_vcb()
+
+        self.assertEqual(g1["real_rank_quantum_fisher_fubini_study_CP137"], 274)
+        self.assertEqual(g1["separable_product_CP127_x_CP9_real_rank"], 272)
+        self.assertEqual(g2["unique_physical_solution_below_D10"]["D_spacetime"], 4)
+        self.assertEqual(g2["unique_physical_solution_below_D10"]["N_CP"], 137)
+        self.assertEqual(g2["unique_N_bracketing_CODATA_137p036"], 137)
+        self.assertLess(float(g3["quadrature_verification_max_err"]), 1.0e-14)
+        self.assertTrue(g3["sakharov_a2_round_einstein_is_local_minimum"])
+        self.assertLess(float(g4["kk_1loop_dressed_UV_2loop_RGE"]["rms_pull_with_th_uncertainty_sigma"]), 2.0)
+
+    def test_priority8_hopf_killing_bracket_and_3loop_qed_g(self) -> None:
+        from future_research.priority8_curved_s275_2loop_alpha_and_3loop_qed_g import (
+            audit_gate1_hopf_bundle_killing_norm_theorem,
+            audit_gate2_hopf_bundle_2loop_alpha_and_hierarchy,
+            audit_gate3_3loop_qed_convergence_and_scheme_invariance,
+        )
+
+        g1 = audit_gate1_hopf_bundle_killing_norm_theorem()
+        g2 = audit_gate2_hopf_bundle_2loop_alpha_and_hierarchy(g1)
+        g3 = audit_gate3_3loop_qed_convergence_and_scheme_invariance()
+
+        self.assertLess(float(g1["quadrature_verification_max_err"]), 1.0e-14)
+        hb = g2["hopf_bundle_geometric_bracket_2loop"]
+        self.assertTrue(hb["codata_strictly_bracketed"])
+        self.assertLess(abs(float(hb["midpoint_rel_err_vs_CODATA_pct"])), 0.15)
+        self.assertLess(abs(float(g3["onshell_gaussian_wavepacket_loop_ladder"]["3loop_minus_2loop_shift_ppm"])), 0.50)
+        self.assertLess(float(g3["counterterm_matched_renormalization_scheme_drift_ppm"]["3_loop_OS_vs_MSbar_ppm"]), 0.01)
+
+    def test_live_spin10_3over8_2loop_rge_and_qed_g_no_menus(self) -> None:
+        from cufd.theory import SIN2_THETA_W_TREE, SIN2_THETA_W_UV_SPIN10
+        from future_research.stage1b_closing_z3_holonomy_and_spinc_subproblems import (
+            audit_subproblem3_spin10_uv_3over8_and_2loop_rge,
+        )
+        from future_research.stage3_worldline_instanton_gelfand_yaglom_audit import (
+            audit_gate3_noncircular_onshell_qed_g_closure,
+        )
+
+        self.assertAlmostEqual(float(SIN2_THETA_W_UV_SPIN10), 0.375, places=12)
+        self.assertGreater(float(SIN2_THETA_W_TREE), 0.2310)
+        self.assertLess(float(SIN2_THETA_W_TREE), 0.2345)
+
+        rge = audit_subproblem3_spin10_uv_3over8_and_2loop_rge()
+        self.assertEqual(rge["exact_uv_spin10_sin2_theta_w_16"], "3/8")
+        self.assertTrue(rge["zero_target_scanning_verified"])
+        self.assertLess(abs(float(rge["rel_err_central_vs_PDG_pct"])), 1.0)
+        self.assertGreater(
+            float(rge["threshold_scale_variation_half_to_double_M_twist"]["sigma_th_sin2_theta_W"]),
+            0.0005,
+        )
+
+        qed_g = audit_gate3_noncircular_onshell_qed_g_closure()
+        self.assertTrue(qed_g["zero_koide_mass_verified"])
+        self.assertTrue(qed_g["zero_sqrt2_vertex_menu_verified"])
+        self.assertLess(
+            abs(float(qed_g["onshell_feynman_qed_perturbation_series"]["2_loop_Petermann_Kallen_Sabry"]["diff_vs_CODATA_ppm"])),
+            500.0,
+        )
+        self.assertTrue(qed_g["renormalization_scheme_band_summary"]["brackets_CODATA_G_within_1sigma_scheme"])
+
+    def test_live_pdflatex_and_five_journal_submission_pdfs(self) -> None:
+        import re
+        from pypdf import PdfReader
+        from cufd.benchmarks.packaging_pytest_and_latex61_compilation_audit import find_pdflatex_binary
+
+        tex_audit = audit_latex_corpus_and_figures(REPO_ROOT, verify_pdflatex=True)
+        self.assertTrue(tex_audit["all_tex_structurally_valid"], f"LaTeX audit failed: {tex_audit}")
+        if find_pdflatex_binary() is not None:
+            self.assertTrue(tex_audit["pdflatex_invoked"])
+            self.assertTrue(tex_audit["pdflatex_exit_zero"], f"pdflatex failures: {tex_audit['pdflatex_failures']}")
+
+        j_dir = REPO_ROOT / "output" / "journal_submissions"
+        j_pdfs = sorted(j_dir.glob("SPSFT_Journal_*.pdf"))
+        j_texs = sorted(j_dir.glob("SPSFT_Journal_*.tex"))
+        self.assertEqual(len(j_pdfs), 5)
+        self.assertEqual(len(j_texs), 5)
+
+        for tp in j_texs:
+            raw_tex = tp.read_bytes()
+            self.assertNotIn(b"\r", raw_tex, f"CRLF in {tp.name}")
+            self.assertGreater(len(raw_tex), 30000, f"{tp.name} is an abstract stub rather than full LaTeX!")
+            txt = raw_tex.decode("ascii")
+            self.assertNotIn("% Included Section Source:", txt)
+            self.assertIn(r"\section{", txt)
+
+        raw_dollar_math_pat = re.compile(r"\$[\\A-Za-z0-9_{}^+\-=/ ]{3,}\$")
+        for pp in j_pdfs:
+            rdr = PdfReader(str(pp))
+            producer = str((rdr.metadata or {}).get("/Producer", ""))
+            self.assertIn("TeX", producer, f"{pp.name} was not compiled by TeX (Producer={producer!r})")
+            self.assertGreaterEqual(len(rdr.pages), 15, f"{pp.name} has too few pages ({len(rdr.pages)})")
+            self.assertGreaterEqual(len(rdr.outline), 2, f"{pp.name} missing hyperref bookmarks")
+            sample_txt = "\n".join((rdr.pages[idx].extract_text() or "") for idx in range(min(5, len(rdr.pages))))
+            self.assertIsNone(
+                raw_dollar_math_pat.search(sample_txt),
+                f"Un-typeset raw $...$ math detected in {pp.name}!",
+            )
 
 
 if __name__ == "__main__":

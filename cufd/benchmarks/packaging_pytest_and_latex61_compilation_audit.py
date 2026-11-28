@@ -27,8 +27,10 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import tomllib
 from pathlib import Path
@@ -119,10 +121,28 @@ def run_modular_unittest_harness(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
     }
 
 
-def audit_latex_corpus_and_figures(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
+def find_pdflatex_binary() -> Path | None:
+    """Locate pdflatex on PATH or standard MiKTeX install locations."""
+    which_hit = shutil.which("pdflatex")
+    if which_hit:
+        return Path(which_hit)
+    for cand in (
+        Path.home() / "AppData" / "Local" / "Programs" / "MiKTeX" / "miktex" / "bin" / "x64" / "pdflatex.exe",
+        Path("C:/Program Files/MiKTeX/miktex/bin/x64/pdflatex.exe"),
+    ):
+        if cand.exists():
+            return cand
+    return None
+
+
+def audit_latex_corpus_and_figures(
+    repo_root: Path = REPO_ROOT,
+    verify_pdflatex: bool = True,
+) -> dict[str, Any]:
     """
-    Sector 3: Programmatic Structural LaTeX Compiler Audit across all latex/*.tex manuscripts
-    and output/fig*.png diagnostic figures.
+    Sector 3: Structural LaTeX AST Audit across all latex/*.tex manuscripts + output/fig*.png
+    figures, plus live `pdflatex -interaction=nonstopmode -halt-on-error` compilation verification
+    whenever a TeX engine (`pdflatex`) is installed.
     """
     tex_dir = repo_root / "latex"
     out_dir = repo_root / "output"
@@ -133,6 +153,7 @@ def audit_latex_corpus_and_figures(repo_root: Path = REPO_ROOT) -> dict[str, Any
     structure_issues: list[str] = []
     env_stack_issues: list[str] = []
     brace_issues: list[str] = []
+    display_math_par_issues: list[str] = []
     missing_graphics: list[str] = []
     total_tex_bytes = 0
     total_graphics_refs = 0
@@ -150,6 +171,13 @@ def audit_latex_corpus_and_figures(repo_root: Path = REPO_ROOT) -> dict[str, Any
             or r"\end{document}" not in txt
         ):
             structure_issues.append(tp.name)
+
+        # Forbid blank lines (\par) inside \[ ... \] display math blocks:
+        for m_dm in re.finditer(r"\\\[([\s\S]*?)\\\]", txt):
+            inner_dm = m_dm.group(1)
+            if not inner_dm.strip() or "\n\n" in inner_dm:
+                display_math_par_issues.append(tp.name)
+                break
 
         # Strip verbatim/lstlisting blocks and unescaped % comments for structural AST checks:
         cleaned_lines: list[str] = []
@@ -199,6 +227,46 @@ def audit_latex_corpus_and_figures(repo_root: Path = REPO_ROOT) -> dict[str, Any
             if not (cand1.exists() or cand2.exists()):
                 missing_graphics.append(f"{tp.name}:{rel_img}")
 
+    # 4. Real pdflatex compilation check (when pdflatex is installed):
+    pdflatex_bin = find_pdflatex_binary() if verify_pdflatex else None
+    pdflatex_invoked = False
+    pdflatex_failures: list[str] = []
+    pdflatex_compiled_samples = 0
+    if pdflatex_bin is not None:
+        pdflatex_invoked = True
+        sample_names = (
+            "spsft_binary_pulsar_quadrupole_derivation.tex",
+            "spsft_paper5_microscopic_orbifold_path_integral_program.tex",
+        )
+        out_posix = (repo_root / "output").as_posix() + "/"
+        repo_posix = repo_root.as_posix() + "/"
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            for s_name in sample_names:
+                sp = tex_dir / s_name
+                if not sp.exists():
+                    continue
+                s_txt = sp.read_text(encoding="ascii").replace(
+                    r"\graphicspath{{../output/}{output/}}",
+                    f"\\graphicspath{{{{{out_posix}}}{{{repo_posix}}}}}",
+                ).replace("../output/", out_posix)
+                (td_p / s_name).write_text(s_txt, encoding="ascii")
+                proc = subprocess.run(
+                    [str(pdflatex_bin), "-interaction=nonstopmode", "-halt-on-error", s_name],
+                    cwd=td,
+                    capture_output=True,
+                    encoding="latin-1",
+                    errors="replace",
+                    timeout=120,
+                    check=False,
+                )
+                if proc.returncode != 0 or not (td_p / s_name.replace(".tex", ".pdf")).exists():
+                    pdflatex_failures.append(f"{s_name}:exit={proc.returncode}")
+                else:
+                    pdflatex_compiled_samples += 1
+
+    pdflatex_ok = (len(pdflatex_failures) == 0 and pdflatex_compiled_samples >= 2) if pdflatex_invoked else True
+
     return {
         "n_latex_manuscripts": len(tex_files),
         "n_output_figures_png": len(png_files),
@@ -208,7 +276,13 @@ def audit_latex_corpus_and_figures(repo_root: Path = REPO_ROOT) -> dict[str, Any
         "document_structure_issues": structure_issues,
         "environment_stack_issues": env_stack_issues,
         "brace_balance_issues": brace_issues,
+        "display_math_par_issues": display_math_par_issues,
         "missing_graphics_issues": missing_graphics,
+        "pdflatex_invoked": pdflatex_invoked,
+        "pdflatex_mode": "live_pdflatex_compiler" if pdflatex_invoked else "structural_ast_fallback_no_tex_binary",
+        "pdflatex_compiled_samples": pdflatex_compiled_samples,
+        "pdflatex_failures": pdflatex_failures,
+        "pdflatex_exit_zero": (len(pdflatex_failures) == 0) if pdflatex_invoked else None,
         "all_tex_structurally_valid": (
             len(tex_files) >= 61
             and len(png_files) >= 76
@@ -216,7 +290,9 @@ def audit_latex_corpus_and_figures(repo_root: Path = REPO_ROOT) -> dict[str, Any
             and len(structure_issues) == 0
             and len(env_stack_issues) == 0
             and len(brace_issues) == 0
+            and len(display_math_par_issues) == 0
             and len(missing_graphics) == 0
+            and pdflatex_ok
         ),
     }
 

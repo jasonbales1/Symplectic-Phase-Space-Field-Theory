@@ -11318,7 +11318,8 @@ def _plot_fig91_zero_dm_128cubed_zoom_sn_satellites(res: dict, out_dir: Path) ->
     ax_d.set_ylim(-240.0, 240.0)
     ax_d.set_xlabel(r"Plane-Normal Coordinate $y$ [kpc]")
     ax_d.set_ylabel(r"Polar-Plane Coordinate $z$ [kpc]")
-    ax_d.set_title(rf"Edge-On Co-Rotating VPOS Satellite Plane & REBELS-25 $V/\sigma = {s3['v_over_sigma_z7p31_rebels25']:.2f}$")
+    iso_cor = s3.get("isotropic_infall_efe_only_control", {}).get("corotation_fraction", 0.50)
+    ax_d.set_title(rf"Edge-On Filament Plane ($f_{{\mathrm{{corot}}}}={s3['corotation_fraction']:.2f}$ vs Isotropic ${iso_cor:.2f}$)")
     ax_d.legend(fontsize=8.0)
     ax_d.grid(True, alpha=0.35)
 
@@ -11495,7 +11496,7 @@ def _plot_fig96_zero_dm_full_volume_gsmf_shear_lyalpha(res: dict, out_dir: Path)
     k_c = list(pa["s8_comparison"].keys())
     v_c = [pa["s8_comparison"][k] for k in k_c]
     ax_c.bar(np.arange(len(k_c)), v_c, width=0.46, color=["#34d399", "#38bdf8", "#a78bfa", "#94a3b8"])
-    ax_c.set_ylim(0.74, 0.855)
+    ax_c.set_ylim(0.70, 0.875)
     ax_c.set_xticks(np.arange(len(k_c)))
     ax_c.set_xticklabels(k_c, fontsize=8.4)
     ax_c.set_ylabel(r"Weak-Lensing Clustering Amplitude $S_8$")

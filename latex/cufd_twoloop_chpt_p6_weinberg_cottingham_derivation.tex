@@ -56,17 +56,13 @@ In \texttt{SPSFT v1.0.0} (\texttt{Suite [120]} / \texttt{Verification Gate 97}),
 Within Causal Uncertainty-Field Dynamics (\texttt{CUFD}), macroscopic cosmic expansion and galactic horizon dynamics are tied algebraically to subatomic Compton scales via the causal WKB tunneling relation (\texttt{Factor F26}):
 
 \[
-
 H_0 = \frac{\alpha_{\mathrm{unc},0}}{4\pi}\left(\frac{m_{\pi^\pm}}{m_{e,\mathrm{tree}}}\right)^2 \frac{m_{\pi^\pm} c^2}{\hbar}, \qquad \frac{\partial \ln H_0}{\partial \ln m_{\pi^\pm}} = +3.000, \qquad G_{\mathrm{bare}} \equiv 0.0.
-
 \]
 
 Because $H_0 \propto m_{\pi^\pm}^3$ amplifies any fractional shift in the charged pion mass by a condition number of $3$ into the recombination sound horizon $r_s(z_\star)$ and CMB acoustic scale $100\theta_s^\star$, rigorous perturbative order matching in the pion mass expansion is essential. Following the two-loop Chiral Perturbation Theory ($\chi\mathrm{PT}$) framework of Bijnens, Colangelo \& Ecker (1999) and Bijnens, Colangelo \& Talavera (1998), the physical charged and neutral pion squared masses decompose to $\mathcal{O}(p^6, e^2 p^4, (m_d - m_u)^2)$ as:
 
 \[
-
 m_{\pi^\pm}^2 = M_{\bar{\pi}}^2\big|_{\mathcal{O}(p^6)} + \Delta m_{\pi,\mathrm{EM}}^2\big|_{\mathcal{O}(e^2 p^4)}, \qquad m_{\pi^0}^2 = M_{\bar{\pi}}^2\big|_{\mathcal{O}(p^6)} - \Delta m_{\pi,\mathrm{IB}}^2\big|_{(m_d - m_u)^2},
-
 \]
 
 where $M_{\bar{\pi}}$ is the QCD isospin-symmetric ($e = 0$, $m_u = m_d = \hat{m}$) pion mass and $\Delta m_{\pi,\mathrm{EM}}^2$ is the off-shell electromagnetic Cottingham self-energy governed by the $V - A$ correlator $\Pi_{V-A}(Q^2)$ (Weinberg 1967; Knecht \& Urech 1998; Harada \& Yamawaki 2003).
@@ -86,9 +82,7 @@ In \texttt{Gate 97} (\texttt{SPSFT v1.0.0}), upgrading $\Delta m_{\pi,\mathrm{EM
 At two loops in $SU(2)_L \times SU(2)_R$ $\chi\mathrm{PT}$ (Bijnens, Colangelo \& Ecker 1999, \textit{Annals Phys.} 280, 100; Colangelo, Gasser \& Leutwyler 2001, \textit{Nucl. Phys. B} 603, 125), the $\mathcal{O}(p^6)$ correction to the isospin-mean pion squared mass reads:
 
 \[
-
 M_{\bar{\pi}}^2\big|_{\mathcal{O}(p^6)} = M_{\bar{\pi}}^2\big|_{\mathcal{O}(p^4)} + M_\pi^2\,\xi_\pi^2 \left[ c_{2L}^{\mathrm{log}} L_\pi^2 + c_{1L}^{\mathrm{log}} L_\pi + \frac{3}{2} J_{\mathrm{sun}}\!\left(\frac{M_\rho^2}{M_\pi^2}\right) + \hat{r}_M^r(M_\rho) \right],
-
 \]
 
 where $\xi_\pi \equiv M_\pi^2 / (16\pi^2 F_\pi^2)$ is the dimensionless chiral loop parameter, $L_\pi = \ln(M_\pi^2 / M_\rho^2)$ is the chiral logarithm evaluated at the DSE/BSE vector meson scale $\mu = M_\rho = 774.81\;\mathrm{MeV}$, and $\hat{r}_M^r(M_\rho)$ is the Ecker-Gasser-Pich-de Rafael scalar/vector Resonance Chiral Theory tree counterterm saturated by CUFD's derived $f_\pi = 92.685\;\mathrm{MeV}$ and $M_\rho$ with zero adjustable low-energy constants ($k = 0$).
@@ -96,9 +90,7 @@ where $\xi_\pi \equiv M_\pi^2 / (16\pi^2 F_\pi^2)$ is the dimensionless chiral l
 To avoid any asymptotic series approximation for the irreducible two-loop sunset topology, \texttt{\_eval\_4d\_twoloop\_sunset\_numba} integrates the genuine 4D Euclidean three-propagator sunset master integral over coupled radial-angular variables $(q_1, q_2, z_{12}, z_{1p}) \in \mathbb{R}_+^2 \times [-1, 1]^2$:
 
 \[
-
 J_{\mathrm{sun}}\!\left(\frac{M_\rho^2}{M_\pi^2}\right) = \frac{1}{(2\pi)^6} \int_0^{\Lambda_{\mathrm{UV}}} \frac{q_1^3\,dq_1}{q_1^2 + M_\pi^2} \int_0^{\Lambda_{\mathrm{UV}}} \frac{q_2^3\,dq_2}{q_2^2 + M_\pi^2} \int_{-1}^{+1} \sqrt{1 - z_{12}^2}\,dz_{12} \int_{-1}^{+1} \frac{\sqrt{1 - z_{1p}^2}\,dz_{1p}}{(p_E - q_1 - q_2)^2 + M_\rho^2}\Bigg|_{p_E^2 = -M_\pi^2},
-
 \]
 
 mapped smoothly via algebraic scaling $q_a = M_\rho u_a / (1 - u_a)$ across four nested 24-thread parallel Numba grids:
@@ -133,17 +125,13 @@ The fine-to-ultrafine drift on $J_{\mathrm{sun}}$ is $< 2 \times 10^{-5}$, and t
 In full 4D off-shell QED+QCD, the electromagnetic squared-mass splitting $\Delta m_{\pi,\mathrm{EM}}^2 = m_{\pi^\pm}^2 - m_{\pi^0}^2\big|_{m_u=m_d}$ is determined by the Euclidean Cottingham integral over virtual photon momentum $Q^2 = -q^2 \ge 0$ (Weinberg 1967, \textit{PRL} 18, 507; Harada \& Yamawaki 2003, \textit{Phys. Rept.} 381, 1; Knecht \& Urech 1998, \textit{Nucl. Phys. B} 519, 329):
 
 \[
-
 \Delta m_{\pi,\mathrm{EM}}^2 = \frac{3\alpha_{\mathrm{EM}}(0)}{4\pi F_\pi^2} \int_0^\infty dQ^2\,Q^2\,\big[ -\Pi_{V-A}^{\mathrm{FW}}(Q^2) \big] + \Delta m_{\pi,\mathrm{chiral\text{-}loop}}^2\big|_{\mathcal{O}(e^2 p^2, e^2 p^4)},
-
 \]
 
 where we replace zero-width resonance poles with the dispersive K\textbackslash{}"all\textbackslash{}'en-Lehmann integral over finite-width vector $\rho(770)$ ($P$-wave $\pi\pi$ threshold width $\Gamma_\rho(s)$ governed by the KSFR coupling $g_{\rho\pi\pi}^2 = M_\rho^2 / (2 F_\pi^2)$) and axial-vector $a_1(1260)$ ($S$-wave $\rho\pi$ phase-space width $\Gamma_{a_1}(s)$ with Weinberg mass relation $M_{a_1} = \sqrt{2} M_\rho$) spectral densities:
 
 \[
-
 -\Pi_{V-A}^{\mathrm{FW}}(Q^2) = \int_{4M_\pi^2}^\infty \frac{ds}{s + Q^2}\left[ \rho_V^{\mathrm{BW}}(s; M_\rho, \Gamma_\rho(s)) - \rho_A^{\mathrm{BW}}(s; M_{a_1}, \Gamma_{a_1}(s)) \right],
-
 \]
 
 normalized so that \textbf{Weinberg Sum Rule I} ($\int ds\,[\rho_V(s) - \rho_A(s)] = F_\pi^2$) and \textbf{Weinberg Sum Rule II} ($\int ds\,s\,[\rho_V(s) - \rho_A(s)] = 0$) hold identically without free subtraction constants, ensuring exact $1/Q^4$ convergence in the ultraviolet. Including the strong $m_d - m_u$ $\pi^0\text{--}\eta$ mixing shift from \texttt{Step 5} and feeding the converged $m_{\pi^\pm}, m_{\pi^0}$ propagators directly into \texttt{Gate 97}'s 5D irreducible 3-body Fujita-Miyazawa Faddeev nucleon solver yields:

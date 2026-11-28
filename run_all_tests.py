@@ -6223,6 +6223,35 @@ def main() -> None:
     }
     dag_export = export_causal_dependency_graph(unified_factor_ledger, str(out_dir))
     summary_json["causal_dependency_graph_export"] = dag_export
+
+    # Programmatic end-to-end verification assertions (zero string-only "(PASS)" claims without assertions):
+    assert epa["n_continuous_fitted_parameters_baseline"] == 0, "Expected k = 0 continuous fitted parameters"
+    assert unified_dag_audit["is_acyclic_dag"] is True, "Unified causal ledger must be an acyclic DAG"
+    assert unified_dag_audit["layer_ordering_valid"] is True, "Unified causal ledger layer ordering violated"
+    assert ref_suite["n_mc_beating_cufd"] == 0, f"Anti-numerology MC failed: {ref_suite['n_mc_beating_cufd']} draws beat SPSFT"
+    assert ref_suite["cufd_joint_rms_err_pct"] < ref_suite["min_mc_rms_err_pct"], "SPSFT RMS must beat min random rational draw"
+    assert ang["n_free_parameters"] == 0 and ang["max_operator_trace_discrepancy"] < 1.0e-12
+    assert ang["symbolic_mdl_audit"]["mdl_gate_passed"] is True
+    assert ang["bayesian_model_comparison"]["correlated_covariance_and_truncation_audit"]["within_2sigma_count"] == 25
+    assert ref_suite["delta_c_gw170817_over_c"] == 0.0
+    assert ga_res["solar_system_cassini_passes_both"] is True
+    assert ga_res["ns_gw170817_passes_both"] is True
+    assert ga_res["sparc_rms_dex_dressed"] < 0.09
+    assert ga_res["xcop_12cl_helm_chi2_sd_dressed"] < 1.5
+    assert abs(wave_res["measured_v_over_c_3d"] - 1.0) < 0.02
+    assert abs(wave_res["hamiltonian_rel_drift_3d"]) < 1.0e-6
+    assert g109_res["benchmark_passed"] is True, f"Binary pulsar derivation failed: {g109_res['checks']}"
+    for _gate_lbl, _gate_obj in (
+        ("g76", g76_res), ("g78", g78_res), ("g79", g79_res), ("g80", g80_res),
+        ("g81", g81_res), ("g82", g82_res), ("g83", g83_res), ("g84", g84_res),
+        ("g85", g85_res), ("g86", g86_res), ("g87", g87_res), ("g88", g88_res),
+        ("g90", g90_res), ("g91", g91_res), ("g92", g92_res), ("g93", g93_res),
+        ("g94", g94_res), ("g96", g96_res), ("g97", g97_res), ("g98", g98_res),
+        ("g100", g100_res), ("g101", g101_res), ("g103", g103_res), ("g104", g104_res),
+        ("g105", g105_res), ("g106", g106_res), ("g108", g108_res),
+    ):
+        assert _gate_obj.get("gate_passed") is True, f"Suite {_gate_lbl} failed programmatic assertion: {_gate_obj.get('gate_checks')}"
+
     json_path = out_dir / "results_summary.json"
     json_path.write_text(json.dumps(summary_json, indent=2), encoding="utf-8", newline="\n")
 

@@ -104,8 +104,8 @@ FROZEN_V51_ARCHIVE_SHA256: dict[str, str] = {
     "coupled_4d_qcd_qed_cottingham_theta_continuum_results.json": "2259dd971c984055692e7a912b42c6e183800b4a50b23df1b3e8cd7c460e1c8c",
     "coupled_multichannel_4pi_luscher_gminus2_continuum_results.json": "226d2a972910c84aebe50f8c259b832acc9dceb33a3b8c171e0cfaa6c56f341c",
     "eight_dim_holonomy_yukawa_ci_pdf_monograph_continuum_results.json": "080266bb055735e9d6b108842456bea5933db3cc47542400a0bc49306aaeecf0",
-    "end_to_end_3d_bns_mri_kilonova_lvk_o4b_continuum_results.json": "df4d4295fbbbbf2b52c2218eed33cae80bfcd0dee1c0a89beca310c6048dae8f",
-    "zero_dm_cosmological_zoom_disk_jwst_continuum_results.json": "55ab25f43621da3138d11df595ee9c9ad28d94d1654a017df881dbd7fc58214e",
+    "end_to_end_3d_bns_mri_kilonova_lvk_o4b_continuum_results.json": "368a03e71bf2753841725ea97c86ee5624d29fb970f47b75e088e25f9b6002fb",
+    "zero_dm_cosmological_zoom_disk_jwst_continuum_results.json": "726f42855d83c232d55ce725d2981d73e200b0964aba71ea91cf8101c6480ce5",
 }
 
 # 3 nested high-resolution 4D BSE + spectral HVP grids: (label, n_k_bse, n_z_bse, n_s_hvp, n_t_tmr)

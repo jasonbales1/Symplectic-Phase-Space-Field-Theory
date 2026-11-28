@@ -46,21 +46,15 @@ We establish a parameter-free ($k = 0$), strictly zero-bare-gravity ($G_{\mathrm
 
 In CUFD, bare Newtonian and Einstein-Hilbert gravitational constants vanish identically ($G_{\mathrm{bare}} = 0$). Every compact binary component $A \in \{1, 2\}$ of inertial mass $M_A$ is governed by its horizonless phase-space uncertainty radius
 \[
-
 R_{\mathrm{unc}}(M_A) = \kappa_{\mathrm{unc}}\, M_A c^2, \qquad \kappa_{\mathrm{unc}} = \frac{\ell_{\mathrm{UV}}}{M_{\mathrm{UV}} c^2} = 8.262717824 \times 10^{-45}\,\mathrm{m\,J^{-1}},
-
 \]
 so the dimensionless compact self-energy sensitivity $s_A \equiv \partial \ln M_A / \partial \ln \kappa_{\mathrm{unc}}$ is universal across neutrons, neutron stars, and black holes ($|\Delta s_{12}| = |s_1 - s_2| = 2.22 \times 10^{-16}$). By Blanchet (2014) and Kidder (2008), the $(\ell, m) = (1, 1)$ dipolar gravitational-wave mode is proportional to $\Delta s_{12} v/c$ and therefore vanishes to IEEE-754 machine precision:
 \[
-
 \left|\frac{h_{11}}{h_{22}}\right|_{\mathrm{CUFD}} = 1.108 \times 10^{-16}, \qquad \max_{\ell, m, \ell', m'} \left|\int_{S^2} {}_{-2}Y_{\ell m}^\ast(\Omega)\,{}_{-2}Y_{\ell' m'}(\Omega)\,\mathrm{d}\Omega - \delta_{\ell\ell'}\delta_{mm'}\right| = 1.887 \times 10^{-15}.
-
 \]
 In contrast, mass asymmetry $\delta_m \equiv (m_1 - m_2)/(m_1 + m_2) = (1 - q)/(1 + q) > 0$ excites genuine odd-parity octupolar $(3,3)$ and current-quadrupolar $(2,1)$ radiative shear modes alongside hexadecapolar $(4,4)$ radiation (Kidder 2008; Blanchet 2014):
 \[
-
 \frac{h_{33}}{h_{22}} \propto -\mathrm{i}\,\frac{3\sqrt{5}}{4\sqrt{7}}\,\delta_m\,x^{1/2}, \qquad \frac{h_{21}}{h_{22}} \propto -\mathrm{i}\,\frac{\sqrt{2}}{3}\,\delta_m\,x^{1/2}, \qquad \frac{h_{44}}{h_{22}} \propto -\frac{8\sqrt{5}}{9\sqrt{7}}(1 - 3\nu)\,x,
-
 \]
 where $\nu = q/(1+q)^2$ is the symmetric mass ratio and $x = (\pi M_{\mathrm{tot,det}} f_{\mathrm{GW}} \kappa_{\mathrm{unc}} c^3 / 2)^{2/3}$ is the zero-$G$ post-Newtonian orbital invariant. At the Carter prograde light-ring merger peak, each $(\ell, m)$ multipole transitions smoothly into its zero-$G$ Regge-Wheeler/Carter spin-2 quasinormal ringdown mode $\omega_{\ell m 0} = 2\pi f_{\ell m 0} - \mathrm{i}/\tau_{\ell m 0}$.
 
@@ -70,9 +64,7 @@ Gate 57 previously evaluated \texttt{GW190412} and \texttt{GW190814} against pub
 
 For each detector $D \in \{\mathrm{H1}, \mathrm{L1}, \mathrm{V1}\}$, the one-sided noise power spectral density $S_n^{(D)}(f)$ is estimated directly from the raw 32 s strain record $d_D(t)$ via Welch periodograms ($4\,\mathrm{s}$ Hann segments, $50\%$ overlap) with zero external ASD curves and zero Gaussian whitening priors. Evaluating the two-polarization matched-filter inner product
 \[
-
 \rho_D^2(t_0, \phi_0) = \max_{\phi_c} \frac{\langle d_D \mid h_{\mathrm{model}}(t - t_0; \iota, \phi_0, \phi_c) \rangle_D^2}{\langle h_{\mathrm{model}} \mid h_{\mathrm{model}} \rangle_D}
-
 \]
 over the physical merger-time window $|t - t_{\mathrm{GPS}}| \le 150\,\mathrm{ms}$ across three EOB continuum integration tolerances (\texttt{rtol = 10\textasciicircum{}\{-6\} \textbackslash{}to 10\textasciicircum{}\{-8\} \textbackslash{}to 10\textasciicircum{}\{-10\}}) yields:
 
@@ -103,9 +95,7 @@ $^\dagger$Transparency note on \texttt{GW190814} and \texttt{GW200115}: Official
 
 In homologous kilonova ejecta of zone mass $M_{\mathrm{ej}}$ and characteristic velocity $v_{\mathrm{char}}$, the mean outward column density decays as $\bar{\Sigma}(t) = 3 M_{\mathrm{ej}} / [4\pi (v_{\mathrm{char}} t)^2]$. Following Barnes et al. (2016), $\gamma$-rays thermalize via Compton/photoelectric opacity $\kappa_\gamma = 0.035\,\mathrm{cm^2\,g^{-1}}$ with $f_\gamma(t) = 1 - \exp[-\kappa_\gamma \Sigma(t)]$, whereas charged decay products $p \in \{\beta, \alpha, \mathrm{sf}\}$ with Bethe-Bloch stopping columns $(\Sigma_\beta, \Sigma_\alpha, \Sigma_{\mathrm{sf}}) = (0.50, 0.085, 0.020)\,\mathrm{g\,cm^{-2}}$ obey the exact homologous energy-loss integral
 \[
-
 f_p(t) = \frac{\ln\!\left(1 + x_p(t)\right)}{x_p(t)}, \qquad x_p(t) \equiv \frac{2\,\Sigma_p}{\Sigma(t)} = 2\!\left(\frac{t}{t_{\mathrm{ineff},p}}\right)^2.
-
 \]
 Both analytical boundary regimes are verified to machine precision:
 \begin{enumerate}

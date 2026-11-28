@@ -40,7 +40,7 @@ In \textbf{\texttt{Suite [95]} / \texttt{Verification Gate 72}} (\texttt{cufd/be
 \begin{enumerate}
   \item \textbf{Deficit-Form Scharfetter--Gummel Fokker--Planck Lyman-$\alpha$ Voigt Boundary-Value Problem (\texttt{Sector 1}, \texttt{F254}):} Solving the steady-state comoving photon occupation Fokker--Planck PDE across \texttt{64 -> 128 -> 256} Doppler-width Voigt bins $x = (\nu - \nu_{\text{Ly}\alpha})/\Delta\nu_D \in [-45, +45]$ in the cancellation-free deficit variable $u(x) = n_{\text{eq}} - n(x)$:
   \begin{itemize}
-    \item Recovers the exact analytic Sobolev limit $P_{\text{esc}} \to 1/\tau_S$ as $D(x) \to 0$ with \textbf{\texttt{SobLimErr = 0.00e+00}} and spectral photon-number flux conservation **`FluxCons = 2.66 \textbackslash{}times 10\textasciicircum{}\{-15\}$** across $\textbackslash{}tau\_S \textbackslash{}sim 10\textasciicircum{}8\$,
+    \item Recovers the exact analytic Sobolev limit $P_{\text{esc}} \to 1/\tau_S$ as $D(x) \to 0$ with \textbf{\texttt{SobLimErr = 0.00e+00}} and spectral photon-number flux conservation **`FluxCons = 2.66 \textbackslash{}times 10\textasciicircum{}\{-15\}$** across$\textbackslash{}tau\_S \textbackslash{}sim 10\textasciicircum{}8\$,
     \item Coupling Fokker--Planck recoil + Doppler diffusion + $3s/3d$ two-photon Raman escape into multi-level recombination shifts the free-electron fraction near visibility peak ($z_\star \approx 1089.9$) by \textbf{\texttt{max |dx\_e / x\_e| = 0.338\%}} (\texttt{Hirata 2008} exact benchmark: $\sim 0.35\%$!).
   \end{itemize}
   \item \textbf{Polarization-Coupled Silk Diffusion Scale $k_D$ \& Pre-Switching ($z \ge 3500$) $\mathcal{O}(\tau_c^2)$ Acoustic Phase Audit (\texttt{Sector 2}, \texttt{F255}):}

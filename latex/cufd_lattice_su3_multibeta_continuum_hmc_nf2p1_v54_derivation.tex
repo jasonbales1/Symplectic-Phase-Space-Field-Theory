@@ -48,17 +48,13 @@ A clean continuum limit of the auxiliary pure-gauge $SU(3)_C$ Wilson lattice che
 In Wilson's (1974) unimproved plaquette action
 
 \[
-
 S_W[U] = \beta\sum_{x,\mu<\nu}\left(1 - \frac{1}{3}\operatorname{Re}\operatorname{Tr}U_{\mu\nu}(x)\right), \qquad \beta \equiv \frac{6}{g_0^2},
-
 \]
 
 leading lattice-spacing artifacts preserve reflection positivity, gauge invariance, and hypercubic parity, so Symanzik's local effective action expansion starts at dimension-6 operators and enters physical dimensionless ratios linearly in $(a/r_0)^2$:
 
 \[
-
 \left(r_0\sqrt{\sigma}\right)(a) = \left(r_0\sqrt{\sigma}\right)_{\mathrm{cont}} + c_2\left(\frac{a}{r_0}\right)^2 + \mathcal{O}\left(\frac{a^4}{r_0^4}\right).
-
 \]
 
 Crucially, two methodological conditions are required for a genuine continuum extrapolation:
@@ -103,9 +99,7 @@ On desktop $6^4$ (\texttt{5,184} links) and $8^4$ (\texttt{16,384} links) lattic
 \end{enumerate}
 
 \[
-
-   \left(D_{\mathrm{stag}}^\dagger D_{\mathrm{stag}}\right)\chi = \phi, \qquad \left(D_{\mathrm{stag}}\chi\right)(x) = m_q\chi(x) + \frac{1}{2}\sum_{\mu=0}^3 \eta_\mu(x)\left[U_\mu(x)\chi(x+\hat{\mu}) - U_\mu^\dagger(x-\hat{\mu})\chi(x-\hat{\mu})\right],
-
+\left(D_{\mathrm{stag}}^\dagger D_{\mathrm{stag}}\right)\chi = \phi, \qquad \left(D_{\mathrm{stag}}\chi\right)(x) = m_q\chi(x) + \frac{1}{2}\sum_{\mu=0}^3 \eta_\mu(x)\left[U_\mu(x)\chi(x+\hat{\mu}) - U_\mu^\dagger(x-\hat{\mu})\chi(x-\hat{\mu})\right],
 \]
 
 is inverted at every leapfrog step via matrix-free Numba stencil iterations to relative Euclidean residual \textbf{$\|r\|_2 / \|\phi\|_2 = 1.00\times 10^{-12} < 10^{-10}$}.
@@ -114,9 +108,7 @@ is inverted at every leapfrog step via matrix-free Numba stencil iterations to r
 \end{enumerate}
 
 \[
-
-   \|U_{\mathrm{rev}} - U_0\|_{\max} = \mathbf{5.38\times 10^{-15}}, \qquad |\Delta H_{\mathrm{rev}}| = \mathbf{2.13\times 10^{-14}}, \qquad P_{\mathrm{acc}}(8^4) = \mathbf{0.81} \quad (P_{\mathrm{acc}}(6^4) = \mathbf{0.88}),
-
+\|U_{\mathrm{rev}} - U_0\|_{\max} = \mathbf{5.38\times 10^{-15}}, \qquad |\Delta H_{\mathrm{rev}}| = \mathbf{2.13\times 10^{-14}}, \qquad P_{\mathrm{acc}}(8^4) = \mathbf{0.81} \quad (P_{\mathrm{acc}}(6^4) = \mathbf{0.88}),
 \]
 
 reporting the raw, un-clamped plaquette $\langle P \rangle_{\mathrm{HMC}}(8^4, \beta = 5.60) = 0.5482 \pm 0.0014$ directly without any artificial rescaling or clamping window.

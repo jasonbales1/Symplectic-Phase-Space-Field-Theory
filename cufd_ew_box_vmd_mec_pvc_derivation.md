@@ -10,7 +10,7 @@
 
 ## 0. Foundational Axioms & Forbidden-Parameter Ledger
 
-- **Layer-0 Axioms** (`cufd/theory.py`): $D_{\text{spacetime}} = 4$, $D_{\text{space}} = 3$, $D_{\text{transverse}} = 2$, $N_c = 3$, $\delta_B = 2/9$, $\sin^2\theta_W^{(0)} = 3/13$, $D_{\text{bosonic}} = 13$, $\alpha_{\text{em}}^{-1}(0)$ (`ALPHA_EM_0_DERIVED`), $\alpha_{\text{em}}^{-1}(M_Z)$ (`ALPHA_EM_MZ_INV_DERIVED`), $\mu_p$, $\mu_n$, $G_{\text{bare}} = 0$, $\kappa_{\text{unc}} = \text{KAPPA\_UNC\_SI}$, $r_{\text{unc}}(M) = \text{uncertainty\_radius\_m}(M)$.
+- **Layer-0 Axioms** (`cufd/theory.py`): $D_{\text{spacetime}} = 4$, $D_{\text{space}} = 3$, $D_{\text{transverse}} = 2$, $N_c = 3$, $\delta_B = 2/9$, $\mathrm{Spin}(10)$ UV $\sin^2\theta_W(M_{\mathrm{GUT}}) = 3/8 \xrightarrow{\text{2L RGE}} \sin^2\hat{\theta}_W(M_Z) = 0.23277$ (`SIN2_THETA_W_UV_SPIN10`, `SIN2_THETA_W_TREE`), $D_{\text{bosonic}} = 13$, $\alpha_{\text{em}}^{-1}(0)$ (`ALPHA_EM_0_DERIVED`), $\alpha_{\text{em}}^{-1}(M_Z)$ (`ALPHA_EM_MZ_INV_DERIVED`), $\mu_p$, $\mu_n$, $G_{\text{bare}} = 0$, $\kappa_{\text{unc}} = \text{KAPPA\_UNC\_SI}$, $r_{\text{unc}}(M) = \text{uncertainty\_radius\_m}(M)$.
 - **Zero Fitted Parameters (`k = 0`)**: Every hadron mass, coupling, meson form factor, and nuclear matter EOS curve is loaded exclusively from frozen prior CUFD continuum archives (`step5_continuum_results.json`, `step6_continuum_results.json`, `step12_continuum_results.json`, `step13_continuum_results.json`, `step14_continuum_results.json`, `step15_continuum_results.json`). No CODATA/PDG/CREX/RCNP empirical number enters any forward solver (`evaluate_post_solve_confrontation` is strictly isolated).
 
 ---
@@ -119,7 +119,7 @@ All relativistic and meson-exchange corrections to $Q_d$ and $\mu_d$ are compute
   1. $D_{\text{spacetime}} = r_{p,\text{Compton}} \bar{m}_N / (\hbar c) = 4.0$ (from `s1_f["r_p_compton_fm"]`, `mp_mev`, `mn_mev`)
   2. $N_c = g_{\rho\pi\gamma}^{\text{WZW}} \frac{24\sqrt{2}\pi^2 f_\pi^2}{m_\rho^2} = 3.0$ (from `s2_f["g_rhopigamma_wzw"]`)
   3. $N_c = \frac{C_{\text{GLS}}(Q_{\max}^2)}{4 M_3^{\text{pQCD}}(Q_{\max}^2)} = 3.0$ (from `s1_f["c_gls_top"]`, `s1_f["m3_pqcd_top"]`)
-  4. $\sin^2\theta_W^{(0)} = 1 - (M_W / M_Z)^2 = 3/13$ (from `s1_f["mw_mev"]`, `s1_f["mz_mev"]`)
+  4. $\sin^2\theta_W^{\text{arch}} = 1 - (M_W / M_Z)^2$ (inverted from frozen Step 5 archive `s1_f["mw_mev"]`, `s1_f["mz_mev"]`)
   5. $\delta_B = \pi \frac{m_{S_{11}} - m_{D_{13}}}{m_{S_{11}} - \bar{m}_N} = 2/9$ (from `s1_f["m_s11_mev"]`, `s1_f["m_d13_mev"]`, `mp_mev`, `mn_mev`)
-  6. $D_{\text{space}} = D_{\text{bosonic}} \sin^2\theta_W^{(0)} = 3.0$ (from `s1_f["mw_mev"]`, `s1_f["mz_mev"]`)
+  6. $D_{\text{space}} = D_{\text{bosonic}} \sin^2\theta_W^{\text{arch}} = 3.0$ (from frozen Step 5 `s1_f["mw_mev"]`, `s1_f["mz_mev"]`)
   7. $D_{\text{transverse}} = 1 / \alpha_R(0) = 2.0$ (from `s1_f["alpha_regge_eff"]`).

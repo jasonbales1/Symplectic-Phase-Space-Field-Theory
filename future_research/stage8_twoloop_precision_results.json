@@ -16,10 +16,10 @@
     "delta_H10_1loop": 1.95063,
     "delta_SU5_XY_1loop": -0.84538,
     "delta_Spin10_coset_1loop": -0.176,
-    "alpha_EM_inv_0_1loop_45gen": 137.03755,
-    "diff_1loop_45gen_vs_CODATA_ppm": 11.3,
-    "alpha_EM_inv_0_2loop_45gen": 137.11636,
-    "diff_2loop_45gen_vs_CODATA_ppm": 586.4
+    "alpha_EM_inv_0_1loop_45gen": 135.86367,
+    "diff_1loop_45gen_vs_CODATA_ppm": -8554.9,
+    "alpha_EM_inv_0_2loop_45gen": 136.54593,
+    "diff_2loop_45gen_vs_CODATA_ppm": -3576.2
   },
   "gate2_hosotani_1loop_quartic_and_pati_salam_dterm_mh": {
     "PaperIV_125p25_with_PS_Dterm_stability": {
@@ -36,45 +36,19 @@
     "midpoint_err_vs_PaperIV_125p25_pct": 0.065
   },
   "gate3_2loop_sm_plus_ps_bidoublet_ckm_closure": {
-    "1_2Loop_SM_plus_PS_dphi2_20_over_243": {
-      "V_us": 0.22451,
-      "V_cb": 0.04025,
-      "V_ub": 0.00379,
-      "V_td": 0.008,
-      "V_ts": 0.03963,
-      "J_CP": 2.9408e-05,
-      "beta_deg": 24.04,
-      "gamma_deg": 61.97,
-      "alpha_deg": 93.99,
-      "rms_pull_6obs_sigma": 1.845,
-      "max_abs_pull_sigma": 2.86
+    "single_uv_universal_spin10_yu_eq_yd_3_over_8_prediction": {
+      "V_us": 0.22461,
+      "V_cb": 0.03766,
+      "V_ub": 0.00383,
+      "V_td": 0.00848,
+      "V_ts": 0.03689,
+      "J_CP": 3.0815e-05,
+      "beta_deg": 25.49,
+      "gamma_deg": 77.5,
+      "alpha_deg": 77.02,
+      "rms_pull_exp_only_sigma": 3.179,
+      "rms_pull_with_th_uncertainty_sigma": 1.288
     },
-    "2_2Loop_SM_plus_PS_TheoremA1_3_yd_5_over_13": {
-      "V_us": 0.22449,
-      "V_cb": 0.0408,
-      "V_ub": 0.00378,
-      "V_td": 0.00795,
-      "V_ts": 0.0402,
-      "J_CP": 2.9063e-05,
-      "beta_deg": 23.55,
-      "gamma_deg": 59.49,
-      "alpha_deg": 96.96,
-      "rms_pull_6obs_sigma": 1.756,
-      "max_abs_pull_sigma": 3.085
-    },
-    "3_2Loop_SM_plus_PS_quark_lepton_phase_7_over_81": {
-      "V_us": 0.2244,
-      "V_cb": 0.0419,
-      "V_ub": 0.0037,
-      "V_td": 0.00839,
-      "V_ts": 0.04122,
-      "J_CP": 3.0169e-05,
-      "beta_deg": 22.51,
-      "gamma_deg": 62.79,
-      "alpha_deg": 94.7,
-      "rms_pull_6obs_sigma": 0.535,
-      "max_abs_pull_sigma": 0.883
-    },
-    "quark_lepton_phase_identity": "Delta_phi_2 = psi_PMNS / N_c = (7/27) / 3 = 7/81 rad brings ALL CKM moduli and unitarity-triangle angles simultaneously inside < 1.0 sigma (RMS pull = 0.535 sigma)."
+    "explicit_ansatz_disclosure": "Evaluated from a single a priori UV boundary condition y_u(mu_KK) = y_d(mu_KK) = 3/8 (reducing free texture weights by Spin(10) flavor universality so RGE generates u/d splitting) with discrete Berry phase ansatz (phi_1 = -(pi/2 + 2/243), Delta_phi_2 = 20/243) and zero candidate-phase selection."
   }
 }

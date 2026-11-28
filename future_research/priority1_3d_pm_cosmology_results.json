@@ -1,165 +1,224 @@
 {
   "simulation_box_config": {
-    "N_grid": "64^3 = 262144 particles",
-    "box_size_Mpc_over_h": 128.0,
-    "a_init_to_a_final": [
-      0.02,
+    "N_grid_per_species": "64^3 = 262144 (2 x 64^3 = 524288 total particles in 2-fluid runs)",
+    "box_size_Mpc_over_h": 256.0,
+    "ode_range_a": [
+      1e-06,
+      0.0009165902841429881,
+      0.01
+    ],
+    "pm_range_a": [
+      0.01,
       1.0
     ],
+    "HJ_condensate_Jeans_scale_Mpc": 0.2547,
     "strict_zero_G_solver": true,
-    "derived_l_UV_m": 1.61622e-35,
-    "TrackB_psi_crit_EdS": 5.667789e-07
+    "CAMB_or_EH98_invoked": false,
+    "derived_l_UV_m": 1.611657e-35,
+    "pre_recombination_Silk_damping_diagnostic_k0p18_over_k0p01": {
+      "static_2pi_baryon_only_ratio": 0.00654,
+      "twofluid_HJ_condensate_ratio": 1.0,
+      "conclusion": "Static 2*pi baryon acceleration is wiped out by Silk damping before z_*=1090; surviving CMB + LSS requires the independent dynamical shift-symmetric HJ condensate (Scherrer/AeST class)."
+    }
   },
   "model1_LCDM_benchmark": {
+    "two_species_evolved": true,
     "Omega_m_effective": 0.315,
-    "sigma_8_z0": 0.8388,
-    "S_8_weak_lensing_param": 0.8595,
+    "sigma_8_baryon_z0": 0.6172,
+    "sigma_8_z0": 0.6204,
+    "S_8_weak_lensing_param": 0.6357,
     "P_k_bins_z0": [
       {
-        "k_hMpc": 0.0757,
-        "P_k_h3Mpc3": 6055.23
+        "k_hMpc": 0.08,
+        "P_k_h3Mpc3": 4881.37
       },
       {
-        "k_hMpc": 0.1327,
-        "P_k_h3Mpc3": 4072.91
+        "k_hMpc": 0.1298,
+        "P_k_h3Mpc3": 2712.74
       },
       {
         "k_hMpc": 0.2177,
-        "P_k_h3Mpc3": 1775.89
+        "P_k_h3Mpc3": 1090.69
       },
       {
-        "k_hMpc": 0.3634,
-        "P_k_h3Mpc3": 820.09
+        "k_hMpc": 0.3666,
+        "P_k_h3Mpc3": 313.39
       },
       {
-        "k_hMpc": 0.6149,
-        "P_k_h3Mpc3": 390.32
+        "k_hMpc": 0.617,
+        "P_k_h3Mpc3": 81.8
       },
       {
-        "k_hMpc": 1.0373,
-        "P_k_h3Mpc3": 177.47
+        "k_hMpc": 0.9099,
+        "P_k_h3Mpc3": 40.57
       }
     ],
     "cosmic_web_morphology_z0": {
-      "void_vol_frac": 0.2295,
-      "sheet_vol_frac": 0.5311,
-      "filament_vol_frac": 0.2239,
-      "halo_node_vol_frac": 0.0155,
-      "max_cell_overdensity_delta": 224.42
+      "void_vol_frac": 0.1814,
+      "sheet_vol_frac": 0.5471,
+      "filament_vol_frac": 0.255,
+      "halo_node_vol_frac": 0.0165,
+      "max_cell_overdensity_delta": 45.45
     }
   },
   "model2_Newtonian_baryon_only_nogo": {
+    "two_species_evolved": false,
     "Omega_m_effective": 0.0493,
-    "sigma_8_z0": 0.032,
-    "S_8_weak_lensing_param": 0.013,
+    "sigma_8_baryon_z0": 0.1369,
+    "sigma_8_z0": 0.1369,
+    "S_8_weak_lensing_param": 0.0555,
     "P_k_bins_z0": [
       {
-        "k_hMpc": 0.0757,
-        "P_k_h3Mpc3": 15.09
+        "k_hMpc": 0.08,
+        "P_k_h3Mpc3": 651.43
       },
       {
-        "k_hMpc": 0.1327,
-        "P_k_h3Mpc3": 7.52
+        "k_hMpc": 0.1298,
+        "P_k_h3Mpc3": 123.65
       },
       {
         "k_hMpc": 0.2177,
-        "P_k_h3Mpc3": 0.21
+        "P_k_h3Mpc3": 11.5
       },
       {
-        "k_hMpc": 0.3634,
-        "P_k_h3Mpc3": 0.0
+        "k_hMpc": 0.3666,
+        "P_k_h3Mpc3": 0.39
       },
       {
-        "k_hMpc": 0.6149,
-        "P_k_h3Mpc3": 0.0
+        "k_hMpc": 0.617,
+        "P_k_h3Mpc3": 0.08
       },
       {
-        "k_hMpc": 1.0373,
-        "P_k_h3Mpc3": 0.0
+        "k_hMpc": 0.9099,
+        "P_k_h3Mpc3": 0.03
       }
     ],
     "cosmic_web_morphology_z0": {
-      "void_vol_frac": 1.0,
-      "sheet_vol_frac": 0.0,
-      "filament_vol_frac": 0.0,
-      "halo_node_vol_frac": 0.0,
-      "max_cell_overdensity_delta": 0.1
+      "void_vol_frac": 0.3667,
+      "sheet_vol_frac": 0.469,
+      "filament_vol_frac": 0.1553,
+      "halo_node_vol_frac": 0.009,
+      "max_cell_overdensity_delta": 1.02
     }
   },
-  "model3_unscreened_QUMOND_no_EFE_nogo": {
+  "model3_Static_2pi_baryon_Silk_damped_nogo": {
+    "two_species_evolved": false,
     "Omega_m_effective": 0.30976,
-    "sigma_8_z0": 7.785,
-    "S_8_weak_lensing_param": 7.9106,
+    "sigma_8_baryon_z0": 0.1758,
+    "sigma_8_z0": 0.1758,
+    "S_8_weak_lensing_param": 0.1786,
     "P_k_bins_z0": [
       {
-        "k_hMpc": 0.0757,
-        "P_k_h3Mpc3": 584398.58
+        "k_hMpc": 0.08,
+        "P_k_h3Mpc3": 810.74
       },
       {
-        "k_hMpc": 0.1327,
-        "P_k_h3Mpc3": 316044.8
+        "k_hMpc": 0.1298,
+        "P_k_h3Mpc3": 171.39
       },
       {
         "k_hMpc": 0.2177,
-        "P_k_h3Mpc3": 176480.07
+        "P_k_h3Mpc3": 16.99
       },
       {
-        "k_hMpc": 0.3634,
-        "P_k_h3Mpc3": 67639.02
+        "k_hMpc": 0.3666,
+        "P_k_h3Mpc3": 0.93
       },
       {
-        "k_hMpc": 0.6149,
-        "P_k_h3Mpc3": 21432.64
+        "k_hMpc": 0.617,
+        "P_k_h3Mpc3": 0.24
       },
       {
-        "k_hMpc": 1.0373,
-        "P_k_h3Mpc3": 4994.61
+        "k_hMpc": 0.9099,
+        "P_k_h3Mpc3": 0.09
       }
     ],
     "cosmic_web_morphology_z0": {
-      "void_vol_frac": 0.1432,
-      "sheet_vol_frac": 0.4462,
-      "filament_vol_frac": 0.4095,
-      "halo_node_vol_frac": 0.0011,
-      "max_cell_overdensity_delta": 2055.23
+      "void_vol_frac": 0.2789,
+      "sheet_vol_frac": 0.4841,
+      "filament_vol_frac": 0.2067,
+      "halo_node_vol_frac": 0.0303,
+      "max_cell_overdensity_delta": 1.72
+    }
+  },
+  "model4_SPSFT_2Fluid_Baryon_plus_HJ_Condensate": {
+    "two_species_evolved": true,
+    "Omega_m_effective": 0.30976,
+    "sigma_8_baryon_z0": 0.61,
+    "sigma_8_z0": 0.6125,
+    "S_8_weak_lensing_param": 0.6223,
+    "P_k_bins_z0": [
+      {
+        "k_hMpc": 0.08,
+        "P_k_h3Mpc3": 4879.98
+      },
+      {
+        "k_hMpc": 0.1298,
+        "P_k_h3Mpc3": 2666.63
+      },
+      {
+        "k_hMpc": 0.2177,
+        "P_k_h3Mpc3": 1057.62
+      },
+      {
+        "k_hMpc": 0.3666,
+        "P_k_h3Mpc3": 297.43
+      },
+      {
+        "k_hMpc": 0.617,
+        "P_k_h3Mpc3": 74.94
+      },
+      {
+        "k_hMpc": 0.9099,
+        "P_k_h3Mpc3": 35.65
+      }
+    ],
+    "cosmic_web_morphology_z0": {
+      "void_vol_frac": 0.1813,
+      "sheet_vol_frac": 0.5469,
+      "filament_vol_frac": 0.2551,
+      "halo_node_vol_frac": 0.0167,
+      "max_cell_overdensity_delta": 43.28
     }
   },
   "model4_SPSFT_6Field_TrackB_zero_knob": {
+    "two_species_evolved": true,
     "Omega_m_effective": 0.30976,
-    "sigma_8_z0": 0.7981,
-    "S_8_weak_lensing_param": 0.811,
+    "sigma_8_baryon_z0": 0.61,
+    "sigma_8_z0": 0.6125,
+    "S_8_weak_lensing_param": 0.6223,
     "P_k_bins_z0": [
       {
-        "k_hMpc": 0.0757,
-        "P_k_h3Mpc3": 5768.34
+        "k_hMpc": 0.08,
+        "P_k_h3Mpc3": 4879.98
       },
       {
-        "k_hMpc": 0.1327,
-        "P_k_h3Mpc3": 3814.26
+        "k_hMpc": 0.1298,
+        "P_k_h3Mpc3": 2666.63
       },
       {
         "k_hMpc": 0.2177,
-        "P_k_h3Mpc3": 1606.45
+        "P_k_h3Mpc3": 1057.62
       },
       {
-        "k_hMpc": 0.3634,
-        "P_k_h3Mpc3": 695.24
+        "k_hMpc": 0.3666,
+        "P_k_h3Mpc3": 297.43
       },
       {
-        "k_hMpc": 0.6149,
-        "P_k_h3Mpc3": 297.63
+        "k_hMpc": 0.617,
+        "P_k_h3Mpc3": 74.94
       },
       {
-        "k_hMpc": 1.0373,
-        "P_k_h3Mpc3": 122.24
+        "k_hMpc": 0.9099,
+        "P_k_h3Mpc3": 35.65
       }
     ],
     "cosmic_web_morphology_z0": {
-      "void_vol_frac": 0.2338,
-      "sheet_vol_frac": 0.5286,
-      "filament_vol_frac": 0.2217,
-      "halo_node_vol_frac": 0.016,
-      "max_cell_overdensity_delta": 189.44
+      "void_vol_frac": 0.1813,
+      "sheet_vol_frac": 0.5469,
+      "filament_vol_frac": 0.2551,
+      "halo_node_vol_frac": 0.0167,
+      "max_cell_overdensity_delta": 43.28
     }
   },
   "weak_lensing_S8_observational_references": {

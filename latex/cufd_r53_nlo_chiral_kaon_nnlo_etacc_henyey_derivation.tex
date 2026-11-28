@@ -55,17 +55,13 @@ In \texttt{SPSFT v1.0.0} (\texttt{Suite [62]} / \texttt{Verification Gate 39}, \
 Every macroscopic and microscopic gravitational scale in \texttt{Suite [67]} is computed without Newton's constant $G$. Instead, relativistic phase-space curvature and hydrostatic pressure gradients are governed directly by the universal 8D phase-space uncertainty coupling (\texttt{KAPPA\_UNC\_SI}) and uncertainty radius functional (\texttt{uncertainty\_radius\_m}) derived in \texttt{cufd.theory}:
 
 \[
-
 \kappa_{\text{unc}} = \frac{\ell_{\text{UV}}}{M_{\text{UV}} c^2} = 8.262717824091859 \times 10^{-45}\text{ m J}^{-1}, \qquad R_{\text{unc}}(M) = \kappa_{\text{unc}} M c^2.
-
 \]
 
 For an enclosed baryonic mass shell $m(r)$ inside a star of total mass $M_\star$, the local outward-balancing inward phase-space uncertainty acceleration is
 
 \[
-
 g_{\text{unc}}(r) = \frac{c^2 R_{\text{unc}}(m(r))}{r^2} = \frac{\kappa_{\text{unc}} m(r) c^4}{r^2}, \qquad \frac{dP}{dm} = -\frac{c^2 R_{\text{unc}}(m)}{4\pi r^4},
-
 \]
 
 which satisfies the Weak Equivalence Principle (\texttt{Max WEP Rel Err = 2.09e-16} across kaonic hydrogen, neutral kaons, and $0.8\text{--}1.2\,M_\odot$ stars in Sector 4) without introducing $G_{\text{bare}}$.
@@ -126,21 +122,17 @@ To guarantee complete traceability and pass automated referee doc-sync audits, e
 All hadron masses and weak decay constants are read directly from the frozen \texttt{Step 5} continuum archive (\texttt{step5\_continuum\_results.json}, SHA-256 \texttt{1a1abe4b4d11db8a...}). In the physical $Q = 0, S = -1$ charge basis, the 10 coupled meson-baryon channels are:
 
 \[
-
 \{K^- p,\ \bar{K}^0 n,\ \pi^- \Sigma^+,\ \pi^0 \Sigma^0,\ \pi^+ \Sigma^-,\ \pi^0 \Lambda,\ \eta \Lambda,\ \eta \Sigma^0,\ K^+ \Xi^-,\ K^0 \Xi^0\}.
-
 \]
 
 Instead of \texttt{Gate 39}'s uniform range and uniform $\bar{f}$, each transition $(i \leftrightarrow j)$ carries its physical geometric-mean chiral decay constant $\sqrt{f_i f_j}$ with $(f_\pi, f_K, f_\eta) = (92.685, 104.649, 108.344)\text{ MeV}$ derived in \texttt{Step 5}, and its parameter-free Sakurai (1960) Vector-Meson-Dominance (VMD) spatial range matched to the exact $t$-channel vector-meson Yukawa RMS radius (\texttt{VMD\_YUKAWA\_RMS\_PREFAC} $= 2.0$):
 
 \[
-
 b_{ij} = \frac{2\hbar c}{m_{V,ij}} = \begin{cases}
 2\hbar c / \bar{m}_{\rho,\omega} = 0.49742\text{ fm}, & |\Delta S_{ij}| = 0\ (\rho/\omega\text{ exchange}), \\
 2\hbar c / m_{K^\ast(892)} = 0.43371\text{ fm}, & |\Delta S_{ij}| = 1\ (K^\ast\text{ exchange}),
 \end{cases}
 \qquad g_{ij}(r) = \frac{e^{-r^2 / b_{ij}^2}}{\pi^{3/2} b_{ij}^3}.
-
 \]
 
 Likewise, the finite proton-kaon charge overlap replaces the point-Coulomb $1/r$ core singularity with the VMD error-function potential $V_{\text{EM},ii}(r) = q_i^{\text{EM}} \alpha_{\text{EM}} \hbar c\,\text{erf}(r / b_{\text{EM}}) / r$, where $b_{\text{EM}} = \sqrt{\frac{2}{3}(\langle r^2 \rangle_p^{\text{VMD}} + \langle r^2 \rangle_{K^-}^{\text{VMD}})} = 0.49073\text{ fm}$.
@@ -150,21 +142,28 @@ Likewise, the finite proton-kaon charge overlap replaces the point-Coulomb $1/r$
 Following Ikeda, Hyodo \& Weise (2012, \textit{Nucl. Phys. A} \textbf{881}, 98), Miyahara, Hyodo \& Weise (2018), and Ecker, Gasser, Pich \& de Rafael (1989, \textit{Nucl. Phys. B} \textbf{321}, 311), the full coupled-channel S-wave interaction kernel is
 
 \[
-
 V_{ij}(E, r) = \Bigl[V_{ij}^{\text{WT}}(E) + V_{ij}^{\text{CSB}} + V_{ij}^{(d)}(E) + V_{ij}^{\text{Born}}(E)\Bigr] \sqrt{\frac{M_i M_j}{E_i(E) E_j(E)}}\,g_{ij}(r).
-
 \]
 
 \begin{enumerate}
-  \item \textbf{LO Weinberg-Tomozawa ($\mathcal{O}(p^1)$, Tomozawa 1966):} \[ V_{ij}^{\text{WT}}(E) = -\frac{C_{ij}^{\text{WT}}}{8 f_i f_j} (2E - M_i - M_j), \qquad C_{ij}^{\text{WT}} = \text{Tr}\!\left([\Phi_i^\dagger, \Phi_j] B_j^\dagger B_i + B_j^\dagger B_i [\Phi_i^\dagger, \Phi_j]\right), \] where exact chiral $SU(3)$ trace evaluation in \texttt{\_su3\_meson\_octet\_matrix} and \texttt{\_su3\_baryon\_octet\_matrix} eliminates all manual table entry risks.
+  \item \textbf{LO Weinberg-Tomozawa ($\mathcal{O}(p^1)$, Tomozawa 1966):}
+\[
+V_{ij}^{\text{WT}}(E) = -\frac{C_{ij}^{\text{WT}}}{8 f_i f_j} (2E - M_i - M_j), \qquad C_{ij}^{\text{WT}} = \text{Tr}\!\left([\Phi_i^\dagger, \Phi_j] B_j^\dagger B_i + B_j^\dagger B_i [\Phi_i^\dagger, \Phi_j]\right),
+\] where exact chiral $SU(3)$ trace evaluation in \texttt{\_su3\_meson\_octet\_matrix} and \texttt{\_su3\_baryon\_octet\_matrix} eliminates all manual table entry risks.
 \end{enumerate}
 
 \begin{enumerate}
-  \item \textbf{NLO Chiral Symmetry Breaking ($\mathcal{L}_{\text{CSB}}^{(2)}$) Fixed Algebraically from Step 5:} The three $\mathcal{O}(p^2)$ symmetry-breaking low-energy constants $(b_0, b_D, b_F)$ are solved uniquely (zero free parameters) from \texttt{Step 5}'s octet baryon splittings and pion-nucleon sigma term $\sigma_{\pi N}$: \[ b_D = \frac{M_\Sigma - M_\Lambda}{4(m_K^2 - m_\pi^2)} = +0.03278\text{ GeV}^{-1}, \quad b_F = -\frac{M_\Xi - M_N}{4(m_K^2 - m_\pi^2)} = -0.17133\text{ GeV}^{-1}, \quad b_0 = -\frac{\sigma_{\pi N}}{2 m_\pi^2} - \frac{b_D + b_F}{2} = -0.31541\text{ GeV}^{-1}. \]
+  \item \textbf{NLO Chiral Symmetry Breaking ($\mathcal{L}_{\text{CSB}}^{(2)}$) Fixed Algebraically from Step 5:} The three $\mathcal{O}(p^2)$ symmetry-breaking low-energy constants $(b_0, b_D, b_F)$ are solved uniquely (zero free parameters) from \texttt{Step 5}'s octet baryon splittings and pion-nucleon sigma term $\sigma_{\pi N}$:
+\[
+b_D = \frac{M_\Sigma - M_\Lambda}{4(m_K^2 - m_\pi^2)} = +0.03278\text{ GeV}^{-1}, \quad b_F = -\frac{M_\Xi - M_N}{4(m_K^2 - m_\pi^2)} = -0.17133\text{ GeV}^{-1}, \quad b_0 = -\frac{\sigma_{\pi N}}{2 m_\pi^2} - \frac{b_D + b_F}{2} = -0.31541\text{ GeV}^{-1}.
+\]
 \end{enumerate}
 
 \begin{enumerate}
-  \item \textbf{Adler-Consistent Double-Derivative Partner ($\mathcal{L}_d^{(2)}$):} In chiral resonance saturation by the scalar octet/singlet multiplet (Ecker, Gasser, Pich \& de Rafael 1989), $c_d / c_m = 1.0$ (\texttt{ADLER\_CHIRAL\_CD\_OVER\_CM}), so the forward S-wave double-derivative couplings $(d_0, d_D, d_F) = -(b_0, b_D, b_F)$ cancel the CSB amplitude identically at the soft-pion Adler point $E = M_N + m_\pi$: \[ T_{\pi N}^+(E = M_N + m_\pi) = 0 \qquad (\text{verified numerically to } 0.0\text{ machine precision}). \] In the $\bar{K}N \leftrightarrow \pi\Sigma$ transitions where $\omega_{\bar{K}} \omega_\pi > \frac{1}{2}(m_K^2 + m_\pi^2)$, this $\omega_i \omega_j$ enhancement constructively strengthens the absorptive coupling into $\pi\Sigma$, resolving \texttt{Gate 39}'s narrow-width deficit without adjustable parameters.
+  \item \textbf{Adler-Consistent Double-Derivative Partner ($\mathcal{L}_d^{(2)}$):} In chiral resonance saturation by the scalar octet/singlet multiplet (Ecker, Gasser, Pich \& de Rafael 1989), $c_d / c_m = 1.0$ (\texttt{ADLER\_CHIRAL\_CD\_OVER\_CM}), so the forward S-wave double-derivative couplings $(d_0, d_D, d_F) = -(b_0, b_D, b_F)$ cancel the CSB amplitude identically at the soft-pion Adler point $E = M_N + m_\pi$:
+\[
+T_{\pi N}^+(E = M_N + m_\pi) = 0 \qquad (\text{verified numerically to } 0.0\text{ machine precision}).
+\] In the $\bar{K}N \leftrightarrow \pi\Sigma$ transitions where $\omega_{\bar{K}} \omega_\pi > \frac{1}{2}(m_K^2 + m_\pi^2)$, this $\omega_i \omega_j$ enhancement constructively strengthens the absorptive coupling into $\pi\Sigma$, resolving \texttt{Gate 39}'s narrow-width deficit without adjustable parameters.
 \end{enumerate}
 
 \begin{enumerate}
@@ -250,9 +249,7 @@ RK4 vs adaptive \texttt{DOP853} ODE integration agrees to \texttt{1.75e-11}, the
 To cure \texttt{Gate 39}'s artificial core recombination at $\rho_c \approx 150\text{ g cm}^{-3}$, \texttt{\_solar\_hm88\_sp\_microphysics} evaluates the non-ideal Hummer \& Mihalas (1988, \textit{ApJ} \textbf{331}, 794) occupation probabilities $w_n$ for neutral atomic bound levels $n$ in the presence of both neutral hard-sphere excluded volume and Holtsmark plasma microfield Stark ionization (\texttt{HM88\_STARK\_RADIUS\_FAC} $= 4.0$):
 
 \[
-
 \ln w_n = -\frac{4\pi}{3} n_{\text{neu}} (r_n + a_0)^3 - \frac{4\pi}{3} n_{\text{ion}} \left(\frac{4 n^2 a_0}{Z_{\text{eff}}}\right)^3,
-
 \]
 
 combined with Stewart \& Pyatt (1966, \textit{ApJ} \textbf{144}, 1203) ion-sphere/Debye interpolation for continuum lowering $\Delta\chi_Z$. In the evolved solar center ($T_c = 1.569\times 10^7\text{ K}$, $\rho_c = 149.8\text{ g cm}^{-3}$), \texttt{core\_h\_ionization\_frac = 1.000000} (exact pressure ionization, completely eliminating \texttt{Gate 39}'s \texttt{26.5\%} spurious neutral H fraction), alongside Salpeter (1954) electrostatic Coulomb pressure and Adelberger et al. (2011) $pp$ + CNO nuclear reaction rates with Salpeter weak/intermediate screening.

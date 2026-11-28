@@ -1,37 +1,21 @@
 {
   "strict_zero_G_solver_verified": true,
-  "derived_l_UV_m": 1.61622e-35,
-  "gate1_zeldovich_2loop_chiral_pion_H0_derivation": {
+  "derived_l_UV_m": 1.6162327e-35,
+  "gate1_full_pion_triplet_zeldovich_H0": {
     "gibbons_hawking_instanton_nogo": {
       "single_hopf_instanton_rate_s_inv": 0.042937,
       "double_hopf_instanton_rate_s_inv": 9.9392e-47,
-      "target_H0_s_inv": 2.184e-18,
       "pure_exponential_instanton_excluded": true
     },
-    "exact_zero_G_zeldovich_2loop_identities": {
-      "electron_mass_cancellation_rel_err": 0.0,
-      "zeldovich_2loop_Npi3_friedmann_rel_err": 1.7467796446611181e-16,
-      "exact_2loop_phase_space_denominator_128_pi3": 3968.8034
-    },
-    "zero_G_H0_predictions_by_pion_mass": {
-      "neutral_pi0_134p977_MeV": {
-        "m_pi_MeV": 134.9768,
-        "H0_ZeroG_kms_Mpc": 61.543,
-        "diff_vs_Planck_67p4_pct": -8.69,
-        "diff_vs_SH0ES_73p04_pct": -15.74
-      },
-      "isospin_triplet_rms_138p039_MeV": {
-        "m_pi_MeV": 138.0562,
-        "H0_ZeroG_kms_Mpc": 65.852,
-        "diff_vs_Planck_67p4_pct": -2.3,
-        "diff_vs_SH0ES_73p04_pct": -9.84
-      },
-      "charged_pi_pm_139p570_MeV": {
-        "m_pi_MeV": 139.5704,
-        "H0_ZeroG_kms_Mpc": 68.043,
-        "diff_vs_Planck_67p4_pct": 0.95,
-        "diff_vs_SH0ES_73p04_pct": -6.84
-      }
+    "unique_full_pion_triplet_zeldovich_prediction": {
+      "zero_pion_mass_selection_verified": true,
+      "states_summed": "1 x pi^0 (134.9768 MeV) + 2 x pi^+- (139.57039 MeV)",
+      "effective_sixth_moment_mass_MeV": 138.1228,
+      "trace_identity_rel_err": 2.1548380243128034e-16,
+      "H0_central_kms_Mpc": 65.949,
+      "sigma_NLO_ChPT_kms_Mpc": 1.998,
+      "Planck_2018_reference_kms_Mpc": "67.4 +/- 0.5",
+      "pull_vs_Planck_with_ChPT_uncertainty_sigma": -0.705
     }
   },
   "gate2_epoch_evolution_audit_of_Omega_b": {
@@ -89,56 +73,24 @@
       }
     ]
   },
-  "gate3_noncircular_ZeroG_Omega_b_z0_closure": {
-    "n_gamma_0_cm_minus_3": 410.718,
-    "reference_4_over_81": 0.049383,
-    "reference_Planck_2018_Omega_b": 0.0493,
-    "noncircular_ZeroG_Omega_b_z0_matrix": {
-      "Zeldovich_charged_pi_H0_68p00": {
-        "StageA5b_Lindblad_R_eq_I3_5p682e_10": {
-          "H0_ZeroG_kms_Mpc": 68.043,
-          "predicted_Omega_b_z0": 0.04481,
-          "predicted_Omega_m_eff_2pi_Omega_b": 0.28152,
-          "diff_vs_4_over_81_pct": -9.27,
-          "diff_vs_Planck_0p04930_pct": -9.12
-        },
-        "StageA5_Seesaw_Boltzmann_6p228e_10": {
-          "H0_ZeroG_kms_Mpc": 68.043,
-          "predicted_Omega_b_z0": 0.04911,
-          "predicted_Omega_m_eff_2pi_Omega_b": 0.30857,
-          "diff_vs_4_over_81_pct": -0.55,
-          "diff_vs_Planck_0p04930_pct": -0.38
-        },
-        "StageA5b_Lindblad_Spin10_Berry_7p572e_10": {
-          "H0_ZeroG_kms_Mpc": 68.043,
-          "predicted_Omega_b_z0": 0.05971,
-          "predicted_Omega_m_eff_2pi_Omega_b": 0.37516,
-          "diff_vs_4_over_81_pct": 20.91,
-          "diff_vs_Planck_0p04930_pct": 21.11
-        }
+  "gate3_noncircular_ZeroG_Omega_b_z0_band": {
+    "H0_central_used_kms_Mpc": 65.949,
+    "Planck_2018_Omega_b_reference": 0.0493,
+    "noncircular_ZeroG_Omega_b_z0_reheating_band": {
+      "opferkuch_9_over_1024pi2_lower": {
+        "eta_B": 2.2742e-10,
+        "predicted_Omega_b_z0": 0.01909,
+        "predicted_Omega_m_eff_z0": 0.11995
       },
-      "Zeldovich_isospin_rms_H0_65p79": {
-        "StageA5b_Lindblad_R_eq_I3_5p682e_10": {
-          "H0_ZeroG_kms_Mpc": 65.852,
-          "predicted_Omega_b_z0": 0.04784,
-          "predicted_Omega_m_eff_2pi_Omega_b": 0.30056,
-          "diff_vs_4_over_81_pct": -3.13,
-          "diff_vs_Planck_0p04930_pct": -2.97
-        },
-        "StageA5_Seesaw_Boltzmann_6p228e_10": {
-          "H0_ZeroG_kms_Mpc": 65.852,
-          "predicted_Omega_b_z0": 0.05243,
-          "predicted_Omega_m_eff_2pi_Omega_b": 0.32944,
-          "diff_vs_4_over_81_pct": 6.18,
-          "diff_vs_Planck_0p04930_pct": 6.35
-        },
-        "StageA5b_Lindblad_Spin10_Berry_7p572e_10": {
-          "H0_ZeroG_kms_Mpc": 65.852,
-          "predicted_Omega_b_z0": 0.06375,
-          "predicted_Omega_m_eff_2pi_Omega_b": 0.40054,
-          "diff_vs_4_over_81_pct": 29.09,
-          "diff_vs_Planck_0p04930_pct": 29.3
-        }
+      "sharp_transition_1_over_144pi2_mid": {
+        "eta_B": 2.6239e-10,
+        "predicted_Omega_b_z0": 0.02203,
+        "predicted_Omega_m_eff_z0": 0.13839
+      },
+      "smooth_bounce_1_over_576pi2_upper": {
+        "eta_B": 6.2001e-10,
+        "predicted_Omega_b_z0": 0.05205,
+        "predicted_Omega_m_eff_z0": 0.32701
       }
     }
   }

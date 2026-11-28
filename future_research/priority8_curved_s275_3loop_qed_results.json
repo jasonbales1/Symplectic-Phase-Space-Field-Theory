@@ -1,0 +1,129 @@
+{
+  "gate1_hopf_bundle_killing_norm_theorem": {
+    "N_complex": 137,
+    "R_CP137_unit": 75624,
+    "R_S275_unit": 75350,
+    "R_star_over_l_UV_S275": 56.121061,
+    "killing_norm_per_TrT2_S275_total_space": "1 / 138",
+    "killing_norm_per_TrT2_CP137_horizontal": "1 / 139",
+    "kahler_moment_map_l1_harmonic_norm_sq": "1 / (138 * 139)",
+    "kahler_moment_map_eigenvalue_R2": 552,
+    "global_graviphoton_mixing_integral": 4e-16,
+    "quadrature_verification_max_err": 3.950832716537178e-16,
+    "Spin10_UV_alpha_EM_inv_CP137_horizontal": 105.74108,
+    "Spin10_UV_alpha_EM_inv_S275_total_space": 106.50732
+  },
+  "gate2_hopf_bundle_2loop_alpha_and_hierarchy": {
+    "pinned_worldline_MSbar_scale_mu_WL_GeV": 1.85468e+17,
+    "horizontal_CP137_1_over_139_limit": {
+      "UV_alpha_EM_inv": 105.74108,
+      "1loop_alpha_EM_inv_0": 135.86559,
+      "1loop_rel_err_pct": -0.8541,
+      "1loop_scale_drift": 4.007461029686965e-12,
+      "2loop_alpha_EM_inv_0": 136.54788,
+      "2loop_scale_sigma": 0.00645,
+      "2loop_rel_err_pct": -0.3562,
+      "2loop_diff_ppm": -3562.0,
+      "predicted_log10_G_me2_over_hbar_c": -44.60042,
+      "hierarchy_decades_recovered_pct": 99.651,
+      "linear_ratio_G_pred_over_G_obs": 1.4325
+    },
+    "total_space_S275_1_over_138_einstein_limit": {
+      "UV_alpha_EM_inv": 106.50732,
+      "1loop_alpha_EM_inv_0": 136.63591,
+      "1loop_rel_err_pct": -0.292,
+      "1loop_scale_drift": 4.007461029686965e-12,
+      "2loop_alpha_EM_inv_0": 137.31774,
+      "2loop_scale_sigma": 0.00645,
+      "2loop_rel_err_pct": 0.2056,
+      "2loop_diff_ppm": 2056.0,
+      "predicted_log10_G_me2_over_hbar_c": -44.85119,
+      "hierarchy_decades_recovered_pct": 99.788,
+      "linear_ratio_G_pred_over_G_obs": 0.8041
+    },
+    "hopf_bundle_geometric_bracket_2loop": {
+      "bracket_alpha_EM_inv_0": [
+        136.54788,
+        137.31774
+      ],
+      "midpoint_alpha_EM_inv_0": 136.93281,
+      "half_width_sigma_Hopf": 0.38493,
+      "midpoint_rel_err_vs_CODATA_pct": -0.0753,
+      "midpoint_diff_vs_CODATA_ppm": -753.0,
+      "pull_vs_Hopf_bracket_sigma": -0.268,
+      "codata_strictly_bracketed": true,
+      "midpoint_log10_G_me2_over_hbar_c": -44.7258,
+      "observed_log10_G_me2_over_hbar_c": -44.75651,
+      "midpoint_hierarchy_decades_recovered_pct": 99.931,
+      "bracket_G_pred_over_G_obs": [
+        0.8041,
+        1.4325
+      ]
+    }
+  },
+  "gate3_3loop_qed_convergence_and_scheme_invariance": {
+    "laporta_remiddi_1996_c3_ae": 1.181241456587,
+    "gorishny_kataev_larin_1991_qed_beta3": "-31 / 288",
+    "gbgs_1990_d2_mbar_over_mpole": 1.05306583,
+    "alpha_over_pi_cubed_scale_ppm": 0.01253,
+    "onshell_gaussian_wavepacket_loop_ladder": {
+      "0_loop_tree": {
+        "l_UV_m": 1.60899704e-35,
+        "G_pred_SI": 6.61449111e-11,
+        "diff_vs_CODATA_ppm": -8961.072
+      },
+      "1_loop_QED": {
+        "l_UV_m": 1.61654505e-35,
+        "G_pred_SI": 6.67669553e-11,
+        "diff_vs_CODATA_ppm": 358.918
+      },
+      "2_loop_QED": {
+        "l_UV_m": 1.61656776e-35,
+        "G_pred_SI": 6.67688312e-11,
+        "diff_vs_CODATA_ppm": 387.024
+      },
+      "3_loop_QED": {
+        "l_UV_m": 1.61656785e-35,
+        "G_pred_SI": 6.67688384e-11,
+        "diff_vs_CODATA_ppm": 387.133
+      },
+      "2loop_minus_1loop_shift_ppm": 28.106,
+      "3loop_minus_2loop_shift_ppm": 0.109
+    },
+    "pointlike_msbar_mass_ansatz_loop_ladder": {
+      "0_loop_tree": {
+        "l_UV_m": 1.60899704e-35,
+        "G_pred_SI": 6.61449111e-11,
+        "diff_vs_CODATA_ppm": -8961.072
+      },
+      "1_loop_QED": {
+        "l_UV_m": 1.61590988e-35,
+        "G_pred_SI": 6.67144974e-11,
+        "diff_vs_CODATA_ppm": -427.05
+      },
+      "2_loop_QED": {
+        "l_UV_m": 1.61589781e-35,
+        "G_pred_SI": 6.67135007e-11,
+        "diff_vs_CODATA_ppm": -441.983
+      },
+      "3_loop_QED": {
+        "l_UV_m": 1.61589779e-35,
+        "G_pred_SI": 6.67134994e-11,
+        "diff_vs_CODATA_ppm": -442.004
+      },
+      "2loop_minus_1loop_shift_ppm": -14.933,
+      "3loop_minus_2loop_shift_ppm": -0.021
+    },
+    "counterterm_matched_renormalization_scheme_drift_ppm": {
+      "1_loop_OS_vs_MSbar_ppm": 28.7165,
+      "2_loop_OS_vs_MSbar_ppm": 0.01307,
+      "3_loop_OS_vs_MSbar_ppm": 0.000562
+    },
+    "consolidated_3loop_G_prediction": {
+      "G_midpoint_SI": 6.6741169e-11,
+      "wavepacket_form_factor_half_band_SI": 2.7669e-14,
+      "perturbative_3loop_QED_truncation_ppm": 0.109,
+      "midpoint_diff_vs_CODATA_ppm": -27.44
+    }
+  }
+}

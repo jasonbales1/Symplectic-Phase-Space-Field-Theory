@@ -50,9 +50,7 @@ Implemented in \texttt{cufd/theory.py} and \texttt{cufd/first\_principles.py}:
 \end{enumerate}
 
 \[
-
-   \frac{S_E}{\hbar} = \int_{-\alpha_{\text{EM}}^{-1}(0)}^{0} \frac{D_{\text{space}}}{D_{\text{spacetime}}}\thinspace du = \frac{3}{4\alpha_{\text{EM}}(0)} = 102.776995 \implies \alpha_{\text{unc},0} = \frac{3}{4}\exp\left(-\frac{S_E}{\hbar}\right) = 1.736239\times 10^{-45}.
-
+\frac{S_E}{\hbar} = \int_{-\alpha_{\text{EM}}^{-1}(0)}^{0} \frac{D_{\text{space}}}{D_{\text{spacetime}}}\thinspace du = \frac{3}{4\alpha_{\text{EM}}(0)} = 102.776995 \implies \alpha_{\text{unc},0} = \frac{3}{4}\exp\left(-\frac{S_E}{\hbar}\right) = 1.736239\times 10^{-45}.
 \]
 
 \begin{enumerate}
@@ -60,9 +58,7 @@ Implemented in \texttt{cufd/theory.py} and \texttt{cufd/first\_principles.py}:
 \end{enumerate}
 
 \[
-
-   \alpha_{\text{unc}}^{(2\text{-body})} = \alpha_{\text{unc},0}\left(1 + \frac{\sqrt{2}\thinspace\alpha_{\text{EM}}(0)}{\pi}\right) = 1.741942\times 10^{-45}.
-
+\alpha_{\text{unc}}^{(2\text{-body})} = \alpha_{\text{unc},0}\left(1 + \frac{\sqrt{2}\thinspace\alpha_{\text{EM}}(0)}{\pi}\right) = 1.741942\times 10^{-45}.
 \]
 
 \begin{enumerate}
@@ -70,23 +66,17 @@ Implemented in \texttt{cufd/theory.py} and \texttt{cufd/first\_principles.py}:
 \end{enumerate}
 
 \[
-
-   \ell_{\text{UV}} = \lambda_{C,e}\sqrt{\alpha_{\text{unc}}^{(2\text{-body})}} = 1.61621\times 10^{-35}\text{ m}, \qquad M_{\text{UV}} = \frac{m_{e,\text{tree}}}{\sqrt{\alpha_{\text{unc}}^{(2\text{-body})}}} = 2.17650\times 10^{-8}\text{ kg},
-
+\ell_{\text{UV}} = \lambda_{C,e}\sqrt{\alpha_{\text{unc}}^{(2\text{-body})}} = 1.61621\times 10^{-35}\text{ m}, \qquad M_{\text{UV}} = \frac{m_{e,\text{tree}}}{\sqrt{\alpha_{\text{unc}}^{(2\text{-body})}}} = 2.17650\times 10^{-8}\text{ kg},
 \]
 
 \[
-
-   \kappa_{\text{unc}} \equiv \frac{\ell_{\text{UV}}}{M_{\text{UV}} c^2} = 8.26237\times 10^{-45}\text{ s}^2/(\text{kg}\cdot\text{m}), \qquad r_{\text{unc}}(M) = \frac{M}{M_{\text{UV}}}\ell_{\text{UV}}, \qquad \tau_{\text{unc}}(M) = \frac{r_{\text{unc}}(M)}{c}.
-
+\kappa_{\text{unc}} \equiv \frac{\ell_{\text{UV}}}{M_{\text{UV}} c^2} = 8.26237\times 10^{-45}\text{ s}^2/(\text{kg}\cdot\text{m}), \qquad r_{\text{unc}}(M) = \frac{M}{M_{\text{UV}}}\ell_{\text{UV}}, \qquad \tau_{\text{unc}}(M) = \frac{r_{\text{unc}}(M)}{c}.
 \]
 
 For the Sun ($M_\odot = 1.98841\times 10^{30}\text{ kg}$) and Earth ($M_\odot/M_\oplus = 332946.0487$):
 
 \[
-
-   r_{\odot,\text{unc}} = 1476.62504\text{ m}, \quad \tau_{\odot,\text{unc}} = 4.925491\thinspace\mu\text{s}, \quad r_{\oplus,\text{unc}} = 4.435028\text{ mm}, \quad E_{\text{overlap}} = \frac{M_{\text{UV}} c^2}{8\pi\ell_{\text{UV}}}\int\left(\vert \nabla\psi_A\vert ^2 + \vert \nabla\psi_B\vert ^2 + \underbrace{2\nabla\psi_A\cdot\nabla\psi_B}_ {\text{2-Body Overlap}}\right)d^3x \implies \mathbf{a}_ {\text{pair}} = -\frac{c^2 r_{\text{unc}}(M)}{R^2}\hat{\mathbf{R}} \quad (a_{\oplus,\text{unc}} = 9.7983\text{ m/s}^2).
-
+r_{\odot,\text{unc}} = 1476.62504\text{ m}, \quad \tau_{\odot,\text{unc}} = 4.925491\thinspace\mu\text{s}, \quad r_{\oplus,\text{unc}} = 4.435028\text{ mm}, \quad E_{\text{overlap}} = \frac{M_{\text{UV}} c^2}{8\pi\ell_{\text{UV}}}\int\left(\vert \nabla\psi_A\vert ^2 + \vert \nabla\psi_B\vert ^2 + \underbrace{2\nabla\psi_A\cdot\nabla\psi_B}_ {\text{2-Body Overlap}}\right)d^3x \implies \mathbf{a}_ {\text{pair}} = -\frac{c^2 r_{\text{unc}}(M)}{R^2}\hat{\mathbf{R}} \quad (a_{\oplus,\text{unc}} = 9.7983\text{ m/s}^2).
 \]
 
 \begin{quote}
@@ -107,9 +97,7 @@ For the Sun ($M_\odot = 1.98841\times 10^{30}\text{ kg}$) and Earth ($M_\odot/M_
 Implemented and verified in \texttt{verify\_covariant\_wigner\_action\_and\_core\_impedance}, the fundamental macroscopic phase-space field is the 10-component 4D Wigner covariance tensor $\Sigma_{\mu\nu}(x) = \langle \Delta x_\mu \Delta p_\nu + \Delta p_\mu \Delta x_\nu \rangle_W / \hbar$, parameterized to \textbf{all nonlinear orders} by the symmetric $4\times 4$ generator $\hat{\Psi}^\alpha_{\ \nu}(x)$ via the matrix exponential $g_{\mu\nu}^{\text{eff}}[\Sigma](x) = \eta_{\mu\alpha}[\exp(2\hat{\Psi}(x))]^\alpha_{\ \nu}$. Its spatial refractive metric takes the form $g_{ij}^{\text{eff}} = e^{+2\psi}\tilde{\Sigma}_{ij}$, with unimodular phase-space shear $\tilde{\Sigma}_{ij} = [\exp(\gamma)]_{ij} \in \text{SL}(3,\mathbb{R})/\text{SO}(3)$ ($\text{Tr}(\gamma) = 0 \implies \det\tilde{\Sigma} = 1$) and explicit 4D unimodular inverse metric tensor $\tilde{\Sigma}^{\mu\nu}(x) \equiv (-\det g_{\text{eff}})^{+1/D_{\text{st}}}g_{\text{eff}}^{\mu\nu}(x) = e^{+\psi}g_{\text{eff}}^{\mu\nu}(x)$ ($\det\tilde{\Sigma}^{\mu\nu} \equiv -1$, whose 3D spatial projection orthogonal to $u^\mu = (e^\psi, \mathbf{0})$ recovers $e^{+\psi}h^i_{\ \mu}h^j_{\ \nu}\tilde{\Sigma}^{\mu\nu} = [\exp(-\gamma)]^{ij} = (\tilde{\Sigma}^{-1})^{ij}$). Extending the Riemannian Fisher--Rao metric $\frac{1}{4}\text{Tr}[(\Sigma^{-1}d\Sigma)^2]$ (\texttt{verify\_fisher\_rao\_symplectic\_and\_loop\_jacobian\_audit}) to all 10 components under a flat reference connection $\bar{\nabla}_\alpha$ with zero-$G$ WKB phase-space compressibility $\kappa_{\text{unc}} = \frac{\ell_{\text{UV}}}{M_{\text{UV}}c^2}$ (\texttt{G = 0}) gives the diffeomorphism-invariant nonlinear uncertainty action:
 
 \[
-
 S_{\text{CUFD}}\!\left[\Sigma_{\mu\nu}, \Psi_{\text{SM}}\right] = \int d^4x\sqrt{-\bar{g}}\left\{-\frac{1}{8\pi\kappa_{\text{unc}}}\left[\frac{a_0^2}{c^4}\mathcal{F}\!\left(X_{\text{FR}}[\Sigma]\right) + \frac{1}{4}g_{\text{eff}}^{\alpha\beta}(\Sigma)\text{Tr}\!\left(\tilde{\Sigma}^{-1}\bar{\nabla}_\alpha\tilde{\Sigma}\thinspace\tilde{\Sigma}^{-1}\bar{\nabla}_\beta\tilde{\Sigma}\right)\right] + \mathcal{L}_{\text{GF}}\!\left[\bar{\nabla}_\mu\tilde{\Sigma}^{\mu\nu}\right]\right\} + S_{\text{SM}}\!\left[g_{\mu\nu}^{\text{eff}}(\Sigma), \Psi_{\text{SM}}\right]
-
 \]
 
 The \texttt{4} covariant phase-space probability-current constraints $\bar{\nabla}_\mu\tilde{\Sigma}^{\mu\nu} = 0$ acting on $\tilde{\Sigma}^{\mu\nu} = e^{+\psi}g_{\text{eff}}^{\mu\nu}$ fix \texttt{1} energy-time lapse scalar $\Sigma_{00}$ ($\nu = 0$) and \texttt{3} longitudinal phase-space gauge modes ($\nu = i$), leaving \texttt{1} isotropic spatial trace scalar $\psi(\mathbf{x}, t) \equiv -\frac{1}{6}\ln\det(\Sigma_{ij}/\Sigma_0)$, \texttt{2} transverse position--momentum cross-covariance shift vectors $\Sigma_{0i}^T$, and \texttt{2} propagating transverse-traceless Wigner quadrupole shear modes $\gamma_{ij}^{\text{TT}}$ ($+, \times$). Simultaneous time-energy ($\Delta E \Delta t \ge \hbar/2$) and 3D position-momentum ($\Delta x_i \Delta p_i \ge \hbar/2$) uncertainty localization dresses the local Minkowskian phase-space cell via the isotropic exponential metric with \textbf{opposite-sign} temporal and spatial exponents (commuting with $\gamma_{ij}$ to all nonlinear orders, $[\psi I_3, \gamma] = 0$):
@@ -119,25 +107,19 @@ The \texttt{4} covariant phase-space probability-current constraints $\bar{\nabl
 \end{itemize}
 
 \[
-
 ds^2 = -e^{-2\psi} c^2 dt^2 + e^{+2\psi}\left(dx^2 + dy^2 + dz^2\right), \qquad n_{\text{opt}}(r) = e^{2\psi(r)} = 1 + 2\psi + 2\psi^2 + \mathcal{O}(\psi^3),
-
 \]
 
 yielding exact Post-Newtonian parameters $\gamma_{\text{PPN}} = 1$ and $\beta_{\text{PPN}} = 1$. Because $\frac{\partial g_{00}^{\text{eff}}}{\partial\psi} = -2g_{00}^{\text{eff}}$ and $\frac{\partial g_{ij}^{\text{eff}}}{\partial\psi} = +2g_{ij}^{\text{eff}}$ carry opposite signs, varying the matter action $S_{\text{matter}} = \int d^4x\sqrt{-g_{\text{eff}}}\thinspace\mathcal{L}_ {\text{matter}}$ with respect to $\psi$ yields the \textbf{active relativistic gravitational mass-energy density} $(-T^0_0 + T^i_i)_ {\text{matter}} = \varepsilon + 3P$ (rather than the vanishing conformal trace $T^\mu_\mu = -\varepsilon + 3P$):
 
 \[
-
 \frac{1}{c^2}\frac{\partial^2\psi}{\partial t^2} - \nabla\cdot\left[\mu\left(\frac{c^2\vert \nabla\psi\vert }{a_0}\right)\nabla\psi\right] = 4\pi \kappa_{\text{unc}}\left(-T^0_{0,\text{matter}} + T^i_{i,\text{matter}}\right) = 4\pi\frac{\ell_{\text{UV}}}{M_{\text{UV}}c^2}\left(\varepsilon + 3P\right),
-
 \]
 
 giving $\rho_b c^2$ for non-relativistic dust ($P = 0$), $+2\varepsilon > 0$ for relativistic radiation ($P = \varepsilon/3$), and the exact $+3P$ Tolman--Oppenheimer--Volkoff (TOV) relativistic pressure-gravity source inside neutron stars (\texttt{Factor F55}), where the stimulated Bose--Einstein phase-space overlap factor (\texttt{overlap\_family='rar'}) is:
 
 \[
-
 \nu(y) = \frac{1}{1 - e^{-\sqrt{y}}}, \qquad y = \frac{\vert \nabla\psi_{\text{pair}}\vert  c^2}{a_0} = \ell_{\text{unc},0}\vert \nabla\psi_{\text{pair}}\vert , \qquad \ell_{\text{unc},0} \equiv \frac{c^2}{a_0} = \pi\sqrt{3}\thinspace\frac{c}{H_0}.
-
 \]
 
 Furthermore, \texttt{verify\_covariant\_wigner\_action\_and\_core\_impedance} establishes three essential strong- and weak-field relativistic invariants:
@@ -157,23 +139,17 @@ Implemented and verified across 18 orders of magnitude $y \in [10^{-8}, 10^{10}]
 \end{enumerate}
 
 \[
-
-   \delta^2\mathcal{L} = \frac{M_{\text{UV}}}{8\pi\ell_{\text{UV}}}\left[\frac{\mu(x)}{c^2}(\partial_t\delta\psi)^2 - \mu(x)\left(\delta^{ij} + L_0(x)\hat{n}_ \psi^i\hat{n}_ \psi^j\right)\partial_i\delta\psi\thinspace\partial_j\delta\psi\right], \qquad \hat{n}_ \psi^i \equiv \frac{\partial^i\bar{\psi}}{\vert \nabla\bar{\psi}\vert },
-
+\delta^2\mathcal{L} = \frac{M_{\text{UV}}}{8\pi\ell_{\text{UV}}}\left[\frac{\mu(x)}{c^2}(\partial_t\delta\psi)^2 - \mu(x)\left(\delta^{ij} + L_0(x)\hat{n}_ \psi^i\hat{n}_ \psi^j\right)\partial_i\delta\psi\thinspace\partial_j\delta\psi\right], \qquad \hat{n}_ \psi^i \equiv \frac{\partial^i\bar{\psi}}{\vert \nabla\bar{\psi}\vert },
 \]
 
 \[
-
-   \delta^2\mathcal{H}[\delta\psi] = \frac{M_{\text{UV}}\mu(x)}{8\pi\ell_{\text{UV}}}\left[\frac{1}{c^2}(\partial_t\delta\psi)^2 + (1 + L_0(x))(\partial_r\delta\psi)^2 + \vert \nabla_\perp\delta\psi\vert ^2\right] > 0,
-
+\delta^2\mathcal{H}[\delta\psi] = \frac{M_{\text{UV}}\mu(x)}{8\pi\ell_{\text{UV}}}\left[\frac{1}{c^2}(\partial_t\delta\psi)^2 + (1 + L_0(x))(\partial_r\delta\psi)^2 + \vert \nabla_\perp\delta\psi\vert ^2\right] > 0,
 \]
 
 where $\mu(x) = 1/\nu(y) = 1 - e^{-\sqrt{y}} > 0$ and the radial stiffness eigenvalue is:
 
 \[
-
-   1 + L_0(x) = 1 + \frac{d\ln\mu}{d\ln x} = \frac{d\ln x}{d\ln y} = \left[\frac{d\ln(y\thinspace\nu(y))}{d\ln y}\right]^{-1} = \left[1 - \frac{\sqrt{y}\thinspace e^{-\sqrt{y}}}{2(1 - e^{-\sqrt{y}})}\right]^{-1} \in [1, 2].
-
+1 + L_0(x) = 1 + \frac{d\ln\mu}{d\ln x} = \frac{d\ln x}{d\ln y} = \left[\frac{d\ln(y\thinspace\nu(y))}{d\ln y}\right]^{-1} = \left[1 - \frac{\sqrt{y}\thinspace e^{-\sqrt{y}}}{2(1 - e^{-\sqrt{y}})}\right]^{-1} \in [1, 2].
 \]
 
 \begin{enumerate}
@@ -181,9 +157,7 @@ where $\mu(x) = 1/\nu(y) = 1 - e^{-\sqrt{y}} > 0$ and the radial stiffness eigen
 \end{enumerate}
 
 \[
-
-   c_{s,\perp}^2(y) = 1, \qquad c_{s,r}^2(y) = \frac{1}{1 + L_0(x)} = \frac{d\ln(y\thinspace\nu(y))}{d\ln y} = 1 - \frac{\sqrt{y}\thinspace e^{-\sqrt{y}}}{2(1 - e^{-\sqrt{y}})} \in \left[\frac{1}{2},\thinspace  1\right] \subset (0, 1].
-
+c_{s,\perp}^2(y) = 1, \qquad c_{s,r}^2(y) = \frac{1}{1 + L_0(x)} = \frac{d\ln(y\thinspace\nu(y))}{d\ln y} = 1 - \frac{\sqrt{y}\thinspace e^{-\sqrt{y}}}{2(1 - e^{-\sqrt{y}})} \in \left[\frac{1}{2},\thinspace  1\right] \subset (0, 1].
 \]
 
 In the deep-overlap galactic/void limit ($y \to 0^+$), $c_{s,r}^2(0^+) = \frac{1}{2}$ ($c_{s,r} = c/\sqrt{2}$, $1 + L_0 = 2$); at the transition scale $y = 1$, $c_{s,r}^2(1) = 1 - \frac{1}{2(e-1)} = 0.709012$ (matching central finite differences to $2.9\times 10^{-11}$ relative error); and in the strong-field Solar System / compact-object limit ($y \to \infty$), $c_{s,r}^2(\infty) = 1$ ($1 + L_0 = 1$). Across all $y > 0$, the field is strictly hyperbolic, causal, subluminal ($0 < 1/2 \le c_{s,r}^2(y) \le 1$), and ghost-free.
@@ -201,9 +175,7 @@ Implemented and verified via 64-node Gauss--Legendre quadrature in \texttt{cufd/
 \end{enumerate}
 
 \[
-
-   \oint_{S^2(r)} \mu\thinspace\nabla\psi\cdot d\mathbf{A} = 4\pi r^2 \mu\vert \nabla\psi_{3\text{D}}\vert  = 4\pi R_{\text{unc}}(M_b) \implies \mu\vert \nabla\psi_{3\text{D}}(r)\vert  = \frac{R_{\text{unc}}(M_b)}{r^2}.
-
+\oint_{S^2(r)} \mu\thinspace\nabla\psi\cdot d\mathbf{A} = 4\pi r^2 \mu\vert \nabla\psi_{3\text{D}}\vert  = 4\pi R_{\text{unc}}(M_b) \implies \mu\vert \nabla\psi_{3\text{D}}(r)\vert  = \frac{R_{\text{unc}}(M_b)}{r^2}.
 \]
 
 \begin{enumerate}
@@ -211,9 +183,7 @@ Implemented and verified via 64-node Gauss--Legendre quadrature in \texttt{cufd/
 \end{enumerate}
 
 \[
-
-   W_{S^1,\max} = \frac{\Omega_2(S^2)}{D_\perp} = \frac{4\pi}{2} = \oint_{S^1} d\phi = 2\pi = 6.283185307.
-
+W_{S^1,\max} = \frac{\Omega_2(S^2)}{D_\perp} = \frac{4\pi}{2} = \oint_{S^1} d\phi = 2\pi = 6.283185307.
 \]
 
 \begin{enumerate}
@@ -221,9 +191,7 @@ Implemented and verified via 64-node Gauss--Legendre quadrature in \texttt{cufd/
 \end{enumerate}
 
 \[
-
-   W_{S^1}(\Psi_{0,\text{env}}) = 1 + \left(\oint_{S^1} d\phi - 1\right)\int_0^{\Psi_{0,\text{env}}/\Psi_{\text{crit}}} 2u\thinspace e^{-u^2}\thinspace du = 1 + (2\pi - 1)\left[1 - \exp\left(-\frac{\Psi_{0,\text{env}}^2}{\Psi_{\text{crit}}^2}\right)\right].
-
+W_{S^1}(\Psi_{0,\text{env}}) = 1 + \left(\oint_{S^1} d\phi - 1\right)\int_0^{\Psi_{0,\text{env}}/\Psi_{\text{crit}}} 2u\thinspace e^{-u^2}\thinspace du = 1 + (2\pi - 1)\left[1 - \exp\left(-\frac{\Psi_{0,\text{env}}^2}{\Psi_{\text{crit}}^2}\right)\right].
 \]
 
 \begin{itemize}
@@ -232,9 +200,7 @@ Implemented and verified via 64-node Gauss--Legendre quadrature in \texttt{cufd/
 \end{itemize}
 
 \[
-
-     \Omega_{m,\text{eff}} = W_{S^1,\max}\thinspace\Omega_b = 2\pi\left(\frac{2}{9}\right)^2 = \frac{8\pi}{81} = 0.310281, \qquad f_{b,500} = \frac{\Omega_b}{\Omega_{m,\text{eff}}} = \frac{1}{2\pi} = 0.159155.
-
+\Omega_{m,\text{eff}} = W_{S^1,\max}\thinspace\Omega_b = 2\pi\left(\frac{2}{9}\right)^2 = \frac{8\pi}{81} = 0.310281, \qquad f_{b,500} = \frac{\Omega_b}{\Omega_{m,\text{eff}}} = \frac{1}{2\pi} = 0.159155.
 \]
 
 \begin{enumerate}
@@ -242,7 +208,7 @@ Implemented and verified via 64-node Gauss--Legendre quadrature in \texttt{cufd/
   \item \textbf{Pre-Filament Linear Plane-Wave Transverse Projector $P_\perp(\hat{\mathbf{k}}) = I_3 - \hat{\mathbf{k}}\hat{\mathbf{k}}^T$ ($\text{Tr}(P_\perp) = 2 \implies W_{S^1}(\mathbf{k}) = 2\pi$), Causal Memory-Kernel Stationarity at $z \ge 1090$ \& Unified \texttt{constant\_horizon} + 3+1D Light-Cone Local $H_0$ / DESI DR2 Audit (\texttt{cosmology.py}):}
   \begin{itemize}
     \item \textbf{Horizon Zero-Point Gradient Regularization \& Linear Plane-Wave Wavefront Codimension at $z \ge 1090$ (\texttt{pre\_filament\_linear\_holonomy\_audit}):} In a spatially homogeneous FLRW background where the mean spatial gradient vanishes ($\nabla\bar{\psi} = \mathbf{0}$), the non-analytic QUMOND operator $\nabla\cdot[\nu(y_N)\nabla\psi_N]$ is regularized at linear order by the non-vanishing causal horizon zero-point gradient $c^2\vert \nabla\psi_{\text{vac}}\vert  = a_{0,1\text{D}}(z) = \frac{c H_{\text{unc}}(z)}{2\pi} > 0$, ensuring a strictly well-posed linear perturbation operator around $\nabla\bar{\psi} = \mathbf{0}$ without requiring a pre-existing static background gradient. Moreover, because the compactified $S^1$ vacuum phase fiber is present at every spacetime point prior to nonlinear structure formation, by Fourier linearity every 3D scalar density perturbation mode $\delta\rho_{\mathbf{k}}(\mathbf{x}, \tau) = \delta\rho_{\mathbf{k}}(\tau)e^{i\mathbf{k}\cdot\mathbf{x}}$ at $z \ge 1090$ is locally a 1D planar wavefront along $\hat{\mathbf{k}} = \mathbf{k}/\vert \mathbf{k}\vert$ whose phase-space wavefront is translationally invariant across the 2D plane orthogonal to $\hat{\mathbf{k}}$. Its transverse projection operator $P_\perp(\hat{\mathbf{k}}) = I_3 - \hat{\mathbf{k}}\hat{\mathbf{k}}^T$ has exact trace $\text{Tr}(P_\perp(\hat{\mathbf{k}})) = D_{\text{space}} - 1 = 2 = D_\perp$ for every wavevector $\mathbf{k}$ (\texttt{max |Tr(P\_perp) - 2| = 4.44e-16}), locking the $S^1$ fiber holonomy winding factor to $W_{S^1}(\mathbf{k}) = \frac{4\pi}{\text{Tr}(P_\perp(\hat{\mathbf{k}}))} = 2\pi$ mode-by-mode prior to nonlinear filament formation at $z < 10$.
-    \item \textbf{Causal Horizon Memory-Kernel Stationarity Across Baryon Zero-Crossings \& Exact 1st-Order Covariant Stress-Energy Conservation $\nabla_\mu T^{\mu\nu} = 0$ (\texttt{pre\_filament\_linear\_holonomy\_audit}):} On the conformal FLRW background $ds^2 = a^2(\tau)(-c^2 d\tau^2 + d\mathbf{x}^2)$ ($\sqrt{-g} = a^{D_{\text{st}}}(\tau) = a^4(\tau)$) with zero classical $G$ ($\kappa_{\text{unc}} = \frac{\ell_{\text{UV}}}{M_{\text{UV}}c^2} = 8.2627\times 10^{-45}\text{ m/J}$ and $S^1$ phase-space stiffness $\frac{1}{8\pi\kappa_{\text{unc}}\mathcal{W}_ {S^1}} = \frac{M_{\text{UV}}c^2}{8\pi\ell_{\text{UV}}\mathcal{W}_ {S^1}} = 7.6640\times 10^{41}\text{ J/m}$), the $S^1$ holonomy potential $\psi_{\text{hol}}(x^\mu)$ is governed by the local diffeomorphism-invariant uncertainty action $S_{\text{hol}} = \int d^4x\sqrt{-g}\left[-\frac{1}{8\pi\kappa_{\text{unc}}\mathcal{W}_ {S^1}}(g^{\mu\nu}\partial_\mu\psi_{\text{hol}}\partial_\nu\psi_{\text{hol}} + m_{\text{hol}}^2\psi_{\text{hol}}^2) - \rho_b c^2(1 - \mathcal{W}_ {S^1}^{-1})\psi_{\text{hol}}\right]$, whose covariant d'Alembertian $\Box_{\text{FLRW}}\psi_{\text{hol}} = \frac{1}{\sqrt{-g}}\partial_\mu(\sqrt{-g}g^{\mu\nu}\partial_\nu\psi_{\text{hol}}) = -a^{-2}c^{-2}[\psi_{\text{hol}}'' + (D_{\text{st}}-2)\mathcal{H}_ {\text{unc}}\psi_{\text{hol}}' + c^2 k^2\psi_{\text{hol}}]$ generates the causal horizon relaxation rate $\Gamma_{\text{relax}} = a H_{\text{unc}} = \mathcal{H}_ {\text{unc}}$ (where $\mathcal{H}_{\text{unc}}$ is the 3D Fokker--Planck conformal empty-space probability-diffusion expansion rate) directly from the local FLRW volume-dilation trace $\frac{1}{2}\Gamma^\mu_{\mu 0} = (D_{\text{st}}-2)\mathcal{H}_ {\text{unc}} = 2\mathcal{H}_ {\text{unc}}$ (\texttt{covariant\_flrw\_bianchi\_max\_err = 6.94e-18}), guaranteeing $\nabla_\mu T^{\mu\nu}_ {\text{tot}} = 0$ identically on-shell by Noether's second theorem (with the 1st-order relaxation equation $\frac{d\psi_{\text{hol}}}{ds} = -\Gamma_{\text{hor}}(\psi_{\text{hol}} - \psi_{\text{hol,eq}}) + c_{\text{leak}}Y_1$ emerging as the overdamped horizon-relaxation limit $\vert \psi_{\text{hol}}''\vert  \ll (D_{\text{st}}-2)\Gamma_{\text{hor}}\vert \psi_{\text{hol}}'\vert $ at $\Gamma_{\text{hor}} = \frac{2\pi}{\delta_B} = 9\pi = 28.274 \gg 1$, verified against the full 4-state 2nd-order covariant FLRW uncertainty-wave system to \texttt{0.00083\%} / \texttt{8.3 ppm} on $R_{31}$). Simultaneously, because the photon-baryon fluid couples to the optical uncertainty metric $g_{\mu\nu}^{\text{opt}} = a^2(\tau)\text{diag}(-e^{-2\psi_{\text{tot}}}, e^{+2\psi_{\text{tot}}}\delta_{ij})$ via the canonical optical refractive uncertainty-potential state $Y_1(s) \equiv \Theta_0(s) - \psi_{\text{tot}}(s)$, decomposing $Y_1(s)$ into $\Theta_0(s) = Y_1(s) + \psi_{\text{tot}}(s)$ and $\psi_{\text{tot}}(s) = R_b(s)\psi_{\text{hol}}(s)$ along the 3-state $(Y_1, Y_2, \psi_{\text{hol}})$ \texttt{DOP853} trajectory absorbs the dynamical metric volume-dilation derivative $-\psi_{\text{tot}}'(s)$ identically in $\nabla_\mu^{(g_{\text{opt}})} T^{\mu 0}_ {b\gamma} = 0$ (\texttt{covariant\_continuity\_0\_max\_err = 4.26e-16}) and $\nabla_\mu^{(g_{\text{opt}})} T^{\mu i}_ {b\gamma} = 0$ (\texttt{covariant\_euler\_i\_max\_err = 4.40e-16}), retaining $\mathbf{99.89\%}$ of its stationary refractive uncertainty-potential envelope (\texttt{psi\_hol\_memory\_ripple\_rel\_pct = 0.109\%}, dynamic $R_{31}^{\text{3-state}} = \mathbf{0.42665}$ vs. stationary $\mathbf{0.42664}$, \texttt{35.9 ppm} diff) and inverting bijectively to $D_{\text{st,inv}}^{\text{FLRW}} = \mathbf{4.00000000}$, $D_{\perp,\text{inv}}^{\text{hol}} = \mathbf{2.00000000}$, $D_{\text{space,inv}}^{\text{hol}} = \mathbf{3.00000000}$, and $\delta_{B,\text{inv}}^{\text{hol}} = \mathbf{2/9 = 0.22222222}$ (\texttt{max\_holonomy\_covariant\_inv\_err = 5.86e-14}).
+    \item \textbf{Causal Horizon Memory-Kernel Stationarity Across Baryon Zero-Crossings \& Exact 1st-Order Covariant Stress-Energy Conservation $\nabla_\mu T^{\mu\nu} = 0$ (\texttt{pre\_filament\_linear\_holonomy\_audit}):} On the conformal FLRW background $ds^2 = a^2(\tau)(-c^2 d\tau^2 + d\mathbf{x}^2)$ ($\sqrt{-g} = a^{D_{\text{st}}}(\tau) = a^4(\tau)$) with zero classical $G$ ($\kappa_{\text{unc}} = \frac{\ell_{\text{UV}}}{M_{\text{UV}}c^2} = 8.2627\times 10^{-45}\text{ m/J}$ and $S^1$ phase-space stiffness $\frac{1}{8\pi\kappa_{\text{unc}}\mathcal{W}_ {S^1}} = \frac{M_{\text{UV}}c^2}{8\pi\ell_{\text{UV}}\mathcal{W}_ {S^1}} = 7.6640\times 10^{41}\text{ J/m}$), the $S^1$ holonomy potential $\psi_{\text{hol}}(x^\mu)$ is governed by the local diffeomorphism-invariant uncertainty action $S_{\text{hol}} = \int d^4x\sqrt{-g}\left[-\frac{1}{8\pi\kappa_{\text{unc}}\mathcal{W}_ {S^1}}(g^{\mu\nu}\partial_\mu\psi_{\text{hol}}\partial_\nu\psi_{\text{hol}} + m_{\text{hol}}^2\psi_{\text{hol}}^2) - \rho_b c^2(1 - \mathcal{W}_ {S^1}^{-1})\psi_{\text{hol}}\right]$, whose covariant d'Alembertian $\Box_{\text{FLRW}}\psi_{\text{hol}} = \frac{1}{\sqrt{-g}}\partial_\mu(\sqrt{-g}g^{\mu\nu}\partial_\nu\psi_{\text{hol}}) = -a^{-2}c^{-2}[\psi_{\text{hol}}'' + (D_{\text{st}}-2)\mathcal{H}_ {\text{unc}}\psi_{\text{hol}}' + c^2 k^2\psi_{\text{hol}}]$ generates the causal horizon relaxation rate $\Gamma_{\text{relax}} = a H_{\text{unc}} = \mathcal{H}_ {\text{unc}}$ (where $\mathcal{H}_{\text{unc}}$ is the 3D Fokker--Planck conformal empty-space probability-diffusion expansion rate) directly from the local FLRW volume-dilation trace $\frac{1}{2}\Gamma^\mu_{\mu 0} = (D_{\text{st}}-2)\mathcal{H}_ {\text{unc}} = 2\mathcal{H}_ {\text{unc}}$ (\texttt{covariant\_flrw\_bianchi\_max\_err = 6.94e-18}), guaranteeing $\nabla_\mu T^{\mu\nu}_ {\text{tot}} = 0$ identically on-shell by Noether's second theorem (with the 1st-order relaxation equation $\frac{d\psi_{\text{hol}}}{ds} = -\Gamma_{\text{hor}}(\psi_{\text{hol}} - \psi_{\text{hol,eq}}) + c_{\text{leak}}Y_1$ emerging as the overdamped horizon-relaxation limit $\vert \psi_{\text{hol}}''\vert  \ll (D_{\text{st}}-2)\Gamma_{\text{hor}}\vert \psi_{\text{hol}}'\vert$ at $\Gamma_{\text{hor}} = \frac{2\pi}{\delta_B} = 9\pi = 28.274 \gg 1$, verified against the full 4-state 2nd-order covariant FLRW uncertainty-wave system to \texttt{0.00083\%} / \texttt{8.3 ppm} on $R_{31}$). Simultaneously, because the photon-baryon fluid couples to the optical uncertainty metric $g_{\mu\nu}^{\text{opt}} = a^2(\tau)\text{diag}(-e^{-2\psi_{\text{tot}}}, e^{+2\psi_{\text{tot}}}\delta_{ij})$ via the canonical optical refractive uncertainty-potential state $Y_1(s) \equiv \Theta_0(s) - \psi_{\text{tot}}(s)$, decomposing $Y_1(s)$ into $\Theta_0(s) = Y_1(s) + \psi_{\text{tot}}(s)$ and $\psi_{\text{tot}}(s) = R_b(s)\psi_{\text{hol}}(s)$ along the 3-state $(Y_1, Y_2, \psi_{\text{hol}})$ \texttt{DOP853} trajectory absorbs the dynamical metric volume-dilation derivative $-\psi_{\text{tot}}'(s)$ identically in $\nabla_\mu^{(g_{\text{opt}})} T^{\mu 0}_ {b\gamma} = 0$ (\texttt{covariant\_continuity\_0\_max\_err = 4.26e-16}) and $\nabla_\mu^{(g_{\text{opt}})} T^{\mu i}_ {b\gamma} = 0$ (\texttt{covariant\_euler\_i\_max\_err = 4.40e-16}), retaining $\mathbf{99.89\%}$ of its stationary refractive uncertainty-potential envelope (\texttt{psi\_hol\_memory\_ripple\_rel\_pct = 0.109\%}, dynamic $R_{31}^{\text{3-state}} = \mathbf{0.42665}$ vs. stationary $\mathbf{0.42664}$, \texttt{35.9 ppm} diff) and inverting bijectively to $D_{\text{st,inv}}^{\text{FLRW}} = \mathbf{4.00000000}$, $D_{\perp,\text{inv}}^{\text{hol}} = \mathbf{2.00000000}$, $D_{\text{space,inv}}^{\text{hol}} = \mathbf{3.00000000}$, and $\delta_{B,\text{inv}}^{\text{hol}} = \mathbf{2/9 = 0.22222222}$ (\texttt{max\_holonomy\_covariant\_inv\_err = 5.86e-14}).
     \item \textbf{Unified \texttt{constant\_horizon} ($w = -1$) Background, Closed-$S^3$ Bounce Curvature, 3+1D Super-Box IR Local $H_0$ \& Official DESI DR2 Audit (\texttt{verify\_lightcone\_h0\_and\_desi\_environment\_audit}):} Superseding the encapsulated legacy 1D \texttt{hz\_two\_stage\_reconciliation} reference, CUFD evolves one universal expansion history (\texttt{constant\_horizon}, true $w = -1$, $H_0 = \mathbf{67.37\text{ km/s/Mpc}}$, closed-$S^3$ bounce curvature $\Omega_{k,0}^{(S^3)} = \mathbf{-1.3729\times 10^{-5}}$, $100\theta_{\ast} = \mathbf{1.03938}$, 215-bin Planck PR3 $\chi^2/N = \mathbf{1.313}$, 9-parameter \texttt{CAMB} Jacobian isolating $94.91\%$ of $\Delta\theta_{\ast}$ to topological $\omega_{\text{hol}} = 0.118414$). Across 3+1D light-cone rays, Weinberg's $4\pi$ flux conservation holds to $\langle H_0^{\text{global}}\rangle_{\text{sky}} = \mathbf{67.37\text{ km/s/Mpc}}$, internal standard-candle screening holds to $\vert\nu_{\text{BE}}(g_{\text{int}}/a_0)-1\vert = \mathbf{0.0}$ (\texttt{0.0000 mag} drift), and Shi--Widrow--Dursi super-box IR cosmic variance (\texttt{1.5635x} over $[25, 70\text{ Mpc}]$) yields \textbf{$H_{0,\text{loc}}^{\text{IR}} = \mathbf{70.60\text{ km/s/Mpc}}$} (\texttt{+0.43sigma} vs. CCHP JWST TRGB $69.85 \pm 1.75$) in moderate MW basins and \textbf{$\mathbf{72.90\text{ km/s/Mpc}}$} (\texttt{95th pct = 73.79}, \texttt{-0.14sigma} vs. SH0ES $73.04 \pm 1.04$) in KBC-depth MW basins, while achieving \textbf{$\chi^2_{\text{cov}} = \mathbf{30.46}$} vs. $\Lambda\text{CDM}$ $31.95$ ($\Delta\text{AIC} = \mathbf{-13.49}$) on official DESI DR2 13-point $2\times 2$-covariance BAO and observer-frame apparent CPL $(w_0^{\text{app}}, w_a^{\text{app}}) = \mathbf{(-0.925, -0.274)}$ [$w=-1$ SNe] / $\mathbf{(-0.808, -0.602)}$ [\texttt{0.7sigma} vs. DESY5].
   \end{itemize}
 \end{enumerate}
@@ -259,9 +225,7 @@ To verify non-linear cosmic-web percolation, filament/knot collapse, and galaxy/
 \end{enumerate}
 
 \[
-
-     L_{\text{box}} = r_d = 147.43\text{ Mpc}, \qquad V_{\text{box}} = r_d^3 = 3.2045\times 10^6\text{ Mpc}^3,
-
+L_{\text{box}} = r_d = 147.43\text{ Mpc}, \qquad V_{\text{box}} = r_d^3 = 3.2045\times 10^6\text{ Mpc}^3,
 \]
 
 discretized onto a $32\times 32\times 32 = 32,768\text{-cell}$ 3D Eulerian FFT mesh ($\Delta x = L_{\text{box}}/32 = 4.607\text{ Mpc}$) populated by $N_p = 32^3 = 32,768$ Lagrangian baryon-uncertainty macroparticles.
@@ -270,15 +234,11 @@ discretized onto a $32\times 32\times 32 = 32,768\text{-cell}$ 3D Eulerian FFT m
 \end{itemize}
 
 \[
-
-     \rho_{\text{crit},0} = \frac{3}{8\pi}\left(\frac{\ell_{\text{UV}}}{L_{H,0}}\right)^2\rho_{\text{UV}} = 1.2596\times 10^{11}\thinspace M_\odot\thinspace\text{Mpc}^{-3}, \qquad \bar{\rho}_ {b,0} = \Omega_b\rho_{\text{crit},0} = 6.2204\times 10^9\thinspace M_\odot\thinspace\text{Mpc}^{-3},
-
+\rho_{\text{crit},0} = \frac{3}{8\pi}\left(\frac{\ell_{\text{UV}}}{L_{H,0}}\right)^2\rho_{\text{UV}} = 1.2596\times 10^{11}\thinspace M_\odot\thinspace\text{Mpc}^{-3}, \qquad \bar{\rho}_ {b,0} = \Omega_b\rho_{\text{crit},0} = 6.2204\times 10^9\thinspace M_\odot\thinspace\text{Mpc}^{-3},
 \]
 
 \[
-
-     \bar{\rho}_ {m,\text{eff},0} = 2\pi\Omega_b\rho_{\text{crit},0} = 3.9084\times 10^{10}\thinspace M_\odot\thinspace\text{Mpc}^{-3}, \qquad m_{p,\text{baryon}} = 6.082\times 10^8\thinspace M_\odot, \qquad m_{p,\text{eff}} = 2\pi m_{p,\text{baryon}} = 3.822\times 10^9\thinspace M_\odot.
-
+\bar{\rho}_ {m,\text{eff},0} = 2\pi\Omega_b\rho_{\text{crit},0} = 3.9084\times 10^{10}\thinspace M_\odot\thinspace\text{Mpc}^{-3}, \qquad m_{p,\text{baryon}} = 6.082\times 10^8\thinspace M_\odot, \qquad m_{p,\text{eff}} = 2\pi m_{p,\text{baryon}} = 3.822\times 10^9\thinspace M_\odot.
 \]
 
 \begin{enumerate}
@@ -289,9 +249,7 @@ discretized onto a $32\times 32\times 32 = 32,768\text{-cell}$ 3D Eulerian FFT m
 \end{enumerate}
 
 \[
-
-     \frac{d\mathbf{x}_ p}{d\ln a} = \mathbf{u}_ p, \qquad \frac{d\mathbf{u}_ p}{d\ln a} + \left(2 + \frac{d\ln H_{\text{CUFD}}(a)}{d\ln a}\right)\mathbf{u}_ p = -\nabla_{\mathbf{x}}\left[\widetilde{\Phi}_ {\text{CUFD}}(\mathbf{x}_ p, a) + \frac{h_{\text{hydro}}(\mathbf{x}_ p, a)}{a^2 H_{\text{CUFD}}^2(a)}\right].
-
+\frac{d\mathbf{x}_ p}{d\ln a} = \mathbf{u}_ p, \qquad \frac{d\mathbf{u}_ p}{d\ln a} + \left(2 + \frac{d\ln H_{\text{CUFD}}(a)}{d\ln a}\right)\mathbf{u}_ p = -\nabla_{\mathbf{x}}\left[\widetilde{\Phi}_ {\text{CUFD}}(\mathbf{x}_ p, a) + \frac{h_{\text{hydro}}(\mathbf{x}_ p, a)}{a^2 H_{\text{CUFD}}^2(a)}\right].
 \]
 
 \begin{itemize}
@@ -299,9 +257,7 @@ discretized onto a $32\times 32\times 32 = 32,768\text{-cell}$ 3D Eulerian FFT m
 \end{itemize}
 
 \[
-
-     \nabla_{\text{lat}}^2\widetilde{\Phi}_ {\text{CUFD}}(\mathbf{x}, a) = \frac{3}{2}\frac{\Omega_{m,\text{eff}}\thinspace a^{-3}}{E_{\text{CUFD}}^2(a)}\left[1 - \frac{\delta_B(1-a)}{2\pi}\right]\delta_b(\mathbf{x}, a)\thinspace\mathcal{W}_ {S^1,\text{dress}}(\delta_b), \qquad \mathcal{W}_ {S^1,\text{dress}}(\delta_b) = 1 + \frac{\delta_B}{\pi}\frac{\delta_b}{1 + \vert \delta_b\vert }.
-
+\nabla_{\text{lat}}^2\widetilde{\Phi}_ {\text{CUFD}}(\mathbf{x}, a) = \frac{3}{2}\frac{\Omega_{m,\text{eff}}\thinspace a^{-3}}{E_{\text{CUFD}}^2(a)}\left[1 - \frac{\delta_B(1-a)}{2\pi}\right]\delta_b(\mathbf{x}, a)\thinspace\mathcal{W}_ {S^1,\text{dress}}(\delta_b), \qquad \mathcal{W}_ {S^1,\text{dress}}(\delta_b) = 1 + \frac{\delta_B}{\pi}\frac{\delta_b}{1 + \vert \delta_b\vert }.
 \]
 
 \begin{itemize}
@@ -309,17 +265,13 @@ discretized onto a $32\times 32\times 32 = 32,768\text{-cell}$ 3D Eulerian FFT m
 \end{itemize}
 
 \[
-
-     \mu_{\text{ion,BBN}} = \frac{4}{8 - 5 Y_p} = 0.592082, \qquad \mu_{\text{neutral,BBN}} = \frac{4}{4 - 3 Y_p} = 1.229446, \qquad \gamma_{\text{ad}} = 1 + \frac{2}{D_{\text{space}}} = \frac{5}{3}.
-
+\mu_{\text{ion,BBN}} = \frac{4}{8 - 5 Y_p} = 0.592082, \qquad \mu_{\text{neutral,BBN}} = \frac{4}{4 - 3 Y_p} = 1.229446, \qquad \gamma_{\text{ad}} = 1 + \frac{2}{D_{\text{space}}} = \frac{5}{3}.
 \]
 
 Below reionization ($z \le z_{\text{reio}} = \frac{9\sqrt{3}}{2} = 7.794$, \texttt{Factor F49}), UV photoheating from the $\text{H I}$ Rydberg ionization threshold $E_{\text{Ryd}} = \frac{1}{2}\alpha_{\text{EM}}(0)^2 m_e c^2 = 13.6057\text{ eV}$ thermalizes across the $D_{\text{space}} = 3$ spatial axes and $2\pi$ $S^1$ phase cycle to the intergalactic medium (IGM) equilibrium temperature and sound speed:
 
 \[
-
-     k_B T_{\text{IGM},0} = \frac{E_{\text{Ryd}}}{D_{\text{space}}\cdot 2\pi} = \frac{\alpha_{\text{EM}}(0)^2 m_e c^2}{12\pi} \implies T_{\text{IGM},0} = 8374.9\text{ K}, \qquad c_{s,\text{IGM},0} = \sqrt{\frac{\gamma_{\text{ad}} k_B T_{\text{IGM},0}}{\mu_{\text{ion,BBN}} m_p}} = 13.95\text{ km/s},
-
+k_B T_{\text{IGM},0} = \frac{E_{\text{Ryd}}}{D_{\text{space}}\cdot 2\pi} = \frac{\alpha_{\text{EM}}(0)^2 m_e c^2}{12\pi} \implies T_{\text{IGM},0} = 8374.9\text{ K}, \qquad c_{s,\text{IGM},0} = \sqrt{\frac{\gamma_{\text{ad}} k_B T_{\text{IGM},0}}{\mu_{\text{ion,BBN}} m_p}} = 13.95\text{ km/s},
 \]
 
 contributing the repulsive polytropic specific enthalpy $h_{\text{hydro}}(\mathbf{x}, a) = \frac{c_{s,\text{IGM},0}^2}{\gamma_{\text{ad}}-1}\left[(1+\delta_b)^{\gamma_{\text{ad}}-1} - 1\right]$ that naturally suppresses sub-Jeans small-scale over-clustering.
@@ -332,9 +284,7 @@ contributing the repulsive polytropic specific enthalpy $h_{\text{hydro}}(\mathb
 \end{enumerate}
 
 \[
-
-     \delta_{\text{NL},\max} = 104.63 \quad \text{vs. analytical spherical-collapse virial overdensity } \Delta_{\text{vir}}^{\text{CUFD}} = 18\pi^2 + 82(\Omega_{m,\text{eff}} - 1) - 39(\Omega_{m,\text{eff}} - 1)^2 = 102.54 \quad (2.04\%\text{ agreement}).
-
+\delta_{\text{NL},\max} = 104.63 \quad \text{vs. analytical spherical-collapse virial overdensity } \Delta_{\text{vir}}^{\text{CUFD}} = 18\pi^2 + 82(\Omega_{m,\text{eff}} - 1) - 39(\Omega_{m,\text{eff}} - 1)^2 = 102.54 \quad (2.04\%\text{ agreement}).
 \]
 
 \begin{itemize}
@@ -356,15 +306,11 @@ contributing the repulsive polytropic specific enthalpy $h_{\text{hydro}}(\mathb
 \end{enumerate}
 
 \[
-
-     a_{\text{ell}} = \sqrt{\frac{D_{\text{space}}-1}{D_{\text{st}}}} = \sqrt{\frac{2}{4}} = \frac{1}{\sqrt{2}} = 0.707107, \qquad p_{\text{ell}} = \frac{1}{D_{\text{space}}} = \frac{1}{3} = 0.333333, \qquad A_{\text{ell}} = \left[1 + \frac{2^{-p_{\text{ell}}}\Gamma(1/2 - p_{\text{ell}})}{\sqrt{\pi}}\right]^{-1} = 0.286320,
-
+a_{\text{ell}} = \sqrt{\frac{D_{\text{space}}-1}{D_{\text{st}}}} = \sqrt{\frac{2}{4}} = \frac{1}{\sqrt{2}} = 0.707107, \qquad p_{\text{ell}} = \frac{1}{D_{\text{space}}} = \frac{1}{3} = 0.333333, \qquad A_{\text{ell}} = \left[1 + \frac{2^{-p_{\text{ell}}}\Gamma(1/2 - p_{\text{ell}})}{\sqrt{\pi}}\right]^{-1} = 0.286320,
 \]
 
 \[
-
-     \frac{dn}{d\ln M_{\text{halo}}} = \frac{\bar{\rho}_ {m,\text{eff},0}}{M_{\text{halo}}}\left\vert \frac{d\ln\sigma(M)}{d\ln M_{\text{halo}}}\right\vert  A_{\text{ell}}\sqrt{\frac{2 a_{\text{ell}}}{\pi}}\left[1 + \left(a_{\text{ell}}\nu_{\text{peak}}^2\right)^{-p_{\text{ell}}}\right]\nu_{\text{peak}}\exp\left(-\frac{a_{\text{ell}}\nu_{\text{peak}}^2}{2}\right), \qquad \nu_{\text{peak}} = \frac{\delta_c}{\sigma(M)}.
-
+\frac{dn}{d\ln M_{\text{halo}}} = \frac{\bar{\rho}_ {m,\text{eff},0}}{M_{\text{halo}}}\left\vert \frac{d\ln\sigma(M)}{d\ln M_{\text{halo}}}\right\vert  A_{\text{ell}}\sqrt{\frac{2 a_{\text{ell}}}{\pi}}\left[1 + \left(a_{\text{ell}}\nu_{\text{peak}}^2\right)^{-p_{\text{ell}}}\right]\nu_{\text{peak}}\exp\left(-\frac{a_{\text{ell}}\nu_{\text{peak}}^2}{2}\right), \qquad \nu_{\text{peak}} = \frac{\delta_c}{\sigma(M)}.
 \]
 
 \begingroup\small
@@ -402,17 +348,13 @@ contributing the repulsive polytropic specific enthalpy $h_{\text{hydro}}(\mathb
 \end{enumerate}
 
 \[
-
-     f_{\text{coll}}(z_{\text{reio}}, M \ge 10^8\thinspace M_\odot) = 0.158969 \quad \text{vs.} \quad \frac{1}{2\pi} = 0.159155 \implies Q_{\text{HII}}(z_{\text{reio}}) = 2\pi f_{\text{coll}}(z_{\text{reio}}) = 0.99883 \quad (0.117\%\text{ agreement}),
-
+f_{\text{coll}}(z_{\text{reio}}, M \ge 10^8\thinspace M_\odot) = 0.158969 \quad \text{vs.} \quad \frac{1}{2\pi} = 0.159155 \implies Q_{\text{HII}}(z_{\text{reio}}) = 2\pi f_{\text{coll}}(z_{\text{reio}}) = 0.99883 \quad (0.117\%\text{ agreement}),
 \]
 
 and solving the exact percolation root $2\pi f_{\text{coll}}(z_{\text{reio}}^{\text{HMF}}) = 1$ via \texttt{brentq} yields:
 
 \[
-
-     z_{\text{reio}}^{\text{HMF}} = 7.78831 \quad \left(\mathbf{0.076\%}\text{ from } \frac{9\sqrt{3}}{2} = 7.79423\text{; Planck Obs } 7.67 \pm 0.73\right), \qquad \tau_{\text{reio}}^{\text{HMF}} = 0.05638 \quad \left(\mathbf{0.11\%}\text{ from } \tau_{\text{reio}}^{\text{Step 11c}} = 0.05644\text{; Planck Obs } 0.0544 \pm 0.0073\right).
-
+z_{\text{reio}}^{\text{HMF}} = 7.78831 \quad \left(\mathbf{0.076\%}\text{ from } \frac{9\sqrt{3}}{2} = 7.79423\text{; Planck Obs } 7.67 \pm 0.73\right), \qquad \tau_{\text{reio}}^{\text{HMF}} = 0.05638 \quad \left(\mathbf{0.11\%}\text{ from } \tau_{\text{reio}}^{\text{Step 11c}} = 0.05644\text{; Planck Obs } 0.0544 \pm 0.0073\right).
 \]
 
 \subsection{2.3 Gold-Standard Numerical Solver Upgrades \& Machine-Precision Conservation Proofs (Zero $G$, Zero DM, Zero $\Lambda$, Zero Numerology)}
@@ -489,11 +431,11 @@ All five numerical PDE/quadrature solvers across the CUFD benchmark suite have b
 
 Numerology, post-hoc rational number hunting, and empirical curve-fitting are \textbf{expressly disallowed} in CUFD and blocked at runtime by \texttt{verify\_dimensionless\_scale\_invariance}:
 \begin{enumerate}
-  \item \textbf{Explicit Lie-Algebraic, Clifford \& Grassmann Operator Construction (\texttt{cufd/theory.py}):} Every rational and integer constant (\texttt{D\_SPACE = 3} from $\mathfrak{so}(3)$ Levi-Civita generators $[J_i, J_j] = i\epsilon_{ijk}J_k$, \texttt{D\_SPACETIME = 4} from Dirac Clifford matrices $\lbrace \gamma^\mu, \gamma^\nu\rbrace  = 2\eta^{\mu\nu}\mathbb{I}_ 4$, \texttt{D\_TRANSVERSE = 2} from null wavefront projector $P_\perp = I_3 - \hat{k}\hat{k}^T$, \texttt{N\_COLOR = 3} and \texttt{DIM\_SU3\_ADJ = 8} from Gell-Mann structure constants, \texttt{N\_WEAK\_ISOSPIN = 2} and \texttt{DIM\_SU2\_ADJ = 3} from Pauli generators, \texttt{SIN2\_THETA\_W\_TREE = 3/13}, \texttt{DIM\_OCTANTS\_3D = 8} from Jordan--Wigner Grassmann operators $\lbrace c_i, c_j^\dagger\rbrace  = \delta_{ij}\mathbb{I}_ 8$, \texttt{DELTA\_BARYON\_PHASE = 2/9}, \texttt{W\_S1\_MAX\_FILAMENT = 4pi/D\_TRANSVERSE = 2pi}) is generated from explicit non-trivial operator algebras with \textbf{zero} \texttt{np.trace(np.eye(N))} tautologies.
+  \item \textbf{Explicit Lie-Algebraic, Clifford \& Grassmann Operator Construction (\texttt{cufd/theory.py}):} Every rational and integer constant (\texttt{D\_SPACE = 3} from $\mathfrak{so}(3)$ Levi-Civita generators $[J_i, J_j] = i\epsilon_{ijk}J_k$, \texttt{D\_SPACETIME = 4} from Dirac Clifford matrices $\lbrace \gamma^\mu, \gamma^\nu\rbrace  = 2\eta^{\mu\nu}\mathbb{I}_ 4$, \texttt{D\_TRANSVERSE = 2} from null wavefront projector $P_\perp = I_3 - \hat{k}\hat{k}^T$, \texttt{N\_COLOR = 3} and \texttt{DIM\_SU3\_ADJ = 8} from Gell-Mann structure constants, \texttt{N\_WEAK\_ISOSPIN = 2} and \texttt{DIM\_SU2\_ADJ = 3} from Pauli generators, \texttt{SIN2\_THETA\_W\_UV\_SPIN10 = 3/8} evolving via 2-loop Pati--Salam $\to$ SM RGE to \texttt{SIN2\_THETA\_W\_TREE = 0.2328}, \texttt{DIM\_OCTANTS\_3D = 8} from Jordan--Wigner Grassmann operators $\lbrace c_i, c_j^\dagger\rbrace  = \delta_{ij}\mathbb{I}_ 8$, \texttt{DELTA\_BARYON\_PHASE = 2/9}, \texttt{W\_S1\_MAX\_FILAMENT = 4pi/D\_TRANSVERSE = 2pi}) is generated from explicit non-trivial operator algebras with \textbf{zero} \texttt{np.trace(np.eye(N))} tautologies.
   \item \textbf{Direct-Sum Block Orthogonality, Eigenvalue Spectrum \& Non-Constant Instanton Quadratures (\texttt{F0, F20, F21, F22}):} Verifies \texttt{||P\_UV P\_IR||\_F = 0.0} (\texttt{Tr(I\_128 (+) I\_9) = 137} via \texttt{np.linalg.eigvalsh} and Richardson proper-time heat-kernel extrapolation), falsifies \texttt{Tr(I\_128 (x) I\_9) = 1152} (\texttt{740.66\%} error), and integrates non-constant stereographic curvature $\int_{-1}^1 \frac{2\thinspace dx}{1+x^2} = \pi$, Gauss--Bonnet polar curvature $\int_0^\pi \sin\theta\thinspace d\theta = 2 = \chi(S^2)$, and the 1D Euclidean double-well instanton bounce potential $V_{\text{inst}}(q) = \frac{1}{2}\omega_{\text{inst}}^2(1-q^2)^2$ (\texttt{evaluate\_continuum\_instanton\_and\_backward\_inversion}).
   \item \textbf{Complete 85-Factor Acyclic DAG Audit (\texttt{F0-F81}, \texttt{1011} Directed Causal Edges):} Raises a \texttt{RuntimeError} if any factor in \texttt{FACTOR\_LEDGER} lacks a first-principles mathematical derivation or contains any banned numerological/fitting token.
   \item \textbf{Target-Free 7-Layer Backward Inversion Closure:} Numerically inverts macroscopic and nuclear observables (including solved 600-node Sturm--Liouville eigenvectors without target binding energy inputs, 3D tetrahedral FEM stiffness/mass matrices $K_l, M_l$, Bullet Cluster offset $\Delta x = 214.75\text{ kpc}$, Coma Cluster $W_{S^1,\max} = 2\pi$, Tolman surface brightness $(1+z)^4$, and E\"{o}t-Wash $52\thinspace\mu\text{m}$ quarantine) backward to recover $(D_{\text{space}}=3, D_{\text{st}}=4, D_\perp=2, \delta_B=2/9)$ to $< 10^{-6}\%$ residual.
-  \item \textbf{Monte Carlo Look-Elsewhere Falsification (\texttt{Factor F56}):} Across $10,000$ random low-denominator rational tuples $(p_1/q_1, p_2/q_2, p_3/q_3)$, strictly $0/10,000$ ($p < 10^{-4}$) beat CUFD's $0.7311\%$ joint RMS error across 7 cross-scale observables (minimum random RMS is $7.18\%$, median $217.0\%$), and $\partial\ln\mathcal{O}_ {\text{dimless}}/\partial\ln M_N = 0.0$.
+  \item \textbf{Monte Carlo Look-Elsewhere Falsification (\texttt{Factor F56}):} Across $10,000$ random low-denominator rational tuples $(p_1/q_1, p_2/q_2, p_3/q_3)$, strictly $0/10,000$ ($p < 10^{-4}$) beat SPSFT's $0.8762\%$ joint RMS error across 8 genuinely independent cross-scale observables (minimum random RMS is $3.16\%$, median $159.3\%$), and $\partial\ln\mathcal{O}_ {\text{dimless}}/\partial\ln M_N = 0.0$.
   \item \textbf{Symbolic Formula Complexity \& Minimum Description Length (\texttt{MDL}) Audit (\texttt{evaluate\_symbolic\_formula\_mdl\_audit}):} Parses the symbolic operator trees of the 9 primary cross-scale equations ($\alpha_{\text{EM}}^{-1}(0), \alpha_{\text{EM}}^{-1}(M_Z), \sin^2\theta_W, v_{\text{EW}}/M_N, m_e, M_W, \alpha_{\text{unc},0}, \Omega_b, \Omega_{m,\text{eff}}$), confirming that the experimental precision encoded ($L_{\text{data}} = \mathbf{313.06\text{ bits}}$) exceeds the total symbolic description length ($L_{\text{theory}} = \mathbf{234.00\text{ bits}}$ across 62 AST tokens) by a net MDL compression surplus of $\Delta L_{\text{MDL}} = \mathbf{+79.06\text{ bits}}$ (compression ratio $\mathbf{1.338\times}$, look-elsewhere probability $P_{\text{LEE}} = 2^{-\Delta L_{\text{MDL}}} = \mathbf{1.54\times 10^{-24}}$).
 \end{enumerate}
 
@@ -508,17 +450,13 @@ Implemented in \texttt{evaluate\_correlated\_covariance\_and\_truncation\_budget
 \end{itemize}
 
 \[
-
-  \Delta\chi^2_{205} = -249.95, \qquad \Delta\text{AIC} = \mathbf{-309.95}, \qquad \Delta\text{BIC} = \mathbf{-409.64}, \qquad \log_{10} B_{10} = \mathbf{+88.95} \quad (\text{Jeffreys' Decisive Evidence } \gg +2.0),
-
+\Delta\chi^2_{205} = -249.95, \qquad \Delta\text{AIC} = \mathbf{-309.95}, \qquad \Delta\text{BIC} = \mathbf{-409.64}, \qquad \log_{10} B_{10} = \mathbf{+88.95} \quad (\text{Jeffreys' Decisive Evidence } \gg +2.0),
 \]
 
 and on the $N_{\text{non-cal}} = 186$ non-calibrated out-of-sample observables (excluding the 19 SM masses/couplings that calibrate the SM Lagrangian):
 
 \[
-
-  \Delta\text{AIC}_ {\text{non-cal}} = \mathbf{-280.93}, \qquad \Delta\text{BIC}_ {\text{non-cal}} = \mathbf{-319.64}, \qquad \log_{10} B_{10,\text{non-cal}} = \mathbf{+69.41}.
-
+\Delta\text{AIC}_ {\text{non-cal}} = \mathbf{-280.93}, \qquad \Delta\text{BIC}_ {\text{non-cal}} = \mathbf{-319.64}, \qquad \log_{10} B_{10,\text{non-cal}} = \mathbf{+69.41}.
 \]
 
 \begin{itemize}

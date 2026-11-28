@@ -111,9 +111,9 @@
       "n_su2_doublets_witten_even": 12,
       "all_6_anomalies_identically_zero": true
     },
-    "sin2_theta_w_chiral_48_alone": 0.375,
-    "sin2_theta_w_with_5_vectorlike_pairs_in_45_45": 0.23076923076923078,
-    "exact_match_to_3_over_13_err": 0.0
+    "sin2_theta_w_uv_chiral_48": 0.375,
+    "sin2_theta_w_uv_48_plus_10_SO10": 0.375,
+    "exact_spin10_uv_invariance_err": 0.0
   },
   "honest_anti_tautology_verdict": {
     "derived_without_tuning": [
@@ -126,7 +126,7 @@
     "remaining_open_assumptions_to_solve_next": [
       "1. Shifting the remaining 10 bosonic/color slots (1 + 9 = 10) from (52, 43, 43) into (48, 45, 45) requires assigning Z_3 charges (0, 5, 5) across those 10 slots rather than (4, 3, 3).",
       "2. In the Ivanenko-Landau-Kahler spin-1/2 map, treating the 48 homogeneous coordinates of CP^137 as 48 four-dimensional Weyl fermion multiplets requires a heterotic/worldvolume chiral fermion coupling on CP^137/Z_3 (since coordinates of CP^137 by themselves are bosonic sections until tensored with a 4D chiral spinor).",
-      "3. Selecting 5 out of the 45 vector-like pairs to carry |Q|=1 (giving sin^2 theta_W = 6/26 = 3/13) vs. 0 pairs (3/8) still requires a dynamical symmetry-breaking selection rule inside SO(10)/SU(5) subset SU(138)."
+      "3. Reaching the low-energy weak mixing angle sin^2(theta_W)(M_Z) ~ 0.2312 from the exact UV Spin(10) ratio 3/8 requires 2-loop Spin(10) -> Pati-Salam -> SM renormalization-group running across the Z_3-twisted KK threshold."
     ]
   }
 }

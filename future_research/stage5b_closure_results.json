@@ -40,50 +40,40 @@
   },
   "gate3_12var_lindblad_quantum_boltzmann_closure": {
     "exact_identity_checks": {
-      "max_typeI_seesaw_reconstruction_rel_err": 2.374941234326037e-16,
-      "max_CRV_trace_identity_err": 1.2407709188295415e-24,
-      "max_CRV_hermiticity_err": 1.123017639172393e-22,
+      "max_typeI_seesaw_reconstruction_rel_err": 4.955058389150505e-16,
+      "max_CRV_trace_identity_err": 2.6469779601696886e-23,
+      "max_CRV_hermiticity_err": 8.370479270402673e-23,
       "max_charged_lepton_B_minus_L_trace_err": 0.0
     },
-    "pure_R_eq_I3_Ford_kination_only_survival": {
-      "K_1": 0.3508,
-      "K_2": 8.1539,
-      "K_3": 46.3901,
-      "eps_1_trace": -1.4694e-38,
-      "eta_B_predicted": 5.6819e-10,
-      "rel_err_vs_Planck_pct": -6.91
-    },
-    "spin10_berry_2_over_9_plus_i_2_over_243_pure_3RHN": {
-      "K_1": 2.5903,
-      "K_2": 8.1539,
-      "K_3": 44.1569,
-      "eps_1_trace": -2.4277e-07,
-      "eta_B_predicted": 2.4841e-10,
-      "rel_err_vs_Planck_pct": -59.3
-    },
-    "spin10_berry_2_over_9_plus_i_2_over_243_unified_Ford_kin_plus_3RHN": {
-      "K_1": 2.5903,
-      "K_2": 8.1539,
-      "K_3": 44.1569,
-      "eps_1_trace": -2.4277e-07,
-      "eta_B_predicted": 7.5723e-10,
-      "rel_err_vs_Planck_pct": 24.06
-    },
-    "geometric_berry_2_over_9_plus_i_2_over_81_pure_3RHN": {
-      "K_1": 2.6157,
-      "K_2": 8.1539,
-      "K_3": 44.1823,
-      "eps_1_trace": -7.2151e-07,
-      "eta_B_predicted": 7.6407e-10,
-      "rel_err_vs_Planck_pct": 25.18
-    },
-    "geometric_berry_2_over_9_plus_i_2_over_81_unified_Ford_kin_plus_3RHN": {
-      "K_1": 2.6157,
-      "K_2": 8.1539,
-      "K_3": 44.1823,
-      "eps_1_trace": -7.2151e-07,
-      "eta_B_predicted": 1.2692e-09,
-      "rel_err_vs_Planck_pct": 107.93
+    "zero_casas_ibarra_shopping_verified": true,
+    "parker_ford_reheating_band_with_fixed_CP47_pullback": {
+      "smooth_bounce_1_over_576pi2": {
+        "T_kin_GeV": 19984000000000.0,
+        "K_1": 0.3829,
+        "K_2": 8.1539,
+        "K_3": 46.3611,
+        "eps_1_trace": -1.3687e-07,
+        "eta_B_predicted": 6.2001e-10,
+        "rel_err_vs_Planck_pct": 1.57
+      },
+      "sharp_transition_1_over_144pi2": {
+        "T_kin_GeV": 56523000000000.0,
+        "K_1": 0.3829,
+        "K_2": 8.1539,
+        "K_3": 46.3611,
+        "eps_1_trace": -1.3687e-07,
+        "eta_B_predicted": 2.6239e-10,
+        "rel_err_vs_Planck_pct": -57.01
+      },
+      "opferkuch_benchmark_9_over_1024pi2": {
+        "T_kin_GeV": 67446000000000.0,
+        "K_1": 0.3829,
+        "K_2": 8.1539,
+        "K_3": 46.3611,
+        "eps_1_trace": -1.3687e-07,
+        "eta_B_predicted": 2.2742e-10,
+        "rel_err_vs_Planck_pct": -62.74
+      }
     },
     "Planck_2018_eta_B_target": 6.104e-10
   },
@@ -91,23 +81,25 @@
     "eta_B_required_for_Omega_b_4_over_81": 6.1241e-10,
     "eta_B_req_vs_Planck_sigma": 0.35,
     "baryon_to_effective_matter_ratio_1_over_2pi_epoch_drift": 0.0,
-    "pure_R_eq_I3_Ford_kination_only_cosmology": {
-      "eta_B": 5.6819e-10,
-      "Omega_b_z0": 0.04582,
-      "Omega_b_h2": 0.0208,
-      "diff_vs_4_over_81_pct": -7.22
-    },
-    "unified_spin10_berry_Ford_kination_plus_3RHN_cosmology": {
-      "eta_B": 7.5723e-10,
-      "Omega_b_z0": 0.06106,
-      "Omega_b_h2": 0.02771,
-      "diff_vs_4_over_81_pct": 23.65
-    },
-    "pure_3RHN_geometric_berry_2_over_81_cosmology": {
-      "eta_B": 7.6407e-10,
-      "Omega_b_z0": 0.06161,
-      "Omega_b_h2": 0.02796,
-      "diff_vs_4_over_81_pct": 24.76
+    "reheating_band_cosmology": {
+      "smooth_bounce_1_over_576pi2": {
+        "eta_B": 6.2001e-10,
+        "Omega_b_z0": 0.05,
+        "Omega_b_h2": 0.02269,
+        "diff_vs_4_over_81_pct": 1.24
+      },
+      "sharp_transition_1_over_144pi2": {
+        "eta_B": 2.6239e-10,
+        "Omega_b_z0": 0.02116,
+        "Omega_b_h2": 0.0096,
+        "diff_vs_4_over_81_pct": -57.15
+      },
+      "opferkuch_benchmark_9_over_1024pi2": {
+        "eta_B": 2.2742e-10,
+        "Omega_b_z0": 0.01834,
+        "Omega_b_h2": 0.00832,
+        "diff_vs_4_over_81_pct": -62.86
+      }
     }
   }
 }

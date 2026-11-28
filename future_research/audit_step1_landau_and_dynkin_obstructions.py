@@ -151,7 +151,7 @@ def audit_representation_traces_and_obstructions() -> dict[str, object]:
         "sm_1gen_tr_q_sq": tr_q_sq_1gen,
         "sm_linear_trace_sin2_theta_w": tr_t3_sq_1gen / tr_q_sq_1gen,
         "adjoint_linear_trace_sin2_theta_w": 1.0,
-        "target_3_over_13": 3.0 / 13.0,
+        "exact_spin10_uv_sin2_theta_w_3_over_8": 3.0 / 8.0,
         "min_abs_eigenvalue_random_so137_generator": min_abs_eig_so137,
         "odd_137_real_space_always_has_neutral_zero_mode": bool(min_abs_eig_so137 < 1.0e-13),
     }

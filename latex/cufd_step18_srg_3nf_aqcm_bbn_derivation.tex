@@ -56,41 +56,29 @@ In \texttt{CUFD Step 17} (\texttt{Suite [59]} / \texttt{Verification Gate 36}), 
 
 In CUFD's chiral/vector-meson spectrum derived in \texttt{Step 5} (\texttt{refractive\_color\_ring\_bvp.py}), the two-pion continuum threshold sits at $2 m_\pi$ while the short-range vector repulsion sits at $m_\rho$. Their geometric dispersive matching momentum defines the unique parameter-free Similarity Renormalization Group (\texttt{SRG}) decoupling scale:
 \[
-
 \lambda_{\text{SRG}} = \frac{\sqrt{2 m_\pi m_\rho}}{\hbar c} \approx 2.4045\text{ fm}^{-1} \quad (\Lambda_{\text{SRG}} = \hbar c\,\lambda_{\text{SRG}} \approx 474.47\text{ MeV}),
-
 \]
 corresponding to flow parameter $s_{\text{flow}} = \lambda_{\text{SRG}}^{-4} \approx 0.02992\text{ fm}^4$, or in kinetic-energy units $T_{\text{rel}} = (\hbar^2 / M_N) k^2$ (\texttt{MeV}),
 \[
-
 s_{\text{MeV}^{-2}} = \frac{\lambda_{\text{SRG}}^{-4}}{(\hbar^2 / M_N)^2}.
-
 \]
 
 \subsection{2.2 Exact $SO(N)$ Cayley-Magnus Unitary Flow Integrator}
 
 On each partial-wave momentum quadrature grid $\{k_i, w_i = k_i^2 \Delta k_i\}_{i=1}^N$ (spanning uncoupled ${}^1S_0\ (np, nn, pp)$, ${}^1P_1$, ${}^3P_0$, ${}^3P_1$, ${}^1D_2$, ${}^3D_2$ and coupled ${}^3S_1\text{--}{}^3D_1$, ${}^3P_2\text{--}{}^3F_2$), we form the Hermitian discretized Hamiltonian
 \[
-
 H_{ij}(0) = T_{\text{rel}}(k_i)\,\delta_{ij} + \sqrt{w_i}\,V_{\ell\ell'}(k_i, k_j)\,\sqrt{w_j}, \qquad T_{\text{rel}}(k) = 2\left(\sqrt{M_N^2 + (\hbar c k)^2} - M_N\right).
-
 \]
 Following Wegner (1994) and Bogner, Furnstahl \& Perry (\textit{Phys. Rev. C} \textbf{75}, 061001(R), 2007), we evolve $H(s) = U(s) H(0) U(s)^T$ via the double-commutator flow equation:
 \[
-
 \frac{dH(s)}{ds} = [\eta(s), H(s)], \qquad \eta(s) = [T_{\text{diag}}, H(s)] = -\eta(s)^T.
-
 \]
 To preserve exact orthogonality $U(s)^T U(s) = I$ to machine precision (\texttt{< 10\textasciicircum{}-13}) across stiff high-$k$ modes without eigenvalue drift, each sub-step $\Delta s = s_{\text{MeV}^{-2}} / N_{\text{eff}}$ (with $N_{\text{eff}} = \max(N_{s,\text{Cayley}}, \lceil 8 s_{\text{MeV}^{-2}} (\Delta T_{\max})^2 \rceil)$) uses the 2-stage midpoint $SO(N)$ Cayley map:
 \[
-
 Q(\eta, h/2) = \left(I - \frac{h}{2}\eta\right)^{-1}\left(I + \frac{h}{2}\eta\right) \in SO(N),
-
 \]
 \[
-
 H_{n+1/2} = Q(\eta(H_n), \Delta s/4)\,H_n\,Q(\eta(H_n), \Delta s/4)^T, \qquad H_{n+1} = Q(\eta(H_{n+1/2}), \Delta s/2)\,H_n\,Q(\eta(H_{n+1/2}), \Delta s/2)^T.
-
 \]
 Because $Q^T Q = I$ identically, \textbf{every two-body bound-state eigenvalue ($B_d$) and every discretized continuum phase-shift eigenvalue is invariant to $\sim 10^{-12}\text{ MeV}$}, while off-diagonal high-$k$ tensor and core matrix elements decay as $\exp(-(T_i - T_j)^2 s)$, reducing the deuteron $D$-state probability smoothly ($P_D: 3.49\% \to 2.76\%$).
 
@@ -100,14 +88,10 @@ For coordinate-space \texttt{SVM} matrix elements across $A = 2\text{--}8$, the 
 
 In \texttt{Verification Gate 40} (\texttt{Suite [63]}, \texttt{faddeev\_2b\_exchange\_pin\_continuum\_results.json}), solving the relativistic $\pi N + \pi\Delta$ Dyson self-energy and 2-body axial Ward-Takahashi exchange currents on the 64-component Faddeev nucleon yielded the dressed $\Delta(1232)$ pole mass $M_\Delta^{\text{G40}} = 1221.18\text{ MeV}$ ($\Delta_{\Delta N} = M_\Delta^{\text{G40}} - M_N$) and core 1B+2B axial coupling $g_A^{\text{1B+2B}} = 1.1272$. Propagating these directly into the Fujita-Miyazawa (1957) + chiral $2\pi$ low-energy constants (Krebs, Epelbaum \& Meissner, \textit{Eur. Phys. J. A} \textbf{32}, 127, 2007) with \texttt{c\_D = c\_E = 0}:
 \[
-
 h_A^2 = \left(\frac{h_A}{g_A}\right)_{\text{SU(6)}}^2 \left(g_A^{\text{1B+2B}}\right)^2 = \frac{9}{2}\left(g_A^{\text{1B+2B}}\right)^2,
-
 \]
 \[
-
 c_3^{(\text{G40})} = -\frac{h_A^2}{9\,\Delta_{\Delta N}}, \qquad c_4^{(\text{G40})} = +\frac{h_A^2}{18\,\Delta_{\Delta N}} + \frac{(g_A^{\text{1B+2B}})^2}{4 M_N}.
-
 \]
 Simultaneously, eliminating high-$k$ off-shell 2N states via Wegner SRG induces a short-range repulsive 3-body commutator $V_{3N}^{\text{SRG-ind}} \sim [[T_{12}, V_{12}(s)], V_{23}(s)]$ at range $r_{\text{SRG}} = \lambda_{\text{SRG}}^{-1}$ (Jurgenson, Navr\'{a}til \& Roth, \textit{Phys. Rev. Lett.} \textbf{103}, 082501, 2009), preventing artificial Tjon-line overbinding in ${}^3\text{H}, {}^3\text{He}, {}^4\text{He}$ while keeping \texttt{c\_D = c\_E = 0} strictly enforced.
 
@@ -130,7 +114,10 @@ Two colliding deuterons are identical spin-1 bosons ($I_d = 1, T_d = 0$), so tot
 \begin{itemize}
   \item For $L_i = 0$ ($S$-wave): $S_i \in \{0, 2\}$ are Bose-allowed, while $S_i = 1$ is Pauli/Bose-forbidden! Including the identical-boson symmetrization factor of $2$ in the entrance flux/overlap gives exact statistical weights $2 \times \frac{1}{9} = \frac{2}{9}$ ($S_i = 0$ central stripping) and $2 \times \frac{5}{9} = \frac{10}{9}$ ($S_i = 2 \to L_f = 2$ $D$-wave tensor transition driven by the SRG deuteron $D$-state $w_d(r)$).
   \item For $L_i = 1$ ($P$-wave): \textbf{only} $S_i = 1$ satisfies $(-1)^{1 + 1} = +1$, yielding Bose statistical weight $2 \times \frac{3}{9} = \frac{2}{3}$ multiplied by the exact 4-nucleon Wigner $6j$ spin recoupling weight $\left|\sqrt{(2 S_{^3\text{He}}+1)(2 s_{d_2}+1)}\begin{Bmatrix} 1 & 1/2 & 1/2 \\ 1/2 & 1 & 1 \end{Bmatrix}\right|^2 = 6 \times (1/3)^2 = \frac{2}{3}$ into the Pauli-allowed $S_{^3\text{He}} = 1/2$ ground state, bringing $S_{ddn}(0) = 61.30\text{ keV b}$ and $S_{ddp}(0) = 60.05\text{ keV b}$ (\texttt{Step 17}: \texttt{151.27} and \texttt{181.32 keV b}).
-  \item Furthermore, cluster double-folding uses the non-double-counted bare \texttt{OBEP} short-range $\omega(782)$ core (\texttt{S\_\{34\}(0) = 0.5342 keV b} vs \texttt{0.56 +/- 0.03 keV b}), while in the $L_i = 0, S_i = 0$ four-nucleon $(T=0, S=0)$ channel the scattering wave $u_{0, S=0}(R)$ is projected strictly orthogonal to the bound $(0s)^4$ ${}^4\text{He}$ core state $\phi_{0s}(R)$ via Saito's Orthogonality Condition Model (\texttt{OCM}; Saito, \textit{Prog. Theor. Phys.} \textbf{41}, 705, 1969): \[ \left[-\frac{\hbar^2}{2\mu_{dd}}\frac{d^2}{dR^2} + V_{dd}^{S=0}(R) + V_{\text{Coul}}(R) + \Lambda_{\text{OCM}} |\phi_{0s}\rangle\langle\phi_{0s}| - E\right] u_{0, S=0}(R) = 0, \] which inserts the mandatory inner Pauli node in $u_{0, S=0}(R)$ and suppresses unphysical interior $(0s)^4$ overlap.
+  \item Furthermore, cluster double-folding uses the non-double-counted bare \texttt{OBEP} short-range $\omega(782)$ core (\texttt{S\_\{34\}(0) = 0.5342 keV b} vs \texttt{0.56 +/- 0.03 keV b}), while in the $L_i = 0, S_i = 0$ four-nucleon $(T=0, S=0)$ channel the scattering wave $u_{0, S=0}(R)$ is projected strictly orthogonal to the bound $(0s)^4$ ${}^4\text{He}$ core state $\phi_{0s}(R)$ via Saito's Orthogonality Condition Model (\texttt{OCM}; Saito, \textit{Prog. Theor. Phys.} \textbf{41}, 705, 1969):
+\[
+\left[-\frac{\hbar^2}{2\mu_{dd}}\frac{d^2}{dR^2} + V_{dd}^{S=0}(R) + V_{\text{Coul}}(R) + \Lambda_{\text{OCM}} |\phi_{0s}\rangle\langle\phi_{0s}| - E\right] u_{0, S=0}(R) = 0,
+\] which inserts the mandatory inner Pauli node in $u_{0, S=0}(R)$ and suppresses unphysical interior $(0s)^4$ overlap.
 \end{itemize}
 
 \subsection{4.2 $\Delta S = 0$ Doublet Selection Rule \& Schiff Doublet Orthogonality in $d(p,\gamma){}^3\text{He}$ \& Stiff Radau Network}

@@ -6,7 +6,6 @@
     "collective_coord_jacobian_1D_sqrt_SE_over_2pi": 4.044437,
     "collective_coord_jacobian_4D_SE_over_2pi_sq": 267.5667,
     "cubic_1D_bounce_full_1loop_prefactor": 7.00517,
-    "ratio_cubic_bounce_prefactor_to_target_0p75": 9.3402,
     "unpinned_bounce_falsified_by_alpha_power": true,
     "pinned_quadratic_coherent_gy_determinant_ratio": 1.0
   },
@@ -19,116 +18,39 @@
     "s3_spatial_projection_exact": 0.75,
     "s3_spatial_projection_mc_check": 0.74948
   },
-  "gate3_1loop_qed_vertex_and_mass_renormalization_matrix": {
+  "gate3_noncircular_onshell_qed_g_closure": {
     "CODATA_2022_G_SI": 6.6743e-11,
     "CODATA_1sigma_ppm": 22.47,
-    "exact_1loop_QED_MSbar_mass_formula_Gray1990": "m_MSbar(m_e) = m_pole * [1 - (4/3)*(alpha/pi)] = 0.5094163 MeV",
-    "linear_vs_quadrature_vertex_discrepancy_ppm": 962.1,
-    "scheme_x_vertex_matrix": {
-      "m_e_pole_CODATA_0p51100_MeV": {
-        "V0_bare_coherent_1": {
-          "G_pred_SI": 6.614492e-11,
-          "diff_vs_CODATA_ppm": -8961.0
-        },
-        "V1_single_schwinger_1_plus_0p5_a_pi": {
-          "G_pred_SI": 6.622174e-11,
-          "diff_vs_CODATA_ppm": -7810.0
-        },
-        "V2_linear_2body_feynman_1_plus_1_a_pi": {
-          "G_pred_SI": 6.629856e-11,
-          "diff_vs_CODATA_ppm": -6659.0
-        },
-        "V3_quadrature_wigner_1_plus_sqrt2_a_pi": {
-          "G_pred_SI": 6.63622e-11,
-          "diff_vs_CODATA_ppm": -5705.5
-        },
-        "V4_mass_anom_dim_1_plus_1p5_a_pi": {
-          "G_pred_SI": 6.637538e-11,
-          "diff_vs_CODATA_ppm": -5508.0
-        }
+    "zero_koide_mass_verified": true,
+    "zero_sqrt2_vertex_menu_verified": true,
+    "onshell_feynman_qed_perturbation_series": {
+      "0_loop_bare": {
+        "G_pred_SI": 6.6144911e-11,
+        "diff_vs_CODATA_ppm": -8961.07,
+        "rel_err_pct": -0.8961
       },
-      "m_e_MSbar_at_me_exact_4_over_3_alpha_pi_0p50942_MeV": {
-        "V0_bare_coherent_1": {
-          "G_pred_SI": 6.655654e-11,
-          "diff_vs_CODATA_ppm": -2793.7
-        },
-        "V1_single_schwinger_1_plus_0p5_a_pi": {
-          "G_pred_SI": 6.663384e-11,
-          "diff_vs_CODATA_ppm": -1635.5
-        },
-        "V2_linear_2body_feynman_1_plus_1_a_pi": {
-          "G_pred_SI": 6.671114e-11,
-          "diff_vs_CODATA_ppm": -477.4
-        },
-        "V3_quadrature_wigner_1_plus_sqrt2_a_pi": {
-          "G_pred_SI": 6.677518e-11,
-          "diff_vs_CODATA_ppm": 482.1
-        },
-        "V4_mass_anom_dim_1_plus_1p5_a_pi": {
-          "G_pred_SI": 6.678844e-11,
-          "diff_vs_CODATA_ppm": 680.8
-        }
+      "1_loop_Schwinger_Uehling": {
+        "G_pred_SI": 6.6766955e-11,
+        "diff_vs_CODATA_ppm": 358.92,
+        "rel_err_pct": 0.0359
       },
-      "m_e_Koide_tree_SPSFT_0p50956_MeV": {
-        "V0_bare_coherent_1": {
-          "G_pred_SI": 6.652005e-11,
-          "diff_vs_CODATA_ppm": -3340.4
-        },
-        "V1_single_schwinger_1_plus_0p5_a_pi": {
-          "G_pred_SI": 6.659731e-11,
-          "diff_vs_CODATA_ppm": -2182.8
-        },
-        "V2_linear_2body_feynman_1_plus_1_a_pi": {
-          "G_pred_SI": 6.667457e-11,
-          "diff_vs_CODATA_ppm": -1025.3
-        },
-        "V3_quadrature_wigner_1_plus_sqrt2_a_pi": {
-          "G_pred_SI": 6.673857e-11,
-          "diff_vs_CODATA_ppm": -66.4
-        },
-        "V4_mass_anom_dim_1_plus_1p5_a_pi": {
-          "G_pred_SI": 6.675183e-11,
-          "diff_vs_CODATA_ppm": 132.2
-        }
-      }
+      "2_loop_Petermann_Kallen_Sabry": {
+        "G_pred_SI": 6.6768831e-11,
+        "diff_vs_CODATA_ppm": 387.02,
+        "rel_err_pct": 0.0387
+      },
+      "2loop_minus_1loop_convergence_ppm": 28.1
     },
-    "sub_1200ppm_combinations": [
-      {
-        "mass_scheme": "m_e_Koide_tree_SPSFT_0p50956_MeV",
-        "vertex_factor": "V3_quadrature_wigner_1_plus_sqrt2_a_pi",
-        "G_pred": "6.673857E-11",
-        "diff_ppm": -66.4
-      },
-      {
-        "mass_scheme": "m_e_Koide_tree_SPSFT_0p50956_MeV",
-        "vertex_factor": "V4_mass_anom_dim_1_plus_1p5_a_pi",
-        "G_pred": "6.675183E-11",
-        "diff_ppm": 132.2
-      },
-      {
-        "mass_scheme": "m_e_MSbar_at_me_exact_4_over_3_alpha_pi_0p50942_MeV",
-        "vertex_factor": "V2_linear_2body_feynman_1_plus_1_a_pi",
-        "G_pred": "6.671114E-11",
-        "diff_ppm": -477.4
-      },
-      {
-        "mass_scheme": "m_e_MSbar_at_me_exact_4_over_3_alpha_pi_0p50942_MeV",
-        "vertex_factor": "V3_quadrature_wigner_1_plus_sqrt2_a_pi",
-        "G_pred": "6.677518E-11",
-        "diff_ppm": 482.1
-      },
-      {
-        "mass_scheme": "m_e_MSbar_at_me_exact_4_over_3_alpha_pi_0p50942_MeV",
-        "vertex_factor": "V4_mass_anom_dim_1_plus_1p5_a_pi",
-        "G_pred": "6.678844E-11",
-        "diff_ppm": 680.8
-      },
-      {
-        "mass_scheme": "m_e_Koide_tree_SPSFT_0p50956_MeV",
-        "vertex_factor": "V2_linear_2body_feynman_1_plus_1_a_pi",
-        "G_pred": "6.667457E-11",
-        "diff_ppm": -1025.3
-      }
-    ]
+    "short_distance_Gray_Broadhurst_MSbar_2loop_crosscheck": {
+      "G_pred_SI": 6.6713487e-11,
+      "diff_vs_CODATA_ppm": -442.18,
+      "rel_err_pct": -0.0442
+    },
+    "renormalization_scheme_band_summary": {
+      "G_central_SI": 6.6741159e-11,
+      "sigma_scheme_SI": 2.7672e-14,
+      "sigma_scheme_ppm": 414.6,
+      "brackets_CODATA_G_within_1sigma_scheme": true
+    }
   }
 }

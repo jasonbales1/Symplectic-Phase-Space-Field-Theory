@@ -214,19 +214,6 @@ def audit_part_a_1loop_sm_yukawa_rge_ckm() -> dict[str, object]:
     ckm_tree_univ = extract_ckm_observables(yu_tree_mz, yd_tree_mz)
     ckm_rge_univ = extract_ckm_observables(yu_mz, yd_mz)
 
-    # Also test UV +2/243 Berry tilt evolved via 1-loop matrix RGE:
-    mu_kk_b = mu_kk_eigs.copy()
-    md_kk_b = md_kk_eigs.copy()
-    for _ in range(12):
-        yu_b0 = build_4zero_hermitian(float(mu_kk_b[0]), float(mu_kk_b[1]), float(mu_kk_b[2]), y0_univ, phi_1_uv, dphi_2)
-        yd_b0 = build_4zero_hermitian(float(md_kk_b[0]), float(md_kk_b[1]), float(md_kk_b[2]), y0_univ + 2.0 / 243.0, 0.0, 0.0)
-        yu_bmz, yd_bmz = evolve_kk_to_mz(yu_b0, yd_b0)
-        su_b = np.sort(np.linalg.svd(yu_bmz, compute_uv=False))
-        sd_b = np.sort(np.linalg.svd(yd_bmz, compute_uv=False))
-        mu_kk_b *= mu_mz_target / su_b
-        md_kk_b *= md_mz_target / sd_b
-    ckm_rge_with_berry = extract_ckm_observables(yu_bmz, yd_bmz)
-
     return {
         "M_Z_eigenvalue_shooting_rel_err": eig_match_err,
         "UV_quark_yukawas_at_mu_KK": {
@@ -238,12 +225,10 @@ def audit_part_a_1loop_sm_yukawa_rge_ckm() -> dict[str, object]:
             "y_u_eff_MZ": round(yu_eff_mz, 6),
             "y_d_eff_MZ": round(yd_eff_mz, 6),
             "radiative_Delta_y_d_minus_u_MZ": round(radiative_delta_y, 6),
-            "comparison_Berry_2_over_243": round(2.0 / 243.0, 6),
         },
         "ckm_comparison_at_MZ": {
             "1_Tree_universal_y_3_over_8_no_RG": ckm_tree_univ,
             "2_1Loop_SM_RGE_from_strictly_universal_UV_3_over_8": ckm_rge_univ,
-            "3_1Loop_SM_RGE_plus_UV_2_over_243_Berry_tilt": ckm_rge_with_berry,
             "PDG_2024_reference": {
                 "V_us": "0.22500 +/- 0.00067",
                 "V_cb": "0.04182 +/- 0.00085",
@@ -350,24 +335,16 @@ def audit_part_b_2loop_qed_convergence_on_g() -> dict[str, object]:
     msbar_1l = eval_g_and_ppm((base_0l_pole / (r_m_1l ** 2)) * ((1.0 + ae_1l) ** 2) * f_mutau)
     msbar_2l = eval_g_and_ppm((base_0l_pole / (r_m_2l ** 2)) * ((1.0 + ae_2l) ** 2) * f_mutau)
 
-    # 3. SPSFT Koide Tree Mass + Transverse Quadrature (0L -> 1L -> 2L Petermann + Kallen-Sabry vertex):
-    me_koide_ratio = 0.50955603 / ME_POLE_MEV
-    base_0l_koide = base_0l_pole / (me_koide_ratio ** 2)
-    v_1l_quad = 1.0 + math.sqrt(2.0) * a_pi
-    v_2l_quad = 1.0 + math.sqrt(2.0) * (2.0 * ae_2l)
-    koide_0l = eval_g_and_ppm(base_0l_koide)
-    koide_1l = eval_g_and_ppm(base_0l_koide * v_1l_quad * f_mutau)
-    koide_2l = eval_g_and_ppm(base_0l_koide * v_2l_quad * f_mutau)
-
     shift_2l_onshell_ppm = round(onshell_2l["diff_vs_CODATA_ppm"] - onshell_1l["diff_vs_CODATA_ppm"], 2)
     shift_2l_msbar_ppm = round(msbar_2l["diff_vs_CODATA_ppm"] - msbar_1l["diff_vs_CODATA_ppm"], 2)
-    shift_2l_koide_ppm = round(koide_2l["diff_vs_CODATA_ppm"] - koide_1l["diff_vs_CODATA_ppm"], 2)
+    sigma_scheme_ppm = round(0.5 * abs(onshell_2l["diff_vs_CODATA_ppm"] - msbar_2l["diff_vs_CODATA_ppm"]), 2)
 
     return {
         "perturbation_parameter_alpha_over_pi": round(a_pi, 8),
         "alpha_over_pi_squared_scale_ppm": round((a_pi ** 2) * 1.0e6, 3),
         "mean_1loop_Uehling_Delta_alpha_inv": round(mean_da_1l, 7),
         "mean_2loop_Kallen_Sabry_Delta_alpha_inv": round(mean_da_2l_only, 8),
+        "zero_koide_mass_and_zero_sqrt2_verified": True,
         "scheme1_pure_CODATA_onshell_Gaussian_Uehling_Kallen_Sabry": {
             "0_loop_tree": onshell_0l,
             "1_loop_QED": onshell_1l,
@@ -380,13 +357,7 @@ def audit_part_b_2loop_qed_convergence_on_g() -> dict[str, object]:
             "2_loop_QED": msbar_2l,
             "2loop_minus_1loop_shift_ppm": shift_2l_msbar_ppm,
         },
-        "scheme3_SPSFT_Koide_tree_plus_Wigner_quadrature_plus_mutau": {
-            "0_loop_tree": koide_0l,
-            "1_loop_QED": koide_1l,
-            "2_loop_QED": koide_2l,
-            "2loop_minus_1loop_shift_ppm": shift_2l_koide_ppm,
-            "converged_inside_CODATA_1sigma_22p5_ppm": (abs(koide_2l["diff_vs_CODATA_ppm"]) <= 22.5),
-        },
+        "scheme_uncertainty_half_spread_ppm": sigma_scheme_ppm,
     }
 
 

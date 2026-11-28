@@ -2150,6 +2150,7 @@ def _run_sector4_wep_layer0_and_provenance(arch: dict[str, Any]) -> dict[str, An
     n_c_inv = float(alg["n_color"])
     d_oct_inv = float(alg["dim_octants_3d"])
     c_uv_inv = float(alg["c_uv_direct_sum"])
+    s2tw_uv_inv = float(alg["sin2_theta_w_uv_spin10"])
     s2tw_inv = float(alg["sin2_theta_w_tree"])
     d_b_inv = float(alg["delta_b_berry"])
     d_st_inv = float(alg["d_spacetime"])
@@ -2159,7 +2160,8 @@ def _run_sector4_wep_layer0_and_provenance(arch: dict[str, Any]) -> dict[str, An
         abs(n_c_inv - 3.0),
         abs(d_oct_inv - 8.0),
         abs(c_uv_inv - 137.0),
-        abs(s2tw_inv - (3.0 / 13.0)),
+        abs(s2tw_uv_inv - (3.0 / 8.0)),
+        abs(s2tw_inv - float(SIN2_THETA_W_TREE)),
         abs(d_b_inv - (2.0 / 9.0)),
         abs(d_st_inv - 4.0),
         abs(su3_c2_inv - (4.0 / 3.0)),

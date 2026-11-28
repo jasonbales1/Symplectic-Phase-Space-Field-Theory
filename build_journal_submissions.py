@@ -1,10 +1,10 @@
 """
 Standalone Open Preprint Series Compiler for SPSFT v1.0.0 (Zenodo Release)
 ==========================================================================
-Splits the Symplectic Phase-Space Field Theory (SPSFT v1.0.0) corpus into FIVE focused,
-self-contained, venue-agnostic open preprint packages for Zenodo archival
-(both vector-typeset PDFs with clickable outlines & embedded diagnostic PNGs,
-and standalone pure-ASCII LaTeX master wrappers) under `output/journal_submissions/`:
+Compiles the Symplectic Phase-Space Field Theory (SPSFT v1.0.0) corpus into FIVE
+complete, self-contained LaTeX (`.tex`) manuscripts and vector-typeset LaTeX PDFs
+(via MiKTeX / TeX Live `pdflatex` with two-pass TOC, equations, longtables, embedded
+PNG figures, and clickable `hyperref` bookmarks) under `output/journal_submissions/`:
 
   1. SPSFT Paper I   — Symplectic Foundations, Binary-Pulsar Quadrupole Flux, Cauchy Dispersion & Matter
   2. SPSFT Paper II  — Emergent Effective-LCDM Linear Cosmology, Native Recombination & Bayesian MCMC
@@ -20,29 +20,14 @@ from __future__ import annotations
 
 import hashlib
 import re
-import xml.sax.saxutils as saxutils
+import shutil
+import subprocess
 from pathlib import Path
 from typing import Any
 
-from PIL import Image as PILImage
 from pypdf import PdfReader
-from reportlab.lib import colors
-from reportlab.lib.pagesizes import letter
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-from reportlab.lib.units import inch
-from reportlab.platypus import (
-    HRFlowable,
-    Image,
-    PageBreak,
-    Paragraph,
-    Preformatted,
-    Spacer,
-    Table,
-    TableStyle,
-)
 
-from build_monograph_pdf import _BookmarkedDocTemplate, _clean_inline_markdown_for_reportlab
-from export_latex import MANUSCRIPTS
+from export_latex import MANUSCRIPTS, _format_inline, convert_markdown_to_latex
 
 REPO_ROOT = Path(__file__).resolve().parent
 JOURNAL_OUT_DIR = REPO_ROOT / "output" / "journal_submissions"
@@ -55,15 +40,17 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
         "tex_filename": "SPSFT_Journal_I_Foundations_Symplectic_Action_and_Relativistic_Gravity.tex",
         "title": "Symplectic Phase-Space Field Theory I: Covariant Cotangent-Bundle Action, Binary-Pulsar Quadrupole Derivation, Strong-Field Exponential Throat, Nonlinear Cauchy Hyperbolicity, and Condensed Matter",
         "abstract": (
-            "Formulates Symplectic Phase-Space Field Theory (SPSFT v1.0.0) on (T*M_4, Omega_AB) as a standalone "
-            "macroscopic theory taking Newton's constant G (kappa = G/c^4, or radar solar parameter mu_sun) as its sole "
-            "empirical gravitational input (zero free parameters, independent of Papers IV-V). Proves symplectic "
-            "divergence cancellation of scalar wave-zone radiation (C_rad = 1/5 across binary pulsars), establishes "
-            "the Boonserm-Visser minimal throat and Hubble-time freeze-out closing the Broderick-Narayan EHT bound, "
-            "proves first-order Friedrichs symmetric hyperbolicity (Hughes-Kato-Marsden H^s Cauchy well-posedness), "
-            "excision-free 3+1D pure-vacuum two-throat coalescence convergence, and Cartan-Hadamard SL(3,R)/SO(3) "
-            "non-positive curvature supercritical dispersion (K <= 0), and confronts canonical A1_ADM 2PN phasing with "
-            "LVK O3+O4a, Solar System 2PN, and high-P,T PREM solids."
+            "Formulates Symplectic Phase-Space Field Theory (SPSFT v1.0.0) on $(T^*M_4, \\Omega_{AB})$ as a standalone "
+            "macroscopic theory taking Newton's constant $G$ ($\\kappa = G/c^4$, or radar solar parameter $\\mu_\\odot$) as its sole "
+            "empirical gravitational input (zero free parameters, independent of Papers IV--V). Explicitly credits linearized "
+            "General Relativity in harmonic gauge (Fierz--Pauli 1939; Peters--Mathews 1963; Burke 1971; Thorne 1969) at 1PN/2.5PN "
+            "and the Papapetrou (1954) / Yilmaz (1958) / Boonserm--Visser (2018) static exponential throat geometry, proving that "
+            "Williamson's unimodular divergence identity $\\bar{\\nabla}_\\mu\\tilde{\\Sigma}^{\\mu\\nu} = 0$ reproduces $\\mathcal{C}_{\\mathrm{rad}} = 1/5$ "
+            "while canceling scalar radiation, establishes Hubble-time freeze-out closing the Broderick--Narayan EHT bound, "
+            "proves first-order Friedrichs symmetric hyperbolicity (Hughes--Kato--Marsden $H^s$ well-posedness), excision-free "
+            "3+1D two-throat coalescence, and Cartan--Hadamard $\\mathrm{SL}(3,\\mathbb{R})/\\mathrm{SO}(3)$ non-positive curvature dispersion ($K \\le 0$), "
+            "and confronts SPSFT's falsifiable 2PN departures ($a_2 = 2$ vs. GR $7/4$, $|\\delta\\hat{\\varphi}_4| \\le 0.029$) with LVK O3+O4a/O4b, "
+            "3D BNS-MRI kilonova polarimetry, Solar System 2PN, and high-$P,T$ PREM solids."
         ),
         "chapters": [
             "spsft_binary_pulsar_quadrupole_derivation.md",
@@ -86,16 +73,23 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
         "tex_filename": "SPSFT_Journal_II_Cosmology_Wavefront_Holonomy_and_Bayesian_Null_Test.tex",
         "title": "Symplectic Phase-Space Field Theory II: Covariant 3+1D Hamilton-Jacobi Dust-to-QUMOND Unification, Non-Silk-Damping Linear Cosmology, Native Recombination, and Joint Bayesian Null Test",
         "abstract": (
-            "Formulates a single 3+1D shift-symmetric Hamilton-Jacobi + QUMOND action on (T*M_4, Omega_AB) that "
-            "stands autonomously on empirical boundary inputs (G, H_0, Omega_b) with zero dark-sector free parameters "
-            "(epoch-invariant Omega_b(z)/Omega_m^eff(z) = 1/(2*pi), Lambda_bare = 0, independent of Papers IV-V). "
-            "Proves shift-symmetric Noether dust conservation (c_ad^2 < 10^-30 at z = 1090, preventing static-MOND "
-            "Silk-damping collapse), proves ghost-free inhomogeneous stability (0.5 <= c_s^2/c^2 <= 1), verifies "
-            "nonlinear 3D particle-mesh clustering (S_8 = 0.811), and confronts Planck PR4, ACT DR6, SPT-3G D1, "
-            "and DESI DR2 natively without CAMB alongside a 24-walker joint Bayesian MCMC null test."
+            "Formulates a single 3+1D shift-symmetric Hamilton--Jacobi + QUMOND action on $(T^*M_4, \\Omega_{AB})$ that "
+            "stands autonomously on empirical boundary inputs $(G, H_0, \\Omega_b)$ with zero dark-sector free parameters "
+            "(epoch-invariant $\\Omega_b(z)/\\Omega_m^{\\mathrm{eff}}(z) = 1/(2\\pi)$, $\\Lambda_{\\mathrm{bare}} = 0$, independent of Papers IV--V). "
+            "Building explicitly on Scherrer (2004) purely kinetic $k$-essence dust and Skordis--Z\\l{}o\\'{s}nik (2021 AeST), proves "
+            "shift-symmetric Noether dust conservation ($c_{\\mathrm{ad}}^2 < 10^{-30}$ at $z = 1090$, preventing static-MOND "
+            "Silk-damping collapse), ghost-free inhomogeneous stability ($0.5 \\le c_s^2/c^2 \\le 1$), and coupled 2-fluid "
+            "3D particle-mesh clustering matching $\\Lambda$CDM within $1.3\\%$; integrates a 100\\% native CAMB-free "
+            "Crank--Nicolson Einstein--Boltzmann hierarchy ($\\ell \\le 2550$, $\\ell_{\\max} = 26$) coupled to untuned ($F_{\\mathrm{fudge}} = 1$) "
+            "1,034-state Gordon--Burgess EMLA + Chluba--Sunyaev radiative-transfer recombination and all-orders Hankel CMB lensing, confronting "
+            "Planck PR4 NPIPE lensing ($\\chi^2 = 8.74/9$), ACT DR6 lensing ($\\chi^2 = 14.00/10$), Planck PR4 LoLLiPoP ($44.21/29$), "
+            "Planck PR3 613-bin TTTEEE ($\\chi^2_{613} = 705.48$ [$1.151/\\mathrm{bin}$, $A_{\\mathrm{Pl}} = 1.0007$] vs. $726.25$ 3-level Peebles "
+            "ablation and $628.21$ in Gate 100), SPT-3G D1, and DESI DR2 alongside an un-penalized "
+            "24-walker joint Bayesian MCMC null test ($p = 0.914$, $\\ln B_{01} = +10.27$, $\\Delta\\mathrm{BIC} = -31.19$)."
         ),
         "chapters": [
             "spsft_covariant_3p1d_dust_to_qumond_stability_derivation.md",
+            "spsft_native_boltzmann_l2500_cmb_spectra_derivation.md",
             "cufd_coupled_bbn_yp_recombination_visibility_theta_derivation.md",
             "cufd_cmb_hyrec_multilevel_ew3d_pk_derivation.md",
             "cufd_cmb_2ndorder_mode_coupling_joint627_derivation.md",
@@ -114,17 +108,26 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
         "tex_filename": "SPSFT_Journal_III_Galactic_Dynamics_256Cubed_Hydro_GSMF_and_Satellites.tex",
         "title": "Symplectic Phase-Space Field Theory III: Sub-Galactic Bose-Einstein Permeability, Zero-Knob Gunn-Gott Virial Cluster Threshold, 175 SPARC Galaxies, 12 X-COP Clusters, and 256^3 Hydrodynamics",
         "abstract": (
-            "Evaluates switch-free 6-field Bose-Einstein QUMOND dynamics autonomously from empirical boundary scales "
-            "(G, a_0 = c*H_0/(pi*sqrt(3)), Omega_b, alpha_EM) with zero dark-matter particles and zero free "
-            "phenomenological knobs (independent of Papers IV-V), deriving the galaxy-cluster holonomy threshold "
-            "macroscopically from Gunn-Gott spherical virialization across L_IR = (c/H_0)*alpha_EM*Omega_b as "
-            "psi_crit^EdS = 9*pi^2*alpha_EM^2*Omega_b^3 = 5.668(11)e-7 (sigma_crit = 225.7 km/s). Confronts Gaia wide "
-            "binaries/triples, fast galactic bars, 175 SPARC rotation curves, Chandra/XMM transition groups, 12 X-COP "
-            "clusters (-0.021 dex, chi^2/pt = 1.216), 128^3 SN-regulated disk zoom-ins, EFE satellite planes, and "
-            "256^3 (64 Mpc)^3 GSMF, S_8 cosmic shear, and DESI Ly-alpha flux power."
+            "Evaluates switch-free 6-field Bose--Einstein QUMOND dynamics autonomously from empirical boundary scales "
+            "$(G, a_0 = cH_0/(\\pi\\sqrt{3}), \\Omega_b, \\alpha_{\\mathrm{EM}})$ with zero dark-matter particles and zero free "
+            "phenomenological knobs (independent of Papers IV--V). Explicitly crediting Milgrom (2010 QUMOND) and the "
+            "McGaugh--Lelli--Schombert (2016) RAR function $\\nu(y) = (1 - e^{-\\sqrt{y}})^{-1}$, derives $\\nu_{\\mathrm{BE}}$ as stimulated "
+            "Bose--Einstein occupancy and closes the MOND cluster deficit via Gunn--Gott spherical virialization across "
+            "$L_{\\mathrm{IR}} = (c/H_0)\\alpha_{\\mathrm{EM}}\\Omega_b$ ($\\Psi_{\\mathrm{crit}}^{\\mathrm{EdS}} = 9\\pi^2\\alpha_{\\mathrm{EM}}^2\\Omega_b^3 = 5.668(11)\\times 10^{-7}$, "
+            "$\\sigma_{\\mathrm{crit}} = 225.7\\text{ km/s}$). Confronts Gaia wide binaries/triples, fast bars, 175 SPARC galaxies, "
+            "Chandra/XMM groups, 12 X-COP clusters, a switch-free $3+1\\mathrm{D}$ continuum Eulerian field-PDE galaxy-to-cluster "
+            "crossover solver ($N_{\\mathrm{particles}} = 0$, proving $0.05\\text{ ppm}$ holonomy suppression and zero detached dark-matter "
+            "remnant in ram-stripped galaxies alongside unitary caustic-free $(116.8, 113.4)\\text{ kpc}$ per-halo [$230.2\\text{ kpc}$ bilateral] "
+            "X-ray-to-$\\kappa$ offsets [$4.49\\times$ static QUMOND] in supersonic cluster mergers), a $64^3 \\to 128^3 \\to 256^3$ "
+            "compressible MUSCL-HLLC + live N-body PM covariant $3+1\\mathrm{D}$ Bullet Cluster (`1E 0657-558`) simulation with $100\\%$ of ICM gas on the Eulerian grid "
+            "($f_{\\mathrm{ballistic}} = 0$, proving covariant holonomy reproduces Clowe+06/Bradac+06 offsets while static QUMOND "
+            "drags $\\kappa$ onto central gas), genuine KDK leapfrog $32^3$--$128^3$ disk zoom-ins, satellite planes, and direct "
+            "mesh-measured $256^3$ $(64\\text{ Mpc})^3$ GSMF, $S_8 = 0.797$ cosmic shear, and DESI Ly-$\\alpha$ ($\\chi^2/\\mathrm{dof} = 0.72$)."
         ),
         "chapters": [
             "cufd_trilogy_part2_galaxies_clusters_and_zero_gravity_cosmology.md",
+            "spsft_3p1d_field_pde_galaxy_to_cluster_crossover_derivation.md",
+            "spsft_bullet_cluster_256cubed_covariant_pm_hydro_derivation.md",
             "cufd_cosmic_web_128_weno5_reionization_derivation.md",
             "cufd_galactic_efe_globular_clusters_dwarf_spheroidals_3d_derivation.md",
             "cufd_galactic_3d_bar_pattern_gaia_wide_binaries_derivation.md",
@@ -142,12 +145,13 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
         "title": "Symplectic Phase-Space Field Theory IV: Effective 4D Continuum & Lattice QCD (FLAG 2024), Dispersive Cottingham Splitting, 3-Loop Electroweak Delta r, and Few-Body Nuclear Structure",
         "abstract": (
             "Tests effective 4D continuum and lattice Quantum Chromodynamics, electroweak precision loops, and "
-            "nuclear structure seeded from explicit topological Clifford-Hosotani UV boundary conditions (whose "
-            "higher-dimensional orbifold and worldline path-integral derivations are audited in Paper V) and a single "
-            "hadronic scale anchor M_N = 938.9187 MeV: 4-loop MS-bar QCD vs. FLAG 2024, self-contained 14^4 and "
-            "multi-beta 16^4 pure-gauge SU(3)_C continuum Wilson string tension plus un-clamped 8^4 staggered HMC, "
-            "dispersive O(alpha_EM) Cottingham nucleon splitting, Luscher g_mu - 2 windows, 3-loop SM Delta r, and "
-            "Steps 1-25 nuclear binding."
+            "nuclear structure seeded from explicit topological $\\mathrm{Spin}(10)$ Clifford--Hosotani UV boundary conditions "
+            "($\\sin^2\\theta_W(M_{\\mathrm{GUT}}) = 3/8 \\to \\sin^2\\hat{\\theta}_W(M_Z) = 0.2326 \\pm 0.0020_{\\mathrm{th}}$ under 2-loop "
+            "Pati--Salam $\\to$ SM RGEs, audited in Paper V) and a single hadronic scale anchor $M_N = 938.9187\\text{ MeV}$: "
+            "4-loop $\\overline{\\mathrm{MS}}$ QCD vs. FLAG 2024, self-contained $14^4$ and multi-$\\beta$ $16^4$ pure-gauge "
+            "$\\mathrm{SU}(3)_C$ continuum Wilson string tension plus un-clamped $8^4$ staggered HMC, dispersive "
+            "$\\mathcal{O}(\\alpha_{\\mathrm{EM}})$ Cottingham nucleon splitting, L\\\"{u}scher $g_\\mu - 2$ windows, 3-loop SM $\\Delta r$, "
+            "and Steps 1--25 nuclear binding."
         ),
         "chapters": [
             "cufd_trilogy_part3_subatomic_and_nuclear_scale_foundation.md",
@@ -174,17 +178,22 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
         "tex_filename": "SPSFT_Journal_V_Microscopic_Orbifold_Path_Integral_Program.tex",
         "title": "Symplectic Phase-Space Field Theory V: Microscopic (4+274)D Spin^c Orbifold Spectral Action, Gross-Perry-Sorkin Hopf Worldline Instantons, Yukawa Overlap Textures, and Seesaw Baryogenesis",
         "abstract": (
-            "Audits the UV topological boundary conditions of Paper IV via explicit, non-circular Zero-G quantum "
-            "path integrals and spectral geometry (Stages A1-A8, independent of standalone Papers I-III): proves "
-            "(4+274)D Spin^c Weyl reduction on CP^137/Z_3 with 1-loop Hosotani global minimum (48, 45, 45) yielding "
-            "3 x 16 chiral SM generations (zero mirrors, all 6 anomalies = 0) and Theorem A1-3 (sin^2 theta_W = 3/13); "
-            "evaluates the 164,400-branch S^275/Z_3 Sakharov saddle (G_bare != 0 falsified by 6.4e-53, 279D boson shift "
-            "< 3e-37) across all 45 generators of so(10) with UV-finite Wigner Bessel K_0 matching to predict "
-            "alpha_EM^-1(0) = 137.03755 (+11.3 ppm 1L) to 137.11636 (+586 ppm 2L); converges G on Gross-Perry-Sorkin "
-            "Hopf solitons at 2-loop QED (-22.39 ppm, inside CODATA 1-sigma); proves moment-map equivalence (< 10^-16) "
-            "to Gate 96, closes all 7 CKM observables < 1 sigma (RMS = 0.535 sigma) via 2-loop SM + Pati-Salam RGE, and "
-            "closes Spin(10) Gauge-Higgs v_EW/M_N (+0.24%) and M_H in [124.63, 126.04] GeV; and closes CP^47_fix "
-            "Majorana pullback seesaw eta_B = 6.202e-10 (+1.61%) and Zeldovich 2-loop H_0 and Omega_b(z=0)."
+            "Audits the UV topological boundary conditions of Paper IV via explicit, non-circular Zero-$G$ quantum "
+            "path integrals and spectral geometry (Stages A1--A8 and Priorities \\#1--\\#9, independent of standalone Papers I--III): proves "
+            "Quantum Fisher--Bures ray-space uniqueness of $\\mathbb{CP}^{137}$ (rank $274$ vs. separable $\\mathbb{CP}^{127}\\times\\mathbb{CP}^9$ rank $272$), "
+            "the arithmetic lock $2^{2D-1}+(D-1)^2+1 \\equiv 0 \\pmod 6 \\iff D_{\\mathrm{st}} \\equiv 4 \\pmod 6$ uniquely selecting $(4, 137)$ below $D = 10$, and "
+            "$(4+274)\\mathrm{D}$ $\\mathrm{Spin}^c$ Weyl reduction on $\\mathbb{CP}^{137}/\\mathbb{Z}_3$ with 1-loop Hosotani global minimum "
+            "$(48, 45, 45)$ yielding $3 \\times \\mathbf{16}$ chiral SM generations (zero mirrors, all 6 anomalies $= 0$) and "
+            "$\\mathrm{Spin}(10)$ UV $\\sin^2\\theta_W(M_{\\mathrm{GUT}}) = 3/8 \\to \\sin^2\\hat{\\theta}_W(M_Z) = 0.23262 \\pm 0.00195_{\\mathrm{th}}$ "
+            "under 2-loop Pati--Salam $\\to$ SM RGEs ($+0.61\\%$ vs. PDG); proves Berger-squashed $S^{275}_\\lambda/\\mathbb{Z}_3$ Killing-norm "
+            "interpolation between horizontal $\\mathbb{CP}^{137}$ ($1/139 \\to 136.55$, $-0.36\\%$) and Jensen-Einstein round $S^{275}/\\mathbb{Z}_3$ "
+            "($1/138 \\to 137.32$, $+0.21\\%$, CODATA at $\\lambda = 0.7957$) under $\\mu$-independent Kaplunovsky--Hall matching ($\\alpha_{\\mathrm{EM}}^{-1}(0) \\in [136.55, 137.32]$, "
+            "midpoint $136.93 \\pm 0.38_{\\mathrm{Hopf}}$ [$-0.075\\%$], recovering $99.93\\%$ of $\\log_{10}(G m_e^2/\\hbar c)$); "
+            "proves 3-loop QED convergence ($+0.11\\text{ ppm}$ 3L--2L shift, $0.00056\\text{ ppm}$ matched scheme drift) at "
+            "empirical $m_{e,\\mathrm{pole}}$ giving $G = (6.67412 \\pm 0.00277_{\\mathrm{wp}})\\times 10^{-11}$; evolves UV-universal "
+            "$y_u = y_d = 3/8$ Yukawa overlaps via 2-loop RGEs "
+            "(CKM RMS pull $1.29\\sigma_{\\mathrm{tot}}$); and evaluates $\\mathbb{CP}^{47}_{\\mathrm{fix}}$ seesaw leptogenesis "
+            "($\\eta_B \\in [2.27, 6.20]\\times 10^{-10}$) and full 3-pion Zeldovich $H_0 = 65.95 \\pm 2.00_{\\mathrm{ChPT}}\\text{ km/s/Mpc}$."
         ),
         "chapters": [
             "spsft_paper5_microscopic_orbifold_path_integral_program.md",
@@ -194,89 +203,89 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
 )
 
 
+def find_pdflatex_executable() -> Path:
+    """Locate pdflatex on PATH or standard user/system MiKTeX / TeX Live paths."""
+    which_hit = shutil.which("pdflatex")
+    if which_hit:
+        return Path(which_hit)
+    candidates = [
+        Path.home() / "AppData" / "Local" / "Programs" / "MiKTeX" / "miktex" / "bin" / "x64" / "pdflatex.exe",
+        Path("C:/Program Files/MiKTeX/miktex/bin/x64/pdflatex.exe"),
+    ]
+    for cand in candidates:
+        if cand.exists():
+            return cand
+    raise FileNotFoundError(
+        "pdflatex executable not found on PATH or standard MiKTeX paths. Install MiKTeX or TeX Live."
+    )
+
+
+def _extract_chapter_latex_body(md_path: Path, chapter_idx: int) -> tuple[str, int]:
+    """
+    Convert a Markdown chapter into pure-ASCII LaTeX body suitable for inclusion inside
+    a multi-section journal preprint (`output/journal_submissions/*.tex`), demoting
+    intra-chapter headings by one level under a top-level `\\section{...}`.
+    """
+    raw_md = md_path.read_text(encoding="utf-8")
+    chapter_title_raw = md_path.stem
+    for ln in raw_md.splitlines()[:15]:
+        if ln.startswith("# "):
+            chapter_title_raw = ln[2:].strip()
+            break
+    chapter_title_tex = _format_inline(chapter_title_raw)
+
+    full_tex = convert_markdown_to_latex(raw_md)
+    m_body = re.search(r"\\begin\{document\}\s*(?:\\maketitle\s*)?([\s\S]*?)\\end\{document\}", full_tex)
+    body = m_body.group(1).strip() if m_body else full_tex
+
+    # Shift intra-chapter headings down one level under the chapter's \section{...}:
+    body = re.sub(r"\\subsection\{", r"\\subsubsection{", body)
+    body = re.sub(r"\\section\*?\{", r"\\subsection{", body)
+
+    # Rewrite figure relative paths from `../output/` (for `latex/*.tex`) to `../../output/` (for `output/journal_submissions/*.tex`):
+    body = body.replace("../output/", "../../output/")
+    n_figs = len(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{", body))
+
+    section_block = (
+        f"\n% =============================================================================\n"
+        f"% Part {chapter_idx}: {md_path.name}\n"
+        f"% =============================================================================\n"
+        f"\\clearpage\n"
+        f"\\section{{{chapter_title_tex}}}\n\n"
+        f"{body}\n"
+    )
+    return section_block, n_figs
+
+
 def build_all_five_journal_submissions(out_dir: Path = JOURNAL_OUT_DIR) -> dict[str, Any]:
-    """Compiles all 5 standalone venue-agnostic SPSFT v1.0.0 open preprint PDFs + pure-ASCII LaTeX master wrappers."""
+    """
+    Writes complete, self-contained pure-ASCII LaTeX manuscripts for all 5 SPSFT v1.0.0
+    open preprints and compiles each into a genuine vector-typeset PDF via two passes of `pdflatex`.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
+    pdflatex_bin = find_pdflatex_executable()
     md_to_tex = dict(MANUSCRIPTS)
-    styles = getSampleStyleSheet()
 
-    title_style = ParagraphStyle(
-        "JTitle", parent=styles["Title"], fontName="Helvetica-Bold", fontSize=16.5, leading=21,
-        textColor=colors.HexColor("#0f2942"), spaceAfter=10,
-    )
-    sub_style = ParagraphStyle(
-        "JSub", parent=styles["Normal"], fontName="Helvetica", fontSize=9.8, leading=13.5,
-        textColor=colors.HexColor("#2c3e50"), spaceAfter=7,
-    )
-    chap_style = ParagraphStyle(
-        "JChap", parent=styles["Heading1"], fontName="Helvetica-Bold", fontSize=13, leading=17,
-        textColor=colors.HexColor("#0f2942"), spaceBefore=7, spaceAfter=6,
-    )
-    h2_style = ParagraphStyle(
-        "JH2", parent=styles["Heading2"], fontName="Helvetica-Bold", fontSize=10.5, leading=13.5,
-        textColor=colors.HexColor("#1b4f72"), spaceBefore=6, spaceAfter=4,
-    )
-    body_style = ParagraphStyle(
-        "JBody", parent=styles["BodyText"], fontName="Helvetica", fontSize=8.9, leading=12.2, spaceAfter=3.8,
-    )
-    code_style = ParagraphStyle(
-        "JCode", parent=styles["Code"], fontName="Courier", fontSize=7.1, leading=9.0, leftIndent=10, spaceAfter=4,
-    )
+    # Ensure `latex/*.tex` is also synchronized with `export_latex.py`:
+    latex_dir = REPO_ROOT / "latex"
+    latex_dir.mkdir(parents=True, exist_ok=True)
+    for md_name, tex_name in md_to_tex.items():
+        md_p = REPO_ROOT / md_name
+        if md_p.exists():
+            (latex_dir / tex_name).write_text(
+                convert_markdown_to_latex(md_p.read_text(encoding="utf-8")),
+                encoding="utf-8",
+                newline="\n",
+            )
 
-    img_pat = re.compile(r"!\[[^\]]*\]\(([^)]+\.png)\)")
     built_papers: list[dict[str, Any]] = []
 
     for spec in JOURNAL_SUBMISSION_SPECS:
         pdf_path = out_dir / spec["pdf_filename"]
         tex_path = out_dir / spec["tex_filename"]
+        title_tex = _format_inline(spec["title"])
 
-        # 1. Write pure-ASCII LaTeX preprint wrapper referencing `../../latex/<section>.tex`:
-        tex_lines = [
-            "% Pure-ASCII Standalone Open Preprint Master Wrapper (SPSFT v1.0.0 --- Zenodo Archival Release)",
-            "\\documentclass[11pt,letterpaper]{article}",
-            "\\usepackage[margin=0.9in]{geometry}",
-            "\\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref}",
-            f"\\title{{{spec['title']}}}",
-            "\\author{Jason Bales \\\\ \\small Independent Researcher}",
-            "\\date{November 2026 --- SPSFT v1.0.0 Open Preprint Series (" + spec["series_part"] + ")}",
-            "\\begin{document}",
-            "\\maketitle",
-            "\\begin{abstract}",
-            spec["abstract"],
-            "\\end{abstract}",
-            "\\tableofcontents",
-            "\\newpage",
-        ]
-        for md_c in spec["chapters"]:
-            tex_c = md_to_tex.get(md_c, md_c.replace(".md", ".tex"))
-            tex_lines.append(f"% Included Section Source: ../../latex/{tex_c}")
-        tex_lines.append("\\end{document}")
-        tex_content = ("\n".join(tex_lines) + "\n").replace("\u2014", "---").replace("\u2013", "--")
-        tex_path.write_bytes(tex_content.encode("ascii"))
-
-        # 2. Build standalone vector-typeset PDF with bookmarks & figures:
-        story: list[Any] = []
-        p_cov = Paragraph(_clean_inline_markdown_for_reportlab(spec["title"]), title_style)
-        p_cov._bookmark_key = "cover"
-        p_cov._bookmark_title = "00. Title, Abstract & Section Index"
-        story.append(Spacer(1, 0.45 * inch))
-        story.append(p_cov)
-        story.append(HRFlowable(width="100%", thickness=1.4, color=colors.HexColor("#0f2942"), spaceAfter=10))
-        story.append(
-            Paragraph(
-                f"<b>Author:</b> Jason Bales (Independent Researcher)<br/>"
-                f"<b>Release Status:</b> Open Preprint --- Zenodo Archival Series ({saxutils.escape(spec['series_part'])}, November 2026)<br/>"
-                f"<b>Framework Invariants:</b> G_bare = 0, Lambda_bare = 0, Omega_CDM_particle = 0, k = 0 Free Parameters (SPSFT v1.0.0)",
-                sub_style,
-            )
-        )
-        story.append(Paragraph(f"<b>Abstract:</b> {saxutils.escape(spec['abstract'])}", body_style))
-        story.append(Spacer(1, 0.15 * inch))
-        story.append(Paragraph("<b>Included Derivation &amp; Benchmark Sections:</b>", h2_style))
-        for i_c, md_c in enumerate(spec["chapters"], start=1):
-            story.append(Paragraph(f"<b>Section {i_c}:</b> <font name='Courier' size='8'>{saxutils.escape(md_c)}</font>", body_style))
-        story.append(PageBreak())
-
+        section_blocks: list[str] = []
         n_sec = 0
         n_figs = 0
         for i_c, md_c in enumerate(spec["chapters"], start=1):
@@ -284,141 +293,88 @@ def build_all_five_journal_submissions(out_dir: Path = JOURNAL_OUT_DIR) -> dict[
             if not md_p.exists():
                 continue
             n_sec += 1
-            raw_md = md_p.read_text(encoding="utf-8")
-            lines = raw_md.splitlines()
-            first_h = md_c
-            for ln in lines[:12]:
-                if ln.startswith("# "):
-                    first_h = ln[2:].strip()
-                    break
+            sec_tex, c_figs = _extract_chapter_latex_body(md_p, i_c)
+            section_blocks.append(sec_tex)
+            n_figs += c_figs
 
-            sec_p = Paragraph(f"Section {i_c} — {_clean_inline_markdown_for_reportlab(first_h)}", chap_style)
-            sec_p._bookmark_key = f"sec_{i_c:02d}"
-            sec_p._bookmark_title = f"Sec {i_c}. {first_h[:60]}"
-            story.append(sec_p)
-            story.append(HRFlowable(width="100%", thickness=0.5, color=colors.HexColor("#aeb6bf"), spaceAfter=5))
-
-            in_code = False
-            code_buf: list[str] = []
-            in_math = False
-            math_buf: list[str] = []
-            table_buf: list[list[str]] = []
-            fig_added = False
-
-            def _flush_tbl() -> None:
-                nonlocal table_buf
-                if not table_buf:
-                    return
-                clean_r = [r for r in table_buf if not all(set(c.strip()) <= set("-: ") for c in r)]
-                if clean_r:
-                    ncols = max(len(r) for r in clean_r)
-                    cw = (6.5 * inch) / float(max(ncols, 1))
-                    c_st = ParagraphStyle("JC", parent=body_style, fontSize=7.2, leading=9.0, spaceAfter=0)
-                    rl_r = []
-                    for r_i, row in enumerate(clean_r[:50]):
-                        pad = (row + [""] * ncols)[:ncols]
-                        rl_r.append([
-                            Paragraph(
-                                f"<b>{_clean_inline_markdown_for_reportlab(c[:260])}</b>" if r_i == 0 else _clean_inline_markdown_for_reportlab(c[:260]),
-                                c_st,
-                            )
-                            for c in pad
-                        ])
-                    tb = Table(rl_r, colWidths=[cw] * ncols, repeatRows=1)
-                    tb.setStyle(TableStyle([
-                        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#eaf2f8")),
-                        ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#bdc3c7")),
-                        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                        ("TOPPADDING", (0, 0), (-1, -1), 2.5),
-                        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
-                    ]))
-                    story.append(tb)
-                    story.append(Spacer(1, 4))
-                table_buf = []
-
-            for ln in lines:
-                s_ln = ln.strip()
-                if s_ln.startswith("```"):
-                    _flush_tbl()
-                    if in_code:
-                        if code_buf:
-                            story.append(Preformatted("\n".join(x[:94] for x in code_buf[:60]), code_style))
-                        code_buf = []
-                        in_code = False
-                    else:
-                        in_code = True
-                    continue
-                if in_code:
-                    code_buf.append(ln)
-                    continue
-                if s_ln == "$$":
-                    _flush_tbl()
-                    if in_math:
-                        if math_buf:
-                            story.append(Preformatted("  " + "\n  ".join(x[:92] for x in math_buf[:28]), code_style))
-                        math_buf = []
-                        in_math = False
-                    else:
-                        in_math = True
-                    continue
-                if in_math:
-                    math_buf.append(ln)
-                    continue
-                if s_ln.startswith("|") and s_ln.endswith("|") and s_ln.count("|") >= 3:
-                    table_buf.append([c.strip() for c in s_ln.strip("|").split("|")])
-                    continue
-                else:
-                    _flush_tbl()
-
-                m_im = img_pat.search(s_ln)
-                if m_im:
-                    img_f = (REPO_ROOT / m_im.group(1).strip()).resolve()
-                    if img_f.exists():
-                        with PILImage.open(img_f) as pim:
-                            iw, ih = pim.size
-                        sc = min((5.6 * inch) / max(iw, 1), (3.1 * inch) / max(ih, 1))
-                        story.append(Spacer(1, 4))
-                        story.append(Image(str(img_f), width=iw * sc, height=ih * sc))
-                        story.append(Spacer(1, 4))
-                        fig_added = True
-                        n_figs += 1
-                    continue
-                if not s_ln or s_ln in ("---", "***") or s_ln.startswith("# "):
-                    continue
-                if s_ln.startswith("## ") or s_ln.startswith("### "):
-                    story.append(Paragraph(_clean_inline_markdown_for_reportlab(re.sub(r"^#+\s*", "", s_ln)), h2_style))
-                elif s_ln.startswith(("- ", "* ")):
-                    story.append(Paragraph("&bull; " + _clean_inline_markdown_for_reportlab(s_ln[2:]), body_style))
-                else:
-                    story.append(Paragraph(_clean_inline_markdown_for_reportlab(s_ln[:1300]), body_style))
-
-            _flush_tbl()
-            if not fig_added:
-                all_imgs = img_pat.findall(raw_md)
-                if all_imgs:
-                    img_f = (REPO_ROOT / all_imgs[0].strip()).resolve()
-                    if img_f.exists():
-                        with PILImage.open(img_f) as pim:
-                            iw, ih = pim.size
-                        sc = min((5.5 * inch) / max(iw, 1), (2.75 * inch) / max(ih, 1))
-                        story.append(Spacer(1, 4))
-                        story.append(Image(str(img_f), width=iw * sc, height=ih * sc))
-                        n_figs += 1
-            story.append(PageBreak())
-
-        doc = _BookmarkedDocTemplate(
-            str(pdf_path), pagesize=letter,
-            leftMargin=0.85 * inch, rightMargin=0.85 * inch, topMargin=0.75 * inch, bottomMargin=0.75 * inch,
-            title=spec["title"][:120], author="Jason Bales (Independent Researcher)", subject=f"SPSFT v1.0.0 Open Preprint Series ({spec['series_part']})",
+        tex_doc = (
+            "% =============================================================================\n"
+            f"% SPSFT v1.0.0 Standalone Open Preprint Manuscript ({spec['series_part']})\n"
+            "% Compiled directly into PDF by pdflatex (two-pass vector LaTeX typesetting)\n"
+            "% =============================================================================\n"
+            "\\documentclass[11pt,letterpaper]{article}\n"
+            "\\usepackage[utf8]{inputenc}\n"
+            "\\usepackage[T1]{fontenc}\n"
+            "\\usepackage[margin=0.85in]{geometry}\n"
+            "\\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}\n"
+            "\\usepackage{graphicx}\n"
+            "\\usepackage{booktabs,longtable,array}\n"
+            "\\usepackage{xcolor}\n"
+            "\\usepackage{enumitem}\n"
+            "\\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black,bookmarksnumbered=true]{hyperref}\n\n"
+            "\\graphicspath{{../../output/}{../../}}\n"
+            "\\setlength{\\parindent}{0pt}\n"
+            "\\setlength{\\parskip}{0.5em}\n"
+            "\\allowdisplaybreaks\n\n"
+            f"\\title{{\\textbf{{{title_tex}}}}}\n"
+            "\\author{Jason Bales \\\\ \\small Independent Researcher \\\\ "
+            "\\small\\texttt{https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory}}\n"
+            f"\\date{{November 2026 --- SPSFT v1.0.0 Open Preprint Series ({spec['series_part']})}}\n\n"
+            "\\begin{document}\n"
+            "\\maketitle\n"
+            "\\begin{abstract}\n"
+            f"{spec['abstract']}\n"
+            "\\end{abstract}\n"
+            "\\tableofcontents\n"
+            + "".join(section_blocks)
+            + "\n\\end{document}\n"
         )
-        doc.build(story)
+        # Enforce strict 7-bit ASCII and pure LF (\n) line endings:
+        tex_ascii = "".join(ch for ch in tex_doc.replace("\r\n", "\n").replace("\r", "\n") if ord(ch) < 128)
+        tex_path.write_bytes(tex_ascii.encode("ascii"))
+
+        # Compile twice with pdflatex for TOC, longtable widths, and hyperref PDF bookmarks:
+        for pass_idx in (1, 2):
+            proc = subprocess.run(
+                [
+                    str(pdflatex_bin),
+                    "-interaction=nonstopmode",
+                    "-halt-on-error",
+                    tex_path.name,
+                ],
+                cwd=str(out_dir),
+                capture_output=True,
+                encoding="latin-1",
+                errors="replace",
+                timeout=300,
+                check=False,
+            )
+            if proc.returncode != 0:
+                tail = "\n".join((proc.stdout or "").splitlines()[-40:])
+                raise RuntimeError(
+                    f"pdflatex failed on {tex_path.name} (pass {pass_idx}, exit {proc.returncode}):\n{tail}"
+                )
+
+        # Clean auxiliary TeX build files while preserving .tex and .pdf:
+        stem = tex_path.stem
+        for ext in (".aux", ".log", ".out", ".toc"):
+            aux_p = out_dir / f"{stem}{ext}"
+            if aux_p.exists():
+                aux_p.unlink()
+
         rdr = PdfReader(str(pdf_path))
+        producer = str((rdr.metadata or {}).get("/Producer", ""))
+        if "pdfTeX" not in producer and "TeX" not in producer:
+            raise RuntimeError(f"Expected TeX-produced PDF for {pdf_path.name}, got Producer={producer!r}")
+
         p_bytes = pdf_path.read_bytes()
         built_papers.append({
             "id": spec["id"],
             "series_part": spec["series_part"],
             "pdf_filename": spec["pdf_filename"],
             "tex_filename": spec["tex_filename"],
+            "tex_bytes": len(tex_ascii),
+            "pdf_producer": producer,
             "n_sections": n_sec,
             "n_figures_embedded": n_figs,
             "n_pages": len(rdr.pages),
@@ -429,6 +385,7 @@ def build_all_five_journal_submissions(out_dir: Path = JOURNAL_OUT_DIR) -> dict[
 
     return {
         "out_dir": str(out_dir),
+        "pdflatex_executable": str(pdflatex_bin),
         "n_journal_papers_built": len(built_papers),
         "papers": built_papers,
     }
@@ -438,6 +395,7 @@ if __name__ == "__main__":
     res = build_all_five_journal_submissions()
     for p in res["papers"]:
         print(
-            f"Built {p['pdf_filename']} ({p['series_part']}): "
-            f"{p['n_pages']} pp, {p['n_sections']} sections, {p['n_figures_embedded']} figs, {p['file_size_bytes']:,d} B"
+            f"Built {p['pdf_filename']} ({p['series_part']}) via {p['pdf_producer']}: "
+            f"{p['n_pages']} pp, {p['n_sections']} sections, {p['n_figures_embedded']} figs, "
+            f"tex={p['tex_bytes']:,d} B, pdf={p['file_size_bytes']:,d} B"
         )

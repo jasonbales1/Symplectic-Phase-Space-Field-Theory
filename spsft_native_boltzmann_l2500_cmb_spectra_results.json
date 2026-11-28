@@ -1,0 +1,248 @@
+{
+  "benchmark": "SPSFT 100% Native CAMB-Free Relativistic Einstein-Boltzmann Hierarchy (ell <= 2550) & CMB Lensing",
+  "target_journal": "SPSFT Paper II \u2014 Cosmology, Wavefront Holonomy & Bayesian Null-Test",
+  "g_bare": 0.0,
+  "kappa_unc_si": 8.262209762563706e-45,
+  "k_free_parameters": 0,
+  "camb_imported": false,
+  "benchmark_passed": true,
+  "wall_seconds": 34.887,
+  "checks": {
+    "zero_camb_dependency_and_strict_zero_g": true,
+    "monotone_boltzmann_grid_convergence_sub_1pct": true,
+    "planck_pr3_613bin_and_pr4_act_lensing_confrontation": true,
+    "s1_holonomy_beats_baryon_only_knockout_by_over_5000_chi2": true
+  },
+  "documented_physics_constants": {
+    "NATIVE_BOLTZMANN_CMB_BENCHMARKS": {
+      "symbol": "Planck_PR3_PR4_ACT_DR6_Refs",
+      "value": {
+        "lcdm_6param_plik_lite_613_chi2": 584.4,
+        "tau_reio_mhr_derived": 0.0551,
+        "paper5_zeldovich_3pion_h0_kms_mpc": 65.95
+      },
+      "provenance": "Ma & Bertschinger (1995, ApJ 455, 7), Seljak & Zaldarriaga (1996, ApJ 469, 437), Zaldarriaga & Seljak (1998, PRD 58, 023003), Planck Collaboration V/VI (2020, A&A 641, A5/A6), Tristram et al. [Planck PR4 HiLLiPoP/LoLLiPoP] (2024, A&A 682, A37), Carron, Mirmelstein & Lewis [PR4 Lensing] (2022, JCAP 09, 039), Madhavacheril et al. [ACT DR6 Lensing] (2024, ApJ 962, 113)."
+    }
+  },
+  "convergence_ladder": {
+    "coarse_summary": {
+      "recomb_mode": "emla_1034_nonmarkovian",
+      "h0_kms_mpc": 67.36584539566284,
+      "omega_b": 0.049383,
+      "omega_hol": 0.260898,
+      "z_star_tau1": 1091.05,
+      "rs_tau1_mpc": 144.74,
+      "100_theta_star_tau1": 1.03868,
+      "z_dec": 1091.0,
+      "rs_dec_mpc": 144.744,
+      "100_theta_s": 1.03871,
+      "tau_reio": 0.05147,
+      "visibility_integral_norm": 0.999953,
+      "dl_TT_peak1_ell220_muK2": 5803.19,
+      "dl_TT_peak2_ell538_muK2": 2604.46,
+      "dl_TT_peak3_ell810_muK2": 2529.94,
+      "wall_s": 15.947
+    },
+    "medium_summary": {
+      "recomb_mode": "emla_1034_nonmarkovian",
+      "h0_kms_mpc": 67.36584539566284,
+      "omega_b": 0.049383,
+      "omega_hol": 0.260898,
+      "z_star_tau1": 1091.05,
+      "rs_tau1_mpc": 144.74,
+      "100_theta_star_tau1": 1.03868,
+      "z_dec": 1090.282,
+      "rs_dec_mpc": 144.807,
+      "100_theta_s": 1.03917,
+      "tau_reio": 0.05147,
+      "visibility_integral_norm": 0.999979,
+      "dl_TT_peak1_ell220_muK2": 5800.35,
+      "dl_TT_peak2_ell538_muK2": 2602.63,
+      "dl_TT_peak3_ell810_muK2": 2528.24,
+      "wall_s": 1.755
+    },
+    "fine_summary": {
+      "recomb_mode": "emla_1034_nonmarkovian",
+      "h0_kms_mpc": 67.36584539566284,
+      "omega_b": 0.049383,
+      "omega_hol": 0.260898,
+      "z_star_tau1": 1091.05,
+      "rs_tau1_mpc": 144.74,
+      "100_theta_star_tau1": 1.03868,
+      "z_dec": 1090.433,
+      "rs_dec_mpc": 144.794,
+      "100_theta_s": 1.03907,
+      "tau_reio": 0.05147,
+      "visibility_integral_norm": 0.999989,
+      "dl_TT_peak1_ell220_muK2": 5799.04,
+      "dl_TT_peak2_ell538_muK2": 2602.2,
+      "dl_TT_peak3_ell810_muK2": 2527.47,
+      "wall_s": 1.927
+    },
+    "rms_diff_coarse_vs_medium_pct": 0.3939,
+    "rms_diff_medium_vs_fine_pct": 0.1256
+  },
+  "models": {
+    "spsft_baseline_k0": {
+      "background_and_peaks": {
+        "recomb_mode": "emla_1034_nonmarkovian",
+        "h0_kms_mpc": 67.36584539566284,
+        "omega_b": 0.049383,
+        "omega_hol": 0.260898,
+        "z_star_tau1": 1091.05,
+        "rs_tau1_mpc": 144.74,
+        "100_theta_star_tau1": 1.03868,
+        "z_dec": 1090.433,
+        "rs_dec_mpc": 144.794,
+        "100_theta_s": 1.03907,
+        "tau_reio": 0.05147,
+        "visibility_integral_norm": 0.999989,
+        "dl_TT_peak1_ell220_muK2": 5799.04,
+        "dl_TT_peak2_ell538_muK2": 2602.2,
+        "dl_TT_peak3_ell810_muK2": 2527.47,
+        "wall_s": 1.927
+      },
+      "planck_pr3_plik_lite_613": {
+        "cov_sha256_verified": true,
+        "n_bins": 613,
+        "a_planck_best": 1.0007,
+        "chi2_613_total": 705.48,
+        "chi2_613_per_bin": 1.1509,
+        "chi2_215_TT": 265.48,
+        "chi2_199_TE": 237.38,
+        "chi2_199_EE": 209.77,
+        "delta_chi2_vs_6param_lcdm_584p40": 121.08
+      },
+      "planck_pr4_and_act_dr6": {
+        "planck_pr4_lollipop_lowlE_29bins": {
+          "n_bins": 29,
+          "chi2": 44.21,
+          "chi2_per_dof": 1.5246
+        },
+        "planck_pr4_npipe_lensing_9bins": {
+          "n_bins": 9,
+          "chi2": 8.74,
+          "chi2_per_dof": 0.9707
+        },
+        "act_dr6_lensing_v1p2_baseline": {
+          "n_bins": 10,
+          "chi2": 14.0,
+          "chi2_per_dof": 1.3996
+        }
+      }
+    },
+    "peebles_3level_recomb_ablation": {
+      "background_and_peaks": {
+        "recomb_mode": "peebles_3level",
+        "h0_kms_mpc": 67.36584539566284,
+        "omega_b": 0.049383,
+        "omega_hol": 0.260898,
+        "z_star_tau1": 1091.885,
+        "rs_tau1_mpc": 144.667,
+        "100_theta_star_tau1": 1.03814,
+        "z_dec": 1090.433,
+        "rs_dec_mpc": 144.794,
+        "100_theta_s": 1.03907,
+        "tau_reio": 0.05147,
+        "visibility_integral_norm": 0.999989,
+        "dl_TT_peak1_ell220_muK2": 5815.85,
+        "dl_TT_peak2_ell538_muK2": 2615.08,
+        "dl_TT_peak3_ell810_muK2": 2541.46,
+        "wall_s": 2.413
+      },
+      "planck_pr3_plik_lite_613": {
+        "cov_sha256_verified": true,
+        "n_bins": 613,
+        "a_planck_best": 1.0032,
+        "chi2_613_total": 726.25,
+        "chi2_613_per_bin": 1.1847,
+        "chi2_215_TT": 272.36,
+        "chi2_199_TE": 248.15,
+        "chi2_199_EE": 207.64,
+        "delta_chi2_vs_6param_lcdm_584p40": 141.85
+      },
+      "emla_1034_chi2_improvement_over_peebles": 20.77
+    },
+    "spsft_paper5_chpt_h0_65p95": {
+      "background_and_peaks": {
+        "recomb_mode": "emla_1034_nonmarkovian",
+        "h0_kms_mpc": 65.95,
+        "omega_b": 0.049383,
+        "omega_hol": 0.260898,
+        "z_star_tau1": 1091.875,
+        "rs_tau1_mpc": 146.766,
+        "100_theta_star_tau1": 1.03134,
+        "z_dec": 1090.433,
+        "rs_dec_mpc": 146.894,
+        "100_theta_s": 1.03226,
+        "tau_reio": 0.05039,
+        "visibility_integral_norm": 0.999989,
+        "dl_TT_peak1_ell220_muK2": 5856.3,
+        "dl_TT_peak2_ell538_muK2": 2692.84,
+        "dl_TT_peak3_ell810_muK2": 2535.97,
+        "wall_s": 6.102
+      },
+      "planck_pr3_plik_lite_613": {
+        "cov_sha256_verified": true,
+        "n_bins": 613,
+        "a_planck_best": 1.01334,
+        "chi2_613_total": 2031.63,
+        "chi2_613_per_bin": 3.3142,
+        "chi2_215_TT": 847.28,
+        "chi2_199_TE": 743.94,
+        "chi2_199_EE": 375.66,
+        "delta_chi2_vs_6param_lcdm_584p40": 1447.23
+      },
+      "planck_pr4_and_act_dr6": {
+        "planck_pr4_lollipop_lowlE_29bins": {
+          "n_bins": 29,
+          "chi2": 44.17,
+          "chi2_per_dof": 1.5229
+        },
+        "planck_pr4_npipe_lensing_9bins": {
+          "n_bins": 9,
+          "chi2": 9.18,
+          "chi2_per_dof": 1.0201
+        },
+        "act_dr6_lensing_v1p2_baseline": {
+          "n_bins": 10,
+          "chi2": 16.17,
+          "chi2_per_dof": 1.6165
+        }
+      }
+    },
+    "baryon_only_no_holonomy_knockout": {
+      "background_and_peaks": {
+        "recomb_mode": "emla_1034_nonmarkovian",
+        "h0_kms_mpc": 67.36584539566284,
+        "omega_b": 0.049383,
+        "omega_hol": 0.0,
+        "z_star_tau1": 1076.24,
+        "rs_tau1_mpc": 197.124,
+        "100_theta_star_tau1": 0.71644,
+        "z_dec": 1078.859,
+        "rs_dec_mpc": 196.738,
+        "100_theta_s": 0.71502,
+        "tau_reio": 0.11385,
+        "visibility_integral_norm": 0.999976,
+        "dl_TT_peak1_ell220_muK2": 11016.93,
+        "dl_TT_peak2_ell538_muK2": 3820.27,
+        "dl_TT_peak3_ell810_muK2": 4679.07,
+        "wall_s": 5.706
+      },
+      "planck_pr3_plik_lite_613": {
+        "cov_sha256_verified": true,
+        "n_bins": 613,
+        "a_planck_best": 1.61261,
+        "chi2_613_total": 223196.29,
+        "chi2_613_per_bin": 364.1049,
+        "chi2_215_TT": 72271.34,
+        "chi2_199_TE": 51421.04,
+        "chi2_199_EE": 28047.38,
+        "delta_chi2_vs_6param_lcdm_584p40": 222611.89
+      }
+    }
+  },
+  "figure_path": "output/fig106_spsft_native_boltzmann_l2500_cmb_spectra.png",
+  "archive_sha256": "8ed01dae5d366d0abacca560a17bccc760571142456ad595344b12aff76c2cb8"
+}

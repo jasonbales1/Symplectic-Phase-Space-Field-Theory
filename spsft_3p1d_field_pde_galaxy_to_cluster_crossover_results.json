@@ -1,0 +1,154 @@
+{
+  "benchmark": "SPSFT Switch-Free 3+1D Continuum Eulerian Field-PDE Galaxy-to-Cluster Crossover (Zero Particles)",
+  "target_journal": "SPSFT Papers II & III Bridge \u2014 Covariant Wave-Condensate Holonomy vs. Galactic QUMOND",
+  "g_bare": 0.0,
+  "kappa_unc_si": 8.262209762563706e-45,
+  "n_particles_total": 0,
+  "sector_mode_switches": 0,
+  "k_free_parameters": 0,
+  "benchmark_passed": true,
+  "wall_seconds": 193.493,
+  "checks": {
+    "zero_particles_zero_bare_g_and_single_switchfree_pde": true,
+    "galaxy_sector_qumond_boost_and_zero_detached_remnant": true,
+    "cluster_sector_unitary_noether_and_gt_100kpc_xray_kappa_offset": true,
+    "nested_3d_field_grid_convergence_48_64_80": true
+  },
+  "universal_field_constants": {
+    "L_IR_kpc": 1603.693,
+    "L_UV_kpc": 255.236,
+    "psi_crit_EdS": 5.696366e-07,
+    "sigma_crit_EdS_kms": 226.27,
+    "chi_hol_max_2pi_minus_1": 5.283185
+  },
+  "sector1_galaxy_ram_pressure_stripping_64cubed": {
+    "n_particles": 0,
+    "n_grid": 64,
+    "n_steps": 202,
+    "m_baryon_total_e10_Msun": 3.6,
+    "max_phi_coh_over_psi_crit_eds": 0.010014,
+    "holonomy_to_baryon_mass_ratio": 5.1395e-08,
+    "holonomy_mass_fraction_ppm": 0.0514,
+    "v_circ_25kpc_qumond_kms": 156.72,
+    "v_circ_25kpc_newtonian_kms": 76.79,
+    "qumond_rar_acceleration_boost_25kpc": 4.166,
+    "stellar_centroid_x_kpc": -15.31,
+    "stripped_gas_centroid_x_kpc": 11.57,
+    "ram_pressure_gas_star_separation_kpc": 26.88,
+    "covariant_vs_baryon_tied_qumond_kappa_rel_diff": 1.9374e-08,
+    "noether_star_norm_rel_drift": 1.041e-13
+  },
+  "sector2_cluster_collision_grid_ladder": {
+    "resolutions": [
+      {
+        "label": "coarse_48",
+        "n_particles": 0,
+        "n_grid": 48,
+        "dx_kpc": 53.33,
+        "n_steps": 347,
+        "max_phi_coh_over_psi_crit_eds": 30.803,
+        "holonomy_to_baryon_mass_ratio": 5.2781,
+        "noether_hol_norm_rel_drift": 3.328e-13,
+        "noether_star_norm_rel_drift": 3.324e-13,
+        "x_kappa_main_kpc": -94.75,
+        "x_kappa_sub_kpc": 176.6,
+        "kappa_peak_separation_kpc": 271.35,
+        "x_xray_main_kpc": 14.87,
+        "x_xray_sub_kpc": 80.37,
+        "xray_to_kappa_offset_main_kpc": 109.62,
+        "xray_to_kappa_offset_sub_kpc": 96.23,
+        "static_qumond_ablation_offset_sub_kpc": 18.88,
+        "covariant_over_static_offset_gain": 5.097,
+        "wall_s": 11.029
+      },
+      {
+        "label": "medium_64",
+        "n_particles": 0,
+        "n_grid": 64,
+        "dx_kpc": 40.0,
+        "n_steps": 484,
+        "max_phi_coh_over_psi_crit_eds": 30.91,
+        "holonomy_to_baryon_mass_ratio": 5.2781,
+        "noether_hol_norm_rel_drift": 2.461e-13,
+        "noether_star_norm_rel_drift": 2.469e-13,
+        "x_kappa_main_kpc": -128.88,
+        "x_kappa_sub_kpc": 139.78,
+        "kappa_peak_separation_kpc": 268.66,
+        "x_xray_main_kpc": -15.25,
+        "x_xray_sub_kpc": 26.51,
+        "xray_to_kappa_offset_main_kpc": 113.64,
+        "xray_to_kappa_offset_sub_kpc": 113.27,
+        "static_qumond_ablation_offset_sub_kpc": 22.42,
+        "covariant_over_static_offset_gain": 5.053,
+        "wall_s": 46.824
+      },
+      {
+        "label": "fine_80",
+        "n_particles": 0,
+        "n_grid": 80,
+        "dx_kpc": 32.0,
+        "n_steps": 626,
+        "max_phi_coh_over_psi_crit_eds": 30.93,
+        "holonomy_to_baryon_mass_ratio": 5.2781,
+        "noether_hol_norm_rel_drift": 1.576e-13,
+        "noether_star_norm_rel_drift": 1.565e-13,
+        "x_kappa_main_kpc": -104.75,
+        "x_kappa_sub_kpc": 154.41,
+        "kappa_peak_separation_kpc": 259.16,
+        "x_xray_main_kpc": 12.07,
+        "x_xray_sub_kpc": 41.0,
+        "xray_to_kappa_offset_main_kpc": 116.82,
+        "xray_to_kappa_offset_sub_kpc": 113.41,
+        "static_qumond_ablation_offset_sub_kpc": 25.25,
+        "covariant_over_static_offset_gain": 4.492,
+        "wall_s": 113.218
+      }
+    ],
+    "kappa_sep_rel_diff_64_vs_80_pct": 3.666
+  },
+  "sector3_virial_phase_diagram": {
+    "sigma_crit_eds_kms": 226.27,
+    "psi_crit_eds": 5.696366e-07,
+    "asymptotic_S1_holonomy_ratio_2pi_minus_1": 5.28319,
+    "representative_astrophysical_systems": [
+      {
+        "system": "LITTLE THINGS Dwarf (DDO 154)",
+        "sigma_vir_kms": 32.0,
+        "phi_coh_over_psi_crit_eds": 0.02,
+        "holonomy_condensate_Mhol_over_Mb": 1e-06
+      },
+      {
+        "system": "Ultra-Diffuse NGC 1052-DF2",
+        "sigma_vir_kms": 18.0,
+        "phi_coh_over_psi_crit_eds": 0.0063,
+        "holonomy_condensate_Mhol_over_Mb": 0.0
+      },
+      {
+        "system": "SPARC L* Spiral (Milky Way)",
+        "sigma_vir_kms": 135.0,
+        "phi_coh_over_psi_crit_eds": 0.356,
+        "holonomy_condensate_Mhol_over_Mb": 0.084164
+      },
+      {
+        "system": "Transition Group (NGC 533)",
+        "sigma_vir_kms": 235.0,
+        "phi_coh_over_psi_crit_eds": 1.0787,
+        "holonomy_condensate_Mhol_over_Mb": 3.918899
+      },
+      {
+        "system": "X-COP Rich Cluster (A1795)",
+        "sigma_vir_kms": 780.0,
+        "phi_coh_over_psi_crit_eds": 11.8837,
+        "holonomy_condensate_Mhol_over_Mb": 5.283185
+      },
+      {
+        "system": "Bullet Cluster Main (1E 0657)",
+        "sigma_vir_kms": 1080.0,
+        "phi_coh_over_psi_crit_eds": 22.7829,
+        "holonomy_condensate_Mhol_over_Mb": 5.283185
+      }
+    ]
+  },
+  "figure_path": "output/fig108_spsft_3p1d_field_pde_galaxy_to_cluster_crossover.png",
+  "archive_sha256": "8f902d89b250ac00dbc827adfffc21675460b68ae498b26d6e1acc4fb5d41104"
+}

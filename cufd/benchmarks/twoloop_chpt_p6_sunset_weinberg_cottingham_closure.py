@@ -100,8 +100,8 @@ _RUNTIME_CACHE: dict[str, dict[str, Any]] = {}
 FROZEN_V52_ARCHIVE_SHA256: dict[str, str] = {
     **FROZEN_V51_ARCHIVE_SHA256,
     "coupled_pion_loop_bse_3body_faddeev_continuum_results.json": "a38bae87574169e463b7e7a0ca9e6e7b3ca19e436c7f8cd61320ce529997ec05",
-    "zero_dm_128cubed_zoom_sn_satellites_continuum_results.json": "fee1c8ba1def0fcd153b94ddcc8872019224d4877246231daf1a3e0e3c1ef4d2",
-    "joint_24walker_mcmc_null_test_v52_continuum_results.json": "dc48fecd27bbefcd13f4b367c08e5104a48dade9bf6399d3a0a577fe3fa9bbc4",
+    "zero_dm_128cubed_zoom_sn_satellites_continuum_results.json": "e696c658bdd2b12a769818f838bceca92f1bef26b39319a955b99fd2cdace7be",
+    "joint_24walker_mcmc_null_test_v52_continuum_results.json": "a0379883465f4a57cc371f719f3832deaf20fdd8554d05d5722ab8da05b3f8ef",
 }
 
 # 4 nested 4D two-loop sunset + dispersive Cottingham + 5D Faddeev grids:

@@ -62,9 +62,7 @@ Following \texttt{SPSFT v1.0.0}, two high-precision macroscopic audits remained 
 
 By Parseval's identity for spherical Bessel functions, $\sum_{\ell=1}^\infty (2\ell + 1) j_\ell(x)^2 = 1 - j_0(x)^2$. For the homogeneous cosmic baryon background with inter-baryon comoving spacing $d_{b,\text{com}} = n_{b,0}^{-1/3}$, the causal wavefront phase at $a_{\text{ini}} = 10^{-6}$ satisfies $x_{\text{bg}}(a_{\text{ini}}) = 2\pi\eta(a_{\text{ini}}) / d_{b,\text{com}} > 10^{21}$, bounding any homogeneous background running of $W_{S^1} = 2\pi$ to
 \[
-
 \left|2\pi - W_{S^1}^{\text{bg}}(a)\right| \le \frac{2\pi - 1}{x_{\text{bg}}(a_{\text{ini}})^2} < 10^{-40}.
-
 \]
 Consequently, CUFD forbids any ad-hoc early-time background modification to $r_s(z_\ast)$.
 
@@ -72,14 +70,10 @@ Consequently, CUFD forbids any ad-hoc early-time background modification to $r_s
 
 Across 3 nested uniform $\ln a$ grids (\texttt{800 -> 1600 -> 3200}), we integrate the coupled $(x_{\text{HII}}, x_{\text{HeII}}, x_{\text{HeIII}}, T_m)$ recombination equations (Peebles 1968; Hummer 1994; Seager, Sasselov \& Scott 1999) with zero fudge factors:
 \[
-
 \frac{dx_p}{d\ln a} = -\frac{C_{\text{H}}}{H(a)}\Big[\alpha_B(T_m)\,n_{\text{H}}\,x_p\,x_e - \beta_B(T_\gamma)\,(1 - x_p)\,e^{-3\text{Ry}/(4 k_B T_\gamma)}\Big],
-
 \]
 \[
-
 C_{\text{H}} = \frac{1 + K_{\text{Ly}\alpha}\Lambda_{2s1s} n_{\text{H}}(1 - x_p)}{1 + K_{\text{Ly}\alpha}(\Lambda_{2s1s} + \beta_B) n_{\text{H}}(1 - x_p)}, \qquad K_{\text{Ly}\alpha} = \frac{\lambda_{\text{Ly}\alpha}^3}{8\pi H(a)},
-
 \]
 coupled to $\text{He\,II} \to \text{He\,I}$ Sobolev + $2^1s \to 1^1s$ two-photon decay ($\Lambda_{\text{HeI}} = 51.3\text{ s}^{-1}$) and Compton temperature evolution. From the Thomson optical depth $\tau(\ln a) = \int_{\ln a}^0 \frac{n_{\text{H}}(a') x_e(a') \sigma_T c}{H(a')}\,d\ln a'$, we extract the normalized visibility function $g_{\ln a}(a) = |d\tau/d\ln a|\,e^{-\tau}$, the $\tau = 1$ decoupling surface $z_\ast$, and the visibility-weighted acoustic scale $100\theta_\ast$.
 
@@ -87,15 +81,11 @@ coupled to $\text{He\,II} \to \text{He\,I}$ Sobolev + $2^1s \to 1^1s$ two-photon
 
 Coupling $(\delta_\gamma, \theta_\gamma, \sigma_\gamma, F_{\gamma 3}, \delta_b, \theta_b, \delta_{\text{hol}}, \theta_{\text{hol}}, \Phi)$ to the 13 free-streaming relativistic neutrino multipoles $F_{\nu 0}, F_{\nu 1}, \dots, F_{\nu 12}$ (Ma \& Bertschinger 1995, \textit{ApJ} \textbf{455}, 7):
 \[
-
 \frac{dF_{\nu,\ell}}{d\ln a} = \frac{k}{(2\ell + 1)\mathcal{H}}\Big[\ell\,F_{\nu,\ell-1} - (\ell + 1)\,F_{\nu,\ell+1}\Big] \quad (2 \le \ell < \ell_{\nu,\max}),
-
 \]
 with non-reflecting spherical-Bessel boundary closure at $\ell_{\nu,\max} = 12$, and integrating via Hairer-Wanner 5-stage 4th-order L-stable \texttt{SDIRK4} (\texttt{p >= 3.7} Richardson order; Bianchi-Hamiltonian constraint $< 10^{-4}$), we directly resolve the supersonic ($c_{\text{fs}} = c > c_s \approx c/\sqrt{3}$) free-streaming neutrino acoustic phase shift (Bashinsky \& Seljak 2004, \textit{PRD} \textbf{69}, 083002, Eq. 39; Follin et al. 2015, \textit{PRL} \textbf{115}, 091301):
 \[
-
 \Delta\phi_\nu^{\text{BS04}} = 0.1912\,\pi\,f_\nu \approx +0.2454\text{ rad}, \qquad f_\nu = \frac{\Omega_\nu}{\Omega_\gamma + \Omega_\nu} \approx 0.4086,
-
 \]
 which at finite $z_\ast$ matter-radiation ratio yields $\Delta\phi_\nu^{\text{num}} = +0.1519\text{ rad}$ (\texttt{p\_SDIRK4 = 3.9855}, fine-grid Bianchi residual \texttt{1.24e-8}) and shifts high-$m$ acoustic peaks toward lower multipoles ($\Delta\ell_\nu = -14.93 < -3$, with $\Delta\ell_{\ell_\nu\le 12 - \ell_\nu\le 2} = -3.49$) relative to an isotropic fluid-neutrino plasma ($F_{\nu,\ell\ge 2} = 0$).
 
@@ -114,7 +104,10 @@ Coupling the 8-thread Numba 5th-order \texttt{WENO5-JS + HLLC + SSP-RK3} 3D Eule
 \begin{enumerate}
   \item \textbf{Unimodal Merged X-Ray Centroid in \texttt{MACS J0025.4-1222} ($z = 0.586$):} Replacing \texttt{Gate 38}'s artificial $x = 0$ half-plane bisection with the true central emission-measure centroid $\vec{x}_{\text{X-ray}} = \int \vec{x}\,\text{EM}(\vec{x})^2 W_c(\vec{x})\,d^2x / \int \text{EM}(\vec{x})^2 W_c(\vec{x})\,d^2x$ directly matches Brada\v{c} et al. (2008)'s observational definition and restores the SE/NW lensing-to-X-ray offset right onto \texttt{260 +- 60 kpc} with zero changed parameters.
   \item \textbf{Inclined 3D Twin-Tail Geometry in \texttt{El Gordo} ($z = 0.870$, $\theta_{\text{inc}} = 30^\circ$):} Rotating the infall trajectory by Molnar \& Broadhurst (2015)'s $\theta_{\text{inc}} = 30^\circ$ into full 3D $(x_{\text{sky}}, y_{\text{sky}}, z_{\text{LOS}})$ and evolving past pericenter until $d_{\text{proj}} = \sqrt{\Delta x^2 + \Delta y^2} = 700\text{ kpc}$ ($d_{\text{3D}} = 808.3\text{ kpc}$) resolves both the deeper post-pericenter 6-field deceleration climb and the $\cos 30^\circ$ sky-plane projection $v_\perp = v_{\text{3D}}\cos\theta_{\text{inc}}$, reported transparently alongside $v_{\text{3D}}$ and $\Delta v_{\text{LOS}}$.
-  \item \textbf{Live 3D Rankine-Hugoniot Bow/Stagnation Shock $\mathcal{M}_{\text{3D}}^2$ in \texttt{Abell 520} ($z = 0.199$):} Measuring the post-shock central stagnation pressure $P_{\text{stag}}$ ($r \le 0.75 R_{\text{ap}}$) relative to the upstream pre-shock inter-filament inflow $P_{\text{up}}$ directly from the 3D \texttt{WENO5-JS + HLLC} hydro state yields the live Rankine-Hugoniot shock Mach number \[ \mathcal{M}_{\text{3D}}^2 = \frac{(\gamma_{\text{ad}} + 1)(P_{\text{stag}}/P_{\text{up}}) + (\gamma_{\text{ad}} - 1)}{2\gamma_{\text{ad}}}, \qquad M_{\text{Peak 3}}(<150\text{ kpc}) = M_{\text{gas}}\left(1 + \frac{W_{\text{eff}}(0) - 1}{\mathcal{M}_{\text{3D}}^2}\right), \] eliminating \texttt{Gate 38}'s hardcoded \texttt{D\_SPACE = 3.0} shortcut and reproducing both Markevitch et al. (2005)'s Chandra bow-shock Mach number ($\mathcal{M} \approx 2.1$) and Jee et al. (2012) / Mahdavi et al. (2007)'s Peak 3 lensing mass (\texttt{3.85 +- 0.40 x 10\textasciicircum{}13 M\_sun}).
+  \item \textbf{Live 3D Rankine-Hugoniot Bow/Stagnation Shock $\mathcal{M}_{\text{3D}}^2$ in \texttt{Abell 520} ($z = 0.199$):} Measuring the post-shock central stagnation pressure $P_{\text{stag}}$ ($r \le 0.75 R_{\text{ap}}$) relative to the upstream pre-shock inter-filament inflow $P_{\text{up}}$ directly from the 3D \texttt{WENO5-JS + HLLC} hydro state yields the live Rankine-Hugoniot shock Mach number
+\[
+\mathcal{M}_{\text{3D}}^2 = \frac{(\gamma_{\text{ad}} + 1)(P_{\text{stag}}/P_{\text{up}}) + (\gamma_{\text{ad}} - 1)}{2\gamma_{\text{ad}}}, \qquad M_{\text{Peak 3}}(<150\text{ kpc}) = M_{\text{gas}}\left(1 + \frac{W_{\text{eff}}(0) - 1}{\mathcal{M}_{\text{3D}}^2}\right),
+\] eliminating \texttt{Gate 38}'s hardcoded \texttt{D\_SPACE = 3.0} shortcut and reproducing both Markevitch et al. (2005)'s Chandra bow-shock Mach number ($\mathcal{M} \approx 2.1$) and Jee et al. (2012) / Mahdavi et al. (2007)'s Peak 3 lensing mass (\texttt{3.85 +- 0.40 x 10\textasciicircum{}13 M\_sun}).
 \end{enumerate}
 
 \bigskip\noindent\hrulefill\bigskip

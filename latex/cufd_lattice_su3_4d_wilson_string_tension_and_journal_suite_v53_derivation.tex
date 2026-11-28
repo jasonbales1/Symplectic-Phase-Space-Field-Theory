@@ -52,9 +52,7 @@ Unlike a pure-gauge Wilson lattice simulation whose only input is the bare coupl
 \end{enumerate}
 
 \[
-
-   \alpha_s^{\mathrm{SPSFT}}(M_Z) = \frac{N_c}{8\pi}\left(1 - \frac{\delta_B}{2 N_c \pi}\right) = \frac{3}{8\pi}\left(1 - \frac{1}{9\pi}\right) = \mathbf{0.117961},
-
+\alpha_s^{\mathrm{SPSFT}}(M_Z) = \frac{N_c}{8\pi}\left(1 - \frac{\delta_B}{2 N_c \pi}\right) = \frac{3}{8\pi}\left(1 - \frac{1}{9\pi}\right) = \mathbf{0.117961},
 \]
 
 matching the \texttt{FLAG 2024} lattice world average $\alpha_s(M_Z) = 0.1182 \pm 0.0008$ (Aoki et al. [FLAG] 2024) at \textbf{$-0.30\sigma$}.
@@ -63,17 +61,13 @@ matching the \texttt{FLAG 2024} lattice world average $\alpha_s(M_Z) = 0.1182 \p
 \end{enumerate}
 
 \[
-
-   \mu^2\frac{da_s}{d\mu^2} = -\beta_0 a_s^2 - \beta_1 a_s^3 - \beta_2 a_s^4 - \beta_3 a_s^5, \qquad a_s(\mu) \equiv \frac{\alpha_s(\mu)}{4\pi},
-
+\mu^2\frac{da_s}{d\mu^2} = -\beta_0 a_s^2 - \beta_1 a_s^3 - \beta_2 a_s^4 - \beta_3 a_s^5, \qquad a_s(\mu) \equiv \frac{\alpha_s(\mu)}{4\pi},
 \]
 
 with exact $\overline{\mathrm{MS}}$ coefficients $\beta_0 = 11 - \frac{2}{3}N_f$, $\beta_1 = 102 - \frac{38}{3}N_f$, $\beta_2 = \frac{2857}{2} - \frac{5033}{18}N_f + \frac{325}{54}N_f^2$, and $\beta_3$ from van Ritbergen, Vermaseren \& Larin (1997, \textit{Phys. Lett. B} 400, 379) downward across SPSFT's derived bottom and charm quark thresholds $(\bar{m}_b(\bar{m}_b), \bar{m}_c(\bar{m}_c))$ using 3-loop Chetyrkin--Kniehl--Steinhauser (1997) decoupling $a_s^{(N_f-1)}(\mu_{\mathrm{th}}) = \zeta_g^{-2} a_s^{(N_f)}(\mu_{\mathrm{th}})$, and extracting the asymptotic scale invariant
 
 \[
-
-   \Lambda_{\overline{\mathrm{MS}}}^{(N_f)} = \mu\,\left(\beta_0 a_s\right)^{-\frac{\beta_1}{2\beta_0^2}}\exp\left[-\frac{1}{2\beta_0 a_s} - \int_0^{a_s} dx\left(\frac{1}{\beta(x)} + \frac{1}{\beta_0 x^2} - \frac{\beta_1}{\beta_0^2 x}\right)\right],
-
+\Lambda_{\overline{\mathrm{MS}}}^{(N_f)} = \mu\,\left(\beta_0 a_s\right)^{-\frac{\beta_1}{2\beta_0^2}}\exp\left[-\frac{1}{2\beta_0 a_s} - \int_0^{a_s} dx\left(\frac{1}{\beta(x)} + \frac{1}{\beta_0 x^2} - \frac{\beta_1}{\beta_0^2 x}\right)\right],
 \]
 
 while propagating the $\mathcal{O}(\alpha_s^4)$ 5-loop truncation and threshold-scale variation $\mu_{\mathrm{th}} \in [m_Q/2, 2m_Q]$ into $\sigma_{\mathrm{th}}$ yields uniform $< 1\sigma$ agreement across all active flavor sectors:
@@ -112,9 +106,7 @@ while propagating the $\mathcal{O}(\alpha_s^4)$ 5-loop truncation and threshold-
 To provide a clean, non-overclaimed non-perturbative lattice gauge verification alongside Sector 1, Sector 2 simulates the standard 4D Euclidean Wilson action
 
 \[
-
 S_W[U] = \beta\sum_{x}\sum_{0\le\mu<\nu\le 3}\left(1 - \frac{1}{3}\operatorname{Re}\operatorname{Tr}U_{\mu\nu}(x)\right), \qquad U_{\mu\nu}(x) = U_\mu(x)U_\nu(x+\hat{\mu})U_\mu^\dagger(x+\hat{\nu})U_\nu^\dagger(x),
-
 \]
 
 at $\beta = 6.00$ across $8^4$, $10^4$, and $14^4$ (\texttt{38,416} sites, \texttt{153,664} $SU(3)$ link matrices) using alternating Cabibbo--Marinari (1982) + Kennedy--Pendleton (1985) three-subgroup $SU(2) \subset SU(3)$ heatbath sweeps and exact microcanonical reflection overrelaxation sweeps $g \leftarrow g_0 g^\dagger g_0$ ($g_0 = w/\|w\|$):
@@ -124,9 +116,7 @@ at $\beta = 6.00$ across $8^4$, $10^4$, and $14^4$ (\texttt{38,416} sites, \text
 \end{enumerate}
 
 \[
-
-   U_i^{\mathrm{APE}}(x) = \arg\max_{W \in SU(3)}\operatorname{Re}\operatorname{Tr}\left[W K_i^\dagger(x)\right],
-
+U_i^{\mathrm{APE}}(x) = \arg\max_{W \in SU(3)}\operatorname{Re}\operatorname{Tr}\left[W K_i^\dagger(x)\right],
 \]
 
 implemented via 6 deterministic Cabibbo--Marinari $SU(2)$ subgroup trace-maximization sweeps, preserving local gauge covariance $U_i^{\mathrm{APE}}(x) \to \Omega(x) U_i^{\mathrm{APE}}(x) \Omega^\dagger(x+\hat{\imath})$ to machine precision ($\|U^\dagger U - I\|_{\max} \le 5.6\times 10^{-16}$, $|\det U - 1|_{\max} \le 4.4\times 10^{-16}$). By contrast, row-by-row Gram--Schmidt orthogonalization breaks gauge covariance and introduces a systematic positive bias in the effective potential.
@@ -135,17 +125,13 @@ implemented via 6 deterministic Cabibbo--Marinari $SU(2)$ subgroup trace-maximiz
 \end{enumerate}
 
 \[
-
-   G_L(R) = \frac{1}{L^3}\sum_{\mathbf{k}\neq \mathbf{0}}\frac{\cos(k_1 R)}{4\sum_{j=1}^3 \sin^2(k_j/2)}, \qquad R_I(R) = \left[4\pi\left(G_L(R-1) - G_L(R)\right)\right]^{-1/2},
-
+G_L(R) = \frac{1}{L^3}\sum_{\mathbf{k}\neq \mathbf{0}}\frac{\cos(k_1 R)}{4\sum_{j=1}^3 \sin^2(k_j/2)}, \qquad R_I(R) = \left[4\pi\left(G_L(R-1) - G_L(R)\right)\right]^{-1/2},
 \]
 
 to define Necco \& Sommer's (2002, \textit{Nucl. Phys. B} 622, 328) tree-level improved force radii $R_I(R)$ for $R = 2,\dots,7$, we interpolate the simulated force $F(R_I) = aV(R) - aV(R-1)$ directly through Sommer's force equation $R_I^2 F(R_I)\big|_{r_0/a} = 1.65$ \textbf{without importing any literature $r_0/a$ or $r_0 = 0.5\text{ fm}$ value}:
 
 \[
-
-   \langle P \rangle_{14^4} = \mathbf{0.59370 \pm 0.00009}\quad (-0.007\%\text{ vs. Bali \& Schilling } 0.59374), \qquad \left(\frac{r_0}{a}\right)_{\mathrm{own}} = \mathbf{5.044 \pm 0.177}\quad (-1.81\sigma\text{ vs. } 5.368).
-
+\langle P \rangle_{14^4} = \mathbf{0.59370 \pm 0.00009}\quad (-0.007\%\text{ vs. Bali \& Schilling } 0.59374), \qquad \left(\frac{r_0}{a}\right)_{\mathrm{own}} = \mathbf{5.044 \pm 0.177}\quad (-1.81\sigma\text{ vs. } 5.368).
 \]
 
 \begin{enumerate}
@@ -153,9 +139,7 @@ to define Necco \& Sommer's (2002, \textit{Nucl. Phys. B} 622, 328) tree-level i
 \end{enumerate}
 
 \[
-
-   \left(r_0\sqrt{\sigma}\right)_{14^4} = \mathbf{1.202 \pm 0.019} \qquad (\text{Necco \& Sommer 2002 pure-gauge benchmark: } 1.193 \pm 0.010,\ \mathbf{+0.41\sigma},\ \text{zero }\sqrt{9/11}).
-
+\left(r_0\sqrt{\sigma}\right)_{14^4} = \mathbf{1.202 \pm 0.019} \qquad (\text{Necco \& Sommer 2002 pure-gauge benchmark: } 1.193 \pm 0.010,\ \mathbf{+0.41\sigma},\ \text{zero }\sqrt{9/11}).
 \]
 
 \bigskip\noindent\hrulefill\bigskip

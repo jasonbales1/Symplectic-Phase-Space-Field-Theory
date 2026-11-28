@@ -48,9 +48,7 @@ First-principles determinations of the neutron--proton mass splitting $\Delta M_
 In the leading-order SPSFT hadronic baseline (\texttt{cufd/theory.py}), the quark-level strong isospin splitting $(m_d - m_u) = 2.0928\text{ MeV}$ minus the single-cavity electromagnetic energy $\frac{\alpha_{\mathrm{EM}}M_N}{\pi} = 2.1812 / \dots \to 0.8172\text{ MeV}$ gives the bare splitting:
 
 \[
-
 \Delta M_{np}^{\mathrm{bare}} = (m_d - m_u) - \frac{\alpha_{\mathrm{EM}}(0) M_N}{\pi} = 1.2756\text{ MeV},
-
 \]
 
 which lies within $-1.37\%$ ($-17.7\text{ keV}$) of the experimental PDG 2024 value $1.29333236(46)\text{ MeV}$---already an order of magnitude smaller than the $\sim 170\text{--}280\text{ keV}$ non-perturbative hadronic uncertainty of modern \textit{ab initio} QCD+QED determinations. Previously, \texttt{cufd/theory.py} multiplied $\Delta M_{np}^{\mathrm{bare}}$ by $(1 + 2\pi\alpha_{\mathrm{EM}})(1 + 2\alpha_{\mathrm{EM}}^2)$ and labeled higher-order extensions \texttt{"3-loop QEDxQCD Cottingham"} claiming sub-keV (\texttt{< 0.05\%}) theoretical precision. Both practices are retired in \texttt{SPSFT v1.0.0}:
@@ -60,9 +58,7 @@ which lies within $-1.37\%$ ($-17.7\text{ keV}$) of the experimental PDG 2024 va
 \end{enumerate}
 
 \[
-
-   \Delta M_{\mathrm{EM}}^{(p - n)} = \frac{\alpha_{\mathrm{EM}}}{8\pi^2 M_N}\int_0^\infty dQ^2 \int_{-Q}^{+Q} d\nu\,\sqrt{Q^2 - \nu^2}\left[3 Q^2 T_1^{(p-n)}(i\nu, Q^2) - (Q^2 + 2\nu^2)T_2^{(p-n)}(i\nu, Q^2)\right].
-
+\Delta M_{\mathrm{EM}}^{(p - n)} = \frac{\alpha_{\mathrm{EM}}}{8\pi^2 M_N}\int_0^\infty dQ^2 \int_{-Q}^{+Q} d\nu\,\sqrt{Q^2 - \nu^2}\left[3 Q^2 T_1^{(p-n)}(i\nu, Q^2) - (Q^2 + 2\nu^2)T_2^{(p-n)}(i\nu, Q^2)\right].
 \]
 
 Because $T_1(\nu, Q^2)$ does not vanish sufficiently fast as $\nu \to \infty$ at fixed $Q^2$, the unsubtracted dispersion relation requires one subtraction $T_1(0, Q^2)$ governed at low $Q^2$ by the isovector magnetic polarizability $\beta_M^{(p-n)} = (-1.0 \pm 1.0)\times 10^{-4}\text{ fm}^3$ and matched at high $Q^2 \ge Q_0^2$ to the Collins--Wilczek--Zee (1978) operator product expansion (OPE). There is no perturbative \texttt{"3-loop QEDxQCD Cottingham"} formalism in the literature capable of bypassing these non-perturbative matrix elements to sub-keV precision.
@@ -79,9 +75,7 @@ Because $T_1(\nu, Q^2)$ does not vanish sufficiently fast as $\nu \to \infty$ at
 Converting $\beta_M^{(p-n)}$ consistently to $\mathrm{MeV}^{-3}$ via $(\hbar c)^3 = (197.32698\text{ MeV\,fm})^3$ and retaining the quark-mass OPE tail above $Q_0^2$, the 4-grid converged dispersive result is:
 
 \[
-
-   \Delta M_{\mathrm{EM}}^{(n - p)} = -0.519\text{ MeV}, \qquad \Delta M_{np}^{\mathrm{ab\ initio}} = \Delta M_{np}^{\mathrm{QCD}} + \Delta M_{\mathrm{EM}}^{(n - p)} = 1.371 \pm 0.171_{\mathrm{had}}\text{ MeV},
-
+\Delta M_{\mathrm{EM}}^{(n - p)} = -0.519\text{ MeV}, \qquad \Delta M_{np}^{\mathrm{ab\ initio}} = \Delta M_{np}^{\mathrm{QCD}} + \Delta M_{\mathrm{EM}}^{(n - p)} = 1.371 \pm 0.171_{\mathrm{had}}\text{ MeV},
 \]
 
 consistent with PDG 2024 ($1.2933\text{ MeV}$) at \textbf{$+0.45\sigma_{\mathrm{had}}$}, BMW lattice QCD+QED ($1.51 \pm 0.28\text{ MeV}$, Borsanyi et al. 2015), and Gasser, Leutwyler \& Rusetsky ($1.30 \pm 0.16\text{ MeV}$, 2021). When propagating into weak-freezeout Big Bang Nucleosynthesis (\texttt{Suite [129]}), we report \textbf{both} the broad \textit{ab initio} hadronic band ($Y_p = 0.260 \pm 0.025_{\mathrm{had}}$) and the nucleon-mass-splitting-conditioned BBN prediction (clearly labeled as conditioned on the measured nucleon mass splitting, just as $M_N$ serves as the dimensional ruler).
@@ -93,9 +87,7 @@ consistent with PDG 2024 ($1.2933\text{ MeV}$) at \textbf{$+0.45\sigma_{\mathrm{
 In the on-shell electroweak renormalization scheme (Sirlin 1980, \textit{PRD} 22, 971), the $W$-boson pole mass $M_W$ is determined iteratively from $(M_Z, G_F, \alpha_{\mathrm{EM}}(0))$ through the radiative correction $\Delta r(M_W, M_Z, m_t, M_H, \Delta\alpha)$:
 
 \[
-
 M_W^2\left(1 - \frac{M_W^2}{M_Z^2}\right) = \frac{\pi\alpha_{\mathrm{EM}}(0)}{\sqrt{2}G_F\left[1 - \Delta r\right]}, \qquad \Delta r = \Delta\alpha(M_Z^2) - \frac{c_W^2}{s_W^2}\Delta\rho + \Delta r_{\mathrm{rem}}.
-
 \]
 
 Sector 2 of \texttt{threeloop\_qed\_qcd\_cottingham\_ew\_deltar\_closure.py} evaluates:

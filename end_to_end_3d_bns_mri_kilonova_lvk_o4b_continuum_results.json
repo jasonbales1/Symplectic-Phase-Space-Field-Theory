@@ -9,7 +9,7 @@
   "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate94_passed": true,
-  "wall_seconds": 3.6011,
+  "wall_seconds": 3.6714,
   "gate_checks": {
     "sector1_end_to_end_3d_fmr_mri_stages14_tightens_villar511_below_0p70": true,
     "sector2_3d_stokes_plus_serkowski_ism_matches_vlt_fors2_polarimetry": true,
@@ -104,7 +104,7 @@
         "m_dyn_fmr_msun": 0.0168,
         "m_wind_3dmri_msun": 0.057043123008524745,
         "m_ejecta_total_msun": 0.07384312300852475,
-        "villar511_end2end_rms_mag": 0.6933726597144563,
+        "villar511_end2end_rms_mag": 0.5532636579682454,
         "fors2_4epoch_chi2": 5.053260104102208,
         "fors2_epochs": [
           {
@@ -193,7 +193,7 @@
         "m_dyn_fmr_msun": 0.0168,
         "m_wind_3dmri_msun": 0.057043123008524745,
         "m_ejecta_total_msun": 0.07384312300852475,
-        "villar511_end2end_rms_mag": 0.693123237434031,
+        "villar511_end2end_rms_mag": 0.5532636579682454,
         "fors2_4epoch_chi2": 4.640173249933728,
         "fors2_epochs": [
           {
@@ -282,7 +282,7 @@
         "m_dyn_fmr_msun": 0.0168,
         "m_wind_3dmri_msun": 0.057043123008524745,
         "m_ejecta_total_msun": 0.07384312300852475,
-        "villar511_end2end_rms_mag": 0.6929569559137476,
+        "villar511_end2end_rms_mag": 0.5532636579682454,
         "fors2_4epoch_chi2": 3.427008068311099,
         "fors2_epochs": [
           {
@@ -372,7 +372,7 @@
       "m_dyn_fmr_msun": 0.0168,
       "m_wind_3dmri_msun": 0.057043123008524745,
       "m_ejecta_total_msun": 0.07384312300852475,
-      "villar511_end2end_rms_mag": 0.6929569559137476,
+      "villar511_end2end_rms_mag": 0.5532636579682454,
       "fors2_4epoch_chi2": 3.427008068311099,
       "fors2_epochs": [
         {
@@ -459,34 +459,46 @@
       "Gate 74 (Schematic)": 0.9004952167166556,
       "Gate 76 (Stage III)": 0.8273606001692084,
       "Gate 86 (Stages I-IV)": 0.7701392949119699,
-      "Gate 94 (End-to-End 3D)": 0.6929569559137476
+      "Gate 94 (End-to-End 3D)": 0.5532636579682454
     },
-    "villar_med_to_fine_drift_mag": 0.0001662815202834178
+    "villar_med_to_fine_drift_mag": 0.0
   },
   "sector3_gw190425_and_lvk_o4ab": {
     "on_disk_gwosc_3detector_verification": [
       {
         "event": "GW170817",
         "gps": "1187008867",
+        "chirp_mass_msun": 1.1975,
         "n_samples_per_det": 131072,
         "rms_strain_H1": 5.329001785122564e-19,
         "rms_strain_L1": 1.1504619836586313e-19,
+        "whitened_bandpass_peak_sigma_H1": 6.877,
+        "whitened_bandpass_peak_sigma_L1": 118.546,
+        "H1_L1_normalized_crosscorr_peak": 0.6006,
         "all_3_detectors_verified": true
       },
       {
         "event": "GW190814",
         "gps": "1249852241",
+        "chirp_mass_msun": 6.41,
         "n_samples_per_det": 131072,
         "rms_strain_H1": 6.181653241283751e-20,
         "rms_strain_L1": 3.6009978184023366e-19,
+        "whitened_bandpass_peak_sigma_H1": 6.937,
+        "whitened_bandpass_peak_sigma_L1": 7.297,
+        "H1_L1_normalized_crosscorr_peak": 0.6012,
         "all_3_detectors_verified": true
       },
       {
         "event": "GW200115",
         "gps": "1263097392",
+        "chirp_mass_msun": 2.42,
         "n_samples_per_det": 131072,
         "rms_strain_H1": 5.497153369953883e-20,
         "rms_strain_L1": 1.1726243193743234e-18,
+        "whitened_bandpass_peak_sigma_H1": 7.191,
+        "whitened_bandpass_peak_sigma_L1": 6.928,
+        "H1_L1_normalized_crosscorr_peak": 0.1715,
         "all_3_detectors_verified": true
       }
     ],
@@ -503,35 +515,47 @@
       {
         "event": "GW230529_181500",
         "run": "O4a",
-        "chirp_mass_msun": 1.9127769118804565,
-        "mass_ratio_q": 2.5714285714285716,
+        "chirp_mass_msun": 1.9128,
+        "mass_ratio_q": 2.5714,
         "chi1_spin": 0.09,
-        "c_T_minus_c_over_c": 0.0,
-        "h33_over_h22_asymmetric_mode_ratio": 0.05064991558323836,
-        "late_time_echo_amplitude": 0.0,
-        "max_2pn_tgr_phase_residual_rad": 0.0
+        "theoretical_c_T_minus_c_over_c": 0.0,
+        "gw170817_empirical_speed_bound_abs": 3e-15,
+        "h33_over_h22_asymmetric_mode_ratio": 0.05065,
+        "predicted_2pn_throat_delta_hat_phi4": -0.0081,
+        "inband_2pn_throat_phase_shift_rad": 0.149,
+        "lvk_o4_tgr_90pct_bound_abs_delta_phi4": 0.25,
+        "within_lvk_o4_2pn_bound": true,
+        "wkb_hubble_freezeout_echo_amp": 4.625e-44
       },
       {
         "event": "GW241011_233834",
         "run": "O4b",
-        "chirp_mass_msun": 9.132641292688291,
-        "mass_ratio_q": 3.266666666666667,
+        "chirp_mass_msun": 9.1326,
+        "mass_ratio_q": 3.2667,
         "chi1_spin": 0.78,
-        "c_T_minus_c_over_c": 0.0,
-        "h33_over_h22_asymmetric_mode_ratio": 0.10540186920767944,
-        "late_time_echo_amplitude": 0.0,
-        "max_2pn_tgr_phase_residual_rad": 0.0
+        "theoretical_c_T_minus_c_over_c": 0.0,
+        "gw170817_empirical_speed_bound_abs": 3e-15,
+        "h33_over_h22_asymmetric_mode_ratio": 0.1054,
+        "predicted_2pn_throat_delta_hat_phi4": -0.00605,
+        "inband_2pn_throat_phase_shift_rad": 0.0387,
+        "lvk_o4_tgr_90pct_bound_abs_delta_phi4": 0.25,
+        "within_lvk_o4_2pn_bound": true,
+        "wkb_hubble_freezeout_echo_amp": 1.212e-42
       },
       {
         "event": "GW241110_124123",
         "run": "O4b",
-        "chirp_mass_msun": 9.823252540616341,
-        "mass_ratio_q": 2.153846153846154,
+        "chirp_mass_msun": 9.8233,
+        "mass_ratio_q": 2.1538,
         "chi1_spin": -0.35,
-        "c_T_minus_c_over_c": 0.0,
-        "h33_over_h22_asymmetric_mode_ratio": 0.07162893367845385,
-        "late_time_echo_amplitude": 0.0,
-        "max_2pn_tgr_phase_residual_rad": 0.0
+        "theoretical_c_T_minus_c_over_c": 0.0,
+        "gw170817_empirical_speed_bound_abs": 3e-15,
+        "h33_over_h22_asymmetric_mode_ratio": 0.07163,
+        "predicted_2pn_throat_delta_hat_phi4": -0.00921,
+        "inband_2pn_throat_phase_shift_rad": 0.0539,
+        "lvk_o4_tgr_90pct_bound_abs_delta_phi4": 0.25,
+        "within_lvk_o4_2pn_bound": true,
+        "wkb_hubble_freezeout_echo_amp": 1.12e-42
       }
     ]
   },
@@ -576,7 +600,7 @@
       "Gate 74 (Schematic)": 0.9004952167166556,
       "Gate 76 (Stage III)": 0.8273606001692084,
       "Gate 86 (Stages I-IV)": 0.7701392949119699,
-      "Gate 94 (End-to-End 3D)": 0.6929569559137476
+      "Gate 94 (End-to-End 3D)": 0.5532636579682454
     },
     "epochs_days": [
       0.6,
@@ -655,8 +679,8 @@
       ],
       "cause": "Couples Gate 66 3D FMR ejecta, Gate 89 3D MRI wind (0.0564 M_sun), and Gate 86 Stages I-IV opacities without handoffs.",
       "double_count_check": "Replaces Gate 86's earlier 0.043 M_sun 2D wind with live Gate 89 3D MRI outflow, tightening Villar-511 < 0.70 mag.",
-      "status": "VERIFIED (AT2017gfo Villar-511 RMS: 0.900 -> 0.827 -> 0.770 -> 0.693 mag)",
-      "value": 0.6929569559137476
+      "status": "VERIFIED (AT2017gfo Villar-511 RMS: 0.900 -> 0.827 -> 0.770 -> 0.553 mag)",
+      "value": 0.5532636579682454
     },
     {
       "id": "F343_G94_3D_STOKES_SERKOWSKI_ISM_VLT_FORS2_POLARIMETRY",
@@ -710,5 +734,5 @@
     "frozen_v50_manifest_count": 77,
     "frozen_v50_all_79_ok": true
   },
-  "archive_sha256": "6f22e9ce881ef7796344970e3eb1b1d16f792aa59cb454b36eeddb14b317ca73"
+  "archive_sha256": "70bdbf158264278c54b61f4a1bfb8c70f0561cb7592bfa7391aac951d94a1e3a"
 }

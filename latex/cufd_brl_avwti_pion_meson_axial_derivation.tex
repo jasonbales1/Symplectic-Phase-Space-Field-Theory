@@ -55,17 +55,13 @@ In \texttt{SPSFT v1.0.0} (\texttt{Suite [58]} / \texttt{Verification Gate 35}, \
 Throughout \texttt{Suite [69]}, Newtonian gravitation is identically absent ($G_{\text{bare}} = 0$). All gravitational Equivalence Principle checks and hadronic mass-to-curvature couplings operate exclusively through the universal 8D phase-space uncertainty compressibility (\texttt{KAPPA\_UNC\_SI}) and uncertainty localization radius (\texttt{uncertainty\_radius\_m}) derived in \texttt{cufd.theory}:
 
 \[
-
 \kappa_{\text{unc}} = \frac{\ell_{\text{UV}}}{M_{\text{UV}} c^2} = 8.262717824091859 \times 10^{-45}\text{ m J}^{-1}, \qquad r_{\text{unc}}(M_H) = \kappa_{\text{unc}} M_H c^2.
-
 \]
 
 At macroscopic test separation $R_{\text{WEP\_test}} = 1.0\text{ m}$ (\texttt{WEP\_TEST\_RADIUS\_M}), the inward phase-space uncertainty drift acceleration per unit inertial mass of any composite meson or baryon $H \in \{\pi, K, \rho, a_1, p, n, \Delta\}$ is
 
 \[
-
 \frac{a_{\text{unc}}(M_H)}{M_H} = \frac{c^2 r_{\text{unc}}(M_H)}{M_H R_{\text{WEP\_test}}^2} = \frac{\kappa_{\text{unc}} c^4}{R_{\text{WEP\_test}}^2},
-
 \]
 
 which is verified in Sector 4 to $\max_H \eta_{\text{WEP}} = 1.94 \times 10^{-16} < 10^{-13}$ across all 7 dynamically generated bound states as well as across the open strong decay $\Delta(1232) \to p + \pi + Q_\Delta$, confirming exact Weak Equivalence Principle preservation for emergent QCD binding and chiral cloud self-energy without $G_{\text{bare}}$.
@@ -122,9 +118,7 @@ In 4D Landau-gauge continuum QCD, when the Ball-Chiu (1980) longitudinal vertex 
 Following Curtis \& Pennington (1990) and Maris \& Roberts (1997, \textit{Phys. Rev. C} \textbf{56}, 3369, Eq. 19), multiplicative renormalizability of the running quark mass $M(p^2) = B(p^2)/A(p^2)$ between the RI'/MOM subtraction point $\zeta_{\text{ren}} = 2.0\text{ GeV}$ and the ultraviolet cutoff $\Lambda_{\text{UV}}^2 = 10^8\text{ GeV}^2$ (\texttt{DSE\_Q2\_MAX\_GEV2}) fixes the exact leading-logarithmic mass renormalization constant from the 1-loop QCD anomalous dimension $\gamma_m = \frac{12}{33 - 2 n_f} = \frac{4}{9}$ ($n_f = 3$):
 
 \[
-
 Z_4(\zeta_{\text{ren}}, \Lambda_{\text{UV}}) = \left[\frac{\ln(\zeta_{\text{ren}}^2 / \Lambda_{\overline{\text{MS}}}^{(3)\,2})}{\ln(\Lambda_{\text{UV}}^2 / \Lambda_{\overline{\text{MS}}}^{(3)\,2})}\right]^{\gamma_m} = \mathbf{0.459455},
-
 \]
 
 while the wave-function renormalization constant $Z_2(\zeta_{\text{ren}}, \Lambda_{\text{UV}})$ is solved self-consistently on each $(N_q, N_z) \in \{(36, 10), (50, 14), (64, 18)\}$ grid via Powell hybrid Newton-Krylov iteration (\texttt{tol = 1e-13}, max DSE residual \texttt{< 1.5e-13}) enforcing $A_f(\zeta_{\text{ren}}^2) = 1$. Pure-UV chiral knockout ($D_{\text{IR}} = 0, m_q = 0$) vanishes to machine precision, confirming that dynamical chiral symmetry breaking arises purely from the nonperturbative PT-BFM gluon interaction $D_{\text{IR}}^{(A)} = C_F \sigma_{\text{FB}} = \frac{4}{3}\sigma_{\text{FB}}$ with zero fitted infrared parameters.
@@ -132,9 +126,7 @@ while the wave-function renormalization constant $Z_2(\zeta_{\text{ren}}, \Lambd
 From the chiral-limit solution $(A_0(q^2), B_0(q^2))$, the exact UV-finite chiral quark condensate (Maris \& Roberts 1997, Eq. 27) mapped to $\overline{\text{MS}}$ at $2\text{ GeV}$ gives
 
 \[
-
 -\langle\bar{q}q\rangle_{\overline{\text{MS}}}(2\text{ GeV}) = Z_4(\zeta_{\text{ren}}, \Lambda_{\text{UV}}) N_c \int_{q_{\min}^2}^{\Lambda_{\text{UV}}^2} \frac{d^4q}{(2\pi)^4}\,\text{Tr}[S_0(q)]\,\frac{m_{ud}^{\text{MOM}}(\zeta_{\text{ren}})}{m_{ud}^{\overline{\text{MS}}}(2\text{ GeV})} \implies \bigl(-\langle\bar{q}q\rangle\bigr)^{1/3} = \mathbf{293.97\text{ MeV}}\ (\text{fine}).
-
 \]
 
 \subsection{3.2 Holomorphic Cauchy-Riemann \& Stieltjes Analytic Continuations, AVWTI Residue $m_\pi$, and Pad\'{e} \texttt{[1/1]} $1^{--}/1^{++}$ Poles}
@@ -151,9 +143,15 @@ From the chiral-limit solution $(A_0(q^2), B_0(q^2))$, the exact UV-finite chira
 \begin{enumerate}
   \item \textbf{Maris-Roberts Eq. (31) Nonperturbative AVWTI Pion Mass \& Canonical PDG Decay Constants:} In \texttt{Gate 35}, the homogeneous BSE operator evaluated the Fr\'{e}chet vertex derivative $\delta\Gamma_\nu / \delta S$ in the $P = 0$ shell approximation, under-predicting the homogeneous pion root while \texttt{fpi\_mev} (\texttt{\textasciitilde{}94 MeV}) was compared directly against PDG's $F_\pi = \sqrt{2} f_\pi = 130.20\text{ MeV}$. Here we evaluate both:
   \begin{itemize}
-    \item The exact nonperturbative Axial-Vector Ward-Takahashi Identity (AVWTI) residue relation (Maris \& Roberts 1997, Eq. 31; Gell-Mann, Oakes \& Renner 1968): \[ m_\pi^2 (f_0^{\text{ChPT}})^2 = 2 m_{ud}^{\overline{\text{MS}}}(2\text{ GeV})\,\bigl|\langle\bar{q}q\rangle_{\overline{\text{MS}}}(2\text{ GeV})\bigr| \implies m_\pi = \mathbf{143.26\text{ MeV}}\quad (\text{PDG isospin-avg } 138.04\text{ MeV},\ \mathbf{3.79\%\text{ err vs. } 30.51\%\text{ in Gate 35}}), \] while openly archiving the $P = 0$ frozen-Fr\'{e}chet homogeneous root \texttt{mpi\_hom\_p0frozen\_mev = 112.80 MeV} for complete diagnostic transparency.
+    \item The exact nonperturbative Axial-Vector Ward-Takahashi Identity (AVWTI) residue relation (Maris \& Roberts 1997, Eq. 31; Gell-Mann, Oakes \& Renner 1968):
+\[
+m_\pi^2 (f_0^{\text{ChPT}})^2 = 2 m_{ud}^{\overline{\text{MS}}}(2\text{ GeV})\,\bigl|\langle\bar{q}q\rangle_{\overline{\text{MS}}}(2\text{ GeV})\bigr| \implies m_\pi = \mathbf{143.26\text{ MeV}}\quad (\text{PDG isospin-avg } 138.04\text{ MeV},\ \mathbf{3.79\%\text{ err vs. } 30.51\%\text{ in Gate 35}}),
+\] while openly archiving the $P = 0$ frozen-Fr\'{e}chet homogeneous root \texttt{mpi\_hom\_p0frozen\_mev = 112.80 MeV} for complete diagnostic transparency.
     \item The Curtis-Pennington renormalized homogeneous kaon pole $m_K = \mathbf{484.83\text{ MeV}}$ (\texttt{2.18\%} err vs. PDG isospin-averaged \texttt{495.64 MeV}, improved $7\times$ over \texttt{Gate 35}'s \texttt{419.63 MeV} / \texttt{15.34\%} err).
-    \item Consistently normalized ChPT and PDG weak decay constants ($F_M^{\text{PDG}} = \sqrt{2} f_M^{\text{ChPT}}$): \[ F_\pi = \mathbf{133.72\text{ MeV}}\ (f_\pi^{\text{ChPT}} = 94.56\text{ MeV},\ 2.71\%\text{ vs. } 130.20\text{ MeV}), \qquad F_K = \mathbf{163.35\text{ MeV}}\ (f_K^{\text{ChPT}} = 115.51\text{ MeV},\ 4.91\%\text{ vs. } 155.70\text{ MeV}). \]
+    \item Consistently normalized ChPT and PDG weak decay constants ($F_M^{\text{PDG}} = \sqrt{2} f_M^{\text{ChPT}}$):
+\[
+F_\pi = \mathbf{133.72\text{ MeV}}\ (f_\pi^{\text{ChPT}} = 94.56\text{ MeV},\ 2.71\%\text{ vs. } 130.20\text{ MeV}), \qquad F_K = \mathbf{163.35\text{ MeV}}\ (f_K^{\text{ChPT}} = 115.51\text{ MeV},\ 4.91\%\text{ vs. } 155.70\text{ MeV}).
+\]
   \end{itemize}
 \end{enumerate}
 
@@ -176,7 +174,16 @@ Inside the 64-Dirac-component 5D Poincar\'{e}-covariant 3-quark Faddeev solver (
 \subsection{4.2 Restoration of the $O(2)_\perp$ Transverse Ball-Chiu Magnetic Term \& Off-Shell Pion VMD}
 
 \begin{enumerate}
-  \item \textbf{Transverse Ball-Chiu Magnetic Screening (\texttt{+p\_\{3x\}\textasciicircum{}2 \textbackslash{}Delta\_A \textbackslash{}gamma\_2}):} In the Breit frame with momentum transfer $\mathbf{Q} = (Q, 0, 0)$ along $\hat{x}$ (\texttt{MAGNETIC\_PROBE\_Q\_GEV = 0.04 GeV}) and nucleon spin polarized along $\hat{z}$, the magnetic Sachs form factor $G_M(Q^2)$ is extracted from the $\mu = 2$ ($\hat{y}$) spatial component of the Ball-Chiu (1980) electromagnetic quark-photon vertex: \[ \Gamma_2^{\text{BC}}(k_+, k_-) = \Sigma_A(k_+^2, k_-^2)\,\gamma_2 + \frac{1}{2}(k_+ + k_-)_2\,\Delta_A(k_+^2, k_-^2)\,(\not{k}_+ + \not{k}_-) - i(k_+ + k_-)_2\,\Delta_B(k_+^2, k_-^2). \] In \texttt{Gate 40}, fixing the spectator momentum $\mathbf{p}_3 = (-p_x, 0, 0)$ in the $(x, z/4)$ gauge plane set $p_{3y} = 0$ prior to $O(2)_\perp$ azimuthal averaging, dropping $(k_+ + k_-)_2^2 = 4 p_{3y}^2 \to 2 p_\perp^2$ (\texttt{\textbackslash{}langle 4 p\_\{3y\}\textasciicircum{}2 \textbackslash{}gamma\_2 p\_\{3y\} \textbackslash{}gamma\_2 \textbackslash{}rangle\_\{O(2)\_\textbackslash{}perp\} = +2\textbackslash{}langle p\_\{3y\}\textasciicircum{}2\textbackslash{}rangle \textbackslash{}gamma\_2 = +p\_\{3x\}\textasciicircum{}2 \textbackslash{}gamma\_2}). Restoring this exact $O(2)_\perp$-averaged transverse Ball-Chiu derivative gives \[ \Gamma_2^{\text{BC},\,O(2)_\perp}(k_+, k_-) = \Bigl[\Sigma_A(k_+^2, k_-^2) + p_{3x}^2\,\Delta_A(k_+^2, k_-^2)\Bigr]\gamma_2. \] Because dynamical chiral symmetry breaking makes $A(p^2)$ decrease monotonically with $p^2$ ($\Delta_A < 0$ throughout the infrared), $+p_{3x}^2 \Delta_A < 0$ provides a strictly parameter-free infrared screening of the 1B+2B Faddeev core magnetic moments: \[ (\mu_p^{\text{1B+2B}}, \mu_n^{\text{1B+2B}}) = (2.9263, -1.8561)\,\mu_N \quad (\text{down from } (3.259, -2.012)\,\mu_N\text{ without transverse }\Delta_A). \]
+  \item \textbf{Transverse Ball-Chiu Magnetic Screening (\texttt{+p\_\{3x\}\textasciicircum{}2 \textbackslash{}Delta\_A \textbackslash{}gamma\_2}):} In the Breit frame with momentum transfer $\mathbf{Q} = (Q, 0, 0)$ along $\hat{x}$ (\texttt{MAGNETIC\_PROBE\_Q\_GEV = 0.04 GeV}) and nucleon spin polarized along $\hat{z}$, the magnetic Sachs form factor $G_M(Q^2)$ is extracted from the $\mu = 2$ ($\hat{y}$) spatial component of the Ball-Chiu (1980) electromagnetic quark-photon vertex:
+\[
+\Gamma_2^{\text{BC}}(k_+, k_-) = \Sigma_A(k_+^2, k_-^2)\,\gamma_2 + \frac{1}{2}(k_+ + k_-)_2\,\Delta_A(k_+^2, k_-^2)\,(\not{k}_+ + \not{k}_-) - i(k_+ + k_-)_2\,\Delta_B(k_+^2, k_-^2).
+\] In \texttt{Gate 40}, fixing the spectator momentum $\mathbf{p}_3 = (-p_x, 0, 0)$ in the $(x, z/4)$ gauge plane set $p_{3y} = 0$ prior to $O(2)_\perp$ azimuthal averaging, dropping $(k_+ + k_-)_2^2 = 4 p_{3y}^2 \to 2 p_\perp^2$ (\texttt{\textbackslash{}langle 4 p\_\{3y\}\textasciicircum{}2 \textbackslash{}gamma\_2 p\_\{3y\} \textbackslash{}gamma\_2 \textbackslash{}rangle\_\{O(2)\_\textbackslash{}perp\} = +2\textbackslash{}langle p\_\{3y\}\textasciicircum{}2\textbackslash{}rangle \textbackslash{}gamma\_2 = +p\_\{3x\}\textasciicircum{}2 \textbackslash{}gamma\_2}). Restoring this exact $O(2)_\perp$-averaged transverse Ball-Chiu derivative gives
+\[
+\Gamma_2^{\text{BC},\,O(2)_\perp}(k_+, k_-) = \Bigl[\Sigma_A(k_+^2, k_-^2) + p_{3x}^2\,\Delta_A(k_+^2, k_-^2)\Bigr]\gamma_2.
+\] Because dynamical chiral symmetry breaking makes $A(p^2)$ decrease monotonically with $p^2$ ($\Delta_A < 0$ throughout the infrared), $+p_{3x}^2 \Delta_A < 0$ provides a strictly parameter-free infrared screening of the 1B+2B Faddeev core magnetic moments:
+\[
+(\mu_p^{\text{1B+2B}}, \mu_n^{\text{1B+2B}}) = (2.9263, -1.8561)\,\mu_N \quad (\text{down from } (3.259, -2.012)\,\mu_N\text{ without transverse }\Delta_A).
+\]
 \end{enumerate}
 
 \begin{enumerate}
@@ -200,9 +207,18 @@ In nuclear and hadronic chiral gauge dynamics (Weinberg 1967; Kawarabayashi \& S
 
 Every coupling in this two-body $\rho\pi$ pair kernel is fixed parameter-free ($k = 0$) from Sector 1's solved meson BSE spectrum:
 \begin{enumerate}
-  \item The Kawarabayashi-Suzuki / Riazuddin-Fayyazuddin (KSRF) universal $\rho\pi\pi$ gauge coupling (\texttt{KSRF\_G\_RHOPIPI\_DENOM\_SQRT2}, $c_{\text{KSRF}} = \sqrt{2}$): \[ g_{\rho\pi\pi} = \frac{m_\rho}{\sqrt{2}\,f_\pi^{\text{ChPT}}} = \frac{0.75107\text{ GeV}}{\sqrt{2}\times 0.09456\text{ GeV}} = \mathbf{5.6166}\quad (\text{fine}). \]
-  \item The Weinberg (1967) / Bando-Kugo-Yamawaki (1988) $a_1\text{--}\rho\text{--}\pi$ chiral gauge dominance enhancement factor evaluated directly from Sector 1's solved Pad\'{e} \texttt{[1/1]} poles $(m_\rho, m_{a_1}) = (751.07, 982.26)\text{ MeV}$: \[ C_{a_1\rho\pi} = \frac{m_{a_1}^2}{m_{a_1}^2 - m_\rho^2} = \mathbf{2.4077}\quad (\text{fine}). \]
-  \item Including the infrared derivative suppression $q_{\text{pair}}^2 / (q_{\text{pair}}^2 + m_\pi^2)$ of the pseudovector $\pi qq$ vertex across the 5D relative pair momentum $q_{\text{pair}}^2 = q_x^2 + q_y^2 + q_4^2$ and summing once over the two crossed pair attachments $(\pi_1\rho_2) + (\rho_1\pi_2)$ (\texttt{tau3\_1 @ ax1\_m + tau3\_2 @ ax2\_m}, zero double counting): \[ w_{\rho\pi}(q_{\text{pair}}^2) = C_{a_1\rho\pi}\,\frac{g_{\rho\pi\pi}^2}{16\pi^2}\,\frac{q_{\text{pair}}^2\,m_\rho^2}{\bigl(q_{\text{pair}}^2 + m_\rho^2\bigr)\bigl(q_{\text{pair}}^2 + m_\pi^2\bigr)}. \]
+  \item The Kawarabayashi-Suzuki / Riazuddin-Fayyazuddin (KSRF) universal $\rho\pi\pi$ gauge coupling (\texttt{KSRF\_G\_RHOPIPI\_DENOM\_SQRT2}, $c_{\text{KSRF}} = \sqrt{2}$):
+\[
+g_{\rho\pi\pi} = \frac{m_\rho}{\sqrt{2}\,f_\pi^{\text{ChPT}}} = \frac{0.75107\text{ GeV}}{\sqrt{2}\times 0.09456\text{ GeV}} = \mathbf{5.6166}\quad (\text{fine}).
+\]
+  \item The Weinberg (1967) / Bando-Kugo-Yamawaki (1988) $a_1\text{--}\rho\text{--}\pi$ chiral gauge dominance enhancement factor evaluated directly from Sector 1's solved Pad\'{e} \texttt{[1/1]} poles $(m_\rho, m_{a_1}) = (751.07, 982.26)\text{ MeV}$:
+\[
+C_{a_1\rho\pi} = \frac{m_{a_1}^2}{m_{a_1}^2 - m_\rho^2} = \mathbf{2.4077}\quad (\text{fine}).
+\]
+  \item Including the infrared derivative suppression $q_{\text{pair}}^2 / (q_{\text{pair}}^2 + m_\pi^2)$ of the pseudovector $\pi qq$ vertex across the 5D relative pair momentum $q_{\text{pair}}^2 = q_x^2 + q_y^2 + q_4^2$ and summing once over the two crossed pair attachments $(\pi_1\rho_2) + (\rho_1\pi_2)$ (\texttt{tau3\_1 @ ax1\_m + tau3\_2 @ ax2\_m}, zero double counting):
+\[
+w_{\rho\pi}(q_{\text{pair}}^2) = C_{a_1\rho\pi}\,\frac{g_{\rho\pi\pi}^2}{16\pi^2}\,\frac{q_{\text{pair}}^2\,m_\rho^2}{\bigl(q_{\text{pair}}^2 + m_\rho^2\bigr)\bigl(q_{\text{pair}}^2 + m_\pi^2\bigr)}.
+\]
 \end{enumerate}
 
 On the fine 602,112-node Faddeev grid, this parameter-free decomposition yields:
@@ -211,7 +227,10 @@ On the fine 602,112-node Faddeev grid, this parameter-free decomposition yields:
   \item 2-body chiral-odd AVWTI exchange: $\Delta g_A^{\text{2B,AVWTI}} = \mathbf{+0.4042}$,
   \item 2-body KSRF/Weinberg $\rho\pi$ MEC: $\Delta g_A^{\rho\pi} = \mathbf{+0.1540}$,
   \item Total 1B+2B core axial charge: $g_A^{\text{1B+2B}} = \mathbf{1.2582}$ (with core axial dipole mass $M_A^{\text{core}} = 1192.99\text{ MeV}$, $r_A^{\text{core}} = 0.5730\text{ fm}$),
-  \item Chiral $\pi N + \pi\Delta$ Fock-space renormalization ($Z_N = 0.71503$, $P_{N\pi} = 0.16199$, $P_{\Delta\pi} = 0.12297$, exact unitarity $|Z_N + P_{N\pi} + P_{\Delta\pi} - 1| = \mathbf{0.0}$): \[ g_A^{\text{tot}} = \mathbf{1.1829}\quad (\text{PDG } 1.2754,\ \mathbf{7.25\%\text{ err vs. } 17.70\%\text{ in Gate 40 and } 35.58\%\text{ in Gate 35}}), \] corresponding to Goldberger-Treiman coupling $g_{\pi NN} = g_A^{\text{tot}} M_N^{\text{core}} / f_\pi^{\text{ChPT}} = \mathbf{11.723}$.
+  \item Chiral $\pi N + \pi\Delta$ Fock-space renormalization ($Z_N = 0.71503$, $P_{N\pi} = 0.16199$, $P_{\Delta\pi} = 0.12297$, exact unitarity $|Z_N + P_{N\pi} + P_{\Delta\pi} - 1| = \mathbf{0.0}$):
+\[
+g_A^{\text{tot}} = \mathbf{1.1829}\quad (\text{PDG } 1.2754,\ \mathbf{7.25\%\text{ err vs. } 17.70\%\text{ in Gate 40 and } 35.58\%\text{ in Gate 35}}),
+\] corresponding to Goldberger-Treiman coupling $g_{\pi NN} = g_A^{\text{tot}} M_N^{\text{core}} / f_\pi^{\text{ChPT}} = \mathbf{11.723}$.
 \end{itemize}
 
 \subsection{5.2 Covariant $\pi N + \pi\Delta$ Dyson Pole $M_\Delta$ \& Consistent-Gauge Rarita-Schwinger Decay Width $\Gamma_\Delta$}
@@ -219,17 +238,13 @@ On the fine 602,112-node Faddeev grid, this parameter-free decomposition yields:
 Solving the principal-value subtracted covariant $\pi N + \pi\Delta$ Dyson equation $M_\Delta - \bigl[M_\Delta^{\text{core}} + \text{Re}\,\Sigma_\Delta(M_\Delta) - \Sigma_N(M_N^{\text{core}})\bigr] = 0$ with Weinberg on-shell nucleon subtraction at Sector 1's physical $m_\pi = 143.26\text{ MeV}$ yields:
 
 \[
-
 M_\Delta^{\text{dressed}} = \mathbf{1216.11\text{ MeV}}\quad (\text{PDG } 1232.0\text{ MeV},\ \mathbf{1.29\%\text{ err}}), \qquad k_{\text{on}} = \mathbf{211.55\text{ MeV}/c}.
-
 \]
 
 In \texttt{Gate 40}, evaluating the decay width from the nonrelativistic $SU(6)$ off-shell cut gave $\Gamma_\Delta^{\text{SU(6)}} = 33.15\text{ MeV}$ (or $73.09\text{ MeV}$ at $m_\pi = 95.93\text{ MeV}$). Following Rarita \& Schwinger (1941, \textit{Phys. Rev.} \textbf{60}, 61) and Pascalutsa, Vanderhaeghen \& Yang (2007, \textit{Phys. Rept.} \textbf{437}, 125, Eq. 2.17), the consistent-gauge spin-$3/2$ relativistic $\Delta \to N\pi$ decay width at on-shell pion virtuality $q^2 = -m_\pi^2$ with large-$N_c$ transition coupling $h_A = \frac{3}{\sqrt{2}} g_A^{\text{tot}} \frac{M_\Delta + M_N}{2 M_N}$ (\texttt{LARGE\_NC\_HA\_COEFF}, $c_{h_A,\text{LNc}} = 3/\sqrt{2}$) is
 
 \[
-
 \Gamma_\Delta^{\text{RS}}(\Delta \to N\pi) = \frac{h_A^2}{48\pi (f_\pi^{\text{ChPT}})^2}\,\frac{E_N(k_{\text{on}}) + M_N}{M_\Delta}\,k_{\text{on}}^3 = \mathbf{91.07\text{ MeV}}\ (\text{fine}; \mathbf{115.33\text{ MeV}}\ \text{coarse}, \mathbf{105.74\text{ MeV}}\ \text{medium}),
-
 \]
 
 reducing \texttt{Gate 40}'s width error from \texttt{37.53\%} (\texttt{73.09 MeV}) to \texttt{22.16\%} (\texttt{91.07 MeV}) on the fine grid without adjustable parameters. Elastic Cottingham (1963) + Schwinger QED self-energy integration up to \texttt{COTTINGHAM\_Q2\_MAX\_GEV2 = 6.0 GeV\textasciicircum{}2} yields $(m_p, m_n) = (\mathbf{935.92}, \mathbf{938.91})\text{ MeV}$ (\texttt{0.25\%} and \texttt{0.07\%} vs. PDG) with $\Delta M_{np}^{\text{tot}} = +2.983\text{ MeV}$ ($\Delta M_{np}^{\text{QCD}} = +3.475\text{ MeV}$, $\Delta M_{np}^{\text{QED}} = -0.491\text{ MeV}$).

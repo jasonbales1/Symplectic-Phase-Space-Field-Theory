@@ -2340,8 +2340,9 @@ def solve_sector4_wep_and_layer0_inversions(
     a_m_inv = float(s1_f["m_s11_mev"]) - mn_avg_s1
     delta_b_inv = math.pi * (float(s1_f["m_s11_mev"]) - float(s1_f["m_d13_mev"])) / a_m_inv
 
-    # (vi) D_space = 3 from Electroweak bosonic trace D_bos * sin^2(theta_W) inverted above:
-    d_space_inv = float(DIM_BOSONIC_TOTAL) * sin2_tw_inv
+    # (vi) D_space = 3 from exact Spin(10) UV Weyl trace sin^2(theta_W)_UV = 3/8 times 3D octants 2^3 = 8:
+    from cufd.theory import DIM_OCTANTS_3D, SIN2_THETA_W_UV_SPIN10
+    d_space_inv = float(DIM_OCTANTS_3D) * float(SIN2_THETA_W_UV_SPIN10)
 
     # (vii) D_transverse = 2 from Sector 1 Regge Chew-Frautschi intercept alpha_R(0):
     d_trans_inv = 1.0 / float(s1_f["alpha_regge_eff"])
