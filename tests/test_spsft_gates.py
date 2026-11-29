@@ -877,6 +877,41 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
                 f"Un-typeset raw $...$ math detected in {pp.name}!",
             )
 
+    def test_priority12_loop_matched_babu_mohapatra_and_kahler_instanton(self) -> None:
+        from future_research.priority12_loop_matched_babu_mohapatra_instanton_quark_audit import (
+            audit_gate2_and_3_babu_mohapatra_and_kahler_instanton,
+        )
+
+        res = audit_gate2_and_3_babu_mohapatra_and_kahler_instanton()
+        g1 = res["gate1_threshold_matching_summary"]
+        g2a = res["gate2_regime_IIA_eigenbasis_stage5b_stage7_vcb_preserving"]
+        g2b = res["gate2_babu_mohapatra_stage5b_stage7_zero_knobs"]
+        g3 = res["gate3_kahler_geodesic_instanton_and_gst_up_sector"]
+        inv = res["model_integrity_invariants"]
+
+        self.assertLess(float(g1["casimir_decomposition_max_err"]), 1.0e-14)
+        self.assertAlmostEqual(float(g1["leptoquark_casimir_asymmetry_C2Xl_minus_C2Xq"]), 1.0, places=12)
+        self.assertLess(float(g2b["lepton_eigenvalue_inversion_max_rel_err"]), 1.0e-12)
+
+        # Eigenbasis Stage A5b/A7 Babu-Mohapatra preserves m_d (~10%) while lowering m_b (+30.1% -> +12.4%):
+        self.assertLess(abs(float(g2a["m_d_rel_diff_pct"])), 12.0)
+        self.assertLess(abs(float(g2a["m_b_rel_diff_pct"])), 15.0)
+
+        # 4-zero Berry-mixed Stage A5b/A7 Babu-Mohapatra lowers m_s (+29.1% -> -5.93%) and m_b (+13.78%):
+        self.assertLess(abs(float(g2b["m_s_rel_diff_pct"])), 10.0)
+        self.assertLess(abs(float(g2b["m_b_rel_diff_pct"])), 16.0)
+
+        # Geodesic instanton exp(-pi * tilde_x_*) = 0.008613 agrees within 5% with Berry 2/243 = 0.008230:
+        self.assertLess(abs(float(g3["exp_neg_S_inst"]) - (2.0 / 243.0)) / (2.0 / 243.0), 0.05)
+
+        # Model-integrity guardrails:
+        self.assertEqual(int(inv["new_fields_added"]), 0)
+        self.assertEqual(int(inv["new_free_parameters_added"]), 0)
+        self.assertFalse(bool(inv["antisymmetric_120H_added"]))
+        self.assertFalse(bool(inv["light_scalars_below_MGUT_added"]))
+        self.assertTrue(bool(inv["sin2_theta_W_alpha_EM_G_MH_Vcb_unchanged"]))
+        self.assertFalse(bool(inv["uses_layer2_1over3pi_multiplier"]))
+
 
 if __name__ == "__main__":
     unittest.main()

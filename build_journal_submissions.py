@@ -205,7 +205,7 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
         "title": "Symplectic Phase-Space Field Theory V: Microscopic (4+274)D Spin^c Orbifold Spectral Action, Gross-Perry-Sorkin Hopf Worldline Instantons, Yukawa Overlap Textures, and Seesaw Baryogenesis",
         "abstract": (
             "Audits the UV topological boundary conditions of Paper IV via explicit, non-circular Zero-$G$ quantum "
-            "path integrals and spectral geometry (Stages A1--A8 and Priorities \\#1--\\#11, independent of standalone Papers I--III): proves "
+            "path integrals and spectral geometry (Stages A1--A8 and Priorities \\#1--\\#12, independent of standalone Papers I--III): proves "
             "Quantum Fisher--Bures ray-space uniqueness of $\\mathbb{CP}^{137}$ (rank $274$ vs. separable $\\mathbb{CP}^{127}\\times\\mathbb{CP}^9$ rank $272$), "
             "the arithmetic lock $2^{2D-1}+(D-1)^2+1 \\equiv 0 \\pmod 6 \\iff D_{\\mathrm{st}} \\equiv 4 \\pmod 6$ uniquely selecting $(4, 137)$ below $D = 10$, and "
             "$(4+274)\\mathrm{D}$ $\\mathrm{Spin}^c$ Weyl reduction on $\\mathbb{CP}^{137}/\\mathbb{Z}_3$ with 1-loop Hosotani global minimum "
@@ -219,8 +219,10 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "empirical $m_{e,\\mathrm{pole}}$ giving $G = (6.67412 \\pm 0.00277_{\\mathrm{wp}})\\times 10^{-11}$; proves canonical $(48, 45, 45)$ "
             "Fubini--Study K\\\"{a}hler kinetic normalization maps holomorphic $3/8 \\mapsto y_{\\mathrm{K}} = 16/41$ ($1.14\\sigma_{\\mathrm{tot}}$ universal), "
             "$+2/243$ singlet Berry quantum yields $|V_{cb}| = 0.04055$ (CKM RMS $0.45\\sigma_{\\mathrm{tot}}$ / $1.36\\sigma_{\\mathrm{exp}}$), and "
-            "$\\mathrm{Spin}(10)$ $\\mathbf{10}_H\\oplus\\overline{\\mathbf{126}}_H$ Georgi--Jarlskog $(-3)$ Clebsch running reproduces down-quark "
-            "and Berry-screened charm hierarchies without Layer-2 $1/(3\\pi)$ multipliers (Priority \\#11, alongside 51 machine-checked Lean 4 theorems); "
+            "$\\mathrm{Spin}(10)$ $\\mathbf{10}_H\\oplus\\overline{\\mathbf{126}}_H$ Georgi--Jarlskog / `Stage A5b--A7` Babu--Mohapatra "
+            "running with 3L QCD + 2L EW + 1L Pati--Salam $X_\\mu/Z'$ matching ($m_b = 4.71\\text{ GeV}$ [$+12.4\\%$], $m_s = 87.9\\text{ MeV}$ [$-5.9\\%$], "
+            "and $4.65\\%$ agreement between $\\exp(-\\pi\\tilde{x}_\\star)$ and $2/243$ for $m_c = 1.75$--$1.80\\text{ GeV}$ without Layer-2 $1/(3\\pi)$ multipliers, "
+            "Priorities \\#11--\\#12, alongside 51 machine-checked Lean 4 theorems); "
             "and evaluates $\\mathbb{CP}^{47}_{\\mathrm{fix}}$ seesaw leptogenesis "
             "($\\eta_B \\in [2.27, 6.20]\\times 10^{-10}$) and full 3-pion Zeldovich $H_0 = 65.95 \\pm 2.00_{\\mathrm{ChPT}}\\text{ km/s/Mpc}$."
         ),

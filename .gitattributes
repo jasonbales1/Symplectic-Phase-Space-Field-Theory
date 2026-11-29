@@ -279,3 +279,14 @@ cufd_twoloop_chpt_p6_weinberg_cottingham_derivation.md -text
 cufd_step30_vs_imsrg2star_heavy_nuclei_pb208_0vbb_derivation.md -text
 cufd_zero_dm_full_volume_gsmf_shear_lyalpha_derivation.md -text
 cufd_lattice_su3_4d_wilson_string_tension_and_journal_suite_v53_derivation.md -text
+
+# Protect compiled PDFs/PNGs as strict binary and preserve pure-LF streams on SPSFT v1.0.0 sources:
+*.pdf binary
+*.png binary
+*.md -text
+lean/**/*.lean -text
+lean/lean-toolchain -text
+lean/lakefile.toml -text
+spsft/**/*.py -text
+future_research/*.py -text
+tests/*.py -text
