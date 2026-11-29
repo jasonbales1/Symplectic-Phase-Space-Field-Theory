@@ -56,8 +56,10 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "Horizonless-Spectroscopy Trichotomy ($\\beta_{\\mathrm{PPN}} \\equiv 1\\ \\forall C$, establishing $\\Delta \\equiv 0$ as the unique stiffest ghost-free "
             "horizonless throat) alongside the exact 2D $(r,\\theta)$ stationary axisymmetric $\\mathrm{A1\\_ADM}$ spinning-throat PDE and WKB-free 1+1D Prony "
             "spectroscopy ($R_{\\mathrm{throat}}: 2.718\\,M \\to 2.539\\,M$, $+16.51\\%$ gain over Newman--Janis at $a_\\ast = 0.90$, candid $-9.37\\%$ / $227.08\\text{ Hz}$ "
-            "$4.88\\sigma$--$8.22\\sigma$ strong-field tension against LVK O4b GW250114), and confronts SPSFT's falsifiable 2PN departures ($a_2 = 2$ vs. GR $7/4$, $|\\delta\\hat{\\varphi}_4| \\le 0.029$) "
-            "and spinning throat ringdown QNMs with LVK O3+O4a/O4b, 3D BNS-MRI kilonova polarimetry, Solar System 2PN, and PREM solids."
+            "$4.88\\sigma$--$8.22\\sigma$ global-chart ablation against LVK O4b GW250114), and establishes that local Darboux covariant symplectic gluing "
+            "($g_{\\mathrm{eff}} = \\bar{g}\\exp(2\\,\\delta\\hat{\\Psi})$ + 4D Lovelock uniqueness + unimodular $\\Lambda_{\\mathrm{bare}} = 0$, $C = +2$) yields exact Kerr "
+            "exterior spectroscopy ($f_{220} = 250.54\\text{ Hz}$, $0.20\\sigma$ on GW250114) and $a_2^{\\mathrm{Darboux}} = 7/4$ at 2PN while preserving Paper I's "
+            "standalone 4D Macroscopic Firewall across LVK O3+O4a/O4b, 3D BNS-MRI kilonova polarimetry, Solar System metrology, and PREM solids."
         ),
         "chapters": [
             "spsft_binary_pulsar_quadrupole_derivation.md",

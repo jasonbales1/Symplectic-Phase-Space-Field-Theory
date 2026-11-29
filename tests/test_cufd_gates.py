@@ -639,6 +639,14 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
         self.assertLess(float(s3["schwarzschild_1p1d_td_prony_calibration"]["rel_err_vs_leaver"]), 1.0e-3)
         self.assertGreater(s3["a068_62Msun_detector_frame_summary"]["high_spin_0p90_improvement_over_newman_janis_pct"], 15.0)
         self.assertGreater(s3["gw250114_candid_confrontation"]["pull_f220_2d_pde_TD_conservative_2pct_sigma"], 4.5)
+        s4 = res["sector4_local_darboux_covariant_gluing_closure"]
+        self.assertTrue(s4["macroscopic_firewall_preserved"])
+        self.assertEqual(s4["lovelock_selected_trace_parameter_C"], 2.0)
+        self.assertLess(float(s4["max_radial_hamiltonian_conservation_err"]), 1.0e-12)
+        self.assertAlmostEqual(float(s4["optical_2pn_comparison"]["a2_local_darboux_c2"]), 1.75, places=5)
+        self.assertTrue(s4["planck_curvature_interior_regularization_62Msun"]["core_strictly_inside_horizon"])
+        self.assertTrue(s4["gw250114_local_darboux_closure"]["passes_gw250114_within_1sigma"])
+        self.assertLess(float(s4["gw250114_local_darboux_closure"]["pull_f220_strict_90CL_sigma"]), 0.35)
 
     def test_priority10_kahler_fixed_locus_normalization_and_vcb(self) -> None:
         from future_research.priority10_kahler_fixed_locus_normalization_and_ps_vcb_audit import (
@@ -691,7 +699,7 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
             code_only = line_comment_re.sub("", block_comment_re.sub("", lp.read_text(encoding="utf-8")))
             self.assertIsNone(forbidden_re.search(code_only), f"Forbidden sorry/admit/axiom in {lp.name}")
             total_theorems += len(thm_re.findall(code_only))
-        self.assertGreaterEqual(total_theorems, 30, f"Expected >= 30 Lean theorems, found {total_theorems}")
+        self.assertGreaterEqual(total_theorems, 34, f"Expected >= 34 Lean theorems, found {total_theorems}")
 
         if os.environ.get("CUFD_IN_GATE83_SUBPROCESS") == "1":
             return

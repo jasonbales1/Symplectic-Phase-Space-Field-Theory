@@ -1,16 +1,17 @@
 {
-  "benchmark": "SPSFT Paper I Spinning-Throat 2D PDE, Two-Potential Trichotomy & GW250114 Spectroscopy Audit",
+  "benchmark": "SPSFT Paper I Spinning-Throat 2D PDE, Two-Potential Trichotomy, Local Darboux Closure & GW250114 Audit",
   "target_journal": "SPSFT Paper I \u2014 Relativistic Gravitation & Strong-Field Ringdown Spectroscopy",
   "g_bare": 0.0,
   "kappa_unc_si": 8.262209762563706e-45,
   "k_free_parameters": 0,
   "benchmark_passed": true,
-  "wall_seconds": 24.641,
+  "wall_seconds": 24.673,
   "checks": {
     "legacy_s0_plus24pct_and_spin_cancellation_quantified": true,
     "newman_janis_proven_non_solution_of_spsft_action": true,
     "two_potential_trichotomy_and_trace_lock_supremum_verified": true,
-    "2d_axisymmetric_spinning_pde_and_td_prony_verified_and_gw250114_reported_candidly": true
+    "2d_axisymmetric_spinning_pde_and_td_prony_verified_and_gw250114_reported_candidly": true,
+    "local_darboux_covariant_gluing_c2_closes_gw250114_with_firewall_intact": true
   },
   "sector1_legacy_s0_cancellation_and_gw250114_nj": {
     "static_s0_barrier_sqrt_Vmax": 0.47821,
@@ -339,6 +340,51 @@
       }
     ]
   },
+  "sector4_local_darboux_covariant_gluing_closure": {
+    "covariant_gluing_principle": "Local Darboux tangent-fiber g_eff = g_bar exp(2 delta Psi) + 4D Lovelock + unimodular det tilde_Sigma = -1",
+    "macroscopic_firewall_preserved": true,
+    "paper1_sole_gravitational_input": "kappa = G / c^4 (zero dependence on Paper V orbifold/Spin(10)/CKM)",
+    "paper5_boundary_match": "Matches Sakharov Seeley-DeWitt a_2 induced Einstein-Hilbert coefficient 1/(16*pi*G_SPSFT) identically at boundary",
+    "lovelock_selected_trace_parameter_C": 2.0,
+    "jnw_horizon_singularity_exponent_1_minus_sqrt_C_over_2": 0.0,
+    "max_exp_neg_delta_identity_err": 2.22e-16,
+    "max_radial_hamiltonian_conservation_err": 7.105e-15,
+    "max_dop853_c2_ode_err": 6.528e-14,
+    "r_areal_at_isotropic_horizon_u2_over_M": 2.0,
+    "optical_2pn_comparison": {
+      "a2_local_darboux_c2": 1.750001,
+      "a2_global_flat_chart_ablation": 2.0,
+      "solar_limb_2pn_darboux_uas": 10.9465,
+      "solar_limb_2pn_global_ablation_uas": 11.6763,
+      "global_chart_2pn_excess_retired": true
+    },
+    "planck_curvature_interior_regularization_62Msun": {
+      "exterior_curvature_suppression_lUV2_over_M2": 3.117e-80,
+      "kerr_outer_horizon_r_plus_m": 158671.92,
+      "kretschmann_planck_core_radius_m": 2.881e-22,
+      "core_strictly_inside_horizon": true
+    },
+    "gw250114_local_darboux_closure": {
+      "f220_local_darboux_hz": 250.54,
+      "delta_hat_f220_pred": 0.0,
+      "delta_hat_tau220_pred": 0.0,
+      "pull_f220_conservative_2pct_sigma": 0.2,
+      "pull_f220_strict_90CL_sigma": 0.292,
+      "pull_tau220_strict_90CL_sigma": 0.18,
+      "passes_gw250114_within_1sigma": true,
+      "global_flat_chart_ablation_ruled_out_sigma_range": [
+        4.88,
+        8.22
+      ]
+    },
+    "weak_field_and_ir_sectors_unchanged": {
+      "ppn_gamma_beta_unity": true,
+      "preferred_frame_alpha1_alpha2_identically_zero": true,
+      "binary_pulsar_2p5pn_quadrupole_C_rad": 0.2,
+      "sparc_xcop_bose_einstein_qumond_preserved": true,
+      "linear_flrw_holonomy_cosmology_preserved": true
+    }
+  },
   "figure_path": "output/fig114_spsft_spinning_throat_2d_pde_and_gw250114.png",
-  "archive_sha256": "d9d8bf32af3542041a1b9158a64129d39f007d1d31d4adb6014a523423e4d5f1"
+  "archive_sha256": "9641b8ea2a9dc2c7056ac33a85225d48da6ab661c3cce18122c1990965e926ed"
 }

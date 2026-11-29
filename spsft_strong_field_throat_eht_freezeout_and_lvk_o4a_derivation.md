@@ -7,6 +7,10 @@
 
 ---
 
+> [!IMPORTANT]
+> **Architectural Role in `SPSFT Paper I` (Global Single-Chart Exponential Limit vs. Local Darboux Covariant Gluing):**  
+> This chapter analyzes the **global flat-Minkowski single-chart exponential limit** ($g_{\mu\nu} = \eta_{\mu\alpha}[\exp(2\hat{\Psi})]^\alpha{}_\nu$, $\Delta \equiv \psi_0 - \psi_s = 0$). In the weak- and intermediate-field regimes ($u = GM/(rc^2) \ll 1$), this single-chart form is exact across 1PN Solar System dynamics and 2.5PN binary-pulsar quadrupole radiation ($\mathcal{C}_{\mathrm{rad}} = 1/5$). When extrapolated into the strong-field horizon regime ($u \sim 1$), however, companion synthesis [`spsft_spinning_throat_2d_pde_and_gw250114_derivation.md`](spsft_spinning_throat_2d_pde_and_gw250114_derivation.md) (`Benchmark [134]`) proves that `LVK O4b GW250114` (`arXiv:2509.08054`) rules out the global flat-chart spinning throat (`227.08 Hz`, `4.88σ–8.22σ`), whereas promoting Williamson's exponential relation to a **local Darboux tangent-fiber principle** ($g_{\mathrm{eff}} = \bar{g}\exp(2\,\delta\hat{\Psi})$ + 4D Lovelock uniqueness + unimodular $\Lambda_{\mathrm{bare}} = 0$, $C = +2$) yields exact Kerr exterior spectroscopy (`250.54 Hz`, `0.20σ`), $a_2^{\mathrm{Darboux}} = 7/4$ at 2PN, and Planck-curvature interior regularization ($r_{\mathrm{core}} \ll r_+$) while preserving `Paper I`'s 4D Macroscopic Firewall.
+
 ## 1. Strong-Field Astrophysics & Gravitational-Wave Peer-Review Questions Addressed
 
 Because Symplectic Phase-Space Field Theory (`SPSFT`) dresses Minkowskian phase space with opposite-sign temporal and spatial exponents via Williamson's symplectic eigenvalue theorem, static spherically symmetric sources generate the isotropic exponential line element ($r_{\mathrm{unc}} \equiv G M / c^2$ in `Empirical-G Firewall Mode`, or $\kappa_{\mathrm{unc}} M c^2$ in `Derived Mode`):

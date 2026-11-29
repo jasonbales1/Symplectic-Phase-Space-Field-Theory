@@ -14,7 +14,8 @@ SPSFT mathematical formalization suite:
     deformed kinetic LLR `β_PPN` bound, universally quantified 5×5 Lindblom-Scheel Friedrichs
     symmetric-hyperbolicity `S_5 = S_5^T ≻ 0` & `S_5 A_5 = (S_5 A_5)^T`, real-analytic
     `HasDerivAt` QUMOND `Q_BE'(Y) = ν_BE(√Y)` & 3D Debye `I_Debye'(s) = s^3 ν_BE(s)`,
-    `a_{0,3D} = c H_0 / (π √3)`, and Gunn-Gott `ψ_crit^EdS = 9 π^2 α_EM^2 Ω_b^3`).
+    `a_{0,3D} = c H_0 / (π √3)`, Gunn-Gott `ψ_crit^EdS = 9 π^2 α_EM^2 Ω_b^3`, Two-Potential
+    `(ψ_0, ψ_s)` Trichotomy, and Local Darboux `C = +2` isotropic Schwarzschild/2PN optical closure).
 -/
 
 import SPSFTLean.Tier1Microscopic

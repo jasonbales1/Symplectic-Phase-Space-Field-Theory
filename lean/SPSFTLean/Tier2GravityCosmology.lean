@@ -18,6 +18,11 @@ differential-algebraic, matrix-hyperbolicity, and QUMOND/Debye theorems of SPSFT
      `I_Debye'(s) = s^3 / (1 - e^{-s})`, the 3D horizon acceleration projection
      `a_{0,3D} = (2/√3)(c H_0 / 2π) = c H_0 / (π √3)`, and exact `(G, H_0, c)` cancellation
      in the Gunn-Gott virial cluster threshold `ψ_crit^EdS = 9 π^2 α_EM^2 Ω_b^3` (`Papers II & III`).
+  4. Two-Potential `(ψ_0, ψ_s)` Trichotomy & Local Darboux `C = +2` Covariant Gluing (`Benchmark [134]`, `Paper I`):
+     exact Cassini `γ_PPN = 1` diagonalization `-2(ψ_0')^2 + C(ψ_0' - ψ_s')^2`, Euclidean `C < 0`
+     `arctan` softness `0 < ψ_0'(u) ≤ 1`, `HasDerivAt` + radial Hamiltonian `H_u = -2` conservation
+     at the unique horizon-regular Lovelock point `C = 2` (`1 - √(C/2) = 0`), and exact `a_2 = 7/4`
+     isotropic optical refractive expansion vs. global flat-chart `a_2 = 2` ablation.
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -496,10 +501,11 @@ theorem quadrupole_tt_angular_average_one_fifth :
     ttNormFactor = 2 / 5 ∧ cRad = 1 / 5 := by
   norm_num
 
-/-- **2PN Optical Metric Coefficient & Limb-Deflection Ratio (`Paper I`):**
-Expanding `n_opt(ψ) = e^{2ψ} = 1 + 2ψ + 2ψ^2 + ...` (`(d^2/dψ^2)(e^{2ψ})|_{ψ=0} / 2! = 2`)
-versus isotropic Schwarzschild `(1 + ψ/2)^3 / (1 - ψ/2) = 1 + 2ψ + (7/4)ψ^2 + ...` gives
-`a_2^SPSFT = 2`, `Δa_2 = 1/4`, and limb-deflection excess `(4π - (15/4)π) / ((15/4)π) = 1/15`. -/
+/-- **Global Flat-Chart Exponential 2PN Optical Ablation (`Paper I`):**
+Expanding the global single-chart optical index `n_opt^global(ψ) = e^{2ψ} = 1 + 2ψ + 2ψ^2 + ...`
+(`(d^2/dψ^2)(e^{2ψ})|_{ψ=0} / 2! = 2`) versus local Darboux isotropic Schwarzschild
+`(1 + ψ/2)^3 / (1 - ψ/2) = 1 + 2ψ + (7/4)ψ^2 + ...` gives `a_2^global = 2`, `Δa_2 = 1/4`,
+and global-chart limb-deflection excess `(4π - (15/4)π) / ((15/4)π) = 1/15`. -/
 theorem optical_2pn_coefficient_and_solar_limb_excess :
     HasDerivAt (fun psi : ℝ => 2 * Real.exp (2 * psi)) 4 0 ∧
     (4 : ℚ) / 2 = 2 ∧
@@ -534,6 +540,127 @@ theorem epoch_invariant_baryon_to_matter_ratio (omegaB a3Inv : ℝ)
   rw [hm]
   dsimp [rhoB]
   field_simp [hob, ha, hpi]
+  ring
+
+/-! ## 4. Two-Potential `(ψ_0, ψ_s)` Trichotomy & Local Darboux `C = +2` Closure (`Benchmark [134]`, `Paper I`) -/
+
+/-- **Two-Potential Cassini Diagonalization Identity (`Benchmark [134]`, `Paper I`):**
+Enforcing `γ_PPN = 1` (`B = -C`, so `ψ_s` decouples from `ψ_0` at 1PN) and Newtonian normalization
+(`A - C = -2`) diagonalizes the general static quadratic kinetic form
+`A (ψ_0')^2 + 2 B ψ_0' ψ_s' + C (ψ_s')^2` to `-2 (ψ_0')^2 + C (ψ_0' - ψ_s')^2` for all `(ψ_0', ψ_s', C)`. -/
+theorem two_potential_diagonalization_identity (dpsi0 dpsis cTrace : ℝ) :
+    (cTrace - 2) * dpsi0 ^ 2 + 2 * (-cTrace) * dpsi0 * dpsis + cTrace * dpsis ^ 2 =
+      -2 * dpsi0 ^ 2 + cTrace * (dpsi0 - dpsis) ^ 2 := by
+  ring
+
+/-- **Euclidean Trace (`C = -c_abs < 0`) Arctan Solution & Universal Softness (`Benchmark [134]`):**
+For any `c_abs > 0` and `atanFn` satisfying `atanFn'(x) = 1 / (1 + x^2)` at `x = u / √(2 c_abs)`,
+`ψ_0(u) = √(2 c_abs) atanFn(u / √(2 c_abs))` and `Δ(u) = -ln(1 + u^2 / (2 c_abs))` satisfy
+`ψ_0'(u) = 1 / (1 + u^2 / (2 c_abs)) = e^{+Δ(u)}` and `0 < ψ_0'(u) ≤ 1` (strictly softer than `Δ ≡ 0`). -/
+theorem two_potential_euclidean_arctan_softness_hasDerivAt
+    (atanFn : ℝ → ℝ) (cAbs u : ℝ) (hcAbs : 0 < cAbs)
+    (hAtan : HasDerivAt atanFn (1 / (1 + (u / Real.sqrt (2 * cAbs)) ^ 2))
+      (u / Real.sqrt (2 * cAbs))) :
+    HasDerivAt (fun v => Real.sqrt (2 * cAbs) * atanFn (v / Real.sqrt (2 * cAbs)))
+      (1 / (1 + u ^ 2 / (2 * cAbs))) u ∧
+    HasDerivAt (fun v => -Real.log (1 + v ^ 2 / (2 * cAbs)))
+      (-u / (cAbs * (1 + u ^ 2 / (2 * cAbs)))) u ∧
+    0 < 1 / (1 + u ^ 2 / (2 * cAbs)) ∧
+    1 / (1 + u ^ 2 / (2 * cAbs)) ≤ 1 := by
+  set s := Real.sqrt (2 * cAbs)
+  have h2c : 0 < 2 * cAbs := by linarith
+  have hs_pos : 0 < s := Real.sqrt_pos.mpr h2c
+  have hs_ne : s ≠ 0 := hs_pos.ne'
+  have hs_sq : s ^ 2 = 2 * cAbs := Real.sq_sqrt h2c.le
+  have hu2_nonneg : 0 ≤ u ^ 2 / (2 * cAbs) := div_nonneg (sq_nonneg u) h2c.le
+  have hden_pos : 0 < 1 + u ^ 2 / (2 * cAbs) := by linarith
+  have hden_ne : 1 + u ^ 2 / (2 * cAbs) ≠ 0 := hden_pos.ne'
+
+  have hlin : HasDerivAt (fun v => v / s) (1 / s) u := by
+    simpa [one_div] using (hasDerivAt_id u).div_const s
+  have hatan_comp : HasDerivAt (fun v => atanFn (v / s))
+      ((1 / (1 + (u / s) ^ 2)) * (1 / s)) u := hAtan.comp u hlin
+  have hpsi0_raw := hatan_comp.const_mul s
+  have hpsi0 : HasDerivAt (fun v => s * atanFn (v / s)) (1 / (1 + u ^ 2 / (2 * cAbs))) u := by
+    convert hpsi0_raw using 1
+    rw [div_pow, hs_sq]
+    field_simp [hs_ne, hden_ne]
+    ring
+
+  have hquad := (hasDerivAt_const u (1 : ℝ)).add ((hasDerivAt_pow 2 u).div_const (2 * cAbs))
+  have hdelta_raw := (hquad.log hden_ne).neg
+  have hdelta : HasDerivAt (fun v => -Real.log (1 + v ^ 2 / (2 * cAbs)))
+      (-u / (cAbs * (1 + u ^ 2 / (2 * cAbs)))) u := by
+    convert hdelta_raw using 1
+    push_cast
+    field_simp [hcAbs.ne', hden_ne]
+    ring
+
+  have hpos_d : 0 < 1 / (1 + u ^ 2 / (2 * cAbs)) := div_pos one_pos hden_pos
+  have hle_one : 1 / (1 + u ^ 2 / (2 * cAbs)) ≤ 1 := by
+    rw [div_le_iff₀ hden_pos, one_mul]
+    linarith
+
+  exact ⟨hpsi0, hdelta, hpos_d, hle_one⟩
+
+/-- **Local Darboux `C = +2` Isotropic Schwarzschild ODE & Radial Hamiltonian Conservation (`Paper I`):**
+At the unique Lovelock/Einstein-Hilbert horizon-regular point `C = 2` (`1 - √(C/2) = 0`), on the
+exterior isotropic domain `u ∈ (-2, 2)`, `ψ_0(u) = ln(2 + u) - ln(2 - u)` and `Δ(u) = -ln(1 - u^2 / 4)`
+satisfy `ψ_0'(u) = 4 / (4 - u^2) = e^{+Δ(u)}`, `Δ'(u) = 2 u / (4 - u^2)`, and exact conservation of
+the radial Hamiltonian `H_u = -2 e^{-Δ} (ψ_0')^2 + 2 e^{-Δ} (Δ')^2 = -2`. -/
+theorem local_darboux_c2_isotropic_schwarzschild_hasDerivAt
+    (u : ℝ) (hu_lo : -2 < u) (hu_hi : u < 2) :
+    1 - Real.sqrt ((2 : ℝ) / 2) = 0 ∧
+    HasDerivAt (fun v => Real.log (2 + v) - Real.log (2 - v)) (4 / (4 - u ^ 2)) u ∧
+    HasDerivAt (fun v => -Real.log (1 - v ^ 2 / 4)) (2 * u / (4 - u ^ 2)) u ∧
+    (-2 * (1 - u ^ 2 / 4) * (4 / (4 - u ^ 2)) ^ 2 +
+      2 * (1 - u ^ 2 / 4) * (2 * u / (4 - u ^ 2)) ^ 2 = -2) := by
+  have hjnv : 1 - Real.sqrt ((2 : ℝ) / 2) = 0 := by norm_num
+  have h2pu : 0 < 2 + u := by linarith
+  have h2mu : 0 < 2 - u := by linarith
+  have h4fac : 4 - u ^ 2 = (2 + u) * (2 - u) := by ring
+  have h4pos : 0 < 4 - u ^ 2 := by
+    rw [h4fac]
+    exact mul_pos h2pu h2mu
+  have h1m_pos : 0 < 1 - u ^ 2 / 4 := by linarith
+
+  have hp := (hasDerivAt_const u (2 : ℝ)).add (hasDerivAt_id u)
+  have hm := (hasDerivAt_const u (2 : ℝ)).sub (hasDerivAt_id u)
+  have hpsi_raw := (hp.log h2pu.ne').sub (hm.log h2mu.ne')
+  have hpsi : HasDerivAt (fun v => Real.log (2 + v) - Real.log (2 - v)) (4 / (4 - u ^ 2)) u := by
+    convert hpsi_raw using 1
+    rw [h4fac]
+    field_simp [h2pu.ne', h2mu.ne']
+    ring
+
+  have hq := (hasDerivAt_const u (1 : ℝ)).sub ((hasDerivAt_pow 2 u).div_const 4)
+  have hd_raw := (hq.log h1m_pos.ne').neg
+  have hd : HasDerivAt (fun v => -Real.log (1 - v ^ 2 / 4)) (2 * u / (4 - u ^ 2)) u := by
+    convert hd_raw using 1
+    push_cast
+    field_simp [h1m_pos.ne', h4pos.ne']
+    ring
+
+  have hham : -2 * (1 - u ^ 2 / 4) * (4 / (4 - u ^ 2)) ^ 2 +
+      2 * (1 - u ^ 2 / 4) * (2 * u / (4 - u ^ 2)) ^ 2 = -2 := by
+    field_simp [h4pos.ne']
+    ring
+
+  exact ⟨hjnv, hpsi, hd, hham⟩
+
+/-- **Local Darboux `C = +2` Optical Refractive Index (`a_2 = 7/4`) vs. Global Flat Chart (`a_2 = 2`):**
+For every `u < 2`, the local Darboux isotropic optical refractive index `n_opt^Darboux(u) = (1 + u/2)^3 / (1 - u/2)`
+equals `1 + 2 u + (7/4) u^2 + u^3 / (1 - u/2)`, proving its exact 2PN quadratic coefficient is `a_2^Darboux = 7/4`
+(with cubic remainder `O(u^3)`), retiring the global flat-chart `a_2^global = 2` excess (`2 - 7/4 = 1/4`). -/
+theorem local_darboux_vs_global_chart_optical_2pn (u : ℝ) (hu : u < 2) :
+    (1 + u / 2) ^ 3 / (1 - u / 2) - (1 + 2 * u + (7 / 4 : ℝ) * u ^ 2) =
+      u ^ 3 / (1 - u / 2) ∧
+    (7 / 4 : ℚ) + 1 / 4 = 2 := by
+  have hden : 1 - u / 2 ≠ 0 := by linarith
+  have hid : (1 + u / 2) ^ 3 =
+      (1 + 2 * u + (7 / 4 : ℝ) * u ^ 2) * (1 - u / 2) + u ^ 3 := by ring
+  refine ⟨?_, by norm_num⟩
+  rw [hid, add_div, mul_div_cancel_right₀ _ hden]
   ring
 
 end SPSFTLean.Tier2
