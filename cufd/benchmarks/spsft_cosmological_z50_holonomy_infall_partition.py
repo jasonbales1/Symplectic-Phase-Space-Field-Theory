@@ -49,6 +49,17 @@ and Paper III (galactic RAR vs. rich galaxy clusters):
        rich cluster (`sigma_v ~ 980 km/s >> 226 km/s`) overcomes the Jeans barrier and
        accretes `M_hol(< R_200) / M_b(< R_200) = 5.14` (`-> 2*pi - 1`) with a `152 kpc`
        compact core.
+
+  4. Methodological Scope Disclosure (External Audit Alignment):
+     In this late-time (`z = 50 -> 0`, `L_box = 24 Mpc`) quasi-hydrostatic cosmic-web partition
+     prototype, `sigma_crit^EdS = 226.13 km/s` is modeled as a barotropic logarithmic enthalpy
+     to capture nonlinear post-turnaround virial phase-space exclusion on sub-255 kpc scales.
+     A homogeneous linear sound speed `c_s = 226 km/s` cannot be extrapolated to linear `z >> 50`
+     perturbations, where its multi-Mpc Jeans length would erase CMB acoustic peaks and Ly-alpha
+     forest structure. The single covariant relativistic condensate formulation in which linear
+     perturbations remain cold (`c_s(k_CMB) < 10^-10 c`, `c_s(k_Lya) < 2 km/s`) while nonlinear
+     virialized potential wells experience dynamic `Psi_crit^EdS` phase-space exclusion is
+     implemented in `cufd/benchmarks/spsft_unified_covariant_condensate_and_audit_remediation.py`.
 """
 
 from __future__ import annotations

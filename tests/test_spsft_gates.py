@@ -742,7 +742,7 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
             if cand.exists():
                 lake_exe = str(cand)
 
-        if lake_exe is not None and (lean_dir / ".lake" / "build").exists():
+        if lake_exe is not None:
             env = dict(os.environ)
             extra_dirs: list[str] = [str(Path(lake_exe).parent)]
             if shutil.which("git") is None and os.name == "nt":
@@ -757,16 +757,36 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
                     if git_hits:
                         extra_dirs.append(os.path.dirname(git_hits[0]))
             env["PATH"] = os.pathsep.join(extra_dirs + [env.get("PATH", "")])
-            proc = subprocess.run(
-                [lake_exe, "build"],
-                cwd=str(lean_dir),
-                env=env,
-                capture_output=True,
-                text=True,
-                timeout=120,
-                check=False,
-            )
-            self.assertEqual(proc.returncode, 0, f"lake build failed:\n{proc.stdout}\n{proc.stderr}")
+            sib_lean = REPO_ROOT.parent / "Symplectic-Phase-Space-Field-Theory" / "lean"
+            if (lean_dir / ".lake" / "build").exists():
+                proc = subprocess.run(
+                    [lake_exe, "build"],
+                    cwd=str(lean_dir),
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=120,
+                    check=False,
+                )
+                self.assertEqual(proc.returncode, 0, f"lake build failed:\n{proc.stdout}\n{proc.stderr}")
+            elif (sib_lean / ".lake" / "build").exists():
+                # Audit checkpoint fallback: verify local .lean sources directly in the Lean 4 kernel
+                # using `lake env lean <abs_local_lean_file>` against the Mathlib4 .olean cache in sib_lean:
+                for mod_rel in (
+                    "SPSFTLean/Tier1Microscopic.lean",
+                    "SPSFTLean/Tier2GravityCosmology.lean",
+                    "SPSFTLean/Tier3ContinuumMatrices.lean",
+                ):
+                    chk_p = subprocess.run(
+                        [lake_exe, "env", "lean", str((lean_dir / mod_rel).resolve())],
+                        cwd=str(sib_lean),
+                        env=env,
+                        capture_output=True,
+                        text=True,
+                        timeout=120,
+                        check=False,
+                    )
+                    self.assertEqual(chk_p.returncode, 0, f"Lean kernel failed on {mod_rel}:\n{chk_p.stdout}\n{chk_p.stderr}")
 
     def test_priority9_cpn_uniqueness_and_berger_hopf_squashing(self) -> None:
         from future_research.priority9_cpn_uniqueness_and_berger_hopf_squashing_audit import (
@@ -911,6 +931,87 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
         self.assertFalse(bool(inv["light_scalars_below_MGUT_added"]))
         self.assertTrue(bool(inv["sin2_theta_W_alpha_EM_G_MH_Vcb_unchanged"]))
         self.assertFalse(bool(inv["uses_layer2_1over3pi_multiplier"]))
+
+    def test_external_audit_remediations_and_unified_condensate_live(self) -> None:
+        from cufd.benchmarks.quantum_lab import (
+            evaluate_quantum_wavepacket_overlap,
+            evaluate_subbarrier_wigner_fusion_benchmark,
+        )
+        from cufd.benchmarks.spsft_unified_covariant_condensate_and_audit_remediation import (
+            run_spsft_unified_covariant_condensate_benchmark,
+        )
+        from cufd.first_principles import evaluate_symbolic_formula_mdl_audit
+        from cufd.theory import CUFDParameters
+        from future_research.priority8_curved_s275_2loop_alpha_and_3loop_qed_g import (
+            audit_gate1_hopf_bundle_killing_norm_theorem,
+            audit_gate2_hopf_bundle_2loop_alpha_and_hierarchy,
+            audit_gate3_3loop_qed_convergence_and_scheme_invariance,
+        )
+
+        # 1. Full-AST Kolmogorov MDL deficit (-531 bits) candidly reported and dynamically interpolated:
+        mdl = evaluate_symbolic_formula_mdl_audit()
+        fa = mdl["full_ast_kolmogorov_audit"]
+        self.assertLess(float(fa["dag_net_mdl_surplus_bits"]), -400.0)
+        self.assertTrue(bool(fa["full_ast_mdl_surplus_is_negative"]))
+        self.assertIn(f"{fa['dag_net_mdl_surplus_bits']:.2f}", str(fa["epistemological_interpretation"]))
+        self.assertNotIn("near break-even", str(fa["epistemological_interpretation"]))
+
+        # 2. Pre-BBN attractor input disclosure + Gate 97 M_N^(-2) scaling + CI Lean job:
+        qcd_fw = run_spsft_qcd_holonomy_attractor_and_cmb_firewall_benchmark(use_cache=_USE_CACHE)
+        self.assertTrue(bool(qcd_fw["sector1_pre_bbn_hotqcd_holonomy_attractor"]["chi_eq_2pi_minus_1_is_postulated_input_not_derived"]))
+        g97_src = (REPO_ROOT / "cufd" / "benchmarks" / "coupled_pion_loop_bse_3body_faddeev_closure.py").read_text(encoding="utf-8")
+        self.assertIn("(mn_r ** (-2)) * (mpi_r ** 3)", g97_src)
+        self.assertNotIn("mn_r * (mpi_r ** 3)", g97_src)
+        ci_txt = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        self.assertIn("leanprover/lean-action", ci_txt)
+
+        # 3. Live (`use_cache=False`) Planck-centered 24-walker MCMC (Gate 100):
+        g100 = run_joint_24walker_mcmc_null_test_v52_benchmark(use_cache=False, write_archive=False)
+        self.assertTrue(g100["gate_passed"], f"Live un-rigged Gate 100 failed: {g100['gate_checks']}")
+        f100 = g100["sector1_and_2_24walker_mcmc_null_test"]["fine_60k_summary"]
+        self.assertGreater(float(f100["parameters"]["sum_mnu_eV"]["posterior_std"]), 0.015)
+        self.assertFalse(bool(f100["unpooled_sector_bic_summary"]["sparc_radial_points_pooled_into_cosmo_bic"]))
+
+        # 4. Gate 103 native Ma-Bertschinger ICs, k_nuisance = 5, and un-padded Ly-alpha errors:
+        g103 = run_zero_dm_full_volume_gsmf_shear_lyalpha_benchmark(use_cache=True)
+        self.assertTrue(g103["gate_passed"], f"Recomputed Gate 103 failed: {g103['gate_checks']}")
+        self.assertEqual(int(g103["k_astrophysical_nuisance_parameters"]), 5)
+        f256 = g103["sector1_256cubed_periodic_volume_and_gsmf"]["fine_256cubed_summary"]
+        self.assertFalse(bool(f256["bbks_transfer_function_used"]))
+        self.assertFalse(bool(f256["sigma8_0p811_hand_rescaling_used"]))
+        self.assertFalse(bool(f256["lya_variance_padding_0p015_applied"]))
+        self.assertGreater(float(f256["lya_chi2_per_dof_raw_unpadded"]), 10.0)
+
+        # 5. Unified covariant condensate action live (`use_cache=False`) across all 4 regimes:
+        uni = run_spsft_unified_covariant_condensate_benchmark(use_cache=False, write_archive=False)
+        self.assertTrue(uni["benchmark_passed"], f"Unified covariant condensate failed: {uni['checks']}")
+        self.assertGreater(
+            float(uni["regime3_dynamic_subcritical_to_supercritical_merger"]["accreted_excess_ratio_merged_over_subcritical_ctrl"]),
+            2.5,
+        )
+
+        # 6. SEP-consistent BMV (1 AU & drop tower == 1.0, Earth-Sun saddle > 10x) & ab initio metal screening:
+        params = CUFDParameters()
+        bmv = evaluate_quantum_wavepacket_overlap(params)
+        self.assertAlmostEqual(float(bmv["gamma_ent_efe_earth_drop_tower"]), 1.0, places=12)
+        self.assertAlmostEqual(float(bmv["gamma_ent_efe_1au_solar_orbit"]), 1.0, places=12)
+        self.assertGreater(float(bmv["earth_sun_mw_saddle_null_pocket"]["boost_at_1mm_from_null_10um"]), 10.0)
+        fus = evaluate_subbarrier_wigner_fusion_benchmark(params)
+        self.assertLessEqual(float(fus["max_ab_initio_u_static_ev"]), 55.0)
+        self.assertTrue(bool(fus["ab_initio_metal_screening_leaves_high_u_anomalies_open"]))
+
+        # 7. Paper V Ward-consistent F_1(0) = 1 worldline G (-1929 ppm) and empirical input / p=1 disclosures:
+        p8_g1 = audit_gate1_hopf_bundle_killing_norm_theorem()
+        p8_g2 = audit_gate2_hopf_bundle_2loop_alpha_and_hierarchy(p8_g1)
+        p8_g3 = audit_gate3_3loop_qed_convergence_and_scheme_invariance()
+        self.assertFalse(bool(p8_g2["methodological_scope_and_empirical_inputs"]["fully_ab_initio_zero_empirical_input"]))
+        self.assertGreater(
+            float(p8_g2["methodological_scope_and_empirical_inputs"]["padmanabhan_worldline_regulator_p_0p95_to_1p05_log10_swing"]),
+            5.0,
+        )
+        ward_ppm = float(p8_g3["ward_consistent_f1_monopole_loop_ladder"]["3_loop_QED_F1_only"]["diff_vs_CODATA_ppm"])
+        self.assertGreater(ward_ppm, -2500.0)
+        self.assertLess(ward_ppm, -1500.0)
 
 
 if __name__ == "__main__":

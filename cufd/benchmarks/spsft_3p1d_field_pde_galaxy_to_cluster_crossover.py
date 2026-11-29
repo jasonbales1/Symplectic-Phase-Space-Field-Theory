@@ -43,6 +43,17 @@ field PDE system (`n_particles == 0`, `G_bare == 0.0`, `zero` `if is_cluster:` f
      - Gate 4 (Continuous Virial Phase Diagram Across 5 Decades in Halo Mass):
        Maps the smooth zero-knob crossover across `LITTLE THINGS` dwarfs, `NGC 1052-DF2`,
        `SPARC` spirals, poor/rich groups (`sigma_crit = 226.1 km/s`), `X-COP` clusters, and `1E 0657-558`.
+
+  3. Methodological Scope Disclosure (External Audit Alignment):
+     In this isolated-box prototype solver, the bi-Helmholtz virial weight `w_hol(x)` sets the
+     initial `t = 0` bound-condensate normalization `|chi_hol(x, 0)|^2` and evolves unitarily
+     (norm-preserving) for `t > 0`, which models pre-assembled galaxies and clusters over a
+     single dynamical crossing time (~0.5-1.0 Gyr) without N-body particles, but cannot by itself
+     accrete new condensate during a subcritical-to-supercritical group merger unless coupled to
+     the ambient cosmic reservoir. Dynamic `t > 0` accretion from a uniform background during a
+     subcritical-to-supercritical merger under a single covariant chemical-potential barrier is
+     implemented and verified live in
+     `cufd/benchmarks/spsft_unified_covariant_condensate_and_audit_remediation.py`.
 """
 
 from __future__ import annotations

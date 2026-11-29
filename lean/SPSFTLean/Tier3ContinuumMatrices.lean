@@ -193,7 +193,12 @@ theorem kahler_yukawa_16_over_41_from_continuum_integrals :
 
 /-! ## 2. Periodic Trigonometric Hosotani Potential & 3×3 Positive-Definite Hessian (`Gate 96`) -/
 
-/-- Periodic trigonometric Hosotani Wilson-loop potential on `T^3` with positive 1-loop weights. -/
+/-- Postulated periodic trigonometric Wilson-loop ansatz on `T^3` with positive weights `w_a > 0`
+centered on the flux combinations `(9 θ_B - 2, 3 θ_d - θ_B, 9 θ_u - θ_d)`.
+*(Epistemic scope note: Lean proves global nonnegativity, fundamental-domain root uniqueness,
+gradient stationarity, and strict Hessian positive-definiteness of this trigonometric ansatz;
+it does not derive the flux shifts `(9 θ_B - 2, 3 θ_d - θ_B, 9 θ_u - θ_d)` from an ab initio
+1-loop gauge functional determinant.)* -/
 def hosotaniCosinePotential (w1 w2 w3 thB thD thU : ℝ) : ℝ :=
   w1 * (1 - Real.cos (2 * Real.pi * (9 * thB - 2))) +
   w2 * (1 - Real.cos (2 * Real.pi * (3 * thD - thB))) +
@@ -536,10 +541,14 @@ def phaseSpaceOppositeScale8 (psi s1 s2 s3 : ℝ) : Matrix Phase8 Phase8 ℝ :=
 def phaseSpaceEqualScale8 (psi : ℝ) : Matrix Phase8 Phase8 ℝ :=
   Real.exp psi • (1 : Matrix Phase8 Phase8 ℝ)
 
-/-- **Axiom A1 Symplectic Phase-Space Scaling Theorem (`Paper I`):**
-1. Opposite-sign phase-space scaling `phaseSpaceOppositeScale8 ψ s_1 s_2 s_3` lies in `Sp(8, R)`
-   (`M^T Ω_8 M = Ω_8`) identically for all `(ψ, s_1, s_2, s_3) ∈ R^4`.
-2. Equal-sign scaling `e^{+ψ} I_8` preserves `Ω_8` if and only if `ψ = 0`. -/
+/-- **Cotangent Conjugate `(q^μ, p_μ)` Symplectic Scaling Theorem (`Paper I`):**
+1. Opposite-sign position-vs-momentum scaling `phaseSpaceOppositeScale8 ψ s_1 s_2 s_3`
+   (`q^μ ↦ λ_μ q^μ, p_μ ↦ λ_μ^{-1} p_μ`) lies in `Sp(8, R)` (`M^T Ω_8 M = Ω_8`) identically.
+2. Equal-sign scaling `e^{+ψ} I_8` (`q ↦ e^{+ψ} q, p ↦ e^{+ψ} p`) preserves `Ω_8` iff `ψ = 0`.
+*(Epistemic scope note: this proves opposite scaling between configuration coordinates `q^μ` and
+conjugate momenta `p_μ` on `T^*M_4` for any signature; opposite signs between temporal `g_{00} dt^2`
+and spatial `g_{ij} dx^i dx^j` metric perturbations on `TM_4` follow separately from the 4D spin-2
+Lovelock `C = +2` / Fierz-Pauli action `h_{μν} ∝ T_{μν} - (1/2) η_{μν} T`, yielding `γ_PPN = +1`.)* -/
 theorem phase_space_opposite_vs_equal_sign_symplecticity (psi s1 s2 s3 : ℝ) :
     (phaseSpaceOppositeScale8 psi s1 s2 s3)ᵀ * omegaSymp8 *
         (phaseSpaceOppositeScale8 psi s1 s2 s3) = omegaSymp8 ∧

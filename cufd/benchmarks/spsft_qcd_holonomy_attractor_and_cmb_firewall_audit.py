@@ -6,11 +6,16 @@ Confinement Phase-Space Freeze-Out for Omega_hol / Omega_b -> 2*pi - 1, Standalo
 
 Directly resolves Specialist Referee Audit Sections 3.2.1 & 3.2.3 for SPSFT Paper II:
 
-  * Sector 1 (Audit Section 3.2.1 — Dynamical Pre-BBN Relativistic Boltzmann Attractor
-      for `Omega_hol / Omega_b = 2*pi - 1` Across the `HotQCD` Confinement Crossover):
+  * Sector 1 (Audit Section 3.2.1 — Pre-BBN Relativistic Boltzmann Washout & Freeze-Out
+      Given Postulated Equilibrium Susceptibility `chi_eq = 2*pi - 1`):
+      - Epistemic scope disclosure: `chi_target = 2*pi - 1` is inserted as the postulated
+        topological `S^1` equilibrium susceptibility in `_q_eq_holonomy(T)`; this ODE does
+        NOT derive `2*pi - 1` dynamically from QCD microphysics, but tests whether standard
+        hadronic scattering rates (`Gamma_piN / H >> 1`) erase UV initial-condition spread
+        given that equilibrium susceptibility and freeze out safely before BBN.
       - Above quark-hadron confinement (`T >> T_c = 156.5 MeV`, Bazavov+ 2019 HotQCD),
         baryon number is carried by relativistic deconfined `(u, d, s)` quarks (`m_q << T`)
-        with vanishing timelike Compton winding (`<m_q c^2 / E> -> 0`).
+        with vanishing timelike Compton factor (`<m_q c^2 / E> -> 0`).
       - Across `T_c = 156.5 +- 15.0 MeV`, color confinement binds quarks into massive
         color-singlet nucleons `M_N(T) = m_q + M_dyn * Phi_chi(T)`, activating timelike
         `S^1` proper-time holonomy `<M_N(T) c^2 / E> = K_1(M_N(T)/T) / K_2(M_N(T)/T)`.
@@ -227,6 +232,8 @@ def solve_sector1_pre_bbn_qcd_holonomy_attractor() -> dict[str, Any]:
     delta_neff_equiv_bbn = (8.0 / 7.0) * ((11.0 / 4.0) ** (4.0 / 3.0)) * 2.0 * rho_hol_over_rad_bbn
 
     return {
+        "chi_eq_2pi_minus_1_is_postulated_input_not_derived": True,
+        "ode_proves_uv_initial_condition_washout_only": True,
         "hotqcd_crossover_Tc_MeV": tc_mev,
         "gamma_piN_over_H_at_Tc": float(f"{_gamma_over_h(tc_mev, False):.3e}"),
         "strong_piN_decoupling_T_MeV": round(t_dec_pi_n, 4),

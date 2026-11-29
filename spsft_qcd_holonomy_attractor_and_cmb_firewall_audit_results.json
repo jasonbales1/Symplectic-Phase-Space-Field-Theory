@@ -6,13 +6,15 @@
   "omega_cdm_particle": 0.0,
   "camb_imported": false,
   "benchmark_passed": true,
-  "wall_seconds": 125.085,
+  "wall_seconds": 124.815,
   "checks": {
     "hotqcd_attractor_erases_uv_ics_and_locks_2pi_minus_1_within_1pct": true,
     "standalone_5param_firewall_matches_planck_theta_and_lensing": true,
     "propagated_chpt_h0_covariance_resolves_point_pull_within_1p5sigma": true
   },
   "sector1_pre_bbn_hotqcd_holonomy_attractor": {
+    "chi_eq_2pi_minus_1_is_postulated_input_not_derived": true,
+    "ode_proves_uv_initial_condition_washout_only": true,
     "hotqcd_crossover_Tc_MeV": 156.5,
     "gamma_piN_over_H_at_Tc": 3.602e+18,
     "strong_piN_decoupling_T_MeV": 3.2667,
@@ -119,5 +121,5 @@
     }
   },
   "figure_path": "output/fig112_spsft_qcd_holonomy_attractor_and_cmb_firewall.png",
-  "archive_sha256": "eb2fe7bc4234f10df4fac92db1c8797935458c41f3860233af313dfe0c64d08d"
+  "archive_sha256": "bc47b4c51ad2395a423c780ab2fafafe80bfd3f6f9b372710a708b0d399470b9"
 }

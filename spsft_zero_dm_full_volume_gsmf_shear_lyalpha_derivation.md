@@ -19,6 +19,10 @@ In `SPSFT v1.0.0` (`Gates 93 & 98`), $32^3 \to 128^3$ Zero-Dark-Matter ($\Omega_
 
 ---
 
+> [!IMPORTANT]
+> **Recomputed Native Ma--Bertschinger Boltzmann Initial Conditions, `k_nuisance = 5` Disclosure & Un-Padded `Ly-alpha` Errors (`Gate 103`):**  
+> Recomputing [`zero_dm_full_volume_hydro_gsmf_euclid_shear_lyalpha.py`](spsft/benchmarks/zero_dm_full_volume_hydro_gsmf_euclid_shear_lyalpha.py) (`--recompute`) replaces the legacy analytical BBKS polynomial and `0.8110` rescaling with SPSFT's native Crank--Nicolson $\ell_{\max}=26$ Ma--Bertschinger Boltzmann solver normalized strictly to primordial $A_s$ (`norm_as = 1.0`, `bbks_transfer_function_used = False`), explicitly discloses `k_astrophysical_nuisance_parameters = 5` (`4` empirical Behroozi+13 SHMR parameters + `1` UV-background `tau_scale` mean-flux calibration, removing `mean_flux == 0.680` as a pass gate), and removes the legacy `+ 0.015^2` Lyman-$\alpha$ variance padding (`lya_variance_padding_0p015_applied = False`), yielding on the `256^3` mesh **`\sigma_8^{\mathrm{Weyl}} = 0.7599`**, **`S_8 = 0.7728`** (`-0.19\sigma` vs. KiDS-1000, `-1.08\sigma` vs. DES Y3 + KiDS), **`GAMA DR4` GSMF `\chi^2/\mathrm{dof} = 4.71`**, **`z_{\mathrm{peak}}(\mathrm{SFRD}) = 2.92`**, and candid coarse-grid (`\Delta v = 19.2\text{ km/s}`) un-padded `eBOSS` Lyman-$\alpha$ **`\chi^2/\mathrm{dof}_{\mathrm{raw}} = 22.06`** (`19.70` with explicit Nyquist pixel-discretization error).
+
 ## 1. Sector 1: Periodic $256^3$ ($16.78\mathrm{M}$-Voxel) Zero-$G$ Mesh Evolution, Direct Histogrammed `GAMA DR4` GSMF & Candid Resolution Audit (`Factor F378`)
 
 All Poisson and quasilinear QUMOND equations on the periodic $[0, L_{\mathrm{box}})^3 = (64\;\mathrm{Mpc})^3$ comoving volume are solved strictly in Zero-$G$ mode ($G_{\mathrm{bare}} \equiv 0.0$, $\kappa_{\mathrm{unc}} = \ell_{\mathrm{UV}}/(M_{\mathrm{UV}}c^2) = 8.2622 \times 10^{-45}\;\mathrm{m\,J^{-1}}$, $\Omega_b = 4/81 = 0.049383$, $\Omega_{m,\mathrm{eff}} = 2\pi\Omega_b = 0.310281$):

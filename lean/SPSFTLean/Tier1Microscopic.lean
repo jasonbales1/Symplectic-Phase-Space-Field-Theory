@@ -33,8 +33,12 @@ namespace SPSFTLean.Tier1
 
 /-! ## 1. Projective Ray-Space Rank & Arithmetic `(D_st, N) = (4, 137)` Uniqueness (`Priority #9`) -/
 
-/-- Total complex Hilbert dimension `F(D) = N + 1 = 2^(2D - 1) + (D - 1)^2 + 1` of
-`Cl_{1,D-1}(R) ⊗ Λ(R^{D-1}) ⊕ End(C^{D-1}) ⊕ C_vac` for `D`-dimensional spacetime. -/
+/-- Postulated total complex state-space dimension `F(D) = N + 1 = 2^(2D - 1) + (D - 1)^2 + 1`
+combining `2^(2D-1)` phase-space spinor states, `(D - 1)^2` spatial/color bilinear channels
+(identifying `N_c = D - 1` at `D = 4`), and `+ 1` reference vacuum ray.
+*(Epistemic scope note: Lean verifies the integer congruence arithmetic of this postulated
+dimension formula `F(D)`; it does not derive from geometry why spinor, matrix, and vacuum sectors
+must combine into a single Kaluza-Klein projective manifold `CP^N`.)* -/
 def cpnFiberDim (D : ℕ) : ℕ :=
   2 ^ (2 * D - 1) + (D - 1) ^ 2 + 1
 
@@ -247,13 +251,13 @@ theorem hopfKillingFactor_endpoints_and_strict_bracket (lam : ℝ) (h0 : 0 < lam
   · linarith
   · linarith
 
-/-- **Gate 96 Algebraic Completed-Square Saddle Uniqueness (`(2/9, 2/27, 2/243)`):**
-Verifies over `R^3` that the completed-square flux-matching polynomial
+/-- **Gate 96 Algebraic Completed-Square Ansatz Root Check (`(2/9, 2/27, 2/243)`):**
+Verifies over `R^3` that the postulated completed-square polynomial
 `((9 θ_B - 2)^2 + (3 θ_d - θ_B)^2 + (9 θ_u - θ_d)^2) / 2` is globally nonnegative and vanishes
 if and only if `(θ_B, θ_d, θ_u) = (2/9, 2/27, 2/243)`.
-*(Scope note: Lean checks algebraic nonnegativity and root uniqueness of this completed-square
-polynomial; the continuum 8D Yang-Mills / Donaldson-Uhlenbeck-Yau reduction to this polynomial
-is evaluated numerically/analytically in Python outside Lean.)* -/
+*(Epistemic scope note: the linear flux combinations `9 θ_B - 2`, `3 θ_d - θ_B`, `9 θ_u - θ_d`
+are inserted by definition into this polynomial; Lean verifies algebraic nonnegativity and root
+uniqueness of the ansatz rather than deriving those coefficients from a 1-loop gauge determinant.)* -/
 def bogomolnyiPotential8D (thB thD thU : ℝ) : ℝ :=
   ((9 * thB - 2) ^ 2 + (3 * thD - thB) ^ 2 + (9 * thU - thD) ^ 2) / 2
 

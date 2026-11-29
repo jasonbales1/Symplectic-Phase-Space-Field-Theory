@@ -12,6 +12,10 @@ A zero-free-parameter ($k = 0$) fundamental framework must survive not only forw
 
 ---
 
+> [!IMPORTANT]
+> **Live Audit Remediation Note (`Planck`-Centered Linearization, Physical Neutrino Slope & Un-Pooled Sector `BIC`):**  
+> While `joint_24walker_mcmc_null_test_v52_continuum_results.json` is preserved read-only on disk for `v5.2` SHA-256 provenance (`FROZEN_V52_ARCHIVE_SHA256`), live execution (`use_cache=False`) of [`joint_24walker_bayesian_mcmc_null_test_monograph_v52.py`](spsft/benchmarks/joint_24walker_bayesian_mcmc_null_test_monograph_v52.py) expands strictly around the independent **Planck 2018 $\Lambda\mathrm{CDM}$ fiducial point** ($\omega_c = 0.12000$, $\sum m_\nu = 0.060\text{ eV}$, $H_0 = 67.36$, $100\theta_\ast = 1.04110$, $\sigma_8 = 0.8111$ — zero SPSFT centering), evaluates SPSFT at its un-shifted topological lock $\omega_{\mathrm{hol}} = (2\pi - 1)\omega_b = 0.11840$ (fixing `Gate 97`'s $H_0 \propto M_N^{-2} m_\pi^3$ nucleon exponent and disclosing its `5` hadronic phenomenological calibrations), uses the physical Lesgourgues--Pastor neutrino suppression slope $-0.056\,\Delta(\sum m_\nu / 0.10\text{ eV})$ plus Planck Eq. (58) $-0.0141\,\Delta(\sum m_\nu / 0.10\text{ eV})$ and positive $+0.0978\,\Delta\ln\omega_c$ acoustic scaling, and computes **un-pooled sector-specific `BIC`** (`170` SPARC galaxies for $a_0$, `12` X-COP clusters for $\mathcal{W}_{S^1}$, `17` cosmological summary points for $(\omega_{\mathrm{hol}}, \sum m_\nu)$), yielding live posteriors $\omega_{\mathrm{hol}} = 0.1176 \pm 0.0007$, $\sum m_\nu = 0.034 \pm 0.020\text{ eV}$ (`95% < 0.078 eV`), 4D Mahalanobis $D_M^2 = 5.10$ ($p = 0.277$), and $\Delta\mathrm{BIC}_{\mathrm{unpooled}} = -7.99$ alongside standalone 613-bin Planck PR3 $\Delta\mathrm{BIC}_{613} = +5.28$.
+
 ## 1. Epistemological Motivation & Methodological Non-Circularity Guarantees
 
 Throughout the `SPSFT v1.0.0` verification program, macroscopic observables are evaluated with $k = 0$ adjustable continuous dark-sector parameters and $G_{\mathrm{bare}} \equiv 0.0$. A rigorous statistical referee naturally poses three sharp methodological requirements for any multi-probe Bayesian null-test:

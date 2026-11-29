@@ -1,5 +1,5 @@
 {
-  "title": "CUFD Causal Epistemological Dependency Graph (Layers L0 -> L8)",
+  "title": "SPSFT Causal Epistemological Dependency Graph (Layers L0 -> L8)",
   "epistemological_summary": {
     "n_si_unit_conventions": 7,
     "n_topological_integers": 5,
@@ -86,14 +86,14 @@
     {
       "id": "C11",
       "name": "Cross-Scale Zero-Cached-Literal Pipeline Closure (Suite [28])",
-      "formula": "m_pi -> B(2H) -> T_BBN -> Y_p(4He) = 0.2845074 -> mu_BBN = 0.608137 -> (M_star,G2V, L_sun^CUFD, NGC 3198 M_gas)",
+      "formula": "m_pi -> B(2H) -> T_BBN -> Y_p(4He) = 0.2845105 -> mu_BBN = 0.608139 -> (M_star,G2V, L_sun^CUFD, NGC 3198 M_gas)",
       "eliminates": "Hardcoded cross-benchmark literals between subatomic, nuclear, BBN, stellar & galactic modules",
       "residual": "0.00e+00"
     },
     {
       "id": "C12",
       "name": "7-Layer Bijective Backward Inversion Closure (Steps 1-7)",
-      "formula": "Late-layer observables (L6) -> (D_space=3, D_st=4, N_c=3, delta_B=2/9, sin^2 theta_W=3/13, M_N=938.9187 MeV)",
+      "formula": "Late-layer observables (L6) -> (D_space=3, D_st=4, N_c=3, delta_B=2/9, sin^2 theta_W(M_Z)=0.2326, M_N=938.9187 MeV)",
       "eliminates": "Non-invertible or circular multi-layer parameter dependencies",
       "residual": "< 1.0e-6% (6.13e-14% on L3->L0)"
     },

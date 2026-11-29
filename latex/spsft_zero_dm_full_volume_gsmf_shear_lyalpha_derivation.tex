@@ -56,6 +56,14 @@ In \texttt{SPSFT v1.0.0} (\texttt{Gates 93 \& 98}), $32^3 \to 128^3$ Zero-Dark-M
 
 \bigskip\noindent\hrulefill\bigskip
 
+\begin{quote}
+\textbf{[IMPORTANT]} 
+
+\textbf{Recomputed Native Ma--Bertschinger Boltzmann Initial Conditions, \texttt{k\_nuisance = 5} Disclosure \& Un-Padded \texttt{Ly-alpha} Errors (\texttt{Gate 103}):}
+
+Recomputing \texttt{zero\_dm\_full\_volume\_hydro\_gsmf\_euclid\_shear\_lyalpha.py} (\texttt{--recompute}) replaces the legacy analytical BBKS polynomial and \texttt{0.8110} rescaling with SPSFT's native Crank--Nicolson $\ell_{\max}=26$ Ma--Bertschinger Boltzmann solver normalized strictly to primordial $A_s$ (\texttt{norm\_as = 1.0}, \texttt{bbks\_transfer\_function\_used = False}), explicitly discloses \texttt{k\_astrophysical\_nuisance\_parameters = 5} (\texttt{4} empirical Behroozi+13 SHMR parameters + \texttt{1} UV-background \texttt{tau\_scale} mean-flux calibration, removing \texttt{mean\_flux == 0.680} as a pass gate), and removes the legacy \texttt{+ 0.015\textasciicircum{}2} Lyman-$\alpha$ variance padding (\texttt{lya\_variance\_padding\_0p015\_applied = False}), yielding on the \texttt{256\textasciicircum{}3} mesh \textbf{\texttt{\textbackslash{}sigma\_8\textasciicircum{}\{\textbackslash{}mathrm\{Weyl\}\} = 0.7599}}, \textbf{\texttt{S\_8 = 0.7728}} (\texttt{-0.19\textbackslash{}sigma} vs. KiDS-1000, \texttt{-1.08\textbackslash{}sigma} vs. DES Y3 + KiDS), \textbf{\texttt{GAMA DR4} GSMF \texttt{\textbackslash{}chi\textasciicircum{}2/\textbackslash{}mathrm\{dof\} = 4.71}}, \textbf{\texttt{z\_\{\textbackslash{}mathrm\{peak\}\}(\textbackslash{}mathrm\{SFRD\}) = 2.92}}, and candid coarse-grid (\texttt{\textbackslash{}Delta v = 19.2\textbackslash{}text\{ km/s\}}) un-padded \texttt{eBOSS} Lyman-$\alpha$ \textbf{\texttt{\textbackslash{}chi\textasciicircum{}2/\textbackslash{}mathrm\{dof\}\_\{\textbackslash{}mathrm\{raw\}\} = 22.06}} (\texttt{19.70} with explicit Nyquist pixel-discretization error).
+\end{quote}
+
 \section{1. Sector 1: Periodic $256^3$ ($16.78\mathrm{M}$-Voxel) Zero-$G$ Mesh Evolution, Direct Histogrammed \texttt{GAMA DR4} GSMF \& Candid Resolution Audit (\texttt{Factor F378})}
 
 All Poisson and quasilinear QUMOND equations on the periodic $[0, L_{\mathrm{box}})^3 = (64\;\mathrm{Mpc})^3$ comoving volume are solved strictly in Zero-$G$ mode ($G_{\mathrm{bare}} \equiv 0.0$, $\kappa_{\mathrm{unc}} = \ell_{\mathrm{UV}}/(M_{\mathrm{UV}}c^2) = 8.2622 \times 10^{-45}\;\mathrm{m\,J^{-1}}$, $\Omega_b = 4/81 = 0.049383$, $\Omega_{m,\mathrm{eff}} = 2\pi\Omega_b = 0.310281$):

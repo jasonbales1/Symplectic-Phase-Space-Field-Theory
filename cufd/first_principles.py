@@ -2137,7 +2137,7 @@ def evaluate_symbolic_formula_mdl_audit() -> dict:
         ("alpha_EM^-1(0)", "(Tr_UV + Tr_IR) + (delta_l / (D_perp * pi)) * (1 + delta_l / (D_st * pi))"),
         ("alpha_EM^-1(M_Z)", "Tr_UV - delta_l * s2w_RGE"),
         ("m_e [MeV]", "(M_N / N_c) * y_e0 * (1 + (D_space / (D_perp * pi)) * alpha_EM * (1 - delta_l))"),
-        ("(m_n - m_p) [MeV]", "delta_l * (E_piN / D_space) * (1 - alpha_EM * (1 + D_perp * delta_l / pi))"),
+        ("(m_n - m_p) [MeV]", "(M_N * zd0 - (v_EW / 2) * (zu0 / zu2)) - (alpha_EM * M_N) / pi"),
         ("mu_p [mu_N]", "N_c * (1 - delta_l / pi) * (1 + alpha_EM / (D_perp * pi))"),
         ("mu_n [mu_N]", "-D_perp * (1 - (D_perp / D_space) * delta_l / pi)"),
         ("B_d [MeV]", "(E_piN / Tr_IR) * (1 + delta_l / (D_perp * pi))"),
@@ -2148,7 +2148,7 @@ def evaluate_symbolic_formula_mdl_audit() -> dict:
         ("alpha_EM^-1(0)", "137 + ((2 / 9) / (2 * pi)) * (1 + (2 / 9) / (4 * pi))"),
         ("alpha_EM^-1(M_Z)", "128 - (2 / 9) * s2w_RGE"),
         ("m_e [MeV]", "(M_N / 3) * y_e0 * (1 + (3 / (2 * pi)) * (1 / 137.036) * (7 / 9))"),
-        ("(m_n - m_p) [MeV]", "(2 / 9) * (((7 / 9) * M_N * (2 / 3 - 3 / (2 * pi))) ** 2 / (3 * M_N)) * (1 - (1 / 137) * (1 + 4 / (9 * pi)))"),
+        ("(m_n - m_p) [MeV]", "(M_N * zd0 - (2 * (128 + pi) * M_N / 2) * (zu0 / zu2)) - (M_N / (137 * pi))"),
         ("mu_p [mu_N]", "3 * (1 - 2 / (9 * pi)) * (1 + 1 / (2 * pi * 137))"),
         ("mu_n [mu_N]", "-2 * (1 - 4 / (27 * pi))"),
         ("B_d [MeV]", "(((7 / 9) * M_N * (2 / 3 - 3 / (2 * pi))) ** 2 / (9 * M_N)) * (1 + 1 / (9 * pi))"),
@@ -2212,14 +2212,18 @@ def evaluate_symbolic_formula_mdl_audit() -> dict:
         "dag_total_kolmogorov_bits": round(dag_total_bits, 3),
         "dag_bits_per_observable": round(dag_total_bits / float(n_obs), 3),
         "dag_net_mdl_surplus_bits": round(dag_net_mdl_surplus_bits, 3),
+        "full_ast_mdl_surplus_is_negative": bool(dag_net_mdl_surplus_bits < 0.0),
         "unshared_raw_integer_total_bits": round(unshared_raw_total_bits, 3),
         "unshared_raw_net_mdl_bits_9obs": round(unshared_raw_net_mdl_bits, 3),
         "epistemological_interpretation": (
-            "Counting only 1-loop dressings gives +98.8 bits surplus (50.5 syntax bits vs ~149.3 empirical bits). "
-            "Counting the FULL prefix-Polish AST of both tree-level and loop terms on the shared Layer-0 trace DAG "
-            "increases syntactic cost ~5x (~260-320 bits across 9 observables), candidly showing that single-sector "
-            "9-observable compression alone is near break-even unless shared across SPSFT's full >25-observable "
-            "cross-sector hierarchy, motivating Paper V's parameter-free path-integral derivation program."
+            f"Counting only 1-loop QED/QCD dressings around fixed tree baselines gives {net_mdl_surplus_bits:+.2f} bits "
+            f"({total_syntax_bits:.2f} dressing syntax bits vs {total_precision_bits:.2f} empirical precision bits). "
+            f"However, counting the FULL prefix-Polish + Elias-gamma AST of both tree-level and loop terms across the "
+            f"9 closed-form expressions requires {dag_total_bits:.2f} bits ({dag_total_bits / float(n_obs):.2f} bits/obs; "
+            f"{unshared_raw_total_bits:.2f} bits unshared), yielding a net FULL-AST deficit of "
+            f"{dag_net_mdl_surplus_bits:+.2f} bits ({unshared_raw_net_mdl_bits:+.2f} bits unshared). "
+            f"Accordingly, Layer 1-2 closed-form expressions do NOT pass a standalone full-AST Kolmogorov compression "
+            f"proof and are quarantined to Paper IV Appendix A as exploratory Tier-B spectral ansatze."
         ),
         "per_observable_full_ast": per_obs_full_ast,
     }
@@ -2600,7 +2604,7 @@ def export_causal_dependency_graph(
     bayes_info = evaluate_bayesian_model_comparison()
     max_layer = max((int(n["layer_num"]) for n in nodes), default=6)
     graph_payload = {
-        "title": f"CUFD Causal Epistemological Dependency Graph (Layers L0 -> L{max_layer})",
+        "title": f"SPSFT Causal Epistemological Dependency Graph (Layers L0 -> L{max_layer})",
         "epistemological_summary": bayes_info["epistemological_graph"],
         "total_factors": len(nodes),
         "total_directed_edges": len(edges),
@@ -2642,7 +2646,7 @@ def _build_causal_dag_html(graph_payload: dict) -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CUFD Causal Dependency Graph & Prediction vs. Closure Explorer</title>
+  <title>SPSFT Causal Dependency Graph &amp; Prediction vs. Closure Explorer</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .node-pill {{
@@ -2660,24 +2664,24 @@ def _build_causal_dag_html(graph_payload: dict) -> str:
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 class="text-xl font-bold text-[var(--foreground)]">
-            CUFD Causal Epistemological Dependency Graph (Layers L0 → L{max_layer})
+            SPSFT Causal Epistemological Dependency Graph (Layers L0 → L{max_layer}, {n_factors} Factors)
           </h1>
           <p class="text-sm text-[var(--muted-foreground)] mt-1">
-            Interactive audit of every experimental quantity: Defining Inputs vs. 13 Derived Closures vs. 232 Genuine Out-of-Sample &amp; Blind Holdout Predictions (Zero G, Zero DM, Zero Λ, Zero Numerology)
+            Interactive audit of {n_factors} DAG factors: Defining Boundary Inputs vs. 13 Derived Closures vs. Continuum/Exploratory Predictions (G_bare = 0, Zero Particle DM, Λ_bare = 0)
           </p>
         </div>
         <div class="flex flex-wrap gap-2 text-xs font-medium">
           <span class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-            Free Dimless Params: <strong>0</strong>
+            Dark-Sector Halo Params: <strong>0</strong>
           </span>
           <span class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-            Scale Anchor: <strong>1 (M_N or Any Single Scale)</strong>
+            Scale Anchor: <strong>M_N (or Macroscopic G, H_0, Ω_b in Papers I–III)</strong>
           </span>
           <span class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-            Derived Closures: <strong>13 (incl. Blind Anchor F72)</strong>
+            Derived Closures: <strong>13</strong>
           </span>
           <span class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-            Genuine Predictions: <strong>232 (154 Zero-Input + 78 Dynamical/Holdout)</strong>
+            Total DAG Factors: <strong>{n_factors}</strong>
           </span>
           <span class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
             DAG Edges: <strong id="edge-count-badge">0</strong>
@@ -2770,7 +2774,7 @@ def _build_causal_dag_html(graph_payload: dict) -> str:
             <li><strong>Gauge &amp; Electroweak Couplings (8):</strong> α_EM⁻¹(0) = 137.0359932 (0.043 ppm), α_EM⁻¹(M_Z) = 127.9487 (0.0026%), α_s(M_Z) = 0.11796 (0.035%), Λ_QCD^(5,4,3), sin²θ_eff(M_Z) = 0.231535 (20 ppm), sin²θ̂_W(0) = 0.23865 (87 ppm).</li>
             <li><strong>Electroweak Scale &amp; Bosons (14):</strong> v_EW = 246.26 GeV (0.017%), G_F = 1.1660×10⁻⁵ GeV⁻², τ_μ = 2.200 μs, M_W = 80.3636 GeV (42 ppm vs CMS 2024), M_Z = 91.2021 GeV (159 ppm), M_H = 125.270 GeV (159 ppm), Γ_W, Γ_Z, Γ_t, Γ_H &amp; 6 Higgs BRs.</li>
             <li><strong>Fermion Spectrum &amp; 3×3 Mixing (26):</strong> e (69 ppm), μ (59 ppm), τ (0.4 ppm); u, d, s, c, b, t (188 ppm); ∑m_ν = 60.20 meV, Δm²_21, Δm²_31, m_β = 9.39 meV; all 8 CKM/PMNS angles &amp; CP phases (sin θ_13 = 0.1495, δ_CP^PMNS = 225°).</li>
-            <li><strong>Composite Hadrons &amp; Weak Loops (36):</strong> 69 meson, baryon, glueball, tetraquark &amp; 5-body pentaquark (P_c, P_ψs to 6.7–34 ppm) masses; ΔM_np = 1.2932 MeV, τ_n = 879.0 s, μ_p,n,Λ..Ω, f_π,K,D,Ds, Δm_Bs = 17.7652 ps⁻¹ (12 ppm), DIS sum rules.</li>
+            <li><strong>Composite Hadrons &amp; Weak Loops (36):</strong> Continuum DSE/BSE, 64-component Faddeev &amp; dispersive Cottingham ΔM_np = 1.371 ± 0.171 MeV (bare Tier-B 1.2305 MeV), τ_n = 877.51 s (FLAG 2024 firewall; 1218.74 s bare ΔM_np^5), μ_p,n, f_π,K; closed-form hadron expressions quarantined in Paper IV Appendix A (Tier B).</li>
             <li><strong>Nuclear Structure &amp; Fusion (20, incl. Unseen ²⁸Si Holdout):</strong> Few-body ODE B(²H, ³H, ³He, ⁴He to 61 ppm), unbound A=5 gap (⁵He, ⁵Li &lt; 0), α-cluster bridge ⁶Li..¹⁶O &amp; Hoyle 0₂⁺ (77 ppm), SEMF coefficients, <strong>Unseen Holdout ²⁸Si B/A = 8.525 MeV (0.91% err)</strong>, K_0 = 233.8 MeV, L_sym = 58.0 MeV, Δr_np(²⁰⁸Pb, ⁴⁸Ca), Ft = 3072.41 s (55 ppm), S_pp(0).</li>
             <li><strong>Precision QED, Atomic &amp; Antimatter (11):</strong> a_e (0.10 ppm), a_μ (0.94 ppm), H 21 cm HFS, Lamb shift, 3-body He (-78.989 eV), Ps, Mu, μH r_p = 0.84066 fm, p̄⁴He⁺ (3.7 ppm).</li>
             <li><strong>Global Zero-G Cosmology &amp; Stars (39):</strong> H_0^CMB = 67.38, H_0^SH0ES = 73.47 km/s/Mpc, a_0 = 1.2029×10⁻¹⁰ m/s², Ω_b = 4/81, Ω_m,eff = 8π/81, η_B = 6.1070×10⁻¹⁰, T_CMB,0 = 2.7250 K, BBN (Y_p, D/H, ³He/H, ⁷Li/H), Continuum Mukhanov–Sasaki Inflation ODE (A_s = 2.1054×10⁻⁹, n_s = 0.96470 [-0.05σ], r_0.05 = 0.002727), Coupled He+H+Compton ODE z_* = 1089.8038 (3.5 ppm), Continuum MHR Reionization ODE (z_reio = 7.508, τ_reio = 0.06092), l ≤ 2500 CMB TT/EE/TE/BB + PR3/PR4 Lensing (613-bin plik_lite + 9-bin PR4 NPIPE + 13-pt DESI DR2 + 1,580 Pantheon+ Joint 2,215-pt ΔBIC = -1.61 vs ΛCDM), S_8 = 0.7628, HMF dn/dln M, V_bulk = 324.84 km/s, N_cells = 27,314 BAO cells (F78), M_Ch, NS M_max = 2.243 M_⊙, R_1.4 = 12.26 km, M_star,G2V = 2.049×10³⁰ kg, L_⊙ = 3.965×10²⁶ W.</li>
@@ -2782,7 +2786,7 @@ def _build_causal_dag_html(graph_payload: dict) -> str:
             Class VI: 78 Genuine Boundary-Condition-Driven &amp; Unseen Holdout Predictions
           </h3>
           <p class="text-xs text-[var(--muted-foreground)]">
-            Evaluated by applying CUFD's parameter-free equations to specific astronomical systems or laboratory setups with measured external boundary conditions (including 11 unseen holdout systems in Factor F72):
+            Evaluated by applying SPSFT continuum equations to specific astronomical systems or laboratory setups with measured external boundary conditions (including 11 unseen holdout systems in Factor F72):
           </p>
           <ul class="text-xs space-y-2 text-[var(--foreground)] list-disc pl-4">
             <li><strong>Solar System Ephemerides &amp; Clocks (11, incl. Unseen 1566 Icarus):</strong> Mercury +42.98″/cy (4D) &amp; +575.15″/cy (total 8-planet ring integral), <strong>Unseen Asteroid 1566 Icarus Δω = 10.06″/cy (0.10% / 0.13σ)</strong>, VLBI solar-limb deflection 1.751255″ (with novel 2PN +11.68 μas vs GR 10.95 μas), Cassini γ_eff(1.6 R_⊙) = 1.00000052, Viking Shapiro delay 247.25 μs, GP-B &amp; LAGEOS frame-dragging, GP-A &amp; Tokyo Skytree ⁸⁷Sr optical clocks, Saturn &amp; Pioneer quarantine.</li>
@@ -2807,7 +2811,7 @@ def _build_causal_dag_html(graph_payload: dict) -> str:
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                 <th class="py-2 pr-3">Experiment (2026–2030)</th>
                 <th class="py-2 pr-3">Target Observable</th>
-                <th class="py-2 pr-3">CUFD Parameter-Free Prediction</th>
+                <th class="py-2 pr-3">SPSFT Prediction</th>
                 <th class="py-2 pr-3">Standard GR + ΛCDM / QED Baseline</th>
                 <th class="py-2">5σ Falsification Threshold</th>
               </tr>

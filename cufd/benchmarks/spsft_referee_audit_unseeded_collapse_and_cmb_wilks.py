@@ -192,9 +192,11 @@ def audit_sector3_g_fragility_and_h0_provenance() -> dict[str, Any]:
         "four_variant_closed_form_G_table": variant_offsets,
         "defensible_noncircular_paper5_brackets": {
             "alpha_EM_inv_0_hopf_bracket": [136.55, 137.32],
+            "G_3loop_QED_ward_consistent_f1_ppm": -1930.0,
             "G_3loop_QED_at_measured_me_pole_ppm_band": [-442.0, +387.1],
             "H0_3pion_ChPT_kms_Mpc": "65.95 +- 2.00",
             "Omega_b_reheating_band": [0.0191, 0.0521],
+            "empirical_sm_inputs_and_p1_regulator_sensitivity_disclosed": True,
         },
         "h0_module_provenance_map": {
             "65.95": "Paper V non-circular 3-pion (m_pi0^6 + 2 m_pi+-^6) Zeldovich ChPT band (+-2.00 km/s/Mpc)",

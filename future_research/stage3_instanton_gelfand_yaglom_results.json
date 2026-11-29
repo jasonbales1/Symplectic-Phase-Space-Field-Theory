@@ -46,6 +46,25 @@
       "diff_vs_CODATA_ppm": -442.18,
       "rel_err_pct": -0.0442
     },
+    "ward_consistent_f1_monopole_perturbation_series": {
+      "0_loop_bare": {
+        "G_pred_SI": 6.6144911e-11,
+        "diff_vs_CODATA_ppm": -8961.07,
+        "rel_err_pct": -0.8961
+      },
+      "1_loop_Uehling_F1_only": {
+        "G_pred_SI": 6.6612137e-11,
+        "diff_vs_CODATA_ppm": -1960.69,
+        "rel_err_pct": -0.1961
+      },
+      "2_loop_Kallen_Sabry_F1_only": {
+        "G_pred_SI": 6.6614245e-11,
+        "diff_vs_CODATA_ppm": -1929.12,
+        "rel_err_pct": -0.1929
+      },
+      "schwinger_1_plus_ae_sq_mixes_pauli_f2_into_monopole_mass": true,
+      "uehling_vs_msbar_compares_two_ansatze_not_same_diagram": true
+    },
     "renormalization_scheme_band_summary": {
       "G_central_SI": 6.6741159e-11,
       "sigma_scheme_SI": 2.7672e-14,

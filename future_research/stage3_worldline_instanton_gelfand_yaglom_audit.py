@@ -172,6 +172,8 @@ def audit_gate3_noncircular_onshell_qed_g_closure() -> dict[str, object]:
     g_0l = _pack(base_0l)
     g_1l_onshell = _pack(base_0l * ((1.0 + ae_1l) ** 2) * f_mutau * math.exp(0.75 * mean_da_1l))
     g_2l_onshell = _pack(base_0l * ((1.0 + ae_2l) ** 2) * f_mutau * math.exp(0.75 * (mean_da_1l + mean_da_2l)))
+    g_1l_ward_f1 = _pack(base_0l * f_mutau * math.exp(0.75 * mean_da_1l))
+    g_2l_ward_f1 = _pack(base_0l * f_mutau * math.exp(0.75 * (mean_da_1l + mean_da_2l)))
 
     # Short-distance MS-bar running-mass cross-check (Gray, Broadhurst, Grafe & Schilcher 1990 ZPC 48, 673):
     r_m_2l = 1.0 - (4.0 / 3.0) * a_pi + 1.0717 * (a_pi ** 2)
@@ -195,6 +197,13 @@ def audit_gate3_noncircular_onshell_qed_g_closure() -> dict[str, object]:
             ),
         },
         "short_distance_Gray_Broadhurst_MSbar_2loop_crosscheck": g_2l_msbar,
+        "ward_consistent_f1_monopole_perturbation_series": {
+            "0_loop_bare": g_0l,
+            "1_loop_Uehling_F1_only": g_1l_ward_f1,
+            "2_loop_Kallen_Sabry_F1_only": g_2l_ward_f1,
+            "schwinger_1_plus_ae_sq_mixes_pauli_f2_into_monopole_mass": True,
+            "uehling_vs_msbar_compares_two_ansatze_not_same_diagram": True,
+        },
         "renormalization_scheme_band_summary": {
             "G_central_SI": float(f"{g_midpoint:.7E}"),
             "sigma_scheme_SI": float(f"{sigma_scheme_si:.4E}"),

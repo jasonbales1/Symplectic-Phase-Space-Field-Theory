@@ -15,6 +15,20 @@
   },
   "gate2_hopf_bundle_2loop_alpha_and_hierarchy": {
     "pinned_worldline_MSbar_scale_mu_WL_GeV": 1.85468e+17,
+    "methodological_scope_and_empirical_inputs": {
+      "fully_ab_initio_zero_empirical_input": false,
+      "empirical_sm_inputs_used": [
+        "alpha_EM^-1(0) = 137.035999177 (used in l_UV scale and QED running)",
+        "alpha_EM^-1(M_Z) = 127.951",
+        "sin^2 theta_W(M_Z) = 0.23122",
+        "alpha_s(M_Z) = 0.1182",
+        "M_Z = 91.1876 GeV",
+        "m_{e,pole} = 0.51099895000 MeV"
+      ],
+      "standard_connes_gaussian_cutoff_alpha_inv_order": "10^62",
+      "padmanabhan_worldline_regulator_exponent_p_pinned": 1.0,
+      "padmanabhan_worldline_regulator_p_0p95_to_1p05_log10_swing": 5.33
+    },
     "horizontal_CP137_1_over_139_limit": {
       "UV_alpha_EM_inv": 105.74108,
       "1loop_alpha_EM_inv_0": 135.86559,
@@ -117,7 +131,33 @@
     "counterterm_matched_renormalization_scheme_drift_ppm": {
       "1_loop_OS_vs_MSbar_ppm": 28.7165,
       "2_loop_OS_vs_MSbar_ppm": 0.01307,
-      "3_loop_OS_vs_MSbar_ppm": 0.000562
+      "3_loop_OS_vs_MSbar_ppm": 0.000562,
+      "matched_diff_is_zm2_truncation_identity_not_uehling_scheme_invariance": true
+    },
+    "ward_consistent_f1_monopole_loop_ladder": {
+      "0_loop_tree": {
+        "l_UV_m": 1.60899704e-35,
+        "G_pred_SI": 6.61449111e-11,
+        "diff_vs_CODATA_ppm": -8961.072
+      },
+      "1_loop_QED_F1_only": {
+        "l_UV_m": 1.61466976e-35,
+        "G_pred_SI": 6.66121375e-11,
+        "diff_vs_CODATA_ppm": -1960.693
+      },
+      "2_loop_QED_F1_only": {
+        "l_UV_m": 1.6146953e-35,
+        "G_pred_SI": 6.66142448e-11,
+        "diff_vs_CODATA_ppm": -1929.119
+      },
+      "3_loop_QED_F1_only": {
+        "l_UV_m": 1.61469536e-35,
+        "G_pred_SI": 6.66142501e-11,
+        "diff_vs_CODATA_ppm": -1929.04
+      },
+      "3loop_minus_2loop_shift_ppm": 0.079,
+      "schwinger_1_plus_ae_sq_mixes_pauli_f2_into_monopole_mass": true,
+      "uehling_1d_gaussian_profile_is_ansatz_not_derived_from_action": true
     },
     "consolidated_3loop_G_prediction": {
       "G_midpoint_SI": 6.6741169e-11,

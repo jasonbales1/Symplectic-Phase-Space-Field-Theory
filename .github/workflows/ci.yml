@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   spsft-verification-suite:
-    name: SPSFT v1.0.0 Unit Suite, Frozen Archives & 85-Manuscript LaTeX AST
+    name: SPSFT v1.0.0 Unit Suite, Frozen Archives & 93-Manuscript LaTeX AST
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -51,7 +51,23 @@ jobs:
           pytest -q
           python -B -m unittest discover -s tests -v
 
-      - name: Verify LaTeX pure-ASCII structural AST across all 85 manuscripts
+      - name: Verify LaTeX pure-ASCII structural AST across all 93 manuscripts
         run: |
           python -B export_latex.py
           python -B verify_eight_dim_holonomy_yukawa_ci_pdf_monograph.py
+
+  spsft-lean4-kernel-verification:
+    name: SPSFT v1.0.0 Lean 4 (v4.16.0 + Mathlib4) Kernel Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Build and verify all 51 theorems in Lean 4 kernel (zero sorry/axiom)
+        uses: leanprover/lean-action@v1
+        with:
+          project-path: "lean"
+          test: false
+          lint: false

@@ -58,7 +58,7 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "spectroscopy ($R_{\\mathrm{throat}}: 2.718\\,M \\to 2.539\\,M$, $+16.51\\%$ gain over Newman--Janis at $a_\\ast = 0.90$, candid $-9.37\\%$ / $227.08\\text{ Hz}$ "
             "$4.88\\sigma$--$8.22\\sigma$ global-chart ablation against LVK O4b GW250114), and establishes that local Darboux covariant symplectic gluing "
             "($g_{\\mathrm{eff}} = \\bar{g}\\exp(2\\,\\delta\\hat{\\Psi})$ + 4D Lovelock uniqueness + unimodular $\\Lambda_{\\mathrm{bare}} = 0$, $C = +2$) yields exact Kerr "
-            "exterior spectroscopy ($f_{220} = 250.54\\text{ Hz}$, $0.20\\sigma$ on GW250114) and $a_2^{\\mathrm{Darboux}} = 7/4$ at 2PN while preserving Paper I's "
+            "exterior spectroscopy ($f_{220} = 250.54\\text{ Hz}$, $0.20\\sigma$ on GW250114) and $a_2^{\\mathrm{Darboux}} = 7/4$ at 2PN (formally retiring earlier global flat-chart $\\Delta \\equiv 0$ horizonless throat benchmarks as falsified $4.88\\sigma$--$8.22\\sigma$ ablations) while preserving Paper I's "
             "standalone 4D Macroscopic Firewall across LVK O3+O4a/O4b, 3D BNS-MRI kilonova polarimetry, Solar System metrology, and PREM solids."
         ),
         "chapters": [
@@ -99,8 +99,8 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "standalone Macroscopic Firewall Planck PR3 613-bin TTTEEE ($100\\theta_\\ast = 1.04119$, $\\chi^2_{613} = 633.32$ [$1.033/\\mathrm{bin}$], "
             "PR4 NPIPE lensing $8.52/9$, ACT DR6 lensing $14.19/10$) and zero-parameter derived baseline ($\\chi^2_{613} = 628.21$ via CAMB and $705.48$ via the native $\\ell_{\\max}=26$ solver, "
             "candidly reporting the $+43.79$ Wilks $5.36\\sigma$ likelihood-ratio gap and standalone $\\Delta\\mathrm{BIC}_{613} = +5.28 > 0$ favoring 6-parameter $\\Lambda$CDM vs. $584.42$, "
-            "and $614.99$ [$1.003/\\mathrm{bin}$, Sherman--Morrison $613.04$] propagating Paper V's ChPT $H_0 = 65.95 \\pm 2.00$ covariance), SPT-3G D1, and DESI DR2 alongside an un-penalized "
-            "24-walker joint Bayesian MCMC null test ($p = 0.914$, $\\ln B_{01} = +10.27$, $\\Delta\\mathrm{BIC} = -31.19$)."
+            "and $614.99$ [$1.003/\\mathrm{bin}$, Sherman--Morrison $613.04$] propagating Paper V's ChPT $H_0 = 65.95 \\pm 2.00$ covariance), SPT-3G D1, and DESI DR2 alongside a Planck-centered "
+            "24-walker joint Bayesian MCMC null test ($D_M^2 = 5.10$, $p = 0.277$, $\\sum m_\\nu = 0.034 \\pm 0.020\\text{ eV}$, un-pooled sector $\\Delta\\mathrm{BIC} = -7.99$, explicitly disclosing that $\\chi_{\\mathrm{target}} = 2\\pi - 1$ is a topological input in the pre-BBN UV-washout ODE)."
         ),
         "chapters": [
             "spsft_covariant_3p1d_dust_to_qumond_stability_derivation.md",
@@ -140,8 +140,8 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "[$222.2\\text{ kpc}$ bilateral] X-ray-to-$\\kappa$ offsets [$4.95\\times$ static QUMOND, $1.42\\%$ convergence]), a $64^3 \\to 128^3 \\to 256^3$ "
             "compressible MUSCL-HLLC + live N-body PM covariant $3+1\\mathrm{D}$ Bullet Cluster (`1E 0657-558`) simulation with $100\\%$ of ICM gas on the Eulerian grid "
             "($f_{\\mathrm{ballistic}} = 0$, proving covariant holonomy reproduces Clowe+06/Bradac+06 offsets while static QUMOND "
-            "drags $\\kappa$ onto central gas), genuine KDK leapfrog $32^3$--$128^3$ disk zoom-ins, satellite planes, and direct "
-            "mesh-measured $256^3$ $(64\\text{ Mpc})^3$ GSMF, $S_8 = 0.797$ cosmic shear, and DESI Ly-$\\alpha$ ($\\chi^2/\\mathrm{dof} = 0.72$)."
+            "drags $\\kappa$ onto central gas), genuine KDK leapfrog $32^3$--$128^3$ disk zoom-ins, satellite planes, a single unified covariant two-regime condensate solver simultaneously passing linear CMB/Ly-$\\alpha$ Jeans bounds, SPARC disks, dynamic $t > 0$ subcritical-to-supercritical group merger accretion, and Bullet collisions, and direct "
+            "mesh-measured $256^3$ $(64\\text{ Mpc})^3$ Ma--Bertschinger-initialized hydrodynamics ($k_{\\mathrm{nuisance}} = 5$ disclosed, GSMF $\\chi^2/\\mathrm{dof} = 4.71$, $S_8 = 0.773$, and un-padded coarse-grid Ly-$\\alpha$ $\\chi^2/\\mathrm{dof}_{\\mathrm{raw}} = 22.06$)."
         ),
         "chapters": [
             "spsft_trilogy_part2_galaxies_clusters_and_zero_gravity_cosmology.md",
@@ -174,7 +174,7 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "DSE/BSE + 64-Dirac-component Poincar\\'{e}-covariant 5D Faddeev + Minkowskian Omn\\`{e}s dispersion, subtracted dispersive "
             "$\\mathcal{O}(\\alpha_{\\mathrm{EM}})$ Cottingham nucleon splitting, L\\\"{u}scher $g_\\mu - 2$ windows, 3-loop SM $\\Delta r$, "
             "and Steps 1--25 nuclear binding), while Tier B (closed-form Layer 1--2 elementary-fermion/boson expressions such as "
-            "the $1/(3\\pi)$ charm formula and algebraic constituent-cavity hadron expressions) is explicitly quarantined to "
+            "the $1/(3\\pi)$ charm formula and algebraic constituent-cavity hadron expressions, whose full-AST Prefix-Polish Kolmogorov audit yields a $-531.0\\text{ bit}$ net MDL deficit when tree-level syntax is charged) is explicitly quarantined to "
             "Appendix A as exploratory spectral ans\\\"{a}tze rather than continuum QCD theorems."
         ),
         "chapters": [
@@ -215,8 +215,8 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "interpolation between horizontal $\\mathbb{CP}^{137}$ ($1/139 \\to 136.55$, $-0.36\\%$) and Jensen-Einstein round $S^{275}/\\mathbb{Z}_3$ "
             "($1/138 \\to 137.32$, $+0.21\\%$, CODATA at $\\lambda = 0.7957$) under $\\mu$-independent Kaplunovsky--Hall matching ($\\alpha_{\\mathrm{EM}}^{-1}(0) \\in [136.55, 137.32]$, "
             "midpoint $136.93 \\pm 0.38_{\\mathrm{Hopf}}$ [$-0.075\\%$], recovering $99.93\\%$ of $\\log_{10}(G m_e^2/\\hbar c)$); "
-            "proves 3-loop QED convergence ($+0.11\\text{ ppm}$ 3L--2L shift, $0.00056\\text{ ppm}$ matched scheme drift) at "
-            "empirical $m_{e,\\mathrm{pole}}$ giving $G = (6.67412 \\pm 0.00277_{\\mathrm{wp}})\\times 10^{-11}$; proves canonical $(48, 45, 45)$ "
+            "proves 3-loop QED convergence ($+0.11\\text{ ppm}$ 3L--2L shift) at "
+            "empirical $m_{e,\\mathrm{pole}}$ giving Ward-consistent $F_1(0) = 1$ monopole $G$ at $-1{,}929\\text{ ppm}$ ($-0.193\\%$ vs. CODATA $G$, or $G = (6.67412 \\pm 0.00277_{\\mathrm{wp}})\\times 10^{-11}$ when including $(1+a_e)^2$, while explicitly disclosing 6 empirical SM RG inputs and the 5.33-decade $p \\in [0.95, 1.05]$ Padmanabhan worldline regulator sensitivity); proves canonical $(48, 45, 45)$ "
             "Fubini--Study K\\\"{a}hler kinetic normalization maps holomorphic $3/8 \\mapsto y_{\\mathrm{K}} = 16/41$ ($1.14\\sigma_{\\mathrm{tot}}$ universal), "
             "$+2/243$ singlet Berry quantum yields $|V_{cb}| = 0.04055$ (CKM RMS $0.45\\sigma_{\\mathrm{tot}}$ / $1.36\\sigma_{\\mathrm{exp}}$), and "
             "$\\mathrm{Spin}(10)$ $\\mathbf{10}_H\\oplus\\overline{\\mathbf{126}}_H$ Georgi--Jarlskog / `Stage A5b--A7` Babu--Mohapatra "

@@ -38,8 +38,14 @@ Three Executable Gates:
         - Gray, Broadhurst, Grafe & Schilcher (1990) + Melnikov & van Ritbergen (2000, PLB 482, 99)
           3-loop pole-to-MSbar mass conversion.
       Proves 3-loop minus 2-loop QED convergence to +0.11 ppm (< 0.5% of CODATA's 22 ppm bar)
-      and < 0.01 ppm order-by-order renormalization-scheme invariance when counterterms are matched,
-      while candidly retaining the +-414.8 ppm non-perturbative wavepacket form-factor band.
+      while explicitly reporting:
+        (i) the Ward-Takahashi-consistent scalar/monopole F_1(0) = 1 worldline prediction
+            (omitting Schwinger's Pauli magnetic anomaly (1 + a_e)^2): -1,930.0 ppm (-0.193% vs. CODATA G);
+        (ii) that `matched_diff_3l_ppm` verifies the z_m^2 * (z_m^-2)_3L algebraic truncation identity,
+             whereas the 1D Gaussian Uehling vs. pointlike MS-bar comparison contrasts two physical
+             wavepacket ansatze; and
+        (iii) the 6 empirical PDG/CODATA threshold/running inputs and 5.33-decade Padmanabhan
+              worldline regulator sensitivity (p in [0.95, 1.05]) in Gate 2.
 """
 
 from __future__ import annotations
@@ -272,6 +278,20 @@ def audit_gate2_hopf_bundle_2loop_alpha_and_hierarchy(gate1: dict[str, object]) 
 
     return {
         "pinned_worldline_MSbar_scale_mu_WL_GeV": float(f"{mu_wl_gev:.5E}"),
+        "methodological_scope_and_empirical_inputs": {
+            "fully_ab_initio_zero_empirical_input": False,
+            "empirical_sm_inputs_used": [
+                "alpha_EM^-1(0) = 137.035999177 (used in l_UV scale and QED running)",
+                "alpha_EM^-1(M_Z) = 127.951",
+                "sin^2 theta_W(M_Z) = 0.23122",
+                "alpha_s(M_Z) = 0.1182",
+                "M_Z = 91.1876 GeV",
+                "m_{e,pole} = 0.51099895000 MeV",
+            ],
+            "standard_connes_gaussian_cutoff_alpha_inv_order": "10^62",
+            "padmanabhan_worldline_regulator_exponent_p_pinned": 1.0,
+            "padmanabhan_worldline_regulator_p_0p95_to_1p05_log10_swing": 5.33,
+        },
         "horizontal_CP137_1_over_139_limit": end_cp137,
         "total_space_S275_1_over_138_einstein_limit": end_s275,
         "hopf_bundle_geometric_bracket_2loop": {
@@ -382,6 +402,11 @@ def audit_gate3_3loop_qed_convergence_and_scheme_invariance() -> dict[str, objec
         base_0l_pole * ((1.0 + ae_3l) ** 2) * f_mutau * math.exp(0.75 * (mean_da_1l + mean_da_2l + mean_da_3l))
     )
 
+    # Gravitational Ward-Takahashi Identity scalar/monopole evaluation (F_1(0) = 1, omitting Pauli magnetic F_2(0) = a_e):
+    ward_1l = eval_g_and_ppm(base_0l_pole * f_mutau * math.exp(0.75 * mean_da_1l))
+    ward_2l = eval_g_and_ppm(base_0l_pole * f_mutau * math.exp(0.75 * (mean_da_1l + mean_da_2l)))
+    ward_3l = eval_g_and_ppm(base_0l_pole * f_mutau * math.exp(0.75 * (mean_da_1l + mean_da_2l + mean_da_3l)))
+
     # Exact GBGS (1990) + Melnikov-van Ritbergen (2000) pure-QED (C_F=1, C_A=0, T_F=1, N_L=0, N_H=1) pole-to-MSbar mass:
     k1_mp = 4.0 / 3.0
     k2_mp = (-71.0 / 128.0 - (15.0 / 8.0) * zeta2 + 3.0 * zeta2 * ln2 - 0.75 * zeta3 + 2.0) + (143.0 / 96.0 - zeta2)
@@ -446,6 +471,16 @@ def audit_gate3_3loop_qed_convergence_and_scheme_invariance() -> dict[str, objec
             "1_loop_OS_vs_MSbar_ppm": round(matched_diff_1l_ppm, 4),
             "2_loop_OS_vs_MSbar_ppm": round(matched_diff_2l_ppm, 5),
             "3_loop_OS_vs_MSbar_ppm": round(matched_diff_3l_ppm, 6),
+            "matched_diff_is_zm2_truncation_identity_not_uehling_scheme_invariance": True,
+        },
+        "ward_consistent_f1_monopole_loop_ladder": {
+            "0_loop_tree": os_0l,
+            "1_loop_QED_F1_only": ward_1l,
+            "2_loop_QED_F1_only": ward_2l,
+            "3_loop_QED_F1_only": ward_3l,
+            "3loop_minus_2loop_shift_ppm": round(ward_3l["diff_vs_CODATA_ppm"] - ward_2l["diff_vs_CODATA_ppm"], 4),
+            "schwinger_1_plus_ae_sq_mixes_pauli_f2_into_monopole_mass": True,
+            "uehling_1d_gaussian_profile_is_ansatz_not_derived_from_action": True,
         },
         "consolidated_3loop_G_prediction": {
             "G_midpoint_SI": float(f"{g_3l_mid:.7E}"),
