@@ -1716,6 +1716,11 @@ def _nb_build_bbh_t10_aos(
     has_coal = s_coal > 0.0005
     qc = qs = 0.0
     if has_coal:
+        # AUDIT NOTE: Post-coalescence BBH quadrupole source here is driven by `w220` from
+        # legacy `_carter_prograde_qnm(chi_f)` (`spin_weight_s=0` archive default -> ~249.8 Hz),
+        # NOT a free-ringing pure-vacuum throat; see `spsft_nonlinear_cauchy_symmetric_hyperbolicity.py`
+        # for pure-vacuum T_ext === 0 coalescence and `spsft_spinning_throat_2d_pde_and_gw250114_audit.py`
+        # for the true s=2 2D stationary axisymmetric spinning-throat PDE vs. GW250114.
         dt_pos = 0.5 * math.log1p(math.exp(min(2.0 * dt_m, 60.0))) if dt_m < 30.0 else dt_m
         env = math.exp(-gam220 * dt_pos)
         ph_q = w220 * dt_pos - ((w220 - 2.0 * om_pk) / kap_lr) * (1.0 - math.exp(-kap_lr * dt_pos))

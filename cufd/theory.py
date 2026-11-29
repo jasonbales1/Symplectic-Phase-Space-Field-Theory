@@ -3918,8 +3918,12 @@ def verify_all_orders_rotating_exponential_metric_and_efe_quadrupole() -> dict:
          f_220^Carter = 377.91 - 399.65 Hz (midpoint 388.78 Hz vs LIGO 395 +/- 14 Hz, 0.44 sigma).
        - GW150914 Remnant (chi_f = 0.68): r_ISCO = 3.2487 * r_unc, eta_ISCO = 8.3016%
          (4*nu*eta_ISCO = 4.10%), b_+ = 4.0273 * r_unc, b_- = 6.8950 * r_unc, mean shadow
-         b_bar = 5.4612 * r_unc (+0.453%), and 1st-order Schutz-Will WKB ringdown frequency
-         f_220^{Carter,WKB1} = 251.64 Hz vs LIGO 251 +/- 8 Hz (0.08 sigma).
+         b_bar = 5.4612 * r_unc (+0.453%). Evaluating the physical spin-2 (s = 2 => 1 - s^2 = -3)
+         axial Regge-Wheeler potential V_{s=2}(u) = (6 u^2 - 6 u^3 + 3 u^4) e^{-4u} fixes the
+         legacy s = 0 scalar polynomial {2: 6, 3: +2, 4: -1} (which had artificially boosted the
+         static pitch to ~251 Hz by canceling the slow-spin deficit); see
+         cufd/benchmarks/spsft_spinning_throat_2d_pde_and_gw250114_audit.py for the full 2D
+         stationary axisymmetric A1_ADM spinning-throat PDE and GW250114 confrontation.
        - Sgr A* Shadow Diameter (d_sh = 2 * b_crit / D):
          * EHT 2022 baseline (4.0e6 M_sun, 8.15 kpc): 52.67 uas (0.38 sigma vs ring 51.8 +/- 2.3 uas;
            0.57 sigma vs inferred shadow 48.7 +/- 7.0 uas).
@@ -4025,8 +4029,10 @@ def verify_all_orders_rotating_exponential_metric_and_efe_quadrupole() -> dict:
     # GW150914 (z=0.090, M_f=62.0 M_sun, chi_f=0.68) and GW190412 (z=0.150, M_f=37.05 M_sun, chi_f=0.6669)
     # ringdown frequencies in both the slow-spin ZAMO and exact All-Orders Carter-Separable Rotating Metric:
     t_sun_unc_s = float(R_SUN_UNC_M / C_LIGHT)
-    u0_exp = float(brentq(lambda u_v: 6.0 - 9.0 * u_v - 6.0 * (u_v ** 2) + 2.0 * (u_v ** 3), 0.3, 0.9, xtol=1.0e-15))
-    poly_exp = {2: 6.0, 3: 2.0, 4: -1.0}
+    # Spin-2 (s = 2 => 1 - s^2 = -3) axial Regge-Wheeler potential V_{s=2}(u) = (6 u^2 - 6 u^3 + 3 u^4) e^{-4u}:
+    # dV_{s=2}/du = 0 => 2 - 7 u + 6 u^2 - 2 u^3 = 0 (fixing the legacy s = 0 scalar polynomial {2: 6, 3: +2, 4: -1}):
+    u0_exp = float(brentq(lambda u_v: 2.0 - 7.0 * u_v + 6.0 * (u_v ** 2) - 2.0 * (u_v ** 3), 0.25, 0.70, xtol=1.0e-15))
+    poly_exp = {2: 6.0, 3: -6.0, 4: 3.0}
     exp_t_derivs = []
     for k_ord in range(7):
         val_k = sum(c_p * (u0_exp ** p_e) for p_e, c_p in poly_exp.items()) * np.exp(-2.0 * (2 + k_ord) * u0_exp)

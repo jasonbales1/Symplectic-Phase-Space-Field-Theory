@@ -25,7 +25,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Formulates Symplectic Phase-Space Field Theory (SPSFT v1.0.0) on $(T^*M_4, \Omega_{AB})$ as a standalone macroscopic theory taking Newton's constant $G$ ($\kappa = G/c^4$, or radar solar parameter $\mu_\odot$) as its sole empirical gravitational input (zero free parameters, independent of Papers IV--V). Explicitly credits linearized General Relativity in harmonic gauge (Fierz--Pauli 1939; Peters--Mathews 1963; Burke 1971; Thorne 1969) at 1PN/2.5PN and the Papapetrou (1954) / Yilmaz (1958) / Boonserm--Visser (2018) static exponential throat geometry, proving that Williamson's unimodular divergence identity $\bar{\nabla}_\mu\tilde{\Sigma}^{\mu\nu} = 0$ reproduces $\mathcal{C}_{\mathrm{rad}} = 1/5$ while canceling scalar radiation, establishes Hubble-time freeze-out closing the Broderick--Narayan EHT bound, proves first-order Friedrichs symmetric hyperbolicity (Hughes--Kato--Marsden $H^s$ well-posedness), excision-free 3+1D two-throat coalescence, Cartan--Hadamard $\mathrm{SL}(3,\mathbb{R})/\mathrm{SO}(3)$ non-positive curvature dispersion ($K \le 0$), and DeWitt coarse-grained background-covariant unimodular PPN ($\bar{\nabla}^{(\bar{g})}_\mu\tilde{\Sigma}^{\mu\nu} = 0 \implies |\alpha_1|, |\alpha_2| < 10^{-27}$ inside the Milky Way), proves that $\sqrt{-g_{\mathrm{eff}}}\,g_{\mathrm{eff}}^{rr} = r^2 e^{+2\sigma}$ and $\bar{\nabla}_j\tilde{\Sigma}^{ij} = 0$ force zero shear hair ($\sigma(r) \equiv 0$, $\psi(r) = m/r$ exact to all nonlinear orders) while Lunar Laser Ranging ($|\beta_{\mathrm{PPN}} - 1| < 8\times 10^{-5}$) bounds kinetic QNM tuning to $|\Delta\delta f_{220}| < 0.005\%$, and confronts SPSFT's falsifiable 2PN departures ($a_2 = 2$ vs. GR $7/4$, $|\delta\hat{\varphi}_4| \le 0.029$) and all-orders Carter $s = 2$ spinning throat ringdown QNMs ($226.15\text{ Hz}$ / $-9.73\%$ at $a_\ast = 0.68$, BBH population $-10.50\%$, candid $2.90$--$3.25\sigma$ stacked LVK pull testable at $13.1\sigma$ in O5 and $70\sigma$ in ET) with LVK O3+O4a/O4b, 3D BNS-MRI kilonova polarimetry, Solar System 2PN, and PREM solids.
+Formulates Symplectic Phase-Space Field Theory (SPSFT v1.0.0) on $(T^*M_4, \Omega_{AB})$ as a standalone macroscopic theory taking Newton's constant $G$ ($\kappa = G/c^4$, or radar solar parameter $\mu_\odot$) as its sole empirical gravitational input (zero free parameters, independent of Papers IV--V). Explicitly credits linearized General Relativity in harmonic gauge (Fierz--Pauli 1939; Peters--Mathews 1963; Burke 1971; Thorne 1969) at 1PN/2.5PN and the Papapetrou (1954) / Yilmaz (1958) / Boonserm--Visser (2018) static exponential throat geometry, proving that Williamson's unimodular divergence identity $\bar{\nabla}_\mu\tilde{\Sigma}^{\mu\nu} = 0$ reproduces $\mathcal{C}_{\mathrm{rad}} = 1/5$ while canceling scalar radiation, establishes Hubble-time freeze-out closing the Broderick--Narayan EHT bound, proves first-order Friedrichs symmetric hyperbolicity (Hughes--Kato--Marsden $H^s$ well-posedness), excision-free 3+1D two-throat coalescence, Cartan--Hadamard $\mathrm{SL}(3,\mathbb{R})/\mathrm{SO}(3)$ non-positive curvature dispersion ($K \le 0$), and DeWitt coarse-grained background-covariant unimodular PPN ($\bar{\nabla}^{(\bar{g})}_\mu\tilde{\Sigma}^{\mu\nu} = 0 \implies |\alpha_1|, |\alpha_2| < 10^{-27}$ inside the Milky Way), proves that $\sqrt{-g_{\mathrm{eff}}}\,g_{\mathrm{eff}}^{rr} = r^2 e^{+2\sigma}$ and $\bar{\nabla}_j\tilde{\Sigma}^{ij} = 0$ force zero shear hair ($\sigma(r) \equiv 0$, $\psi(r) = m/r$ exact to all nonlinear orders) while Lunar Laser Ranging ($|\beta_{\mathrm{PPN}} - 1| < 8\times 10^{-5}$) bounds kinetic QNM tuning to $|\Delta\delta f_{220}| < 0.005\%$, proves the closed-form two-potential $(\psi_0, \psi_s)$ Horizonless-Spectroscopy Trichotomy ($\beta_{\mathrm{PPN}} \equiv 1\ \forall C$, establishing $\Delta \equiv 0$ as the unique stiffest ghost-free horizonless throat) alongside the exact 2D $(r,\theta)$ stationary axisymmetric $\mathrm{A1\_ADM}$ spinning-throat PDE and WKB-free 1+1D Prony spectroscopy ($R_{\mathrm{throat}}: 2.718\,M \to 2.539\,M$, $+16.51\%$ gain over Newman--Janis at $a_\ast = 0.90$, candid $-9.37\%$ / $227.08\text{ Hz}$ $4.88\sigma$--$8.22\sigma$ strong-field tension against LVK O4b GW250114), and confronts SPSFT's falsifiable 2PN departures ($a_2 = 2$ vs. GR $7/4$, $|\delta\hat{\varphi}_4| \le 0.029$) and spinning throat ringdown QNMs with LVK O3+O4a/O4b, 3D BNS-MRI kilonova polarimetry, Solar System 2PN, and PREM solids.
 \end{abstract}
 \tableofcontents
 
@@ -561,7 +561,133 @@ Integrating the exact Leaver continued-fraction spinning-throat shift $\delta f_
 \end{enumerate}
 
 % =============================================================================
-% Part 5: spsft_nonlinear_cauchy_symmetric_hyperbolicity_derivation.md
+% Part 5: spsft_spinning_throat_2d_pde_and_gw250114_derivation.md
+% =============================================================================
+\clearpage
+\section{Two-Potential $(\psi_0,\psi_s)$ Horizonless-Spectroscopy Trichotomy, Exact 2D Stationary Axisymmetric Spinning-Throat PDE, Legacy $s=0$ Cancellation Audit, and Candid Confrontation with \texttt{GW250114} (\texttt{SPSFT Paper I} Strong-Field Audit)}
+
+\textbf{SPSFT Benchmark [134] (\texttt{SPSFT v1.0.0})} \textperiodcentered{} Executable Solver: \texttt{cufd/benchmarks/spsft\_spinning\_throat\_2d\_pde\_and\_gw250114\_audit.py} \textperiodcentered{} Archive: \texttt{spsft\_spinning\_throat\_2d\_pde\_and\_gw250114\_audit\_results.json} \textperiodcentered{} Figure: \texttt{output/fig114\_spsft\_spinning\_throat\_2d\_pde\_and\_gw250114.png}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{Abstract}
+
+An external audit of SPSFT's gravitational-wave ringdown scripts identified a critical accidental cancellation in legacy spinning-throat evaluations (\texttt{cufd/theory.py} and \texttt{strong\_field\_2pn\_gw.py:\_carter\_prograde\_qnm}, also imported as the post-coalescence \texttt{w220} quadrupole source driver in \texttt{Gate 37} \texttt{sigma\_merger\_multilevel\_fmr\_gwosc.py}): those early routines evaluated the spin-0 scalar wave equation ($1 - s^2 = +1 \implies V_{s=0}(u) = (6u^2 + 2u^3 - u^4)e^{-4u}$) rather than the spin-2 axial gravitational-wave equation ($1 - s^2 = -3 \implies V_{s=2}(u) = (6u^2 - 6u^3 + 3u^4)e^{-4u}$), artificially boosting the static WKB pitch by \texttt{+30.56\%} (\texttt{WKB1}, \texttt{+34.22\%} \texttt{WKB3}, \texttt{+31.69\%} barrier peak) and canceling a \texttt{-22.56\%} spin-slope deficit near $\chi_f \approx 0.68$ to land at \texttt{1.0093x} Kerr (\texttt{\textasciitilde{}250.6 Hz}). Furthermore, while \texttt{spsft\_kerr\_throat\_qnm\_and\_ppn\_preferred\_frame.py} subsequently evaluated $s = 2$ with spin (\texttt{226.15 Hz}, \texttt{-9.73\%} vs. Kerr at $a_\ast = 0.68$), it relied on the heuristic Azreg-Ainou / Newman-Janis complex coordinate ansatz rather than SPSFT's field equations and predated \texttt{LVK O4b}'s $\mathrm{SNR} \approx 80$ event \texttt{GW250114} (\texttt{arXiv:2509.08054}). Here we resolve both theoretical and observational questions with zero free parameters ($G_{\mathrm{bare}} = 0$):
+\begin{enumerate}
+  \item \textbf{Legacy $s = 0$ Cancellation Post-Mortem \& Non-Solution Proof for Newman-Janis:} We document and patch the live $s = 0 \to s = 2$ polynomial in \texttt{cufd/theory.py}, prove that the heuristic Newman-Janis metric violates \texttt{A1\_ADM} Komar angular-momentum flux conservation by \texttt{31.74\%} at $r = 1.5\,M$ (\texttt{is\_stationary\_solution\_of\_spsft\_action = False}), and show that \texttt{GW250114} ($\delta\hat{f}_{220} = +0.004^{+0.022}_{-0.023}$ at 90\% CL) excludes the $s = 2$ Newman-Janis ansatz (\texttt{-9.73\%}) at \textbf{\texttt{5.07\textbackslash{}sigma} (conservative \texttt{2.0\%} $1\sigma$) to \texttt{7.41\textbackslash{}sigma} (\texttt{1.37\%} $1\sigma$)}.
+  \item \textbf{Closed-Form Two-Potential $(\psi_0, \psi_s)$ Horizonless-Spectroscopy Trichotomy Theorem:} Testing whether decoupling lapse $\alpha = e^{-\psi_0}$ and spatial scale $e^{+\psi_s}$ ($\Delta \equiv \psi_0 - \psi_s = \frac{1}{3}\mathrm{Tr}\,\bar{\Sigma}_{ij} \neq 0$) in SPSFT's 10-component Lorentzian action can stiffen the 2PN+ throat, we prove in closed form (\texttt{DOP853} verification error \texttt{2.58e-14}) that minimal rest-mass coupling + Cassini $\gamma_{\mathrm{PPN}} = 1$ uniquely diagonalizes the static action to $\mathcal{L} = \frac{1}{16\pi\kappa_{\mathrm{unc}} c^4}e^{-\Delta}[-2\lvert\nabla\psi_0\rvert^2 + C\lvert\nabla\Delta\rvert^2]$, which satisfies $\beta_{\mathrm{PPN}} \equiv 1$ identically for all $C$ and partitions into three exhaustive branches: (i) ghost-free Euclidean trace $C < 0$ ($\psi_0 = \sqrt{2\lvert C\rvert}\arctan(u/\sqrt{2\lvert C\rvert}) < u$, horizonless but \textbf{softer}, e.g. \texttt{-9.44\%} at $C = -6$), (ii) canonical symplectic trace lock $\Delta \equiv 0$ ($\lvert C\rvert \to \infty$, $\psi_0 = \psi_s = u$, the \textbf{unique supremum / stiffest ghost-free horizonless throat}), and (iii) indefinite wrong-sign $0 < C < \infty$ ($e^{-\Delta} = 1 - u^2/(2C)$, forming an event horizon at $C = +2$ [GR] and a naked Fisher-Janis-Newman-Winicour curvature singularity at $r = M/\sqrt{2C} > 0$ for all $C \neq 2$).
+  \item \textbf{Exact 2D $(r,\theta)$ Stationary Axisymmetric \texttt{A1\_ADM} Spinning-Throat PDE \& WKB-Free 1+1D Prony Confrontation with \texttt{GW250114}:} Solving the coupled 2D spectral-Legendre elliptic BVP ($\ell = 0,2,4$ in $\psi$, $\ell = 1,3$ in $\omega_{\mathrm{FD}}$, residual \texttt{9.999e-10}) plus 3D FFT unimodular $\mathrm{TT}$ hoop shear across $a_\ast \in [0, 0.90]$ demonstrates that exterior gravitomagnetic rotational energy ($E_{\mathrm{rot}}/M_{\mathrm{ADM}} = 20.86\%$ at $a_\ast = 0.68$, $46.18\%$ at $a_\ast = 0.90$) \textbf{does compactify the inner throat} ($R_{\mathrm{throat}}: 2.718\,M \to 2.539\,M$, oblate quadrupole $\psi_2/u^3 = -0.2807$), lifting eikonal $2\Omega_{\mathrm{ph}}(0.68)$ to \texttt{0.51110} (\texttt{-0.95\%} vs. Kerr) and curing the high-spin Newman-Janis divergence (\texttt{-21.58\% -> -5.08\%} at $a_\ast = 0.90$, \texttt{+16.51\%} gain). However, both Chebyshev-tortoise Iyer-Will WKB and a WKB-free 1+1D RK4 + rank-6 SVD Matrix-Pencil Prony wave integrator (\texttt{1.07e-4} calibration error vs. Leaver on Schwarzschild) confirm that $e^{+4\psi}$ screening of frame dragging at the outward-shifted $\ell = 2, s = 2$ barrier keeps $\delta f_{220}(0.68) = \mathbf{-9.37\%}$ (\texttt{227.08 Hz} TD+Prony; \texttt{-10.03\%} / \texttt{225.41 Hz} with $\mathrm{TT}$ hoop shear; \texttt{-10.85\%} / \texttt{223.36 Hz} WKB), placing stationary horizonless $e^{\pm 2\psi}$ throats in candid \textbf{\texttt{4.88\textbackslash{}sigma} to \texttt{8.22\textbackslash{}sigma} strong-field tension} with \texttt{GW250114}.
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{1. Post-Mortem of Legacy $s = 0$ Cancellation \& Non-Stationarity of Newman-Janis}
+
+On the static Boonserm-Visser metric $ds^2 = -e^{-2u}c^2 dt^2 + e^{+2u}(dr^2 + r^2 d\Omega^2)$ ($u = r_{\mathrm{unc}}(M)/r$), the $\ell = 2$ radial Regge-Wheeler master potential for spin-$s$ perturbations is
+
+\[
+V_s(u) = e^{-4u}\left[6u^2 + (1 - s^2)(2u^3 - u^4)\right].
+\]
+
+Evaluating $1 - s^2 = +1$ ($s = 0$ scalar waves) instead of $1 - s^2 = -3$ ($s = 2$ axial gravitational waves) shifted $\mathrm{Re}(M\omega_{220})(0)$ from \texttt{0.37301} to \texttt{0.48701} (\texttt{+30.56\%} in \texttt{WKB1}) and from \texttt{0.34540} to \texttt{0.46361} (\texttt{+34.22\%} in \texttt{WKB3}), while the slow-spin ZAMO scaling $( \omega_0 + 4\chi_f u_0^3 e^{-4u_0} )/\sqrt{1 + \frac{1}{2}\chi_f^2 u_0^2 e^{-2u_0}}$ under-boosted spin at $\chi_f = 0.68$ by \texttt{-22.56\%} relative to Kerr (\texttt{x1.0859} vs. \texttt{x1.4022}), producing an accidental net ratio \texttt{1.00933} (\texttt{+0.93\%} vs. Kerr). Moreover, inserting the heuristic Azreg-Ainou / Newman-Janis metric into SPSFT's covariant \texttt{A1\_ADM} Euler-Lagrange equations at $a_\ast = 0.68$, $r = 1.5\,M$ yields a non-zero scalar residual \texttt{0.05322} and a \texttt{31.74\%} violation of conserved Komar shift flux $r^4 e^{+4\psi}\partial_r\omega = -6J$, proving Newman-Janis is not a stationary solution of SPSFT.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{2. Closed-Form Two-Potential $(\psi_0,\psi_s)$ Horizonless-Spectroscopy Trichotomy}
+
+In SPSFT's 10-component Lorentzian phase-space variables ($\psi_0 = \frac{1}{4}\bar{\Sigma}_{00} + \frac{1}{4}\mathrm{Tr}\,\bar{\Sigma}_{ij}$, $\psi_s = \frac{1}{4}\bar{\Sigma}_{00} - \frac{1}{12}\mathrm{Tr}\,\bar{\Sigma}_{ij}$, $\Delta \equiv \psi_0 - \psi_s$), minimal coupling of rest mass ($-Mc^2 e^{-\psi_0}$) leaves $\psi_s$ unsourced at $\mathcal{O}(M/r)$, so Cassini's $\gamma_{\mathrm{PPN}} = 1$ bound and Newtonian normalization uniquely diagonalize the general static two-potential action with $\sqrt{-g_{\mathrm{eff}}}\,g_{\mathrm{eff}}^{ij} = e^{-\Delta}\delta^{ij}$ to
+
+\[
+\mathcal{L}(\psi_0, \Delta) = \frac{1}{16\pi\kappa_{\mathrm{unc}} c^4}\,e^{-\Delta}\left[-2\lvert\nabla\psi_0\rvert^2 + C\lvert\nabla\Delta\rvert^2\right].
+\]
+
+In inverse isotropic radius $u = m/r$, conservation of the radial Hamiltonian $H_u = -2e^{-\Delta}(\psi_{0,u})^2 + C e^{-\Delta}(\Delta_u)^2 = -2$ and $\psi_{0,u} = e^{+\Delta}$ integrate \textbf{analytically to all orders}:
+
+\[
+\psi_0(u) = u + \frac{u^3}{6C} + \mathcal{O}(u^5) \implies \beta_{\mathrm{PPN}} \equiv 1\ \forall C, \qquad e^{-\Delta(u)} = 1 - \frac{u^2}{2C}, \qquad R_{\mathrm{areal}}(u) \propto \left(\sqrt{2C} - u\right)^{1 - \sqrt{C/2}}.
+\]
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.168\textwidth} >{\raggedright\arraybackslash}p{0.147\textwidth} >{\raggedright\arraybackslash}p{0.191\textwidth} >{\raggedright\arraybackslash}p{0.149\textwidth} >{\raggedright\arraybackslash}p{0.149\textwidth} >{\raggedright\arraybackslash}p{0.135\textwidth}}
+\toprule
+\textbf{Two-Potential Branch} & \textbf{Trace Parameter $C$} & \textbf{Global Geometry \& Ghost Status} & \textbf{Static $\mathrm{Re}(M\omega_{220})$} & \textbf{Static $\mathrm{Im}(M\omega_{220})$} & \textbf{Static $\delta f_{220}$ vs. GR} \\
+\midrule
+\endhead
+\texttt{Euclidean\_Frobenius\_C\_minus\_2} & \texttt{-2.0} & Smooth horizonless throat ($\arctan$), ghost-free & \texttt{0.32482} & \texttt{0.08332} & \texttt{-12.955\%} \\
+\addlinespace[3pt]
+\texttt{Unconstrained\_10Comp\_Frobenius\_C\_minus\_6} & \texttt{-6.0} & Smooth horizonless throat ($\arctan$), ghost-free & \texttt{0.33793} & \texttt{0.08550} & \texttt{-9.441\%} \\
+\addlinespace[3pt]
+\texttt{Euclidean\_Trace\_C\_minus\_20} & \texttt{-20.0} & Smooth horizonless throat ($\arctan$), ghost-free & \texttt{0.34308} & \texttt{0.08626} & \texttt{-8.060\%} \\
+\addlinespace[3pt]
+\textbf{\texttt{Canonical\_SPSFT\_TraceLocked\_Delta\_0}} & \textbf{\texttt{infinity} ($\Delta \equiv 0$)} & \textbf{Smooth Boonserm-Visser throat (supremum)} & \textbf{\texttt{0.34540}} & \textbf{\texttt{0.08658}} & \textbf{\texttt{-7.440\%}} \\
+\addlinespace[3pt]
+\texttt{WrongSign\_JNW\_C\_plus\_8} & \texttt{+8.0} & Naked JNW singularity at $r = 0.250\,M$, wrong-sign & \texttt{0.35150} & \texttt{0.08736} & \texttt{-5.805\%} \\
+\addlinespace[3pt]
+\texttt{WrongSign\_JNW\_C\_plus\_4} & \texttt{+4.0} & Naked JNW singularity at $r = 0.354\,M$, wrong-sign & \texttt{0.35810} & \texttt{0.08810} & \texttt{-4.036\%} \\
+\addlinespace[3pt]
+\texttt{General\_Relativity\_Isotropic\_C\_plus\_2} & \texttt{+2.0} & Schwarzschild event horizon at $r = 0.500\,M$ & \texttt{0.37316} & \texttt{0.08922} & \texttt{0.000\%} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{3. Exact 2D $(r,\theta)$ Stationary Axisymmetric \texttt{A1\_ADM} Spinning PDE \& \texttt{GW250114} Confrontation}
+
+Varying \texttt{Paper I}'s canonical trace-locked \texttt{A1\_ADM} action on the stationary axisymmetric Papapetrou-ADM line element $ds^2 = -e^{-2\psi}c^2 dt^2 + e^{+2\psi}[dr^2 + r^2 d\theta^2 + r^2\sin^2\theta(d\varphi - \omega_{\mathrm{FD}} dt)^2]$ yields the coupled elliptic PDE system in $(u = M/r, \mu = \cos\theta)$:
+
+\[
+\psi_{uu} + \frac{1}{u^2}\partial_\mu\!\left[(1 - \mu^2)\psi_\mu\right] = -\frac{1}{2}(1 - \mu^2)e^{+4\psi}\left[\frac{\omega_{\mathrm{FD},u}^2}{u^2} + \frac{(1 - \mu^2)\omega_{\mathrm{FD},\mu}^2}{u^4}\right], \qquad \partial_u\!\left[\frac{(1-\mu^2)^2 e^{+4\psi}\omega_{\mathrm{FD},u}}{u^2}\right] + \frac{1}{u^4}\partial_\mu\!\left[(1-\mu^2)^2 e^{+4\psi}\omega_{\mathrm{FD},\mu}\right] = 0.
+\]
+
+Because exterior gravitomagnetic energy enters with opposite variational sign to $-2\lvert\nabla\psi\rvert^2$ at fixed asymptotic $M_{\mathrm{ADM}} = 1$, the inner core monopole fraction $M_{\mathrm{core}}/M_{\mathrm{ADM}}$ decreases monotonically with spin, shrinking the minimal throat $R_{\mathrm{throat}}$ and lifting high-spin QNMs while screening $\omega_{\mathrm{FD}}$ at moderate spin:
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.096\textwidth} >{\raggedright\arraybackslash}p{0.128\textwidth} >{\raggedright\arraybackslash}p{0.096\textwidth} >{\raggedright\arraybackslash}p{0.150\textwidth} >{\raggedright\arraybackslash}p{0.121\textwidth} >{\raggedright\arraybackslash}p{0.106\textwidth} >{\raggedright\arraybackslash}p{0.116\textwidth} >{\raggedright\arraybackslash}p{0.128\textwidth}}
+\toprule
+\textbf{Spin $a_\ast$} & \textbf{$M_{\mathrm{core}}/M_{\mathrm{ADM}}$} & \textbf{$R_{\mathrm{throat}}/M$} & \textbf{Eikonal $2\Omega_{\mathrm{ph}}^{\mathrm{PDE}}$} & \textbf{Kerr $\mathrm{Re}(M\omega_{220})$} & \textbf{NJ $s=2$ $\delta f_{220}$} & \textbf{\textbf{2D PDE WKB $\delta f_{220}$}} & \textbf{\textbf{2D PDE TD+Prony $\delta f_{220}$}} \\
+\midrule
+\endhead
+\texttt{0.00} & \texttt{1.00000} & \texttt{2.71828} & \texttt{0.36788} & \texttt{0.37367} & \texttt{-7.215\%} & \texttt{-7.215\%} & \texttt{-7.910\%} \\
+\addlinespace[3pt]
+\texttt{0.40} & \texttt{0.93658} & \texttt{2.66369} & \texttt{0.43136} & \texttt{0.43984} & \texttt{-6.019\%} & \texttt{-10.989\%} & \texttt{-10.024\%} \\
+\addlinespace[3pt]
+\textbf{\texttt{0.68} (\texttt{GW250114})} & \textbf{\texttt{0.79136}} & \textbf{\texttt{2.53923}} & \textbf{\texttt{0.51110}} & \textbf{\texttt{0.52397} (\texttt{250.54 Hz})} & \textbf{\texttt{-9.734\%} (\texttt{226.15 Hz})} & \textbf{\texttt{-10.846\%} (\texttt{223.36 Hz})} & \textbf{\texttt{-9.365\%} (\texttt{227.08 Hz})} \\
+\addlinespace[3pt]
+\texttt{0.80} & \texttt{0.68038} & \texttt{2.44462} & \texttt{0.56894} & \texttt{0.58602} & \texttt{-14.340\%} & \texttt{-8.396\%} & \texttt{-8.396\%} \\
+\addlinespace[3pt]
+\texttt{0.90} & \texttt{0.53822} & \texttt{2.32356} & \texttt{0.64655} & \texttt{0.67161} & \texttt{-21.581\%} & \textbf{\texttt{-5.075\%}} & \textbf{\texttt{-5.402\%}} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+Including the 3D spectral-FFT unimodular $\mathrm{SL}(3,\mathbb{R})/\mathrm{SO}(3)$ hoop stretch $h_{\varphi\varphi}^{\mathrm{TT}}(r_{\mathrm{ph}}) = +0.01329$ shifts $f_{220}(0.68)$ by an additional \texttt{-0.664\%} (\texttt{225.41 Hz}, \texttt{-10.029\%} in TD+Prony). Confronted directly with \texttt{LVK O4b GW250114} (\texttt{arXiv:2509.08054}: $\chi_f = 0.68 \pm 0.01$, $\delta\hat{f}_{220} = +0.4\% \pm 1.37\%$ [$1\sigma$ from 90\% CL] or $\pm 2.0\%$ [conservative], $\delta\hat{\tau}_{220} = +1.0\% \pm 5.56\%$), stationary horizonless \texttt{A1\_ADM} throats exhibit \textbf{\texttt{4.88\textbackslash{}sigma} (conservative) to \texttt{7.14\textbackslash{}sigma}--\texttt{8.22\textbackslash{}sigma} (strict 90\% CL) tension in $f_{220}$} (\texttt{3.04\textbackslash{}sigma} in $\tau_{220}$). Thus, unless fully non-stationary $3+1\mathrm{D}$ post-merger throat oscillations or UV-core physics substantially alter ringdown emission, \texttt{GW250114} black-hole spectroscopy constitutes the sharpest empirical falsification challenge to SPSFT's strong-field exponential throat.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../../output/fig114_spsft_spinning_throat_2d_pde_and_gw250114.png}
+\caption{Spinning Throat 2D PDE and GW250114 Audit}
+\end{figure}
+
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{References}
+
+\begin{enumerate}
+  \item \textbf{LIGO Scientific, Virgo \& KAGRA Collaborations} (2025), \textit{GW250114: testing Hawking's area law and the Kerr nature of black holes}, \textit{Phys. Rev. Lett.} / \texttt{arXiv:2509.08054}.
+  \item \textbf{Boonserm, P., Ngampitipan, T., Simpson, A. \& Visser, M.} (2018), \textit{Exponential metric represents a traversable wormhole}, \textit{Phys. Rev. D} \textbf{98}, 084048.
+  \item \textbf{Fisher, I. Z.} (1948), \textit{ Zh. Eksp. Teor. Fiz.} \textbf{18}, 636; \textbf{Janis, A. I., Newman, E. T. \& Winicour, J.} (1968), \textit{Phys. Rev. Lett.} \textbf{20}, 878.
+  \item \textbf{Azreg-Ainou, M.} (2014), \textit{Phys. Rev. D} \textbf{90}, 064041; \textbf{Iyer, S. \& Will, C. M.} (1987), \textit{Phys. Rev. D} \textbf{35}, 3621; \textbf{Leaver, E. W.} (1985), \textit{Proc. R. Soc. Lond. A} \textbf{402}, 285.
+\end{enumerate}
+
+% =============================================================================
+% Part 6: spsft_nonlinear_cauchy_symmetric_hyperbolicity_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT Foundational Mathematical-Relativity Derivation: First-Order Friedrichs Symmetric Hyperbolicity, Hughes--Kato--Marsden $H^s$ Cauchy Well-Posedness, and Excision-Free Pure-Vacuum $3+1\mathrm{D}$ Two-Throat Coalescence}
@@ -646,7 +772,7 @@ Defining $\tilde{\gamma}_2 \equiv \gamma_2\alpha / M = \gamma_2 e^{\psi_s}$ and 
 \end{enumerate}
 
 % =============================================================================
-% Part 6: cufd_trilogy_part1_emergent_gravity_from_overlapping_uncertainty.md
+% Part 7: cufd_trilogy_part1_emergent_gravity_from_overlapping_uncertainty.md
 % =============================================================================
 \clearpage
 \section{Symplectic Phase-Space Field Theory (Part I): Relativistic Gravitation from Covariant Cotangent-Bundle Symplectic Geometry --- Variational Action, Binary-Pulsar Quadrupole Derivation, Solar System Metrology, and Strong-Field Cores ($G_{\text{bare}} = 0$)}
@@ -1550,7 +1676,7 @@ At 2PN order, $e^{2\psi} = 1 + 2\psi + \frac{3}{2}\epsilon_{\text{2PN}}\psi^2$ h
 \end{itemize}
 
 % =============================================================================
-% Part 7: cufd_paper1_macroscopic_uncertainty_dynamics.md
+% Part 8: cufd_paper1_macroscopic_uncertainty_dynamics.md
 % =============================================================================
 \clearpage
 \section{Causal Uncertainty-Field Dynamics I: 4D Phase-Space Action, Solar System 1PN/2PN Metrology, Galaxies, Cluster Collisions, and Zero-Gravity Cosmology}
@@ -2114,7 +2240,7 @@ Exported programmatically by \texttt{export\_causal\_dependency\_graph} into \te
 \end{enumerate}
 
 % =============================================================================
-% Part 8: cufd_wetterich_frg_6field_action_derivation.md
+% Part 9: cufd_wetterich_frg_6field_action_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT v1.0.0 Technical Derivation --- Suite [77] / Verification Gate 54: Explicit Wetterich Functional Renormalization Group (\texttt{FRG}) Derivation of the 6-Field Action, Hubbard--Stratonovich 1PI Equivalence \& Ostrogradsky-Ghost-Free Hamiltonian Positivity}
@@ -2283,7 +2409,7 @@ Evaluating \texttt{\_eval\_1field\_nonlocal\_1pi\_operator} (with \textbf{zero} 
 \end{enumerate}
 
 % =============================================================================
-% Part 9: cufd_sigma_merger_multilevel_fmr_gwosc_derivation.md
+% Part 10: cufd_sigma_merger_multilevel_fmr_gwosc_derivation.md
 % =============================================================================
 \clearpage
 \section{CUFD Suite [60] / Verification Gate 37 (v4.0.0): Multi-Level ($256^3$-Effective BBH \& Quarter-km BNS) Berger--Oliger 3+1D $\Sigma_{\mu\nu}$ FMR, Multi-Event SHA-256 GWOSC Catalog \& 3-Detector Polarization}
@@ -2608,7 +2734,7 @@ For \texttt{GW170814}, the \texttt{L1 -> H1} arrival lag convention is $t_{\text
 \end{enumerate}
 
 % =============================================================================
-% Part 10: cufd_bns_viscous_torus_lvk_o4a_gw230529_derivation.md
+% Part 11: cufd_bns_viscous_torus_lvk_o4a_gw230529_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT v1.0.0 -- Suite [105] / Verification Gate 82 Derivation: Post-Merger 2D Axisymmetric Viscous + Neutrino + $^4\text{He}$-Recombination Torus Secular Wind (\texttt{AT2017gfo}) and \texttt{LVK O4a} \texttt{GW230529\_181500} Lower-Mass-Gap (\texttt{3.6 + 1.4 M\_sun}) \texttt{NSBH} Closure (\texttt{F294--F297})}
@@ -2735,7 +2861,7 @@ To verify numerical convergence of the coupled viscous-spreading, \texttt{NDAF -
 \end{enumerate}
 
 % =============================================================================
-% Part 11: cufd_end_to_end_3d_bns_mri_kilonova_lvk_o4b_derivation.md
+% Part 12: cufd_end_to_end_3d_bns_mri_kilonova_lvk_o4b_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT v1.0.0 -- Suite [117] / Verification Gate 94 Derivation: End-to-End 3D BNS Merger $\to$ 3D MRI Torus $\to$ Polarized \texttt{Stages I--IV} Sobolev Monte Carlo Kilonova Pipeline, \texttt{GW190425} Prompt Collapse, and \texttt{LVK O4a/O4b} 2PN Phasing Confrontation (\texttt{F342--F345})}
@@ -2849,7 +2975,7 @@ Consequently:
 \end{itemize}
 
 % =============================================================================
-% Part 12: cufd_zero_g_bloch_crystal_solids_prem_core_derivation.md
+% Part 13: cufd_zero_g_bloch_crystal_solids_prem_core_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT v1.0.0 -- Suite [101] / Verification Gate 78 Derivation: Zero-$G$ Periodic 3D Bloch Crystal Solids, Quantum Phonon Debye Thermodynamics, and High-Pressure (\texttt{360 GPa}) Earth \texttt{PREM} Inner-Core Seismology Closure (\texttt{F278--F281})}
@@ -3011,7 +3137,7 @@ To guarantee discretization independence across both reciprocal Brillouin-zone m
 \end{enumerate}
 
 % =============================================================================
-% Part 13: cufd_quasiparticle_g0w0_highpt_prem_transitions_derivation.md
+% Part 14: cufd_quasiparticle_g0w0_highpt_prem_transitions_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT v1.0.0 -- Suite [113] / Verification Gate 90 Derivation: Quasiparticle \texttt{G0W0} + \texttt{ACFDT-RPA} Screened-Exchange Crystalline Solids (\texttt{C, Si, Al, Cu, MgO}) and High-$P,T$ (\texttt{5,500 K}) Anharmonic Zero-$G$ \texttt{PREM} \texttt{410/660 km} \& \texttt{5,150 km} \texttt{ICB} Transitions (\texttt{F326--F329})}

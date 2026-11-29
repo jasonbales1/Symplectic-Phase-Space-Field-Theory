@@ -160,6 +160,9 @@ from cufd.benchmarks.spsft_nonlinear_throat_bvp_and_lvk_hierarchy import (
 from cufd.benchmarks.spsft_qcd_holonomy_attractor_and_cmb_firewall_audit import (
     run_spsft_qcd_holonomy_attractor_and_cmb_firewall_benchmark,
 )
+from cufd.benchmarks.spsft_spinning_throat_2d_pde_and_gw250114_audit import (
+    run_spsft_spinning_throat_2d_pde_and_gw250114_benchmark,
+)
 from cufd.theory import (
     ALPHA_EM_0_INV_DERIVED,
     C_LIGHT,
@@ -191,7 +194,7 @@ class TestSPSFTFoundationAndProvenance(unittest.TestCase):
         self.assertTrue(pkg_ast["zero_ast_errors"], f"Python AST errors: {pkg_ast}")
         tex_audit = audit_latex_corpus_and_figures(REPO_ROOT)
         self.assertTrue(tex_audit["all_tex_structurally_valid"], f"LaTeX validation errors: {tex_audit}")
-        self.assertEqual(tex_audit["n_latex_manuscripts"], 92)
+        self.assertEqual(tex_audit["n_latex_manuscripts"], 93)
         r2 = run_referee_tier2_multisector_benchmark()
         self.assertTrue(
             r2["u5_manuscript_citation_sync"]["all_docs_synced"],
@@ -617,6 +620,25 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
         self.assertLess(fw_q["planck_pr3_plik_lite_613"]["chi2_613_per_bin"], 1.05)
         self.assertLess(p5_q["h0_chpt_prior_pull_sigma"], 1.5)
         self.assertLess(p5_q["chi2_total_per_bin"], 1.08)
+
+    def test_spsft_spinning_throat_2d_pde_and_gw250114_audit(self) -> None:
+        res = run_spsft_spinning_throat_2d_pde_and_gw250114_benchmark(use_cache=True)
+        self.assertTrue(res["benchmark_passed"], f"2D spinning throat PDE + GW250114 audit failed: {res['checks']}")
+        self.assertEqual(res["g_bare"], 0.0)
+        self.assertEqual(res["k_free_parameters"], 0)
+        s1 = res["sector1_legacy_s0_cancellation_and_gw250114_nj"]
+        s2 = res["sector2_two_potential_horizonless_trichotomy"]
+        s3 = res["sector3_2d_axisymmetric_pde_and_gw250114"]
+        self.assertFalse(s1["newman_janis_non_solution_of_a1_adm"]["is_stationary_solution_of_spsft_action"])
+        self.assertTrue(s1["newman_janis_s2_vs_gw250114"]["newman_janis_ansatz_ruled_out_by_gw250114"])
+        self.assertTrue(s2["beta_ppn_identically_unity_for_all_C"])
+        self.assertTrue(s2["canonical_trace_locked_is_supremum_of_ghost_free_horizonless_branches"])
+        self.assertLess(float(s2["max_dop853_vs_closed_form_ode_err"]), 1.0e-12)
+        self.assertTrue(s3["all_spins_converged"])
+        self.assertLess(float(s3["max_2d_bvp_collocation_rms_residual"]), 1.0e-7)
+        self.assertLess(float(s3["schwarzschild_1p1d_td_prony_calibration"]["rel_err_vs_leaver"]), 1.0e-3)
+        self.assertGreater(s3["a068_62Msun_detector_frame_summary"]["high_spin_0p90_improvement_over_newman_janis_pct"], 15.0)
+        self.assertGreater(s3["gw250114_candid_confrontation"]["pull_f220_2d_pde_TD_conservative_2pct_sigma"], 4.5)
 
     def test_priority10_kahler_fixed_locus_normalization_and_vcb(self) -> None:
         from future_research.priority10_kahler_fixed_locus_normalization_and_ps_vcb_audit import (

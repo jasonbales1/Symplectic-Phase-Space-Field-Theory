@@ -52,15 +52,19 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "and DeWitt coarse-grained background-covariant unimodular PPN ($\\bar{\\nabla}^{(\\bar{g})}_\\mu\\tilde{\\Sigma}^{\\mu\\nu} = 0 \\implies |\\alpha_1|, |\\alpha_2| < 10^{-27}$ "
             "inside the Milky Way), proves that $\\sqrt{-g_{\\mathrm{eff}}}\\,g_{\\mathrm{eff}}^{rr} = r^2 e^{+2\\sigma}$ and $\\bar{\\nabla}_j\\tilde{\\Sigma}^{ij} = 0$ force zero shear hair "
             "($\\sigma(r) \\equiv 0$, $\\psi(r) = m/r$ exact to all nonlinear orders) while Lunar Laser Ranging ($|\\beta_{\\mathrm{PPN}} - 1| < 8\\times 10^{-5}$) "
-            "bounds kinetic QNM tuning to $|\\Delta\\delta f_{220}| < 0.005\\%$, and confronts SPSFT's falsifiable 2PN departures ($a_2 = 2$ vs. GR $7/4$, $|\\delta\\hat{\\varphi}_4| \\le 0.029$) "
-            "and all-orders Carter $s = 2$ spinning throat ringdown QNMs ($226.15\\text{ Hz}$ / $-9.73\\%$ at $a_\\ast = 0.68$, BBH population $-10.50\\%$, candid $2.90$--$3.25\\sigma$ "
-            "stacked LVK pull testable at $13.1\\sigma$ in O5 and $70\\sigma$ in ET) with LVK O3+O4a/O4b, 3D BNS-MRI kilonova polarimetry, Solar System 2PN, and PREM solids."
+            "bounds kinetic QNM tuning to $|\\Delta\\delta f_{220}| < 0.005\\%$, proves the closed-form two-potential $(\\psi_0, \\psi_s)$ "
+            "Horizonless-Spectroscopy Trichotomy ($\\beta_{\\mathrm{PPN}} \\equiv 1\\ \\forall C$, establishing $\\Delta \\equiv 0$ as the unique stiffest ghost-free "
+            "horizonless throat) alongside the exact 2D $(r,\\theta)$ stationary axisymmetric $\\mathrm{A1\\_ADM}$ spinning-throat PDE and WKB-free 1+1D Prony "
+            "spectroscopy ($R_{\\mathrm{throat}}: 2.718\\,M \\to 2.539\\,M$, $+16.51\\%$ gain over Newman--Janis at $a_\\ast = 0.90$, candid $-9.37\\%$ / $227.08\\text{ Hz}$ "
+            "$4.88\\sigma$--$8.22\\sigma$ strong-field tension against LVK O4b GW250114), and confronts SPSFT's falsifiable 2PN departures ($a_2 = 2$ vs. GR $7/4$, $|\\delta\\hat{\\varphi}_4| \\le 0.029$) "
+            "and spinning throat ringdown QNMs with LVK O3+O4a/O4b, 3D BNS-MRI kilonova polarimetry, Solar System 2PN, and PREM solids."
         ),
         "chapters": [
             "spsft_binary_pulsar_quadrupole_derivation.md",
             "spsft_strong_field_throat_eht_freezeout_and_lvk_o4a_derivation.md",
             "spsft_kerr_throat_qnm_and_ppn_preferred_frame_derivation.md",
             "spsft_nonlinear_throat_bvp_and_lvk_hierarchy_derivation.md",
+            "spsft_spinning_throat_2d_pde_and_gw250114_derivation.md",
             "spsft_nonlinear_cauchy_symmetric_hyperbolicity_derivation.md",
             "cufd_trilogy_part1_emergent_gravity_from_overlapping_uncertainty.md",
             "cufd_paper1_macroscopic_uncertainty_dynamics.md",

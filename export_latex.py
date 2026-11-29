@@ -379,6 +379,10 @@ MANUSCRIPTS = [
         "spsft_qcd_holonomy_attractor_and_cmb_firewall_derivation.md",
         "spsft_qcd_holonomy_attractor_and_cmb_firewall_derivation.tex",
     ),
+    (
+        "spsft_spinning_throat_2d_pde_and_gw250114_derivation.md",
+        "spsft_spinning_throat_2d_pde_and_gw250114_derivation.tex",
+    ),
 ]
 
 UNICODE_MATH_MAP = {

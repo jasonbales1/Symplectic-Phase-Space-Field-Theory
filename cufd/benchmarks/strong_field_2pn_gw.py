@@ -680,11 +680,19 @@ def _carter_eq_metric(r_dim: float, a_spin: float) -> tuple[float, float, float,
     return g_tt, g_tphi, g_pp, g_rr
 
 
-def _carter_prograde_qnm(chi_rem: float) -> tuple[float, float, float, float]:
+def _carter_prograde_qnm(chi_rem: float, spin_weight_s: int = 0) -> tuple[float, float, float, float]:
     """
     Computes exact prograde equatorial Carter photon ring r_LR(chi), angular velocity Omega_LR(chi),
-    1st-order Schutz-Will WKB fundamental frequency M_f * omega_220 (cufd/theory.py:2656),
-    and radial Lyapunov damping rate M_f * gamma_220 = (1/2) * lambda_Lyap(chi).
+    1st-order Schutz-Will WKB fundamental frequency M_f * omega_220, and radial Lyapunov damping
+    rate M_f * gamma_220 = (1/2) * lambda_Lyap(chi).
+
+    AUDIT NOTE (Preserved for Frozen v4.8-v5.2 SHA-256 Archive Reproducibility):
+    The historical default `spin_weight_s=0` evaluated `1 - s^2 = +1` (`poly_e = {2: 6, 3: +2, 4: -1}`,
+    spin-0 scalar wave equation), which boosted the static WKB1 pitch by +30.6% (+34.2% WKB3) and
+    accidentally canceled the slow-spin ZAMO deficit (-22.6%) near chi_f ~ 0.68-0.77 to give ~250.6 Hz.
+    Pass `spin_weight_s=2` for the physical spin-2 axial gravitational-wave potential (`{2: 6, 3: -6, 4: +3}`),
+    and see `spsft_spinning_throat_2d_pde_and_gw250114_audit.py` for the full 2D stationary axisymmetric
+    A1_ADM spinning-throat PDE and GW250114 confrontation.
     """
     def _om_null(r_v: float) -> float:
         g_tt, g_tphi, g_pp, _ = _carter_eq_metric(r_v, chi_rem)
@@ -717,17 +725,21 @@ def _carter_prograde_qnm(chi_rem: float) -> tuple[float, float, float, float]:
     lam_lyap = float(np.sqrt(max(0.5 * d2_drdt2, 0.0)))
     m_gamma_220 = float(0.5 * lam_lyap)
 
-    # 1st-order Schutz-Will WKB Regge-Wheeler peak u_0 (6 - 9 u_0 - 6 u_0^2 + 2 u_0^3 = 0, cufd/theory.py:2624):
-    u_lo, u_hi = 0.3, 0.9
+    # 1st-order Schutz-Will WKB Regge-Wheeler peak u_0:
+    c_spin = 1.0 - float(spin_weight_s * spin_weight_s)  # +1 for legacy s=0, -3 for physical s=2 GW
+    c3_rw = 2.0 * c_spin
+    c4_rw = -1.0 * c_spin
+    u_lo, u_hi = 0.25, 0.90
     for _ in range(55):
         u_m = 0.5 * (u_lo + u_hi)
-        if 6.0 - 9.0 * u_m - 6.0 * (u_m * u_m) + 2.0 * (u_m**3) > 0.0:
+        dv_poly = (12.0 - 24.0 * u_m) + c3_rw * (3.0 * u_m - 4.0 * u_m * u_m) + c4_rw * (4.0 * u_m * u_m - 4.0 * (u_m**3))
+        if dv_poly > 0.0:
             u_lo = u_m
         else:
             u_hi = u_m
     u0_e = 0.5 * (u_lo + u_hi)
-    ve0 = (6.0 * u0_e * u0_e + 2.0 * (u0_e**3) - (u0_e**4)) * np.exp(-4.0 * u0_e)
-    poly_e = {2: 6.0, 3: 2.0, 4: -1.0}
+    ve0 = (6.0 * u0_e * u0_e + c3_rw * (u0_e**3) + c4_rw * (u0_e**4)) * np.exp(-4.0 * u0_e)
+    poly_e = {2: 6.0, 3: c3_rw, 4: c4_rw}
     for k_o in range(2):
         nxt_p: dict[int, float] = {}
         for pe, cp in poly_e.items():
