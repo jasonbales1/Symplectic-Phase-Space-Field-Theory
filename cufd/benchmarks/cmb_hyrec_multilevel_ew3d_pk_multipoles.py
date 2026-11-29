@@ -21,7 +21,7 @@ free parameters, zero empirical Recfast F = 1.14 fudge factor, zero post-hoc tun
          (2006) stimulated 2s -> 1s two-photon decay, Kholupenko-Ivanchik (2006) / Hirata
          (2008) red-wing reabsorption, Liouville-exact Chluba-Sunyaev (2007) Ly-beta -> Ly-alpha
          delayed feedback, Grachev-Dubrovich (2008) atomic-recoil escape, 3-eigenstate
-         Fermi-Dirac neutrino H(z), and O(tau_c^2) tight-coupling slip (zero Gaussian fudge!).
+         Fermi-Dirac neutrino H(z), and O(tau_c^2) tight-coupling slip (zero Gaussian fudge).
 
   2. Sector 2 — 3D Dimensional-Reduction (`3D ESU2 + EQCD`, Kajantie-Laine-Rummukainen-
      Shaposhnikov) + 1D Klinkhamer-Manton Sphaleron BVP (`80 -> 160 -> 320` Nodes) &

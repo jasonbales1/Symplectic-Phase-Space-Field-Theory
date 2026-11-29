@@ -94,7 +94,7 @@ FADDEEV_5D_MULTIGRID: tuple[tuple[int, int, int, int, int, int], ...] = (
 )
 
 # Explicit registry of all non-trivial constants not in cufd.theory
-# (every key and symbol is documented in cufd_brl_64comp_faddeev_qcd_derivation.md):
+# (every key and symbol is documented in spsft_brl_64comp_faddeev_qcd_derivation.md):
 DOCUMENTED_PHYSICS_CONSTANTS: dict[str, dict[str, Any]] = {
     "ZETA_REN_GEV": {
         "symbol": "zeta_ren",

@@ -184,7 +184,7 @@ FROZEN_V41_EXACT_29: tuple[str, ...] = tuple(
 _RUNTIME_CACHE: dict[str, dict[str, Any]] = {}
 
 # Explicit registry of all physical / literature constants not in `cufd.theory`
-# (synced verbatim with `cufd_cmb_theta_star_oblique_mergers_derivation.md`):
+# (synced verbatim with `spsft_cmb_theta_star_oblique_mergers_derivation.md`):
 DOCUMENTED_PHYSICS_CONSTANTS: dict[str, dict[str, Any]] = {
     "NU_MAX_MULTIPOLE_L": {
         "symbol": "ell_nu_max",

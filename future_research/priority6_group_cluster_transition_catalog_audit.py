@@ -17,7 +17,7 @@ Three Executable Gates:
       Tests NGC 533, NGC 5044, NGC 1550, and MKW 4 (Gastaldello et al. 2007, ApJ 669, 158;
       Sun et al. 2009, ApJ 693, 1142) right across Track B's critical virial mass M_{b,vir} ~ 1.9e13 M_sun,
       demonstrating smooth parameter-free turn-on of S^1 holonomy (W_eff in [1.1, 4.9]) where pure
-      MOND/QUMOND (W_eff = 1) underpredicts dynamical mass by ~2x!
+      MOND/QUMOND (W_eff = 1) underpredicts dynamical mass by ~2x.
   Gate 3 (All 12 Official X-COP Rich Galaxy Clusters — 600 Radial Shells From XMM-Newton + Planck):
       Evaluates all 12 X-COP clusters (Ghirardini et al. 2019; Eckert et al. 2019) across
       0.10 <= r/R_500 <= 1.25 with ZERO per-cluster parameters and ZERO Cavendish G, comparing:

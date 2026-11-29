@@ -4,7 +4,7 @@ Standalone Referee Gate 42 Verifier (Suite [65] / Total Suites 68, v4.2.0)
 ==========================================================================
 Verifies `cufd/benchmarks/cqrpa_rearrangement_64grp_fluorescence_kn.py`, its cached
 deterministic JSON archive `cqrpa_rearrangement_64grp_kn_continuum_results.json`, and
-its mathematical derivation document `cufd_cqrpa_rearrangement_64grp_fluorescence_derivation.md`.
+its mathematical derivation document `spsft_cqrpa_rearrangement_64grp_fluorescence_derivation.md`.
 
 Modes:
   - Default (`python verify_cqrpa_rearrangement_64grp_fluorescence_kn.py`): fast cached
@@ -25,7 +25,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "cqrpa_rearrangement_64grp_fluorescence_kn.py"
-DOC_PATH = REPO_ROOT / "cufd_cqrpa_rearrangement_64grp_fluorescence_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_cqrpa_rearrangement_64grp_fluorescence_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "cqrpa_rearrangement_64grp_kn_continuum_results.json"
 
 REQUIRED_CAUSAL_KEYS: tuple[str, ...] = (

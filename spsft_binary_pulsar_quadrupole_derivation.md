@@ -1,7 +1,7 @@
 # Symplectic Phase-Space Field Theory (SPSFT v1.0.0): Variational Normalization, Symplectic Divergence Cancellation of Scalar Radiation, and 2.5PN Burke–Thorne Binary-Pulsar Quadrupole Derivation
 
 **Executable Benchmark & Verification Scripts**:
-- [`cufd/benchmarks/spsft_binary_pulsar_quadrupole_derivation.py`](cufd/benchmarks/spsft_binary_pulsar_quadrupole_derivation.py)
+- [`spsft/benchmarks/spsft_binary_pulsar_quadrupole_derivation.py`](spsft/benchmarks/spsft_binary_pulsar_quadrupole_derivation.py)
 - [`verify_spsft_binary_pulsar_quadrupole_derivation.py`](verify_spsft_binary_pulsar_quadrupole_derivation.py)
 - **Continuum Archive**: [`spsft_binary_pulsar_quadrupole_continuum_results.json`](spsft_binary_pulsar_quadrupole_continuum_results.json)
 - **Figure**: [`output/fig102_spsft_binary_pulsar_quadrupole.png`](output/fig102_spsft_binary_pulsar_quadrupole.png)
@@ -45,7 +45,7 @@ $$
 \mathcal{L}_{\mathrm{kin}}^{\mathrm{TT}} = -\frac{1}{64\pi\kappa_{\mathrm{unc}}}\eta^{\mu\nu}\left(-4\cdot\frac{1}{4}\partial_\mu h_{ij}^{\mathrm{TT}}\partial_\nu h_{ij}^{\mathrm{TT}}\right) \longrightarrow -\frac{1}{64\pi\kappa_{\mathrm{unc}}}\eta^{\alpha\beta}\partial_\alpha h_{ij}^{\mathrm{TT}}\partial_\beta h_{ij}^{\mathrm{TT}} = \frac{1}{64\pi\kappa_{\mathrm{unc}}}\left[\frac{1}{c^2}(\dot{h}_{ij}^{\mathrm{TT}})^2 - (\nabla h_{ij}^{\mathrm{TT}})^2\right]
 $$
 
-(up to the overall $(-,+,+,+)$ signature convention). Crucially, if $\tilde{\Sigma}_{ij}$ had been parameterized as $\exp(+\hat{\gamma}_{ij})$ instead of $\exp(+2\hat{\gamma}_{ij})$, the prefactor $-\frac{1}{64\pi\kappa_{\mathrm{unc}}}$ would have differed by a factor of $4$ from the canonical $-\frac{1}{16\pi\kappa_{\mathrm{unc}}}\operatorname{Tr}(\partial_\mu\hat{\gamma}\partial^\mu\hat{\gamma})$ action! Sector 1 of [`spsft_binary_pulsar_quadrupole_derivation.py`](cufd/benchmarks/spsft_binary_pulsar_quadrupole_derivation.py) evaluates $\operatorname{Tr}(\partial\exp(2\epsilon M)\cdot\partial\exp(-2\epsilon M))$ by high-order finite differences across orthogonal TT polarization matrices $e^+_{ij}, e^\times_{ij}$, confirming exact equivalence between the $64\pi$ matrix-exponential form and the $16\pi$ generator form to $1.11\times 10^{-16}$.
+(up to the overall $(-,+,+,+)$ signature convention). Crucially, if $\tilde{\Sigma}_{ij}$ had been parameterized as $\exp(+\hat{\gamma}_{ij})$ instead of $\exp(+2\hat{\gamma}_{ij})$, the prefactor $-\frac{1}{64\pi\kappa_{\mathrm{unc}}}$ would have differed by a factor of $4$ from the canonical $-\frac{1}{16\pi\kappa_{\mathrm{unc}}}\operatorname{Tr}(\partial_\mu\hat{\gamma}\partial^\mu\hat{\gamma})$ action. Sector 1 of [`spsft_binary_pulsar_quadrupole_derivation.py`](spsft/benchmarks/spsft_binary_pulsar_quadrupole_derivation.py) evaluates $\operatorname{Tr}(\partial\exp(2\epsilon M)\cdot\partial\exp(-2\epsilon M))$ by high-order finite differences across orthogonal TT polarization matrices $e^+_{ij}, e^\times_{ij}$, confirming exact equivalence between the $64\pi$ matrix-exponential form and the $16\pi$ generator form to $1.11\times 10^{-16}$.
 
 Coupling the unimodular metric $g_{\mu\nu}^{\mathrm{eff}} = \eta_{\mu\nu} + h_{\mu\nu}^{\mathrm{TT}}$ minimally to the Standard Model matter action $S_{\mathrm{matter}} = \frac{1}{2c^2}\int d^4x\,T^{\mu\nu}h_{\mu\nu}$ (where $\delta S_{\mathrm{matter}}/\delta h_{ij}^{\mathrm{TT}} = \frac{1}{2c^2}T^{\mathrm{TT}}_{ij}$) and taking the Euler–Lagrange variation $\delta(S_{\mathrm{kin}} + S_{\mathrm{matter}})/\delta h_{ij}^{\mathrm{TT}} = 0$ yields:
 
@@ -81,13 +81,13 @@ $$
 \partial_0\tilde{\Sigma}^{00} + \partial_i\tilde{\Sigma}^{i0} = 0, \qquad \partial_0\tilde{\Sigma}^{0j} + \partial_i\tilde{\Sigma}^{ij} = 0 \quad \Longrightarrow \quad \partial_0^2\tilde{\Sigma}^{00} = \partial_i\partial_j\tilde{\Sigma}^{ij}.
 $$
 
-Consequently, the radiative time-dependent part of $\tilde{\Sigma}^{00}$ (which carries the Newtonian/scalar potential $\psi$) is algebraically locked to the longitudinal double divergence $\partial_i\partial_j\tilde{\Sigma}^{ij}$ of the spatial covariance! In the radiative wave zone at $\mathcal{I}^+$, where $\partial_i \to -\frac{n_i}{c}\partial_t$, any wave-zone perturbation satisfies:
+Consequently, the radiative time-dependent part of $\tilde{\Sigma}^{00}$ (which carries the Newtonian/scalar potential $\psi$) is algebraically locked to the longitudinal double divergence $\partial_i\partial_j\tilde{\Sigma}^{ij}$ of the spatial covariance. In the radiative wave zone at $\mathcal{I}^+$, where $\partial_i \to -\frac{n_i}{c}\partial_t$, any wave-zone perturbation satisfies:
 
 $$
 n_i h_{i0}^{\mathrm{rad}} = -h_{00}^{\mathrm{rad}}, \qquad n_i h_{ij}^{\mathrm{rad}} = -h_{0j}^{\mathrm{rad}} \quad \Longrightarrow \quad n_i n_j h_{ij}^{\mathrm{rad}} = +h_{00}^{\mathrm{rad}},
 $$
 
-and the unconstrained trace reverses sign so that all four longitudinal and scalar-trace components sit inside the pure-gauge subspace orthogonal to $\Lambda_{ij,kl}(\mathbf{n})$! Equivalently, in the $3+1$ ADM Hamiltonian decomposition (Dirac 1958; Arnowitt, Deser & Misner 1962), $\psi$ and the shift $N_i$ have vanishing independent canonical conjugate momenta on $\mathcal{I}^+$: $\psi$ is determined instantaneously on constant-time slices by the elliptic Poisson/Lichnerowicz constraint, while **only the two transverse-traceless polarizations $h_{ij}^{\mathrm{TT}} = \Lambda_{ij,kl}(\mathbf{n})h_{kl}$ propagate wave energy to infinity**. Evaluating the full $10$-component wave-zone Noether stress-energy flux across $96\times 192$ spherical quadrature nodes in Sector 2 confirms:
+and the unconstrained trace reverses sign so that all four longitudinal and scalar-trace components sit inside the pure-gauge subspace orthogonal to $\Lambda_{ij,kl}(\mathbf{n})$. Equivalently, in the $3+1$ ADM Hamiltonian decomposition (Dirac 1958; Arnowitt, Deser & Misner 1962), $\psi$ and the shift $N_i$ have vanishing independent canonical conjugate momenta on $\mathcal{I}^+$: $\psi$ is determined instantaneously on constant-time slices by the elliptic Poisson/Lichnerowicz constraint, while **only the two transverse-traceless polarizations $h_{ij}^{\mathrm{TT}} = \Lambda_{ij,kl}(\mathbf{n})h_{kl}$ propagate wave energy to infinity**. Evaluating the full $10$-component wave-zone Noether stress-energy flux across $96\times 192$ spherical quadrature nodes in Sector 2 confirms:
 
 $$
 \frac{\mathcal{P}_{\mathrm{non\text{-}TT}}}{\mathcal{P}_{\mathrm{TT}}} = 1.26\times 10^{-17}.

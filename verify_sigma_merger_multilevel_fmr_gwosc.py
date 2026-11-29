@@ -331,7 +331,7 @@ def main() -> None:
 
     mod_py = ROOT / "cufd" / "benchmarks" / "sigma_merger_multilevel_fmr_gwosc.py"
     arch_path = ROOT / "sigma_merger_multilevel_fmr_continuum_results.json"
-    doc_path = ROOT / "cufd_sigma_merger_multilevel_fmr_gwosc_derivation.md"
+    doc_path = ROOT / "spsft_sigma_merger_multilevel_fmr_gwosc_derivation.md"
     assert mod_py.exists(), f"Missing {mod_py}"
 
     # Verify all 23 prior frozen continuum archives exist and have LF endings:

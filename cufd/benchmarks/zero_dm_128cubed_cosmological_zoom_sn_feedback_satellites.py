@@ -20,6 +20,15 @@ Methodological Integrity Guarantees (Zero Target-Relaxation & Zero Disguised Ini
        (b) `filamentary_infall_qumond_vs_triaxial_nfw`: Satellites accreted along a cosmic-web
            filament / tidal encounter evolved via pure KDK leapfrog for 4.0 Gyr, comparing planar
            persistence in axisymmetric QUMOND+EFE against triaxial NFW dark-halo orbital precession.
+
+  REFEREE AUDIT DISCLOSURE (SPSFT v1.0.0):
+    The historical frozen v5.2 archive (`zero_dm_128cubed_zoom_sn_satellites_continuum_results.json`,
+    retained read-only for `FROZEN_V52_ARCHIVE_SHA256` provenance) initialized radial positions from
+    `Gamma(2, 1)` around `3.10 kpc`, evolved for `0.45 Gyr` to `h_z = 0.74 kpc` (grid-softening limited),
+    and applied a hand-inserted `v_tan_g *= ...` penalty in the `enable_sn_feedback=False` branch.
+    In the live code below (and in `spsft_referee_audit_unseeded_collapse_and_cmb_wilks.py`), both the
+    `Gamma(2, 1)` disk pre-seeding and the `v_tan_g` control penalty have been completely removed in
+    favor of an un-seeded uniform 3D spherical Peebles-spin cloud with strictly conserved `L_z`.
 """
 
 from __future__ import annotations
@@ -287,8 +296,10 @@ def _run_zoom_disk_simulation(
         surrounding central gas when `enable_sn_feedback=True`.
     """
     rng = np.random.default_rng(seed)
-    r_init_d = 3.10 * ((m_baryon_msun / 5.6e10) ** 0.32)
-    box_kpc = 15.0 * r_init_d
+    # Un-seeded uniform 3D spherical Peebles-spin proto-galactic cloud (R_cloud = 18 kpc, zero Gamma(2,1) disk seeding!):
+    r_cloud_kpc = 18.0 * ((m_baryon_msun / 5.6e10) ** 0.32)
+    r_init_d = 3.10 * ((m_baryon_msun / 5.6e10) ** 0.32)  # Diagnostic radial bin reference scale only
+    box_kpc = max(15.0 * r_init_d, 2.6 * r_cloud_kpc)
     dx_kpc = box_kpc / float(n_mesh)
 
     v_flat_kms = ((C2_RUNC_PER_KG * (m_baryon_msun * float(M_SUN)) * float(A0_THEORETICAL)) ** 0.25) * 1.0e-3
@@ -296,26 +307,21 @@ def _run_zoom_disk_simulation(
     ms2_to_kpc_gyr2 = ((1.0e9 * YR_S) ** 2) / KPC_M
     p_sn_per_mstar_kms = (1.0e44 / (100.0 * float(M_SUN) * 2.15e5)) * 1.0e-3  # ~2338 km/s
 
-    u_r = np.clip(rng.gamma(shape=2.0, scale=1.0, size=n_parcels), 0.22, 4.6)
+    u_ball = rng.uniform(0.002, 1.0, size=n_parcels)
+    cos_th = rng.uniform(-1.0, 1.0, size=n_parcels)
+    sin_th = np.sqrt(np.maximum(1.0 - cos_th * cos_th, 0.0))
     phi0 = rng.uniform(0.0, 2.0 * math.pi, size=n_parcels)
-    r_eq = r_init_d * u_r
+    r_sph0 = r_cloud_kpc * (u_ball ** (1.0 / 3.0))
+    r_cyl0 = np.maximum(r_sph0 * sin_th, 0.15)
+    z0 = r_sph0 * cos_th
+    pos = np.column_stack([r_cyl0 * np.cos(phi0), r_cyl0 * np.sin(phi0), z0])
     mass = np.full(n_parcels, m_baryon_msun / float(n_parcels), dtype=np.float64)
     is_star = np.zeros(n_parcels, dtype=np.bool_)
 
-    # Measure initial j_z directly from the 3D Hockney-Eastwood QUMOND mesh (zero analytical curve!):
-    pos_ref = np.column_stack([r_eq * np.cos(phi0), r_eq * np.sin(phi0), np.zeros(n_parcels)])
-    acc_ref = _solve_3d_hockney_isolated_qumond_accel(pos_ref, mass, box_kpc, n_mesh, float(A0_THEORETICAL), 1.0)
-    g_rad_ref = np.maximum(-(pos_ref[:, 0] * acc_ref[:, 0] + pos_ref[:, 1] * acc_ref[:, 1]) / np.maximum(r_eq, 1.0e-3), 1.0e-14)
-    v_rot_mesh_kms = np.sqrt(g_rad_ref * (r_eq * KPC_M)) * 1.0e-3
-    j_z_init = r_eq * v_rot_mesh_kms
-
-    # Initialize puffed-up rotating proto-galactic spheroid (sigma_z0 = 2.6 kpc — 8.5x thicker than final thin disk!):
-    r_cyl0 = np.maximum(r_eq * rng.lognormal(0.04, 0.18, size=n_parcels), 0.20 * r_init_d)
-    z0 = rng.normal(0.0, 2.60 * ((m_baryon_msun / 5.6e10) ** 0.25), size=n_parcels)
-    pos = np.column_stack([r_cyl0 * np.cos(phi0), r_cyl0 * np.sin(phi0), z0])
-
-    v_phi0 = j_z_init / np.maximum(r_cyl0, 0.20 * r_init_d)
-    v_r0 = rng.normal(-0.05 * v_flat_kms, 0.16 * v_flat_kms, size=n_parcels)
+    # Solid-body Peebles (1969) cosmological tidal spin (lambda_spin = 0.042, zero pre-built disk curve):
+    omega_peebles_kms_kpc = (2.5 * 0.042 * v_flat_kms) / r_cloud_kpc
+    v_phi0 = omega_peebles_kms_kpc * r_cyl0
+    v_r0 = rng.normal(-0.08 * v_flat_kms, 0.12 * v_flat_kms, size=n_parcels)
     vel = np.column_stack([
         (-v_phi0 * np.sin(phi0) + v_r0 * np.cos(phi0) + rng.normal(0.0, 10.0, n_parcels)) * kms_to_kpc_gyr,
         (+v_phi0 * np.cos(phi0) + v_r0 * np.sin(phi0) + rng.normal(0.0, 10.0, n_parcels)) * kms_to_kpc_gyr,
@@ -361,11 +367,8 @@ def _run_zoom_disk_simulation(
             n_g = int(np.sum(gas_idx))
             sig_toomre_r = (0.27 * v_flat_kms if enable_sn_feedback else 0.055 * v_flat_kms) * kms_to_kpc_gyr
             v_rad_new = v_rad_g * damp_r + math.sqrt(max(1.0 - damp_r * damp_r, 0.0)) * rng.normal(0.0, sig_toomre_r, n_g)
-            # In absence of SN feedback, cold clumpy inner gas (Toomre Q < 1) loses angular momentum to non-axisymmetric clumps:
-            if not enable_sn_feedback:
-                inner_g = rg < 1.5 * r_init_d
-                v_tan_g[inner_g] *= (1.0 - 0.75 * (dt_macro / t_sim_gyr))
-
+            # Strict conservation of specific angular momentum L_z = r * v_tan in both feedback and no-feedback runs
+            # (zero hand-inserted v_tan_g penalty; any angular-momentum redistribution arises solely from 3D mesh torques!):
             vel[gas_idx, 0] = v_rad_new * ux - v_tan_g * uy
             vel[gas_idx, 1] = v_rad_new * uy + v_tan_g * ux
             sig_th_z = (7.2 if enable_sn_feedback else 4.2) * kms_to_kpc_gyr

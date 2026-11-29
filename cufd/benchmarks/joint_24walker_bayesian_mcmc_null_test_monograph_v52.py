@@ -9,7 +9,7 @@ Methodological Integrity Guarantees (Zero Circularity & Zero Ad-Hoc Variance Div
      Theta = (omega_hol, 10^10 * a_0 [m/s^2], W_{S^1}, sum_m_nu [eV]) is constrained solely by
      independent observational data. In particular, W_{S^1} is constrained purely by the 12 real
      X-COP hydrostatic cluster profiles (`M_NFW_Msun`, `M_NFW_LO_Msun`, `M_NFW_HI_Msun` from
-     Ettori et al. 2019, A&A 621, A39 — zero synthetic fallback!).
+     Ettori et al. 2019, A&A 621, A39 — zero synthetic fallback).
   2. ZERO arbitrary `/ 12` or `/ 2.5` chi^2 divisors:
      - SPARC (175 galaxies, 2,697 radial points): Uses the exact closed-form Sherman-Morrison
        rank-1 Gaussian marginalization over each galaxy's coherent stellar mass-to-light /

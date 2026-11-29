@@ -57,7 +57,7 @@ def _run_anti_numerology_ast_audit(tree: ast.AST, mod_py: Path, doc_path: Path, 
     """
     Verifies zero anonymous inline physics literals in pure_forward_functions,
     requires all astrophysical/atomic constants to live in DOCUMENTED_PHYSICS_CONSTANTS
-    and be documented in cufd_multigroup_sobolev_kilonova_derivation.md, and bans
+    and be documented in spsft_multigroup_sobolev_kilonova_derivation.md, and bans
     hardcoded Gate 31 reference tables or dead `if False` branches.
     """
     doc_text = doc_path.read_text(encoding="utf-8")
@@ -310,7 +310,7 @@ def main() -> None:
 
     mod_py = ROOT / "cufd" / "benchmarks" / "multigroup_sobolev_kilonova_transfer.py"
     arch_path = ROOT / "multigroup_sobolev_kilonova_continuum_results.json"
-    doc_path = ROOT / "cufd_multigroup_sobolev_kilonova_derivation.md"
+    doc_path = ROOT / "spsft_multigroup_sobolev_kilonova_derivation.md"
     assert mod_py.exists(), f"Missing {mod_py}"
     assert doc_path.exists() and doc_path.stat().st_size > 10000, f"Missing or incomplete {doc_path.name}"
     _run_ast_and_isolation_audit(mod_py, doc_path)

@@ -1,5 +1,5 @@
 """
-Sub-Milestone M5.3 (R5.3): Zero-G 1D Henyey Solar ODE, Coordinate-Space K^-p 1S Numerov,
+Sub-Benchmark M5.3 (R5.3): Zero-G 1D Henyey Solar ODE, Coordinate-Space K^-p 1S Numerov,
 and NNLO QCD/EW Kaon Wilson RG Closure (`G = 0`, `k = 0`)
 ========================================================================================
 

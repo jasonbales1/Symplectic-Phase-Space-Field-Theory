@@ -24,7 +24,7 @@ Four Executable Gates:
         - Taub-NUT gravitational core radius r_{NUT,f} = G_4 M_{GPS,f} / c^2 = R_{EM,f} / 4
       Proving that the dimensionless phase-space core action per spatial axis is IDENTICALLY:
           r_{NUT,f} * M_{GPS,f} * c / hbar == 1 / (4 * Q_f^2 * alpha_EM) == alpha_{dual,f},
-      with EXACT cancellation of l_P, M_P, and all factors of pi!
+      with EXACT cancellation of l_P, M_P, and all factors of pi.
   Gate 2 (Candid Falsification of Bulk 4D Taub-NUT & Closed-S^1 Winding vs. Pinned Core Overlap):
       Proves that on the exact same GPS geometry, the bulk 4D Gibbons-Hawking gravitational
       instanton gives S_E = pi / alpha_EM = 430.5 (10^-187, falsified) and closed S^1 fiber
@@ -37,7 +37,7 @@ Four Executable Gates:
       (x_1,p_1), (x_2,p_2), (x_3,p_3) of T*M_4 anchored by Stage A1's C_3 spatial triality.
   Gate 4 (End-to-End Stage A2 + Stage A3 Zero-Coupling Hierarchy Closure):
       Combines Stage A2's purely geometric 2-loop prediction alpha_{EM,A2}^{-1}(0) = 135.8233
-      (zero empirical alpha_EM input!) with Stage A3's GPS coherent overlap, recovering 99.12%
+      (zero empirical alpha_EM input) with Stage A3's GPS coherent overlap, recovering 99.12%
       of log10(G m_e^2 / hbar c) (-44.362 vs. -44.757) from pure geometry, and -0.77 sigma (-17.3 ppm)
       at alpha_EM^{-1}(0) = 137.036.
 """

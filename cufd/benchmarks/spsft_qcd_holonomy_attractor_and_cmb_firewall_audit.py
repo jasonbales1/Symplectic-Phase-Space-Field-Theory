@@ -35,7 +35,7 @@ Directly resolves Specialist Referee Audit Sections 3.2.1 & 3.2.3 for SPSFT Pape
              eliminating LCDM's free dark-matter density parameter `Omega_c h^2`; profiling
              macroscopic `(H_0, Omega_b h^2)` on Planck PR3 `plik_lite_v22` + BBN `Omega_b h^2`
              prior), directly testing 5-parameter SPSFT against 6-parameter LCDM (`584.40`)
-             with exact `Delta AIC` and `Delta BIC` (`N = 613` bins) plus PR4/ACT DR6 lensing!
+             with exact `Delta AIC` and `Delta BIC` (`N = 613` bins) plus PR4/ACT DR6 lensing.
           2. Pre-BBN `HotQCD` Attractor Freeze-Out Ratio (`q_hol = 5.2557`) on the `k = 0`
              derived baseline (`H_0 = 67.37`, `Omega_b = 4/81`).
           3. Exact Sherman-Morrison 613x613 Theoretical Covariance & Profile-Prior Propagation

@@ -1,0 +1,380 @@
+% =============================================================================
+% Symplectic Phase-Space Field Theory (SPSFT v1.0.0) -- Auto-Generated LaTeX
+% Author: Jason Bales (Independent Researcher)
+% Repository: https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory
+% Note: Open Preprint Archival Export; compiles cleanly with pdflatex or xelatex.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../output/}{output/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\allowdisplaybreaks
+
+\title{\textbf{SPSFT Suite [61] / Verification Gate 38 (v4.0.0): $128^3$ 3D Switch-Free 6-Field Cosmic-Web + WENO5/HLLC Multi-Cluster Mergers \& Live 3D Reionization $\tau_{\text{reio}}(z)$}}
+\author{Jason Bales \\ \small Independent Researcher \\ \small\texttt{https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Status:} Derivation Specification \& First-Principles Architecture (v4.0.0)\\
+\textbf{Framework:} Causal Uncertainty Field Dynamics (SPSFT) --- Strictly $G = 0$, $k = 0$\\
+\textbf{Module:} \texttt{spsft/benchmarks/cosmic\_web\_128\_weno5\_reionization.py}\\
+\textbf{Archive:} \texttt{cosmic\_web\_128\_weno5\_reionization\_continuum\_results.json}\\
+\textbf{Verifier:} \texttt{verify\_cosmic\_web\_128\_weno5\_reionization.py}\\
+\textbf{Upstream Baselines:} \texttt{spsft/benchmarks/cosmic\_web\_cluster\_merger\_3d\_pde.py} (Gate 21) \& \texttt{spsft/benchmarks/cosmology.py} (Gate 16)
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{1. Fundamental Axioms: Strictly Zero Bare Newton Constant ($G = 0$), Zero Fitted Parameters ($k = 0$), Zero Dark Matter, Zero $\Lambda$}
+
+In Causal Uncertainty Field Dynamics (SPSFT), macroscopic gravitational attraction, cluster-scale non-Newtonian lensing enhancement, and cosmic-web structure formation emerge strictly from the Layer-0 vacuum correlation substrate in \texttt{spsft/theory.py}, without invoking a bare Newtonian constant $G_{\text{Newton}}$, cold dark matter particles, or a cosmological constant $\Lambda$:
+
+\[
+\kappa_{\text{unc}} \equiv \text{KAPPA\_UNC\_SI} = \frac{\ell_{\text{UV}}}{M_{\text{UV}} c^2} = 8.262717824 \times 10^{-45}\,\text{m}\,\text{J}^{-1}, \qquad r_{\text{unc}}(M) \equiv \text{uncertainty\_radius\_m}(M) = \kappa_{\text{unc}} M c^2 = \left(\frac{M}{M_{\text{UV}}}\right)\ell_{\text{UV}}.
+\]
+
+Every forward solver across Sectors 1--4 imports \texttt{KAPPA\_UNC\_SI} and \texttt{uncertainty\_radius\_m} directly from \texttt{cufd.theory} and enforces:
+\begin{itemize}
+  \item \textbf{Zero bare Newton constant:} $G_{\text{bare}} = 0.0$ identically; zero \texttt{G\_NEWTON} or $6.67430 \times 10^{-11}$ literals or identifiers anywhere in the solver.
+  \item \textbf{Zero fitted parameters ($k = 0$):} Zero \texttt{curve\_fit}, \texttt{least\_squares}, \texttt{polyfit}, \texttt{sklearn}, \texttt{v\_boost\_geom} multipliers, \texttt{tanh} reionization switches, \texttt{delta\_u}, \texttt{(c\_b, c\_d, c\_u)}, or \texttt{obs -> pred} leakage (\texttt{Gate 11} and \texttt{Gate 19}).
+  \item \textbf{Pure baryon-only constant-horizon cosmology:} $\Omega_b = 4/81$, $\Omega_{m,\text{eff}} = 2\pi \Omega_b = 8\pi/81$, and $E(z) = \sqrt{\Omega_r (1+z)^4 + \Omega_{m,\text{eff}}(1+z)^3 + (1 - \Omega_{m,\text{eff}} - \Omega_r)}$ with zero dark matter and zero $\Lambda$.
+  \item \textbf{Three-grid continuum hierarchy:} All 3D PDEs and cosmological/hydrodynamic sectors execute across $N \in (64, 96, 128)$, reaching $128^3 = 2,097,152$ voxels $\times\, 6$ fields $= 12,582,912$ PDE unknowns (\texttt{Peak RSS = 2.31 GB < 8 GB}), with generalized non-uniform Richardson extrapolation and fine-grid GCI (Roache 1994; Celik et al. 2008).
+\end{itemize}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{2. Sector 1: $64^3 \to 96^3 \to 128^3$ Open-Boundary Hockney--Eastwood 6-Field PDE, $S^1$ Filament Holonomy \& Triaxial X-COP Hydrostatic Bias}
+
+\subsection{2.1 Parity-Compressed $2\times$-Zero-Padded $\mathbb{R}^3$ Hockney--Eastwood Solver \& Variational Audit}
+
+On an isolated cubic domain $N^3$ with spacing $\Delta x$ and equivalent-sphere Plummer self-softening $\varepsilon_{\text{soft}} = \eta_{\text{soft,vox}} r_{\text{cell,eq}}$ ($\eta_{\text{soft,vox}} = 0.55$), the open-boundary baryon field $\mathbf{g}_b(\mathbf{x})$ and bi-Helmholtz coherence scalar $\phi_{\text{coh}}(\mathbf{x})$ are computed via exact $2\times$-zero-padded $(2N)^3$ FFT convolution (Hockney \& Eastwood 1981/1988) using odd-parity Coulomb force kernels ($K_a(-\mathbf{r}) = -K_a(\mathbf{r}) \implies \operatorname{Re}\hat{K}_a = 0$) and even-parity partial-fraction Yukawa Green's kernels:
+
+\[
+G_{\text{biH}}(r; z) = \frac{1}{4\pi\left(1 - \ell_{\text{UV}}^2 / \ell_{\text{IR}}^2\right)} \frac{e^{-r/\ell_{\text{IR}}(z)} - e^{-r/\ell_{\text{UV}}(z)}}{r}, \qquad \ell_{\text{IR}}(z) = \frac{\ell_{\text{IR},0}}{E(z)}, \quad \ell_{\text{UV}}(z) = \frac{\ell_{\text{UV},0}}{1 + z}.
+\]
+
+The resulting fields $(Y_b = |\mathbf{g}_b|^2 / a_0(z)^2,\, \phi_{\text{coh}})$ enter the 24-thread Numba adaptive-$k$ Debye--polylog free-energy evaluator \texttt{\_eval\_fe\_3d\_numba}, yielding the dielectric enhancement $\nu_{\text{SPSFT}}$, adjoint variation $\partial \hat{Q}/\partial\phi_{\text{coh}}$, and holonomy weight $W_{\text{eff}} = 1 + (W_{S^1} - 1) W_{\text{hol}}(\phi_{\text{coh}}) \in [1, 2\pi]$. The effective acceleration combines the conservative QUMOND response, solenoidal Hodge curl-projection $\mathbf{f}_{\text{sol}}$ ($\nabla \times \mathbf{g}_{\text{eff}} = 0$), and coherent-well gradient $-\nabla \psi_{\text{well}}$.
+
+Exact numerical parity and variational checks on Sector 1:
+\begin{itemize}
+  \item \textbf{Numba vs. \texttt{evaluate\_unified\_cufd\_free\_energy}:} $\max|\Delta \nu/\nu| = 4.47 \times 10^{-16}$, $\max|\Delta W_{\text{eff}}/W_{\text{eff}}| = 4.10 \times 10^{-16}$.
+  \item \textbf{Discrete $16^3$ G\^{a}teaux action vs. Euler--Lagrange residual:} $7.94 \times 10^{-10} < 10^{-7}$.
+  \item \textbf{Mimetic periodic curl-free projection:} $\max|\nabla \times \mathbf{g}_{\text{eff}}| / \|\mathbf{g}_{\text{eff}}\| = 3.33 \times 10^{-35} < 10^{-13}$.
+  \item \textbf{$2\times$-padded Green's spectral parity error:} $4.06 \times 10^{-15} < 10^{-13}$.
+\end{itemize}
+
+\subsection{2.2 Spherical Continuum Convergence ($64^3 \to 96^3 \to 128^3$), Triaxial X-COP \& $S^1$ Filament Holonomy}
+
+For the isolated $\beta = 2/3$ spherical cluster ($M_{\text{tot,sph}} = 1.15 \times 10^{14}\,M_\odot$, $r_c = 165\,\text{kpc}$, $r_{\text{tap}} = 620\,\text{kpc}$, $L_{\text{half,sph}} = 1350\,\text{kpc}$), 3D radial accelerations converge monotonically toward the 1D reference \texttt{solve\_unified\_cufd\_spherical\_pde}, while the volume-preserving triaxial X-COP cluster ($q_y = 0.80, q_z = 0.70$, $R_{500} = 650\,\text{kpc}$) with 3D divergence-free Kolmogorov $k^{-11/3}$ turbulence ($f_{\text{nth}}(R_{500}) = \delta_B / D_{\text{space}} = 2/27 = 0.074074$) and 3-axis Mazzotta ($n_e^2 T^{-3/4}$) weighting yields $1 - b_{\text{HSE}}$:
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.115\textwidth} >{\raggedright\arraybackslash}p{0.139\textwidth} >{\raggedright\arraybackslash}p{0.218\textwidth} >{\raggedright\arraybackslash}p{0.187\textwidth} >{\raggedright\arraybackslash}p{0.101\textwidth} >{\raggedright\arraybackslash}p{0.180\textwidth}}
+\toprule
+\textbf{Grid $N^3$} & \textbf{Spherical 3D vs. 1D RMS Err [\%]} & \textbf{$g_{500}$ [$10^{-10}\,\text{m s}^{-2}$]} & \textbf{Triaxial X-COP $1 - b_{\text{HSE}}$ (3-axis mean)} & \textbf{X-COP 3-Axis Spread} & \textbf{$\nabla\cdot\mathbf{v}_{\text{turb}}$ Rel. Err} \\
+\midrule
+\endhead
+$64^3$ & \texttt{0.8000\%} & \texttt{3.5766} & \texttt{0.8912} & \texttt{0.0766} & \texttt{3.98e-14} \\
+\addlinespace[3pt]
+$96^3$ & \texttt{0.4250\%} & \texttt{3.5895} & \texttt{0.8884} & \texttt{0.0658} & \texttt{7.57e-14} \\
+\addlinespace[3pt]
+$128^3$ & \textbf{\texttt{0.2930\%}} & \textbf{\texttt{3.5941}} & \textbf{\texttt{0.8846}} & \texttt{0.0633} & \texttt{1.19e-13} \\
+\addlinespace[3pt]
+Continuum Extrap. / GCI & Monotone (\texttt{True}) & \texttt{3.6002} ($\text{GCI}_{32} = 0.21\%$, $p_{\text{obs}} = 1.95$) & \texttt{0.8797} ($\text{GCI}_{32} = 0.69\%$) & --- & --- \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+At $128^3$, the fine-grid $1 - b_{\text{HSE}} = 0.8846$ ($b_{\text{HSE}} = 0.1154$) lies within $-1.39\sigma$ of the Eckert et al. (2019) X-COP measurement ($0.940 \pm 0.040$). On the $128^3$ two-node filament bridge ($\Delta x_{\text{nodes}} = 1.60\,\text{Mpc}$), the $S^1$ loop holonomy integral at $R_{\text{loop}} = \ell_{\text{UV}}$ yields $W_{\text{eff,core}} = 6.2832 = 2\pi$ ($\Phi_{S^1} = 39.4784\,\text{rad}$, $W_{\text{eff}} \in [3.8413, 6.2832]$), smoothly relaxing to $W_{\text{eff,gal}} = 1.2991$ at galactic scales.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{3. Sector 2: $64^3 \to 96^3 \to 128^3$ 3D WENO5-JS + HLLC + SSP-RK3 Multi-Cluster Mergers}
+
+\subsection{3.1 Numerical Scheme \& 1D Sod Shock-Tube Verification}
+
+We solve the 3D compressible Euler equations for the collisional ICM in conservative variables $\mathbf{U} = (\rho, \rho v_x, \rho v_y, \rho v_z, E)$ with adiabatic index $\gamma_{\text{ad}} = 1 + 2/D_{\text{space}} = 5/3$ ($\text{CFL}_{\text{SSP3}} = 0.35$, subcycled live 6-field PDE every $\Delta t_{\text{PDE}} = 12.0\,\text{Myr}$ or core displacement $\ge \min(15\,\text{kpc}, 0.25 r_c)$):
+\begin{enumerate}
+  \item \textbf{5th-order WENO5-JS reconstruction (Jiang \& Shu 1996):} Component-wise left/right face states with ideal weights $d_{\text{WENO5}} = (0.1, 0.6, 0.3)$ and scale-stabilized smoothness floor $\varepsilon_{\text{WENO5}} = 10^{-6}$ in $[10^6\,M_\odot\,\text{kpc}^{-3}, \text{kpc}, \text{Myr}]$ units, guarded by Zhang \& Shu (2010) positivity fallback if reconstructed $(\rho, p)$ falls below $(\rho_{\min}, p_{\min})$.
+  \item \textbf{HLLC Riemann solver (Toro, Spruce \& Speares 1994):} Three-wave contact-resolving flux using Roe-averaged wave speeds $(S_L, S^*, S_R)$.
+  \item \textbf{3rd-order SSP-RK3 (Shu \& Osher 1988):} Three-stage convex-combination time integration coupled to the live 6-field gravitational source $\mathbf{g}_{\text{eff}}$ and second-order galaxy-core drift.
+\end{enumerate}
+
+On the 1D Sod shock-tube unit test ($N_x = 200$, $\gamma = 1.4$, $t = 0.20$), WENO5-JS + HLLC + SSP-RK3 reproduces exact Rankine--Hugoniot states to $< 0.1\%$:
+\begin{itemize}
+  \item Post-contact density: $\rho_c = 0.42640$ vs. exact $0.42632$ (\texttt{0.0181\%} err).
+  \item Post-shock density: $\rho_s = 0.26561$ vs. exact $0.26557$ (\texttt{0.0165\%} err).
+  \item Post-shock pressure: $p_s = 0.30339$ vs. exact $0.30313$ (\texttt{0.0849\%} err).
+\end{itemize}
+
+\subsection{3.2 Pure Forward Infall Kinematics, Phase-Space Partition \& Honest 4-Cluster Outcomes}
+
+Initial two-body infall velocities $v_{\text{rel,init}}$ are computed strictly forward ($k = 0$) from SPSFT turnaround-to-overlap free fall at $2 R_{200}(z_{\text{lens}})$ (zero \texttt{v\_boost\_geom} multipliers). Post-shock baryonic mass is partitioned via the exact $D_{\text{space}} / D_\perp = 3/2$ phase-space identity:
+
+\[
+f_{\text{ballistic}} = 1 - e^{-D_{\text{space}} / D_\perp} = 1 - e^{-3/2} = 0.776870, \qquad f_{\text{gas,rem}} = e^{-3/2} = 0.223130, \qquad f_{\text{ballistic}} + f_{\text{gas,rem}} = 1.0.
+\]
+
+For \texttt{mach\_shock\_3d} in two-body mergers, pressure jumps along the collision axis are evaluated strictly inside the physical ICM mask ($\rho_{\text{axis}} > 0.05\max\rho_{\text{axis}}$) with pre-shock thermal floor $p_{\text{pre,floor}} = \max(p_{\text{amb,bg}}, 0.05\,p_{\text{ICM,max}})$ and $p_{\text{axis}}, p_{\text{roll}} > p_{\text{amb,bg}}$, excluding unphysical rarefaction-wake floor artifacts while preserving full shock physics. For Abell 520 (\texttt{z = 0.199}), three symmetric filaments converge in a Y-junction, forming a central standing stagnation shock ($M_{\text{stand}}^2 = D_{\text{space}} = 3$) with Mach-decoherence factor $1 / M^2 = 1/3$ on the central gas core while the three galaxy groups overshoot to $r_{\text{gal}} = 360.44\,\text{kpc}$.
+
+Across all 12 runs ($4\text{ clusters} \times 3\text{ grids}$), hydro baryon mass conservation holds to $\max |dM / M| = 4.92 \times 10^{-14} < 10^{-12}$, and baryon source conservation holds to $\le 2.89 \times 10^{-16}$:
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.100\textwidth} >{\raggedright\arraybackslash}p{0.071\textwidth} >{\raggedright\arraybackslash}p{0.083\textwidth} >{\raggedright\arraybackslash}p{0.102\textwidth} >{\raggedright\arraybackslash}p{0.083\textwidth} >{\raggedright\arraybackslash}p{0.098\textwidth} >{\raggedright\arraybackslash}p{0.107\textwidth} >{\raggedright\arraybackslash}p{0.083\textwidth} >{\raggedright\arraybackslash}p{0.071\textwidth} >{\raggedright\arraybackslash}p{0.071\textwidth} >{\raggedright\arraybackslash}p{0.071\textwidth}}
+\toprule
+\textbf{Cluster} & \textbf{Grid} & \textbf{$t_{\text{ev}}$ [Myr]} & \textbf{$M_{\text{lens,main/tot/P3}}$} & \textbf{$M_{\text{lens,sub}}$} & \textbf{X-ray--$\kappa$ Offset [kpc]} & \textbf{$v_{\text{rel,post}}$ [km/s]} & \textbf{$M_{\text{shock,3D}}$} & \textbf{\$\textbackslash{}max} & \textbf{dM/M} & \textbf{\$} \\
+\midrule
+\endhead
+\textbf{Bullet} (\texttt{1E 0657-56}) & $64^3$ & \texttt{544.56} & \texttt{3.1436e14} & \texttt{1.7227e14} & \texttt{232.48} (main) & \texttt{2273.58} & \texttt{3.4959} & \texttt{2.36e-14} &  &  \\
+\addlinespace[3pt]
+\textbf{Bullet} (\texttt{1E 0657-56}) & $96^3$ & \texttt{546.50} & \texttt{3.1458e14} & \texttt{1.7511e14} & \texttt{238.49} (main) & \texttt{2239.04} & \texttt{3.0876} & \texttt{3.58e-14} &  &  \\
+\addlinespace[3pt]
+\textbf{Bullet} (\texttt{1E 0657-56}) & $128^3$ & \texttt{546.53} & \textbf{\texttt{3.1674e14}} & \textbf{\texttt{1.7610e14}} & \textbf{\texttt{238.36}} (main) & \texttt{2231.73} & \texttt{2.7613} & \texttt{4.92e-14} &  &  \\
+\addlinespace[3pt]
+\textbf{El Gordo} (\texttt{J0102-4915}) & $64^3$ & \texttt{419.66} & \texttt{17.5247e14} (tot) & \texttt{5.1855e14} & \texttt{123.85} (mean) & \texttt{3737.40} & \texttt{3.7609} & \texttt{1.82e-14} &  &  \\
+\addlinespace[3pt]
+\textbf{El Gordo} (\texttt{J0102-4915}) & $96^3$ & \texttt{419.67} & \texttt{17.5374e14} (tot) & \texttt{5.2521e14} & \texttt{120.96} (mean) & \texttt{3719.05} & \texttt{3.1298} & \texttt{2.88e-14} &  &  \\
+\addlinespace[3pt]
+\textbf{El Gordo} (\texttt{J0102-4915}) & $128^3$ & \texttt{419.81} & \textbf{\texttt{17.5416e14}} (tot) & \texttt{5.2448e14} & \textbf{\texttt{119.99}} (mean) & \textbf{\texttt{3704.37}} & \texttt{2.9551} & \texttt{3.93e-14} &  &  \\
+\addlinespace[3pt]
+\textbf{MACS J0025.4-1222} & $64^3$ & \texttt{485.32} & \texttt{2.1968e14} & \texttt{2.2628e14} & \texttt{79.84} (mean) & \texttt{2450.39} & \texttt{3.5688} & \texttt{1.77e-14} &  &  \\
+\addlinespace[3pt]
+\textbf{MACS J0025.4-1222} & $96^3$ & \texttt{485.17} & \texttt{2.1960e14} & \texttt{2.2588e14} & \texttt{76.47} (mean) & \texttt{2436.98} & \texttt{2.1225} & \texttt{2.63e-14} &  &  \\
+\addlinespace[3pt]
+\textbf{MACS J0025.4-1222} & $128^3$ & \texttt{485.46} & \textbf{\texttt{2.2030e14}} & \textbf{\texttt{2.2603e14}} & \textbf{\texttt{75.32}} (mean) & \texttt{2425.50} & \texttt{2.4770} & \texttt{3.59e-14} &  &  \\
+\addlinespace[3pt]
+\textbf{Abell 520} (3-fil Peak 3) & $64^3$ & \texttt{443.30} & \texttt{5.5055e13} (P3) & \texttt{1.9940e13} (gas) & \texttt{1.71} (P3) & \texttt{360.46} kpc ($r_{\text{gal}}$) & \texttt{2.6605} (stag) & \texttt{2.04e-14} &  &  \\
+\addlinespace[3pt]
+\textbf{Abell 520} (3-fil Peak 3) & $96^3$ & \texttt{444.07} & \texttt{5.3357e13} (P3) & \texttt{1.9325e13} (gas) & \texttt{0.45} (P3) & \texttt{360.69} kpc ($r_{\text{gal}}$) & \texttt{2.6973} (stag) & \texttt{3.20e-14} &  &  \\
+\addlinespace[3pt]
+\textbf{Abell 520} (3-fil Peak 3) & $128^3$ & \texttt{444.45} & \textbf{\texttt{5.5907e13}} (P3) & \textbf{\texttt{2.0248e13}} (gas) & \texttt{0.87} (P3) & \texttt{360.44} kpc ($r_{\text{gal}}$) & \texttt{2.7251} (stag) & \texttt{4.25e-14} &  &  \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\textbf{Knockout ablations at $128^3$ (proving physical necessity of 6-field holonomy and ram-pressure stripping):}
+\begin{itemize}
+  \item \textbf{Bullet Newtonian knockout ($\nu = 1, W_{\text{eff}} = 1$):} $M_{\text{Newt}}(<250\,\text{kpc}) = 0.4490 \times 10^{14}\,M_\odot \implies$ mass deficit factor \textbf{\texttt{7.0544}} ($> 5.0$); \textbf{Unstripped-gas knockout:} subcluster X-ray--to--$\kappa$ offset collapses to \textbf{\texttt{4.081 kpc}} ($< 60\,\text{kpc}$).
+  \item \textbf{MACS J0025 Newtonian knockout:} $M_{\text{Newt}}(<300\,\text{kpc}) = 0.3130 \times 10^{14}\,M_\odot \implies$ mass deficit factor \textbf{\texttt{7.0379}}; \textbf{Unstripped-gas knockout:} \textbf{\texttt{18.853 kpc}}.
+\end{itemize}
+
+\textbf{Continuum GCI ($64^3 \to 96^3 \to 128^3$):} Bullet $M_{\text{main}}$ extrap $= 3.195 \times 10^{14}\,M_\odot$ ($\text{GCI}_{32} = 1.09\%$), Bullet X-ray offset extrap $= 238.19\,\text{kpc}$ ($\text{GCI}_{32} = 0.089\%$), El Gordo $M_{\text{tot}}$ extrap $= 17.547 \times 10^{14}\,M_\odot$ ($\text{GCI}_{32} = 0.036\%$, $p_{\text{obs}} = 2.12$), MACS J0025 $M_{\text{SE}}$ extrap $= 2.212 \times 10^{14}\,M_\odot$ ($\text{GCI}_{32} = 0.51\%$), Abell 520 Peak 3 $M_{\text{lens}}$ extrap $= 5.918 \times 10^{13}\,M_\odot$ ($\text{GCI}_{32} = 7.33\%$).
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{4. Sector 3: $64^3 \to 96^3 \to 128^3$ Live 3D Cosmic Web \& Excursion-Set Str\"{o}mgren Reionization $\tau_{\text{reio}}(z)$}
+
+\subsection{4.1 Peebles Decoupling, 48-Scale DOP853 Growth \& JWST Cosmic-Dawn Abundances}
+
+\begin{enumerate}
+  \item \textbf{Coupled Peebles $(x_e, T_m)$ recombination \& Compton cooling ($z = 1600 \to 0$):} Solves the 2-state Case-B Peebles system using derived $\alpha_{\text{EM},0}$, $\sigma_T$, $m_e$, $T_{\text{CMB},0}$, and $Y_p$, locating thermal decoupling at $d\ln T_m / d\ln(1+z) = 3/2 \implies z_{\text{dec}} = 132.30$.
+  \item \textbf{48-scale DOP853 6-field growth ODE ($M_b \in [10^6, 2\times 10^{14}]\,M_\odot$):} Integrates linear+6-field scale-dependent growth $\sigma_{6\text{F}}(M_b, z)$ from $z_{\text{dec}}$ to $z = 0$ ($\sigma_8(z=0) = 0.7738$) and evaluates Sheth--Tormen ellipsoidal halo abundances ($a_{\text{ST}} = \sqrt{(D_{\text{space}}-1)/D_{\text{st}}} = 1/\sqrt{2}$, $p_{\text{ST}} = 1/D_{\text{space}} = 1/3$, $\varepsilon_{*, \text{peak}} = \delta_B(1-\delta_B) = 14/81$):
+  \begin{itemize}
+    \item Atomic Lyman-$\alpha$ cooling threshold ($T_{\text{vir}} = 10^4\,\text{K}$): $M_{b,\text{cool}} = 5.698 \times 10^6\,M_\odot$.
+    \item JWST cumulative densities: $n(z=10, M_* > 10^9\,M_\odot) = 2.648 \times 10^{-5}\,\text{Mpc}^{-3}$ (\texttt{+2.10 sigma} vs. Labb\'{e}+ 2023), $n(z=12, M_* > 10^{8.8}\,M_\odot) = 3.905 \times 10^{-6}\,\text{Mpc}^{-3}$ (\texttt{+0.08 sigma} vs. Robertson+ 2024), $n(z=14.32, M_* > 10^{8.5}\,M_\odot) = 9.878 \times 10^{-7}\,\text{Mpc}^{-3}$ (vs. Carniani+ 2024).
+  \end{itemize}
+\end{enumerate}
+
+\subsection{4.2 Switch-Free 3D Cosmic Web \& Live 3D Str\"{o}mgren Percolation ($z = 25 \to 5.5$)}
+
+Within a periodic comoving box of side $r_d = 147.43\,\text{Mpc}$ ($64^3 \to 96^3 \to 128^3$ particles, 24-thread Numba CIC deposit/kick, Strang-DKD in $u = \sqrt{a}$), at each of 25 redshift slices $z \in [25.0, 5.5]$ we compute the live 3D excursion-set ionizing budget (Furlanetto, Zaldarriaga \& Hernquist 2004) using grid-variance-subtracted $\sigma_{\text{sub}}^2 = \max(\sigma_{\text{cool}}^2 - \sigma_{\text{cell}}^2, 10^{-6})$, clumping factor $C_{\text{HII}} = D_{\text{space}} = 3$, isotropic yield $\zeta_{\text{ion}} = 4\pi$, and Kramers--Milne Case-B recombination $\alpha_B(2\times 10^4\,\text{K})$ across 14 FFT spherical top-hat radii $R_f \in [\Delta x, 35\,\text{Mpc}]$:
+
+\[
+\left\langle \zeta_{\text{ion}} \rho_{1+\delta} f_{\text{coll}}(\mathbf{x}, z) - \rho_{1+\delta}(1 + N_{\text{rec,cum}}(\mathbf{x}, z)) \right\rangle_{R_f} \ge 0 \implies x_{\text{HII}}(\mathbf{x}, z) = 1.
+\]
+
+The live 3D ionized fraction $x_{\text{HII}}(\mathbf{x}, z)$ feeds directly back into the IGM thermal enthalpy $T_{\text{IGM}}(\mathbf{x}, z) = (1 - x_{\text{HII}}) T_m(z) + x_{\text{HII}} T_{\text{HII}}$ (\texttt{REIO\_T\_HII\_K = 2e4 K}) \textbf{with zero \texttt{tanh} temperature switches}, and integrates the Thomson scattering optical depth $\tau_{\text{reio}}(z)$ against SHA-256-verified \textbf{Planck PR4 LoLLiPoP} (\texttt{tristram2024\_pr4\_posterior\_summary.json}, $\tau_{\text{lolE}} = 0.05777 \pm 0.00571$, Tristram et al. 2024):
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.075\textwidth} >{\raggedright\arraybackslash}p{0.075\textwidth} >{\raggedright\arraybackslash}p{0.112\textwidth} >{\raggedright\arraybackslash}p{0.108\textwidth} >{\raggedright\arraybackslash}p{0.100\textwidth} >{\raggedright\arraybackslash}p{0.122\textwidth} >{\raggedright\arraybackslash}p{0.085\textwidth} >{\raggedright\arraybackslash}p{0.075\textwidth} >{\raggedright\arraybackslash}p{0.075\textwidth} >{\raggedright\arraybackslash}p{0.112\textwidth}}
+\toprule
+\textbf{Grid $N^3$} & \textbf{Voxels} & \textbf{$\tau_{\text{reio}}$} & \textbf{$z_{\text{reio}}(50\%)$} & \textbf{$\Delta z_{10\text{--}90}$} & \textbf{$R_{\text{bubble}}$ ($z=5.5$) [Mpc]} & \textbf{$P_\infty$ ($z=5.5$)} & \textbf{Curl Rel. Err} & \textbf{Tidal Trace Err} & \textbf{Cosmic Web ($V / S / F / K$)} \\
+\midrule
+\endhead
+$64^3$ & \texttt{262,144} & \texttt{0.05598} & \texttt{7.007} & \texttt{5.535} & \texttt{31.43} & \texttt{0.6954} & \texttt{2.63e-16} & \texttt{1.04e-17} & \texttt{0.086 / 0.447 / 0.394 / 0.073} \\
+\addlinespace[3pt]
+$96^3$ & \texttt{884,736} & \texttt{0.05476} & \texttt{6.806} & \texttt{5.442} & \texttt{31.02} & \texttt{0.5892} & \texttt{1.91e-16} & \texttt{2.08e-17} & \texttt{0.112 / 0.456 / 0.361 / 0.071} \\
+\addlinespace[3pt]
+$128^3$ & \texttt{2,097,152} & \textbf{\texttt{0.05398}} & \textbf{\texttt{6.679}} & \texttt{5.363} & \texttt{30.96} & \texttt{0.5495} & \texttt{3.27e-16} & \texttt{4.16e-17} & \texttt{0.088 / 0.433 / 0.396 / 0.082} \\
+\addlinespace[3pt]
+Extrap. & --- & \texttt{0.05298} ($\text{GCI}=2.33\%$) & \texttt{6.515} ($\text{GCI}=3.06\%$) & --- & --- & --- & --- & --- & --- \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+At $128^3$, $\tau_{\text{reio}} = 0.05398$ agrees with Planck PR4 LoLLiPoP ($0.05777 \pm 0.00571$) to \textbf{\texttt{-0.66 sigma}} (\texttt{6.57\%} diff), with $W_{\text{eff}} \in [1.00000037, 1.00000042] \subset [1, 2\pi]$.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{5. Sector 4: Zero-$G$ WEP, 7 Bijective Layer-0 Inversions \& Honest Empirical Confrontation}
+
+\begin{enumerate}
+  \item \textbf{Zero-$G$ Weak Equivalence Principle (\texttt{KAPPA\_UNC\_SI}, \texttt{uncertainty\_radius\_m}):} Across 5 baryonic compositions and mass scales (\texttt{proton\_icm\_ion}, \texttt{solar\_stellar\_core}, \texttt{galaxy\_baryon\_halo}, \texttt{bullet\_icm\_gas}, \texttt{el\_gordo\_baryon\_total}), $r_{\text{unc}}(M) = \kappa_{\text{unc}} M c^2$ and $g_b(r) / M$ hold identically with $\max \text{WEP rel. err} = \mathbf{1.29 \times 10^{-16}} < 10^{-13}$.
+  \item \textbf{Seven Bijective Layer-0 Algebraic Inversions ($\max \text{rel. err} = \mathbf{2.96 \times 10^{-16}} < 10^{-11}$):}
+  \begin{itemize}
+    \item $D_{\text{space}}$ from WENO5 adiabat $\gamma_{\text{ad}} = 5/3$: \texttt{3.000000000000001} (\texttt{2.96e-16}).
+    \item $W_{S^1} = 2\pi$ from 6-field holonomy: \texttt{6.283185307179586} (\texttt{0.0}).
+    \item $\delta_B = 2/9$ from Cosmic-Dawn peak SFE $\varepsilon_{*,\text{peak}} = 14/81$: \texttt{0.2222222222222222} (\texttt{0.0}).
+    \item $D_{\text{space}}/D_\perp = 3/2$ from ballistic partition $f_{\text{ballistic}}$: \texttt{1.5000000000000002} (\texttt{1.48e-16}).
+    \item $D_{\text{st}}/D_{\text{space}} = 4/3$ from Sheth--Tormen $(a_{\text{ST}}, p_{\text{ST}})$: \texttt{1.333333333333333} (\texttt{1.67e-16}).
+    \item $D_{\text{space}} = 3$ from X-COP Kolmogorov turbulence $f_{\text{nth}}(R_{500}) = \delta_B / D_{\text{space}}$: \texttt{3.0} (\texttt{0.0}).
+    \item $D_{\text{space}} = 3$ from live Str\"{o}mgren clumping $C_{\text{HII}}$: \texttt{3.0} (\texttt{0.0}).
+  \end{itemize}
+\end{enumerate}
+
+\subsection{5.1 Isolated Post-Solve Empirical Confrontation Scorecard (16 Observables, $k = 0$)}
+
+In accordance with scientific honesty, \textbf{all 16 forward $128^3$ predictions} (favorable and unfavorable) are reported directly from \texttt{cosmic\_web\_128\_weno5\_reionization\_continuum\_results.json} (\texttt{11/16} within $2\sigma$, \texttt{7/16} within $1\sigma$, $\text{RMS pull} = 2.026\sigma$):
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.407\textwidth} >{\raggedright\arraybackslash}p{0.116\textwidth} >{\raggedright\arraybackslash}p{0.158\textwidth} >{\raggedright\arraybackslash}p{0.127\textwidth} >{\raggedright\arraybackslash}p{0.132\textwidth}}
+\toprule
+\textbf{Observable \& Reference} & \textbf{$128^3$ Pred.} & \textbf{Obs. $\pm\, \sigma$} & \textbf{Pull [$\sigma$]} & \textbf{Within $2\sigma$} \\
+\midrule
+\endhead
+Planck PR4 LoLLiPoP $\tau_{\text{reio}}$ (Tristram+ 2024) & \texttt{0.05398} & \texttt{0.05777 +/- 0.00571} & \texttt{-0.66} & Yes \\
+\addlinespace[3pt]
+3D $128^3$ Triaxial X-COP $1 - b_{\text{HSE}}$ (Eckert+ 2019) & \texttt{0.8846} & \texttt{0.940 +/- 0.040} & \texttt{-1.39} & Yes \\
+\addlinespace[3pt]
+Bullet Main Halo $M(<250\,\text{kpc})$ [$10^{14}\,M_\odot$] (Brada\v{c}+ 2006) & \texttt{3.167} & \texttt{2.80 +/- 0.30} & \texttt{+1.22} & Yes \\
+\addlinespace[3pt]
+Bullet Subcluster $M(<250\,\text{kpc})$ [$10^{14}\,M_\odot$] (Brada\v{c}+ 2006) & \texttt{1.761} & \texttt{2.00 +/- 0.25} & \texttt{-0.96} & Yes \\
+\addlinespace[3pt]
+Bullet X-ray--to--$\kappa$ Main Offset [kpc] (Clowe+ 2006) & \texttt{238.36} & \texttt{220.0 +/- 25.0} & \texttt{+0.73} & Yes \\
+\addlinespace[3pt]
+El Gordo Total Weak-Lensing Mass [$10^{14}\,M_\odot$] (Diego+ 2023 JWST) & \texttt{17.54} & \texttt{21.30 +/- 2.50} & \texttt{-1.50} & Yes \\
+\addlinespace[3pt]
+El Gordo NW--SE Lensing Peak Separation [kpc] (Jee+ 2014 / Diego+ 2023) & \texttt{629.17} & \texttt{700.0 +/- 60.0} & \texttt{-1.18} & Yes \\
+\addlinespace[3pt]
+El Gordo Shocked X-ray--to--$\kappa$ Offset [kpc] (Jee+ 2014 / Menanteau+ 2012) & \texttt{119.99} & \texttt{150.0 +/- 40.0} & \texttt{-0.75} & Yes \\
+\addlinespace[3pt]
+El Gordo Post-Pericenter $v_{\text{rel,post}}$ [km/s] (Molnar \& Broadhurst 2015) & \texttt{3704.37} & \texttt{2500.0 +/- 300.0} & \texttt{+4.01} & No \\
+\addlinespace[3pt]
+Abell 520 Central Peak 3 $M(<150\,\text{kpc})$ [$10^{13}\,M_\odot$] (Jee+ 2012 / Mahdavi+ 2007) & \texttt{5.591} & \texttt{3.85 +/- 0.40} & \texttt{+4.35} & No \\
+\addlinespace[3pt]
+Abell 520 Central Gas Core $M_{\text{gas}}(<150\,\text{kpc})$ [$10^{13}\,M_\odot$] (Mahdavi+ 2007) & \texttt{2.025} & \texttt{1.38 +/- 0.25} & \texttt{+2.58} & No \\
+\addlinespace[3pt]
+MACS J0025.4-1222 SE Subcluster $M(<300\,\text{kpc})$ [$10^{14}\,M_\odot$] (Brada\v{c}+ 2008) & \texttt{2.203} & \texttt{2.50 +/- 1.00} & \texttt{-0.30} & Yes \\
+\addlinespace[3pt]
+MACS J0025.4-1222 NW Subcluster $M(<300\,\text{kpc})$ [$10^{14}\,M_\odot$] (Brada\v{c}+ 2008) & \texttt{2.260} & \texttt{2.60 +/- 0.50} & \texttt{-0.68} & Yes \\
+\addlinespace[3pt]
+MACS J0025.4-1222 X-ray--to--$\kappa$ Mean Offset [kpc] (Brada\v{c}+ 2008) & \texttt{75.32} & \texttt{260.0 +/- 60.0} & \texttt{-3.08} & No \\
+\addlinespace[3pt]
+JWST $z=10$ Galaxy Density $n(>10^{9.0}\,M_\odot)$ [$\text{Mpc}^{-3}$] (Labb\'{e}+ 2023) & \texttt{2.65e-5} & \texttt{1.60e-5 +/- 0.50e-5} & \texttt{+2.10} & No \\
+\addlinespace[3pt]
+JWST $z=12$ Galaxy Density $n(>10^{8.8}\,M_\odot)$ [$\text{Mpc}^{-3}$] (Robertson+ 2024) & \texttt{3.91e-6} & \texttt{3.80e-6 +/- 1.40e-6} & \texttt{+0.08} & Yes \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\textit{Note on honest forward tensions:} Without \texttt{v\_boost\_geom} or cluster-specific parameter tuning, the pure forward turnaround velocity in El Gordo yields $v_{\text{rel,post}} = 3704\,\text{km/s}$ (\texttt{+4.01 sigma}), MACS J0025.4-1222 yields a mean X-ray--to--$\kappa$ separation of $75.3\,\text{kpc}$ (\texttt{-3.08 sigma}) at $d_{\text{sep}} = 520\,\text{kpc}$, and Abell 520's symmetric 3-filament Y-junction over-predicts the central gas core density relative to Mahdavi et al. (2007) (\texttt{+2.58 sigma} gas, \texttt{+4.35 sigma} lensing). All values are archived verbatim.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{6. Literature References}
+
+\begin{enumerate}
+  \item Hockney, R. W., \& Eastwood, J. W. (1981/1988), \textit{Computer Simulation Using Particles} (McGraw-Hill / Adam Hilger).
+  \item Jiang, G.-S., \& Shu, C.-W. (1996), \textit{Efficient implementation of weighted ENO schemes}, J. Comput. Phys. \textbf{126}, 202--228.
+  \item Toro, E. F., Spruce, M., \& Speares, W. (1994), \textit{Restoration of the contact surface in the HLL-Riemann solver}, Shock Waves \textbf{4}, 25--34.
+  \item Shu, C.-W., \& Osher, S. (1988), \textit{Efficient implementation of essentially non-oscillatory shock-capturing schemes}, J. Comput. Phys. \textbf{77}, 439--471.
+  \item Zhang, X., \& Shu, C.-W. (2010), \textit{On positivity-preserving high order discontinuous Galerkin schemes for compressible Euler equations}, J. Comput. Phys. \textbf{229}, 8918--8934.
+  \item Roache, P. J. (1994), \textit{Perspective: A method for uniform reporting of grid refinement studies}, J. Fluids Eng. \textbf{116}, 405--413.
+  \item Celik, I. B., Ghia, U., Roache, P. J., Freitas, C. J., Coleman, H., \& Raad, P. E. (2008), \textit{Procedure for estimation and reporting of uncertainty due to discretization in CFD applications}, J. Fluids Eng. \textbf{130}, 078001.
+  \item Furlanetto, S. R., Zaldarriaga, M., \& Hernquist, L. (2004), \textit{The growth of H II regions during reionization}, ApJ \textbf{613}, 1--15.
+  \item Tristram, M., Banday, A. J., Douspis, M., et al. (2024), \textit{Cosmological parameters derived from the final Planck data release (PR4)}, A\&A \textbf{682}, A37 (Planck PR4 LoLLiPoP).
+  \item Clowe, D., Brada\v{c}, M., Gonzalez, A. H., et al. (2006), \textit{A direct empirical proof of the existence of dark matter} (\texttt{1E 0657-56}), ApJL \textbf{648}, L109--L113.
+  \item Brada\v{c}, M., Clowe, D., Gonzalez, A. H., et al. (2006), \textit{Strong and weak lensing united. III. Measuring the mass distribution of the merging galaxy cluster 1ES 0657-558}, ApJ \textbf{652}, 937--947.
+  \item Menanteau, F., Hughes, J. P., Sif\'{o}n, C., et al. (2012), \textit{The Atacama Cosmology Telescope: ACT-CL J0102-4915 "El Gordo," a massive merging cluster at redshift 0.87}, ApJ \textbf{748}, 7.
+  \item Jee, M. J., Mahdavi, A., Hoekstra, H., et al. (2012), \textit{A study of the dark core in A520 with the Hubble Space Telescope}, ApJ \textbf{747}, 96; Jee, M. J., et al. (2014), ApJ \textbf{785}, 20.
+  \item Diego, J. M., Meena, A. K., Adams, N. J., et al. (2023), \textit{JWST's PEARLS: A new lens model for ACT-CL J0102-4915, "El Gordo," and the first red supergiant star at cosmological distances}, A\&A \textbf{672}, A3.
+  \item Molnar, S. M., \& Broadhurst, T. (2015), \textit{A hydrodynamical solution for the "twin-tailed" colliding galaxy cluster "El Gordo"}, ApJ \textbf{800}, 37.
+  \item Mahdavi, A., Hoekstra, H., Babul, A., Balam, D. D., \& Capak, P. L. (2007), \textit{A dark core in Abell 520}, ApJ \textbf{668}, 806--814; Clowe, D., et al. (2012), ApJ \textbf{758}, 128; Markevitch, M., et al. (2005), ApJ \textbf{627}, 733.
+  \item Brada\v{c}, M., Allen, S. W., Treu, T., et al. (2008), \textit{Revealing the properties of dark matter in the merging cluster MACS J0025.4-1222}, ApJ \textbf{687}, 959--967.
+  \item Eckert, D., Ghirardini, V., Ettori, S., et al. (2019), \textit{Non-thermal pressure support in X-COP galaxy clusters}, A\&A \textbf{621}, A40; Mazzotta, P., et al. (2004), MNRAS \textbf{354}, 10.
+  \item Peebles, P. J. E. (1968), ApJ \textbf{153}, 1; Sheth, R. K., Mo, H. J., \& Tormen, G. (2001), MNRAS \textbf{323}, 1; Labb\'{e}, I., et al. (2023), Nature \textbf{616}, 266; Robertson, B., et al. (2024), ApJ \textbf{970}, 31; Carniani, S., et al. (2024), Nature \textbf{633}, 318.
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{Appendix A: Registry of \texttt{DOCUMENTED\_PHYSICS\_CONSTANTS}}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.157\textwidth} >{\raggedright\arraybackslash}p{0.143\textwidth} >{\raggedright\arraybackslash}p{0.320\textwidth} >{\raggedright\arraybackslash}p{0.320\textwidth}}
+\toprule
+\textbf{Registry Key} & \textbf{Symbol} & \textbf{Value} & \textbf{Provenance} \\
+\midrule
+\endhead
+\texttt{VOXEL\_SELF\_SOFTENING\_COEFF} & \texttt{eta\_soft\_vox} & \texttt{0.55} & Equivalent-sphere Plummer self-softening ratio \texttt{r\_soft / r\_cell\_eq} for Hockney--Eastwood 3D voxels (Gate 21) \\
+\addlinespace[3pt]
+\texttt{WENO5\_EPS\_HYDRO} & \texttt{eps\_WENO5} & \texttt{1.0e-6} & Scale-stabilized Jiang \& Shu (1996) WENO5-JS smoothness floor in \texttt{[10\textasciicircum{}6 M\_sun/kpc\textasciicircum{}3, kpc, Myr]} units \\
+\addlinespace[3pt]
+\texttt{WENO5\_IDEAL\_WEIGHTS} & \texttt{d\_WENO5} & \texttt{(0.1, 0.6, 0.3)} & Exact 5th-order Jiang \& Shu (1996, JCP 126, 202) optimal linear stencil weights \texttt{(d\_0, d\_1, d\_2)} \\
+\addlinespace[3pt]
+\texttt{HYDRO\_CFL\_MAX} & \texttt{CFL\_SSP3} & \texttt{0.35} & 3D WENO5-JS + SSP-RK3 (Shu \& Osher 1988) Courant stability number \\
+\addlinespace[3pt]
+\texttt{PDE\_SUBCYCLE\_DT\_MYR} & \texttt{dt\_PDE\_sub} & \texttt{12.0} & Physical 6-field Hockney--Eastwood PDE subcycling cadence \texttt{[Myr]} during WENO5/HLLC mergers \\
+\addlinespace[3pt]
+\texttt{HYDRO\_RHO\_FLOOR\_E6} & \texttt{rho\_floor\_ICM} & \texttt{0.25} & Ambient intercluster background floor density \texttt{[10\textasciicircum{}6 M\_sun/kpc\textasciicircum{}3]} (\texttt{2.5e5 M\_sun/kpc\textasciicircum{}3}, Gate 21) \\
+\addlinespace[3pt]
+\texttt{HYDRO\_AMBIENT\_CS\_KMS} & \texttt{c\_s\_amb} & \texttt{300.0} & Ambient unshocked IGM thermal sound speed \texttt{[km/s]} outside cluster virial halos \\
+\addlinespace[3pt]
+\texttt{SPHERICAL\_AUDIT\_BOX\_HALF\_KPC} & \texttt{L\_half\_sph} & \texttt{1350.0} & Half-width \texttt{[kpc]} of isolated spherical 6-field benchmark domain \\
+\addlinespace[3pt]
+\texttt{SPHERICAL\_AUDIT\_M\_TOT\_MSUN} & \texttt{M\_tot\_sph} & \texttt{1.15e14} & Baryonic total mass \texttt{[M\_sun]} of isolated spherical cluster benchmark \\
+\addlinespace[3pt]
+\texttt{SPHERICAL\_AUDIT\_RC\_KPC} & \texttt{r\_c\_sph} & \texttt{165.0} & Beta=2/3 core radius \texttt{[kpc]} of isolated spherical cluster benchmark \\
+\addlinespace[3pt]
+\texttt{SPHERICAL\_AUDIT\_RTAP\_KPC} & \texttt{r\_tap\_sph} & \texttt{620.0} & Gaussian taper radius \texttt{[kpc]} of isolated spherical cluster benchmark \\
+\addlinespace[3pt]
+\texttt{XCOP\_TRIAXIAL\_QY\_QZ} & \texttt{q\_y\_q\_z\_XCOP} & \texttt{(0.80, 0.70)} & Volume-preserving triaxial axis ratios \texttt{(q\_y, q\_z)} for X-COP hydrostatic bias benchmark (Eckert+ 2019) \\
+\addlinespace[3pt]
+\texttt{XCOP\_R500\_KPC} & \texttt{R\_500\_XCOP} & \texttt{650.0} & Characteristic X-COP cluster radius \texttt{R\_500} \texttt{[kpc]} \\
+\addlinespace[3pt]
+\texttt{XCOP\_RTAP\_TRIAX\_KPC} & \texttt{r\_tap\_XCOP} & \texttt{1400.0} & Triaxial X-COP density taper radius \texttt{[kpc]} \\
+\addlinespace[3pt]
+\texttt{XCOP\_BOX\_HALF\_KPC} & \texttt{L\_half\_XCOP} & \texttt{1450.0} & Half-width \texttt{[kpc]} of triaxial X-COP isolated PDE domain \\
+\addlinespace[3pt]
+\texttt{R\_D\_SOUND\_HORIZON\_MPC} & \texttt{r\_d\_CUFD} & \texttt{147.43} & SPSFT baryon-drag sound horizon comoving box size \texttt{[Mpc]} (Gate 16 / Gate 21) \\
+\addlinespace[3pt]
+\texttt{REIO\_T\_HII\_K} & \texttt{T\_HII\_reio} & \texttt{2.0e4} & Photoionized HII intergalactic medium temperature \texttt{[K]} (\texttt{cosmology.py:489}) \\
+\addlinespace[3pt]
+\texttt{REIO\_T\_VIR\_COOL\_K} & \texttt{T\_vir\_cool} & \texttt{1.0e4} & Atomic hydrogen Lyman-alpha cooling virial threshold \texttt{[K]} (\texttt{cosmology.py:384}) \\
+\addlinespace[3pt]
+\texttt{REIO\_C\_HII\_CLUMPING} & \texttt{C\_HII\_reio} & \texttt{3.0} & 3D cosmic-web HII clumping factor \texttt{C\_HII = D\_space = 3} (\texttt{cosmology.py:497}) \\
+\addlinespace[3pt]
+\texttt{REIO\_ZETA\_ION\_S2} & \texttt{zeta\_ion\_S2} & \texttt{4*pi} (\texttt{12.566370614359172}) & Isotropic $S^2$ solid-angle ionizing photon yield \texttt{zeta\_ion = 4*pi} (\texttt{cosmology.py:498}) \\
+\addlinespace[3pt]
+\texttt{SHETH\_TORMEN\_DELTA\_C} & \texttt{delta\_c\_sph} & \texttt{(3/20)*(12*pi)\textasciicircum{}(2/3)} (\texttt{1.686470}) & Spherical top-hat linear collapse threshold \texttt{3/20*(12*pi)\textasciicircum{}(2/3)} \\
+\addlinespace[3pt]
+\texttt{BULLET\_BARYON\_CFG} & \texttt{cfg\_Bullet\_1E0657} & \texttt{\{z\_lens: 0.296, z\_source: 0.850, l\_box\_kpc: 2600.0, mgas\_main: 0.55e14, mgal\_main: 0.14e14, rc\_gas\_main: 135.0, rc\_gal\_main: 85.0, mgas\_sub: 0.28e14, mgal\_sub: 0.085e14, rc\_gas\_sub: 65.0, rc\_gal\_sub: 70.0, r\_tap: 580.0, d\_init: 1080.0, b\_impact: 120.0, d\_sep\_target: 720.0, r\_ap: 250.0\}} & Bullet Cluster (\texttt{1E 0657-56}) baryonic geometry \& redshift (Clowe+ 2006; Brada\v{c}+ 2006; zero DM) \\
+\addlinespace[3pt]
+\texttt{EL\_GORDO\_BARYON\_CFG} & \texttt{cfg\_ElGordo\_J0102} & \texttt{\{z\_lens: 0.870, z\_source: 2.000, l\_box\_kpc: 3400.0, mgas\_main: 1.32e14, mgal\_main: 0.24e14, rc\_gas\_main: 175.0, rc\_gal\_main: 125.0, mgas\_sub: 0.92e14, mgal\_sub: 0.18e14, rc\_gas\_sub: 85.0, rc\_gal\_sub: 105.0, r\_tap: 780.0, d\_init: 1240.0, b\_impact: 220.0, d\_sep\_target: 700.0, r\_ap: 300.0\}} & El Gordo (\texttt{ACT-CL J0102-4915}) baryonic geometry \& redshift (Menanteau+ 2012; Jee+ 2014; Diego+ 2023) \\
+\addlinespace[3pt]
+\texttt{MACS\_J0025\_BARYON\_CFG} & \texttt{cfg\_MACSJ0025\_BabyBullet} & \texttt{\{z\_lens: 0.586, z\_source: 1.500, l\_box\_kpc: 2600.0, mgas\_main: 0.34e14, mgal\_main: 0.040e14, rc\_gas\_main: 115.0, rc\_gal\_main: 80.0, mgas\_sub: 0.35e14, mgal\_sub: 0.042e14, rc\_gas\_sub: 115.0, rc\_gal\_sub: 80.0, r\_tap: 580.0, d\_init: 960.0, b\_impact: 60.0, d\_sep\_target: 520.0, r\_ap: 300.0\}} & \texttt{MACS J0025.4-1222} (1:1 Baby Bullet) baryonic geometry \& redshift (Brada\v{c}+ 2008, ApJ 687, 959; $f_{\text{gas}}\sim 0.09, f_*\sim 0.01$) \\
+\addlinespace[3pt]
+\texttt{ABELL\_520\_BARYON\_CFG} & \texttt{cfg\_Abell520\_TrainWreck} & \texttt{\{z\_lens: 0.199, z\_source: 1.000, l\_box\_kpc: 2400.0, mgas\_fil: 0.30e14, mgal\_fil: 0.060e14, rc\_gas\_fil: 115.0, rc\_gal\_fil: 85.0, r\_tap: 520.0, r\_init: 520.0, r\_gal\_target: 360.0, r\_ap: 150.0\}} & Abell 520 (Train Wreck) 3-filament Y-junction baryonic geometry (Mahdavi+ 2007; Jee+ 2012; Markevitch+ 2005) \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+\end{document}

@@ -38,7 +38,7 @@ Peters-Mathews prefactors, zero hardcoded dP_b/dt ratios, and zero bare Newton G
       - Evaluates the 5th time derivative Q_{ij}^{(5)}(t) along the eccentric Keplerian/1PN trajectory
         and integrates the work done by the Burke-Thorne radiation-reaction acceleration
         a_i^{RR}(t) = -(2 * C_rad) * kappa_unc * c^2 * x^j Q_{ij}^{(5)}(t) directly in time across
-        3 orbital quadrature/RK4 grids (zero Peters-Mathews polynomial hardcoded!) to confront:
+        3 orbital quadrature/RK4 grids (zero Peters-Mathews polynomial hardcoded) to confront:
           1. Hulse-Taylor PSR B1913+16 (Weisberg & Huang 2016, ApJ 829, 55: 0.9983 +- 0.0016),
           2. Double Pulsar PSR J0737-3039A/B (Kramer et al. 2021, PRX 11, 041050: 0.999963 +- 0.000063),
           3. Asymmetric NS-WD PSR J1141-6545 (Venkatraman Krishnan et al. 2020, Science 367, 577).

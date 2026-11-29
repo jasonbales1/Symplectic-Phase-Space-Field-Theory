@@ -20,7 +20,7 @@ cosmological solvers with strictly zero fitted parameters and zero Newtonian G:
        5PN + 6PN tidal phase delta_Psi_tidal).
      - Evaluates Vela pulsar (PSR B0833-45) solid-crust superfluid glitch fraction Delta I_crust / I
        integrated strictly above Step 9's derived crust-core transition pressure P_cc (> 1.4%
-       Link-Epstein-Lattimer bound, zero BPS table!) and SN 1987A proto-neutron-star binding energy
+       Link-Epstein-Lattimer bound, zero BPS table) and SN 1987A proto-neutron-star binding energy
        E_bind = (M_baryon - M_ADM) c^2 (~3 x 10^53 erg vs Kamiokande-II / IMB).
 
   2. Part B — Quark-to-BBN 10-State Stiff Radau Network & Stellar Triple-Alpha Ignition:
@@ -33,7 +33,7 @@ cosmological solvers with strictly zero fitted parameters and zero Newtonian G:
        resonant Breit-Wigner / Fynbo-Nomoto triple-alpha reaction rate and solves red-giant helium-core
        ignition temperature T_{3alpha} in [1.0, 1.6] x 10^8 K, quantifying Hoyle anthropic sensitivity.
 
-  3. Part C — CUFD Step 12 SOE-RPA / BMBPT(2) & Heavy Doubly-Magic Nuclei (16O..208Pb, PREX-2, alpha_D):
+  3. Part C — CUFD Step 12 SOE-RPA / BMBPT(2) & Heavy Doubly-Magic Nuclei (16O.208Pb, PREX-2, alpha_D):
      - Audits `step12_continuum_results.json` and `verify_cufd_steps1_to_12.main()` across 16O, 40Ca,
        48Ca (CREX), 90Zr, 132Sn, and 208Pb (PREX-2 & RCNP dipole polarizability alpha_D), verifying
        second-order correlation closure, Thouless's theorem (< 1e-11), 3N spin-orbit magic gaps at

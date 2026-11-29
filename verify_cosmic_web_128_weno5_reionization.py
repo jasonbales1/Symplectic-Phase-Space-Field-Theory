@@ -4,7 +4,7 @@ Standalone Referee Gate 38 Verifier (Suite [61], v4.0.0)
 =======================================================
 Verifies `cufd/benchmarks/cosmic_web_128_weno5_reionization.py`, its cached
 deterministic LF JSON archive `cosmic_web_128_weno5_reionization_continuum_results.json`,
-and its mathematical derivation document `cufd_cosmic_web_128_weno5_reionization_derivation.md`.
+and its mathematical derivation document `spsft_cosmic_web_128_weno5_reionization_derivation.md`.
 
 Usage:
     python -B verify_cosmic_web_128_weno5_reionization.py
@@ -25,7 +25,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "cosmic_web_128_weno5_reionization.py"
-DOC_PATH = REPO_ROOT / "cufd_cosmic_web_128_weno5_reionization_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_cosmic_web_128_weno5_reionization_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "cosmic_web_128_weno5_reionization_continuum_results.json"
 
 FROZEN_ARCHIVE_SHA256: dict[str, str] = {

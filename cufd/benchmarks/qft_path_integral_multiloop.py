@@ -41,7 +41,7 @@ Addresses particle-physics peer-review and provenance critiques of Layers 0-3 by
          computes pure continuum Veltman/Coleman-Weinberg/van Ritbergen-Stuart EW observables.
 
   3. Part C — 3-Tier Pure Textbook Continuum Multi-Loop QFT (0 Loop Radix Knobs) vs.
-     Bare Layer 0-1 Tree vs. Full CUFD Holonomy Benchmark Across 16 Flagship Observables.
+     Bare Layer 0-1 Tree vs. Full CUFD Holonomy Benchmark Across 16 Primary Observables.
 
   4. Part D — Quantitative Base-3 Radix Lattice Spacing & Look-Elsewhere Threshold Audit
      (proving why unconstrained 3-term radix combinations c_b(2/9)+c_d(2/27)+c_u(2/243) have

@@ -903,11 +903,10 @@ M_NUCLEON_FROM_PLANCK_MEV = float(M_PLANCK_OBS_REF_MEV * RATIO_MN_TO_MPLANCK_DER
 #    - Electroweak condensate v_EW = 2*(2^7 + pi)*M_N (Factor F22) & Top ceiling m_t,0 = v_EW / sqrt(2) (F7).
 #    - Infrared down-quark current mass m_d,IR = M_N * z_d(0)^2 = 5.53055 MeV (Factor F8, Delta_delta_d = 2/27).
 #    - Infrared up-quark current mass m_u,IR = m_t,0 * (z_u(0)^2 / z_u(2)^2) = 2.11915 MeV (Factor F9, Delta_delta_u = 2/243).
-#    - Bare cavity neutron-proton splitting (Factor F28):
-#          Delta_M_np,0 = (m_d,IR - m_u,IR) - alpha_EM(0) * M_N / pi = 1.23047 MeV.
-#    - Physical free neutron-proton splitting with pure 0-radix 1-loop S^1 QED phase-loop recoil (2*pi*alpha_EM(0)):
-#          Delta_M_np = Delta_M_np,0 * [1 + 2*pi * alpha_EM(0)] = 1.28689 MeV
-#      (matching CODATA Observed 1.29333 MeV within 0.50% with zero discrete radix factors!).
+#    - Bare cavity neutron-proton splitting (Factor F28, zero algebraic (1 + 2*pi*alpha) multipliers):
+#          Delta_M_np = Delta_M_np,0 = (m_d,IR - m_u,IR) - alpha_EM(0) * M_N / pi = 1.23047 +- 0.200_had MeV
+#      (-4.86% / -0.31 sigma_had vs. CODATA 1.29333 MeV; cf. subtracted dispersive Cottingham
+#      1.371 +- 0.171_had MeV in `threeloop_qed_qcd_cottingham_ew_deltar_closure.py`).
 V_EW_DERIVED_MEV = float(2.0 * (float(DIM_CLIFFORD_4_3) + np.pi) * M_NUCLEON_ANCHOR_MEV)
 _M_TOP_CEIL_MEV = float(V_EW_DERIVED_MEV / np.sqrt(2.0))
 _DELTA_CRIT_Q = 0.75 * np.pi
@@ -964,8 +963,12 @@ MU_NEUTRON_DERIVED_MUN = float(MU_PROTON_DERIVED_MUN * RATIO_MUN_MUP_DERIVED)
 #          with derived mu_V = mu_p - mu_n = +4.70514 mu_N and g_A = 1 + delta_B + 1/(2*N_c*pi) = 1.27527.
 #      (c) Sirlin (1967, Phys. Rev. 164, 1767, Eq. 20b) continuum 1-loop outer QED radiative function g(E_e, E_0, m_e).
 #      (d) Marciano & Sirlin (2006, PRL 96, 032002) / Seng et al. (2018, PRL 121, 241804) continuum inner
-#          electroweak gamma-W box correction Delta_R^V = +2.444% (replacing any discrete delta_B / N_c^2 stand-in!):
-#          tau_n,bare = 945.78 s  ->  tau_n,derived = 906.67 s (1L) / 905.57 s (2L; PDG bottle 878.4 s / beam 887.7 s).
+#          electroweak gamma-W box correction Delta_R^V = +2.493% (zero discrete radix factors):
+#          - At pure bare-cavity Delta_M_np = 1.23047 +- 0.200_had MeV:
+#              tau_n,bare = 1271.14 s  ->  tau_n,derived = 1218.74 s (amplified by (E_0^2 - m_e^2)^{-5/2}
+#              phase-space sensitivity across the +-0.20 MeV hadronic band [550 s, 1219 s]).
+#          - At empirical Macroscopic-Firewall Delta_M_np^exp = 1.29333 MeV (`TAU_NEUTRON_FIREWALL_EXP_DMNP_SEC`):
+#              tau_n,firewall = 877.20 s (-0.14% vs. PDG bottle 878.4 +- 0.5 s; beam 887.7 s).
 HC_MEV_FM = float((HBAR * C_LIGHT) / (MEV_JOULE * 1.0e-15))
 R_PROTON_COMPTON_FM = float(D_SPACETIME * HC_MEV_FM / M_NUCLEON_ANCHOR_MEV)
 _GF_DERIVED_MEV_M2 = float(1.0 / (np.sqrt(2.0) * (V_EW_DERIVED_MEV ** 2)))
@@ -991,6 +994,14 @@ _ALPHA_S_MB_DERIVED = float(
 _ALPHA_S_MRHO_DERIVED = float(
     _ALPHA_S_MB_DERIVED
     / (1.0 + (_B0_QCD_NF4 * _ALPHA_S_MB_DERIVED / (4.0 * np.pi)) * np.log((_M_CHARM_DERIVED_MEV / _M_BOTTOM_DERIVED_MEV) ** 2))
+)
+# Tier-A FLAG 2024 QCD firewall threshold coupling (independent of Tier-B closed-form m_c / m_b expressions):
+_ALPHA_S_MB_FIREWALL_FLAG2024 = float(
+    0.1179 / (1.0 + (_B0_QCD_NF5 * 0.1179 / (4.0 * np.pi)) * np.log((4195.0 / 91187.6) ** 2))
+)
+_ALPHA_S_MRHO_FIREWALL_FLAG2024 = float(
+    _ALPHA_S_MB_FIREWALL_FLAG2024
+    / (1.0 + (_B0_QCD_NF4 * _ALPHA_S_MB_FIREWALL_FLAG2024 / (4.0 * np.pi)) * np.log((1273.0 / 4195.0) ** 2))
 )
 
 
@@ -1116,11 +1127,18 @@ def compute_continuum_neutron_beta_decay(
 
 
 _NEUTRON_BETA_1L_BUNDLE = compute_continuum_neutron_beta_decay()
+_NEUTRON_BETA_FIREWALL_EXP_BUNDLE = compute_continuum_neutron_beta_decay(dm_np_mev=1.29333236)
+_NEUTRON_BETA_FIREWALL_FLAG2024_BUNDLE = compute_continuum_neutron_beta_decay(
+    dm_np_mev=1.29333236,
+    alpha_s_mrho=_ALPHA_S_MRHO_FIREWALL_FLAG2024,
+)
 TAU_NEUTRON_BARE_SEC = float(_NEUTRON_BETA_1L_BUNDLE["tau_bare_sec"])
 DELTA_RV_NEUTRON_DERIVED = float(_NEUTRON_BETA_1L_BUNDLE["delta_rv"])
 F_R_NEUTRON_DERIVED = float(_NEUTRON_BETA_1L_BUNDLE["f_r_dressed"])
 NEUTRON_EW_RADIATIVE_FACTOR = float(_NEUTRON_BETA_1L_BUNDLE["ew_radiative_factor"])
 TAU_NEUTRON_DERIVED_SEC = float(_NEUTRON_BETA_1L_BUNDLE["tau_dressed_sec"])
+TAU_NEUTRON_FIREWALL_EXP_DMNP_SEC = float(_NEUTRON_BETA_FIREWALL_EXP_BUNDLE["tau_dressed_sec"])
+TAU_NEUTRON_FIREWALL_FLAG2024_SEC = float(_NEUTRON_BETA_FIREWALL_FLAG2024_BUNDLE["tau_dressed_sec"])
 
 # 3. Physical Baryon Density Omega_b * h^2, Baryon-to-Photon Asymmetry eta_B & T_CMB,0 (Factor F37):
 #    - Physical baryon density Omega_b * h^2 = (4/81) * (H_0 / 100)^2 = 0.022414
@@ -1134,7 +1152,7 @@ TAU_NEUTRON_DERIVED_SEC = float(_NEUTRON_BETA_1L_BUNDLE["tau_dressed_sec"])
 #      * Bare tree-level: Sakharov C/CP survival localizes the net baryon CP phase
 #        (delta_B - Delta_delta_u = 52/243) across D_spacetime = 4 axes via alpha_EM(0)^4,
 #        giving eta_B,0 = (52/243) * alpha_EM(0)^4 = 6.0682e-10 (-0.587% below Planck 6.104e-10).
-#      * Continuum Finite-Temperature QED + Weak e+e- Annihilation Photon Dilution (Zero Radix!):
+#      * Continuum Finite-Temperature QED + Weak e+e- Annihilation Photon Dilution (Zero Radix):
 #        Across e+e- annihilation (T in [10 MeV -> 20 keV]), two pure continuum Standard Model
 #        thermodynamic effects reduce the asymptotic comoving photon temperature z_fin = a_f T_{gamma,f} / (a_i T_i)
 #        below the instantaneous ideal-gas limit z_ideal = (11/4)^(1/3) = 1.401020 (Heckler 1994, PRD 49, 611;
@@ -1937,15 +1955,15 @@ D_OVER_H_BBN_DERIVED = float(_BBN_CONTINUUM_BUNDLE["d_over_h"])
 HE3_OVER_H_BBN_DERIVED = float(_BBN_CONTINUUM_BUNDLE["he3_over_h"])
 LI7_OVER_H_SBBN_DERIVED = float(_BBN_CONTINUUM_BUNDLE["li7_sbbn"])
 LI7_OVER_H_CUFD_DERIVED = float(_BBN_CONTINUUM_BUNDLE["li7_cufd"])
-X_P_H_BBN_DERIVED = float(1.0 - Y_P_HE4_BBN_DERIVED)             # 0.751163 (Primordial Hydrogen mass fraction X_p)
-HE_GAS_MULTIPLIER_BBN = float(1.0 / X_P_H_BBN_DERIVED)           # 1.331268 (Galactic HI -> HI+He gas mass factor)
-MU_BBN_DERIVED = float(1.0 / (2.0 * X_P_H_BBN_DERIVED + 0.75 * Y_P_HE4_BBN_DERIVED))  # 0.592082 (Ionized mean molecular weight)
+X_P_H_BBN_DERIVED = float(1.0 - Y_P_HE4_BBN_DERIVED)             # 0.715489 at bare Delta_M_np=1.2305 MeV (0.75521 at firewall Y_p=0.24479)
+HE_GAS_MULTIPLIER_BBN = float(1.0 / X_P_H_BBN_DERIVED)           # 1.397645 (Galactic HI -> HI+He gas mass factor at bare Delta_M_np)
+MU_BBN_DERIVED = float(1.0 / (2.0 * X_P_H_BBN_DERIVED + 0.75 * Y_P_HE4_BBN_DERIVED))  # 0.608139 (Ionized mean molecular weight at bare Delta_M_np)
 
-# 3. Continuum Zero-Gravity Stellar Structure (Lane-Emden n=3 + Clairaut-Radau ODEs),
-#    Main-Sequence Stellar Mass M_star(G2V) & Radiative Solar Luminosity L_sun^CUFD
-#    (Factors F34, F38, F46, F69 — Zero Classical Gravity G, Zero Stellar delta_B Factors):
-#    - Zero-Gravity Landau-Chandrasekhar Baryon Scale (Factor F34):
-#          M_LC = M_UV^3 / M_N^2 = 3.680015e30 kg (1.8507 M_sun, zero G!).
+# 3. Continuum Stellar Structure (Lane-Emden n=3 + Clairaut-Radau ODEs),
+#    Main-Sequence Stellar Mass M_star(G2V) & Radiative Solar Luminosity L_sun
+#    (Factors F34, F38, F46, F69 — Zero Stellar delta_B Factors):
+#    - Landau-Chandrasekhar Baryon Scale (Factor F34):
+#          M_LC = M_UV^3 / M_N^2 = 3.680015e30 kg (1.8507 M_sun).
 #    - Continuum 3D Eddington Polytrope (n = 3) & Clairaut-Radau Rotational Distortion ODEs:
 #      Integrating the coupled 3D Lane-Emden ODE d^2 theta/dxi^2 + (2/xi) dtheta/dxi + theta^3 = 0
 #      and Clairaut-Radau's 1st-order rotational ODE xi * deta_2/dxi + eta_2*(eta_2 - 1) + 6*(rho/rho_bar)*(eta_2 + 1) - 6 = 0
@@ -1953,17 +1971,17 @@ MU_BBN_DERIVED = float(1.0 / (2.0 * X_P_H_BBN_DERIVED + 0.75 * Y_P_HE4_BBN_DERIV
 #          xi_1 = 6.8968486,  M_3 = -xi_1^2 theta'(xi_1) = 2.0182360,
 #          k_I = I / (M R^2) = 0.075364,  eta_2(R) = 2.859625,  k_2 = (3 - eta_2) / [2*(2 + eta_2)] = 0.014443.
 #    - Pure Continuum G2V Main-Sequence Stellar Mass Weighted by BBN Hydrogen Fuel sqrt(X_p) = sqrt(1 - Y_p):
-#          M_star,G2V^(0) = (M_3 / pi) * (M_UV^3 / M_N^2) = 2.36420e30 kg,
-#          M_star,G2V = M_star,G2V^(0) * sqrt(1 - Y_p) = 2.04895e30 kg
-#      matching the observed Solar mass M_sun = 1.98847e30 kg to 3.04% with ZERO discrete delta_B factors!
-#    - Pure 0-Radix Zero-Gravity Solar Eddington & Gamow-Thomson Radiative Diffusion Luminosity L_sun^CUFD:
+#          M_star,G2V^(0) = (M_3 / pi) * (M_UV^3 / M_N^2) = 2.36431e30 kg,
+#          M_star,G2V = M_star,G2V^(0) * sqrt(1 - Y_p) = 1.99989e30 kg
+#      matching the observed Solar mass M_sun = 1.98847e30 kg to 0.57% with ZERO discrete delta_B factors!
+#    - Solar Eddington & Gamow-Thomson Radiative Diffusion Luminosity L_sun:
 #      With Thomson cross-section sigma_T = (8*pi/3) * (alpha_EM(0) * hbar / (m_e * c))^2 (Factor F46)
-#      and Solar uncertainty radius R_{sun,unc} = (M_sun / M_UV) * l_UV = 1476.625 m (Factor F34, zero G),
+#      and Solar uncertainty radius R_{sun,unc} = (M_sun / M_UV) * l_UV = 1476.625 m (Factor F34),
 #      L_{Edd,sun} = 4*pi * M_N * c^3 * R_{sun,unc} / sigma_T = 1.257586e31 W, and pure Gamow-Thomson
-#      radiative diffusion across the BBN plasma (mu_BBN = 0.592082, zero P_D / delta_B dressing!) yields:
-#          L_sun^CUFD = L_{Edd,sun} * alpha_EM(0)^2 * mu_BBN
-#                     = (3/2) * [M_N * m_e^2 * c^5 * R_{sun,unc} / hbar^2] * mu_BBN = 3.96532e26 W
-#      (matching IAU nominal L_sun^IAU = 3.828e26 W within 3.59% with ZERO discrete delta_B factors!).
+#      radiative diffusion across the BBN plasma (mu_BBN = 0.608139, zero P_D / delta_B dressing!) yields:
+#          L_sun^SPSFT = L_{Edd,sun} * alpha_EM(0)^2 * mu_BBN
+#                      = (3/2) * [M_N * m_e^2 * c^5 * R_{sun,unc} / hbar^2] * mu_BBN = 4.07259e26 W
+#      (within +6.39% of IAU nominal L_sun^IAU = 3.828e26 W with ZERO discrete delta_B factors!).
 M_LANDAU_CHANDRASEKHAR_KG = float((M_UV_PLANCK_KG ** 3) / (M_NUCLEON_ANCHOR_KG ** 2))
 
 
@@ -6032,3 +6050,5 @@ def evaluate_bare_vs_dressed_provenance_and_gravity_ablation() -> dict:
         },
     }
 
+
+SPSFTParameters = CUFDParameters

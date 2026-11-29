@@ -1,6 +1,6 @@
 # SPSFT Foundational Mathematical-Relativity Derivation: First-Order Friedrichs Symmetric Hyperbolicity, Hughes–Kato–Marsden $H^s$ Cauchy Well-Posedness, and Excision-Free Pure-Vacuum $3+1\mathrm{D}$ Two-Throat Coalescence
 
-**Executable Solver:** [`cufd/benchmarks/spsft_nonlinear_cauchy_symmetric_hyperbolicity.py`](cufd/benchmarks/spsft_nonlinear_cauchy_symmetric_hyperbolicity.py)  
+**Executable Solver:** [`spsft/benchmarks/spsft_nonlinear_cauchy_symmetric_hyperbolicity.py`](spsft/benchmarks/spsft_nonlinear_cauchy_symmetric_hyperbolicity.py)  
 **Standalone Verifier:** [`verify_spsft_nonlinear_cauchy_symmetric_hyperbolicity.py`](verify_spsft_nonlinear_cauchy_symmetric_hyperbolicity.py)  
 **Frozen Continuum Archive:** [`spsft_nonlinear_cauchy_symmetric_hyperbolicity_results.json`](spsft_nonlinear_cauchy_symmetric_hyperbolicity_results.json)  
 **Diagnostic Figure:** [`output/fig105_spsft_nonlinear_cauchy_throat_coalescence.png`](output/fig105_spsft_nonlinear_cauchy_throat_coalescence.png)

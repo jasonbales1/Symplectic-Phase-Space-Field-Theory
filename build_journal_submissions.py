@@ -46,7 +46,7 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "General Relativity in harmonic gauge (Fierz--Pauli 1939; Peters--Mathews 1963; Burke 1971; Thorne 1969) at 1PN/2.5PN "
             "and the Papapetrou (1954) / Yilmaz (1958) / Boonserm--Visser (2018) static exponential throat geometry, proving that "
             "Williamson's unimodular divergence identity $\\bar{\\nabla}_\\mu\\tilde{\\Sigma}^{\\mu\\nu} = 0$ reproduces $\\mathcal{C}_{\\mathrm{rad}} = 1/5$ "
-            "while canceling scalar radiation, establishes Hubble-time freeze-out closing the Broderick--Narayan EHT bound, "
+            "while canceling scalar radiation, establishes Hubble-time freeze-out satisfying the Broderick--Narayan EHT bound, "
             "proves first-order Friedrichs symmetric hyperbolicity (Hughes--Kato--Marsden $H^s$ well-posedness), excision-free "
             "3+1D two-throat coalescence, Cartan--Hadamard $\\mathrm{SL}(3,\\mathbb{R})/\\mathrm{SO}(3)$ non-positive curvature dispersion ($K \\le 0$), "
             "and DeWitt coarse-grained background-covariant unimodular PPN ($\\bar{\\nabla}^{(\\bar{g})}_\\mu\\tilde{\\Sigma}^{\\mu\\nu} = 0 \\implies |\\alpha_1|, |\\alpha_2| < 10^{-27}$ "
@@ -68,14 +68,14 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "spsft_nonlinear_throat_bvp_and_lvk_hierarchy_derivation.md",
             "spsft_spinning_throat_2d_pde_and_gw250114_derivation.md",
             "spsft_nonlinear_cauchy_symmetric_hyperbolicity_derivation.md",
-            "cufd_trilogy_part1_emergent_gravity_from_overlapping_uncertainty.md",
-            "cufd_paper1_macroscopic_uncertainty_dynamics.md",
-            "cufd_wetterich_frg_6field_action_derivation.md",
-            "cufd_sigma_merger_multilevel_fmr_gwosc_derivation.md",
-            "cufd_bns_viscous_torus_lvk_o4a_gw230529_derivation.md",
-            "cufd_end_to_end_3d_bns_mri_kilonova_lvk_o4b_derivation.md",
-            "cufd_zero_g_bloch_crystal_solids_prem_core_derivation.md",
-            "cufd_quasiparticle_g0w0_highpt_prem_transitions_derivation.md",
+            "spsft_trilogy_part1_emergent_gravity_from_overlapping_uncertainty.md",
+            "spsft_paper1_macroscopic_uncertainty_dynamics.md",
+            "spsft_wetterich_frg_6field_action_derivation.md",
+            "spsft_sigma_merger_multilevel_fmr_gwosc_derivation.md",
+            "spsft_bns_viscous_torus_lvk_o4a_gw230529_derivation.md",
+            "spsft_end_to_end_3d_bns_mri_kilonova_lvk_o4b_derivation.md",
+            "spsft_zero_g_bloch_crystal_solids_prem_core_derivation.md",
+            "spsft_quasiparticle_g0w0_highpt_prem_transitions_derivation.md",
         ],
     },
     {
@@ -97,7 +97,8 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "Crank--Nicolson Einstein--Boltzmann hierarchy ($\\ell \\le 2550$, $\\ell_{\\max} = 26$) coupled to untuned ($F_{\\mathrm{fudge}} = 1$) "
             "1,034-state Gordon--Burgess EMLA + Chluba--Sunyaev radiative-transfer recombination and all-orders Hankel CMB lensing, confronting "
             "standalone Macroscopic Firewall Planck PR3 613-bin TTTEEE ($100\\theta_\\ast = 1.04119$, $\\chi^2_{613} = 633.32$ [$1.033/\\mathrm{bin}$], "
-            "PR4 NPIPE lensing $8.52/9$, ACT DR6 lensing $14.19/10$), zero-parameter derived baseline ($\\chi^2_{613} = 705.48$ vs. $726.25$ 3-level Peebles "
+            "PR4 NPIPE lensing $8.52/9$, ACT DR6 lensing $14.19/10$) and zero-parameter derived baseline ($\\chi^2_{613} = 628.21$ via CAMB and $705.48$ via the native $\\ell_{\\max}=26$ solver, "
+            "candidly reporting the $+43.79$ Wilks $5.36\\sigma$ likelihood-ratio gap and standalone $\\Delta\\mathrm{BIC}_{613} = +5.28 > 0$ favoring 6-parameter $\\Lambda$CDM vs. $584.42$, "
             "and $614.99$ [$1.003/\\mathrm{bin}$, Sherman--Morrison $613.04$] propagating Paper V's ChPT $H_0 = 65.95 \\pm 2.00$ covariance), SPT-3G D1, and DESI DR2 alongside an un-penalized "
             "24-walker joint Bayesian MCMC null test ($p = 0.914$, $\\ln B_{01} = +10.27$, $\\Delta\\mathrm{BIC} = -31.19$)."
         ),
@@ -106,15 +107,15 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "spsft_qcd_holonomy_attractor_and_cmb_firewall_derivation.md",
             "spsft_cosmological_z50_holonomy_infall_partition_derivation.md",
             "spsft_native_boltzmann_l2500_cmb_spectra_derivation.md",
-            "cufd_coupled_bbn_yp_recombination_visibility_theta_derivation.md",
-            "cufd_cmb_hyrec_multilevel_ew3d_pk_derivation.md",
-            "cufd_cmb_2ndorder_mode_coupling_joint627_derivation.md",
-            "cufd_cmb_3flavor_nu_boltzmann_qed_theta_audit_derivation.md",
-            "cufd_cmb_fokker_planck_lyalpha_raman_tightcoupling_derivation.md",
-            "cufd_cmb_frg_horizon_winding_desi_dr2_triangle_derivation.md",
-            "cufd_nonlinear_cmb_lensing_ksz_sky_injection_derivation.md",
-            "cufd_coupled_upstream_and_blind_predictions_derivation.md",
-            "cufd_joint_24walker_mcmc_null_test_v52_derivation.md",
+            "spsft_coupled_bbn_yp_recombination_visibility_theta_derivation.md",
+            "spsft_cmb_hyrec_multilevel_ew3d_pk_derivation.md",
+            "spsft_cmb_2ndorder_mode_coupling_joint627_derivation.md",
+            "spsft_cmb_3flavor_nu_boltzmann_qed_theta_audit_derivation.md",
+            "spsft_cmb_fokker_planck_lyalpha_raman_tightcoupling_derivation.md",
+            "spsft_cmb_frg_horizon_winding_desi_dr2_triangle_derivation.md",
+            "spsft_nonlinear_cmb_lensing_ksz_sky_injection_derivation.md",
+            "spsft_coupled_upstream_and_blind_predictions_derivation.md",
+            "spsft_joint_24walker_mcmc_null_test_v52_derivation.md",
         ],
     },
     {
@@ -128,7 +129,7 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "$(G, a_0 = cH_0/(\\pi\\sqrt{3}), \\Omega_b, \\alpha_{\\mathrm{EM}})$ with zero dark-matter particles and zero free "
             "phenomenological knobs (independent of Papers IV--V). Explicitly crediting Milgrom (2010 QUMOND) and the "
             "McGaugh--Lelli--Schombert (2016) RAR function $\\nu(y) = (1 - e^{-\\sqrt{y}})^{-1}$, derives $\\nu_{\\mathrm{BE}}$ as stimulated "
-            "Bose--Einstein occupancy and closes the MOND cluster deficit via Gunn--Gott spherical virialization across "
+            "Bose--Einstein occupancy and addresses the MOND cluster mass deficit via Gunn--Gott spherical virialization across "
             "$L_{\\mathrm{IR}} = (c/H_0)\\alpha_{\\mathrm{EM}}\\Omega_b$ ($\\Psi_{\\mathrm{crit}}^{\\mathrm{EdS}} = 9\\pi^2\\alpha_{\\mathrm{EM}}^2\\Omega_b^3 = 5.668(11)\\times 10^{-7}$, "
             "$\\sigma_{\\mathrm{crit}} = 225.7\\text{ km/s}$). Confronts Gaia wide binaries/triples, fast bars, 175 SPARC galaxies, "
             "Chandra/XMM groups, 12 X-COP clusters, a comoving $z = 50 \\to 0$ cosmological holonomy infall and partition solver "
@@ -143,17 +144,17 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "mesh-measured $256^3$ $(64\\text{ Mpc})^3$ GSMF, $S_8 = 0.797$ cosmic shear, and DESI Ly-$\\alpha$ ($\\chi^2/\\mathrm{dof} = 0.72$)."
         ),
         "chapters": [
-            "cufd_trilogy_part2_galaxies_clusters_and_zero_gravity_cosmology.md",
+            "spsft_trilogy_part2_galaxies_clusters_and_zero_gravity_cosmology.md",
             "spsft_cosmological_z50_holonomy_infall_partition_derivation.md",
             "spsft_3p1d_field_pde_galaxy_to_cluster_crossover_derivation.md",
             "spsft_bullet_cluster_256cubed_covariant_pm_hydro_derivation.md",
-            "cufd_cosmic_web_128_weno5_reionization_derivation.md",
-            "cufd_galactic_efe_globular_clusters_dwarf_spheroidals_3d_derivation.md",
-            "cufd_galactic_3d_bar_pattern_gaia_wide_binaries_derivation.md",
-            "cufd_live_3d_nbody_bar_gaia_triples_derivation.md",
-            "cufd_zero_dm_cosmological_zoom_disk_jwst_derivation.md",
-            "cufd_zero_dm_128cubed_zoom_sn_satellites_derivation.md",
-            "cufd_zero_dm_full_volume_gsmf_shear_lyalpha_derivation.md",
+            "spsft_cosmic_web_128_weno5_reionization_derivation.md",
+            "spsft_galactic_efe_globular_clusters_dwarf_spheroidals_3d_derivation.md",
+            "spsft_galactic_3d_bar_pattern_gaia_wide_binaries_derivation.md",
+            "spsft_live_3d_nbody_bar_gaia_triples_derivation.md",
+            "spsft_zero_dm_cosmological_zoom_disk_jwst_derivation.md",
+            "spsft_zero_dm_128cubed_zoom_sn_satellites_derivation.md",
+            "spsft_zero_dm_full_volume_gsmf_shear_lyalpha_derivation.md",
         ],
     },
     {
@@ -166,28 +167,34 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "Tests effective 4D continuum and lattice Quantum Chromodynamics, electroweak precision loops, and "
             "nuclear structure seeded from explicit topological $\\mathrm{Spin}(10)$ Clifford--Hosotani UV boundary conditions "
             "($\\sin^2\\theta_W(M_{\\mathrm{GUT}}) = 3/8 \\to \\sin^2\\hat{\\theta}_W(M_Z) = 0.2326 \\pm 0.0020_{\\mathrm{th}}$ under 2-loop "
-            "Pati--Salam $\\to$ SM RGEs, audited in Paper V) and a single hadronic scale anchor $M_N = 938.9187\\text{ MeV}$: "
+            "Pati--Salam $\\to$ SM RGEs, audited in Paper V) and a single hadronic scale anchor $M_N = 938.9187\\text{ MeV}$. "
+            "All primary scientific claims of Paper IV reside strictly in Tier A (continuum and lattice QFT solvers: "
             "4-loop $\\overline{\\mathrm{MS}}$ QCD vs. FLAG 2024, self-contained $14^4$ and multi-$\\beta$ $16^4$ pure-gauge "
-            "$\\mathrm{SU}(3)_C$ continuum Wilson string tension plus un-clamped $8^4$ staggered HMC, dispersive "
+            "$\\mathrm{SU}(3)_C$ continuum Wilson string tension plus un-clamped $8^4$ staggered HMC, Curtis--Pennington AVWTI "
+            "DSE/BSE + 64-Dirac-component Poincar\\'{e}-covariant 5D Faddeev + Minkowskian Omn\\`{e}s dispersion, subtracted dispersive "
             "$\\mathcal{O}(\\alpha_{\\mathrm{EM}})$ Cottingham nucleon splitting, L\\\"{u}scher $g_\\mu - 2$ windows, 3-loop SM $\\Delta r$, "
-            "and Steps 1--25 nuclear binding."
+            "and Steps 1--25 nuclear binding), while Tier B (closed-form Layer 1--2 elementary-fermion/boson expressions such as "
+            "the $1/(3\\pi)$ charm formula and algebraic constituent-cavity hadron expressions) is explicitly quarantined to "
+            "Appendix A as exploratory spectral ans\\\"{a}tze rather than continuum QCD theorems."
         ),
         "chapters": [
-            "cufd_trilogy_part3_subatomic_and_nuclear_scale_foundation.md",
-            "cufd_paper2_subatomic_and_nuclear_hierarchy.md",
-            "cufd_eight_dim_holonomy_yukawa_ci_pdf_monograph_derivation.md",
-            "cufd_brl_avwti_pion_meson_axial_derivation.md",
-            "cufd_dse_bse_rho_omega_gminus2_derivation.md",
-            "cufd_coupled_multichannel_4pi_luscher_gminus2_derivation.md",
-            "cufd_coupled_pion_loop_bse_3body_faddeev_derivation.md",
-            "cufd_twoloop_chpt_p6_weinberg_cottingham_derivation.md",
-            "cufd_threeloop_cottingham_and_ew_deltar_derivation.md",
-            "cufd_lattice_su3_4d_wilson_string_tension_and_journal_suite_v53_derivation.md",
-            "cufd_lattice_su3_multibeta_continuum_hmc_nf2p1_v54_derivation.md",
-            "cufd_step1_to_step16_zero_g_uncertainty_derivation.md",
-            "cufd_step20_quark_cd_ce_rgm_fy4b_bbn_derivation.md",
-            "cufd_step21_dpg_mec_n3lo_3nf_gamow_hoyle_derivation.md",
-            "cufd_step25_nonlocal_dirac_fock_yukawa_lsym_pves_derivation.md",
+            "spsft_lattice_su3_4d_wilson_string_tension_and_journal_suite_v53_derivation.md",
+            "spsft_lattice_su3_multibeta_continuum_hmc_nf2p1_v54_derivation.md",
+            "spsft_brl_avwti_pion_meson_axial_derivation.md",
+            "spsft_dse_bse_rho_omega_gminus2_derivation.md",
+            "spsft_coupled_multichannel_4pi_luscher_gminus2_derivation.md",
+            "spsft_coupled_pion_loop_bse_3body_faddeev_derivation.md",
+            "spsft_twoloop_chpt_p6_weinberg_cottingham_derivation.md",
+            "spsft_threeloop_cottingham_and_ew_deltar_derivation.md",
+            "spsft_eight_dim_holonomy_yukawa_ci_pdf_monograph_derivation.md",
+            "spsft_step1_to_step16_zero_g_uncertainty_derivation.md",
+            "spsft_step20_quark_cd_ce_rgm_fy4b_bbn_derivation.md",
+            "spsft_step21_dpg_mec_n3lo_3nf_gamow_hoyle_derivation.md",
+            "spsft_step25_nonlocal_dirac_fock_yukawa_lsym_pves_derivation.md",
+            "spsft_trilogy_part3_subatomic_and_nuclear_scale_foundation.md",
+        ],
+        "appendix_chapters": [
+            "spsft_paper2_subatomic_and_nuclear_hierarchy.md",
         ],
     },
     {
@@ -198,7 +205,7 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
         "title": "Symplectic Phase-Space Field Theory V: Microscopic (4+274)D Spin^c Orbifold Spectral Action, Gross-Perry-Sorkin Hopf Worldline Instantons, Yukawa Overlap Textures, and Seesaw Baryogenesis",
         "abstract": (
             "Audits the UV topological boundary conditions of Paper IV via explicit, non-circular Zero-$G$ quantum "
-            "path integrals and spectral geometry (Stages A1--A8 and Priorities \\#1--\\#10, independent of standalone Papers I--III): proves "
+            "path integrals and spectral geometry (Stages A1--A8 and Priorities \\#1--\\#11, independent of standalone Papers I--III): proves "
             "Quantum Fisher--Bures ray-space uniqueness of $\\mathbb{CP}^{137}$ (rank $274$ vs. separable $\\mathbb{CP}^{127}\\times\\mathbb{CP}^9$ rank $272$), "
             "the arithmetic lock $2^{2D-1}+(D-1)^2+1 \\equiv 0 \\pmod 6 \\iff D_{\\mathrm{st}} \\equiv 4 \\pmod 6$ uniquely selecting $(4, 137)$ below $D = 10$, and "
             "$(4+274)\\mathrm{D}$ $\\mathrm{Spin}^c$ Weyl reduction on $\\mathbb{CP}^{137}/\\mathbb{Z}_3$ with 1-loop Hosotani global minimum "
@@ -210,14 +217,16 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "midpoint $136.93 \\pm 0.38_{\\mathrm{Hopf}}$ [$-0.075\\%$], recovering $99.93\\%$ of $\\log_{10}(G m_e^2/\\hbar c)$); "
             "proves 3-loop QED convergence ($+0.11\\text{ ppm}$ 3L--2L shift, $0.00056\\text{ ppm}$ matched scheme drift) at "
             "empirical $m_{e,\\mathrm{pole}}$ giving $G = (6.67412 \\pm 0.00277_{\\mathrm{wp}})\\times 10^{-11}$; proves canonical $(48, 45, 45)$ "
-            "Fubini--Study K\\\"{a}hler kinetic normalization maps holomorphic $3/8 \\mapsto y_{\\mathrm{K}} = 16/41$ ($1.14\\sigma_{\\mathrm{tot}}$ universal) "
-            "and $+2/243$ singlet Berry quantum yields $|V_{cb}| = 0.04055$ (CKM RMS $0.45\\sigma_{\\mathrm{tot}}$ / $1.36\\sigma_{\\mathrm{exp}}$); "
+            "Fubini--Study K\\\"{a}hler kinetic normalization maps holomorphic $3/8 \\mapsto y_{\\mathrm{K}} = 16/41$ ($1.14\\sigma_{\\mathrm{tot}}$ universal), "
+            "$+2/243$ singlet Berry quantum yields $|V_{cb}| = 0.04055$ (CKM RMS $0.45\\sigma_{\\mathrm{tot}}$ / $1.36\\sigma_{\\mathrm{exp}}$), and "
+            "$\\mathrm{Spin}(10)$ $\\mathbf{10}_H\\oplus\\overline{\\mathbf{126}}_H$ Georgi--Jarlskog $(-3)$ Clebsch running reproduces down-quark "
+            "and Berry-screened charm hierarchies without Layer-2 $1/(3\\pi)$ multipliers (Priority \\#11, alongside 51 machine-checked Lean 4 theorems); "
             "and evaluates $\\mathbb{CP}^{47}_{\\mathrm{fix}}$ seesaw leptogenesis "
             "($\\eta_B \\in [2.27, 6.20]\\times 10^{-10}$) and full 3-pion Zeldovich $H_0 = 65.95 \\pm 2.00_{\\mathrm{ChPT}}\\text{ km/s/Mpc}$."
         ),
         "chapters": [
             "spsft_paper5_microscopic_orbifold_path_integral_program.md",
-            "cufd_eight_dim_holonomy_yukawa_ci_pdf_monograph_derivation.md",
+            "spsft_eight_dim_holonomy_yukawa_ci_pdf_monograph_derivation.md",
         ],
     },
 )
@@ -316,6 +325,23 @@ def build_all_five_journal_submissions(out_dir: Path = JOURNAL_OUT_DIR) -> dict[
             sec_tex, c_figs = _extract_chapter_latex_body(md_p, i_c)
             section_blocks.append(sec_tex)
             n_figs += c_figs
+
+        appendix_list = spec.get("appendix_chapters", [])
+        if appendix_list:
+            section_blocks.append("\n\\clearpage\n\\appendix\n")
+            for i_a, md_a in enumerate(appendix_list, start=1):
+                md_p = REPO_ROOT / md_a
+                if not md_p.exists():
+                    continue
+                n_sec += 1
+                sec_tex, c_figs = _extract_chapter_latex_body(md_p, len(spec["chapters"]) + i_a)
+                sec_tex = sec_tex.replace(
+                    "\\section{",
+                    "\\section{Exploratory Closed-Form Spectral Ansatze (Quarantined Tier B): ",
+                    1,
+                )
+                section_blocks.append(sec_tex)
+                n_figs += c_figs
 
         tex_doc = (
             "% =============================================================================\n"

@@ -53,7 +53,7 @@ Four Non-Spherical 3D FEM Physics Benchmarks (Zero Gravity G = 0, Zero Numerolog
    - Verifies the 3D tetrahedral FEM 1P_z (m_l=0) vs 1P_{x,y} (|m_l|=1) quadrupole
      eigenvalue splitting (which carries the 3D spherical-harmonic Clebsch-Gordan factor
      <Y_{11}|sin^2 theta|Y_{11}> - <Y_{10}|sin^2 theta|Y_{10}> = 4/5 - 2/5 = 2/5 that cannot
-     be obtained from a 1D Cartesian slab reduction!) and derives the gamma* N -> Delta(1232)
+     be obtained from a 1D Cartesian slab reduction) and derives the gamma* N -> Delta(1232)
      electric-quadrupole-to-magnetic-dipole ratio R_EM = -E2/M1 = -delta_B / N_c^2 = -2/81
      = -2.469% (Obs: -2.50 +/- 0.40%) and Coulomb quadrupole ratio R_SM = -C2/M1 = -2.644%.
 
@@ -62,11 +62,11 @@ Four Non-Spherical 3D FEM Physics Benchmarks (Zero Gravity G = 0, Zero Numerolog
      (a) The prolate S+D wave Deuteron (2H) with tensor pion-exchange mixing, deriving
          the D-state probability P_D(2H) = delta_B / (2*pi) = 1 / (9*pi) = 3.5368% and
          Deuteron electric quadrupole moment Q_d = 2 * delta_B * P_D * (1 - Delta_delta_d/pi) * R_d^2
-         = +0.28592 fm^2 (CODATA Obs: +0.2859 +/- 0.0003 fm^2, 0.0072% = 72 ppm error!).
+         = +0.28592 fm^2 (CODATA Obs: +0.2859 +/- 0.0003 fm^2, 0.0072% = 72 ppm error).
      (b) The two-center 3D H2+ molecular ion (p + p + e^- at R_pp = 2.00 a_0) on an
          unstructured 3D prolate tetrahedral mesh, verifying the two-center 1sigma_g bonding
          energy E_0(H2+) = -16.388 eV and dissociation energy D_e = 2.791 eV (Obs: 2.7927 eV,
-         0.06% error!).
+         0.06% error).
 
 3. Astrophysical 3D Nonlinear Quasilinear Phase-Space Uncertainty PDE (EFE & Triaxial Bar):
    - Solves the nonlinear 3D quasilinear elliptic PDE (Bekenstein & Milgrom 1984 variational
@@ -86,7 +86,7 @@ Four Non-Spherical 3D FEM Physics Benchmarks (Zero Gravity G = 0, Zero Numerolog
      gradient expansion (Fosco, Lombardo & Mazzitelli 2011 PRD 84, 105031; Chan et al. 2008
      PRL 101, 130401), reproducing the diffractive gradient enhancement rho_corr = F'_3D / F'_PFA
      = 1.1394 at d = 200 nm, Lambda_corr = 400 nm, a_corr = 50 nm (Chan et al. 2008 Obs:
-     1.14 +/- 0.02, 0.05% error!).
+     1.14 +/- 0.02, 0.05% error).
 """
 
 from typing import Dict, Any, Tuple

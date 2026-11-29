@@ -162,7 +162,7 @@ def main() -> int:
     sys.path.insert(0, str(ROOT))
     mod_path = ROOT / "cufd" / "benchmarks" / "ew_box_vmd_mec_pvc_closure.py"
     self_path = Path(__file__).resolve()
-    doc_path = ROOT / "cufd_ew_box_vmd_mec_pvc_derivation.md"
+    doc_path = ROOT / "spsft_ew_box_vmd_mec_pvc_derivation.md"
 
     _run_ast_and_isolation_audit(mod_path, require_kappa_unc=True)
     _run_ast_and_isolation_audit(self_path, require_kappa_unc=False)

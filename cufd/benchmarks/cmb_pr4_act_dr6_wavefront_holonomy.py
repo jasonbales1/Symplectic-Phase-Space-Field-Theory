@@ -48,7 +48,7 @@ high-ell CMB likelihood confrontation across Planck PR4 (NPIPE) and ACT DR6:
        * Verifies SHA-256 digests of all NASA LAMBDA ACT DR6 archives and all 4
          official ACTLikeTest lensing benchmarks to < 0.01 in chi^2.
        * Evaluates lmax = 9000 Boltzmann spectra across ACT DR6 CMB-only (135
-         TT+TE+EE bandpowers across 600 <= ell <= 6500, peaks m = 3..15),
+         TT+TE+EE bandpowers across 600 <= ell <= 6500, peaks m = 3.15),
          ACT DR6 Lensing (act_baseline & actplanck_baseline), PlanckActCut
          (252 overlap-free Planck primary bins), DESI DR2 BAO (13 points), and
          Pantheon+ (1,590 Hubble-flow SNe), totaling 2,038 strictly

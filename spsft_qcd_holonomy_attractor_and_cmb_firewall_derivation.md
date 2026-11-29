@@ -1,6 +1,6 @@
 # Pre-BBN `HotQCD` Confinement-Crossover Holonomy Attractor, Native $\ell \le 2550$ Boltzmann Standalone Macroscopic Firewall, and Propagated ChPT $H_0$ Covariance (`SPSFT Paper II` Closure)
 
-**SPSFT Benchmark [133] (`SPSFT v1.0.0`)** · Executable Solver: [`cufd/benchmarks/spsft_qcd_holonomy_attractor_and_cmb_firewall_audit.py`](cufd/benchmarks/spsft_qcd_holonomy_attractor_and_cmb_firewall_audit.py) · Archive: [`spsft_qcd_holonomy_attractor_and_cmb_firewall_audit_results.json`](spsft_qcd_holonomy_attractor_and_cmb_firewall_audit_results.json) · Figure: [`output/fig112_spsft_qcd_holonomy_attractor_and_cmb_firewall.png`](output/fig112_spsft_qcd_holonomy_attractor_and_cmb_firewall.png)
+**SPSFT Benchmark [133] (`SPSFT v1.0.0`)** · Executable Solver: [`spsft/benchmarks/spsft_qcd_holonomy_attractor_and_cmb_firewall_audit.py`](spsft/benchmarks/spsft_qcd_holonomy_attractor_and_cmb_firewall_audit.py) · Archive: [`spsft_qcd_holonomy_attractor_and_cmb_firewall_audit_results.json`](spsft_qcd_holonomy_attractor_and_cmb_firewall_audit_results.json) · Figure: [`output/fig112_spsft_qcd_holonomy_attractor_and_cmb_firewall.png`](output/fig112_spsft_qcd_holonomy_attractor_and_cmb_firewall.png)
 
 ---
 

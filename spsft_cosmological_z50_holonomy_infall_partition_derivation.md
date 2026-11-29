@@ -1,6 +1,6 @@
 # Cosmological $z = 50 \to 0$ Holonomy Infall, Cosmic-Web Partition & Zero-RAR-Double-Counting Bridge Between `SPSFT` Papers II & III
 
-**Executable Benchmark:** `cufd/benchmarks/spsft_cosmological_z50_holonomy_infall_partition.py`  
+**Executable Benchmark:** `spsft/benchmarks/spsft_cosmological_z50_holonomy_infall_partition.py`  
 **Deterministic Archive:** `spsft_cosmological_z50_holonomy_infall_partition_results.json`  
 **Diagnostic Figure:** `output/fig109_spsft_cosmological_z50_holonomy_infall_partition.png`  
 **Target Preprints:** `SPSFT` Open Preprint Series — Papers II & III (Cosmological-to-Galactic Continuity Bridge)

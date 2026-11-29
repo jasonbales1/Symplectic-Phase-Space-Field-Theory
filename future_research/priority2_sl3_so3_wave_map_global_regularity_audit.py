@@ -16,17 +16,17 @@ Three Executable Gates:
       SU(2) = S^3 where K > 0 triggers supercritical finite-time blow-up.
   Gate 2 (Derrick/Bochner Static Vacuum Soliton No-Go & Defocusing Morawetz Sign):
       Proves d/d(lam) E[Sigma(x / lam)]|_{lam=1} = +E > 0 (or E_lam = lam * E_1 in D_space = 3,
-      forcing E == 0 at any static critical point!) and verifies positive Bochner curvature
+      forcing E == 0 at any static critical point) and verifies positive Bochner curvature
       term -<R(partial_i Sigma, partial_j Sigma) partial_j Sigma, partial_i Sigma> >= 0.
   Gate 3 (Supercritical 3+1D Large-Data Non-Abelian Wave-Map Evolution vs. S^3 Blow-Up):
       Integrates the exact nonlinear Maurer-Cartan 3+1D wave map
           partial_t (Sigma^-1 partial_t Sigma) = (1 / r^2) partial_r (r^2 Sigma^-1 partial_r Sigma)
       for strongly coupled non-commuting polarizations ([E_1, E_3] != 0) at large amplitude
-      A_0 = 3.0 (metric eigenvalues stretched by exp(3) ~ 20x!) via unimodular Lie-group RK4:
+      A_0 = 3.0 (metric eigenvalues stretched by exp(3) ~ 20x) via unimodular Lie-group RK4:
         - Preserves det(Sigma) == 1 to < 10^-14 and covariant energy E(t) to < 10^-4
         - Proves global dispersion ||Sigma - I_3||_inf ~ C / t as t -> 6 R_0 with bounded gradients
         - Contrasts directly against the identical amplitude A_0 = 3.0 on compact S^3 (Shatah 1988),
-          which suffers violent finite-time gradient blow-up at t_blowup < R_0!
+          which suffers violent finite-time gradient blow-up at t_blowup < R_0.
 """
 
 from __future__ import annotations

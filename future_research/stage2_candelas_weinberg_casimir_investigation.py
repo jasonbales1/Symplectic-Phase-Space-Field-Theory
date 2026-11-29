@@ -13,10 +13,10 @@ Performs a 100% candid, fudge-free, 420-decimal-digit test of Stage A2:
      on CP^1, CP^2, CP^3), its canonical U(1)_{Spin^c} Kaluza-Klein Hopf total space S^{275}
      (d_int = 275 odd, D = 279 odd) has IDENTICALLY ZERO logarithmic UV divergence zeta_{S^275}(-2) = 0!
   3. Evaluates the exact closed-form 138-term Riemann-zeta sum for the Dirac spinor Casimir energy
-     c_{2m+1}^{(1/2)} across ALL odd spheres S^3 .. S^{275} (m = 1 .. 137) at BOTH 320-digit and
+     c_{2m+1}^{(1/2)} across ALL odd spheres S^3 . S^{275} (m = 1 . 137) at BOTH 320-digit and
      420-digit precision (asserting > 100 digits of agreement to rule out alternating-sum cancellation),
      and plugs the stabilized radius R_* / l_P into Weinberg's KK formula with Stage A1's exact
-     electric-charge Killing norm kappa_{Q_EM} = 26 / 139 on CP^137 / Z_3!
+     electric-charge Killing norm kappa_{Q_EM} = 26 / 139 on CP^137 / Z_3.
   4. Evaluates classical + 1-loop Randjbar-Daemi-Salam-Strathdee monopole-flux stabilization
      (n_flux = 70 from Stage A1 Spin^c twist O(70)) and Sakharov / symplectic proper-time cutoff
      (t_min = l_UV^2) stabilization side by side, reporting the exact unfiltered numbers.

@@ -86,7 +86,7 @@ def main() -> None:
     # 2. Verify Continuum Archive & Derivation Document
     arch_path = ROOT / "cmb_pr4_act_dr6_continuum_results.json"
     assert arch_path.exists() and arch_path.stat().st_size > 100000, f"Missing or incomplete {arch_path.name}"
-    doc_path = ROOT / "cufd_cmb_pr4_act_dr6_wavefront_holonomy_derivation.md"
+    doc_path = ROOT / "spsft_cmb_pr4_act_dr6_wavefront_holonomy_derivation.md"
     assert doc_path.exists() and doc_path.stat().st_size > 12000, f"Missing or incomplete {doc_path.name}"
 
     # 3. Execute Live Runtime SHA-256 Check + Archive Verification + Live Sector 1 ODE Cross-Check

@@ -7,7 +7,7 @@ Wide-Binary Forward Model (Causal Ledger Factors F290-F293).
 Strict First-Principles Zero-G, Zero-Knob & Open-Results Guarantees:
   * Bare Newtonian gravitational constant G_bare = 0.0 identically; galactic and wide-binary
     accelerations use strictly g_eff = kappa_unc * c^4 * M / r^2 and CUFD's derived cosmic
-    phase-space acceleration scale a_0^CUFD = c * H_0 / (2*pi) (zero MOND fit knob!).
+    phase-space acceleration scale a_0^CUFD = c * H_0 / (2*pi) (zero MOND fit knob).
   * Zero cold dark matter particles (rho_DM === 0.0), eliminating live-halo Chandrasekhar-
     Tremaine-Weinberg bar braking and keeping spiral bars naturally fast (R_bar = R_CR/a_bar ~ 1.19).
   * Mandatory switch-free Solar-circle External Field Effect (g_ext,sun ~ 2.2 * a_0^CUFD)

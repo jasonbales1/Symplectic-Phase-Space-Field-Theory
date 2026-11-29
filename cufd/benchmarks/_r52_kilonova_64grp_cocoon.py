@@ -56,7 +56,7 @@ along four primary physics dimensions:
      Unlike Gate 33, which synthesized SEDs from photospheric Planck blackbodies
      B_nu(T_view) at tau_los = 1 (masking UV depletion in J_cm), formal EATS
      transfer uses S_cm = p_th*B_nu(T_k) + (1 - p_th)*J_cm directly. Because
-     tau_out(UV) > 1 persists into fast outer cocoon cells with p_th ~ 1e-10..1e-6,
+     tau_out(UV) > 1 persists into fast outer cocoon cells with p_th ~ 1e-10.1e-6,
      strictly downward E1 fluorescence (R_{g <- g'} below 4687 A) depletes UV
      J_cm and cascades flux to lower-opacity optical/NIR bands that escape early,
      while COCOON_SHOCK_SLOPE = 10 leaves low outer UV mass (T_eff(0.5d) < Waxman).

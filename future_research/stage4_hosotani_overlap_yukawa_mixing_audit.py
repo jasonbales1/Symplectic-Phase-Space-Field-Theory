@@ -17,11 +17,11 @@ Tests with ZERO fudging or circular penalties:
       Proves pure compact S^1 Hosotani sums lock to rational multiples of pi (never 2*pi/3 + 2/9 rad
       without hardwiring 9*theta - 2), whereas canonical Heisenberg-Weyl commutators [x, p] = i*hbar
       carry zero 2*pi and yield delta_l = D_perp / dim(R^3_x (x) R^3_p) = 2/9 rad, matching the
-      empirical CODATA Brannen-Koide lepton phase (0.22222205 rad) to 0.78 ppm!
+      empirical CODATA Brannen-Koide lepton phase (0.22222205 rad) to 0.78 ppm.
   Gate 3 (Circulant Commutation No-Go [Y_u, Y_d] = 0 & Non-Circulant Fritzsch Texture CKM):
       Proves pure Z_3 circulants give V_CKM = I_3, then constructs explicit 3x3 Fritzsch-type
       localized-basis Yukawa matrices from the exact (2/27, 2/243) quark mass ratios with ZERO
-      fitted mass parameters and diagonalizes U_u^dag U_d directly against PDG 2024 CKM + J_CP!
+      fitted mass parameters and diagonalizes U_u^dag U_d directly against PDG 2024 CKM + J_CP.
   Gate 4 (Why PMNS Is Large While CKM Is Small — F_3^dag Cancellation vs. Orbifold Seesaw TM_1):
       Diagonalizes U_PMNS = U_l^dag U_nu with Z_3-Fourier charged leptons (U_l = F_3) and
       fixed-point-localized Type-I seesaw Majorana neutrinos, showing F_3^dag survives uncancelled

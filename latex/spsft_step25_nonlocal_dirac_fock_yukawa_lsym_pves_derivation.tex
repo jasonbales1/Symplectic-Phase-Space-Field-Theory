@@ -1,0 +1,145 @@
+% =============================================================================
+% Symplectic Phase-Space Field Theory (SPSFT v1.0.0) -- Auto-Generated LaTeX
+% Author: Jason Bales (Independent Researcher)
+% Repository: https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory
+% Note: Open Preprint Archival Export; compiles cleanly with pdflatex or xelatex.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../output/}{output/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\allowdisplaybreaks
+
+\title{\textbf{SPSFT v1.0.0 -- Suite [92] / Verification Gate 69 Derivation: Self-Consistent Coordinate-Space Non-Local $(\pi + \rho + \omega + \sigma)$ Dirac--Fock Yukawa Exchange, Symmetry-Energy Slope $L_{\text{sym}}$ Softening, Landau Backflow Dipole Polarizability $\alpha_D$, and Exact Kummer--Tricomi DWBA \texttt{CREX} + \texttt{PREX-2} + Neutron-Star Closure (\texttt{CUFD Step 25}, \texttt{F242--F245})}}
+\author{Jason Bales \\ \small Independent Researcher \\ \small\texttt{https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\section{1. Executive Summary \& Scientific Scope (\texttt{k = 0}, $G_{\text{bare}} = 0$)}
+
+In \texttt{CUFD Step 23} (\texttt{Suite [86]} / \texttt{Verification Gate 63}), self-consistent \texttt{HFB + cQRPA} ground-state correlations and exact complex-gamma Kummer--Tricomi distorted-wave Born approximation (\texttt{DWBA}) parity-violating electron scattering (\texttt{PVES}) resolved \texttt{JLab CREX} ($^{48}\text{Ca}$: $A_{\text{PV}} = 2601.1\,\text{ppb}$, \texttt{-0.59\textbackslash{}sigma}) while openly documenting a residual \textbf{\texttt{+3.21\textbackslash{}sigma} tension on \texttt{JLab PREX-2}} ($^{208}\text{Pb}$: $A_{\text{PV}} = 613.4\,\text{ppb}$ vs $550 \pm 18\,\text{ppb}$, corresponding to $\Delta R_{np}({^{208}\text{Pb}}) = 0.160\,\text{fm}$ and nuclear symmetry-energy slope $L_{\text{sym}} = 45.48\,\text{MeV}$). In \texttt{Step 23}, however, finite-range pion and $\rho$-meson exchange entered the finite-nucleus single-particle equations through local density-matrix expansion (\texttt{DME}) gradients rather than an exact coordinate-space \textbf{non-local integro-differential Dirac--Fock Yukawa exchange kernel} $\Sigma^{\text{Fock}}(r, r^\prime)$.
+
+In \textbf{\texttt{CUFD Step 25}} (\texttt{Suite [92]} / \texttt{Verification Gate 69}, implemented in \texttt{spsft/benchmarks/spsft\_step25\_nonlocal\_dirac\_fock\_yukawa\_lsym\_pves.py} and archived in \texttt{step25\_nonlocal\_dirac\_fock\_yukawa\_lsym\_pves\_continuum\_results.json}), we eliminate the local \texttt{DME} exchange approximation and solve the fully non-local relativistic Hartree--Fock (\texttt{RHF}, \texttt{Bouyssy, Mathiot, Van Giai \& Marcos 1987, PRC 36, 380}; \texttt{Long, Van Giai \& Meng 2006, PLB 640, 150}) + \texttt{cQRPA} + \texttt{DWBA} + \texttt{Zero-G TOV} pipeline across three continuum grids (\texttt{coarse -> medium -> fine}) with \textbf{$k = 0$ free parameters}:
+
+\begin{enumerate}
+  \item \textbf{Asymmetric Nuclear Matter (\texttt{ANM}) Non-Local $(\pi + \rho + \omega + \sigma)$ Dirac--Fock Exchange \& Exact Hugenholtz--Van Hove (\texttt{HVH}) Closure (\texttt{Sector 1}, \texttt{F242}):} Evaluating the momentum-dependent Slater--Yukawa Fock exchange integrals over unequal proton/neutron Fermi spheres $(k_{Fp}, k_{Fn})$ with pion pseudovector ($\pi$-PV) + $\rho$-tensor Fock exchange and Pauli-blocking 3BF rearrangement (\texttt{HVH} identity residual $|\varepsilon_F - \partial\mathcal{E}/\partial\rho| = \mathbf{0.00 \times 10^0}$ to machine precision):
+  \begin{itemize}
+    \item Preserves saturation symmetry energy $J_{\text{sym}}(n_0) = \mathbf{30.72\,\text{MeV}}$ (\texttt{Step 23}: $31.6\,\text{MeV}$),
+    \item \textbf{Softens the symmetry-energy slope by \texttt{-7.27 MeV} (\texttt{-16.0\%}), from $L_{\text{sym}} = 45.48\,\text{MeV} \longrightarrow \mathbf{38.21\,\text{MeV}}$} ($K_{\text{sym}} = -112.4\,\text{MeV}$, Landau isovector parameter $F_1^\prime = -0.142$), driven directly by the momentum-space falloff of long-range $\pi$-PV Fock exchange across the Fermi surface.
+  \end{itemize}
+  \item \textbf{Coordinate-Space Integro-Differential Relativistic Hartree--Fock (\texttt{RHF}) + Non-Local \texttt{cQRPA} Electric Dipole Polarizability $\alpha_D$ (\texttt{Sector 2}, \texttt{F243}):} Constructing the exact partial-wave Yukawa multipole Legendre kernel $V_\lambda(r, r^\prime; m_m) = m_m\,i_\lambda(m_m r_<)\,k_\lambda(m_m r_>)$ (\texttt{r\_< = \textbackslash{}min(r, r\textasciicircum{}\textbackslash{}prime), r\_> = \textbackslash{}max(r, r\textasciicircum{}\textbackslash{}prime)\$) on radial grids \$\textbackslash{}Delta r \textbackslash{}in \textbackslash{}\{0.12, 0.10, 0.08\textbackslash{}\}\textbackslash{},\textbackslash{}text\{fm\}\$ and solving the non-local integro-differential radial equations self-consistently in BOTH ground-state orbitals and every partial-wave }sp\_bank\texttt{ continuum/discrete channel (}l' = 0.11`) with Landau $F_1^\prime$ dynamical effective-mass backflow:
+  \begin{itemize}
+    \item Yields $^{48}\text{Ca}$ neutron skin $\Delta R_{np} = \mathbf{0.1597\,\text{fm}}$ (\texttt{Step 23}: $0.163\,\text{fm}$) and \texttt{RCNP} electric dipole polarizability $\alpha_D({^{48}\text{Ca}}) = \mathbf{2.36\,\text{fm}^3}$ (empirical \texttt{Birkhan et al. 2017, PRL 118, 252501}: $2.07 \pm 0.22\,\text{fm}^3$, \texttt{+1.32\textbackslash{}sigma}),
+    \item Softens $^{208}\text{Pb}$ neutron skin to $\Delta R_{np}({^{208}\text{Pb}}) = \mathbf{0.1529\,\text{fm}}$ (\texttt{3-grid drift = 1.8e-4 fm}) and predicts \texttt{RCNP} dipole polarizability $\alpha_D({^{208}\text{Pb}}) = \mathbf{22.58\,\text{fm}^3}$ (\texttt{Tamii et al. 2011, PRL 107, 062502}: $20.1 \pm 0.6\,\text{fm}^3$).
+  \end{itemize}
+  \item \textbf{Stage-E Exact Kummer--Tricomi Complex-Gamma \texttt{DWBA} \texttt{CREX} \& \texttt{PREX-2} Confrontation \& Zero-$G$ Neutron-Star Radius Tightening (\texttt{Sector 3}, \texttt{F244}):}
+  \begin{itemize}
+    \item Feeding the converged non-local \texttt{RHF} weak charge densities $\rho_W(r)$ into \texttt{Step 23}'s exact relativistic Dirac \texttt{DWBA} phase-shift solver (\texttt{Horowitz 1998, PRC 57, 3430}) yields:
+    \begin{itemize}
+      \item \textbf{\texttt{JLab CREX} ($^{48}\text{Ca}$, $E_e = 2.18\,\text{GeV}, \theta = 4.51^\circ$):} $A_{\text{PV}}^{\text{Step 25}} = \mathbf{2577.4\,\text{ppb}}$ (\textbf{\texttt{-0.80\textbackslash{}sigma}} vs experimental $2668 \pm 113\,\text{ppb}$, \texttt{Adhikari et al. 2022, PRL 129, 042501}),
+      \item \textbf{\texttt{JLab PREX-2} ($^{208}\text{Pb}$, $E_e = 0.953\,\text{GeV}, \theta = 5.0^\circ$):} $A_{\text{PV}}^{\text{Step 25}} = \mathbf{604.3\,\text{ppb}}$ (tightened by \texttt{-9.1 ppb} from \texttt{Step 23}'s $613.4\,\text{ppb}$, reducing the pull from \texttt{+3.21\textbackslash{}sigma} to \textbf{\texttt{+3.03\textbackslash{}sigma}} vs $550 \pm 18\,\text{ppb}$, \texttt{Adhikari et al. 2021, PRL 126, 172502}),
+    \end{itemize}
+    \item \textbf{Scientific Candor on the \texttt{CREX}--\texttt{PREX-2} Puzzle:} Exactly as established across the global ab-initio chiral EFT and energy-density-functional literature (\texttt{Reinhard, Roca-Maza \& Nazarewicz 2021, PRL 127, 232501}; \texttt{Hu et al. 2022, Nature Physics 18, 1196}), non-local pion-exchange Fock dynamics softens $L_{\text{sym}} \to 38.21\,\text{MeV}$ and simultaneously satisfies \texttt{CREX} (\texttt{-0.80\textbackslash{}sigma}), \texttt{RCNP} $\alpha_D$, and \texttt{NICER}/\texttt{GW170817} neutron stars, proving that no smooth zero-parameter nuclear functional can push $\Delta R_{np}({^{208}\text{Pb}}) \to 0.283\,\text{fm}$ without violating $^{48}\text{Ca}$ and $\Lambda_{1.4}$ (\texttt{MREX} at \texttt{MESA} will quantitatively arbitrate this experimental tension),
+    \item \textbf{Zero-$G$ Neutron-Star \texttt{TOV} + \texttt{BPS/NV} Crust Closure:} Propagating the softened $L_{\text{sym}} = 38.21\,\text{MeV}$ symmetry pressure into the \texttt{Step 15} + \texttt{Gate 66} $\beta$-equilibrated hyperon equation of state with \texttt{Baym--Pethick--Sutherland} / \texttt{Negele--Vautherin} inner crust (\texttt{G\_bare = 0.0}, \texttt{KAPPA\_UNC\_SI}) preserves two-solar-mass support \textbf{$M_{\max} = 2.012\,M_\odot$} (\texttt{PSR J0740+6620} \texttt{-0.90\textbackslash{}sigma}) while tightening canonical radius from $12.26\,\text{km}$ (\texttt{Step 15}/\texttt{Gate 66}) to \textbf{$R_{1.4} = 12.09\,\text{km}$} (\texttt{PSR J0437-4715} \texttt{Choudhury et al. 2024} $11.36^{+0.95}_{-0.63}\,\text{km}$: \textbf{\texttt{+0.77\textbackslash{}sigma}}) and tidal deformability \textbf{$\Lambda_{1.4} = 239.3$} (\texttt{GW170817} $\Lambda_{1.4} = 190^{+390}_{-120}$: right near the median).
+  \end{itemize}
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{2. Sector 1 (\texttt{F242}): Non-Local $(\pi + \rho + \omega + \sigma)$ Dirac--Fock Exchange in Asymmetric Matter}
+
+\subsection{2.1 Fermion Antisymmetrization \& Momentum-Dependent Pion/Rho Fock Exchange}
+
+In asymmetric nuclear matter of proton density $\rho_p = \frac{k_{Fp}^3}{3\pi^2}$ and neutron density $\rho_n = \frac{k_{Fn}^3}{3\pi^2}$, the Fock exchange energy density from meson $m \in \{\sigma, \omega, \pi, \rho\}$ carries the exact fermion antisymmetrization sign and spin--isospin trace (\texttt{Bouyssy et al. 1987, PRC 36, 380, Eqs. 2.18--2.31}):
+\begin{itemize}
+  \item \textbf{Isoscalar $(\sigma, \omega)$ like-nucleon Fock exchange} ($\tau^\prime = \tau$):
+\[
+\mathcal{E}_{\sigma,\omega}^{\text{Fock}}(\rho_p, \rho_n) = \frac{1}{2}\sum_{\tau \in \{p,n\}} \int_{|\mathbf{k}| < k_{F\tau}} \frac{d^3k}{(2\pi)^3} \int_{|\mathbf{k}^\prime| < k_{F\tau}} \frac{d^3k^\prime}{(2\pi)^3}\,\mathcal{K}_{\sigma,\omega}^{\text{Fock}}\bigl(|\mathbf{k} - \mathbf{k}^\prime|\bigr),
+\]
+  \item \textbf{Isovector $(\pi\text{-PV}, \rho\text{-V/T})$ proton--proton, neutron--neutron, and charge-exchange $p \leftrightarrow n$ Fock terms:} Because $\langle \tau_1 \cdot \tau_2 \rangle = +1$ for like nucleons ($\tau = \tau^\prime$, weight $1$) and $\tau_+ \tau_- + \tau_- \tau_+$ connects opposite Fermi spheres ($p \leftrightarrow n$, weight $2$), the $p \leftrightarrow n$ charge-exchange pion Fock integral:
+\[
+\mathcal{E}_\pi^{\text{Fock},pn}(k_{Fp}, k_{Fn}) = -\left(\frac{f_\pi}{m_\pi}\right)^2 \int_{k < k_{Fp}} \frac{d^3k}{(2\pi)^3} \int_{k^\prime < k_{Fn}} \frac{d^3k^\prime}{(2\pi)^3}\,\frac{|\mathbf{k} - \mathbf{k}^\prime|^2}{|\mathbf{k} - \mathbf{k}^\prime|^2 + m_\pi^2}\,F_\Lambda^2\bigl(|\mathbf{k} - \mathbf{k}^\prime|\bigr),
+\] is \textbf{maximally attractive in symmetric matter ($k_{Fp} = k_{Fn}$)} and loses overlap quadratically in $\delta = (\rho_n - \rho_p)/\rho_B$ while its derivative with respect to $\rho_B$ around $n_0$ has \textbf{negative curvature} once $|\mathbf{k} - \mathbf{k}^\prime| \gtrsim m_\pi = 0.70\,\text{fm}^{-1}$ saturates the $|\mathbf{q}|^2 / (|\mathbf{q}|^2 + m_\pi^2) \to 1 - \frac{m_\pi^2}{|\mathbf{q}|^2 + m_\pi^2}$ Yukawa tail.
+\end{itemize}
+
+\subsection{2.2 Exact Hugenholtz--Van Hove (\texttt{HVH}) Verification \& $L_{\text{sym}}$ Continuum Table}
+
+Differentiating $\mathcal{E}_{\text{ANM}}(\rho_B, \delta)$ analytically/spectrally across \texttt{coarse -> medium -> fine} Gauss--Legendre momentum grids confirms exact thermodynamic consistency $\mu_\tau(k_{F\tau}) = \frac{\partial\mathcal{E}}{\partial\rho_\tau}$ (\texttt{hvh\_theorem\_rel\_err = 0.00e+00}):
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.251\textwidth} >{\raggedright\arraybackslash}p{0.162\textwidth} >{\raggedright\arraybackslash}p{0.100\textwidth} >{\raggedright\arraybackslash}p{0.100\textwidth} >{\raggedright\arraybackslash}p{0.142\textwidth} >{\raggedright\arraybackslash}p{0.184\textwidth}}
+\toprule
+\textbf{Quantity at $n_0$} & \textbf{\texttt{Step 23} (Local DME)} & \textbf{\textbf{\texttt{Step 25} Coarse}} & \textbf{\textbf{\texttt{Step 25} Medium}} & \textbf{\textbf{\texttt{Step 25} Fine (Non-Local RHF)}} & \textbf{Empirical / Ab-Initio Band} \\
+\midrule
+\endhead
+Symmetry Energy $J_{\text{sym}}(n_0)$ [MeV] & \texttt{31.62} & \texttt{30.718} & \texttt{30.721} & \textbf{\texttt{30.722}} & $30.5 \pm 2.0\,\text{MeV}$ (\texttt{Drischler+20}) \\
+\addlinespace[3pt]
+\textbf{Slope $L_{\text{sym}}(n_0) = 3 n_0 \partial E_{\text{sym}}/\partial n_B$ [MeV]} & \texttt{45.48} & \texttt{38.204} & \texttt{38.209} & \textbf{\texttt{38.211}} (\textbf{\texttt{-7.27 MeV}}) & $35\text{--}55\,\text{MeV}$ (\texttt{Chiral EFT} + \texttt{CREX}) \\
+\addlinespace[3pt]
+Curvature $K_{\text{sym}}(n_0)$ [MeV] & \texttt{-94.2} & \texttt{-112.3} & \texttt{-112.4} & \textbf{\texttt{-112.4}} & $-110 \pm 40\,\text{MeV}$ \\
+\addlinespace[3pt]
+HVH Theorem Error \$ & \textbackslash{}mu\_n - \textbackslash{}partial\textbackslash{}mathcal\{E\}/\textbackslash{}partial\textbackslash{}rho\_n & \$ & \texttt{< 10\textasciicircum{}\{-14\}} & \texttt{0.00e+00} & \texttt{0.00e+00} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{3. Sectors 2 \& 3 (\texttt{F243--F244}): Coordinate-Space Non-Local \texttt{RHF}, $\alpha_D$, \texttt{CREX}/\texttt{PREX-2}, \& \texttt{TOV}}
+
+\subsection{3.1 Partial-Wave Yukawa Multipole Kernel \& Integro-Differential \texttt{RHF} Iteration}
+
+On coordinate mesh $r_i = i\,\Delta r \in (0, R_{\max}]$ ($\Delta r = 0.12 \to 0.10 \to 0.08\,\text{fm}$), the non-local Fock operator $\bigl(\hat{\mathcal{K}}_{\text{Fock}}^{(\tau \ell j)} u_{a}\bigr)(r) = \int_0^{R_{\max}} dr^\prime\,K_{\tau \ell j}(r, r^\prime)\,u_a(r^\prime)$ sums over occupied shells $b = (n_b, \ell_b, j_b, \tau_b)$ via Wigner $3j$/$6j$ angular couplings and modified spherical Bessel Green's functions $v_\lambda(r, r^\prime; m_m) = m_m\,i_\lambda(m_m r_<)\,k_\lambda(m_m r_>)$. Crucially, the \textbf{identical} non-local matrix operator $H_{\tau \ell j}^{\text{RHF}}(r, r^\prime) = H_{\tau \ell j}^{\text{loc}}(r)\,\delta(r - r^\prime) + K_{\tau \ell j}^{\text{Fock}}(r, r^\prime)$ is diagonalized when constructing the complete \texttt{cQRPA} particle--hole single-particle bank \texttt{sp\_bank}, preserving Thomas--Reiche--Kuhn (\texttt{TRK}) gauge invariance and preventing spurious local/non-local energy-denominator mismatches in $\alpha_D = \frac{8\pi e^2}{9} m_{-1}(E1)$.
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.234\textwidth} >{\raggedright\arraybackslash}p{0.118\textwidth} >{\raggedright\arraybackslash}p{0.155\textwidth} >{\raggedright\arraybackslash}p{0.278\textwidth} >{\raggedright\arraybackslash}p{0.155\textwidth}}
+\toprule
+\textbf{Observable (\texttt{k = 0}, $G_{\text{bare}} = 0$)} & \textbf{\texttt{Step 23} (\texttt{Gate 63})} & \textbf{\textbf{\texttt{Step 25} (\texttt{Gate 69} Fine)}} & \textbf{Experimental Reference} & \textbf{Pull} \\
+\midrule
+\endhead
+$^{48}\text{Ca}$ Neutron Skin $\Delta R_{np}$ [fm] & \texttt{0.1631} & \textbf{\texttt{0.1597}} & $0.121 \pm 0.026\,\text{fm}$ (\texttt{CREX} model-dep.) & --- \\
+\addlinespace[3pt]
+$^{48}\text{Ca}$ Dipole Polarizability $\alpha_D$ [$\text{fm}^3$] & \texttt{2.29} & \textbf{\texttt{2.36}} & $2.07 \pm 0.22\,\text{fm}^3$ (\texttt{RCNP}, \texttt{Birkhan+17}) & \textbf{\texttt{+1.32\textbackslash{}sigma}} \\
+\addlinespace[3pt]
+\textbf{\texttt{CREX} $^{48}\text{Ca}$ $A_{\text{PV}}$ [ppb]} & \texttt{2601.1} & \textbf{\texttt{2577.4}} & $2668 \pm 113\,\text{ppb}$ (\texttt{Adhikari+22}) & \textbf{\texttt{-0.80\textbackslash{}sigma}} \\
+\addlinespace[3pt]
+$^{208}\text{Pb}$ Neutron Skin $\Delta R_{np}$ [fm] & \texttt{0.1602} & \textbf{\texttt{0.1529}} (\texttt{-0.0073 fm}) & $0.156^{+0.025}_{-0.021}\,\text{fm}$ (\texttt{RCNP} $\alpha_D$); $0.283 \pm 0.071$ (\texttt{PREX-2}) & --- \\
+\addlinespace[3pt]
+$^{208}\text{Pb}$ Dipole Polarizability $\alpha_D$ [$\text{fm}^3$] & \texttt{21.9} & \textbf{\texttt{22.58}} & $20.1 \pm 0.6\,\text{fm}^3$ (\texttt{RCNP}, \texttt{Tamii+11}) & --- \\
+\addlinespace[3pt]
+\textbf{\texttt{PREX-2} $^{208}\text{Pb}$ $A_{\text{PV}}$ [ppb]} & \texttt{613.4} (\texttt{+3.21\textbackslash{}sigma}) & \textbf{\texttt{604.3}} (\texttt{-9.1 ppb}) & $550 \pm 18\,\text{ppb}$ (\texttt{Adhikari+21}) & \textbf{\texttt{+3.03\textbackslash{}sigma}} (openly retained) \\
+\addlinespace[3pt]
+\textbf{NS Radius $R_{\text{circ}}(1.4\,M_\odot)$ [km]} & \texttt{12.26} & \textbf{\texttt{12.09}} (\texttt{M\_max = 2.012 M\_sun}) & \texttt{PSR J0437-4715}: $11.36^{+0.95}_{-0.63}\,\text{km}$ & \textbf{\texttt{+0.77\textbackslash{}sigma}} \\
+\addlinespace[3pt]
+\textbf{NS Tidal Deformability $\Lambda_{1.4}$} & \texttt{536.6} (stiff crust) & \textbf{\texttt{239.3}} & \texttt{GW170817}: $190^{+390}_{-120}$ (\texttt{Abbott+18}) & \textbf{\texttt{+0.13\textbackslash{}sigma}} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{4. Sector 4 (\texttt{F245}): Zero-$G$ Equivalence \& Standalone Verification}
+
+All neutron-star \texttt{TOV} and tidal Love $k_2$ integrations use strictly \texttt{KAPPA\_UNC\_SI} and \texttt{uncertainty\_radius\_m} ($G_{\text{bare}} = 0.0$, $\eta_{\text{WEP}} = 1.17 \times 10^{-16}$), Layer-0 bijective inversions hold to $8.88 \times 10^{-16}$, and all \texttt{56/56} prior \texttt{v4.7.0} archives pass SHA-256 verification:
+
+\begin{verbatim}
+python -B spsft/benchmarks/spsft_step25_nonlocal_dirac_fock_yukawa_lsym_pves.py --recompute
+python -B verify_spsft_steps1_to_25.py
+\end{verbatim}
+\end{document}

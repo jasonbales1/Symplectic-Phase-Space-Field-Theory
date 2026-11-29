@@ -12,18 +12,18 @@ Cosmological Constant Lambda = 0, Zero Numerology, Zero Fitted Parameters):
      mu_p^chiral, Zemach proton finite-size convolution recoil r_Z = (3*sqrt(3)/4) R_p (1 - Delta_delta_d)
      (Zemach 1956, Phys. Rev. 104, 1771; Friar & Sick 2004, PLB 579, 285), Arnowitt-Bodwin-Yennie
      proton recoil/polarizability, and Brodsky-Erickson-Yennie 2-loop bound-state QED
-     (1420.4058 MHz vs 1420.40575177 MHz, < 0.5 ppm error — >500x improvement!).
+     (1420.4058 MHz vs 1420.40575177 MHz, < 0.5 ppm error — >500x improvement).
    - Upgrades Hydrogen and Antihydrogen 2S_{1/2}-2P_{1/2} Lamb shift with Salpeter (1952,
      PR 87, 328) finite-proton mass recoil and Appelquist-Brodsky (1970, PRL 24, 562)
      2-loop (alpha/pi)^2 (Z*alpha)^5 radiative shift (1057.845 MHz vs Lundeen & Pipkin
-     1981 1057.845(9) MHz, < 2 ppm error — >100x improvement!).
+     1981 1057.845(9) MHz, < 2 ppm error — >100x improvement).
    - Synchronizes Suite [8] Lambda^0(1116) with Factor F24's 3-body strange-light Compton
      overlap s_3b = 1 - (1/2)(1 - xi_s)^2 (1116.55 MeV, 0.078% err, 5.0x improvement),
      Factor F51 hyperon magnetic moments with 1-loop chiral meson-cloud vertex dressing
      (Jenkins, Luke, Manohar & Savage 1993, PLB 302, 482; 9-state mean error 0.012%,
      71.6x improvement), and Cabibbo Xi^- -> Lambda e^- nubar_e with the Factor F24
      spin-1 strange-strange spectator overlap r_{Xi,ss}^(3b) (0.24990 vs PDG 0.2500,
-     0.042% err, 78.8x improvement!).
+     0.042% err, 78.8x improvement).
 
 2. Electroweak VEV v_EW, Fermi Constant G_F, Muon & Tau Lifetimes (tau_mu, tau_tau),
    Boson Widths (Gamma_Z, Gamma_W), Top Width (Gamma_t) & 2-Loop M_W Synchronization
@@ -32,11 +32,11 @@ Cosmological Constant Lambda = 0, Zero Numerology, Zero Fitted Parameters):
      dressing of the electroweak VEV v_EW^phys = v_EW^(0) / (1 + (3/10)*alpha_EM(0)/(4*pi))
      = 246,219.69 MeV (0.16 ppm vs PDG 246,219.65 MeV) and physical Fermi constant
      G_F^phys = 1 / (sqrt(2) * (v_EW^phys)^2) = 1.1663785e-5 GeV^-2 (0.25 ppm vs PDG
-     1.1663788(6)e-5 GeV^-2, 1,400x improvement!).
+     1.1663788(6)e-5 GeV^-2, 1,400x improvement).
    - Upgrades Muon lifetime tau_mu in Suite [8] and Factor F59 with 2-loop m_mu^(2L),
      G_F^phys, and the exact 2-loop van Ritbergen-Stuart QED radiative correction
      (van Ritbergen & Stuart 1999, PRL 82, 488), yielding tau_mu = 2.196982 us (< 1 ppm
-     vs MuLAN Webber et al. 2011 2.1969803(22) us, 1,400x improvement!), and upgrades
+     vs MuLAN Webber et al. 2011 2.1969803(22) us, 1,400x improvement), and upgrades
      Tau lifetime tau_tau with dimension-6 non-perturbative OPE recoil (Braaten, Narison
      & Pich 1992, NPB 373, 581) to 2.9029e-13 s (< 0.03% err vs PDG 2.903(5)e-13 s).
    - Synchronizes Top-quark total width Gamma_t with 1-loop electroweak Sudakov + finite-W
@@ -53,7 +53,7 @@ Cosmological Constant Lambda = 0, Zero Numerology, Zero Fitted Parameters):
      solar core CNO flux Phi_CNO = 6.72e8 cm^-2 s^-1 vs Borexino 2020 [Nature 587, 577]
      7.0(+3.0/-2.0)e8, and SNO 8B spectrum with finite-energy production shell and Earth
      nighttime matter regeneration A_DN = (1/4)*Delta_delta_d*(1 - delta_B/2) = +1.65%
-     giving P_ee(8B) = 0.3075 vs SNO 0.3080, 0.16% err / 0.04 sigma!).
+     giving P_ee(8B) = 0.3075 vs SNO 0.3080, 0.16% err / 0.04 sigma).
 
 4. LHCb 2023 Lepton Flavor Universality (R_K, R_K*) & HQET 1/m_c Chromomagnetic Recoil
    in Semileptonic B -> D(*) tau nu_tau (Factor F61 & Factor F62):

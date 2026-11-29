@@ -13,7 +13,7 @@ Strict Reproducibility, Traceability & Open-Results Guarantees:
     -s tests`) in an isolated clean subprocess and verifies 100% test pass rate (`EXIT = 0`).
   * Sector 3: Executes a full Structural LaTeX AST & Macro/Brace/Environment/Figure
     Compiler Audit across 100% of `latex/*.tex` manuscripts (verifying 7-bit pure ASCII,
-    pure LF, `\documentclass`..`\end{document}`, stack-matched `\begin{...}`/`\end{...}`,
+    pure LF, `\documentclass`.`\end{document}`, stack-matched `\begin{...}`/`\end{...}`,
     balanced unescaped `{` and `}`, and 100% existing `output/fig*.png` image targets).
   * Sector 4: Verifies Zero-G WEP, Layer-0 bijective inversions, and byte-for-byte SHA-256
     preservation of all 64 frozen CUFD v4.3.0-v4.8.0 continuum JSON archives.
@@ -99,7 +99,7 @@ def audit_pyproject_and_python_ast(repo_root: Path = REPO_ROOT) -> dict[str, Any
 
 
 def run_modular_unittest_harness(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
-    """Sector 2: Execute modular tests/test_cufd_gates.py in a clean subprocess."""
+    """Sector 2: Execute modular tests/test_spsft_gates.py in a clean subprocess."""
     env = dict(os.environ)
     env["CUFD_IN_GATE83_SUBPROCESS"] = "1"
     proc = subprocess.run(

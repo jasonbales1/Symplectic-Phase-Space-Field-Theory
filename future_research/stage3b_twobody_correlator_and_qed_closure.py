@@ -8,12 +8,12 @@ Closing the Stage A3 Two-Body Symplectic Correlator Sub-Problem:
        - Down-type quarks (|Q| = 1/3 => S_E = 9 * S_{E,e} = 925.0): ~10^{-399} relative to e;
        - Up-type quarks   (|Q| = 2/3 => S_E = (9/4) * S_{E,e} = 231.2): ~10^{-56} relative to e;
        - Electron (|Q| = 1): 99.9951% of G;
-       - Muon + Tau (|Q| = 1, including running alpha_EM(m_mu), alpha_EM(m_tau)): +47.9 ppm + 1.0 ppm = +48.9 ppm!
+       - Muon + Tau (|Q| = 1, including running alpha_EM(m_mu), alpha_EM(m_tau)): +47.9 ppm + 1.0 ppm = +48.9 ppm.
   2. Complete On-Shell 1-Loop QED Dressing (Schwinger Magnetic Moment + Uehling Vacuum Polarization):
      Computes the exact 1-loop Uehling vacuum-polarization integral Delta(alpha_EM^{-1})(k^2) across
      canonical zero-parameter Compton wavepacket form factors (Gaussian 1D-RMS sigma_x = lambda_C,
      Yukawa dipole (1 + lambda_C^2 k^2)^{-2}, and MS-bar short-distance matching), testing pure
-     empirical CODATA on-shell QED (ZERO Koide input, ZERO sqrt(2) quadrature ansatz!) directly against
+     empirical CODATA on-shell QED (ZERO Koide input, ZERO sqrt(2) quadrature ansatz) directly against
      CODATA 2022 G = 6.67430(15)e-11 m^3 kg^-1 s^-2!
 
 Quarantined in `future_research/` (strictly excluded from main journal & monograph builds).

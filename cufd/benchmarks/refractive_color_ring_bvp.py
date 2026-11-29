@@ -19,16 +19,16 @@ Derivation & Traceability Chain (Zero Free Knobs, Zero Empirical Hadron Inputs):
     - 4-loop MS-bar RGE + 3-loop CKS97 decoupling (zero IR parameters):
           Lambda_MSbar^(3) = 333.20 MeV  =>  m_g(0) = C_F * Lambda_MSbar^(3) = 444.26 MeV
           lambda_g = hbar*c / m_g(0) = 0.4442 fm
-          B_UV     = m_g(0)^4 / (8 * pi^2 * (hbar*c)^3) = 64.21 MeV/fm^3 (never touches M_N!)
+          B_UV     = m_g(0)^4 / (8 * pi^2 * (hbar*c)^3) = 64.21 MeV/fm^3 (never touches M_N)
 
   [Layer 3 Smooth 2D Axisymmetric Variational PDE on (r, mu = cos(theta)) in (0, inf) x [-1, 1]]
     - Pocket PDE:
           -lambda_g^2 nabla^2_{r,mu} phi + 3*phi*(1 - phi) = S_matter(r, mu; phi)
       solved on a complete square Gauss-Legendre x Even-Legendre spectral grid (n_mu = 32, l = 0,2,...,30)
       with radial solve_banded preconditioning + Anderson (DIIS) acceleration to residual < 10^-10.
-    - Pure-Gluon 2D Azimuthal Curl-Curl Eigenproblem (Zero Angular Ansatz!):
+    - Pure-Gluon 2D Azimuthal Curl-Curl Eigenproblem (Zero Angular Ansatz):
           nabla x (nabla x A) + W_g(phi(r, mu))^2 A = k_g^2 A,   A = (Psi_g(r, mu) / (sqrt(2*pi)*r)) e_phi
-      solved across odd vector harmonics l = 1, 3, 5, 7, 9, 11 (vanishing identically on the z-axis hole!).
+      solved across odd vector harmonics l = 1, 3, 5, 7, 9, 11 (vanishing identically on the z-axis hole).
     - Exterior Zero-G Compton Uncertainty-Trace Closure (psi_unc(r, mu) = (1/3) Tr Psi(r, mu)):
           -nabla^2_{r,mu} psi_unc(r, mu) = 4*pi * kappa_unc * E_tot(r, mu),   kappa_unc = l_UV / (M_UV * c^2)
       replacing Newtonian gravity (zero fundamental G) with the unscreened color-singlet trace of the 3x3

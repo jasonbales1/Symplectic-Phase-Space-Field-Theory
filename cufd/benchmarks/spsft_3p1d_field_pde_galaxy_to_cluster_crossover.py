@@ -4,7 +4,7 @@ Eulerian Field-PDE Galaxy-to-Cluster Crossover Solver (Zero N-Body Particles)
 ================================================================================
 
 Bridges SPSFT Papers II & III on ONE single, switch-free 3+1D continuum Eulerian
-field PDE system (`n_particles == 0`, `G_bare == 0.0`, `zero` `if is_cluster:` flags!):
+field PDE system (`n_particles == 0`, `G_bare == 0.0`, `zero` `if is_cluster:` flags):
 
   1. Unified Continuum Field Content on an N^3 3D Grid:
      - Compressible baryonic gas `U_gas[5, N, N, N] = (rho_gas, mx, my, mz, E_gas)`
@@ -13,7 +13,7 @@ field PDE system (`n_particles == 0`, `G_bare == 0.0`, `zero` `if is_cluster:` f
        (`rho_star = |chi_star|^2`) evolved via 2nd-order unitary 3D FFT Strang splitting;
      - Symplectic Hamilton-Jacobi temporal-holonomy wavefield `chi_hol[N, N, N]`
        (`rho_hol = |chi_hol|^2`, exact continuum Noether conservation
-       `d_t |chi_hol|^2 + div J_HJ = 0` to `< 1e-12` without multi-stream caustics!),
+       `d_t |chi_hol|^2 + div J_HJ = 0` to `< 1e-12` without multi-stream caustics),
        initialized universally from Track B's macroscopic bi-Helmholtz virial gate:
            (k^2 + L_IR^-2)(1 + k^2 L_UV^2) phi_coh(k) = (4 pi G_eff / c^2) rho_b(k),
            w_hol(x) = 1 - exp(-(|phi_coh(x)| / psi_crit^EdS)^4),
@@ -39,7 +39,7 @@ field PDE system (`n_particles == 0`, `G_bare == 0.0`, `zero` `if is_cluster:` f
        `max(|phi_coh|)/psi_crit^EdS > 20` activates `M_hol / M_b > 5.0` (`-> 2*pi - 1`),
        conserves continuum Noether norm `|dM_hol / M_hol| < 1e-11` across supersonic pericenter
        passage with ZERO caustic blow-up, and produces `(116.8, 113.4) kpc` per-halo (`230.2 kpc`
-       bilateral) X-ray-to-`kappa` spatial segregation (beating static baryon-tied QUMOND by `4.49x`).
+       bilateral) X-ray-to-`kappa` spatial segregation (improving over static baryon-tied QUMOND by `4.49x`).
      - Gate 4 (Continuous Virial Phase Diagram Across 5 Decades in Halo Mass):
        Maps the smooth zero-knob crossover across `LITTLE THINGS` dwarfs, `NGC 1052-DF2`,
        `SPARC` spirals, poor/rich groups (`sigma_crit = 226.1 km/s`), `X-COP` clusters, and `1E 0657-558`.

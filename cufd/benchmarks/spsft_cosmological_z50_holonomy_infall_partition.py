@@ -14,7 +14,7 @@ and Paper III (galactic RAR vs. rich galaxy clusters):
      `z_ini = 50` on a spatially continuous adiabatic Gaussian/Zeldovich cosmic-web
      realization with **spatially uniform initial holonomy-to-baryon ratio**
      `rho_hol(x, z=50) / rho_b(x, z=50) === 2*pi - 1 = 5.283185` (`ZERO w_hol`
-     virial hand-gating!). Both comoving fluids evolve forward to `z = 0` under
+     virial hand-gating). Both comoving fluids evolve forward to `z = 0` under
      3D FFT Zero-G Bose-Einstein QUMOND + s_0^2(phi_coh) gravity (`G_bare === 0.0`),
      preserving global `<rho_hol>(z) / <rho_b>(z) === 2*pi - 1` to `< 1e-12` at
      every redshift step.
@@ -30,7 +30,7 @@ and Paper III (galactic RAR vs. rich galaxy clusters):
            h_hol(rho_hol) = sigma_crit^2 * ln(1 + rho_hol / rho_web) + K_UV * rho_hol,
        where `K_UV = (2 * G_eff * L_UV^2) / pi` fixes the self-gravitating n = 1
        Lane-Emden superfluid core half-density radius to `r_{1/2,core} ~ 140-195 kpc`
-       (matching ~100-200 kpc subcluster lensing cores in the Bullet Cluster!).
+       (matching ~100-200 kpc subcluster lensing cores in the Bullet Cluster).
 
   3. Quantitative Resolution of All Three Referee Questions (Section 3.2):
      - Where does the ~90% of cosmic Omega_hol outside rich clusters reside at z = 0?
@@ -38,17 +38,17 @@ and Paper III (galactic RAR vs. rich galaxy clusters):
        resides in uncollapsed `> 255 kpc` cosmic-web filaments, sheets, and group
        outskirts (sourcing weak-lensing cosmic shear `S_8` and CMB lensing `C_L^{phiphi}`),
        while `~12.4%` condenses into deep virialized rich-cluster nodes (`sigma_v > 226 km/s`),
-       and `< 0.25%` overlaps galactic-disk cells (`100.000%` total Noether budget!).
+       and `< 0.25%` overlaps galactic-disk cells (`100.000%` total Noether budget).
      - Why doesn't cosmic infall double-count rho_hol inside Milky-Way SPARC spirals?
        Because `<rho_hol>_0 = 36.1 M_sun / kpc^3` is `~10^6x` more diffuse than a
        baryonic galaxy disk and `sigma_gal < sigma_crit = 226.1 km/s` prevents Jeans
        collapse on `< 255 kpc` scales: high-resolution multi-scale Euler-Poisson
        relaxation from uniform cosmic background proves `M_hol(< 20 kpc) / M_b(< 20 kpc)
        = 0.00084` (`0.084%` in a `5e10 M_sun` Milky-Way spiral and `0.009%` in a
-       `2e9 M_sun` dwarf — zero double-counting on SPARC RAR!), whereas a `2.5e14 M_sun`
+       `2e9 M_sun` dwarf — zero double-counting on SPARC RAR), whereas a `2.5e14 M_sun`
        rich cluster (`sigma_v ~ 980 km/s >> 226 km/s`) overcomes the Jeans barrier and
        accretes `M_hol(< R_200) / M_b(< R_200) = 5.14` (`-> 2*pi - 1`) with a `152 kpc`
-       compact core!
+       compact core.
 """
 
 from __future__ import annotations

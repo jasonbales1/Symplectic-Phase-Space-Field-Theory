@@ -6,7 +6,7 @@ Default mode loads cached step17_continuum_results.json in < 0.5 s total CLI wal
   2. Strict AST, Zero-G, k=0, Gate 11 (import aliases + obs->pred leakage), Gate 19,
      and Zero-UCOM-in-few-body compliance on both Step 17 solver module and this verifier.
   3. Complete doc-sync between DOCUMENTED_PHYSICS_CONSTANTS in cufd_step17 and
-     Appendix A of cufd_step17_chiral_svm_aqcm_amd_bbn_derivation.md (zero [RECOMPUTE_PENDING]).
+     Appendix A of spsft_step17_chiral_svm_aqcm_amd_bbn_derivation.md (zero [RECOMPUTE_PENDING]).
   4. All Gate 36 physics checks, 3-grid convergence, F100-F106 DAG layer order & Rule 5,
      observable_inventory_entries, all 36 fig29 _plot_arrays, LF endings, and SHA-256 digests.
 
@@ -29,7 +29,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent
 STEP17_MOD_PATH = REPO_ROOT / "cufd" / "benchmarks" / "cufd_step17_chiral_svm_aqcm_amd_bbn.py"
 CACHE_PATH = REPO_ROOT / "step17_continuum_results.json"
-DERIVATION_DOC_PATH = REPO_ROOT / "cufd_step17_chiral_svm_aqcm_amd_bbn_derivation.md"
+DERIVATION_DOC_PATH = REPO_ROOT / "spsft_step17_chiral_svm_aqcm_amd_bbn_derivation.md"
 CAUSAL_GRAPH_PATH = REPO_ROOT / "output" / "causal_dependency_graph.json"
 
 FROZEN_ARCHIVES_SHA256: dict[str, str] = {

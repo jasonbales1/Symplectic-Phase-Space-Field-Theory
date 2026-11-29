@@ -4,7 +4,7 @@ Standalone Referee Gate 44 Verifier (Suite [67] / CUFD v4.3.0)
 ==============================================================
 Verifies `cufd/benchmarks/r53_nlo_chiral_kaon_nnlo_etacc_convective_henyey.py`,
 its cached LF JSON archive `r53_nlo_kaon_nnlo_etacc_henyey_continuum_results.json`,
-and its derivation document `cufd_r53_nlo_chiral_kaon_nnlo_etacc_henyey_derivation.md`.
+and its derivation document `spsft_r53_nlo_chiral_kaon_nnlo_etacc_henyey_derivation.md`.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "r53_nlo_chiral_kaon_nnlo_etacc_convective_henyey.py"
-DOC_PATH = REPO_ROOT / "cufd_r53_nlo_chiral_kaon_nnlo_etacc_henyey_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_r53_nlo_chiral_kaon_nnlo_etacc_henyey_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "r53_nlo_kaon_nnlo_etacc_henyey_continuum_results.json"
 
 REQUIRED_CAUSAL_KEYS: tuple[str, ...] = (

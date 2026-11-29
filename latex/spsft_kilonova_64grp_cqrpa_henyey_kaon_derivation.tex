@@ -1,0 +1,669 @@
+% =============================================================================
+% Symplectic Phase-Space Field Theory (SPSFT v1.0.0) -- Auto-Generated LaTeX
+% Author: Jason Bales (Independent Researcher)
+% Repository: https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory
+% Note: Open Preprint Archival Export; compiles cleanly with pdflatex or xelatex.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../output/}{output/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\allowdisplaybreaks
+
+\title{\textbf{SPSFT Track 5: 64-Group Relativistic-Cocoon Kilonova \& Sr II P-Cygni, Continuum cQRPA + 2p2h PVC + $(1 + \kappa_{\text{TRK}})$, Zero-$G$ 1D Henyey Solar ODE \& $K^-p$ / NNLO Kaon RG Closure (\texttt{Suite [62] / Verification Gate 39}, \texttt{v4.0.0})}}
+\author{Jason Bales \\ \small Independent Researcher \\ \small\texttt{https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Framework}: Causal Uncertainty Field Dynamics (SPSFT) --- Layer 6 (Nuclear Dipole Response, Relativistic Kilonova Transport, Stellar Hydrostatic Equilibrium, Exotic Atoms \& Rare Kaon Decays) \& Layer 7 (Cross-Scale Zero-$G$ Equivalence \& Bijective Layer-0 Inversions)\\
+\textbf{Free Parameters}: $k = 0$ (strictly parameter-free; zero fitted constants, zero empirical feedback into solvers)\\
+\textbf{Gravity Sector}: $G_{\text{bare}} = 0.0$ (\texttt{G = 0} everywhere; exclusively \texttt{KAPPA\_UNC\_SI} and \texttt{uncertainty\_radius\_m} from \texttt{cufd.theory})\\
+\textbf{Module}: \texttt{spsft/benchmarks/kilonova\_64grp\_cqrpa\_henyey\_kaon\_closure.py} (orchestrating frozen verified submodules \texttt{\_r51\_cqrpa\_pvc\_trk.py}, \texttt{\_r52\_kilonova\_64grp\_cocoon.py}, \texttt{\_r53\_henyey\_kaon\_closure.py})\\
+\textbf{Archive}: \texttt{kilonova\_64grp\_cqrpa\_henyey\_kaon\_continuum\_results.json}\\
+\textbf{Verifier}: \texttt{verify\_kilonova\_64grp\_cqrpa\_henyey\_kaon.py}\\
+\textbf{Archive Provenance (\texttt{--recompute})}:\\
+\begin{itemize}
+  \item \texttt{deterministic\_physics\_payload\_sha256}: \texttt{1bfb343ccd216f4585cf9143d4f1349d531f9d05b7b9482be9f65c43764cec8e}
+  \item \texttt{archive\_sha256}: \texttt{a19b610a0f8196e2503b3560641ad15debdd6288e04974ec4ea915bd7f2a1905}
+  \item \texttt{solver\_module\_sha256}: \texttt{9cfb8370ef7a133066483512ddcbb272e32e5ca30ea97085b720b827105f6903}
+  \item \texttt{elapsed\_runtime\_s}: \texttt{1297.72 s} (\texttt{R5.1 = 779.38 s}, \texttt{R5.2 = 399.33 s}, \texttt{R5.3 = 117.49 s})
+\end{itemize}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{1. Zero-$G$ Substrate (\texttt{G = 0}), Cross-Scale WEP, Bijective Layer-0 Inversions \& Causal Ledger (\texttt{F119-F125})}
+
+In SPSFT, classical Newtonian gravitation is identically absent ($G_{\text{bare}} = 0.0$). Mass-energy-radius coupling across all subatomic, nuclear, stellar, and compact-remnant scales is governed strictly by the Layer-3 phase-space compressibility and localization radius imported from \texttt{cufd.theory}:
+
+\[
+\kappa_{\text{unc}} = \frac{\ell_{\text{UV}}}{M_{\text{UV}} c^2} = 8.262717824091859 \times 10^{-45}\ \text{m}\,\text{J}^{-1}, \qquad r_{\text{unc}}(M) = \left(\frac{M}{M_{\text{UV}}}\right)\ell_{\text{UV}} = \kappa_{\text{unc}} M c^2.
+\]
+
+\subsection{1.1 Cross-Scale Zero-$G$ Weak Equivalence Principle (WEP)}
+
+The pure closure function \texttt{\_solve\_track5\_wep\_and\_layer0\_inversions} verifies \texttt{uncertainty\_radius\_m(M) = KAPPA\_UNC\_SI * M * c\textasciicircum{}2}, binding-defect additivity, and universal free-fall equivalence $g_{\text{unc}}(M, r) / M = c^4 \kappa_{\text{unc}} / r^2$ at probe radius $r_{\text{WEP}} = 10^6\ \text{m}$ across all 4 Track 5 scales spanning $> 57$ orders of magnitude in mass ($5.95\times 10^{-28}\ \text{kg}$ to $5.43\times 10^{30}\ \text{kg}$):
+
+\begin{enumerate}
+  \item \textbf{R5.3b Atomic Scale ($K^-p$ $1S$ exotic atom)}: $r_{\text{unc}}(M_{\text{bound}}) = r_{\text{unc}}(\mu_{K^-p}) + \kappa_{\text{unc}} (E_{\text{Coul},1S} + \Delta E_{1S})$.
+  \item \textbf{R5.1 Nuclear Scale ($^{16}\text{O} \dots {}^{208}\text{Pb}$)}: $r_{\text{unc}}(M_{\text{nuc}}) = r_{\text{unc}}(Z m_p + N m_n) - \kappa_{\text{unc}} B_{\text{tot}}$, cross-checked against the R5.1 Gauss-flux density integral ($\max \text{rel. err} = 4.56 \times 10^{-14}$).
+  \item \textbf{R5.2 Compact Remnant \& Ejecta ($M_{\text{Sr}}$, $M_{\text{rem}} = 2.73\,M_\odot$)}: $r_{\text{unc}}(2.73\,M_\odot) = 4031.3083\ \text{m}$ matching R5.2 fine-grid \texttt{r\_unc\_rem\_m} to $1.13 \times 10^{-16}$.
+  \item \textbf{R5.3a Stellar Scale ($M_\odot$ and $M_\star(\text{G2V})$)}: Exact match to \texttt{R\_SUN\_UNC\_M} and R5.3a Henyey hydrostatic equivalence (\texttt{zero\_g\_equiv\_rel\_err < 1e-13}).
+\end{enumerate}
+
+Across all $12$ probes, $\max\text{WEP rel. err} = 2.28 \times 10^{-16} < 10^{-13}$.
+
+\subsection{1.2 Ten Bijective Layer-0 Algebraic Inversions}
+
+Ten independent algebraic bijections recover Layer-0/fundamental invariants directly from forward Track 5 closures (\texttt{max\_layer0\_inv\_err = 5.00e-16 < 1e-11}):
+
+\begin{enumerate}
+  \item \texttt{kappa\_unc\_from\_r\_sun\_unc}: $\kappa_{\text{unc}} = r_{\text{unc}}(M_\odot) / (M_\odot c^2)$ (\texttt{rel\_err = 1.51e-16}).
+  \item \texttt{alpha\_unc\_2body\_from\_kappa\_unc}: $M_{\text{UV}} = \ell_{\text{UV}} / (\kappa_{\text{unc}} c^2) \Rightarrow \alpha_{\text{unc,2body}} = (m_{e,\text{tree}} / M_{\text{UV}})^2$ (\texttt{rel\_err = 0.0}).
+  \item \texttt{alpha\_em\_0\_from\_r51\_pb208\_alpha\_d}: $\alpha_{\text{EM}}(0) = \alpha_D({}^{208}\text{Pb}) / [2 \hbar c\, m_{-1}({}^{208}\text{Pb})]$ (\texttt{rel\_err = 0.0}).
+  \item \texttt{n\_c\_from\_r52\_clifford\_direct\_sum}: $N_c = \sqrt{C_{\text{UV}} - \dim(\text{Cl}_{1,3} \otimes \Lambda(\mathbb{R}^3))} = \sqrt{137 - 128} = 3$ (\texttt{rel\_err = 0.0}).
+  \item \texttt{alpha\_em\_0\_from\_r53a\_thomson}: $r_e = \sqrt{D_{\text{space}} \sigma_T / (8 \pi)} \Rightarrow \alpha_{\text{EM}}(0) = r_e m_e c / \hbar$ (\texttt{rel\_err = 1.19e-16}).
+  \item \texttt{alpha\_em\_0\_from\_r53b\_kp\_bohr}: $\alpha_{\text{EM}}(0) = -2 E_{\text{Coul},1S} a_B / (\hbar c)$ from R5.3b $K^-p$ Numerov (\texttt{rel\_err = 0.0}).
+  \item \texttt{b\_he4\_from\_r53a\_pp\_qvalue}: $B({}^4\text{He}) = Q_{4p \to {}^4\text{He}} - 2(m_e - \Delta m_{np})$ from R5.3a (\texttt{rel\_err = 0.0}).
+  \item \texttt{delta\_b\_from\_r53c\_alphas\_mz}: $\delta_B = 2\pi N_c \left(1 - \frac{8\pi \alpha_s(M_Z)}{D_{\text{space}}}\right) = \frac{2}{9}$ from R5.3c (\texttt{rel\_err = 5.00e-16}).
+  \item \texttt{d\_st\_from\_clifford\_4\_3}: $D_{\text{st}} = \log_2(\dim \text{Cl}_{1,3}\!\otimes\!\Lambda(\mathbb{R}^3)) - D_{\text{space}} = 4$ (\texttt{rel\_err = 0.0}).
+  \item \texttt{d\_perp\_from\_d\_space\_st}: $D_\perp = 2 D_{\text{space}} - D_{\text{st}} = 2$ (\texttt{rel\_err = 0.0}).
+\end{enumerate}
+
+\subsection{1.3 Reserved Causal Ledger (\texttt{F119-F125})}
+
+\begin{itemize}
+  \item \texttt{F119\_M5\_CQRPA\_PVC\_TRK} (\texttt{L6}, depends on \texttt{F0, F1, F3, F4, F29, F30, F65, F92\_PVC\_QRPA\_SKINS\_ALPHA\_D}): R5.1 continuum \texttt{cQRPA + 2p2h PVC + (1 + kappa\_TRK)} dipole response (\texttt{16O..208Pb}).
+  \item \texttt{F120\_M5\_KN\_64GRP\_COCOON\_EATS} (\texttt{L6}, depends on \texttt{F0, F0b, F1, F3, F35, F69, F87\_KN\_MG\_SOBOLEV, F88\_KN\_PAULI\_FLUORESCENCE}): R5.2 \texttt{64}-group 2D relativistic-cocoon (\texttt{v <= 0.65c}) + Doppler limb-darkened EATS kilonova transport.
+  \item \texttt{F121\_M5\_KN\_SRII\_NONLTE\_PCYGNI} (\texttt{L6}, depends on \texttt{F1, F3, F21, F120\_M5\_KN\_64GRP\_COCOON\_EATS}): R5.2 5-level NIST ASD Non-LTE \texttt{Sr II} Sobolev P-Cygni line transfer (\texttt{AT2017gfo} \texttt{1.43-3.41 d}).
+  \item \texttt{F122\_M5\_SOLAR\_HENYEY\_ZERO\_G} (\texttt{L6}, depends on \texttt{F0, F0b, F1, F21, F34, F35, F38, F61}): R5.3a 1D Zero-$G$ (\texttt{KAPPA\_UNC\_SI}) radiative-convective hydrostatic Henyey/shooting G2V ODE.
+  \item \texttt{F123\_M5\_KAONIC\_HYDROGEN\_NUMEROV} (\texttt{L6}, depends on \texttt{F1, F3, F4, F21, F25, F42, F50, F81}): R5.3b 10-channel coordinate-space Coulomb + chiral $SU(3)$ Weinberg--Tomozawa $K^-p$ $1S$ Numerov solver.
+  \item \texttt{F124\_M5\_NNLO\_KAON\_WILSON\_RG} (\texttt{L6}, depends on \texttt{F1, F3, F11, F13, F14, F15, F16, F44, F49, F61}): R5.3c forward RK4 NNLO QCD/EW charm-top kaon Wilson RG (\texttt{epsilon\_K}, \texttt{BR(K\textasciicircum{}+ -> pi\textasciicircum{}+ nu nubar)}, \texttt{BR(K\_L -> pi\textasciicircum{}0 nu nubar)}).
+  \item \texttt{F125\_M5\_ZERO\_G\_WEP\_LAYER0\_INV} (\texttt{L7}, depends on \texttt{F0, F34, F35, F119..F124}): Cross-scale Zero-$G$ WEP + 10 bijective Layer-0 inversions.
+\end{itemize}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{2. Sub-Track R5.1 --- Continuum \texttt{cQRPA + 2p2h PVC + (1 + \textbackslash{}kappa\_\{\textbackslash{}text\{TRK\}\})} (\texttt{\textasciicircum{}\{16\}\textbackslash{}text\{O\}} to \texttt{\textasciicircum{}\{208\}\textbackslash{}text\{Pb\}})}
+
+\subsection{2.1 Theoretical Formulation}
+
+Upgrading \texttt{Gate 34}, R5.1 (\texttt{spsft/benchmarks/\_r51\_cqrpa\_pvc\_trk.py}) solves the coordinate-space HFB + continuum Green's-function QRPA (\texttt{cQRPA}, Shlomo \& Bertsch 1975; Hamamoto, Sagawa \& Zhang 1996, 1998; Matsuo 2001) coupled to $2p2h$ collective surface-phonon vibration coupling (\texttt{PVC}, Col\`{o}, Bortignon, Van Giai \& Sagawa 1994, 2001; Litvinova, Ring \& Tselyaev 2007) and pion/rho velocity-exchange currents $(1 + \kappa_{\text{TRK}})$ (Arima, Hyuga, Shimizu \& Yazaki 1973; Lipparini \& Stringari 1989) from zero-anchor Step 14/15 nuclear forces across three systematic continuum meshes:
+
+\begin{itemize}
+  \item \textbf{Coarse}: $R_{\max} = 22.0\ \text{fm},\ \Delta r = 0.08\ \text{fm},\ N_r = 275,\ \Delta E = 0.40\ \text{MeV},\ N_E = 125,\ N_{\text{col}} = 72,\ N_q = 120$
+  \item \textbf{Medium}: $R_{\max} = 26.0\ \text{fm},\ \Delta r = 0.04\ \text{fm},\ N_r = 650,\ \Delta E = 0.20\ \text{MeV},\ N_E = 250,\ N_{\text{col}} = 96,\ N_q = 150$
+  \item \textbf{Fine}: $R_{\max} = 30.0\ \text{fm},\ \Delta r = 0.02\ \text{fm},\ N_r = 1500,\ \Delta E = 0.10\ \text{MeV},\ N_E = 500,\ N_{\text{col}} = 120,\ N_q = 180$
+\end{itemize}
+
+Key exactness properties verified at runtime (\texttt{gate\_passed = True}, \texttt{wall\_time\_s = 779.38 s}):
+\begin{itemize}
+  \item $O(\Delta r^4)$ Liouville-transformed radial Numerov Green's function $G_0(r, r'; \omega)$ with Riccati--Hankel (neutron) and Whittaker--Coulomb (proton) outgoing continuum boundary conditions, achieving free Green's function analytic error \texttt{5.12e-9}, variable-mass Wronskian error \texttt{2.98e-8}, and $Z=0$ Coulomb--Hankel error \texttt{1.04e-15}.
+  \item Discrete bound-pole subtraction for open-shell $^{120}\text{Sn}$ ($\Delta_{\max} > 0.5\ \text{MeV}$), Tselyaev static subtraction in $\Sigma_{\text{PVC}}(\omega)$ + Pandya $V_{\text{ind}}$ coupling, Shlomo \& Santhosh (2003) exact CM dipole projection (\texttt{max\_cm\_orthogonality\_err = 4.45e-15}), and 3-channel $(\delta\rho_p, \delta\rho_n, \delta j_{\text{iv}})$ Bethe--Salpeter response.
+  \item Nested limits verified to machine zero: \texttt{zero\_pvc\_recovery\_err = 0.0}, \texttt{zero\_exchange\_trk\_recovery\_err = 0.0}, \texttt{zero\_pairing\_120sn\_delta\_mev = 0.0}.
+  \item Sum rules: Thouless $m_{-1}$ relative error \texttt{2.40e-4 < 5e-3}, enhanced TRK $m_1$ relative error \texttt{2.78e-2 < 3.5e-2}, and max medium-to-fine continuum drift \texttt{2.67\% < 5.0\%}.
+\end{itemize}
+
+\subsection{2.2 Three-Grid Convergence \& Honest Confrontation vs. RCNP / CREX / PREX-2}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.079\textwidth} >{\raggedright\arraybackslash}p{0.111\textwidth} >{\raggedright\arraybackslash}p{0.109\textwidth} >{\raggedright\arraybackslash}p{0.111\textwidth} >{\raggedright\arraybackslash}p{0.109\textwidth} >{\raggedright\arraybackslash}p{0.134\textwidth} >{\raggedright\arraybackslash}p{0.117\textwidth} >{\raggedright\arraybackslash}p{0.079\textwidth} >{\raggedright\arraybackslash}p{0.090\textwidth}}
+\toprule
+\textbf{Nucleus} & \textbf{$E_{\text{GDR}}^{\text{bare}}$ [MeV]} & \textbf{$E_{\text{GDR}}^{\text{PVC}}$ [MeV]} & \textbf{$E_{\text{GDR}}^{\text{full}}$ [MeV]} & \textbf{$E_{\text{GDR}}^{\text{obs}}$ [MeV]} & \textbf{$\alpha_D^{\text{full}}$ [$\text{fm}^3$] (C/M/F)} & \textbf{$\alpha_D^{\text{obs}}$ [$\text{fm}^3$]} & \textbf{$\kappa_{\text{TRK}}$} & \textbf{$\Delta r_{np}$ [fm] (obs)} \\
+\midrule
+\endhead
+$^{16}\text{O}$ & \texttt{20.6827} & \texttt{20.9184} & \texttt{23.9727} & \texttt{23.0 +/- 0.5} & \texttt{0.5940} (\texttt{0.5965 / 0.5942 / 0.5941}) & \texttt{0.585 +/- 0.009} & \texttt{0.4317} & \texttt{-0.0239} (---) \\
+\addlinespace[3pt]
+$^{40}\text{Ca}$ & \texttt{17.2105} & \texttt{17.2728} & \texttt{19.7472} & \texttt{19.8 +/- 0.3} & \texttt{2.3272} (\texttt{2.3303 / 2.3031 / 2.3272}) & \texttt{1.92 +/- 0.17} & \texttt{0.5220} & \texttt{-0.0389} (---) \\
+\addlinespace[3pt]
+$^{48}\text{Ca}$ & \texttt{17.1721} & \texttt{17.7828} & \texttt{20.3257} & \texttt{18.9 +/- 0.3} & \texttt{2.5855} (\texttt{2.5581 / 2.5862 / 2.5855}) & \texttt{2.07 +/- 0.22} & \texttt{0.5357} & \texttt{0.1430} (\texttt{0.121 +/- 0.035}) \\
+\addlinespace[3pt]
+$^{90}\text{Zr}$ & \texttt{15.5899} & \texttt{17.1295} & \texttt{19.4653} & \texttt{16.74 +/- 0.20} & \texttt{5.7829} (\texttt{5.7480 / 5.6285 / 5.7829}) & \texttt{5.48 +/- 0.30} & \texttt{0.6537} & \texttt{0.0357} (---) \\
+\addlinespace[3pt]
+$^{120}\text{Sn}$ & \texttt{14.4710} & \texttt{15.6816} & \texttt{17.8137} & \texttt{15.38 +/- 0.20} & \texttt{9.1757} (\texttt{9.3180 / 9.2550 / 9.1757}) & \texttt{8.59 +/- 0.37} & \texttt{0.6751} & \texttt{0.1192} (---) \\
+\addlinespace[3pt]
+$^{132}\text{Sn}$ & \texttt{13.3950} & \texttt{14.0124} & \texttt{16.0227} & \texttt{16.1 +/- 0.7} & \texttt{11.4912} (\texttt{11.4758 / 11.5448 / 11.4912}) & \texttt{--} & \texttt{0.5935} & \texttt{0.1885} (---) \\
+\addlinespace[3pt]
+$^{208}\text{Pb}$ & \texttt{11.8757} & \texttt{12.4841} & \texttt{14.2855} & \texttt{13.43 +/- 0.15} & \texttt{23.3533} (\texttt{23.1510 / 23.3160 / 23.3464}) & \texttt{19.6 +/- 0.6} & \texttt{0.6086} & \texttt{0.1249} (\texttt{0.283 +/- 0.071}) \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\textbf{Honest Residual Assessment}: At $k = 0$, $2p2h$ PVC lowers $\alpha_D$ across heavy nuclei (e.g. $^{208}\text{Pb}$ from \texttt{25.23} to \texttt{23.35 fm\textasciicircum{}3}, $^{120}\text{Sn}$ from \texttt{10.54} to \texttt{9.18 fm\textasciicircum{}3}) while $(\pi + \rho)$ exchange raises $E_{\text{GDR}}$ into close agreement with $^{16}\text{O}$ (\texttt{+4.2\%}), $^{40}\text{Ca}$ (\texttt{-0.27\%}), and $^{132}\text{Sn}$ (\texttt{-0.48\%}) and matches CREX $\Delta r_{np}({}^{48}\text{Ca}) = 0.1430\ \text{fm}$ within $+0.63\sigma$. However, $\alpha_D({}^{208}\text{Pb})$ remains $19.1\%$ above RCNP (\texttt{+6.26 sigma}), $E_{\text{GDR}}$ overshoots $^{90}\text{Zr}/^{120}\text{Sn}$ by $\sim 16\%$, and the PREX-2 $^{208}\text{Pb}$ skin (\texttt{0.1249} vs \texttt{0.283 +/- 0.071 fm}, \texttt{-2.23 sigma}) reflects the well-known CREX/PREX-2 tension under a single zero-parameter Skyrme/DBHF EDF.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{3. Sub-Track R5.2 --- 64-Group Relativistic-Cocoon Kilonova \& Non-LTE \texttt{Sr II} P-Cygni}
+
+\subsection{3.1 Theoretical Formulation}
+
+Upgrading \texttt{Gate 33}, R5.2 (\texttt{spsft/benchmarks/\_r52\_kilonova\_64grp\_cocoon.py}) evolves a 2D $(v_r, \theta)$ homologous ejecta + mildly relativistic polar shock-breakout cocoon ($0.04c \le v \le 0.65c$, $\rho \propto u^{-10}$ per Matzner \& McKee 1999; Piro \& Kollmeier 2018) using forward \texttt{Gate 27} r-process yields (\texttt{Z=38} Strontium, $d$-shell, and $f$-shell lanthanides), \texttt{64} logarithmic wavelength groups (\texttt{1,000-50,000 A}), Karp et al. (1977) / Eastman \& Pinto (1993) Sobolev expansion opacities, 2-step strictly downward E1 fluorescence, 5-level NIST ASD \texttt{Sr II} Non-LTE statistical equilibrium (Sobolev escape + Van Regemorter 1962 collisions), and a special-relativistic equal-arrival-time-surface (EATS) Doppler limb-darkened ray-tracer at $\theta_{\text{view}} = 25^\circ$ (Mooley et al. 2018) across 3 grids:
+
+\begin{itemize}
+  \item \textbf{Coarse}: \texttt{(32, 24, 16, 16, 120)} ($N_{\text{spec}} = 64$) $\to$ \textbf{Medium}: \texttt{(48, 36, 24, 24, 180)} ($N_{\text{spec}} = 96$) $\to$ \textbf{Fine}: \texttt{(64, 48, 32, 32, 240)} ($N_{\text{spec}} = 128$).
+\end{itemize}
+
+Exactness checks on the fine grid (\texttt{gate\_passed = True}, \texttt{wall\_time\_s = 399.33 s}):
+\begin{itemize}
+  \item Mass/element conservation errors \texttt{0.0}; radioactive heating conservation \texttt{3.05e-16}; Planck-group sum \texttt{5.55e-16}; fluorescence downward column conservation \texttt{1.11e-16} (\texttt{strict\_downward\_err = 0.0}); Levermore--Pomraning $\lambda_{\max} = 1/3$ and $|F|/(c u) \le 1.0$; $S^2$ $4\pi$ EATS/PDE luminosity ratio \texttt{0.7319} (energy ratio \texttt{0.8124}); zero-$G$ escape margin $> 16{,}024\times$; monotonic 3-grid convergence across $L_{\text{iso}}(1\,\text{d})$ (\texttt{1.36\% -> 0.121\%}), \texttt{Sr II} EW (\texttt{13.07 -> 10.68 A}), and $g$-band (\texttt{0.0314 -> 0.0086 mag}).
+\end{itemize}
+
+\subsection{3.2 Honest Multi-Catalog Confrontation \& Negative Knockouts}
+
+\begin{enumerate}
+  \item \textbf{Villar et al. (2017) Photometry}:
+  \begin{itemize}
+    \item \texttt{511}-pt all-filter (\texttt{0.4-15.3 d}) RMS = \texttt{1.779 mag} ($\chi^2_{\sigma_{\text{sys}}=0.35} = 10{,}342.47$); \texttt{482}-pt 15-band RMS = \texttt{1.364 mag}; early UV/opt RMS = \texttt{0.811 mag}; late NIR MAE = \texttt{0.742 mag} (\texttt{J}: \texttt{0.673 mag}, \texttt{H}: \texttt{0.675 mag}, \texttt{F160W}: \texttt{0.535 mag}, \texttt{W}: \texttt{0.411 mag}), whereas UV/blue bands suffer severe depletion (\texttt{F336W}: \texttt{10.29 mag}, \texttt{Swift UVOT < 1d 4-pt}: \texttt{5.418 mag}).
+    \item \textbf{Honest Negative Knockouts}: Disabling lanthanide opacity degrades the fit ($\Delta\chi^2_{\text{no-La}} = +6{,}222.39$, confirming lanthanide NIR blanketing), whereas disabling downward E1 fluorescence ($\Delta\chi^2_{\text{no-fluor}} = -5{,}521.12$, \texttt{511}-pt RMS \texttt{1.208 mag}) or \texttt{Sr II} ($\Delta\chi^2_{\text{no-SrII}} = -343.02$, \texttt{511}-pt RMS \texttt{1.747 mag}) yields lower formal $\chi^2$ because integrating $S_{\text{cm}} = p_{\text{th}} B_\nu(T_k) + (1 - p_{\text{th}}) J_{\text{cm}}$ directly in the optically thick outer UV envelope ($\tau_{\text{out}}(\text{UV}) > 1$, $p_{\text{th}} \sim 10^{-10}\text{--}10^{-6}$) plus steep cocoon cooling ($\rho \propto u^{-10}$) exposes genuine UV $J_{\text{cm}}$ depletion (\texttt{< 4687 A}). Reported transparently with zero non-forward adjustment.
+  \end{itemize}
+  \item \textbf{Waxman et al. (2018) Bolometric}: \texttt{16}-epoch $|\Delta \log_{10} L_{\text{bol}}| = 0.1584\ \text{dex}$, \texttt{21}-epoch $= 0.1544\ \text{dex}$, early $T_{\text{eff}}$ mean rel. err $= 19.41\%$ ($T_{\text{eff}}(1.5\,\text{d}) = 4549.9\ \text{K}$, cooling below \texttt{2500 K} by \texttt{10 d}).
+  \item \textbf{Watson et al. (2019) / Pian et al. (2017) \texttt{Sr II} P-Cygni}: At \texttt{1.43 d}, forward Non-LTE \texttt{Sr II} produces a clean absorption trough at \texttt{7541.7 A} (inside Watson+ \texttt{7500-8200 A} window; vs \texttt{8050.0 A} centroid, \texttt{-6.31\%}), blueshift velocity \texttt{0.3046 c} (vs \texttt{0.20-0.30 c}, \texttt{+1.09 sigma} from \texttt{0.25 c}), emission peak at \texttt{9612.3 A} (inside \texttt{9500-11500 A} window), and absorption \texttt{EW = 101.37 A} (vs \texttt{0.0 A} in No-Sr II knockout), shifting redward at \texttt{2.42 d} (\texttt{8210.1 A}, \texttt{0.2257 c}, \texttt{EW = 92.84 A}) and \texttt{3.41 d} (\texttt{8829.8 A}, \texttt{0.1557 c}, \texttt{EW = 26.71 A}). Data provenance explicitly records published quantitative constraints + NIST ASD (\texttt{local\_csv\_present\_in\_rprocess\_at2017gfo = False}, \texttt{synthetic\_spectra\_fabricated = False}).
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{4. Sub-Track R5.3 --- Zero-$G$ 1D Henyey Solar ODE, $K^-p$ $1S$ Numerov \& NNLO Kaon RG}
+
+\subsection{4.1 R5.3a: 1D Zero-$G$ Radiative-Convective Hydrostatic Henyey/Shooting G2V Solar ODE}
+
+Upgrading \texttt{Suite [1]}'s $n = 3$ analytic Eddington polytrope, R5.3a integrates the coupled 4-ODE stellar structure system in mass coordinate $m \in [0, M_\star]$ using \texttt{KAPPA\_UNC\_SI} ($G_{\text{eff}} = c^4 \kappa_{\text{unc}}$), Saha + 1st-order Fermi--Dirac Pad\'{e} EOS, Rosseland opacities (Kramers free-free/bound-free + Schwarzschild guillotine + $H^-$ + Buchler--Yueh Compton Klein--Nishina), B\"{o}hm-Vitense (1958) mixing-length convection ($\alpha_{\text{MLT}} = 1.0$, $k = 0$), and $pp$ + CNO + Salpeter-screened nuclear burning with SPSFT $Y_{\text{BBN}}$, $Q_{4p\to{}^4\text{He}}$, and Asplund+ (2009) $Z_0 = 0.0142$, evolved to $t_\odot = 4.57\ \text{Gyr}$ (Connelly+ 2012) on $N_r \in \{160, 320, 640\}$:
+
+\begin{itemize}
+  \item \textbf{Numerical Exactness}: \texttt{max\_bvp\_residual = 4.10e-12} ($1\,M_\odot$) / \texttt{4.88e-12} ($M_\star(\text{G2V})$); \texttt{energy\_conservation\_rel\_err = 4.52e-16}; Richardson order $p \in [2.02, 2.46]$ matching $O(h^2)$ trapezoidal discretization; \texttt{zero\_g\_equiv\_rel\_err < 1e-13}.
+  \item \textbf{Canonical $1\,M_\odot$ at $4.57\ \text{Gyr}$ (Fine vs. IAU 2015 / SSM Vinyoles+ 2017)}:
+  \begin{itemize}
+    \item $R_\star = 7.96739 \times 10^8\ \text{m}$ vs $6.957 \times 10^8\ \text{m}$ (\texttt{+14.52\%})
+    \item $L_\star = 4.56361 \times 10^{26}\ \text{W}$ vs $3.828 \times 10^{26}\ \text{W}$ (\texttt{+19.22\%})
+    \item $T_{\text{eff}} = 5635.9\ \text{K}$ vs $5772.0\ \text{K}$ (\texttt{-2.36\%})
+    \item $T_c = 1.65275 \times 10^7\ \text{K}$ vs $1.570 \times 10^7\ \text{K}$ (\texttt{+5.27\%})
+    \item $\rho_c = 1.51806 \times 10^5\ \text{kg/m}^3$ vs $1.500 \times 10^5\ \text{kg/m}^3$ (\texttt{+1.20\%})
+    \item \textit{(For \texttt{M\_STAR\_G2V\_DERIVED\_KG} $= 1.0296\,M_\odot$: $R_\star$ \texttt{+18.76\%}, $L_\star$ \texttt{+46.13\%}, $T_{\text{eff}} = 5823.4\ \text{K}$ \texttt{+0.89\%}, $T_c$ \texttt{+11.50\%}, $\rho_c$ \texttt{+14.45\%}.)}
+  \end{itemize}
+\end{itemize}
+
+\subsection{4.2 R5.3b: 10-Channel Coordinate-Space $K^-p$ $1S$ Numerov/Sturmian Solver (\texttt{SIDDHARTA})}
+
+R5.3b solves the 10-channel $S = -1, Q = 0$ coupled-channel radial Schr\"{o}dinger system (Coulomb + chiral $SU(3)_F$ Weinberg--Tomozawa Gaussian-regulated interaction with zero-anchor Step 5/13 hadron masses) via two-domain $O(h^4)$ Matrix Numerov on $[0, 10\ \text{fm}]$ with QR stabilization matched to Whittaker-seeded inward Coulomb Numerov on $[800\ \text{fm}, 10\ \text{fm}]$ across \texttt{(400, 1600) -> (800, 3200) -> (1600, 6400)}:
+
+\begin{itemize}
+  \item \textbf{Verification}: $C_{\text{WT}}$ symmetry error \texttt{0.0}, Casimir eigenvalue error \texttt{1.78e-15}, pure-Coulomb zero-strong check \texttt{1.31e-9 eV} ($\Gamma = 2.85\times 10^{-14}\ \text{eV}$), Richardson order $p = 3.998$ ($\Delta E_{1S}$) and $4.003$ ($\Gamma_{1S}$), medium-to-fine drift \texttt{8.31e-8}.
+  \item \textbf{Fine Grid vs. SIDDHARTA (Bazzi+ 2011)}:
+  \begin{itemize}
+    \item $\Delta E_{1S} = 262.72\ \text{eV}$ vs $283 \pm 36.5\ \text{eV}$ (\texttt{7.17\%} err, \texttt{-0.56 sigma})
+    \item $\Gamma_{1S} = 209.95\ \text{eV}$ vs $541 \pm 91.7\ \text{eV}$ (\texttt{61.19\%} err, \texttt{-3.61 sigma} --- honest LO Weinberg--Tomozawa shortfall omitting NLO chiral contact terms \& $p$-wave/two-nucleon absorption)
+    \item Strong scattering length $a(K^-p) = (-0.6487 + 0.2876\,i)\ \text{fm}$ (NLO Deser--Trueman diagnostic $\Delta E = 263.27\ \text{eV}, \Gamma = 204.75\ \text{eV}$).
+  \end{itemize}
+\end{itemize}
+
+\subsection{4.3 R5.3c: NNLO QCD/EW Charm-Top Kaon Wilson RG ($\epsilon_K$, $K^+ / K_L \to \pi\nu\bar{\nu}$)}
+
+R5.3c integrates 4-loop $\overline{\text{MS}}$ QCD $\beta(a_s)$, 3-loop $\gamma_m$, CKS97 decoupling, and Brod, Gorbahn \& Stamou (2011, 2020, 2022) + Herrlich \& Nierste (1994) NNLO $\{ut, tt, cc, ct\}$ $\Delta S = 2$ and $\Delta S = 1$ RG equations via RK4 across $N_{\text{RG}} \in \{200, 400, 800\}$ (\texttt{DOP853} cross-check \texttt{max\_rel\_diff = 1.53e-11}, zero-$\alpha_s$ limit \texttt{3.11e-15}, CKM unitarity \texttt{2.71e-20}, Richardson order $p \approx 4.00$):
+
+\begin{itemize}
+  \item \textbf{Fine Grid Predictions}:
+  \begin{itemize}
+    \item $P_c(X) = 0.36205$, $X_t = 1.45379$, $\eta_{tt} = 0.57594$, $\eta_{ut} = 0.38439$, $\eta_{cc} = 1.71569$, $\eta_{ct} = 0.35800$.
+    \item $|\epsilon_K| = 2.2609 \times 10^{-3}$ vs PDG 2024 \texttt{2.228 +/- 0.011e-3} (\texttt{1.47\%} err, \texttt{+2.99 sigma}).
+    \item $\text{BR}(K^+ \to \pi^+ \nu\bar{\nu}) = 8.5426 \times 10^{-11}$ vs NA62 2024 \texttt{1.30 +/- 0.31e-10} (\texttt{34.29\%} err, \texttt{-1.44 sigma}, vs SM ref \texttt{8.40e-11}).
+    \item $\text{BR}(K_L \to \pi^0 \nu\bar{\nu}) = 3.4272 \times 10^{-11} < 2.2 \times 10^{-9}$ (\texttt{KOTO 90\% C.L. bound satisfied}; Grossman--Nir ratio \texttt{0.4012 < 4.3}).
+  \end{itemize}
+  \item \textbf{Honest $\mu_c \in [1.0, 2.0]\ \text{GeV}$ Scale Sensitivity}: In the $\{ut, tt\}$ formulation $|\epsilon_K|$ varies by only \texttt{2.12\%} (\texttt{[2.2189, 2.2667]e-3}) and $P_c$ by \texttt{3.38\%}, whereas NLO $\eta_{cc}$ exhibits its canonical \texttt{73.38\%} (\texttt{[1.093, 2.352]}) perturbative spread.
+\end{itemize}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{5. Appendix A: Complete Registry of \texttt{DOCUMENTED\_PHYSICS\_CONSTANTS} (\texttt{173} Entries)}
+
+All non-trivial numerical and physical constants used in the M5.4 closure and sub-tracks R5.1, R5.2, and R5.3 are registered verbatim below:
+
+\subsection{M5.4 Closure (\texttt{kilonova\_64grp\_cqrpa\_henyey\_kaon\_closure.py}) --- 5 Constants}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.218\textwidth} >{\raggedright\arraybackslash}p{0.162\textwidth} >{\raggedright\arraybackslash}p{0.114\textwidth} >{\raggedright\arraybackslash}p{0.446\textwidth}}
+\toprule
+\textbf{Registry Key} & \textbf{Symbol} & \textbf{Value} & \textbf{Provenance} \\
+\midrule
+\endhead
+\texttt{M54\_EV\_PER\_MEV} & \texttt{1 MeV/eV} & \texttt{1000000.0} & Exact SI metric conversion from MeV to eV \\
+\addlinespace[3pt]
+\texttt{M54\_WEP\_TEST\_RADIUS\_M} & \texttt{r\_WEP\_probe} & \texttt{1000000.0} & Cross-scale Zero-G WEP free-fall test separation [m] \\
+\addlinespace[3pt]
+\texttt{M54\_GW170817\_REMNANT\_MSUN} & \texttt{M\_rem\_GW170817} & \texttt{2.73} & Gate 24/27 GW170817 zero-G merger remnant mass [M\_sun] \\
+\addlinespace[3pt]
+\texttt{M54\_WATSON\_VPHOT\_MIDPOINT\_C} & \texttt{v\_phot\_Watson\_mid} & \texttt{0.25} & Midpoint of Watson et al. (2019, Nature 574, 497) 1.43 d photospheric range [0.20, 0.30] c \\
+\addlinespace[3pt]
+\texttt{M54\_WATSON\_VPHOT\_HALFWIDTH\_C} & \texttt{sigma\_v\_Watson} & \texttt{0.05} & Half-width of Watson et al. (2019, Nature 574, 497) 1.43 d photospheric range [0.20, 0.30] c \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Sub-Track R5.1 (\texttt{\_r51\_cqrpa\_pvc\_trk.py}) --- 22 Constants}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.215\textwidth} >{\raggedright\arraybackslash}p{0.158\textwidth} >{\raggedright\arraybackslash}p{0.105\textwidth} >{\raggedright\arraybackslash}p{0.462\textwidth}}
+\toprule
+\textbf{Registry Key} & \textbf{Symbol} & \textbf{Value} & \textbf{Provenance} \\
+\midrule
+\endhead
+\texttt{R51\_R\_INT\_FM} & \texttt{R\_int} & \texttt{18.0} & Radial collocation domain radius covering bound hole wavefunctions [fm] \\
+\addlinespace[3pt]
+\texttt{R51\_E\_MIN\_MEV} & \texttt{E\_min} & \texttt{0.1} & Lower continuum response energy bound [MeV] \\
+\addlinespace[3pt]
+\texttt{R51\_E\_MAX\_MEV} & \texttt{E\_max} & \texttt{50.0} & Upper uniform continuum E1 energy grid bound [MeV] \\
+\addlinespace[3pt]
+\texttt{R51\_E\_UV\_MAX\_MEV} & \texttt{E\_UV\_max} & \texttt{250.0} & Upper UV Gauss-Legendre tail energy bound for TRK sum-rule closure [MeV] \\
+\addlinespace[3pt]
+\texttt{R51\_ETA\_CONT\_MEV} & \texttt{eta\_cont} & \texttt{0.35} & Lorentzian continuum response smoothing half-width i*eta [MeV] \\
+\addlinespace[3pt]
+\texttt{R51\_Q\_SPLIT\_FM\_INV} & \texttt{q\_split} & \texttt{2.0} & Composite Gauss-Legendre momentum folding split point [fm\textasciicircum{}-1] \\
+\addlinespace[3pt]
+\texttt{R51\_Q\_MAX\_FM\_INV} & \texttt{q\_max\_fold} & \texttt{18.0} & Upper momentum folding cutoff matching UCOM range [fm\textasciicircum{}-1] \\
+\addlinespace[3pt]
+\texttt{R51\_EOS\_RHO\_CAP\_FM3} & \texttt{n\_b\_cap} & \texttt{0.32} & Upper saturation-2x domain cap of frozen Step 14 EOS spline [fm\textasciicircum{}-3] \\
+\addlinespace[3pt]
+\texttt{R51\_HF\_MIX\_NEW} & \texttt{alpha\_mix} & \texttt{0.4} & Self-consistent Hartree-Fock / HFB density linear mixing weight \\
+\addlinespace[3pt]
+\texttt{R51\_HF\_MIX\_OLD} & \texttt{1 - alpha\_mix} & \texttt{0.6} & Self-consistent Hartree-Fock / HFB density retention weight \\
+\addlinespace[3pt]
+\texttt{R51\_UCOM\_S\_EFF\_WT} & \texttt{w\_UCOM\_eff} & \texttt{0.375} & Step 12/14/Gate 34 UCOM correlated scalar density weight (3/8) \\
+\addlinespace[3pt]
+\texttt{R51\_UCOM\_S\_DIR\_WT} & \texttt{w\_UCOM\_dir} & \texttt{0.625} & Step 12/14/Gate 34 bare scalar-box density weight (5/8) \\
+\addlinespace[3pt]
+\texttt{R51\_PHONON\_E\_MIN\_MEV} & \texttt{omega\_ph\_min} & \texttt{1.8} & Minimum collective 2+ / 3- surface phonon energy cutoff [MeV] \\
+\addlinespace[3pt]
+\texttt{R51\_PHONON\_E\_MAX\_MEV} & \texttt{omega\_ph\_max} & \texttt{28.0} & Maximum collective 2+ / 3- surface phonon energy cutoff [MeV] \\
+\addlinespace[3pt]
+\texttt{R51\_PH\_E\_MIN\_MEV} & \texttt{E\_ph\_min} & \texttt{0.2} & Minimum particle-hole / 2qp excitation threshold above zero [MeV] \\
+\addlinespace[3pt]
+\texttt{R51\_BOUND\_E\_MAX\_MEV} & \texttt{E\_bnd\_max} & \texttt{-0.05} & Upper bound-state threshold for discrete HFB bound-pole subtraction [MeV] \\
+\addlinespace[3pt]
+\texttt{R51\_PVC\_E\_MAX\_MEV} & \texttt{E\_PVC\_max} & \texttt{45.0} & Maximum intermediate single-particle energy in 2+/3- PVC self-energy [MeV] \\
+\addlinespace[3pt]
+\texttt{R51\_UV\_OMEGA\_PROBE\_MEV} & \texttt{Omega\_UV} & \texttt{2000.0} & Imaginary-frequency UV probe for exact M\_1\textasciicircum{}kin current kernel extraction [MeV] \\
+\addlinespace[3pt]
+\texttt{R51\_COUL\_R\_FAR\_PAD\_FM} & \texttt{Delta\_R\_Coul} & \texttt{80.0} & Exterior Coulomb integration padding beyond R\_box for low-k protons [fm] \\
+\addlinespace[3pt]
+\texttt{R51\_HO\_SCALE\_R0\_FM} & \texttt{b\_HO\_ref} & \texttt{1.6} & Step 8a UCOM 3S1-3D1 reference harmonic-oscillator length [fm] \\
+\addlinespace[3pt]
+\texttt{R51\_RICH\_P\_MIN} & \texttt{p\_Rich\_min} & \texttt{1.5} & Lower Richardson convergence order clamp \\
+\addlinespace[3pt]
+\texttt{R51\_RICH\_P\_MAX} & \texttt{p\_Rich\_max} & \texttt{4.0} & Upper Richardson convergence order clamp matching O(dr\textasciicircum{}4) Numerov \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Sub-Track R5.2 (\texttt{\_r52\_kilonova\_64grp\_cocoon.py}) --- 58 Constants}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.173\textwidth} >{\raggedright\arraybackslash}p{0.128\textwidth} >{\raggedright\arraybackslash}p{0.259\textwidth} >{\raggedright\arraybackslash}p{0.379\textwidth}}
+\toprule
+\textbf{Registry Key} & \textbf{Symbol} & \textbf{Value} & \textbf{Provenance} \\
+\midrule
+\endhead
+\texttt{M\_U\_G} & \texttt{m\_u} & \texttt{1.6605390666e-24} & CODATA 2018 unified atomic mass unit [g] \\
+\addlinespace[3pt]
+\texttt{MPC\_CM} & \texttt{1 Mpc} & \texttt{3.085677581491367e+24} & IAU 2012/2015 exact parsec-to-cm conversion [cm] \\
+\addlinespace[3pt]
+\texttt{DAY\_S} & \texttt{1 d} & \texttt{86400.0} & IAU exact Julian day [s] \\
+\addlinespace[3pt]
+\texttt{AB\_ZERO\_POINT\_MAG} & \texttt{ZP\_AB} & \texttt{48.6} & Oke \& Gunn (1983) AB magnitude zero point [erg/s/cm\textasciicircum{}2/Hz] \\
+\addlinespace[3pt]
+\texttt{AB\_MAG\_COEFF} & \texttt{2.5} & \texttt{2.5} & Pogson magnitude flux-ratio scaling 5/2 \\
+\addlinespace[3pt]
+\texttt{LAMBDA\_MIN\_CM} & \texttt{lambda\_min} & \texttt{1e-05} & 64-group short-wavelength boundary 1,000 A [cm] \\
+\addlinespace[3pt]
+\texttt{LAMBDA\_MAX\_CM} & \texttt{lambda\_max} & \texttt{0.0005} & 64-group long-wavelength boundary 50,000 A (5.0 um) [cm] \\
+\addlinespace[3pt]
+\texttt{LAMBDA\_PCYGNI\_MIN\_CM} & \texttt{lambda\_spec\_min} & \texttt{3e-05} & Fine P-Cygni scan UV/blue lower bound 3,000 A [cm] \\
+\addlinespace[3pt]
+\texttt{LAMBDA\_PCYGNI\_MAX\_CM} & \texttt{lambda\_spec\_max} & \texttt{0.00014} & Fine P-Cygni scan NIR upper bound 14,000 A [cm] \\
+\addlinespace[3pt]
+\texttt{CHI\_D\_EV} & \texttt{chi\_d} & \texttt{(7.36, 16.76, 30.65)} & NIST ASD Ru I-III ionization potentials [eV] \\
+\addlinespace[3pt]
+\texttt{CHI\_F\_EV} & \texttt{chi\_f} & \texttt{(5.525, 10.73, 22.1)} & NIST ASD Nd I-III ionization potentials [eV] \\
+\addlinespace[3pt]
+\texttt{CHI\_SR\_EV} & \texttt{chi\_Sr} & \texttt{(5.69486745, 11.0302765, 42.89)} & NIST ASD Sr I-III ionization potentials [eV] \\
+\addlinespace[3pt]
+\texttt{A\_D\_AMU} & \texttt{A\_d} & \texttt{90.0} & Gate 27/33 light r-process d-shell representative atomic mass [amu] \\
+\addlinespace[3pt]
+\texttt{A\_F\_AMU} & \texttt{A\_f} & \texttt{150.0} & Gate 27/33 lanthanide f-shell representative atomic mass [amu] \\
+\addlinespace[3pt]
+\texttt{A\_SR\_AMU} & \texttt{A\_Sr} & \texttt{87.62} & IUPAC standard atomic weight of Strontium (Z = 38) [amu] \\
+\addlinespace[3pt]
+\texttt{A\_BAR\_AMU} & \texttt{A\_bar} & \texttt{100.0} & Gate 27/33 mean ejecta atomic mass number [amu] \\
+\addlinespace[3pt]
+\texttt{SR\_II\_LEVEL\_ENERGIES\_EV} & \texttt{E\_SrII} & \texttt{(0.0, 1.8047, 1.83946, 2.94031, 3.03968)} & NIST ASD Sr II 5-level energies (5s \textasciicircum{}2S\_1/2, 4d \textasciicircum{}2D\_3/2,5/2, 5p \textasciicircum{}2P\textasciicircum{}o\_1/2,3/2) [eV] \\
+\addlinespace[3pt]
+\texttt{SR\_II\_LEVEL\_G} & \texttt{g\_SrII} & \texttt{(2.0, 4.0, 6.0, 2.0, 4.0)} & NIST ASD Sr II 5-level statistical weights (2J+1) \\
+\addlinespace[3pt]
+\texttt{SR\_II\_LINE\_LAMBDA\_VAC\_A} & \texttt{lambda\_vac\_SrII} & \texttt{(4078.86, 4216.71, 10039.4, 10330.14, 10917.88)} & NIST ASD Sr II 5 E1 vacuum rest wavelengths (4077.71, 4215.52, 10036.65, 10327.31, 10914.87 A air) [A] \\
+\addlinespace[3pt]
+\texttt{SR\_II\_LINE\_LAMBDA\_AIR\_A} & \texttt{lambda\_air\_SrII} & \texttt{(4077.71, 4215.52, 10036.65, 10327.31, 10914.87)} & NIST ASD Sr II 5 E1 standard air rest wavelengths [A] \\
+\addlinespace[3pt]
+\texttt{SR\_II\_LINE\_LOG\_GF} & \texttt{log\_gf\_SrII} & \texttt{(0.151, -0.17, -1.19, -0.24, -0.47)} & NIST ASD / Gallagher (1967) Sr II 5 E1 oscillator strengths log10(gf) \\
+\addlinespace[3pt]
+\texttt{SR\_II\_Z\_IV\_DEG} & \texttt{g\_SrIV} & \texttt{6.0} & Ground configuration 4p\textasciicircum{}5 \textasciicircum{}2P\textasciicircum{}o degeneracy of Sr IV \\
+\addlinespace[3pt]
+\texttt{VAN\_REGEMORTER\_GAUNT\_BAR} & \texttt{g\_bar\_VR} & \texttt{0.2} & Van Regemorter (1962) effective Gaunt factor for E1 collisional excitation \\
+\addlinespace[3pt]
+\texttt{SR\_II\_FS\_OMEGA\_COLL} & \texttt{Omega\_fs} & \texttt{1.0} & Effective collision strength for Sr II forbidden/fine-structure transitions \\
+\addlinespace[3pt]
+\texttt{EPS\_UTA\_MIN\_EV} & \texttt{eps\_UTA\_min} & \texttt{0.05} & UTA normalization lower photon-energy bound [eV] \\
+\addlinespace[3pt]
+\texttt{EPS\_UTA\_MAX\_EV} & \texttt{eps\_UTA\_max} & \texttt{50.0} & UTA normalization upper photon-energy bound [eV] \\
+\addlinespace[3pt]
+\texttt{KAPPA\_GAMMA\_CGS} & \texttt{kappa\_gamma} & \texttt{0.04} & Barnes et al. (2016) / Gate 27-33 effective gamma-ray opacity [cm\textasciicircum{}2/g] \\
+\addlinespace[3pt]
+\texttt{SIGMA\_E\_STOP\_CGS} & \texttt{Sigma\_e\textasciicircum{}*} & \texttt{0.5} & Barnes et al. (2016) / Gate 27-33 beta-electron stopping column [g/cm\textasciicircum{}2] \\
+\addlinespace[3pt]
+\texttt{F\_BETA\_HEAT\_SPLIT} & \texttt{f\_beta} & \texttt{0.35} & Gate 27-33 beta-electron radioactive heating partition \\
+\addlinespace[3pt]
+\texttt{F\_GAMMA\_HEAT\_SPLIT} & \texttt{f\_gamma} & \texttt{0.65} & Gate 27-33 gamma-ray radioactive heating partition \\
+\addlinespace[3pt]
+\texttt{V\_MIN\_EJ\_C} & \texttt{v\_min/c} & \texttt{0.04} & Gate 27/33 inner homologous ejecta velocity [c] \\
+\addlinespace[3pt]
+\texttt{V\_MAX\_EJ\_C} & \texttt{v\_max/c} & \texttt{0.65} & Relativistic polar cocoon outer velocity bound [c] \\
+\addlinespace[3pt]
+\texttt{V\_COCOON\_TAIL\_C} & \texttt{v\_cocoon\_min/c} & \texttt{0.4} & Mildly relativistic polar cocoon tail diagnostic threshold [c] \\
+\addlinespace[3pt]
+\texttt{COCOON\_SHOCK\_SLOPE} & \texttt{n\_shock} & \texttt{10.0} & Matzner \& McKee (1999) / Piro \& Kollmeier (2018) relativistic n=3 shock-breakout 4-momentum density slope rho \textasciitilde{} u\textasciicircum{}-10 \\
+\addlinespace[3pt]
+\texttt{RADIAL\_WINDOW\_V\_LO\_RATIO} & \texttt{v\_lo/v\_br} & \texttt{0.35} & Gate 31/33 homologous inner radial rolloff v\_lo / v\_br \\
+\addlinespace[3pt]
+\texttt{RADIAL\_WINDOW\_V\_HI\_RATIO} & \texttt{v\_hi/v\_br} & \texttt{1.85} & Gate 31/33 midlat/eq outer radial rolloff v\_hi / v\_br \\
+\addlinespace[3pt]
+\texttt{RADIAL\_WINDOW\_W\_LO\_RATIO} & \texttt{w\_lo/v\_br} & \texttt{0.08} & Gate 31/33 inner radial window transition width w\_lo / v\_br \\
+\addlinespace[3pt]
+\texttt{RADIAL\_WINDOW\_W\_HI\_RATIO} & \texttt{w\_hi/v\_br} & \texttt{0.12} & Gate 31/33 outer radial window transition width w\_hi / v\_br \\
+\addlinespace[3pt]
+\texttt{M\_REMNANT\_GW170817\_MSUN} & \texttt{M\_rem} & \texttt{2.73} & Gate 24/27 GW170817 zero-G merger remnant mass [M\_sun] \\
+\addlinespace[3pt]
+\texttt{M\_NS\_COMP\_MSUN} & \texttt{M\_NS} & \texttt{1.365} & Gate 24/27 canonical equal-mass GW170817 NS mass [M\_sun] \\
+\addlinespace[3pt]
+\texttt{POLAR\_CAP\_MU\_MIN} & \texttt{mu\_cap\_min} & \texttt{0.8} & Diagnostic polar cap threshold ` \\
+\addlinespace[3pt]
+\texttt{EQ\_BELT\_MU\_MAX} & \texttt{mu\_eq\_max} & \texttt{0.25} & Diagnostic equatorial belt threshold ` \\
+\addlinespace[3pt]
+\texttt{T\_START\_DAYS} & \texttt{t\_start} & \texttt{0.05} & PDE homologous start epoch [d] \\
+\addlinespace[3pt]
+\texttt{T\_END\_OBS\_DAYS} & \texttt{t\_end\_obs} & \texttt{21.0} & Retarded observer horizon end epoch [d] \\
+\addlinespace[3pt]
+\texttt{T\_VIEW\_START\_DAYS} & \texttt{t\_view\_min} & \texttt{0.1} & EATS ray-tracer evaluation start epoch [d] \\
+\addlinespace[3pt]
+\texttt{T\_VIEW\_END\_DAYS} & \texttt{t\_view\_max} & \texttt{20.0} & EATS ray-tracer evaluation end epoch [d] \\
+\addlinespace[3pt]
+\texttt{T\_INIT\_FLOOR\_K} & \texttt{T\_init\_min} & \texttt{300.0} & Initial LTE floor temperature at t\_start = 0.05 d [K] \\
+\addlinespace[3pt]
+\texttt{THETA\_VIEW\_GW\_VLBI\_DEG} & \texttt{theta\_view} & \texttt{25.0} & Mooley et al. (2018) GW170817 VLBI viewing inclination [deg] \\
+\addlinespace[3pt]
+\texttt{SYST\_PHOTOMETRY\_FLOOR\_MAG} & \texttt{sigma\_sys} & \texttt{0.35} & Systematic kilonova photometry model-data floor [mag] \\
+\addlinespace[3pt]
+\texttt{EPOCH\_WATSON\_1P43D} & \texttt{t\_Watson1} & \texttt{1.43} & Watson et al. (2019, Nature 574, 497) VLT/X-shooter Epoch 1 phase [d] \\
+\addlinespace[3pt]
+\texttt{EPOCH\_PIAN\_2P42D} & \texttt{t\_Pian2} & \texttt{2.42} & Pian et al. (2017) / Watson et al. (2019) VLT/X-shooter Epoch 2 phase [d] \\
+\addlinespace[3pt]
+\texttt{EPOCH\_PIAN\_3P41D} & \texttt{t\_Pian3} & \texttt{3.41} & Pian et al. (2017) / Watson et al. (2019) VLT/X-shooter Epoch 3 phase [d] \\
+\addlinespace[3pt]
+\texttt{SNAP\_EARLY\_0P63D} & \texttt{t\_snap0} & \texttt{0.63} & Early UV/optical cocoon SED snapshot epoch [d] \\
+\addlinespace[3pt]
+\texttt{SNAP\_MID\_1P50D} & \texttt{t\_snap1} & \texttt{1.5} & Mid optical/Sr II SED snapshot epoch [d] \\
+\addlinespace[3pt]
+\texttt{SNAP\_LATE\_4P50D} & \texttt{t\_snap2} & \texttt{4.5} & Late lanthanide NIR SED snapshot epoch [d] \\
+\addlinespace[3pt]
+\texttt{SPEC\_EVAL\_TROUGH\_LO\_A} & \texttt{lam\_trough\_lo} & \texttt{6500.0} & Sr II NIR P-Cygni absorption scan lower bound [A] \\
+\addlinespace[3pt]
+\texttt{SPEC\_EVAL\_EM\_HI\_A} & \texttt{lam\_em\_hi} & \texttt{12500.0} & Sr II NIR P-Cygni emission scan upper bound [A] \\
+\addlinespace[3pt]
+\texttt{SPEC\_EVAL\_EM\_LO\_A} & \texttt{lam\_em\_lo} & \texttt{9500.0} & Sr II NIR P-Cygni emission window lower bound [A] \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Sub-Track R5.3 (\texttt{\_r53\_henyey\_kaon\_closure.py}) --- 88 Constants}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.175\textwidth} >{\raggedright\arraybackslash}p{0.131\textwidth} >{\raggedright\arraybackslash}p{0.233\textwidth} >{\raggedright\arraybackslash}p{0.402\textwidth}}
+\toprule
+\textbf{Registry Key} & \textbf{Symbol} & \textbf{Value} & \textbf{Provenance} \\
+\midrule
+\endhead
+\texttt{M\_U\_CODATA\_KG} & \texttt{m\_u} & \texttt{1.66053906892e-27} & CODATA 2022 unified atomic mass unit [kg] (Mohr et al. 2024). \\
+\addlinespace[3pt]
+\texttt{M\_H\_ATOM\_U} & \texttt{A\_H} & \texttt{1.0078250322} & AME2020 neutral 1H atomic mass in u (Wang et al. 2021). \\
+\addlinespace[3pt]
+\texttt{CHI\_HE1\_EV} & \texttt{chi\_HeI} & \texttt{24.587389} & NIST ASD first ionization potential of He I [eV]. \\
+\addlinespace[3pt]
+\texttt{Z\_SOLAR\_ASPLUND} & \texttt{Z\_0} & \texttt{0.0142} & Asplund et al. (2009, ARA\&A 47, 481) protosolar bulk metallicity Z\_0. \\
+\addlinespace[3pt]
+\texttt{T\_SUN\_AGE\_GYR} & \texttt{t\_sun} & \texttt{4.57} & Connelly et al. (2012, Science 338, 651) solar-system Pb-Pb age [Gyr]. \\
+\addlinespace[3pt]
+\texttt{KRAMERS\_FF0\_CGS} & \texttt{kappa\_ff0} & \texttt{3.68e+22} & Kramers free-free Rosseland prefactor [cm\textasciicircum{}5 g\textasciicircum{}-2 K\textasciicircum{}7/2] (Kippenhahn et al. 2012, Eq. 17.6). \\
+\addlinespace[3pt]
+\texttt{KRAMERS\_GAUNT\_FF} & \texttt{g\_ff\_bar} & \texttt{1.1} & Mean free-free Gaunt factor g\_ff \textasciitilde{} 1.1 (Kippenhahn et al. 2012, Ch. 17). \\
+\addlinespace[3pt]
+\texttt{KRAMERS\_BF0\_CGS} & \texttt{kappa\_bf0} & \texttt{4.34e+25} & Bound-free Rosseland prefactor [cm\textasciicircum{}5 g\textasciicircum{}-2 K\textasciicircum{}7/2] (Kippenhahn et al. 2012, Eq. 17.8). \\
+\addlinespace[3pt]
+\texttt{GUILLOTINE\_PREFAC} & \texttt{t\_guill0} & \texttt{2.82} & Schwarzschild (1958, Eq. 11.4) bound-free guillotine prefactor 2.82\textit{(rho}(1+X))\textasciicircum{}0.2. \\
+\addlinespace[3pt]
+\texttt{GUILLOTINE\_EXP} & \texttt{alpha\_guill} & \texttt{0.2} & Schwarzschild (1958, Eq. 11.4) density exponent 0.2 in bound-free guillotine factor. \\
+\addlinespace[3pt]
+\texttt{HMINUS\_KAPPA0\_CGS} & \texttt{kappa\_Hm0} & \texttt{2.5e-31} & Hansen, Kawaler \& Trimble (2004, Eq. 4.65) H\textasciicircum{}- Rosseland opacity prefactor. \\
+\addlinespace[3pt]
+\texttt{HMINUS\_ZREF} & \texttt{Z\_ref\_Hm} & \texttt{0.02} & Reference metal mass fraction Z\_ref = 0.02 in H\textasciicircum{}- analytical opacity fit (Hansen et al. 2004). \\
+\addlinespace[3pt]
+\texttt{BUCHLER\_YUEH\_TKN\_K} & \texttt{T\_KN} & \texttt{450000000.0} & Buchler \& Yueh (1976, ApJ 210, 440) Compton Klein-Nishina turnover temperature [K]. \\
+\addlinespace[3pt]
+\texttt{BUCHLER\_YUEH\_EXP} & \texttt{p\_KN} & \texttt{0.86} & Buchler \& Yueh (1976, ApJ 210, 440) Klein-Nishina exponent 0.86. \\
+\addlinespace[3pt]
+\texttt{PP\_RATE\_PREFAC\_CGS} & \texttt{eps\_pp0} & \texttt{25700.0} & Adelberger et al. (2011, RMP 83, 195) / Kippenhahn et al. (2012, Eq. 18.63) pp-rate prefactor [erg g\textasciicircum{}-1 s\textasciicircum{}-1]. \\
+\addlinespace[3pt]
+\texttt{PP\_POLY\_C1} & \texttt{c1\_pp} & \texttt{0.0123} & Adelberger et al. (2011) pp S-factor derivative correction c1 * T9\textasciicircum{}(1/3). \\
+\addlinespace[3pt]
+\texttt{PP\_POLY\_C2} & \texttt{c2\_pp} & \texttt{0.0109} & Adelberger et al. (2011) pp S-factor second-order correction c2 * T9\textasciicircum{}(2/3). \\
+\addlinespace[3pt]
+\texttt{PP\_POLY\_C3} & \texttt{c3\_pp} & \texttt{0.000938} & Adelberger et al. (2011) pp S-factor third-order correction c3 * T9. \\
+\addlinespace[3pt]
+\texttt{CNO\_RATE\_PREFAC\_CGS} & \texttt{eps\_CNO0} & \texttt{4.4e+25} & Adelberger et al. (2011, RMP 83, 195) / Kippenhahn et al. (2012, Eq. 18.65) CNO-rate prefactor [erg g\textasciicircum{}-1 s\textasciicircum{}-1]. \\
+\addlinespace[3pt]
+\texttt{SALPETER\_SCREEN\_COEFF} & \texttt{C\_Salpeter} & \texttt{0.188} & Salpeter (1954, Aust. J. Phys. 7, 373) weak electron-screening exponent prefactor. \\
+\addlinespace[3pt]
+\texttt{PP\_NU\_RETENTION} & \texttt{f\_nu\_pp} & \texttt{0.98} & Kippenhahn et al. (2012, Ch. 18.5) thermal energy retention fraction 1 - <E\_nu>/Q for pp-I. \\
+\addlinespace[3pt]
+\texttt{CNO\_NU\_RETENTION} & \texttt{f\_nu\_CNO} & \texttt{0.936} & Kippenhahn et al. (2012, Ch. 18.5) thermal energy retention fraction 1 - <E\_nu>/Q for CNO. \\
+\addlinespace[3pt]
+\texttt{ALPHA\_MLT\_GEOM} & \texttt{alpha\_MLT} & \texttt{1.0} & Parameter-free geometric mixing length l\_mix = 1.0 * H\_P (B\"{o}hm-Vitense 1958, k = 0). \\
+\addlinespace[3pt]
+\texttt{FD\_PADE\_C} & \texttt{c\_FD} & \texttt{0.22} & 1st-order Sommerfeld-Fermi-Dirac Pad\'{e} crossover coefficient. \\
+\addlinespace[3pt]
+\texttt{M\_TAU\_PDG\_GEV} & \texttt{m\_tau} & \texttt{1.77686} & PDG 2024 tau lepton pole mass [GeV] entering W-box threshold in X\_c\textasciicircum{}tau (Buras et al. 2006). \\
+\addlinespace[3pt]
+\texttt{DELTA\_ALPHA\_MZ\_VP} & \texttt{Delta\_alpha\_MZ} & \texttt{0.059058} & PDG/Sirlin 1-loop leptonic+hadronic QED vacuum polarization Delta alpha(M\_Z\textasciicircum{}2) = 0.031497 + 0.027561. \\
+\addlinespace[3pt]
+\texttt{ALPHA\_S\_MT\_SIRLIN\_REF} & \texttt{alpha\_s\_mt\_ref} & \texttt{0.1076} & QCD screening scale alpha\_s(m\_t) in Sirlin Delta r (Awramik et al. 2004, PRD 69, 053006). \\
+\addlinespace[3pt]
+\texttt{QCD\_BETA2\_C0} & \texttt{beta2\_0} & \texttt{1428.5} & 3-loop MS-bar beta2 N\_f\textasciicircum{}0 term 2857/2 (van Ritbergen, Vermaseren \& Larin 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_BETA2\_C1} & \texttt{beta2\_1} & \texttt{-279.6111111111111} & 3-loop MS-bar beta2 N\_f\textasciicircum{}1 term -5033/18 (van Ritbergen et al. 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_BETA2\_C2} & \texttt{beta2\_2} & \texttt{6.018518518518518} & 3-loop MS-bar beta2 N\_f\textasciicircum{}2 term 325/54 (van Ritbergen et al. 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_BETA3\_A0} & \texttt{beta3\_0a} & \texttt{24958.833333333332} & 4-loop beta3 rational N\_f\textasciicircum{}0 term 149753/6 (van Ritbergen et al. 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_BETA3\_Z0} & \texttt{beta3\_0z} & \texttt{3564.0} & 4-loop beta3 zeta\_3*N\_f\textasciicircum{}0 coefficient 3564 (van Ritbergen et al. 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_BETA3\_A1} & \texttt{beta3\_1a} & \texttt{-6656.54938271605} & 4-loop beta3 rational N\_f\textasciicircum{}1 term -1078361/162 (van Ritbergen et al. 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_BETA3\_Z1} & \texttt{beta3\_1z} & \texttt{-241.03703703703704} & 4-loop beta3 zeta\_3*N\_f\textasciicircum{}1 term -6508/27 (van Ritbergen et al. 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_BETA3\_A2} & \texttt{beta3\_2a} & \texttt{309.0432098765432} & 4-loop beta3 rational N\_f\textasciicircum{}2 term 50065/162 (van Ritbergen et al. 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_BETA3\_Z2} & \texttt{beta3\_2z} & \texttt{79.90123456790124} & 4-loop beta3 zeta\_3*N\_f\textasciicircum{}2 term 6472/81 (van Ritbergen et al. 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_BETA3\_A3} & \texttt{beta3\_3a} & \texttt{1.4993141289437586} & 4-loop beta3 N\_f\textasciicircum{}3 term 1093/729 (van Ritbergen et al. 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_GAMMAM1\_C0} & \texttt{gm1\_0} & \texttt{67.33333333333333} & 2-loop MS-bar gamma\_m\textasciicircum{}(1) N\_f\textasciicircum{}0 term 202/3 (Chetyrkin 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_GAMMAM1\_C1} & \texttt{gm1\_1} & \texttt{-2.2222222222222223} & 2-loop MS-bar gamma\_m\textasciicircum{}(1) N\_f\textasciicircum{}1 term -20/9 (Chetyrkin 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_GAMMAM2\_C0} & \texttt{gm2\_0} & \texttt{1249.0} & 3-loop MS-bar gamma\_m\textasciicircum{}(2) N\_f\textasciicircum{}0 term 1249 (Chetyrkin 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_GAMMAM2\_A1} & \texttt{gm2\_1a} & \texttt{-82.07407407407408} & 3-loop MS-bar gamma\_m\textasciicircum{}(2) rational N\_f\textasciicircum{}1 term -2216/27 (Chetyrkin 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_GAMMAM2\_Z1} & \texttt{gm2\_1z} & \texttt{-53.333333333333336} & 3-loop MS-bar gamma\_m\textasciicircum{}(2) zeta\_3*N\_f\textasciicircum{}1 term -160/3 (Chetyrkin 1997). \\
+\addlinespace[3pt]
+\texttt{QCD\_GAMMAM2\_C2} & \texttt{gm2\_2} & \texttt{-1.728395061728395} & 3-loop MS-bar gamma\_m\textasciicircum{}(2) N\_f\textasciicircum{}2 term -140/81 (Chetyrkin 1997). \\
+\addlinespace[3pt]
+\texttt{CKS97\_C3\_A} & \texttt{cks97\_a} & \texttt{4.53905446244856} & CKS97 3-loop alpha\_s decoupling rational constant 564731/124416 (Chetyrkin et al. 1997). \\
+\addlinespace[3pt]
+\texttt{CKS97\_C3\_Z} & \texttt{cks97\_z} & \texttt{-2.967411747685185} & CKS97 3-loop alpha\_s decoupling zeta\_3 term -82043/27648 (Chetyrkin et al. 1997). \\
+\addlinespace[3pt]
+\texttt{CKS97\_C3\_NL} & \texttt{cks97\_nl} & \texttt{-0.08465149176954732} & CKS97 3-loop alpha\_s decoupling N\_L term -2633/31104 (Chetyrkin et al. 1997). \\
+\addlinespace[3pt]
+\texttt{CKS97\_AS2\_C2} & \texttt{cks97\_as2} & \texttt{0.1527777777777778} & CKS97 2-loop alpha\_s threshold decoupling constant 11/72 (Chetyrkin et al. 1997). \\
+\addlinespace[3pt]
+\texttt{CKS97\_MQ\_C2} & \texttt{cks97\_mq2} & \texttt{0.20601851851851852} & CKS97 2-loop quark-mass threshold decoupling constant 89/432 (Chetyrkin et al. 1997). \\
+\addlinespace[3pt]
+\texttt{MR00\_C2\_0} & \texttt{mr00\_c2\_0} & \texttt{13.4434} & Melnikov \& van Ritbergen (2000, PLB 482, 99) 2-loop top pole-to-MSbar c2 N\_f\textasciicircum{}0 coefficient. \\
+\addlinespace[3pt]
+\texttt{MR00\_C2\_1} & \texttt{mr00\_c2\_1} & \texttt{-1.0414} & Melnikov \& van Ritbergen (2000, PLB 482, 99) 2-loop top pole-to-MSbar c2 N\_f coefficient. \\
+\addlinespace[3pt]
+\texttt{MR00\_C3\_0} & \texttt{mr00\_c3\_0} & \texttt{190.391} & Melnikov \& van Ritbergen (2000, PLB 482, 99) 3-loop top pole-to-MSbar c3 N\_f\textasciicircum{}0 coefficient. \\
+\addlinespace[3pt]
+\texttt{MR00\_C3\_1} & \texttt{mr00\_c3\_1} & \texttt{-26.655} & Melnikov \& van Ritbergen (2000, PLB 482, 99) 3-loop top pole-to-MSbar c3 N\_f\textasciicircum{}1 coefficient. \\
+\addlinespace[3pt]
+\texttt{MR00\_C3\_2} & \texttt{mr00\_c3\_2} & \texttt{0.6527} & Melnikov \& van Ritbergen (2000, PLB 482, 99) 3-loop top pole-to-MSbar c3 N\_f\textasciicircum{}2 coefficient. \\
+\addlinespace[3pt]
+\texttt{ADLER\_CKT\_C0} & \texttt{c2\_ckt\_0} & \texttt{15.208333333333334} & Chetyrkin, Kataev \& Tkachov (1979, PLB 85, 277) 365/24 term. \\
+\addlinespace[3pt]
+\texttt{ADLER\_GKL\_D3\_0A} & \texttt{d3\_0a} & \texttt{302.18402777777777} & Gorishny, Kataev \& Larin (1991, PLB 259, 144) 87029/288 term. \\
+\addlinespace[3pt]
+\texttt{ADLER\_GKL\_D3\_0Z3} & \texttt{d3\_0z3} & \texttt{-275.75} & Gorishny, Kataev \& Larin (1991) -1103/4 zeta\_3 term. \\
+\addlinespace[3pt]
+\texttt{ADLER\_GKL\_D3\_0Z5} & \texttt{d3\_0z5} & \texttt{45.833333333333336} & Gorishny, Kataev \& Larin (1991) 275/6 zeta\_5 term. \\
+\addlinespace[3pt]
+\texttt{ADLER\_GKL\_D3\_1A} & \texttt{d3\_1a} & \texttt{-36.3287037037037} & Gorishny, Kataev \& Larin (1991) -7847/216 N\_f term. \\
+\addlinespace[3pt]
+\texttt{ADLER\_GKL\_D3\_1Z3} & \texttt{d3\_1z3} & \texttt{29.11111111111111} & Gorishny, Kataev \& Larin (1991) 262/9 zeta\_3 N\_f term. \\
+\addlinespace[3pt]
+\texttt{ADLER\_GKL\_D3\_1Z5} & \texttt{d3\_1z5} & \texttt{2.7777777777777777} & Gorishny, Kataev \& Larin (1991) 25/9 zeta\_5 N\_f term. \\
+\addlinespace[3pt]
+\texttt{ADLER\_GKL\_D3\_2A} & \texttt{d3\_2a} & \texttt{0.9320987654320988} & Gorishny, Kataev \& Larin (1991) 151/162 N\_f\textasciicircum{}2 term. \\
+\addlinespace[3pt]
+\texttt{ADLER\_GKL\_D3\_2Z3} & \texttt{d3\_2z3} & \texttt{-0.7037037037037037} & Gorishny, Kataev \& Larin (1991) -19/27 zeta\_3 N\_f\textasciicircum{}2 term. \\
+\addlinespace[3pt]
+\texttt{DELTA\_PC\_LD} & \texttt{delta\_P\_cu} & \texttt{0.04} & Isidori, Mescia \& Smith (2005, NPB 718, 319) long-distance up-quark/light-meson loop contribution to P\_c. \\
+\addlinespace[3pt]
+\texttt{DELTA\_PC\_EW\_BGS} & \texttt{Delta\_Pc\_EW} & \texttt{0.008} & Brod \& Gorbahn (2008, PRD 78, 034006) NLO electroweak enhancement to P\_c(X). \\
+\addlinespace[3pt]
+\texttt{XT\_EW\_2LOOP\_COEFF} & \texttt{c\_XT\_EW2} & \texttt{-5.0} & Brod, Gorbahn \& Stamou (2011, PRD 83, 034030) leading 2-loop EW factor in alpha\_EM/(4 pi s\_W\textasciicircum{}2). \\
+\addlinespace[3pt]
+\texttt{MESCIA\_SMITH\_KAPPA\_PLUS} & \texttt{kappa\_plus\_0} & \texttt{5.173e-11} & Mescia \& Smith (2007, PRD 76, 034017) K\textasciicircum{}+ -> pi\textasciicircum{}+ nu nubar hadronic matrix prefactor at lambda=0.225. \\
+\addlinespace[3pt]
+\texttt{MESCIA\_SMITH\_KAPPA\_L} & \texttt{kappa\_L\_0} & \texttt{2.231e-10} & Mescia \& Smith (2007, PRD 76, 034017) K\_L -> pi\textasciicircum{}0 nu nubar hadronic matrix prefactor at lambda=0.225. \\
+\addlinespace[3pt]
+\texttt{MESCIA\_SMITH\_LAM\_REF} & \texttt{lambda\_ref\_MS} & \texttt{0.225} & Mescia \& Smith (2007, PRD 76, 034017) reference Cabibbo parameter 0.225. \\
+\addlinespace[3pt]
+\texttt{MESCIA\_SMITH\_DELTA\_EM} & \texttt{Delta\_EM\_Kp} & \texttt{-0.003} & Mescia \& Smith (2007, PRD 76, 034017) electromagnetic radiative correction to K\textasciicircum{}+ -> pi\textasciicircum{}+ nu nubar. \\
+\addlinespace[3pt]
+\texttt{DELTA\_M\_K\_EXP\_GEV} & \texttt{Delta\_M\_K\_exp} & \texttt{3.484e-15} & PDG 2024 K\_L - K\_S mass difference [GeV] entering C\_epsilon normalization (Brod, Gorbahn \& Stamou 2020). \\
+\addlinespace[3pt]
+\texttt{L\_SUN\_SCALE\_W} & \texttt{L\_scale} & \texttt{3.828e+26} & IAU 2015 nominal solar luminosity scale unit [W] used only for dimensionless ODE scaling lam = L / L\_scale. \\
+\addlinespace[3pt]
+\texttt{BBL96\_MATCH\_CP\_1L} & \texttt{B\_plus\_1} & \texttt{11.0 / 3.0} & Buchalla, Buras \& Lautenbacher (1996, RMP 68, 1125, Eq. IV.31) 1-loop NDR matching C\_+(M\_W) = 1 + (11/3)*a\_s(M\_W). \\
+\addlinespace[3pt]
+\texttt{BBL96\_MATCH\_CM\_1L} & \texttt{B\_minus\_1} & \texttt{-22.0 / 3.0} & Buchalla, Buras \& Lautenbacher (1996, RMP 68, 1125, Eq. IV.31) 1-loop NDR matching C\_-(M\_W) = 1 - (22/3)*a\_s(M\_W). \\
+\addlinespace[3pt]
+\texttt{BBL96\_MATCH\_C1\_1L} & \texttt{C\_1\_1L} & \texttt{5.5} & Buchalla, Buras \& Lautenbacher (1996, RMP 68, 1125) 1-loop NDR matching C\_1(M\_W) = +(11/2)*a\_s(M\_W). \\
+\addlinespace[3pt]
+\texttt{BBL96\_MATCH\_C2\_1L} & \texttt{C\_2\_1L} & \texttt{-11.0 / 6.0} & Buchalla, Buras \& Lautenbacher (1996, RMP 68, 1125) 1-loop NDR matching C\_2(M\_W) = 1 - (11/6)*a\_s(M\_W). \\
+\addlinespace[3pt]
+\texttt{BB94\_Z\_PENG\_MUC\_CONST} & \texttt{c\_Z\_muc} & \texttt{-1.5} & Buchalla \& Buras (1994, NPB 412, 106, Eq. 2.13) 1-loop NDR charm-threshold constant -3/2 in Z-penguin matching. \\
+\addlinespace[3pt]
+\texttt{BB94\_W\_BOX\_MUC\_CONST} & \texttt{c\_box\_muc} & \texttt{1.25} & Buchalla \& Buras (1994, NPB 412, 106); Herrlich \& Nierste (1994, NPB 419, 292) 1-loop NDR charm-threshold constant +5/4. \\
+\addlinespace[3pt]
+\texttt{BB94\_W\_BOX\_MW\_CONST} & \texttt{c\_box\_MW} & \texttt{-2.25} & Buchalla \& Buras (1994, NPB 412, 106) 1-loop NDR M\_W matching constant -9/4 = -1 - 5/4. \\
+\addlinespace[3pt]
+\texttt{BBL96\_DS1\_G1\_DIAG} & \texttt{g1\_11\_nf0} & \texttt{-10.5} & Buras, Jamin, Lautenbacher \& Weisz (1993, NPB 400, 37) 2-loop NDR (Q\_1, Q\_2) diagonal n\_f=0 ADM -21/2 = (gamma\_+\textasciicircum{}(1)+gamma\_-\textasciicircum{}(1))/2. \\
+\addlinespace[3pt]
+\texttt{BBL96\_DS1\_G1\_OFF} & \texttt{g1\_12\_nf0} & \texttt{3.5} & Buras, Jamin, Lautenbacher \& Weisz (1993, NPB 400, 37) 2-loop NDR (Q\_1, Q\_2) off-diagonal n\_f=0 ADM +7/2 = (gamma\_+\textasciicircum{}(1)-gamma\_-\textasciicircum{}(1))/2. \\
+\addlinespace[3pt]
+\texttt{HN94\_J3\_DS2\_NDR} & \texttt{J\_3\_NDR} & \texttt{307.0 / 162.0} & Buras, Jamin \& Weisz (1990, NPB 347, 491, Eq. 3.12) N\_f=3 Delta S = 2 NDR RGI factor 307/162. \\
+\addlinespace[3pt]
+\texttt{BGS20\_S\_UT\_EFF\_SHIFT} & \texttt{s\_ut\_shift} & \texttt{-1.0} & Brod, Gorbahn \& Stamou (2020, PRL 125, 171803) exact Inami-Lim S\_\{ut\} = S\_0(x\_c, x\_t) - S\_0(x\_c) constant shift. \\
+\addlinespace[3pt]
+\texttt{HN94\_CC\_LOG\_PP} & \texttt{l\_cc\_pp} & \texttt{6.0} & Herrlich \& Nierste (1994, Nucl. Phys. B 419, 292) O(alpha\_s) ln(mu\_c\textasciicircum{}2/m\_c\textasciicircum{}2) RG matching coefficient +6 on C\_+\textasciicircum{}2 canceling d/d(ln mu\_c\textasciicircum{}2) of C\_+\textasciicircum{}2 m\_c\textasciicircum{}2 RGI. \\
+\addlinespace[3pt]
+\texttt{HN94\_CC\_LOG\_PM} & \texttt{l\_cc\_pm} & \texttt{12.0} & Herrlich \& Nierste (1994, Nucl. Phys. B 419, 292) O(alpha\_s) ln(mu\_c\textasciicircum{}2/m\_c\textasciicircum{}2) RG matching coefficient +12 on C\_+ C\_- canceling d/d(ln mu\_c\textasciicircum{}2) of C\_+ C\_- m\_c\textasciicircum{}2 RGI. \\
+\addlinespace[3pt]
+\texttt{HN94\_CC\_LOG\_MM} & \texttt{l\_cc\_mm} & \texttt{18.0} & Herrlich \& Nierste (1994, Nucl. Phys. B 419, 292) O(alpha\_s) ln(mu\_c\textasciicircum{}2/m\_c\textasciicircum{}2) RG matching coefficient +18 on C\_-\textasciicircum{}2 canceling d/d(ln mu\_c\textasciicircum{}2) of C\_-\textasciicircum{}2 m\_c\textasciicircum{}2 RGI. \\
+\addlinespace[3pt]
+\texttt{HN94\_CC\_KAPPA\_PP} & \texttt{kappa\_cc\_pp} & \texttt{20.0 / 3.0 - math.pi ** 2 / 9.0} & Herrlich \& Nierste (1994, Nucl. Phys. B 419, 292) 2-loop NDR charm-box finite O(alpha\_s/(4pi)) matching coefficient 20/3 - pi\textasciicircum{}2/9 on C\_+\textasciicircum{}2. \\
+\addlinespace[3pt]
+\texttt{HN94\_CC\_KAPPA\_PM} & \texttt{kappa\_cc\_pm} & \texttt{46.0 / 3.0 - 5.0 * math.pi ** 2 / 9.0} & Herrlich \& Nierste (1994, Nucl. Phys. B 419, 292) 2-loop NDR charm-box finite O(alpha\_s/(4pi)) matching coefficient 46/3 - 5*pi\textasciicircum{}2/9 on C\_+ C\_-. \\
+\addlinespace[3pt]
+\texttt{HN94\_CC\_KAPPA\_MM} & \texttt{kappa\_cc\_mm} & \texttt{112.0 / 3.0 + math.pi ** 2 / 9.0} & Herrlich \& Nierste (1994, Nucl. Phys. B 419, 292) 2-loop NDR charm-box finite O(alpha\_s/(4pi)) matching coefficient 112/3 + pi\textasciicircum{}2/9 on C\_-\textasciicircum{}2. \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{6. Primary Literature \& Data Citations}
+
+\subsection{R5.1 (\texttt{cQRPA + 2p2h PVC + kappa\_TRK})}
+\begin{enumerate}
+  \item Shlomo, S. \& Bertsch, G. (1975), \textit{Nucl. Phys. A} \textbf{243}, 507 (continuum RPA Green's function).
+  \item Hamamoto, I., Sagawa, H. \& Zhang, X. Z. (1996, 1998), \textit{Phys. Rev. C} \textbf{53}, 765; \textbf{57}, R1064.
+  \item Matsuo, M. (2001), \textit{Nucl. Phys. A} \textbf{696}, 371 (continuum HFB + QRPA).
+  \item Col\`{o}, G., Bortignon, P. F., Van Giai, N., Bracco, A. \& Broglia, R. A. (1994, 2001), \textit{Phys. Rev. C} \textbf{50}, 1496; \textit{Nucl. Phys. A} \textbf{695}, 165.
+  \item Litvinova, E., Ring, P. \& Tselyaev, V. (2007), \textit{Phys. Rev. C} \textbf{75}, 064308 (Tselyaev static subtraction \& PVC).
+  \item Shlomo, S. \& Santhosh, A. I. (2003), \textit{Phys. Rev. C} \textbf{68}, 064301 (spurious CM projection).
+  \item Arima, A., Hyuga, H., Shimizu, K. \& Yazaki, K. (1973); Lipparini, E. \& Stringari, S. (1989), \textit{Phys. Rep.} \textbf{175}, 103.
+  \item RCNP \& Photonuclear Data: Tamii et al. (2011, \textit{PRL} \textbf{107}, 062502); Roca-Maza et al. (2015, \textit{PRC} \textbf{92}, 064304); Birkhan et al. (2017, \textit{PRL} \textbf{118}, 252501); Fearick et al. (2023, \textit{PRR} \textbf{5}, L022044); Hashimoto et al. (2015, \textit{PRC} \textbf{92}, 031305); Bassauer et al. (2020, \textit{PRC} \textbf{102}, 034327); Iwamoto et al. (2012, \textit{PRL} \textbf{108}, 262501); Ahrens et al. (1975, \textit{NPA} \textbf{251}, 479); Berman et al. (1967, \textit{PR} \textbf{162}, 1098); Dietrich \& Berman (1988, \textit{ADNDT} \textbf{38}, 199); Lepretre et al. (1971, 1974); O'Keefe et al. (1987); Adrich et al. (2005, \textit{PRL} \textbf{95}, 132501); Klimkiewicz et al. (2007, \textit{PRC} \textbf{76}, 051603).
+  \item Parity-Violating Skins: Adhikari et al. [PREX-2] (2021, \textit{PRL} \textbf{126}, 172502); Adhikari et al. [CREX] (2022, \textit{PRL} \textbf{129}, 042501).
+\end{enumerate}
+
+\subsection{R5.2 (64-Group Relativistic Cocoon Kilonova \& \texttt{Sr II} P-Cygni)}
+\begin{enumerate}
+  \item Sobolev, V. V. (1960), \textit{Moving Envelopes of Stars} (Harvard Univ. Press); Karp, A. H. et al. (1977), \textit{ApJ} \textbf{214}, 161.
+  \item Eastman, R. G. \& Pinto, P. A. (1993), \textit{ApJ} \textbf{412}, 731 (expansion opacities \& radiative transfer).
+  \item Van Regemorter, H. (1962), \textit{ApJ} \textbf{136}, 906; Gallagher, A. (1967), \textit{PR} \textbf{157}, 24; Kramida, A. et al., \textit{NIST Atomic Spectra Database}; Oke, J. B. \& Gunn, J. E. (1983), \textit{ApJ} \textbf{266}, 713.
+  \item Barnes, J., Kasen, D., Wu, M.-R. \& Mart\'{\i}nez-Pinedo, G. (2016), \textit{ApJ} \textbf{829}, 110; Kasen, D. et al. (2017), \textit{Nature} \textbf{551}, 80.
+  \item Perego, A., Radice, D. \& Bernuzzi, S. (2017), \textit{ApJL} \textbf{850}, L37; Matzner, C. D. \& McKee, C. F. (1999), \textit{ApJ} \textbf{510}, 379; Piro, A. L. \& Kollmeier, J. A. (2018), \textit{ApJ} \textbf{855}, 103.
+  \item AT2017gfo Observations: Villar, V. A. et al. (2017), \textit{ApJL} \textbf{851}, L21; Waxman, E. et al. (2018), \textit{MNRAS} \textbf{481}, 3423; Mooley, K. P. et al. (2018), \textit{Nature} \textbf{561}, 355; Pian, E. et al. (2017), \textit{Nature} \textbf{551}, 67; Watson, D. et al. (2019), \textit{Nature} \textbf{574}, 497.
+\end{enumerate}
+
+\subsection{R5.3 (Henyey Solar ODE, $K^-p$ Numerov \& NNLO Kaon RG)}
+\begin{enumerate}
+  \item Henyey, L. G., Forbes, J. E. \& Gould, N. L. (1964), \textit{ApJ} \textbf{139}, 306; Kippenhahn, R., Weigert, A. \& Weiss, A. (2012), \textit{Stellar Structure and Evolution}; B\"{o}hm-Vitense, E. (1958), \textit{Z. Astrophys.} \textbf{46}, 108.
+  \item Salpeter, E. E. (1954), \textit{Aust. J. Phys.} \textbf{7}, 373; Adelberger, E. G. et al. (2011), \textit{RMP} \textbf{83}, 195; Schwarzschild, M. (1958); Hansen, C. J., Kawaler, S. D. \& Trimble, V. (2004); Buchler, J. R. \& Yueh, W. R. (1976), \textit{ApJ} \textbf{210}, 440.
+  \item Asplund, M. et al. (2009), \textit{ARA\&A} \textbf{47}, 481; Connelly, J. N. et al. (2012), \textit{Science} \textbf{338}, 651; Vinyoles, N. et al. (2017), \textit{ApJ} \textbf{835}, 202.
+  \item Numerov, B. V. (1924), \textit{MNRAS} \textbf{84}, 592; Weinberg, S. (1966), \textit{PRL} \textbf{17}, 616; Tomozawa, Y. (1966), \textit{Nuovo Cim. A} \textbf{46}, 707; Oset, E. \& Ramos, A. (1998), \textit{NPA} \textbf{635}, 99; Dot\'{e}, A., Hyodo, T. \& Weise, W. (2008), \textit{NPA} \textbf{804}, 197; Miyahara, K. \& Hyodo, T. (2015), \textit{PRC} \textbf{93}, 015201; Meissner, U.-G., Raha, U. \& Rusetsky, A. (2004), \textit{EPJC} \textbf{35}, 349.
+  \item Bazzi, M. et al. [SIDDHARTA] (2011), \textit{PLB} \textbf{704}, 113; Wang, M. et al. [AME2020] (2021), \textit{Chin. Phys. C} \textbf{45}, 030003; Mohr, P. J. et al. [CODATA 2022] (2024).
+  \item Brod, J., Gorbahn, M. \& Stamou, E. (2011, \textit{PRD} \textbf{83}, 034030; 2020, \textit{PRL} \textbf{125}, 171803); Brod \& Gorbahn (2008, \textit{PRD} \textbf{78}, 034006; 2010, \textit{PRL} \textbf{105}, 252002; 2012, \textit{PRL} \textbf{108}, 121801); Brod, Kvedarait\.{e}, Polonsky \& Youssef (2022); Herrlich, S. \& Nierste, U. (1994, \textit{NPB} \textbf{419}, 292).
+  \item Inami, T. \& Lim, C. S. (1981); Buras, Jamin \& Weisz (1990); Buras, Jamin, Lautenbacher \& Weisz (1993); Buchalla \& Buras (1994, 1999); Buchalla, Buras \& Lautenbacher (1996); Buras, Gorbahn, Haisch \& Nierste (2006).
+  \item van Ritbergen, Vermaseren \& Larin (1997); Chetyrkin (1997); Chetyrkin, Kniehl \& Steinhauser (1997); Melnikov \& van Ritbergen (2000); Chetyrkin, Kataev \& Tkachov (1979); Gorishny, Kataev \& Larin (1991); Awramik et al. (2004); Isidori, Mescia \& Smith (2005); Mescia \& Smith (2007).
+  \item Particle Data Group (Navas, S. et al., 2024, \textit{PRD} \textbf{110}, 030001); NA62 Collaboration (Cortina Gil, E. et al., 2021; NA62 2024); KOTO Collaboration (Ahn, J. K. et al., 2024/2025).
+\end{enumerate}
+\end{document}

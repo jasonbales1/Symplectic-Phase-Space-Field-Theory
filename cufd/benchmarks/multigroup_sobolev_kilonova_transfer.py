@@ -42,7 +42,7 @@ and zero fitted parameters (k = 0):
          GW+VLBI inclination theta_view = 25 deg across all 29 EXTENDED_VILLAR_BANDS,
          demonstrating verified improvement over Gate 31 (511-pt, 482-pt,
          early UV/opt, t < 1 d 38-pt & Swift UVOT W2/M2/W1/U, Waxman 16/21-ep)
-         and decisive Delta chi^2 > 0 degradation in both No-Fluorescence (R = I)
+         and discriminating Delta chi^2 > 0 degradation in both No-Fluorescence (R = I)
          and No-Lanthanide (X_4f = 0) knockouts.
 
   4. Sector 4 — 4*pi + Frequency-Sum Energy Conservation (< 1e-12), Zero-G
@@ -118,7 +118,7 @@ LAMBDA_MIN_CM = 110.0e-7   # 1100 A (well below Swift W2 = 1928 A)
 LAMBDA_MAX_CM = 5.0e-4     # 5.0 um (MIR tail above K = 2.19 um)
 
 # Explicit registry of all non-trivial astrophysical, atomic, and unit constants
-# (every entry is documented in cufd_multigroup_sobolev_kilonova_derivation.md):
+# (every entry is documented in spsft_multigroup_sobolev_kilonova_derivation.md):
 DOCUMENTED_PHYSICS_CONSTANTS: dict[str, dict[str, Any]] = {
     "M_U_G": {"symbol": "m_u", "value": 1.6605390666e-24, "provenance": "CODATA 2018 unified atomic mass unit [g]"},
     "MPC_CM": {"symbol": "1 Mpc", "value": 3.0856775814913673e24, "provenance": "IAU 2012/2015 exact parsec-to-cm conversion [cm]"},

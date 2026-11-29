@@ -29,7 +29,7 @@ from cufd.benchmarks.solar_line_opacity_2d_kn_3filament_a520 import (
 )
 
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "solar_line_opacity_2d_kn_3filament_a520.py"
-DOC_PATH = REPO_ROOT / "cufd_solar_line_opacity_2d_kn_3filament_a520_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_solar_line_opacity_2d_kn_3filament_a520_derivation.md"
 
 
 def _audit_ast_and_hygiene() -> None:

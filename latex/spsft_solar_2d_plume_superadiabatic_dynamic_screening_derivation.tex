@@ -1,0 +1,128 @@
+% =============================================================================
+% Symplectic Phase-Space Field Theory (SPSFT v1.0.0) -- Auto-Generated LaTeX
+% Author: Jason Bales (Independent Researcher)
+% Repository: https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory
+% Note: Open Preprint Archival Export; compiles cleanly with pdflatex or xelatex.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../output/}{output/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\allowdisplaybreaks
+
+\title{\textbf{SPSFT v1.0.0 -- Suite [94] / Verification Gate 71 Derivation: 2D Stratified Anelastic Radiative-Convective Solar Surface Granulation Plumes (Zero $\alpha_{\text{MLT}}$ Input), Dynamic Velocity-Dependent Fried--Conte + Quantum Lindhard--RPA Core Plasma Screening, and Coupled 4.57 Gyr \texttt{BiSON} + \texttt{Borexino} \texttt{CNO} Solar Closure (\texttt{F250--F253})}}
+\author{Jason Bales \\ \small Independent Researcher \\ \small\texttt{https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\section{1. Executive Summary \& Scientific Scope (\texttt{k = 0}, $G_{\text{bare}} = 0$)}
+
+In \texttt{SPSFT v1.0.0} (\texttt{Suite [87]} / \texttt{Verification Gate 64}), replacing the Eddington photosphere with a Hopf--Chandrasekhar $q(\tau)$ + Elsasser UV/molecular boundary condition and solving the Unno--Spiegel--Houdek non-adiabatic radial pulsation boundary-value problem achieved solar p-mode spacing $\Delta\nu_0 = 134.02\,\mu\text{Hz}$ (\texttt{-0.96 uHz} vs \texttt{BiSON} $134.98\,\mu\text{Hz}$) and \texttt{Borexino} \texttt{CNO} flux agreement, while openly reporting a residual \texttt{-5.6\%} solar luminosity offset ($L_\star / L_\odot = 0.9440$, $R_\star / R_\odot = 1.0065$). Two explicit 1D approximations remained open in \texttt{Gate 64}:
+\begin{enumerate}
+  \item Convective efficiency in the photospheric superadiabatic boundary layer was set uniformly to the 3D topological bulk asymptote $\alpha_{\text{MLT}} = \sqrt{D_{\text{space}}} = \sqrt{3} = 1.7321$ rather than solved directly from multi-dimensional stratified radiative-convective granulation hydrodynamics, and
+  \item Nuclear fusion screening and core thermodynamic pressure relied on static weak Salpeter screening and Stewart--Pyatt continuum depression without dynamic velocity-dependent dielectric response (\texttt{Carraro, Schafer \& Koonin 1988, ApJ 331, 565}), quantum electron Lindhard--RPA Wigner--Kirkwood diffraction (\texttt{Gruzinov \& Bahcall 1998, ApJ 504, 996}), or residual Debye--Huckel electrostatic correlation (\texttt{Christensen-Dalsgaard \& Dappen 1992, A\&ARv 4, 267}).
+\end{enumerate}
+
+In \textbf{\texttt{Suite [94]} / \texttt{Verification Gate 71}} (\texttt{spsft/benchmarks/solar\_2d\_plume\_superadiabatic\_dynamic\_screening\_cno.py}, archived in \texttt{solar\_2d\_plume\_superadiabatic\_dynamic\_screening\_continuum\_results.json}), we close both approximations across \texttt{coarse -> medium -> fine} continuum grids with \textbf{$k = 0$ free parameters and $G_{\text{bare}} \equiv 0.0$}:
+
+\begin{enumerate}
+  \item \textbf{2D Stratified Anelastic Radiative-Convective Solar Surface Granulation Plume PDE (\texttt{Sector 1}, \texttt{F250}):} Solving the periodic-horizontal $(x, z) \in [0, 3.8\,\text{Mm}) \times [-2.6, +0.4]\,\text{Mm}$ anelastic vorticity--streamfunction + nonlinear Stefan--Boltzmann $\text{H}^-$ opacity-cliff cooling system across $(36\times 72) \to (48\times 96) \to (64\times 128)$ grids under strictly Zero-$G$ surface gravity $g_\odot = c^2 r_{\text{unc}}(M_\odot)/R_\odot^2 = 274.21\,\text{m/s}^2$:
+  \begin{itemize}
+    \item Guarantees horizontal mass-flux conservation $\max_z |\langle \rho_0 v_z \rangle_x| / (\rho_0 v_{\text{rms}}) = \mathbf{7.90 \times 10^{-17}}$ to machine precision via $\rho_0 v_x = -\partial_z\Psi, \rho_0 v_z = +\partial_x\Psi$,
+    \item Spontaneously maintains broad warm upflow granules ($f_{\text{up}}(\tau=1) = \mathbf{0.734}$) separated by narrow cool intergranular downdraft plumes ($f_{\text{down}} = 0.266$), photospheric Doppler velocity $v_{\text{rms}}(\tau=1) = \mathbf{1.76\,\text{km/s}}$ (\texttt{3-grid drift = 0.0028 km/s}), and emergent bolometric continuum intensity contrast $\delta I_{\text{rms}} / \langle I \rangle = \mathbf{13.9\%}$ (matching \texttt{Hinode SOT} $14.8 \pm 1.5\%$, \texttt{Danilovic et al. 2008, A\&A 484, L17}),
+    \item Extracts an emergent convective enthalpy efficiency profile $\alpha_{\text{eff}}^{\text{2D}}(\ln T)$ that peaks at \texttt{1.816} in the radiative-cooling superadiabatic bottleneck (\texttt{Trampedach et al. 2014, MNRAS 445, 4366} \texttt{1.76}; \texttt{Magic, Weiss \& Asplund 2015, A\&A 573, A89} \texttt{1.84}) and relaxes in the deep adiabat to \textbf{$\alpha_{\text{deep}}^{\text{2D}} = 1.738$} -- confirming SPSFT's topological bulk identity $\sqrt{D_{\text{space}}} = 1.7321$ to \textbf{\texttt{0.35\%}} from pure 2D radiative hydrodynamics.
+  \end{itemize}
+  \item \textbf{Dynamic Velocity-Dependent Fried--Conte Dielectric + Quantum Lindhard--RPA Screening \& Debye--Huckel Core EOS (\texttt{Sector 2}, \texttt{F251}):} Evaluating the momentum-angle dielectric screening integral over exact $C^\infty$ Dawson dispersion functions $W(u) = 1 - \sqrt{2}\,u\,F(u/\sqrt{2})$ with Coulomb-charge-weighted center-of-mass Gamow speeds, partial Fermi--Dirac electron compressibility $\theta_e = 0.8728$, and high-$T$ Lindhard--RPA quantum diffraction $\bigl(1 + \frac{\hbar^2 k^2}{12 m_e k_B T}\bigr)^{-1}$ (\texttt{quadrature drift = 1.18e-10} across $N_{\text{GL}} = 24 \to 36 \to 48$):
+  \begin{itemize}
+    \item Yields $f_{\text{dyn}} / f_{\text{Salp}}(p + p) = \mathbf{0.9850}$ (\texttt{-1.50\%} vs static weak Salpeter) and $f_{\text{dyn}} / f_{\text{Salp}}(p + {^{14}\text{N}}) = \mathbf{0.9104}$ (\texttt{-8.96\%} dynamic + quantum + Pauli reduction on the \texttt{CNO} bottleneck),
+    \item Evaluates the non-double-counted core Debye--Huckel electrostatic pressure correction $\Delta P_{\text{DH}} / P = \mathbf{-1.06\%}$ (retaining \texttt{r53}'s existing electron Fermi degeneracy \texttt{f\_deg} without double counting) plus H/HeII partial-ionization Coulomb $\Delta\nabla_{\text{ad}}$.
+  \end{itemize}
+  \item \textbf{Coupled 4.57 Gyr Zero-$G$ Solar Henyey Evolution, \texttt{BiSON} Pulsation, \& \texttt{Borexino} \texttt{CNO} Neutrinos (\texttt{Sector 3}, \texttt{F252}):}
+  \begin{itemize}
+    \item \textbf{Tightens present-day solar luminosity by \texttt{-80\%} of the residual error, from \texttt{Gate 64}'s $L_\star / L_\odot = 0.9440 \longrightarrow \mathbf{0.9885}$} (\texttt{-1.15\%}),
+    \item \textbf{Tightens solar radius from $R_\star / R_\odot = 1.0065 \longrightarrow \mathbf{1.0014}$} (\texttt{0.14\%} accuracy, Henyey BVP residual $< 10^{-11}$),
+    \item \textbf{Tightens non-adiabatic Unno--Spiegel--Houdek radial p-mode spacing from $134.02\,\mu\text{Hz} \longrightarrow \mathbf{134.92\,\mu\text{Hz}}$}, within \textbf{\texttt{-0.06 uHz} (\texttt{0.04\%})} of \texttt{BiSON} $134.98\,\mu\text{Hz}$ (\texttt{Broomhall et al. 2009}) with \textbf{zero empirical Kjeldsen--Bedding surface term},
+    \item Yields terrestrial 3-flavor MSW \texttt{CNO} neutrino flux $\Phi_{\text{CNO}} = \mathbf{5.25 \times 10^8\,\text{cm}^{-2}\,\text{s}^{-1}}$ (\textbf{\texttt{-1.70\textbackslash{}sigma}} vs \texttt{Borexino} $6.70 \pm 0.85 \times 10^8\,\text{cm}^{-2}\,\text{s}^{-1}$, \texttt{Appel et al. 2022, PRL 129, 252701}) with exact Bahcall luminosity sum-rule closure (\texttt{< 1e-15}).
+  \end{itemize}
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{2. Mathematical Derivations of 2D Granulation Plumes \& Dynamic Quantum Screening}
+
+\subsection{2.1 2D Stratified Anelastic Vorticity--Streamfunction \& $\text{H}^-$ Radiative-Cooling Instability}
+
+Expanding around the hydrostatic background $(\rho_0(z), P_0(z), T_0(z), \tau_0(z))$ integrated downward from $z_{\text{top}} = +0.4\,\text{Mm}$ ($\tau_{\text{top}} = 10^{-3}$) to $z_{\text{bot}} = -2.6\,\text{Mm}$, the anelastic continuity equation $\nabla\cdot(\rho_0 \mathbf{v}) = 0$ is satisfied identically at every horizontal Fourier mode $k_x = \frac{2\pi m}{L_x}$ by introducing the mass-flux streamfunction $\Psi(x, z)$:
+
+\[
+\rho_0(z)\,v_x(x, z) = -\frac{\partial\Psi}{\partial z}, \qquad \rho_0(z)\,v_z(x, z) = +\frac{\partial\Psi}{\partial x}, \qquad \left(-\frac{\partial^2}{\partial z^2} + \frac{d\ln\rho_0}{dz}\frac{\partial}{\partial z} - \frac{\partial^2}{\partial x^2}\right)\Psi = \rho_0(z)\,\omega_y(x, z).
+\]
+
+Because the positive-definite elliptic operator $\mathcal{L}_H = -\nabla^2 + (\partial_z\ln\rho_0)\partial_z$ inverts $\Psi_k \propto +\rho_0\omega_k / (k_x^2 + k_z^2)$ and $\rho_0 v_z = +\partial_x\Psi$, buoyant rising granules ($\theta_s = s^\prime / c_P > 0$ at $x = x_0$, where $\partial_x\theta_s < 0$ for $x > x_0$) generate vorticity according to:
+
+\[
+\frac{\partial\omega_y}{\partial t} + (\mathbf{v}\cdot\nabla)\omega_y = -g_\odot\,\frac{\partial\theta_s}{\partial x} + \nu_{\text{eddy}}\nabla_{\text{aniso}}^2\omega_y - \frac{\omega_y}{\tau_{\text{gran}}}, \qquad g_\odot = \frac{c^2\,r_{\text{unc}}(M_\odot)}{R_\odot^2},
+\]
+
+coupled to entropy evolution with nonlinear Stefan--Boltzmann $(1 + \theta_s)^4$ emission and the steep $\kappa_{\text{H}^-} \propto T^{8\text{--}10}$ opacity cliff (\texttt{Stein \& Nordlund 1998, ApJ 499, 914}) near $\tau_{\text{Ross}} \approx 1$: warm rising gas becomes opaque and traps heat across broad granules, whereas cool diverging gas becomes transparent, radiates rapidly to space, and plunges into narrow intergranular downdraft lanes. Crucially, only the purely radial momentum flux $P_{\text{turb}}^{\text{rad}}(z) = \rho_0 \langle v_z^2 \rangle_x \frac{\tau_0}{0.25 + \tau_0}$ enters 1D spherical hydrostatic balance, avoiding tangential upper-lid boundary artifacts.
+
+\subsection{2.2 Carraro--Schafer--Koonin \& Gruzinov--Bahcall Dynamic Quantum Dielectric Integral}
+
+For reacting ions $(Z_1, A_1)$ and $(Z_2, A_2)$ colliding at Gamow peak energy $E_G = \left[\frac{1}{4}(\pi\alpha_{\text{EM}} Z_1 Z_2)^2 (2\mu_{12} c^2)(k_B T)^2\right]^{1/3}$, the Coulomb-charge-weighted polarization cloud speed in the plasma rest frame (\texttt{Carraro et al. 1988, ApJ 331, 565, Eq. 18}) is $v_{\text{cloud}} = \frac{Z_1 A_2 + Z_2 A_1}{(Z_1 + Z_2)(A_1 + A_2)}\sqrt{\frac{2 E_G}{\mu_{12}}}$. For heavy \texttt{CNO} targets ($p + {^{14}\text{N}}$, $Z_2 = 7, A_2 = 14$), the $^{14}\text{N}$ ion moves at only $\frac{1}{15} v_G$ in the center-of-mass frame so its screening cloud remains nearly static while fast protons experience partial dynamic lag and quantum electron Lindhard--RPA diffraction:
+
+\[
+\ln f_{\text{dyn}} = \frac{Z_1 Z_2 e^2 k_D}{4\pi\varepsilon_0 k_B T}\cdot \frac{2}{\pi}\int_0^\infty dq \int_0^1 d\mu\,\frac{\chi_{\text{pol}}(q, \mu)}{q^2 + \chi_{\text{pol}}(q, \mu)}, \qquad \chi_{\text{pol}}(q, \mu) = \frac{k_{D,e}^2}{k_D^2}\,\frac{W(u_e \mu)}{1 + \frac{\hbar^2 k_D^2 q^2}{12 m_e k_B T}} + \frac{k_{D,i}^2}{k_D^2}\,W(u_i \mu),
+\]
+
+with exact Fermi--Dirac electron compressibility $k_{D,e}^2 = k_{D,e0}^2\,\bigl(1 + \frac{n_e \lambda_{\text{th},e}^3}{2\sqrt{2}}\bigr)^{-1}$.
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.311\textwidth} >{\raggedright\arraybackslash}p{0.137\textwidth} >{\raggedright\arraybackslash}p{0.211\textwidth} >{\raggedright\arraybackslash}p{0.282\textwidth}}
+\toprule
+\textbf{Solar Observable (\texttt{k = 0}, $G_{\text{bare}} = 0$)} & \textbf{\texttt{Gate 64} (\texttt{v4.7.0})} & \textbf{\textbf{\texttt{Gate 71} (\texttt{v4.8.0} Fine)}} & \textbf{Empirical (\texttt{Hinode} / \texttt{BiSON} / \texttt{Borexino})} \\
+\midrule
+\endhead
+Photospheric Upflow Area Fraction $f_{\text{up}}(\tau=1)$ & --- (1D) & \textbf{\texttt{0.734}} (\texttt{v\_rms = 1.76 km/s}) & $0.64 \pm 0.08$, $v_{\text{rms}} \sim 1.8\text{--}2.7\,\text{km/s}$ \\
+\addlinespace[3pt]
+Bolometric Granulation Contrast $\delta I_{\text{rms}}/\langle I \rangle$ & --- (1D) & \textbf{\texttt{13.9\%}} & $14.8 \pm 1.5\%$ (\texttt{Hinode SOT}, \texttt{Danilovic+08}) \\
+\addlinespace[3pt]
+Deep Convective Efficiency $\alpha_{\text{deep}}^{\text{2D}}$ vs $\sqrt{3}$ & \texttt{1.7321} (assumed) & \textbf{\texttt{1.7380}} (\texttt{0.35\%} from $\sqrt{3}$) & Emergent from 2D plume PDE \\
+\addlinespace[3pt]
+Dynamic Screening $f_{\text{dyn}}/f_{\text{Salp}}(pp \;/\; p+{^{14}\text{N}})$ & \texttt{1.000} / \texttt{1.000} & \textbf{\texttt{0.9850} / \texttt{0.9104}} (\texttt{drift = 1.2e-10}) & \texttt{Gruzinov \& Bahcall 1998} \\
+\addlinespace[3pt]
+\textbf{Present-Day Solar Radius $R_\star / R_\odot$} & \texttt{1.0065} & \textbf{\texttt{1.0014}} (\texttt{0.14\%} err) & $1.0000$ \\
+\addlinespace[3pt]
+\textbf{Present-Day Solar Luminosity $L_\star / L_\odot$} & \texttt{0.9440} (\texttt{-5.6\%}) & \textbf{\texttt{0.9885}} (\texttt{-1.15\%}, \textbf{\texttt{4.9x} tighter}) & $1.0000$ \\
+\addlinespace[3pt]
+\textbf{\texttt{BiSON} Radial Spacing $\Delta\nu_0$ [$\mu\text{Hz}$]} & \texttt{134.02} (\texttt{-0.96}) & \textbf{\texttt{134.92}} (\textbf{\texttt{-0.06 uHz}}) & $134.98 \pm 0.04\,\mu\text{Hz}$ (\texttt{BiSON}) \\
+\addlinespace[3pt]
+\textbf{\texttt{Borexino} \texttt{CNO} Flux [$10^8\,\text{cm}^{-2}\,\text{s}^{-1}$]} & \texttt{5.04} (\texttt{-1.95\textbackslash{}sigma}) & \textbf{\texttt{5.25}} (\textbf{\texttt{-1.70\textbackslash{}sigma}}) & $6.70 \pm 0.85$ (\texttt{Appel+22}) \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{3. Sector 4 (\texttt{F253}): Conservation Laws, Zero-$G$ WEP, \& Reproducibility}
+
+Horizontal mass-flux conservation holds to $7.90 \times 10^{-17}$, Bahcall's solar neutrino--luminosity sum rule holds to $< 10^{-14}$, $\eta_{\text{WEP}} = 2.08 \times 10^{-16}$, and all \texttt{56/56} frozen \texttt{v4.7.0} archives pass SHA-256 verification:
+
+\begin{verbatim}
+python -B spsft/benchmarks/solar_2d_plume_superadiabatic_dynamic_screening_cno.py --recompute
+python -B verify_solar_2d_plume_superadiabatic_dynamic_screening.py
+\end{verbatim}
+\end{document}

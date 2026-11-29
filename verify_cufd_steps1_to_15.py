@@ -98,7 +98,7 @@ def main() -> None:
     # 2. Verify Step 15 continuum JSON archive and derivation manuscript
     jp15 = ROOT / "step15_continuum_results.json"
     assert jp15.exists() and jp15.stat().st_size > 25000, f"Missing or incomplete {jp15.name}"
-    doc15 = ROOT / "cufd_step1_to_step15_zero_g_uncertainty_derivation.md"
+    doc15 = ROOT / "spsft_step1_to_step15_zero_g_uncertainty_derivation.md"
     assert doc15.exists() and doc15.stat().st_size > 18000, f"Missing or incomplete {doc15.name}"
 
     data9 = json.loads((ROOT / "step9_continuum_results.json").read_text(encoding="utf-8"))

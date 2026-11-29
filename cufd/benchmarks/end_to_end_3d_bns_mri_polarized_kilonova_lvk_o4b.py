@@ -11,7 +11,7 @@ Strict First-Principles Zero-G, Zero-Knob & Open-Results Guarantees:
       - Directly couples Gate 66's 3D quarter-km FMR BNS dynamical ejecta (M_dyn, v_dyn, Y_e),
         Gate 89's 3D shearing-box ideal-MHD MRI turbulent secular torus wind (alpha_MRI = 0.0439,
         M_wind = 0.0564 M_sun, <Y_e> = 0.245), Step 24's 254Cf spontaneous-fission heating, and
-        Gate 86's 32-ion Stages I-IV (q = 0..+3) 4f/5f Saha-coupled Dirac opacities inside a
+        Gate 86's 32-ion Stages I-IV (q = 0.+3) 4f/5f Saha-coupled Dirac opacities inside a
         unified 3D Monte Carlo Sobolev + Stokes (I, Q, U) radiative-transfer pipeline.
       - Couples intrinsic 3D ejecta Stokes (q_int, u_int) vectorially with NGC 4993's measured
         Milky Way interstellar dust Serkowski foreground (Covino et al. 2017; Bulla et al. 2019),

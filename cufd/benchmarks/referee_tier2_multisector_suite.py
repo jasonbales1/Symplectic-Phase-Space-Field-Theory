@@ -968,14 +968,14 @@ def verify_manuscript_and_citation_sync() -> dict:
     root_dir = Path(__file__).resolve().parents[2]
     target_docs = [
         "README.md",
-        "cufd_summary_paper.md",
-        "cufd_theoretical_and_numerical_report.md",
+        "spsft_summary_paper.md",
+        "spsft_theoretical_and_numerical_report.md",
         "causal_dependency_graph_and_predictions.md",
-        "cufd_paper1_macroscopic_uncertainty_dynamics.md",
-        "cufd_paper2_subatomic_and_nuclear_hierarchy.md",
-        "cufd_trilogy_part1_emergent_gravity_from_overlapping_uncertainty.md",
-        "cufd_trilogy_part2_galaxies_clusters_and_zero_gravity_cosmology.md",
-        "cufd_trilogy_part3_subatomic_and_nuclear_scale_foundation.md",
+        "spsft_paper1_macroscopic_uncertainty_dynamics.md",
+        "spsft_paper2_subatomic_and_nuclear_hierarchy.md",
+        "spsft_trilogy_part1_emergent_gravity_from_overlapping_uncertainty.md",
+        "spsft_trilogy_part2_galaxies_clusters_and_zero_gravity_cosmology.md",
+        "spsft_trilogy_part3_subatomic_and_nuclear_scale_foundation.md",
     ]
     required_citations = [
         "Zaldarriaga & Harari",
@@ -1334,13 +1334,13 @@ def verify_manuscript_and_citation_sync() -> dict:
 
     readme_text = (root_dir / "README.md").read_text(encoding="utf-8") if (root_dir / "README.md").exists() else ""
     summary_text = (
-        (root_dir / "cufd_summary_paper.md").read_text(encoding="utf-8")
-        if (root_dir / "cufd_summary_paper.md").exists()
+        (root_dir / "spsft_summary_paper.md").read_text(encoding="utf-8")
+        if (root_dir / "spsft_summary_paper.md").exists()
         else ""
     )
     report_text = (
-        (root_dir / "cufd_theoretical_and_numerical_report.md").read_text(encoding="utf-8")
-        if (root_dir / "cufd_theoretical_and_numerical_report.md").exists()
+        (root_dir / "spsft_theoretical_and_numerical_report.md").read_text(encoding="utf-8")
+        if (root_dir / "spsft_theoretical_and_numerical_report.md").exists()
         else ""
     )
     combined_bib_text = readme_text + "\n" + summary_text + "\n" + report_text
@@ -1407,11 +1407,11 @@ def verify_manuscript_and_citation_sync() -> dict:
 
     v4_updated_targets = [
         "README.md",
-        "cufd_summary_paper.md",
-        "cufd_theoretical_and_numerical_report.md",
-        "cufd_trilogy_part1_emergent_gravity_from_overlapping_uncertainty.md",
-        "cufd_trilogy_part2_galaxies_clusters_and_zero_gravity_cosmology.md",
-        "cufd_trilogy_part3_subatomic_and_nuclear_scale_foundation.md",
+        "spsft_summary_paper.md",
+        "spsft_theoretical_and_numerical_report.md",
+        "spsft_trilogy_part1_emergent_gravity_from_overlapping_uncertainty.md",
+        "spsft_trilogy_part2_galaxies_clusters_and_zero_gravity_cosmology.md",
+        "spsft_trilogy_part3_subatomic_and_nuclear_scale_foundation.md",
     ]
     v4_updated_docs = []
     for doc_name in v4_updated_targets:
@@ -1453,7 +1453,7 @@ def verify_manuscript_and_citation_sync() -> dict:
         })
 
     derivation_track_cits = {
-        "cufd_brl_64comp_faddeev_qcd_derivation.md": [
+        "spsft_brl_64comp_faddeev_qcd_derivation.md": [
             "Chang & Roberts",
             "Eichmann, Alkofer, Krassnigg & Nicmorus",
             "Munczek",
@@ -1463,7 +1463,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "PDG",
             "Retey",
         ],
-        "cufd_step17_chiral_svm_aqcm_amd_bbn_derivation.md": [
+        "spsft_step17_chiral_svm_aqcm_amd_bbn_derivation.md": [
             "Varga, K. & Suzuki, Y.",
             "Fujita, J.-I. & Miyazawa, H.",
             "Stadler",
@@ -1482,7 +1482,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Pitrou",
             "Fields",
         ],
-        "cufd_sigma_merger_multilevel_fmr_gwosc_derivation.md": [
+        "spsft_sigma_merger_multilevel_fmr_gwosc_derivation.md": [
             "Kreiss & Oliger",
             "Gundlach",
             "Banyuls",
@@ -1501,7 +1501,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "GW190521",
             "WGS-84",
         ],
-        "cufd_cosmic_web_128_weno5_reionization_derivation.md": [
+        "spsft_cosmic_web_128_weno5_reionization_derivation.md": [
             "Jiang & Shu",
             "Spruce & Speares",
             "Shu & Osher",
@@ -1523,7 +1523,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Sheth",
             "Robertson",
         ],
-        "cufd_kilonova_64grp_cqrpa_henyey_kaon_derivation.md": [
+        "spsft_kilonova_64grp_cqrpa_henyey_kaon_derivation.md": [
             "Shlomo & Bertsch",
             "Hamamoto",
             "Matsuo",
@@ -1585,7 +1585,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "KOTO",
             "Particle Data Group",
         ],
-        "cufd_faddeev_2b_exchange_pin_derivation.md": [
+        "spsft_faddeev_2b_exchange_pin_derivation.md": [
             "Oettel, Pichowsky & von Smekal",
             "Gross & Riska",
             "Eichmann & Fischer",
@@ -1605,7 +1605,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Cottingham",
             "Particle Data Group",
         ],
-        "cufd_step18_srg_3nf_aqcm_bbn_derivation.md": [
+        "spsft_step18_srg_3nf_aqcm_bbn_derivation.md": [
             "Wegner",
             "Bogner",
             "Furnstahl",
@@ -1620,7 +1620,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Mossa",
             "Cooke",
         ],
-        "cufd_cqrpa_rearrangement_64grp_fluorescence_derivation.md": [
+        "spsft_cqrpa_rearrangement_64grp_fluorescence_derivation.md": [
             "Lipparini",
             "Stringari",
             "Arima",
@@ -1637,7 +1637,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Waxman",
             "Watson",
         ],
-        "cufd_cmb_theta_star_oblique_mergers_derivation.md": [
+        "spsft_cmb_theta_star_oblique_mergers_derivation.md": [
             "Bertschinger",
             "Bashinsky",
             "Seljak",
@@ -1655,7 +1655,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Mahdavi",
             "Jee",
         ],
-        "cufd_r53_nlo_chiral_kaon_nnlo_etacc_henyey_derivation.md": [
+        "spsft_r53_nlo_chiral_kaon_nnlo_etacc_henyey_derivation.md": [
             "Ikeda",
             "Sakurai",
             "Gorbahn",
@@ -1669,7 +1669,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Thoul",
             "Wishart",
         ],
-        "cufd_step19_srg_4nf_tensor_svm_faddeev_bbn_derivation.md": [
+        "spsft_step19_srg_4nf_tensor_svm_faddeev_bbn_derivation.md": [
             "Wegner",
             "Epelbaum",
             "Roth",
@@ -1681,7 +1681,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Saito",
             "Cooke",
         ],
-        "cufd_brl_avwti_pion_meson_axial_derivation.md": [
+        "spsft_brl_avwti_pion_meson_axial_derivation.md": [
             "Curtis",
             "Pennington",
             "Maris",
@@ -1695,7 +1695,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Rarita",
             "Schwinger",
         ],
-        "cufd_bns_finite_temp_hyperon_gw151226_derivation.md": [
+        "spsft_bns_finite_temp_hyperon_gw151226_derivation.md": [
             "Sommerfeld",
             "Constantinou",
             "Bauswein",
@@ -1709,7 +1709,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "GW151226",
             "GW170817",
         ],
-        "cufd_spt3g_d1_nlo_sphaleron_theta_star_derivation.md": [
+        "spsft_spt3g_d1_nlo_sphaleron_theta_star_derivation.md": [
             "Camphuis",
             "Balkenhol",
             "Quan",
@@ -1717,7 +1717,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Louis",
             "SPT-3G",
         ],
-        "cufd_qrpa_2qp_pvc_step15_bns_derivation.md": [
+        "spsft_qrpa_2qp_pvc_step15_bns_derivation.md": [
             "Matsuo",
             "Tselyaev",
             "Litvinova",
@@ -1729,7 +1729,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Constantinou",
             "GW170817",
         ],
-        "cufd_minkowski_twomeson_omnes_a1_delta_derivation.md": [
+        "spsft_minkowski_twomeson_omnes_a1_delta_derivation.md": [
             "Frazer",
             "Fulco",
             "Bernard",
@@ -1740,7 +1740,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Pascalutsa",
             "Vanderhaeghen",
         ],
-        "cufd_step20_quark_cd_ce_rgm_fy4b_bbn_derivation.md": [
+        "spsft_step20_quark_cd_ce_rgm_fy4b_bbn_derivation.md": [
             "Jaffe",
             "Gazit",
             "Quaglioni",
@@ -1752,7 +1752,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Fonseca",
             "Cooke",
         ],
-        "cufd_solar_line_opacity_2d_kn_3filament_a520_derivation.md": [
+        "spsft_solar_line_opacity_2d_kn_3filament_a520_derivation.md": [
             "Bethe",
             "Salpeter",
             "Slater",
@@ -1764,7 +1764,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Jee",
             "Basu",
         ],
-        "cufd_cmb_hyrec_multilevel_ew3d_pk_derivation.md": [
+        "spsft_cmb_hyrec_multilevel_ew3d_pk_derivation.md": [
             "Hirata",
             "Chluba",
             "Klinkhamer",
@@ -1776,7 +1776,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Alam",
             "Camphuis",
         ],
-        "cufd_wetterich_frg_6field_action_derivation.md": [
+        "spsft_wetterich_frg_6field_action_derivation.md": [
             "Wetterich",
             "Litim",
             "Sakharov",
@@ -1788,7 +1788,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Dirac",
             "Bergmann",
         ],
-        "cufd_step21_dpg_mec_n3lo_3nf_gamow_hoyle_derivation.md": [
+        "spsft_step21_dpg_mec_n3lo_3nf_gamow_hoyle_derivation.md": [
             "Bernard",
             "Epelbaum",
             "Krebs",
@@ -1800,7 +1800,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Adelberger",
             "Cooke",
         ],
-        "cufd_solar_lsj_fano_opacity_mb22_helioseismology_derivation.md": [
+        "spsft_solar_lsj_fano_opacity_mb22_helioseismology_derivation.md": [
             "Asplund",
             "Basu",
             "Broomhall",
@@ -1812,7 +1812,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Magg",
             "Roxburgh",
         ],
-        "cufd_bns_m1_neutrino_4f_lanthanide_odd_gw_derivation.md": [
+        "spsft_bns_m1_neutrino_4f_lanthanide_odd_gw_derivation.md": [
             "Minerbo",
             "Shibata",
             "Foucart",
@@ -1825,7 +1825,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "GW190412",
             "GW190814",
         ],
-        "cufd_solar_nonlocal_overshoot_tachocline_surface_derivation.md": [
+        "spsft_solar_nonlocal_overshoot_tachocline_surface_derivation.md": [
             "Kuhfu",
             "Zahn",
             "Spiegel",
@@ -1836,7 +1836,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Dziembowski",
             "Magg",
         ],
-        "cufd_cmb_2ndorder_mode_coupling_joint627_derivation.md": [
+        "spsft_cmb_2ndorder_mode_coupling_joint627_derivation.md": [
             "Gordon",
             "Weinberg",
             "Kaiser",
@@ -1846,7 +1846,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Alam",
             "DESI",
         ],
-        "cufd_step22_axial_2b_gt_dwba_crex_prex2_derivation.md": [
+        "spsft_step22_axial_2b_gt_dwba_crex_prex2_derivation.md": [
             "Gysbers",
             "Park",
             "Marcucci",
@@ -1856,7 +1856,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "PREX-2",
             "Acharya",
         ],
-        "cufd_gwosc_o3_asymmetric_strain_barnes_5f_kn_derivation.md": [
+        "spsft_gwosc_o3_asymmetric_strain_barnes_5f_kn_derivation.md": [
             "Barnes",
             "Zhu",
             "Kasen",
@@ -1867,7 +1867,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "GW190814",
             "GW200115",
         ],
-        "cufd_su3_hyperon_64comp_faddeev_ns_bridge_derivation.md": [
+        "spsft_su3_hyperon_64comp_faddeev_ns_bridge_derivation.md": [
             "Eichmann",
             "Sanchis-Alepuz",
             "Ademollo",
@@ -1878,7 +1878,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Millener",
             "J-PARC",
         ],
-        "cufd_step23_hfb_spin_orbit_gammaz_dwba_pves_derivation.md": [
+        "spsft_step23_hfb_spin_orbit_gammaz_dwba_pves_derivation.md": [
             "Otsuka",
             "Esbensen",
             "Bertozzi",
@@ -1888,7 +1888,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "CREX",
             "PREX-2",
         ],
-        "cufd_solar_nongray_surface_nonadiabatic_cno_derivation.md": [
+        "spsft_solar_nongray_surface_nonadiabatic_cno_derivation.md": [
             "Hopf",
             "Chandrasekhar",
             "Elsasser",
@@ -1897,7 +1897,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Basu",
             "Broomhall",
         ],
-        "cufd_cmb_3flavor_nu_boltzmann_qed_theta_audit_derivation.md": [
+        "spsft_cmb_3flavor_nu_boltzmann_qed_theta_audit_derivation.md": [
             "Froustey",
             "Pitrou",
             "Mangano",
@@ -1906,7 +1906,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Cooke",
             "SPT-3G",
         ],
-        "cufd_chiral_su3_ynn_3bf_hypernuclei_bns_fmr_derivation.md": [
+        "spsft_chiral_su3_ynn_3bf_hypernuclei_bns_fmr_derivation.md": [
             "Petschauer",
             "Haidenbauer",
             "Oka",
@@ -1917,7 +1917,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Hayakawa",
             "Choudhury",
         ],
-        "cufd_kilonova_2comp_nebular_te3_o3b_gwosc_derivation.md": [
+        "spsft_kilonova_2comp_nebular_te3_o3b_gwosc_derivation.md": [
             "Isi",
             "Giesler",
             "Schutz",
@@ -1931,7 +1931,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "GW200311",
             "AT2023vfi",
         ],
-        "cufd_step24_actinide_superheavy_dirac_hfb_fission_derivation.md": [
+        "spsft_step24_actinide_superheavy_dirac_hfb_fission_derivation.md": [
             "Strutinsky",
             "Angeli",
             "RIPL-3",
@@ -1940,7 +1940,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Hill",
             "AME2020",
         ],
-        "cufd_step25_nonlocal_dirac_fock_yukawa_lsym_pves_derivation.md": [
+        "spsft_step25_nonlocal_dirac_fock_yukawa_lsym_pves_derivation.md": [
             "Bouyssy",
             "Long",
             "Hugenholtz",
@@ -1953,7 +1953,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Roca-Maza",
             "MESA",
         ],
-        "cufd_zero_g_molecular_planetary_browndwarf_whitedwarf_derivation.md": [
+        "spsft_zero_g_molecular_planetary_browndwarf_whitedwarf_derivation.md": [
             "Wind",
             "Sugiura",
             "Weinbaum",
@@ -1967,7 +1967,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Sirius B",
             "Joyce",
         ],
-        "cufd_solar_2d_plume_superadiabatic_dynamic_screening_derivation.md": [
+        "spsft_solar_2d_plume_superadiabatic_dynamic_screening_derivation.md": [
             "Nordlund",
             "Stein",
             "Trampedach",
@@ -1980,7 +1980,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "BiSON",
             "Borexino",
         ],
-        "cufd_cmb_fokker_planck_lyalpha_raman_tightcoupling_derivation.md": [
+        "spsft_cmb_fokker_planck_lyalpha_raman_tightcoupling_derivation.md": [
             "Hirata",
             "Chluba",
             "Rybicki",
@@ -1993,7 +1993,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Simons Observatory",
             "CMB-S4",
         ],
-        "cufd_galactic_efe_globular_clusters_dwarf_spheroidals_3d_derivation.md": [
+        "spsft_galactic_efe_globular_clusters_dwarf_spheroidals_3d_derivation.md": [
             "Bekenstein",
             "Milgrom",
             "McGaugh",
@@ -2004,7 +2004,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Crater II",
             "Antlia II",
         ],
-        "cufd_kilonova_3d_sobolev_montecarlo_line_transfer_derivation.md": [
+        "spsft_kilonova_3d_sobolev_montecarlo_line_transfer_derivation.md": [
             "Lucy",
             "Kasen",
             "Bulla",
@@ -2017,7 +2017,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Covino",
             "FORS2",
         ],
-        "cufd_hypernuclear_rpa_core_polarization_rearrangement_derivation.md": [
+        "spsft_hypernuclear_rpa_core_polarization_rearrangement_derivation.md": [
             "Brueckner",
             "Hugenholtz",
             "Van Hove",
@@ -2029,7 +2029,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Minato",
             "Hagino",
         ],
-        "cufd_relativistic_atomic_tower_dhfb_qed_apv_derivation.md": [
+        "spsft_relativistic_atomic_tower_dhfb_qed_apv_derivation.md": [
             "Gumberidze",
             "Wood",
             "Uehling",
@@ -2037,7 +2037,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Slater",
             "Villar",
         ],
-        "cufd_zero_g_bloch_crystal_solids_prem_core_derivation.md": [
+        "spsft_zero_g_bloch_crystal_solids_prem_core_derivation.md": [
             "Bloch",
             "Madelung",
             "Debye",
@@ -2047,14 +2047,14 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Dziewonski",
             "PREM",
         ],
-        "cufd_cmb_frg_horizon_winding_desi_dr2_triangle_derivation.md": [
+        "spsft_cmb_frg_horizon_winding_desi_dr2_triangle_derivation.md": [
             "Wetterich",
             "Litim",
             "DESI",
             "SPT-3G",
             "Planck",
         ],
-        "cufd_dispersive_omnes_gminus2_hvp_strangeness_derivation.md": [
+        "spsft_dispersive_omnes_gminus2_hvp_strangeness_derivation.md": [
             "Gounaris",
             "Sakurai",
             "Borsanyi",
@@ -2062,7 +2062,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "FLAG",
             "Qweak",
         ],
-        "cufd_galactic_3d_bar_pattern_gaia_wide_binaries_derivation.md": [
+        "spsft_galactic_3d_bar_pattern_gaia_wide_binaries_derivation.md": [
             "Cuomo",
             "Tremaine",
             "Weinberg",
@@ -2070,13 +2070,13 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Banik",
             "Milgrom",
         ],
-        "cufd_bns_viscous_torus_lvk_o4a_gw230529_derivation.md": [
+        "spsft_bns_viscous_torus_lvk_o4a_gw230529_derivation.md": [
             "Metzger",
             "Fernandez",
             "GW230529",
             "Hinderer",
         ],
-        "cufd_packaging_pytest_and_latex61_audit_derivation.md": [
+        "spsft_packaging_pytest_and_latex61_audit_derivation.md": [
             "PEP 621",
             "pyproject.toml",
             "unittest",
@@ -2084,7 +2084,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "LaTeX",
             "SHA-256",
         ],
-        "cufd_coupled_upstream_and_blind_predictions_derivation.md": [
+        "spsft_coupled_upstream_and_blind_predictions_derivation.md": [
             "Czarnecki",
             "Marciano",
             "Erler",
@@ -2095,7 +2095,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "MOLLER",
             "MESA P2",
         ],
-        "cufd_dse_bse_rho_omega_gminus2_derivation.md": [
+        "spsft_dse_bse_rho_omega_gminus2_derivation.md": [
             "Guerrero",
             "Pich",
             "Schwinger",
@@ -2105,7 +2105,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "MUonE",
             "NA7",
         ],
-        "cufd_mcdhf_rccsd_atomic_stages14_kilonova_derivation.md": [
+        "spsft_mcdhf_rccsd_atomic_stages14_kilonova_derivation.md": [
             "Perdew",
             "Zunger",
             "Grant",
@@ -2113,7 +2113,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Kasen",
             "Villar",
         ],
-        "cufd_nonlinear_cmb_lensing_ksz_sky_injection_derivation.md": [
+        "spsft_nonlinear_cmb_lensing_ksz_sky_injection_derivation.md": [
             "Madhavacheril",
             "Qu",
             "Ostriker",
@@ -2121,7 +2121,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Weinberg",
             "SPT-3G",
         ],
-        "cufd_live_3d_nbody_bar_gaia_triples_derivation.md": [
+        "spsft_live_3d_nbody_bar_gaia_triples_derivation.md": [
             "Debattista",
             "Sellwood",
             "Tremaine",
@@ -2130,7 +2130,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Chae",
             "Banik",
         ],
-        "cufd_quasiparticle_g0w0_highpt_prem_transitions_derivation.md": [
+        "spsft_quasiparticle_g0w0_highpt_prem_transitions_derivation.md": [
             "Hybertsen",
             "Louie",
             "Hedin",
@@ -2139,7 +2139,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Dziewonski",
             "PREM",
         ],
-        "cufd_coupled_4d_qcd_qed_cottingham_theta_derivation.md": [
+        "spsft_coupled_4d_qcd_qed_cottingham_theta_derivation.md": [
             "Cottingham",
             "Weinberg",
             "Knecht",
@@ -2148,7 +2148,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Camphuis",
             "Gasser",
         ],
-        "cufd_coupled_multichannel_4pi_luscher_gminus2_derivation.md": [
+        "spsft_coupled_multichannel_4pi_luscher_gminus2_derivation.md": [
             "Bernecker",
             "Meyer",
             "Hansen",
@@ -2157,7 +2157,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Borsanyi",
             "MUonE",
         ],
-        "cufd_zero_dm_cosmological_zoom_disk_jwst_derivation.md": [
+        "spsft_zero_dm_cosmological_zoom_disk_jwst_derivation.md": [
             "Freeman",
             "Peebles",
             "Romanowsky",
@@ -2166,7 +2166,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Rizzo",
             "Wittenburg",
         ],
-        "cufd_end_to_end_3d_bns_mri_kilonova_lvk_o4b_derivation.md": [
+        "spsft_end_to_end_3d_bns_mri_kilonova_lvk_o4b_derivation.md": [
             "Bauswein",
             "Radice",
             "Camilletti",
@@ -2175,14 +2175,14 @@ def verify_manuscript_and_citation_sync() -> dict:
             "GW190425",
             "GW241011",
         ],
-        "cufd_eight_dim_holonomy_yukawa_ci_pdf_monograph_derivation.md": [
+        "spsft_eight_dim_holonomy_yukawa_ci_pdf_monograph_derivation.md": [
             "Hosotani",
             "Candelas",
             "Weinberg",
             "Koide",
             "Wilkinson",
         ],
-        "cufd_coupled_pion_loop_bse_3body_faddeev_derivation.md": [
+        "spsft_coupled_pion_loop_bse_3body_faddeev_derivation.md": [
             "Gounaris",
             "Sakurai",
             "Fujita",
@@ -2191,7 +2191,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Knecht",
             "Borsanyi",
         ],
-        "cufd_zero_dm_128cubed_zoom_sn_satellites_derivation.md": [
+        "spsft_zero_dm_128cubed_zoom_sn_satellites_derivation.md": [
             "Hockney",
             "Cioffi",
             "Romanowsky",
@@ -2200,7 +2200,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Banik",
             "Rowland",
         ],
-        "cufd_joint_24walker_mcmc_null_test_v52_derivation.md": [
+        "spsft_joint_24walker_mcmc_null_test_v52_derivation.md": [
             "Goodman",
             "Weare",
             "Gelman",
@@ -2211,7 +2211,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Lelli",
             "Eckert",
         ],
-        "cufd_twoloop_chpt_p6_weinberg_cottingham_derivation.md": [
+        "spsft_twoloop_chpt_p6_weinberg_cottingham_derivation.md": [
             "Bijnens",
             "Colangelo",
             "Ecker",
@@ -2221,7 +2221,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "MUonE",
             "Ignatov",
         ],
-        "cufd_zero_dm_full_volume_gsmf_shear_lyalpha_derivation.md": [
+        "spsft_zero_dm_full_volume_gsmf_shear_lyalpha_derivation.md": [
             "Driver",
             "GAMA",
             "Madau",
@@ -2230,7 +2230,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Chabanier",
             "Euclid",
         ],
-        "cufd_lattice_su3_4d_wilson_string_tension_and_journal_suite_v53_derivation.md": [
+        "spsft_lattice_su3_4d_wilson_string_tension_and_journal_suite_v53_derivation.md": [
             "Wilson",
             "Cabibbo",
             "Marinari",
@@ -2241,7 +2241,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Sommer",
             "FLAG",
         ],
-        "cufd_threeloop_cottingham_and_ew_deltar_derivation.md": [
+        "spsft_threeloop_cottingham_and_ew_deltar_derivation.md": [
             "Cottingham",
             "Gasser",
             "Borsanyi",
@@ -2251,7 +2251,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Awramik",
             "Sirlin",
         ],
-        "cufd_coupled_bbn_yp_recombination_visibility_theta_derivation.md": [
+        "spsft_coupled_bbn_yp_recombination_visibility_theta_derivation.md": [
             "Peebles",
             "Seager",
             "Hirata",
@@ -2261,7 +2261,7 @@ def verify_manuscript_and_citation_sync() -> dict:
             "Camphuis",
             "DESI",
         ],
-        "cufd_lattice_su3_multibeta_continuum_hmc_nf2p1_v54_derivation.md": [
+        "spsft_lattice_su3_multibeta_continuum_hmc_nf2p1_v54_derivation.md": [
             "Duane",
             "Kogut",
             "Susskind",
@@ -2312,86 +2312,86 @@ def verify_manuscript_and_citation_sync() -> dict:
         })
 
     latex_targets = [
-        "cufd_summary_paper.tex",
-        "cufd_trilogy_part1_emergent_gravity.tex",
-        "cufd_trilogy_part2_galaxies_and_cosmology.tex",
-        "cufd_trilogy_part3_subatomic_and_nuclear.tex",
-        "cufd_paper1_macroscopic_uncertainty_dynamics.tex",
-        "cufd_paper2_subatomic_and_nuclear_hierarchy.tex",
-        "cufd_theoretical_and_numerical_report.tex",
+        "spsft_summary_paper.tex",
+        "spsft_trilogy_part1_emergent_gravity.tex",
+        "spsft_trilogy_part2_galaxies_and_cosmology.tex",
+        "spsft_trilogy_part3_subatomic_and_nuclear.tex",
+        "spsft_paper1_macroscopic_uncertainty_dynamics.tex",
+        "spsft_paper2_subatomic_and_nuclear_hierarchy.tex",
+        "spsft_theoretical_and_numerical_report.tex",
         "causal_dependency_graph_and_predictions.tex",
-        "cufd_cosmic_chronology_and_scifi_companion.tex",
-        "cufd_step1_to_step16_zero_g_uncertainty_derivation.tex",
-        "cufd_multigroup_sobolev_kilonova_derivation.tex",
-        "cufd_ew_box_vmd_mec_pvc_derivation.tex",
-        "cufd_brl_64comp_faddeev_qcd_derivation.tex",
-        "cufd_step17_chiral_svm_aqcm_amd_bbn_derivation.tex",
-        "cufd_sigma_merger_multilevel_fmr_gwosc_derivation.tex",
-        "cufd_cosmic_web_128_weno5_reionization_derivation.tex",
-        "cufd_kilonova_64grp_cqrpa_henyey_kaon_derivation.tex",
-        "cufd_faddeev_2b_exchange_pin_derivation.tex",
-        "cufd_step18_srg_3nf_aqcm_bbn_derivation.tex",
-        "cufd_cqrpa_rearrangement_64grp_fluorescence_derivation.tex",
-        "cufd_cmb_theta_star_oblique_mergers_derivation.tex",
-        "cufd_r53_nlo_chiral_kaon_nnlo_etacc_henyey_derivation.tex",
-        "cufd_step19_srg_4nf_tensor_svm_faddeev_bbn_derivation.tex",
-        "cufd_brl_avwti_pion_meson_axial_derivation.tex",
-        "cufd_bns_finite_temp_hyperon_gw151226_derivation.tex",
-        "cufd_spt3g_d1_nlo_sphaleron_theta_star_derivation.tex",
-        "cufd_qrpa_2qp_pvc_step15_bns_derivation.tex",
-        "cufd_minkowski_twomeson_omnes_a1_delta_derivation.tex",
-        "cufd_step20_quark_cd_ce_rgm_fy4b_bbn_derivation.tex",
-        "cufd_solar_line_opacity_2d_kn_3filament_a520_derivation.tex",
-        "cufd_cmb_hyrec_multilevel_ew3d_pk_derivation.tex",
-        "cufd_wetterich_frg_6field_action_derivation.tex",
-        "cufd_step21_dpg_mec_n3lo_3nf_gamow_hoyle_derivation.tex",
-        "cufd_solar_lsj_fano_opacity_mb22_helioseismology_derivation.tex",
-        "cufd_bns_m1_neutrino_4f_lanthanide_odd_gw_derivation.tex",
-        "cufd_solar_nonlocal_overshoot_tachocline_surface_derivation.tex",
-        "cufd_cmb_2ndorder_mode_coupling_joint627_derivation.tex",
-        "cufd_step22_axial_2b_gt_dwba_crex_prex2_derivation.tex",
-        "cufd_gwosc_o3_asymmetric_strain_barnes_5f_kn_derivation.tex",
-        "cufd_su3_hyperon_64comp_faddeev_ns_bridge_derivation.tex",
-        "cufd_step23_hfb_spin_orbit_gammaz_dwba_pves_derivation.tex",
-        "cufd_solar_nongray_surface_nonadiabatic_cno_derivation.tex",
-        "cufd_cmb_3flavor_nu_boltzmann_qed_theta_audit_derivation.tex",
-        "cufd_chiral_su3_ynn_3bf_hypernuclei_bns_fmr_derivation.tex",
-        "cufd_kilonova_2comp_nebular_te3_o3b_gwosc_derivation.tex",
-        "cufd_step24_actinide_superheavy_dirac_hfb_fission_derivation.tex",
-        "cufd_step25_nonlocal_dirac_fock_yukawa_lsym_pves_derivation.tex",
-        "cufd_zero_g_molecular_planetary_browndwarf_whitedwarf_derivation.tex",
-        "cufd_solar_2d_plume_superadiabatic_dynamic_screening_derivation.tex",
-        "cufd_cmb_fokker_planck_lyalpha_raman_tightcoupling_derivation.tex",
-        "cufd_galactic_efe_globular_clusters_dwarf_spheroidals_3d_derivation.tex",
-        "cufd_kilonova_3d_sobolev_montecarlo_line_transfer_derivation.tex",
-        "cufd_hypernuclear_rpa_core_polarization_rearrangement_derivation.tex",
-        "cufd_relativistic_atomic_tower_dhfb_qed_apv_derivation.tex",
-        "cufd_zero_g_bloch_crystal_solids_prem_core_derivation.tex",
-        "cufd_cmb_frg_horizon_winding_desi_dr2_triangle_derivation.tex",
-        "cufd_dispersive_omnes_gminus2_hvp_strangeness_derivation.tex",
-        "cufd_galactic_3d_bar_pattern_gaia_wide_binaries_derivation.tex",
-        "cufd_bns_viscous_torus_lvk_o4a_gw230529_derivation.tex",
-        "cufd_packaging_pytest_and_latex61_audit_derivation.tex",
-        "cufd_coupled_upstream_and_blind_predictions_derivation.tex",
-        "cufd_dse_bse_rho_omega_gminus2_derivation.tex",
-        "cufd_mcdhf_rccsd_atomic_stages14_kilonova_derivation.tex",
-        "cufd_nonlinear_cmb_lensing_ksz_sky_injection_derivation.tex",
-        "cufd_live_3d_nbody_bar_gaia_triples_derivation.tex",
-        "cufd_quasiparticle_g0w0_highpt_prem_transitions_derivation.tex",
-        "cufd_coupled_4d_qcd_qed_cottingham_theta_derivation.tex",
-        "cufd_coupled_multichannel_4pi_luscher_gminus2_derivation.tex",
-        "cufd_zero_dm_cosmological_zoom_disk_jwst_derivation.tex",
-        "cufd_end_to_end_3d_bns_mri_kilonova_lvk_o4b_derivation.tex",
-        "cufd_eight_dim_holonomy_yukawa_ci_pdf_monograph_derivation.tex",
-        "cufd_coupled_pion_loop_bse_3body_faddeev_derivation.tex",
-        "cufd_zero_dm_128cubed_zoom_sn_satellites_derivation.tex",
-        "cufd_joint_24walker_mcmc_null_test_v52_derivation.tex",
-        "cufd_twoloop_chpt_p6_weinberg_cottingham_derivation.tex",
-        "cufd_zero_dm_full_volume_gsmf_shear_lyalpha_derivation.tex",
-        "cufd_lattice_su3_4d_wilson_string_tension_and_journal_suite_v53_derivation.tex",
-        "cufd_threeloop_cottingham_and_ew_deltar_derivation.tex",
-        "cufd_coupled_bbn_yp_recombination_visibility_theta_derivation.tex",
-        "cufd_lattice_su3_multibeta_continuum_hmc_nf2p1_v54_derivation.tex",
+        "spsft_cosmic_chronology_and_scifi_companion.tex",
+        "spsft_step1_to_step16_zero_g_uncertainty_derivation.tex",
+        "spsft_multigroup_sobolev_kilonova_derivation.tex",
+        "spsft_ew_box_vmd_mec_pvc_derivation.tex",
+        "spsft_brl_64comp_faddeev_qcd_derivation.tex",
+        "spsft_step17_chiral_svm_aqcm_amd_bbn_derivation.tex",
+        "spsft_sigma_merger_multilevel_fmr_gwosc_derivation.tex",
+        "spsft_cosmic_web_128_weno5_reionization_derivation.tex",
+        "spsft_kilonova_64grp_cqrpa_henyey_kaon_derivation.tex",
+        "spsft_faddeev_2b_exchange_pin_derivation.tex",
+        "spsft_step18_srg_3nf_aqcm_bbn_derivation.tex",
+        "spsft_cqrpa_rearrangement_64grp_fluorescence_derivation.tex",
+        "spsft_cmb_theta_star_oblique_mergers_derivation.tex",
+        "spsft_r53_nlo_chiral_kaon_nnlo_etacc_henyey_derivation.tex",
+        "spsft_step19_srg_4nf_tensor_svm_faddeev_bbn_derivation.tex",
+        "spsft_brl_avwti_pion_meson_axial_derivation.tex",
+        "spsft_bns_finite_temp_hyperon_gw151226_derivation.tex",
+        "spsft_spt3g_d1_nlo_sphaleron_theta_star_derivation.tex",
+        "spsft_qrpa_2qp_pvc_step15_bns_derivation.tex",
+        "spsft_minkowski_twomeson_omnes_a1_delta_derivation.tex",
+        "spsft_step20_quark_cd_ce_rgm_fy4b_bbn_derivation.tex",
+        "spsft_solar_line_opacity_2d_kn_3filament_a520_derivation.tex",
+        "spsft_cmb_hyrec_multilevel_ew3d_pk_derivation.tex",
+        "spsft_wetterich_frg_6field_action_derivation.tex",
+        "spsft_step21_dpg_mec_n3lo_3nf_gamow_hoyle_derivation.tex",
+        "spsft_solar_lsj_fano_opacity_mb22_helioseismology_derivation.tex",
+        "spsft_bns_m1_neutrino_4f_lanthanide_odd_gw_derivation.tex",
+        "spsft_solar_nonlocal_overshoot_tachocline_surface_derivation.tex",
+        "spsft_cmb_2ndorder_mode_coupling_joint627_derivation.tex",
+        "spsft_step22_axial_2b_gt_dwba_crex_prex2_derivation.tex",
+        "spsft_gwosc_o3_asymmetric_strain_barnes_5f_kn_derivation.tex",
+        "spsft_su3_hyperon_64comp_faddeev_ns_bridge_derivation.tex",
+        "spsft_step23_hfb_spin_orbit_gammaz_dwba_pves_derivation.tex",
+        "spsft_solar_nongray_surface_nonadiabatic_cno_derivation.tex",
+        "spsft_cmb_3flavor_nu_boltzmann_qed_theta_audit_derivation.tex",
+        "spsft_chiral_su3_ynn_3bf_hypernuclei_bns_fmr_derivation.tex",
+        "spsft_kilonova_2comp_nebular_te3_o3b_gwosc_derivation.tex",
+        "spsft_step24_actinide_superheavy_dirac_hfb_fission_derivation.tex",
+        "spsft_step25_nonlocal_dirac_fock_yukawa_lsym_pves_derivation.tex",
+        "spsft_zero_g_molecular_planetary_browndwarf_whitedwarf_derivation.tex",
+        "spsft_solar_2d_plume_superadiabatic_dynamic_screening_derivation.tex",
+        "spsft_cmb_fokker_planck_lyalpha_raman_tightcoupling_derivation.tex",
+        "spsft_galactic_efe_globular_clusters_dwarf_spheroidals_3d_derivation.tex",
+        "spsft_kilonova_3d_sobolev_montecarlo_line_transfer_derivation.tex",
+        "spsft_hypernuclear_rpa_core_polarization_rearrangement_derivation.tex",
+        "spsft_relativistic_atomic_tower_dhfb_qed_apv_derivation.tex",
+        "spsft_zero_g_bloch_crystal_solids_prem_core_derivation.tex",
+        "spsft_cmb_frg_horizon_winding_desi_dr2_triangle_derivation.tex",
+        "spsft_dispersive_omnes_gminus2_hvp_strangeness_derivation.tex",
+        "spsft_galactic_3d_bar_pattern_gaia_wide_binaries_derivation.tex",
+        "spsft_bns_viscous_torus_lvk_o4a_gw230529_derivation.tex",
+        "spsft_packaging_pytest_and_latex61_audit_derivation.tex",
+        "spsft_coupled_upstream_and_blind_predictions_derivation.tex",
+        "spsft_dse_bse_rho_omega_gminus2_derivation.tex",
+        "spsft_mcdhf_rccsd_atomic_stages14_kilonova_derivation.tex",
+        "spsft_nonlinear_cmb_lensing_ksz_sky_injection_derivation.tex",
+        "spsft_live_3d_nbody_bar_gaia_triples_derivation.tex",
+        "spsft_quasiparticle_g0w0_highpt_prem_transitions_derivation.tex",
+        "spsft_coupled_4d_qcd_qed_cottingham_theta_derivation.tex",
+        "spsft_coupled_multichannel_4pi_luscher_gminus2_derivation.tex",
+        "spsft_zero_dm_cosmological_zoom_disk_jwst_derivation.tex",
+        "spsft_end_to_end_3d_bns_mri_kilonova_lvk_o4b_derivation.tex",
+        "spsft_eight_dim_holonomy_yukawa_ci_pdf_monograph_derivation.tex",
+        "spsft_coupled_pion_loop_bse_3body_faddeev_derivation.tex",
+        "spsft_zero_dm_128cubed_zoom_sn_satellites_derivation.tex",
+        "spsft_joint_24walker_mcmc_null_test_v52_derivation.tex",
+        "spsft_twoloop_chpt_p6_weinberg_cottingham_derivation.tex",
+        "spsft_zero_dm_full_volume_gsmf_shear_lyalpha_derivation.tex",
+        "spsft_lattice_su3_4d_wilson_string_tension_and_journal_suite_v53_derivation.tex",
+        "spsft_threeloop_cottingham_and_ew_deltar_derivation.tex",
+        "spsft_coupled_bbn_yp_recombination_visibility_theta_derivation.tex",
+        "spsft_lattice_su3_multibeta_continuum_hmc_nf2p1_v54_derivation.tex",
         "spsft_binary_pulsar_quadrupole_derivation.tex",
     ]
     latex_exports = []
@@ -2419,7 +2419,7 @@ def verify_manuscript_and_citation_sync() -> dict:
         )
         md_equiv = tex_name[:-4] + ".md"
         if (
-            tex_name in ("cufd_summary_paper.tex", "cufd_theoretical_and_numerical_report.tex")
+            tex_name in ("spsft_summary_paper.tex", "spsft_theoretical_and_numerical_report.tex")
             or md_equiv in derivation_track_cits
         ):
             tex_bib_parts.append(tex_norm)

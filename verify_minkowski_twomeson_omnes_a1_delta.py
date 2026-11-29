@@ -4,7 +4,7 @@ Standalone Referee Gate 50 Verifier (Suite [73] / CUFD v4.4.0)
 ==============================================================
 Verifies `cufd/benchmarks/minkowski_twomeson_omnes_a1_delta_closure.py`,
 its cached LF JSON archive `minkowski_twomeson_omnes_a1_delta_continuum_results.json`,
-and its derivation document `cufd_minkowski_twomeson_omnes_a1_delta_derivation.md`.
+and its derivation document `spsft_minkowski_twomeson_omnes_a1_delta_derivation.md`.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "minkowski_twomeson_omnes_a1_delta_closure.py"
-DOC_PATH = REPO_ROOT / "cufd_minkowski_twomeson_omnes_a1_delta_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_minkowski_twomeson_omnes_a1_delta_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "minkowski_twomeson_omnes_a1_delta_continuum_results.json"
 
 REQUIRED_CAUSAL_KEYS: tuple[str, ...] = (

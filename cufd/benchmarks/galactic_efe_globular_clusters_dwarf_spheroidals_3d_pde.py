@@ -2,7 +2,7 @@
 CUFD v4.8.0 — Suite [96] / Referee Gate 73:
 Switch-Free 3D Nonlinear 6-Field Milky Way External-Field-Effect (EFE) Elliptic PDE
 Across Globular Clusters (omega Cen, M15, NGC 2419, Palomar 14) and Classical +
-Ultra-Diffuse Dwarf Spheroidal Satellites (Fornax..Ursa Minor, Crater II & Antlia II)
+Ultra-Diffuse Dwarf Spheroidal Satellites (Fornax.Ursa Minor, Crater II & Antlia II)
 with Zero Dark Matter (Causal Ledger Factors F258-F261).
 
 Strict First-Principles Zero-G, Zero-Dark-Matter & Zero-Knob Constraints:

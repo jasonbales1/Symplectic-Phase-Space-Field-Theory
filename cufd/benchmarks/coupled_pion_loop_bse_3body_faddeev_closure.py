@@ -21,7 +21,7 @@ Strict First-Principles Zero-G, Zero-Knob & Open-Science Guarantees:
         subtraction d_GS(m_pi, m_rho) required by analyticity and Ward-Takahashi F_pi^V(0) === 1),
         plus Gate 92's microscopic K-Kbar (+) 3pi (+) 4pi(a1-pi/omega-pi) RChT channels and
         Luscher 6.272 fm finite-volume box verification. Candidly reports the resulting shift in
-        a_mu^W and a_mu^{HVP,LO} relative to WP20, BMW21, RBC/UKQCD 2023, CMD-3, and Fermilab!
+        a_mu^W and a_mu^{HVP,LO} relative to WP20, BMW21, RBC/UKQCD 2023, CMD-3, and Fermilab.
       - Sector 2 (High-Resolution 5D Irreducible 3-Quark Fujita-Miyazawa Faddeev M_N & O(e^2 p^4)
         Bijnens-Prades Cottingham Delta m_pi): Evaluates >10^8 5D quadrature nodes across 4 nested
         grids in 24-thread Numba `prange` for the irreducible 3-quark Delta(1232) / chiral 2pi

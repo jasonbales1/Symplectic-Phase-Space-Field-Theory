@@ -13,7 +13,7 @@ Field Theory (SPSFT Journal I):
       - Formulates the full 10-component quasilinear unimodular symplectic wave-map system
         L = -(1/2) g_eff^{mu nu}(Sigma) d_mu bar_Sigma_A d_nu bar_Sigma_A in 50-variable
         first-order Lindblom-Scheel Hamiltonian form V_A = (bar_Sigma_A, P_A, D_{x,A}, D_{y,A}, D_{z,A})^T
-        (A = 0..9) with strictly C^infinity entire analytic metric coefficients (ZERO clamps,
+        (A = 0.9) with strictly C^infinity entire analytic metric coefficients (ZERO clamps,
         ZERO interior horizon excision):
             M(Sigma)      = exp(-(psi_0 + psi_s)) > 0,
             H^{ij}(Sigma) = exp(-(psi_0 + psi_s)) * [exp(-gamma_hat)]^{ij} > 0,

@@ -91,7 +91,7 @@ def main() -> None:
     # 2. Verify Continuum Archive & Mathematical Derivation Manuscript
     arch_path = ROOT / "realtime_2pi_2d_kilonova_continuum_results.json"
     assert arch_path.exists() and arch_path.stat().st_size > 25000, f"Missing or incomplete {arch_path.name}"
-    doc_path = ROOT / "cufd_realtime_2pi_and_2d_kilonova_derivation.md"
+    doc_path = ROOT / "spsft_realtime_2pi_and_2d_kilonova_derivation.md"
     assert doc_path.exists() and doc_path.stat().st_size > 18000, f"Missing or incomplete {doc_path.name}"
 
     # 3. Verify < 0.5 s Fast-Cache Runtime & SHA-256 Provenance

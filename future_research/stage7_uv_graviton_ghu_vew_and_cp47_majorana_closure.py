@@ -12,14 +12,14 @@ Executes in Strict Zero-G Mode (zero imports from `cufd/`, zero Newtonian G in s
          mu_WL = exp(-gamma_E)/l_0 = 0.84971/R_* = 1.8485e17 GeV identically), combining 1-loop Antoniadis-Benakli-Quiros
          screening of the 5 fixed-locus H_10 pairs (+1.9506) with non-Abelian broken coset vector antiscreening
          (-1.2048 for PS/SM at M_V = 1/R_*; -0.8454 for SU(5)/SM at M_V = sqrt(2)/R_*), narrowing the zero-parameter
-         alpha_EM^-1(0) bracket 4x from [-0.61%, +0.39%] to [136.854, 137.214] ([-0.133%, +0.130%] around CODATA 137.036)!
+         alpha_EM^-1(0) bracket 4x from [-0.61%, +0.39%] to [136.854, 137.214] ([-0.133%, +0.130%] around CODATA 137.036).
 
   Gate 2 (1-Loop Hosotani Radiative Mass of the 5 Twisted H_10 Pairs & Spin(10) Gauge-Higgs Unification Closure of v_EW/M_N):
       1. Proves that the (0, 5, 5) modes of H_10 are localized O(1) Spin^c zero modes on the conjugate fixed submanifolds
          CP^44_omega (+) CP^44_{omega^2} (M_tree = 0) and computes their finite 1-loop Antoniadis-Benakli-Quiros / Hosotani
          radiative mass from broken Spin(10) KK gauge exchange:
              M_{H_10}^{(1L)} = [3 * C_2(10) * alpha_10 / (4 * pi)] / R_* = 0.02709 / R_* = 5.894e15 GeV,
-         dynamically generating the ~10^16 GeV GUT threshold scale without tuning!
+         dynamically generating the ~10^16 GeV GUT threshold scale without tuning.
       2. Audits candidate non-circular electroweak scale mechanisms:
          - Falsifies pure SM 1-loop Coleman-Weinberg (B_CW = -4.387e-3 < 0, unstable maximum due to -4 m_t^4);
          - Evaluates QCD-running Pagels-Stokar top-condensate integral (v_EW = 223.96 GeV, -9.04%);
@@ -28,7 +28,7 @@ Executes in Strict Zero-G Mode (zero imports from `cufd/`, zero Newtonian G in s
            Spin(10) (-33.75 g_10^2) -> Pati-Salam (-11.25 g_4^2 - 2.25 g_2L^2 - 2.25 g_2R^2) -> 2-loop SM RGE chain
            focuses y_t(M_t) into [0.9215, 0.9503] (obs: 0.9369), predicting v_EW in [242.96, 250.57] GeV and
            v_EW / M_N in [258.77, 266.87] ([-1.32%, +1.77%] bracketing 262.24 and Paper IV's 2*(128+pi) = 262.28;
-           246.42 GeV [+0.08%] on the FLAG 2024 alpha_s(M_t) = 0.1079 trajectory)!
+           246.42 GeV [+0.08%] on the FLAG 2024 alpha_s(M_t) = 0.1079 trajectory).
 
   Gate 3 (278D Fubini-Study O(2) Majorana Overlap & CP^47_fix Kähler Pullback Closure of Seesaw Baryon Asymmetry eta_B):
       1. Proves analytically and verifies via 200,000-draw S^95 Monte Carlo that the symmetric degree-(2,0) Majorana

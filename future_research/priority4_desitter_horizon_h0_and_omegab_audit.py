@@ -13,7 +13,7 @@ Three Executable Gates:
       2. Evaluates Zeldovich's (1967, JETP Lett. 6, 316) 2-loop chiral-pion gravitational vacuum
          self-energy by summing directly over ALL THREE physical states in the broken-isospin QCD+QED
          vacuum (1 neutral pi^0 at 134.9768 MeV + 2 charged pi^+- at 139.57039 MeV — eliminating any
-         arbitrary choice between pi^0, RMS, or pi^+-!), using pure CODATA m_{e,pole} 2-loop QED l_UV:
+         arbitrary choice between pi^0, RMS, or pi^+-), using pure CODATA m_{e,pole} 2-loop QED l_UV:
              rho_vac = [l_UV^2 * c^9 / (128 * pi^3 * hbar^5)] * (m_{pi^0}^6 + 2 * m_{pi^+-}^6),
              H_0 = [c * l_UV^2 / (4 * pi)] * sqrt((m_{pi^0}^6 + 2 * m_{pi^+-}^6) / 3) * (c / hbar)^3,
          together with the Gasser-Leutwyler NLO chiral-logarithm theoretical uncertainty

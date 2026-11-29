@@ -4,7 +4,7 @@ Standalone Referee Gate 35 Verifier (Suite [58], v4.0.0)
 =======================================================
 Verifies `cufd/benchmarks/brl_64comp_faddeev_qcd.py`, its cached deterministic JSON
 archive `brl_64comp_faddeev_qcd_continuum_results.json`, and its mathematical derivation
-document `cufd_brl_64comp_faddeev_qcd_derivation.md`.
+document `spsft_brl_64comp_faddeev_qcd_derivation.md`.
 
 Modes:
   - Default (`python verify_brl_64comp_faddeev_qcd.py`): fast cached verification (< 0.5 s)
@@ -27,7 +27,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "brl_64comp_faddeev_qcd.py"
-DOC_PATH = REPO_ROOT / "cufd_brl_64comp_faddeev_qcd_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_brl_64comp_faddeev_qcd_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "brl_64comp_faddeev_qcd_continuum_results.json"
 
 FROZEN_ARCHIVE_SHA256: dict[str, str] = {

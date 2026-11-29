@@ -1,6 +1,6 @@
 """
 CUFD v4.9.0 — Suite [99] / Referee Gate 76:
-Relativistic Heavy & Superheavy Atomic Electronic Tower (Z = 2..118):
+Relativistic Heavy & Superheavy Atomic Electronic Tower (Z = 2.118):
 Kinetic-Balanced 4-Component Radial Dirac-Hartree-Fock-Slater + Breit (RDHF+B),
 Strong-Field Bound-State QED in U^91+ / U^89+ (Z*alpha = 0.672),
 Self-Consistent Electronic Atomic Parity Violation (133Cs, 171Yb, 226Ra+) &

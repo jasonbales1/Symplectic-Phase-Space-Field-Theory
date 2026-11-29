@@ -27,7 +27,7 @@
 \begin{document}
 \maketitle
 
-\textbf{Executable Solver:} \texttt{cufd/benchmarks/spsft\_covariant\_3p1d\_dust\_to\_qumond\_stability.py}\\
+\textbf{Executable Solver:} \texttt{spsft/benchmarks/spsft\_covariant\_3p1d\_dust\_to\_qumond\_stability.py}\\
 \textbf{Standalone Verifier:} \texttt{verify\_spsft\_covariant\_3p1d\_dust\_to\_qumond\_stability.py}\\
 \textbf{Frozen Continuum Archive:} \texttt{spsft\_covariant\_3p1d\_dust\_to\_qumond\_stability\_results.json}\\
 \textbf{Diagnostic Figure:} \texttt{output/fig104\_spsft\_covariant\_3p1d\_dust\_to\_qumond\_stability.png}
@@ -36,7 +36,7 @@
 
 \section{1. Foundational Cosmology \& Relativistic Field-Theory Question Addressed}
 
-In \texttt{cufd\_wetterich\_frg\_6field\_action\_derivation.md}, the switch-free 6-field action $(\psi, \psi_b, \psi_{\mathrm{well}}, \tilde{\psi}_{\mathrm{well}}, \phi_{\mathrm{coh}}, \tilde{\phi}_{\mathrm{coh}})$ was established in the \textbf{quasi-static 3D spatial limit}, while in \texttt{cufd\_coupled\_bbn\_yp\_recombination\_visibility\_theta\_derivation.md}, the pre-recombination holonomy component $\Omega_{\mathrm{hol}} = (2\pi - 1)\Omega_b$ was evolved dynamically as a \textbf{pressureless, non-Silk-damping geodesic fluid}. A specialist cosmology or relativistic field-theory reviewer will rightly press on the exact relativistic bridge between these two limits:
+In \texttt{spsft\_wetterich\_frg\_6field\_action\_derivation.md}, the switch-free 6-field action $(\psi, \psi_b, \psi_{\mathrm{well}}, \tilde{\psi}_{\mathrm{well}}, \phi_{\mathrm{coh}}, \tilde{\phi}_{\mathrm{coh}})$ was established in the \textbf{quasi-static 3D spatial limit}, while in \texttt{spsft\_coupled\_bbn\_yp\_recombination\_visibility\_theta\_derivation.md}, the pre-recombination holonomy component $\Omega_{\mathrm{hol}} = (2\pi - 1)\Omega_b$ was evolved dynamically as a \textbf{pressureless, non-Silk-damping geodesic fluid}. A specialist cosmology or relativistic field-theory reviewer will rightly press on the exact relativistic bridge between these two limits:
 
 \begin{enumerate}
   \item \textbf{Why Static MOND / QUMOND Fails at $z = 1090$ (The Silk-Damping Trap):} Prior to recombination, baryons $\delta_b$ are tightly coupled to photons via Thomson scattering and undergo exponential Silk diffusion damping on scales $k \gtrsim k_D \approx 0.135\text{ Mpc}^{-1}$. If $\psi$ obeyed a purely static elliptic equation $\nabla^2\psi = 2\pi \cdot 4\pi\kappa\rho_b$ at $z \ge 1090$, the gravitational potential wells would oscillate and Silk-damp alongside $\delta_b$, collapsing the 3rd CMB acoustic peak (Dodelson \& Liguori 2006, \textit{PRL} \textbf{97}, 231301; Skordis et al. 2006, \textit{PRL} \textbf{96}, 011301).
@@ -59,7 +59,7 @@ In \texttt{cufd\_wetterich\_frg\_6field\_action\_derivation.md}, the switch-free
 On $(T^\ast M_4, \Omega = dx^\mu \wedge dp_\mu)$ with unimodular foliation unit normal $u_\star^\mu$ ($u_\star^\mu u_{\star\mu} = -1$) and induced spatial projector $h^{\mu\nu} = g^{\mu\nu} + u_\star^\mu u_\star^\nu$, let $\varphi_{\mathrm{HJ}}(x^\mu)$ denote the dimensionless canonical Hamilton--Jacobi phase scalar. Defining the temporal kinetic excess $\mathcal{Q}_{\mathrm{HJ}} \equiv \frac{1}{c}u_\star^\mu\nabla_\mu\varphi_{\mathrm{HJ}} - \psi$ and spatial gradient invariant $\mathcal{Y}_b \equiv \frac{c^4}{a_0^2} h^{\mu\nu}\nabla_\mu\psi_b\nabla_\nu\psi_b$, the unified $3+1\mathrm{D}$ Lagrangian density is:
 
 \[
-\mathcal{L}_{3+1\mathrm{D}} = \frac{c^4}{8\pi G}\left[g^{\mu\nu}\nabla_\mu\psi\,\nabla_\nu\psi_b - \frac{a_0^2}{2 c^4}\,\hat{\mathcal{Q}}_{\mathrm{CUFD}}\!\left(\mathcal{Y}_b, \phi_{\mathrm{coh}}\right) + \frac{\mu_{\mathrm{HJ}}^2}{2}\left(\mathcal{Q}_{\mathrm{HJ}} - \mathcal{Q}_0\right)^2\right] + \mathcal{L}_{\mathrm{coh}}^{(4)} + \mathcal{L}_{\mathrm{SM}}\!\left[g_{\mu\nu}^{\mathrm{eff}}(\psi), \Psi_{\mathrm{SM}}\right],
+\mathcal{L}_{3+1\mathrm{D}} = \frac{c^4}{8\pi G}\left[g^{\mu\nu}\nabla_\mu\psi\,\nabla_\nu\psi_b - \frac{a_0^2}{2 c^4}\,\hat{\mathcal{Q}}_{\mathrm{SPSFT}}\!\left(\mathcal{Y}_b, \phi_{\mathrm{coh}}\right) + \frac{\mu_{\mathrm{HJ}}^2}{2}\left(\mathcal{Q}_{\mathrm{HJ}} - \mathcal{Q}_0\right)^2\right] + \mathcal{L}_{\mathrm{coh}}^{(4)} + \mathcal{L}_{\mathrm{SM}}\!\left[g_{\mu\nu}^{\mathrm{eff}}(\psi), \Psi_{\mathrm{SM}}\right],
 \]
 
 where $\mathcal{Q}_0 = 2\pi$ is the $S^1$ winding invariant and $\mu_{\mathrm{HJ}} = (\ell_{\mathrm{UV}} L_H)^{-1/2}$ is the parameter-free UV--IR geometric-mean phase-space stiffness.

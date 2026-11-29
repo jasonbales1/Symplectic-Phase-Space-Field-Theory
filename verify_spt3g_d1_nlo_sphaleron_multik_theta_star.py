@@ -4,7 +4,7 @@ Standalone Referee Gate 48 Verifier (Suite [71] / CUFD v4.4.0)
 ==============================================================
 Verifies `cufd/benchmarks/spt3g_d1_nlo_sphaleron_multik_theta_star.py`,
 its cached LF JSON archive `spt3g_d1_nlo_sphaleron_theta_star_continuum_results.json`,
-and its derivation document `cufd_spt3g_d1_nlo_sphaleron_theta_star_derivation.md`.
+and its derivation document `spsft_spt3g_d1_nlo_sphaleron_theta_star_derivation.md`.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "spt3g_d1_nlo_sphaleron_multik_theta_star.py"
-DOC_PATH = REPO_ROOT / "cufd_spt3g_d1_nlo_sphaleron_theta_star_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_spt3g_d1_nlo_sphaleron_theta_star_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "spt3g_d1_nlo_sphaleron_theta_star_continuum_results.json"
 
 REQUIRED_CAUSAL_KEYS: tuple[str, ...] = (

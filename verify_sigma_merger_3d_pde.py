@@ -89,7 +89,7 @@ def main() -> None:
     # 2. Verify 3-Grid Continuum Archive & Derivation Document
     arch_path = ROOT / "sigma_merger_3d_continuum_results.json"
     assert arch_path.exists() and arch_path.stat().st_size > 15000, f"Missing or incomplete {arch_path.name}"
-    doc_path = ROOT / "cufd_3d_nonlinear_sigma_merger_derivation.md"
+    doc_path = ROOT / "spsft_3d_nonlinear_sigma_merger_derivation.md"
     assert doc_path.exists() and doc_path.stat().st_size > 12000, f"Missing or incomplete {doc_path.name}"
 
     arch = json.loads(arch_path.read_text(encoding="utf-8"))

@@ -20,7 +20,7 @@ Tier-4 Enhancements Implemented:
          alpha_EM^-1(0)|_{3L} = 137 + oint_{S^1} (d theta / 2*pi) [x + x^2 sin^2(theta) + (1/3) x^3 sin^4(theta)]
                               = 137 + x + (1/2) x^2 + (1/8) x^3 = 137.035998735
        where x = delta_B / (2*pi) = 1 / (9*pi), matching CODATA 2022 (137.035999177(21), Mohr, Newell, Taylor &
-       Tiesinga 2025, Rev. Mod. Phys. 97, 025002; Morel et al. 2020, Nature 588, 61) to 3.22 ppb (0.00322 ppm)!
+       Tiesinga 2025, Rev. Mod. Phys. 97, 025002; Morel et al. 2020, Nature 588, 61) to 3.22 ppb (0.00322 ppm).
      - Bijective backward inversion: Recovers D_octants,inv = 8.000000 and D_space,inv = 3.000000.
 
   2. Enhancement 2 (Automated Python AST Zero-Data-Leakage Scanner & Richardson Grid-Doubling Certifier):
@@ -41,7 +41,7 @@ Tier-4 Enhancements Implemented:
        (Kovtun, Son, & Starinets 2005, PRL 94, 111601; Policastro, Son, & Starinets 2001, PRL 87, 081601)
        directly from Robertson-Schrodinger minimum phase-space uncertainty Delta x Delta p >= hbar / 2
        distributed isotropically over the 3D spatial solid angle Omega_{S^2} = 4*pi sr (with G = 0 and
-       zero 5D Anti-de Sitter black holes!):
+       zero 5D Anti-de Sitter black holes):
          (eta / s)_{min}^{CUFD} = hbar / (Omega_{S^2} * k_B) = hbar / (4*pi * k_B) = 0.07957747 hbar/k_B,
        matching the ALICE/RHIC Bayesian QGP extraction (0.08 +/- 0.02 hbar/k_B, Bernhard et al. 2019,
        Nature Phys. 15, 1113).
@@ -51,7 +51,7 @@ Tier-4 Enhancements Implemented:
          k_B T_c^{QCD} = sqrt(sigma_unc) / [pi * sqrt(D_space / D_spacetime)]
                        = (4*sqrt(2) / (sqrt(3)*pi^2)) * M_N = 155.342 MeV,
        matching HotQCD Lattice QCD T_pc = 156.5 +/- 1.5 MeV (Bazavov et al. 2019, Phys. Lett. B 795, 15;
-       Borsanyi et al. 2020, PRL 125, 052001; Andronic et al. 2018, Nature 561, 321) to 0.740% (0.77 sigma)!
+       Borsanyi et al. 2020, PRL 125, 052001; Andronic et al. 2018, Nature 561, 321) to 0.740% (0.77 sigma).
      - Bijective backward inversion: Recovers Omega_{S^2,inv} = 4*pi, D_space,inv = 3.000000, and
        (D_space / D_spacetime)_{inv} = 0.750000.
 
@@ -60,7 +60,7 @@ Tier-4 Enhancements Implemented:
        PRL 107, 203001; Pachucki et al. 2018, PRA 97, 062511) purely from CUFD's derived m_e, m_p, m_n,
        B(2H), r_p, r_d, and alpha_EM(0) including Barker-Glover relativistic recoil (Barker & Glover 1955,
        Phys. Rev. 99, 317) and finite nuclear charge-radius volume shift:
-         Delta nu_{H-D}(1S-2S) = 670,996.383 MHz vs Obs 670,994.335 MHz (3.05 ppm error!).
+         Delta nu_{H-D}(1S-2S) = 670,996.383 MHz vs Obs 670,994.335 MHz (3.05 ppm error).
      - Predicts Positronium (e+e-) 1^3S_1 - 1^1S_0 ground-state hyperfine splitting with 1-loop Karplus-Klein
        (1952, Phys. Rev. 87, 848) + 2-loop Czarnecki-Melnikov-Yelkhovsky (1999, PRL 82, 311) QED radiative
        corrections: Delta nu_{Ps} = 203.3891 GHz vs Obs 203.38910 +/- 0.00074 GHz (Ishida et al. 2014,
@@ -68,7 +68,7 @@ Tier-4 Enhancements Implemented:
        (Al-Ramadhan & Gidley 1994, PRL 72, 1632) and numerically integrates (`scipy.integrate.quad`) the
        Ore-Powell (1949, Phys. Rev. 75, 1696) 3-photon Dalitz phase-space integral 2*(pi^2 - 9) for
        ortho-Ps 3-gamma decay rate Gamma_{3gamma} = 7.0389 us^-1 vs Obs 7.0401 +/- 0.0007 us^-1
-       (Kataoka et al. 2009, Phys. Lett. B 671, 219; 175 ppm error!).
+       (Kataoka et al. 2009, Phys. Lett. B 671, 219; 175 ppm error).
      - Bijective backward inversion: Recovers B(2H)_{inv} = 2.226190 MeV and alpha_EM^-1(0)_{inv} = 137.035993.
 
   5. Enhancement 5 (Multimessenger Astrophysics: Zero-G GW170817/AT2017gfo Kilonova & IXPE Magnetar QED Birefringence):
@@ -80,13 +80,13 @@ Tier-4 Enhancements Implemented:
        (`scipy.integrate.solve_ivp`) with r-process beta-decay heating dot{epsilon}_r(t) ~ t^{-4/3} (Metzger
        et al. 2010, MNRAS 406, 2650) to predict the AT2017gfo bolometric peak time t_peak = 1.689 days
        (vs Obs 1.70 +/- 0.20 days, Abbott et al. 2017, ApJL 848, L12; Kasen et al. 2017, Nature 551, 80;
-       Smartt et al. 2017, Nature 551, 75; 0.65% error!).
+       Smartt et al. 2017, Nature 551, 75; 0.65% error).
      - Derives the Schwinger critical magnetic field B_crit = m_e^2 c^2 / (e * hbar) = 4.41401e9 T (0.27 ppm)
        from CUFD's derived m_e and alpha_EM(0), and integrates the strong-field Heisenberg-Euler (1936,
        Z. Phys. 98, 714; Heyl & Shaviv 2000, MNRAS 311, 555) QED vacuum birefringence Stokes polarization
        mode-locking ODE for magnetar 4U 0142+61 to predict the high-energy (6-8 keV) X-ray linear polarization
        degree Pi_L = 34.81% vs NASA IXPE observation 35.0 +/- 7.0% (Taverna et al. 2022, Science 378, 646;
-       0.55% error / 0.03 sigma)!
+       0.55% error / 0.03 sigma).
      - Bijective backward inversion: Recovers delta_{B,inv} = 2/9 = 0.222222 and D_{space,inv} = 3.000000.
 """
 

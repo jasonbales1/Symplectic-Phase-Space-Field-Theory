@@ -1,7 +1,7 @@
 """
 CUFD v4.9.0 — Suite [102] / Referee Gate 79:
 Finite-Temperature Radiation-Era Wetterich FRG Horizon-Entry Winding Flow,
-Official DESI DR2 (2025) Correlated BAO (z = 0.295..2.33), and Joint Acoustic
+Official DESI DR2 (2025) Correlated BAO (z = 0.295.2.33), and Joint Acoustic
 Triangle (CMB + DESI DR2 + SNe) Closure vs LambdaCDM & w0waCDM (Factors F282-F285).
 
 Directly tests whether finite-temperature radiation-era Wetterich functional RG running
@@ -25,7 +25,7 @@ Literature References:
   * Wetterich, C. (1993), Phys. Lett. B 301, 90; Litim, D. F. (2001), PRD 64, 105007
     (exact functional renormalization group & optimized regulator at finite temperature).
   * Abdul-Karim, M. et al. [DESI Collaboration DR2] (2025), arXiv:2503.14738
-    (DESI DR2 BAO across 14+ million galaxies, quasars, and Lyman-alpha forest z=0.295..2.33).
+    (DESI DR2 BAO across 14+ million galaxies, quasars, and Lyman-alpha forest z=0.295.2.33).
   * Scolnic, D. et al. [Pantheon+] (2022), ApJ 938, 113; Abbott, T. M. C. et al. [DES-SN5YR]
     (2024), ApJL 973, L14 (uncalibrated Type Ia supernova Hubble diagram & r_d * H_0).
   * Balkenhol, L. et al. [SPT-3G D1] (2025); Louis, T. et al. [ACT DR6] (2025).

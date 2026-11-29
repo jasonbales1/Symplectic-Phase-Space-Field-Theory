@@ -4,7 +4,7 @@ Standalone Referee Gate 51 / CUFD Step 20 Verifier (Suite [74] / CUFD v4.4.0)
 =============================================================================
 Verifies `cufd/benchmarks/cufd_step20_quark_cd_ce_rgm_fy4b_bbn.py`,
 its cached LF JSON archive `step20_quark_cd_ce_rgm_fy4b_bbn_continuum_results.json`,
-and its derivation document `cufd_step20_quark_cd_ce_rgm_fy4b_bbn_derivation.md`.
+and its derivation document `spsft_step20_quark_cd_ce_rgm_fy4b_bbn_derivation.md`.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "cufd_step20_quark_cd_ce_rgm_fy4b_bbn.py"
-DOC_PATH = REPO_ROOT / "cufd_step20_quark_cd_ce_rgm_fy4b_bbn_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_step20_quark_cd_ce_rgm_fy4b_bbn_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "step20_quark_cd_ce_rgm_fy4b_bbn_continuum_results.json"
 
 REQUIRED_CAUSAL_KEYS: tuple[str, ...] = (

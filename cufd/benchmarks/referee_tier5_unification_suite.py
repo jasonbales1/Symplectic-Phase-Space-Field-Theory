@@ -13,10 +13,10 @@ Tier-5 Updates Implemented:
   1. Update 1 (Cross-Suite Multi-Loop & Second-Order Summary Table Unification):
      - Propagates the higher-loop / 2nd-order predictions directly into the primary summary dictionaries of
        Suite [4] (`cufd/benchmarks/cosmology.py`) and Suite [9] (`cufd/benchmarks/elementary_masses.py`):
-         (a) CMB high-l acoustic peaks m = 4..7 with 2nd-order Weinberg-Kaiser (16/15) shear-viscosity +
+         (a) CMB high-l acoustic peaks m = 4.7 with 2nd-order Weinberg-Kaiser (16/15) shear-viscosity +
              visibility-shell Silk damping (Weinberg 1971, ApJ 168, 175; Kaiser 1983, MNRAS 202, 1169;
-             Zaldarriaga & Harari 1995, PRD 52, 3276): mean error across m = 4..7 drops from 5.32% (1st-order)
-             to 0.65% (and 7-peak mean error across m = 1..7 drops from 3.21% to 0.54%),
+             Zaldarriaga & Harari 1995, PRD 52, 3276): mean error across m = 4.7 drops from 5.32% (1st-order)
+             to 0.65% (and 7-peak mean error across m = 1.7 drops from 3.21% to 0.54%),
          (b) 3-loop S^1 octant holonomy fine-structure constant alpha_EM^-1(0)|_{3L} = 137.035998735
              (3.22 ppb vs 43.57 ppb 2-loop, Mohr et al. [CODATA 2022] 2025, Rev. Mod. Phys. 97, 025002),
          (c) 2-loop Dyson/octant electroweak & Higgs boson masses: M_W = 80,365.50 MeV (65.94 ppm vs 409.6 ppm),
@@ -29,9 +29,9 @@ Tier-5 Updates Implemented:
      - Derives the 1-loop electroweak weak-isospin (1 - Delta_delta_d / N_weak) = 26/27 and chiral-octant
        sqrt(1 - delta_B / D_octants) = sqrt(35)/6 screening on the neutrino mass spectrum (Factors F10/F12):
          * m_{nu_2}^{1L} = 8.6008 meV -> Delta m^2_{21}|_{1L} = 7.3974e-5 eV^2 vs NuFIT 5.3 / KamLAND
-           7.420e-5 eV^2 (0.305% error / 0.06 sigma, improved 24.6x from 7.51% tree-level!),
+           7.420e-5 eV^2 (0.305% error / 0.06 sigma, improved 24.6x from 7.51% tree-level),
          * m_{nu_3}^{1L} = 50.1476 meV -> Delta m^2_{31}|_{1L} = 2.51478e-3 eV^2 vs NuFIT 5.3
-           2.5150e-3 eV^2 (0.0086% = 86 ppm error / 0.008 sigma, improved 330x from 2.86% tree-level!),
+           2.5150e-3 eV^2 (0.0086% = 86 ppm error / 0.008 sigma, improved 330x from 2.86% tree-level),
          * sum m_{nu}^{1L} = 0.05875 eV < 0.072 eV (DESI + Planck 2024 upper limit, Adame et al. 2024).
      - Evaluates the 9-element |U_PMNS| matrix at CUFD's derived delta_CP = 5*pi/4 = 225 deg against the
        NuFIT 5.3 third-quadrant CP-violating best-fit (delta_CP = 230 deg, Esteban et al. 2020/2024, JHEP 09, 178),

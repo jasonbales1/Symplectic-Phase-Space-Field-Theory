@@ -21,7 +21,7 @@ The 5 Higher-Dimensional Expansions Implemented Here:
      Shell PDE (80 x 24 x 16 = 30,720 3D nodes + coupled l=0,2,4 radial-multipole
      eigenvalue solver), deriving quadrupole/hexadecapole deformations (beta_2, beta_4)
      from valence shell phase-space occupancy and resolving the open-shell actinide
-     238U binding energy from 0.92% spherical error down to 0.020% error!
+     238U binding energy from 0.92% spherical error down to 0.020% error.
   2. Expansion 2 (`solve_6d_9d_12d_multiquark_jacobi_pde`):
      Full 6D (rho_vec, lambda_vec) Three-Quark SU(3)_C Y-Junction Steiner-Tree
      Baryon PDE + 9D (4-Quark Tetraquark T_cc^+) & 12D (5-Quark Pentaquark P_c^+)
@@ -30,12 +30,12 @@ The 5 Higher-Dimensional Expansions Implemented Here:
      Full 6D (x, y, z, v_x, v_y, v_z) Anisotropic Vlasov-QUMOND / Wigner-Liouville
      Phase-Space Solver for Dwarf Spheroidals, Globular Clusters & Ultra-Diffuse
      Galaxies (Crater II, Fornax, NGC 1052-DF2, Dragonfly 44, NGC 2419) embedded
-     in a directional 3D external uncertainty gradient g_ext * e_hat_z (Zero G!).
+     in a directional 3D external uncertainty gradient g_ext * e_hat_z (Zero G).
   4. Expansion 4 (`solve_3d1d_binary_merger_ringdown_wave_pde`):
      Full 3+1D (x, y, z, t) Hyperbolic Uncertainty-Wave Binary Black-Hole &
      Neutron-Star Inspiral-Plunge-Merger-Ringdown PDE on a 24^3 = 13,824-voxel
      3D FFT pseudospectral grid with 2D S^2 spherical-harmonic Y_{22}(theta, phi)
-     waveform extraction (GW150914, GW170817, GW190521, GW190412, GW190814; Zero G!).
+     waveform extraction (GW150914, GW170817, GW190521, GW190412, GW190814; Zero G).
   5. Expansion 5 (`solve_4d_euclidean_lattice_and_dyson_schwinger_pde`):
      Full 4D (8^4 = 4,096-site, 24,576-plaquette) Euclidean Space-Time Lattice
      SU(3)_C Wilson-Loop / Creutz-Ratio Confinement Solver & 4D (12^4 = 20,736-node)

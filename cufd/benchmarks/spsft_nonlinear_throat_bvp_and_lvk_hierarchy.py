@@ -26,13 +26,13 @@ Three Constructive Sectors (`Zero Free Parameters, G_bare === 0.0`):
         two exact theorems:
           1. Volume-Inverse Metric Cancellation Theorem:
                `sqrt(-g_eff) g_eff^{rr} = (e^{-psi} e^{+3*psi})(e^{-2*psi} e^{+2*sigma}) === e^{+2*sigma(r)}`,
-             canceling `e^{+-2*psi(r)}` identically to ALL nonlinear orders `(m/r)^n`!
+             canceling `e^{+-2*psi(r)}` identically to ALL nonlinear orders `(m/r)^n`.
           2. Spherical Unimodular No-Shear-Hair Theorem:
              Enforcing Williamson's unimodular divergence constraint `bar{nabla}_j tilde{Sigma}^{ij} = 0`
              yields the exact ODE `d(e^{3*sigma})/dr + (3/r)(e^{3*sigma} - 1) = 0`, whose
              unique solution `e^{3*sigma(r)} = 1 + C_shear / r^3` forces `C_shear === 0`
              (`sigma(r) === 0`) by smooth flare-out / throat regularity (`r -> 0+`), locking
-             `psi(r) === m/r` as the EXACT all-orders nonlinear vacuum solution (`< 1e-14` BVP error)!
+             `psi(r) === m/r` as the EXACT all-orders nonlinear vacuum solution (`< 1e-14` BVP error).
 
   * Sector 2 (Lunar Laser Ranging `beta_PPN` No-Escape Bound Against Kinetic Deformation
       `M(psi) = e^{-c_M * psi}` & Planck `SL(3, R)/SO(3)` Higher-Curvature Suppression):
@@ -40,7 +40,7 @@ Three Constructive Sectors (`Zero Free Parameters, G_bare === 0.0`):
         interpolating continuously between canonical SPSFT (`c_M = 0`, horizonless throat)
         and Schwarzschild-like temporal lapse (`c_M = 2`, horizon at `r = 2m`).
       - Proves `-g_00(r) = (1 - c_M m / r)^{2/c_M} = 1 - 2m/r + 2(1 - c_M/2)(m/r)^2 + O(m^3/r^3)`,
-        so isotropic PPN nonlinearity equals `beta_PPN - 1 = -c_M / 2` identically!
+        so isotropic PPN nonlinearity equals `beta_PPN - 1 = -c_M / 2` identically.
       - Lunar Laser Ranging (`|beta_PPN - 1| < 8.0e-5`, Hofmann & Muller 2018) therefore
         bounds `|c_M| < 1.6e-4`, restricting any kinetic-deformation shift of `delta f_220`
         to `< 0.006%`, while parameter-free `SL(3, R)/SO(3)` UV curvature `l_UV^2 (nabla^2 psi)^2`
@@ -51,7 +51,7 @@ Three Constructive Sectors (`Zero Free Parameters, G_bare === 0.0`):
       - Integrates the exact Carter `s = 2` curve `delta f_220(a_*)` across the empirical LVK
         BBH remnant spin distribution (`a_* ~ TruncNorm(0.68, 0.09; [0.25, 0.92])`, Abbott+ 2023)
         to compute the hierarchical population expectation `<delta hat{f}_220>_pop`, synthetic
-        `N = 25` (`GWTC-3 + O4a`) posterior pull, and `N = 150` (`LVK O5`) / `3G` decisive
+        `N = 25` (`GWTC-3 + O4a`) posterior pull, and `N = 150` (`LVK O5`) / `3G` discriminating
         falsification threshold.
 
 Literature References:

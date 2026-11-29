@@ -13,13 +13,13 @@ Resolves all lattice-QCD referee requirements cleanly:
   2. Self-Contained Auxiliary 4D Pure-Gauge SU(3) Wilson Monte Carlo Software Check:
      Explicitly separates pure-gauge Wilson SU(3) (which contains zero SPSFT parameters) as an
      auxiliary Monte Carlo software check at beta = 6.00 across 8^4, 10^4, and 14^4 lattices:
-       * Zero sqrt(9/11) one-loop beta-function string-tension rescaling factor!
+       * Zero sqrt(9/11) one-loop beta-function string-tension rescaling factor.
        * Planar APE-smeared Wilson loops W(R, T) extended up to R_max = 7 on 14^4 (past r_0/a ~ 5.37).
        * Sommer scale r_0/a measured directly from our own simulated lattice force
          R_I^2 F(R_I)|_{r_0/a} = 1.65 using the tree-level lattice-Coulomb-improved radius R_I
-         (Necco & Sommer 2002, NPB 622, 328) — zero imported r_0/a in the measurement!
+         (Necco & Sommer 2002, NPB 622, 328) — zero imported r_0/a in the measurement.
        * String tension a^2*sigma extracted via inverse-variance-weighted Luscher bosonic string
-         regression across R = 2..7 (dof = 4 > 0), with blocked leave-one-out jackknife and
+         regression across R = 2.7 (dof = 4 > 0), with blocked leave-one-out jackknife and
          Madras-Sokal (1988) integrated autocorrelation time tau_int error bars.
   3. 4-Paper SPSFT Peer-Review Journal Submission Suite & Monograph Audit:
      Audits pure-ASCII LaTeX exports, diagnostic figures, the 4 standalone SPSFT journal papers

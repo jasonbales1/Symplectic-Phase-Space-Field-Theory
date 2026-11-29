@@ -13,7 +13,7 @@ Resolves all hadronic and electroweak precision-audit requirements cleanly:
      Leutwyler & Rusetsky 2015, 2021) to report an honest non-perturbative hadronic uncertainty:
          Delta M_np^(ab initio) = 1.31 +- 0.19_had MeV  (~14.5% hadronic model/subtraction floor,
          consistent with BMW Lattice QCD+QED 1.51 +- 0.28 MeV; Borsanyi et al. 2015).
-     Zero algebraic (1 + c_1 alpha)(1 + c_2 alpha^2) multipliers and zero sub-keV overclaims!
+     Zero algebraic (1 + c_1 alpha)(1 + c_2 alpha^2) multipliers and zero sub-keV overclaims.
   2. Standard Three-Loop SM Electroweak Delta r With Explicit Hadronic VP Uncertainty:
      Evaluates 3-loop on-shell M_W and sin^2 theta_eff^lept (Sirlin 1980; Chetyrkin, Kuhn &
      Steinhauser 1995; Faisst et al. 2003; Awramik, Czakon, Freitas & Weiglein 2004, PRD 69,

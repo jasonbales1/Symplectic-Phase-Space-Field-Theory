@@ -4,7 +4,7 @@ Standalone Referee Gate 46 Verifier (Suite [69] / Total Suites 72, v4.3.0)
 ==========================================================================
 Verifies `cufd/benchmarks/brl_avwti_pion_meson_axial_closure.py`, its cached
 deterministic LF JSON archive `brl_avwti_pion_meson_axial_continuum_results.json`,
-and its derivation document `cufd_brl_avwti_pion_meson_axial_derivation.md`.
+and its derivation document `spsft_brl_avwti_pion_meson_axial_derivation.md`.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "brl_avwti_pion_meson_axial_closure.py"
-DOC_PATH = REPO_ROOT / "cufd_brl_avwti_pion_meson_axial_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_brl_avwti_pion_meson_axial_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "brl_avwti_pion_meson_axial_continuum_results.json"
 
 REQUIRED_CAUSAL_KEYS: tuple[str, ...] = (

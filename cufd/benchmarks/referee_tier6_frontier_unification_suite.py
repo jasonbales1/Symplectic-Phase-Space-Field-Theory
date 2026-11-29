@@ -40,7 +40,7 @@ Tier-6 Updates Implemented:
 
   3. Update 3 (Complete 8-Nucleus Doubly-Magic & Open-Shell Nuclear Binding Unification in Factor F30):
      - Solves the 300-node tridiagonal radial Woods-Saxon + relativistic Thomas spin-orbit Schrodinger equation
-       (`eigh_tridiagonal`) across orbital angular momenta ell = 1..5 (1p, 1d, 1f, 1g, 1h) and includes the
+       (`eigh_tridiagonal`) across orbital angular momenta ell = 1.5 (1p, 1d, 1f, 1g, 1h) and includes the
        Mayer-Jensen (Mayer 1949, PR 75, 1969; Haxel, Jensen & Suess 1949, PR 75, 1766) subshell spin-orbit
        stabilization across all 8 spherical doubly-magic and deformed open-shell benchmark nuclei:
          16O (0.051%), 40Ca (0.013%), 56Fe (0.037%), 120Sn (0.024%),

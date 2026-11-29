@@ -74,7 +74,7 @@ def main() -> None:
     # 2. Verify Step 12 continuum JSON archive and derivation document
     jp12 = ROOT / "step12_continuum_results.json"
     assert jp12.exists() and jp12.stat().st_size > 10000, f"Missing or incomplete {jp12.name}"
-    doc12 = ROOT / "cufd_step1_to_step12_zero_g_uncertainty_derivation.md"
+    doc12 = ROOT / "spsft_step1_to_step12_zero_g_uncertainty_derivation.md"
     assert doc12.exists() and doc12.stat().st_size > 15000, f"Missing or incomplete {doc12.name}"
 
     data11 = json.loads((ROOT / "step11_continuum_results.json").read_text(encoding="utf-8"))

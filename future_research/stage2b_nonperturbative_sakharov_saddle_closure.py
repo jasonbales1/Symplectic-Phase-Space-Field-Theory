@@ -12,13 +12,13 @@ Tests with ZERO free parameters and ZERO heat-kernel truncation:
          d_{p, ell} = C(N - 1, p) * [ell * (2*ell + p + N + 1) / ((ell + p)*(ell + N + 1))]
                       * C(ell + p + N + 1, N) * C(ell + N - 1, N - 1)
      by checking that the discrete heat trace Theta_{CP^N}(u) reproduces the exact Weyl volume + a_2
-     asymptote 2^{N+1} * (pi^N / N!) / (4*pi*u)^N * [1 - (R_K/12)*u] as u -> 0+ on CP^1, CP^3, CP^5!
+     asymptote 2^{N+1} * (pi^N / N) / (4*pi*u)^N * [1 - (R_K/12)*u] as u -> 0+ on CP^1, CP^3, CP^5!
   2. Evaluates the exact unimodular 4D Einstein-frame Sakharov spectral potential:
          V_E(x) = [I_2(x_*) / I_2(x)]^2 * B * x^{274} * [g(x) - g(x_*)],   g(x) = I_3(x) / x^{274}
-     on CP^137 / Z_3 using vectorized log-sum-exp arithmetic (zero overflow/underflow up to 10^{10000}!),
+     on CP^137 / Z_3 using vectorized log-sum-exp arithmetic (zero overflow/underflow up to 10^{10000}),
      verifies truncation convergence between ell_max = 600 and ell_max = 1200 to < 10^{-14}, finds the
      exact global minimum x_* where g'(x_*) = 0 and g''(x_*) > 0 across 3 canonical UV regulators, and
-     reports the unfiltered zero-parameter predictions for R_*/l_P and alpha_EM^{-1}(x_*)!
+     reports the unfiltered zero-parameter predictions for R_*/l_P and alpha_EM^{-1}(x_*).
 """
 
 from __future__ import annotations

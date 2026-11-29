@@ -1,7 +1,7 @@
 """
 CUFD Step 17 (Suite [59] / Referee Gate 36, v4.0.0):
 Parameter-Free (k = 0, G = 0) KBW97 1-Loop Chiral 2pi-Exchange (2N + 3N, c_D = c_E = 0),
-24-Thread Numba Correlated-Gaussian SVM (A = 2..8, up to 4!/6!/7! + pn-coset 8Be) &
+24-Thread Numba Correlated-Gaussian SVM (A = 2.8, up to 4!/6!/7! + pn-coset 8Be) &
 18-Channel Faddeev, 256-State AQCM+AMD (12C & 16O), Microscopic BBN Cross Sections,
 and Zero-G Weak Equivalence Principle Closure.
 

@@ -1,8 +1,8 @@
 r"""
 CUFD v5.0.0 — Suite [109] / Referee Gate 86:
 Multi-Configuration Dirac-Fock + Self-Interaction-Free Delta-SCF + No-Pair Relativistic
-MP2/Coupled-Cluster (MCDHF + RCCSD) Atomic Correlation Across Z = 2..118, and Full
-Stages I-IV (q = 0..+3) Lanthanide (Ce, Nd, Sm, Eu 4f^n) & Actinide (Th, U, Np, Pu 5f^n)
+MP2/Coupled-Cluster (MCDHF + RCCSD) Atomic Correlation Across Z = 2.118, and Full
+Stages I-IV (q = 0.+3) Lanthanide (Ce, Nd, Sm, Eu 4f^n) & Actinide (Th, U, Np, Pu 5f^n)
 Sobolev Opacity Tables for AT2017gfo Kilonova Closure (Causal Ledger Factors F310-F313).
 
 Strict First-Principles Zero-G, Zero-Knob & Open-Results Guarantees:
@@ -11,7 +11,7 @@ Strict First-Principles Zero-G, Zero-Knob & Open-Results Guarantees:
       - Eliminates Gate 76's local-LDA 3d^10/4f^14 self-interaction inversion in Cu and Yb
         via orbital-specific Perdew-Zunger self-interaction removal, state-specific Delta-SCF
         core relaxation, 2x2 MCDHF ns^2 <-> np^2 configuration interaction (Slater G^1), and
-        virtual-channel no-pair RMBPT2/LCCSD pair correlation across Z = 2..118.
+        virtual-channel no-pair RMBPT2/LCCSD pair correlation across Z = 2.118.
       - Expands kilonova atomic physics from Gate 76's single-ion (Nd III / U III) proxy to
         32 explicit 4-component radial Dirac SCF ion solves spanning all four ionization
         stages I, II, III, IV across 4 lanthanides (Ce, Nd, Sm, Eu) and 4 actinides (Th, U, Np, Pu).

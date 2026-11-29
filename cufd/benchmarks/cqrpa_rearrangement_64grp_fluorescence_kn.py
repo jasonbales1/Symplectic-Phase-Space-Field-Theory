@@ -12,7 +12,7 @@ single fitted parameter (k = 0, G = 0, KAPPA_UNC_SI, uncertainty_radius_m):
        * Eliminates Gate 39's 2x Fock velocity double-counting where BOTH the
          DBHF momentum-dependent effective mass (M_N / M* - 1) AND the full local
          Slater (pi + rho + UCOM) Fock double commutator were summed into m_1
-         (inflating 1 + kappa_TRK -> ~1.68 and E_GDR by +2.5..3.5 MeV). By the
+         (inflating 1 + kappa_TRK -> ~1.68 and E_GDR by +2.5.3.5 MeV). By the
          exact Thouless-Arima-Hyuga double-commutator theorem (1/2 <[D_z, [T_bare + V, D_z]]>
          = m_1^bare * (1 + kappa_Fock^(pi+rho)) + m_1^BCS) and Landau F_1/F_1'
          backflow, V_odd^IV supplies strictly (kappa_Fock^(pi+rho) - kappa_eff_mass)

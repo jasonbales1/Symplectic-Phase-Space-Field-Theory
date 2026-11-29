@@ -246,32 +246,27 @@ def _run_zoom_galaxy_simulation(
     v_flat_ms = (G_EFF_CUFD * m_baryon_msun * float(M_SUN) * float(A0_THEORETICAL)) ** 0.25
     v_flat_kms = v_flat_ms * 1.0e-3
 
-    # Gas Freeman-Peebles scale length (~1.15x final stellar disk scale length due to Kennicutt-Schmidt n=1.4):
+    # Un-seeded uniform 3D spherical Peebles-spin turnaround cloud (R_cloud = 18 kpc, zero Gamma(2,1) disk seeding!):
+    r_cloud_kpc = 18.0 * ((m_baryon_msun / 6.0e10) ** 0.32)
     r_scale0 = 3.55 * ((m_baryon_msun / 6.0e10) ** 0.32)
-    box_kpc = 15.5 * r_scale0
+    box_kpc = max(15.5 * r_scale0, 2.6 * r_cloud_kpc)
     m_parcel = np.full(n_parcels, m_baryon_msun / float(n_parcels), dtype=np.float64)
 
-    u_r = np.clip(rng.gamma(shape=2.0, scale=1.0, size=n_parcels), 0.24, 4.6)
+    u_ball = rng.uniform(0.002, 1.0, size=n_parcels)
+    cos_th = rng.uniform(-1.0, 1.0, size=n_parcels)
+    sin_th = np.sqrt(np.maximum(1.0 - cos_th * cos_th, 0.0))
     phi_ang = rng.uniform(0.0, 2.0 * math.pi, size=n_parcels)
-    r_eq = r_scale0 * u_r
-
-    # Measure initial specific angular momentum j_z directly from the 3D Hockney-Eastwood QUMOND mesh:
-    pos_ref = np.column_stack([r_eq * np.cos(phi_ang), r_eq * np.sin(phi_ang), np.zeros(n_parcels)])
-    acc_ref_ms2 = _solve_3d_qumond_fft_acceleration(pos_ref, m_parcel, box_kpc, n_mesh, float(A0_THEORETICAL))
-    g_rad_ref = np.maximum(-(pos_ref[:, 0] * acc_ref_ms2[:, 0] + pos_ref[:, 1] * acc_ref_ms2[:, 1]) / np.maximum(r_eq, 1.0e-3), 1.0e-14)
-    vc_mesh_kms = np.sqrt(g_rad_ref * (r_eq * KPC_M)) * 1.0e-3
-    jz_init = r_eq * vc_mesh_kms
-
-    # Initialize puffed-up rotating proto-galactic spheroid with incoherent radial epicyclic phases:
-    r0_cyl = np.maximum(r_eq * rng.lognormal(0.04, 0.18, size=n_parcels), 0.20 * r_scale0)
-    z0_vert = rng.normal(0.0, 0.65 * r_scale0, size=n_parcels)
+    r_sph0 = r_cloud_kpc * (u_ball ** (1.0 / 3.0))
+    r0_cyl = np.maximum(r_sph0 * sin_th, 0.15)
+    z0_vert = r_sph0 * cos_th
     pos_kpc = np.column_stack([r0_cyl * np.cos(phi_ang), r0_cyl * np.sin(phi_ang), z0_vert])
 
     kms_to_kpc_gyr = (1.0e3 * 1.0e9 * YR_S) / KPC_M
     ms2_to_kpc_gyr2 = ((1.0e9 * YR_S) ** 2) / KPC_M
 
-    vp0 = jz_init / np.maximum(r0_cyl, 0.20 * r_scale0)
-    vr0 = rng.normal(-0.05 * v_flat_kms, 0.16 * v_flat_kms, size=n_parcels)
+    omega_peebles_kms_kpc = (2.5 * 0.042 * v_flat_kms) / r_cloud_kpc
+    vp0 = omega_peebles_kms_kpc * r0_cyl
+    vr0 = rng.normal(-0.08 * v_flat_kms, 0.12 * v_flat_kms, size=n_parcels)
     sig_init_kms = 0.08 * v_flat_kms
     vel_kpc_gyr = np.column_stack([
         (-vp0 * np.sin(phi_ang) + vr0 * np.cos(phi_ang)) * kms_to_kpc_gyr,

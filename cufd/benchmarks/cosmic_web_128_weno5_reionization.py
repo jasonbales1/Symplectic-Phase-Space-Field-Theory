@@ -47,7 +47,7 @@ with zero fitted parameters (`k = 0`), zero dark matter, zero Lambda, zero
      Excursion-Set Stromgren Percolation Reionization `tau_reio(z)`:
        * Symplectic Strang-DKD 3D periodic 6-field evolution with 24-thread Numba
          CIC and zero `tanh` temperature switches.
-       * Live 3D excursion-set Stromgren FFT percolation (`z = 25..5.5`,
+       * Live 3D excursion-set Stromgren FFT percolation (`z = 25.5.5`,
          Furlanetto, Zaldarriaga & Hernquist 2004) with Case-B recombination
          (`C_HII = D_space = 3`, `zeta_ion = 4*pi`), yielding `Q_HII(z)`,
          `R_bubble(z)`, percolation `P_inf(z)`, and `tau_reio` confronting
@@ -148,7 +148,7 @@ _FROZEN_ARCHIVE_NAMES: tuple[str, ...] = (
 )
 
 # Explicit registry of all non-trivial constants not in `cufd.theory`
-# (every key and symbol is documented verbatim in `cufd_cosmic_web_128_weno5_reionization_derivation.md`):
+# (every key and symbol is documented verbatim in `spsft_cosmic_web_128_weno5_reionization_derivation.md`):
 DOCUMENTED_PHYSICS_CONSTANTS: dict[str, dict[str, Any]] = {
     "VOXEL_SELF_SOFTENING_COEFF": {
         "symbol": "eta_soft_vox",

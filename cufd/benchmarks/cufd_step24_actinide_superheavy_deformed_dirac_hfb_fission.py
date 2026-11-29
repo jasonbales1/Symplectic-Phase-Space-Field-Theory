@@ -2,7 +2,7 @@
 CUFD v4.8.0 — Suite [91] / Referee Gate 68 (CUFD Step 24):
 Beyond-208Pb 2D Axially-Symmetric Cylindrical (r_perp, z) Deformed Relativistic
 Dirac-Brueckner-Hartree-Fock-Bogoliubov (Dirac-HFB) Solver Across Rare-Earth Rotors,
-Actinides & the Superheavy Island (A = 154..310), Constrained (Q_20, Q_30) Double-Humped
+Actinides & the Superheavy Island (A = 154.310), Constrained (Q_20, Q_30) Double-Humped
 Reflection-Asymmetric Fission Barriers & 254Cf Spontaneous Fission, Microscopic Gamow
 Alpha-Decay Across the N = 126 Polonium Kink, Pear-Shaped 224Ra Octupole & 229mTh
 Nuclear-Clock Sensitivity K_alpha, and Actinide/Superheavy Zero-G WEP Closure

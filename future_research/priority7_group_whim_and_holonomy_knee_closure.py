@@ -12,19 +12,19 @@ zero Cavendish G in all PDE/quadrature equations, zero fitted parameters):
         (a) Missing Circumgalactic WHIM Baryon Closure Beyond R_500 (Sun et al. 2009, ApJ 693, 1142;
             Eckert et al. 2021, Universe 7, 142): In 1 keV poor groups, AGN feedback pushes ~30-35%
             of cosmic baryons from < R_500 out to 1-2.5 R_500 (~0.4-1.0 Mpc < L_IR = 1.60 Mpc), where
-            they still source the non-local Yukawa coherence potential phi_coh(r)!
+            they still source the non-local Yukawa coherence potential phi_coh(r).
         (b) Linear vs. Quadratic Internal Holonomy Screening y_ext^{(q)} = w_h^q exp(-u/(2*pi)):
             Demonstrates that at u = phi_coh/psi_crit ~ 0.7-1.0 and y_b ~ 0.02, linear q=1 turns on
             internal screening slightly faster than W_eff -> 2*pi, whereas two-body phase-locking q=2
             guarantees strictly monotonic g_6field(r) >= g_QUMOND(r) at EVERY radius while preserving
-            SPARC spirals (< 5 ppm) and all 12 X-COP rich clusters (-0.021 dex, chi^2/pt = 1.216)!
+            SPARC spirals (< 5 ppm) and all 12 X-COP rich clusters (-0.021 dex, chi^2/pt = 1.216).
 
   Gate 2 (Lacey-Cole Extended Press-Schechter Cluster Formation-Epoch Audit for Track B):
       Computes the analytical excursion-set halo formation-redshift distribution for rich galaxy
       clusters (M_vir ~ 1.2e14 - 5e14 M_sun) in SPSFT's emergent effective-LCDM linear background
       (Omega_m^eff = 2*pi*Omega_b = 0.3098), showing why core virialization occurs at z_form ~ 0.8-1.2
       where Omega_m(z_form) ~ 0.75-0.84 and Delta_vir(z_form) ~ 154-164 (within ~8-13% of EdS 18*pi^2
-      = 177.65, i.e. within ~4-6% in sigma_crit!).
+      = 177.65, i.e. within ~4-6% in sigma_crit).
 """
 
 from __future__ import annotations

@@ -21,7 +21,7 @@ Strict Zero-G, Zero-Knob, Zero-History-Rewriting & Global-Propagation Guarantees
         (m_pi+-, H_0, galactic a_0 / SPARC RAR, CAMB 100*theta_s^*, 196-bin SPT-3G D1,
         13-pt DESI DR2 BAO, 1-loop EW/QED Sakharov eta_B / FIRAS T_CMB,0, and BBN) with
         explicit order-by-order hadronic truncation uncertainty sigma_th alongside sigma_exp.
-      - Recomputes and reconciles all four flagship pre-registered blind predictions from
+      - Recomputes and reconciles all four primary pre-registered blind predictions from
         live continuum solvers: SO/CMB-S4 r_0.05 = 0.002727 (reconciling earlier slow-roll
         0.00309) & sum m_nu = 59.21-59.31 meV (reconciling earlier 60.20 meV), LEGEND-1000 /
         nEXO m_betabeta === 0.000 meV, and JLab MOLLER (11 GeV ee -> ee) + Mainz MESA P2

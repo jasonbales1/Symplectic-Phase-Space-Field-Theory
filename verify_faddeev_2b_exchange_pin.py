@@ -4,7 +4,7 @@ Standalone Referee Gate 40 Verifier (Suite [63] / Total Suites 65, v4.1.0)
 ==========================================================================
 Verifies `cufd/benchmarks/faddeev_2b_exchange_pin_closure.py`, its cached deterministic
 JSON archive `faddeev_2b_exchange_pin_continuum_results.json`, and its mathematical
-derivation document `cufd_faddeev_2b_exchange_pin_derivation.md`.
+derivation document `spsft_faddeev_2b_exchange_pin_derivation.md`.
 
 Modes:
   - Default (`python verify_faddeev_2b_exchange_pin.py`): fast cached verification (< 0.5 s)
@@ -28,7 +28,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "faddeev_2b_exchange_pin_closure.py"
-DOC_PATH = REPO_ROOT / "cufd_faddeev_2b_exchange_pin_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_faddeev_2b_exchange_pin_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "faddeev_2b_exchange_pin_continuum_results.json"
 
 REQUIRED_CAUSAL_KEYS: tuple[str, ...] = (

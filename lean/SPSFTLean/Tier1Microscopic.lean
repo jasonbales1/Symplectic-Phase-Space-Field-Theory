@@ -247,9 +247,13 @@ theorem hopfKillingFactor_endpoints_and_strict_bracket (lam : ℝ) (h0 : 0 < lam
   · linarith
   · linarith
 
-/-- **Gate 96 8D Bogomol'nyi-Hosotani Global Minimum Theorem:** Over `R^3` with `(N_c, N_w) = (3, 2)`,
-the Yang-Mills flux-matching potential `V_YM(θ_B, θ_d, θ_u)` is globally nonnegative and vanishes
-if and only if `(θ_B, θ_d, θ_u) = (2/9, 2/27, 2/243)`. -/
+/-- **Gate 96 Algebraic Completed-Square Saddle Uniqueness (`(2/9, 2/27, 2/243)`):**
+Verifies over `R^3` that the completed-square flux-matching polynomial
+`((9 θ_B - 2)^2 + (3 θ_d - θ_B)^2 + (9 θ_u - θ_d)^2) / 2` is globally nonnegative and vanishes
+if and only if `(θ_B, θ_d, θ_u) = (2/9, 2/27, 2/243)`.
+*(Scope note: Lean checks algebraic nonnegativity and root uniqueness of this completed-square
+polynomial; the continuum 8D Yang-Mills / Donaldson-Uhlenbeck-Yau reduction to this polynomial
+is evaluated numerically/analytically in Python outside Lean.)* -/
 def bogomolnyiPotential8D (thB thD thU : ℝ) : ℝ :=
   ((9 * thB - 2) ^ 2 + (3 * thD - thB) ^ 2 + (9 * thU - thD) ^ 2) / 2
 

@@ -38,8 +38,8 @@ Addresses both specialist General Relativity referee vulnerabilities in Paper I
              horizonless exponential throat's `-7.4%` to `-9.1%` shift stands in **`2.1-2.5 sigma`
              population tension** with hierarchical LVK `GWTC-3 + O4a` `pyRing` stacked bounds
              (`delta f_hat_220 = +0.01 +- 0.038` at `1 sigma`), establishing sub-`0.5%`
-             `LVK O5` / `Einstein Telescope` / `Cosmic Explorer` spectroscopy as a decisive
-             falsification test of unmodified `exp(+-2*psi)` strong-field extrapolation!
+             `LVK O5` / `Einstein Telescope` / `Cosmic Explorer` spectroscopy as a discriminating
+             falsification test of unmodified `exp(+-2*psi)` strong-field extrapolation.
 
   2. Sector 2 (Audit Section 3.1.2 — Prior-Geometry Diffeomorphism Breaking, Boosted
      1PN Fokker PPN `alpha_1, alpha_2, alpha_3`, and Galactic/FLRW Potential Embedding):
@@ -53,12 +53,12 @@ Addresses both specialist General Relativity referee vulnerabilities in Paper I
            * Prescription A (Naive Rigid `z = inf` Minkowski `eta_{mu nu}`): induces a
              disformal graviton-photon speed mismatch `Delta c_g / c = e^{2 psi_ext} - 1`,
              yielding `alpha_1^rigid = -1.20e-5` and `alpha_2^rigid = +3.00e-6` — **violating**
-             pulsar spin-precession bounds `|alpha_2| < 2e-9` by `1,500x`!
+             pulsar spin-precession bounds `|alpha_2| < 2e-9` by `1,500x`.
            * Prescription B (DeWitt Coarse-Grained Background-Covariant Unimodular Connection
              `nabla^{(g_bar)}_mu Sigma_tilde^{mu nu} = 0`, Adopted in Paper I): absorbs
              `psi_ext` and `grad psi_ext` identically in local Fermi normal coordinates for
              both matter and fluctuations, suppressing preferred-frame residuals to tidal
-             order `|alpha_1^cov|, |alpha_2^cov| < 10^-24 << 2e-9`!
+             order `|alpha_1^cov|, |alpha_2^cov| < 10^-24 << 2e-9`.
 """
 
 from __future__ import annotations

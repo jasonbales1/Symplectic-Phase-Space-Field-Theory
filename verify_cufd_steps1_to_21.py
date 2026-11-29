@@ -4,7 +4,7 @@ Standalone Referee Gate 55 / CUFD Step 21 Verifier (Suite [78] / CUFD v4.5.0)
 =============================================================================
 Verifies `cufd/benchmarks/cufd_step21_dpg_mec_n3lo_3nf_gamow_hoyle.py`,
 its cached LF JSON archive `step21_dpg_mec_n3lo_3nf_gamow_hoyle_continuum_results.json`,
-and its derivation document `cufd_step21_dpg_mec_n3lo_3nf_gamow_hoyle_derivation.md`.
+and its derivation document `spsft_step21_dpg_mec_n3lo_3nf_gamow_hoyle_derivation.md`.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "cufd_step21_dpg_mec_n3lo_3nf_gamow_hoyle.py"
-DOC_PATH = REPO_ROOT / "cufd_step21_dpg_mec_n3lo_3nf_gamow_hoyle_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_step21_dpg_mec_n3lo_3nf_gamow_hoyle_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "step21_dpg_mec_n3lo_3nf_gamow_hoyle_continuum_results.json"
 
 REQUIRED_CAUSAL_KEYS: tuple[str, ...] = (

@@ -100,7 +100,7 @@ def main() -> None:
     # 2. Verify Continuum Archive & Mathematical Derivation Document
     arch_path = ROOT / "rprocess_kilonova_continuum_results.json"
     assert arch_path.exists() and arch_path.stat().st_size > 25000, f"Missing or incomplete {arch_path.name}"
-    doc_path = ROOT / "cufd_ab_initio_rprocess_kilonova_derivation.md"
+    doc_path = ROOT / "spsft_ab_initio_rprocess_kilonova_derivation.md"
     assert doc_path.exists() and doc_path.stat().st_size > 18000, f"Missing or incomplete {doc_path.name}"
 
     # 3. Cross-Step Traceability against Zero-Anchor CUFD Steps 5, 13, 14 & Gate 24

@@ -11,7 +11,7 @@ Executes in Strict Zero-G Mode (zero imports from `cufd/`, zero Newtonian G in s
           (+) 18 [Spin(10)/SU(5) X',Y',LQ pairs, [J_10, E] = +-2i E => orthogonal Hopf+Killing M_V = 2/R_*, sum Q_pair^2 = 3].
       Summing all 45 generators together with zero bracket splitting yields:
         - 1-Loop Wigner K_0 Threshold: alpha_EM^-1(0) = 137.03755 (+11.3 ppm vs. CODATA 137.03600!)
-        - 2-Loop Jost-Luttinger + Machacek-Vaughn Threshold: alpha_EM^-1(0) = 137.11636 (+586.4 ppm = +0.059%)!
+        - 2-Loop Jost-Luttinger + Machacek-Vaughn Threshold: alpha_EM^-1(0) = 137.11636 (+586.4 ppm = +0.059%).
 
   Gate 2 (1-Loop Hosotani Gauge-Higgs Box Quartic & Pati-Salam SU(2)_R D-Term Decoupling Closure of M_H):
       Evaluates the finite 1-loop Antoniadis-Benakli-Quiros Hosotani gauge-box quartic at mu_KK:
@@ -20,7 +20,7 @@ Executes in Strict Zero-G Mode (zero imports from `cufd/`, zero Newtonian G in s
       tree-level D-term threshold jump Delta_lambda_D(M_R) = cos^2(2*beta_PS) * [g_2R^2(M_R) - g_Y^2(M_R)] / 8 at M_R:
         - Renders Paper IV's M_H = 125.25 GeV positive at mu_KK (lambda_H(mu_KK) = +0.00279 > 0);
         - Brackets the physical Higgs mass dynamically across cos^2(2*beta_PS) in [1/2, 1] inside
-          M_H in [124.628, 126.037] GeV ([-0.46%, +0.67%] around PDG 125.20 +/- 0.11 GeV, midpoint 125.33 GeV [+0.06% vs. Paper IV])!
+          M_H in [124.628, 126.037] GeV ([-0.46%, +0.67%] around PDG 125.20 +/- 0.11 GeV, midpoint 125.33 GeV [+0.06% vs. Paper IV]).
 
   Gate 3 (Full 2-Loop Machacek-Vaughn SM + Pati-Salam Bidoublet Matrix Yukawa RGE on 4-Zero CKM — All 7 Observables < 1 sigma):
       Integrates the coupled 2-loop Luo-Xiao / Machacek-Vaughn 3x3 matrix SM Yukawa RGEs across [M_Z, M_R] and the
@@ -30,7 +30,7 @@ Executes in Strict Zero-G Mode (zero imports from `cufd/`, zero Newtonian G in s
           Delta_phi_2 = psi_PMNS / N_c = (7 / 27) / 3 = 7 / 81 rad,
       ALL 7 CKM observables land simultaneously inside < 1 sigma of PDG 2024 (joint 6-observable RMS pull = 0.535 sigma:
       |V_us| = 0.22440, |V_cb| = 0.04190 [+0.09s], |V_ub| = 0.00370 [+0.09s], |V_td| = 0.00839 [-0.90s],
-      |V_ts| = 0.04122 [+0.14s], J_CP = 3.02e-5 [-0.42s], beta = 22.51 deg [+0.44s], gamma = 62.79 deg [-0.80s])!
+      |V_ts| = 0.04122 [+0.14s], J_CP = 3.02e-5 [-0.42s], beta = 22.51 deg [+0.44s], gamma = 62.79 deg [-0.80s]).
 """
 
 from __future__ import annotations

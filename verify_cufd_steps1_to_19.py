@@ -4,7 +4,7 @@ Standalone Referee Gate 45 / CUFD Step 19 Verifier (Suite [68] / Total Suites 72
 =========================================================================================
 Verifies `cufd/benchmarks/cufd_step19_srg_4nf_tensor_svm_faddeev_bbn.py`, its cached
 deterministic LF JSON archive `step19_srg_4nf_faddeev_bbn_continuum_results.json`, and
-its derivation document `cufd_step19_srg_4nf_tensor_svm_faddeev_bbn_derivation.md`.
+its derivation document `spsft_step19_srg_4nf_tensor_svm_faddeev_bbn_derivation.md`.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "cufd_step19_srg_4nf_tensor_svm_faddeev_bbn.py"
-DOC_PATH = REPO_ROOT / "cufd_step19_srg_4nf_tensor_svm_faddeev_bbn_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_step19_srg_4nf_tensor_svm_faddeev_bbn_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "step19_srg_4nf_faddeev_bbn_continuum_results.json"
 
 REQUIRED_CAUSAL_KEYS: tuple[str, ...] = (

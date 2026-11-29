@@ -17,7 +17,7 @@ Three Executable Gates:
         - Proves that in the Wigner worldline proper-time integral 2*K_0(2*M*l_0), subtracting the
           massless SM log (b_EM^SM / 2pi)*ln(mu_WL / mu) against the low-energy SM RGE from mu to M_Z
           cancels the arbitrary matching scale mu IDENTICALLY at 1-loop (0.000000 drift across a 20x
-          variation mu / mu_WL in [0.5, 10.0])!
+          variation mu / mu_WL in [0.5, 10.0]).
         - Evaluates both consistent 1-loop (1L RGE + 1L KK/Hall threshold) and consistent 2-loop
           (2L Machacek-Vaughn + top-Yukawa RGE + 2L KK/Hall threshold) predictions with explicit
           mu in [0.5*mu_WL, 2.0*mu_WL] theoretical scale-variation uncertainty.

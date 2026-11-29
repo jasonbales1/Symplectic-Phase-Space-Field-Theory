@@ -40,7 +40,7 @@ unfounded numerology):
          under R = r_iso * exp(M / r_iso), M / r_iso = u + u^2 + (3/2) u^3 + ... (u = R_unc / R),
          so -g_tt(R) = 1 - 2 u + (-2 + 2) u^2 - (1/3) u^3 + ... = 1 - 2 u + 0 * u^2 + O(u^3),
          cancelling Gate 37's isotropic 2 u^2 1PN phase drift identically over GW151226's
-         ~55 in-band cycles!
+         ~55 in-band cycles.
        * Integrates the circumferential 3.5PN + spin-orbit / spin-spin EOB equations
          (Damour, Jaranowski & Schaefer 2000; Blanchet 2014) across 3 continuum tolerances
          and hybridizes C^1-smoothly with 4-level 256^3-eff. FMR merger-ringdown waveforms.

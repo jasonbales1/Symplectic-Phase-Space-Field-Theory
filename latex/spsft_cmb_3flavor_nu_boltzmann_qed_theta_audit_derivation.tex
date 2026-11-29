@@ -1,0 +1,217 @@
+% =============================================================================
+% Symplectic Phase-Space Field Theory (SPSFT v1.0.0) -- Auto-Generated LaTeX
+% Author: Jason Bales (Independent Researcher)
+% Repository: https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory
+% Note: Open Preprint Archival Export; compiles cleanly with pdflatex or xelatex.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../output/}{output/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\allowdisplaybreaks
+
+\title{\textbf{SPSFT v1.0.0 --- Suite [88] / Verification Gate 65: Momentum-Resolved 3-Flavor PMNS Neutrino Decoupling Boltzmann + 2-Loop QED Plasma, Pre-Recombination Sound-Speed Audit of $100\theta_s^\star$ (Zero Dressing), and Simons Observatory / CMB-S4 Arbitration}}
+\author{Jason Bales \\ \small Independent Researcher \\ \small\texttt{https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Author:} Jason Bales\\
+\textbf{Version:} SPSFT v1.0.0 (\texttt{Suite [88]} / \texttt{Verification Gate 65}, Causal Ledger Factors \texttt{F226-F229})\\
+\textbf{Solver Module:} \texttt{spsft/benchmarks/cmb\_3flavor\_nu\_boltzmann\_qed\_plasma\_theta\_audit.py}\\
+\textbf{Standalone Verifier:} \texttt{verify\_cmb\_3flavor\_nu\_boltzmann\_qed\_theta\_audit.py}\\
+\textbf{Continuum Archive:} \texttt{cmb\_3flavor\_nu\_boltzmann\_qed\_theta\_audit\_continuum\_results.json}\\
+\textbf{Bare Gravitational Constant:} $G_{\text{bare}} = 0.0$ identically (\texttt{KAPPA\_UNC\_SI}, \texttt{uncertainty\_radius\_m}, \texttt{M\_UV\_PLANCK\_MEV})\\
+\textbf{Free Tuned Parameters:} $k = 0$ (strictly zero empirical fitting, zero anchoring, and zero post-hoc dressing of $100\theta_s^\star$)
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{Abstract}
+
+Prior SPSFT cosmological releases (\texttt{v4.3.0-v4.6.0}, \texttt{Gates 48-59}) treated primordial neutrino decoupling either through the standard instantaneous-plus-integrated reference value $N_{\text{eff}} = 3.044$ or through a single-fluid integrated-temperature entropy-transfer differential equation ($N_{\text{eff}}^{1\text{-fluid}} = 3.04161$). Neither capture resolved the non-equilibrium comoving momentum distortions $\delta f_\nu(y, x) / f_{\text{FD}}(y)$ generated during $e^+ e^- \leftrightarrow \nu_\alpha \bar{\nu}_\alpha$ freeze-out ($T \sim 3\,\text{MeV} \to 0.03\,\text{MeV}$), the flavor redistribution driven by Layer-0 $3 \times 3$ \texttt{PMNS} vacuum and thermal MSW matter oscillations, or the exact finite-$(m_e / T)$ 2-loop QED exchange + resummed plasmon-ring electromagnetic plasma pressure $\mathcal{P}_{\text{EM}}(T)$. At the same time, a rigorous referee must ask whether any unmodeled pre-recombination plasma non-ideality---coupled baryon--electron thermal acoustic pressure, Saha $\text{He\,III} \to \text{He\,II} \to \text{He\,I}$ and $\text{H\,II} \to \text{H\,I}$ ionization $\Gamma_{1,b}(z)$, Salpeter Debye--H\"{u}ckel electrostatic screening pressure, or Sazonov--Sunyaev relativistic Compton shifts---alters the acoustic sound horizon $r_s(z_\star)$ and the visibility-peak acoustic angle $100\theta_s^\star$.
+
+In \texttt{Suite [88]} (\texttt{Verification Gate 65}), we execute both upgrades simultaneously with \textbf{zero free parameters ($k = 0$)}, \textbf{$G_{\text{bare}} = 0$}, and \textbf{strictly zero post-hoc dressing}:
+
+\begin{enumerate}
+  \item \textbf{Sector 1 (\texttt{F226}) --- Momentum-Resolved 3-Flavor \texttt{ATAO} \texttt{PMNS} Boltzmann Transport, Finite-$(m_e/T)$ 2-Loop QED Plasma \& Non-Thermal BBN:} Evolving the $3$-flavor comoving momentum distributions $f_\alpha(y_j, x)$ across $N_y \in \{16, 24, 32\}$ scaled Gauss--Laguerre momentum nodes over $x = m_e c^2 / (k_B T_{\text{cm}}) \in [0.05, 35.0]$ in the Adiabatic-Transfer-Averaged-Oscillation (\texttt{ATAO}, \texttt{Froustey, Pitrou \& Volpe 2020}) instantaneous eigenbasis of $\mathcal{H}_{\text{vac}}(p) + \mathcal{H}_{\text{mat}}(p, T_\gamma)$ coupled to Maxwell-exact 1-loop + 2-loop exchange + plasmon-ring QED thermodynamics (\texttt{Heckler 1994}; \texttt{Mangano et al. 2002}; \texttt{Bennett et al. 2021}) yields:
+\[
+N_{\text{eff}}^{\text{SPSFT}} = 3.040367 \quad \bigl(N_{\text{eff}}^{(e,\mu,\tau)} = [1.015031,\; 1.012776,\; 1.012559], \quad \Delta N_{\text{eff}}^{\text{osc}} = +0.000684\bigr),
+\] with $N_y = 24 \to 32$ continuum drift $1.95 \times 10^{-6}$, Maxwell thermodynamic identity error $4.16 \times 10^{-12}$, and covariant early-universe energy conservation residual $6.65 \times 10^{-8}$. Propagating $N_{\text{eff}}^{\text{SPSFT}}$ and the non-thermal $\nu_e$ phase-space distortion $\delta\Gamma_{n \leftrightarrow p} / \Gamma_{n \leftrightarrow p} = +0.558\%$ (\texttt{Esposito et al. 2000}) into the 10-state stiff Radau BBN network yields $Y_p = 0.24867$ ($+0.99\sigma$ vs \texttt{Aver et al. 2021}) and $10^5\,\text{D/H} = 2.5019$ ($-0.84\sigma$ vs \texttt{Cooke et al. 2018}).
+  \item \textbf{Sector 2 (\texttt{F227}) --- Cancellation-Free Pre-Recombination Plasma Sound-Speed Audit \& Side-by-Side Zero-Dressing $100\theta_s^\star$:} Across $N_z \in \{400, 800, 1600\}$ Gauss--Legendre nodes ($800 \to 1600$ drift $3.06 \times 10^{-23}$), coupled baryon--electron thermal pressure shifts $r_s(z_\star)$ by $+1.790 \times 10^{-10}$ (already inside \texttt{CAMB}) while Salpeter Debye--H\"{u}ckel electrostatic pressure shifts $r_s(z_\star)$ by $-1.815 \times 10^{-18}$---proving that plasma non-ideality cannot dress $100\theta_s^\star$. Propagating the genuine Sector 1 outputs $(N_{\text{eff}}^{\text{SPSFT}}, Y_p^{\text{SPSFT}}, T_{\text{CMB},0}^{\text{SPSFT}} = 2.72519\,\text{K})$ through \texttt{CAMB} + \texttt{HyRec} shifts the \texttt{CLASS} visibility-peak acoustic angle from $1.040523$ (\texttt{v4.6.0}) to \textbf{$1.040597$ (\texttt{v4.7.0}, $\Delta(100\theta_s^\star) = +7.35 \times 10^{-5}$)}, openly reported side-by-side at \textbf{$-1.86\sigma$ vs standalone \texttt{SPT-3G D1}} (improved from $-1.98\sigma$) and \textbf{$-4.53\sigma$ vs joint \texttt{CMB-SPA}} (improved from $-4.80\sigma$, $-5.57\sigma$ with \texttt{DESI DR2}).
+  \item \textbf{Sector 3 (\texttt{F228}) --- Block-Covariance \texttt{627}/\texttt{619}/\texttt{355}-Bin Likelihoods \& Pre-Registered \texttt{SO} / \texttt{CMB-S4} Arbitration:} Standalone \texttt{SPT-3G D1} (\texttt{196} bins) achieves $\chi^2/\text{bin} = 0.861$ ($\chi^2 = 168.77$), the strictly multipole- and volume-disjoint \texttt{355}-bin compilation achieves $\chi^2/\text{bin} = 0.914$ ($\Delta\text{AIC} = -11.39$ favoring $k = 0$ SPSFT over $k = 6$ $\Lambda\text{CDM}$), and the full \texttt{627}-bin / \texttt{619}-bin compilations improve by $\Delta\chi^2 = -6.65$ relative to \texttt{v4.6.0} ($\chi^2_{627} = 640.80$, $\chi^2_{619} = 637.12$). Pre-registered Fisher forecasts establish discriminating $> 11.1\sigma$ (\texttt{Simons Observatory Goal}) and $> 17.5\sigma$ (\texttt{CMB-S4 Design}) experimental arbitration on $100\theta_s^\star$, alongside a $3.96\sigma$ \texttt{CMB-S4 + DESI} detection forecast for $\sum m_\nu^{\text{SPSFT}} = 0.05937\,\text{eV}$.
+  \item \textbf{Sector 4 (\texttt{F229}) --- Covariant Entropy/Energy Balance, 6-Scale Zero-\texttt{G} WEP \& 51-Archive Provenance:} Verified to $2.27 \times 10^{-16}$ WEP universality, $8.88 \times 10^{-16}$ Layer-0 bijective inversion accuracy, and \texttt{51/51} frozen \texttt{v4.3.0-v4.6.0} archive SHA-256 invariance.
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{1. Finite-$(m_e / T)$ 2-Loop QED Plasma Thermodynamics (\texttt{Sector 1A}, \texttt{F226})}
+
+During electron--positron annihilation ($T_\gamma \sim 10\,\text{MeV} \to 0.02\,\text{MeV}$), electromagnetic interactions modify the dispersion relation and thermodynamic grand potential $\Omega_{\text{EM}}(T_\gamma) = -\mathcal{P}_{\text{EM}}(T_\gamma)$ of the coupled $(\gamma, e^-, e^+)$ plasma (\texttt{Heckler 1994, PRD 49, 611}; \texttt{Mangano et al. 2002, PLB 534, 8}; \texttt{Bennett et al. 2021, JCAP 04, 073}). Writing $x_\gamma = m_e c^2 / (k_B T_\gamma)$, the total electromagnetic pressure is decomposed into ideal Bose/Fermi contributions plus 2-loop QED exchange and resummed plasmon-ring terms:
+\[
+\mathcal{P}_{\text{EM}}(T_\gamma) = \mathcal{P}_\gamma^{(0)}(T_\gamma) + \mathcal{P}_{e^\pm}^{(0)}(T_\gamma, x_\gamma) + \Delta\mathcal{P}_{\text{QED}}^{\text{exch}}(T_\gamma, x_\gamma) + \Delta\mathcal{P}_{\text{QED}}^{\text{ring}}(T_\gamma, x_\gamma).
+\]
+
+The 1-loop polarization screening mass squared in the finite-$x_\gamma$ $e^\pm$ background is:
+\[
+m_{\text{th}}^2(T_\gamma, x_\gamma) = \frac{4\alpha_{\text{EM}}}{\pi}\,(k_B T_\gamma)^2 \int_0^\infty du\,\frac{u^2}{\sqrt{u^2 + x_\gamma^2}}\,\frac{1}{e^{\sqrt{u^2 + x_\gamma^2}} + 1}\,\Biggl(2 - \frac{x_\gamma^2}{u^2 + x_\gamma^2}\Biggr),
+\]
+which reduces identically in the ultra-relativistic limit $x_\gamma \to 0$ to the standard QED Debye/plasmon limit $m_{\text{th}}^2 \to \frac{1}{3} e^2 (k_B T_\gamma)^2 = \frac{4\pi\alpha_{\text{EM}}}{3}(k_B T_\gamma)^2$. The 2-loop exchange pressure $\Delta\mathcal{P}_{\text{QED}}^{\text{exch}} \propto -\alpha_{\text{EM}} (k_B T_\gamma)^4 \mathcal{J}_{\text{exch}}(x_\gamma)$ and the non-analytic $\mathcal{O}(\alpha_{\text{EM}}^{3/2})$ plasmon-ring resummation $\Delta\mathcal{P}_{\text{QED}}^{\text{ring}}$ yield in the massless limit ($x_\gamma \to 0$) the exact closed-form coefficient:
+\[
+c_{\text{QED}}^{(2\text{-loop+ring})}(x_\gamma \to 0) \equiv \frac{\Delta\mathcal{P}_{\text{QED}}}{\mathcal{P}_\gamma^{(0)} + \mathcal{P}_{e^\pm}^{(0)}\big|_{x_\gamma=0}} = -\frac{25\,\alpha_{\text{EM}}}{88\pi} + \frac{8}{33\pi}\left(\frac{4\pi\alpha_{\text{EM}}}{3}\right)^{3/2} = -1.450277 \times 10^{-3}.
+\]
+Our 64-node finite-$x_\gamma$ quadrature reproduces this analytical limit at $x_\gamma = 10^{-4}$ to relative error $1.30 \times 10^{-7}$.
+
+Crucially, rather than differentiating any approximate series, the energy density $\rho_{\text{EM}}(T_\gamma)$ and heat capacity $d\rho_{\text{EM}} / dT_\gamma$ are derived from $\mathcal{P}_{\text{EM}}(T_\gamma)$ via the exact thermodynamic Maxwell relations:
+\[
+s_{\text{EM}}(T_\gamma) = \frac{\partial \mathcal{P}_{\text{EM}}}{\partial T_\gamma}, \qquad \rho_{\text{EM}}(T_\gamma) = T_\gamma\,s_{\text{EM}}(T_\gamma) - \mathcal{P}_{\text{EM}}(T_\gamma), \qquad \frac{d\rho_{\text{EM}}}{dT_\gamma} = T_\gamma\,\frac{\partial^2 \mathcal{P}_{\text{EM}}}{\partial T_\gamma^2}.
+\]
+Numerical verification across the decoupling epoch confirms the identity $|d\rho_{\text{EM}}/dT_\gamma - T_\gamma\,ds_{\text{EM}}/dT_\gamma| / (d\rho_{\text{EM}}/dT_\gamma) = 4.16 \times 10^{-12}$, guaranteeing exact covariant entropy conservation in the absence of weak-interaction heat exchange.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{2. Momentum-Resolved 3-Flavor \texttt{ATAO} \texttt{PMNS} Boltzmann Transport (\texttt{Sector 1B}, \texttt{F226})}
+
+Let $x = m_e c^2 / (k_B T_{\text{cm}})$ with comoving reference temperature $T_{\text{cm}} \propto a^{-1}$, dimensionless comoving momentum $y = p c / (k_B T_{\text{cm}})$, and dimensionless photon temperature $z(x) = T_\gamma / T_{\text{cm}}$. Under SPSFT's Zero-\texttt{G} Friedmann expansion ($G_{\text{bare}} = 0$):
+\[
+H(x) = \sqrt{\frac{8\pi}{3}\,\kappa_{\text{unc}}\,c^2\,\bigl[\rho_{\text{EM}}(T_\gamma) + \rho_\nu(\{f_\alpha\})\bigr]}, \qquad \kappa_{\text{unc}} = 8.262718 \times 10^{-45}\,\text{s}^2/(\text{kg}\cdot\text{m}).
+\]
+
+In the ultra-relativistic regime $x \in [0.05, 35.0]$, the vacuum + thermal charged-lepton refraction Hamiltonian for comoving momentum $y$ is (\texttt{Notzold \& Raffelt 1988}; \texttt{Froustey, Pitrou \& Volpe 2020}):
+\[
+\mathcal{H}_{\text{eff}}(y, x, z) = \frac{1}{2 p}\,U_{\text{PMNS}}\,\text{diag}(0, \Delta m_{21}^2, \Delta m_{31}^2)\,U_{\text{PMNS}}^\dagger - \frac{8\sqrt{2}\,G_F\,p}{3\,m_W^2}\,\bigl(\rho_{e^\pm}(T_\gamma) + \mathcal{P}_{e^\pm}(T_\gamma)\bigr)\,\Pi_{ee},
+\]
+where every mixing and mass parameter is fixed at $k = 0$ from SPSFT Layer-0 invariants (\texttt{M\_NEUTRINO\_EIGENSTATES\_EV}: $\Delta m_{21}^2 = 7.4368 \times 10^{-5}\,\text{eV}^2$, $\Delta m_{31}^2 = 2.5287 \times 10^{-3}\,\text{eV}^2$, $\sum m_\nu = 0.05937\,\text{eV}$; $\sin^2\theta_{12} = 11/36$, $\sin^2\theta_{23} = 5/9$, $\sin^2\theta_{13} = \frac{1}{2}\sin^2(\pi/14)$). Because the oscillation frequency $\omega_{\text{osc}} \gg H(x)$ throughout $T \lesssim 15\,\text{MeV}$, off-diagonal coherences in the instantaneous matter eigenbasis $|i(y, x)\rangle$ ($i = 1, 2, 3$) of $\mathcal{H}_{\text{eff}}(y, x, z)$ phase-average to zero (\texttt{ATAO} approximation, \texttt{Froustey et al. 2020, JCAP 12, 015}). Evolving the instantaneous mass-basis occupations $f_i(y_j, x)$ preserves mass-eigenstate freeze-out identically (avoiding the spurious $1/3$-flavor equilibration of classical Markov relaxation operators) while projecting weak collisions onto flavor states via instantaneous mixing probabilities $P_{\alpha i}(y, x) = |\langle \nu_\alpha | i(y, x)\rangle|^2$:
+\[
+x\,H(x)\,\frac{\partial f_i(y_j, x)}{\partial x} = \sum_{\alpha \in \{e,\mu,\tau\}} P_{\alpha i}(y_j, x)\,\mathcal{C}_\alpha^{\text{weak}}\bigl[y_j, z(x), \{f_\beta\}\bigr],
+\]
+where $\mathcal{C}_\alpha^{\text{weak}}$ incorporates $e^+ e^- \leftrightarrow \nu_\alpha \bar{\nu}_\alpha$ annihilation, $\nu_\alpha e^\pm \leftrightarrow \nu_\alpha e^\pm$ elastic scattering (with \texttt{Escudero 2019} Fermi--Dirac Pauli-blocking factors and exact Weinberg couplings $g_L^e = \frac{1}{2} + \sin^2\theta_W$, $g_L^{\mu,\tau} = -\frac{1}{2} + \sin^2\theta_W$, $g_R = \sin^2\theta_W$), and momentum-conserving $\nu\nu$ self-interactions. Simultaneously, covariant conservation $\nabla_\mu (T_{\text{EM}}^{\mu\nu} + T_\nu^{\mu\nu}) = 0$ evolves $z(x)$:
+\[
+\frac{dz}{dx} = \frac{\frac{x}{z}\,J_{\text{EM}}(x/z) - \frac{1}{(k_B T_{\text{cm}})^4\,\widetilde{C}_{\text{EM}}(x,z)}\,\frac{d\widetilde{\rho}_\nu}{dx}}{1 + \frac{x}{z}\,J_{\text{EM}}(x/z)}.
+\]
+
+\subsection{Table 1: 3-Grid Continuum Convergence \& Ablation Ledger (\texttt{Sector 1}, \texttt{F226})}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.163\textwidth} >{\raggedright\arraybackslash}p{0.079\textwidth} >{\raggedright\arraybackslash}p{0.174\textwidth} >{\raggedright\arraybackslash}p{0.141\textwidth} >{\raggedright\arraybackslash}p{0.155\textwidth} >{\raggedright\arraybackslash}p{0.141\textwidth} >{\raggedright\arraybackslash}p{0.088\textwidth}}
+\toprule
+\textbf{Grid / Configuration} & \textbf{Nodes $N_y$} & \textbf{$z_{\text{fin}} = T_\gamma / T_{\text{cm}}$} & \textbf{$N_{\text{eff}}^{\text{total}}$} & \textbf{$N_{\text{eff}}^{(e, \mu, \tau)}$} & \textbf{$\delta\Gamma_{np}/\Gamma_{np}$} & \textbf{Cov. Energy Err} \\
+\midrule
+\endhead
+Coarse (\texttt{ATAO + 2-loop QED}) & \texttt{16} & \texttt{1.3981246} & \texttt{3.040361} & \texttt{[1.015029, 1.012774, 1.012557]} & \texttt{+0.5579\%} & \texttt{1.05e-06} \\
+\addlinespace[3pt]
+Medium (\texttt{ATAO + 2-loop QED}) & \texttt{24} & \texttt{1.3981237} & \texttt{3.040368} & \texttt{[1.015032, 1.012777, 1.012560]} & \texttt{+0.5579\%} & \texttt{3.30e-07} \\
+\addlinespace[3pt]
+\textbf{Fine (\texttt{ATAO + 2-loop QED})} & \textbf{\texttt{32}} & \textbf{\texttt{1.3981239}} & \textbf{\texttt{3.040367}} & \textbf{\texttt{[1.015031, 1.012776, 1.012559]}} & \textbf{\texttt{+0.5579\%}} & \textbf{\texttt{6.65e-08}} \\
+\addlinespace[3pt]
+Ablation A: No \texttt{PMNS} Oscillations & \texttt{32} & \texttt{1.3981624} & \texttt{3.039682} & \texttt{[1.017226, 1.011228, 1.011228]} & --- & --- \\
+\addlinespace[3pt]
+Ablation B: Free-Gas EM (No 2-Loop QED) & \texttt{32} & \texttt{1.3992143} & \texttt{3.031199} & \texttt{[1.011998, 1.009711, 1.009490]} & --- & --- \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+Three clean physical results stand out:
+\begin{enumerate}
+  \item \textbf{2-Loop QED Shift:} Finite-$(m_e/T)$ 2-loop QED plasma thermodynamics reduces the effective photon--electron heat capacity during $e^+e^-$ annihilation (\texttt{z\_fin}: $1.399214 \to 1.398124$), increasing $N_{\text{eff}}$ by $\Delta N_{\text{eff}}^{\text{QED}} = +0.009167$.
+  \item \textbf{3-Flavor \texttt{PMNS} Oscillation Redistribution:} Layer-0 \texttt{PMNS} oscillations transfer excess non-thermal energy from $\nu_e$ ($1.01723 \to 1.01503$) into $\nu_\mu, \nu_\tau$ ($1.01123 \to 1.01278, 1.01256$), slightly cooling $\nu_e$ relative to the photon bath so $e^+e^-$ annihilation pumps an additional $\Delta N_{\text{eff}}^{\text{osc}} = +0.000684$ into the neutrino sector (\texttt{Froustey et al. 2020}; \texttt{Bennett et al. 2021}).
+  \item \textbf{Primordial Nucleosynthesis (\texttt{10-State Stiff Radau BBN}):} Propagating $N_{\text{eff}}^{\text{SPSFT}} = 3.040367$ and $\delta\Gamma_{n \leftrightarrow p}/\Gamma_{n \leftrightarrow p} = +0.5579\%$ yields \textbf{$Y_p = 0.24867$} ($+0.99\sigma$ vs \texttt{Aver et al. 2021}: $0.2453 \pm 0.0034$, tightened from \texttt{v4.6.0}'s $0.24975$) and \textbf{$10^5\,\text{D/H} = 2.5019$} ($-0.84\sigma$ vs \texttt{Cooke et al. 2018}: $2.527 \pm 0.030$), with machine-exact baryon number conservation (\texttt{0.0}).
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{3. Pre-Recombination Plasma Sound-Speed Audit \& Zero-Dressing $100\theta_s^\star$ (\texttt{Sector 2}, \texttt{F227})}
+
+To test whether any pre-recombination plasma non-ideality modifies the acoustic sound horizon
+\[
+r_s(z_\star) = \int_{z_\star}^\infty \frac{c_s(z)}{H(z)}\,dz,
+\]
+we evaluate the coupled baryon--photon adiabatic sound speed $c_s^2(z) = (\delta P_\gamma + \delta P_b^{\text{th}} + \delta P_{\text{Debye}}) / (\delta\rho_\gamma + \delta\rho_b)$ across $N_z \in \{400, 800, 1600\}$ Gauss--Legendre nodes in $u = \ln(1 + z) \in [\ln(1 + z_\star), \ln(1 + 10^7)]$ (\texttt{z\_star = 1088.806}):
+\begin{enumerate}
+  \item \textbf{Coupled Baryon--Electron Thermal Pressure (\texttt{Ma \& Bertschinger 1995}):} Solving the coupled 3-stage Saha ionization equilibrium ($\text{He\,III} \leftrightarrow \text{He\,II} \leftrightarrow \text{He\,I}$ and $\text{H\,II} \leftrightarrow \text{H\,I}$) gives $P_b^{\text{th}}(z) = n_{\text{part}}(z)\,k_B T(z)$ and fractional sound-speed perturbation $\delta c_s^2 / c_{s,\text{id}}^2 = \frac{5 P_b^{\text{th}}}{4 \rho_\gamma c^2 (1 + R_b)}$.
+  \item \textbf{Salpeter (\texttt{1954}) Debye--H\"{u}ckel Electrostatic Non-Ideality:} With inverse Debye length $\lambda_D^{-2} = \frac{4\pi e^2}{4\pi\varepsilon_0 k_B T}\sum_j Z_j^2 n_j$, the electrostatic correlation pressure $P_{\text{Debye}} = -\frac{k_B T}{12\pi \lambda_D^3}$ yields $\delta c_{s,\text{Debye}}^2 / c_{s,\text{id}}^2 = \frac{9 P_{\text{Debye}}}{8 \rho_\gamma c^2 (1 + R_b)} < 0$.
+  \item \textbf{Cancellation-Free Differential Quadrature:} Because $|\delta c_{s,\text{Debye}}^2 / c_{s,\text{id}}^2| \sim 10^{-18} < \epsilon_{\text{float64}}$, naive subtraction $\sqrt{1 + \delta} - 1$ suffers complete IEEE-754 rounding loss. Using the exact algebraic identity $\sqrt{1 + \delta} - 1 = \frac{\delta}{1 + \sqrt{1 + \delta}}$ resolves all grids cleanly (\texttt{800 -> 1600} drift $3.06 \times 10^{-23}$):
+\[
+\frac{\Delta r_s^{\text{th}}}{r_s} = +1.789537 \times 10^{-10}, \qquad \frac{\Delta r_s^{\text{Debye}}}{r_s} = -1.815310 \times 10^{-18}, \qquad \max_{z \le 2\times 10^5}\left|\frac{\Delta\sigma_{\text{C,KN}}}{\sigma_T}\right| = 4.03 \times 10^{-4}.
+\]
+\end{enumerate}
+
+This definitively proves that pre-recombination plasma non-ideality cannot shift $100\theta_s^\star$ beyond $10^{-17}$. Conversely, propagating Sector 1's genuine zero-parameter early-universe outputs $(N_{\text{eff}}^{\text{SPSFT}} = 3.040367,\; Y_p^{\text{SPSFT}} = 0.248674,\; T_{\text{CMB},0}^{\text{SPSFT}} = 2.725194\,\text{K})$ through \texttt{CAMB} + \texttt{HyRec} produces a small, physically transparent upward shift in $100\theta_s^\star$:
+
+\subsection{Table 2: Side-by-Side Zero-Dressing Acoustic Scale Audit (\texttt{v4.6.0} vs \texttt{v4.7.0})}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.245\textwidth} >{\raggedright\arraybackslash}p{0.167\textwidth} >{\raggedright\arraybackslash}p{0.203\textwidth} >{\raggedright\arraybackslash}p{0.136\textwidth} >{\raggedright\arraybackslash}p{0.189\textwidth}}
+\toprule
+\textbf{Observable / Experimental Pull} & \textbf{Frozen \texttt{SPSFT v1.0.0} ($k=0$)} & \textbf{\texttt{SPSFT v1.0.0} (\texttt{3f-ATAO + QED}, $k=0$)} & \textbf{Shift (\texttt{v4.7 - v4.6})} & \textbf{Experimental Reference} \\
+\midrule
+\endhead
+\texttt{CLASS} Visibility-Peak $100\theta_s^\star$ & \texttt{1.040523} & \textbf{\texttt{1.040597}} & \texttt{+0.0000735} & \texttt{Camphuis et al. (2025)} convention \\
+\addlinespace[3pt]
+\texttt{CosmoMC} Approx. $100\theta_{\text{MC}}$ & \texttt{1.039902} & \textbf{\texttt{1.039888}} & \texttt{-0.0000136} & \texttt{Planck PR4} convention \\
+\addlinespace[3pt]
+Pull vs Standalone \texttt{SPT-3G D1} (\texttt{1.04171 +/- 0.00060}) & \texttt{-1.98sigma} & \textbf{\texttt{-1.86sigma}} & \textbf{\texttt{+0.12sigma} closer} & Within $2\sigma$ standalone \\
+\addlinespace[3pt]
+Pull vs Joint \texttt{CMB-SPA} (\texttt{1.04182 +/- 0.00027}) & \texttt{-4.80sigma} & \textbf{\texttt{-4.53sigma}} & \textbf{\texttt{+0.27sigma} closer} & Openly reported tension \\
+\addlinespace[3pt]
+Pull vs \texttt{CMB-SPA + DESI DR2} (\texttt{1.04199 +/- 0.00025}) & \texttt{-5.87sigma} & \textbf{\texttt{-5.57sigma}} & \textbf{\texttt{+0.29sigma} closer} & Openly reported tension \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{4. Joint \texttt{627}/\texttt{619}/\texttt{355}-Bin Likelihoods \& Pre-Registered \texttt{SO} / \texttt{CMB-S4} Arbitration (\texttt{Sector 3}, \texttt{F228})}
+
+Evaluating the \texttt{v4.7.0} \texttt{CAMB} + \texttt{HyRec} spectra on the SHA-256-verified Planck PR4, ACT DR6, SPT-3G D1, actplanck lensing, DESI DR2 BAO, and Schur-conditioned eBOSS DR16 $f\sigma_8$ likelihood bundles yields:
+\begin{itemize}
+  \item \textbf{Standalone \texttt{SPT-3G D1} (\texttt{196} bins):} $\chi^2 = 168.77$ ($\chi^2/\text{bin} = 0.8610$).
+  \item \textbf{Strictly Disjoint \texttt{355}-Bin Compilation (\texttt{Planck} $\ell \le 349$ + \texttt{SPT-3G D1} + \texttt{Lensing} + \texttt{DESI DR2} + \texttt{Conditioned RSD}):} $\chi^2 = 324.30$ ($\chi^2/\text{bin} = 0.9135$; improved from \texttt{325.38} in \texttt{v4.6.0}), achieving $\Delta\chi^2 = +0.61$ and \textbf{$\Delta\text{AIC} = -11.39$} in favor of zero-parameter SPSFT over 6-parameter $\Lambda\text{CDM}$ (\texttt{323.70}).
+  \item \textbf{Full \texttt{627}-Bin \& Non-Redundant \texttt{619}-Bin Compilations:} $\chi^2_{627} = 640.80$ ($\chi^2/\text{bin} = 1.0220$, improved by $\Delta\chi^2 = -6.65$ vs \texttt{v4.6.0}'s \texttt{647.45}; $\Delta\text{AIC} = +15.31$ vs $k = 6$ $\Lambda\text{CDM}$) and $\chi^2_{619} = 637.12$ ($\chi^2/\text{bin} = 1.0293$, improved by $\Delta\chi^2 = -6.63$ vs \texttt{v4.6.0}'s \texttt{643.75}; $\Delta\text{AIC} = +16.22$).
+\end{itemize}
+
+To make SPSFT's zero-knob acoustic and neutrino sector \textbf{quantitatively falsifiable}, Table 3 pre-registers the exact arbitration thresholds for \texttt{Simons Observatory} (\texttt{Ade et al. 2019, JCAP 02, 056}) and \texttt{CMB-S4} (\texttt{Abazajian et al. 2016}):
+
+\subsection{Table 3: Pre-Registered Next-Generation CMB Arbitration \& Detection Forecasts (\texttt{F228})}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.144\textwidth} >{\raggedright\arraybackslash}p{0.131\textwidth} >{\raggedright\arraybackslash}p{0.153\textwidth} >{\raggedright\arraybackslash}p{0.141\textwidth} >{\raggedright\arraybackslash}p{0.199\textwidth} >{\raggedright\arraybackslash}p{0.172\textwidth}}
+\toprule
+\textbf{Next-Generation Survey} & \textbf{$\sigma(100\theta_s^\star)$} & \textbf{Arbitration if $1.04182$ Confirmed} & \textbf{$\sigma(\sum m_\nu)$ w/ \texttt{DESI}} & \textbf{$\sum m_\nu^{\text{SPSFT}} = 0.0594\,\text{eV}$ SNR} & \textbf{$2\sigma$ Bound on $r_{\text{SPSFT}} = 0$} \\
+\midrule
+\endhead
+\texttt{Simons Observatory} (Baseline) & \texttt{0.00014} & \textbf{\texttt{8.74sigma}} & \texttt{0.030 eV} & \texttt{1.98sigma} & $r < 0.0040$ \\
+\addlinespace[3pt]
+\texttt{Simons Observatory} (Goal) & \texttt{0.00011} & \textbf{\texttt{11.12sigma}} & \texttt{0.022 eV} & \texttt{2.70sigma} & $r < 0.0030$ \\
+\addlinespace[3pt]
+\texttt{CMB-S4} (Design) & \texttt{0.00007} & \textbf{\texttt{17.48sigma}} & \texttt{0.015 eV} & \textbf{\texttt{3.96sigma}} & $r < 0.0010$ \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{5. Covariant Energy Conservation, Zero-\texttt{G} WEP \& Provenance (\texttt{Sector 4}, \texttt{F229})}
+
+\begin{enumerate}
+  \item \textbf{Zero-\texttt{G} Weak Equivalence Principle (\texttt{WEP}):} Tested across 6 decoupled cosmological and microscopic mass scales ($m_e, m_p, m_{\text{H}}, M_\odot, 10^{12} M_\odot, 10^{15} M_\odot$) via $g(r) = c^2 r_{\text{unc}}(M)/r^2$ with $G_{\text{bare}} = 0.0$, achieving maximum relative residual $2.27 \times 10^{-16}$.
+  \item \textbf{Bijective Layer-0 Inversions:} All 8 Layer-0 topological/algebraic invariants ($D_{\text{space}} = 3, D_{\text{st}} = 4, D_{\text{phase}} = 8, N_c = 3, \delta_B = 2/9, W_{S^1} = 2\pi, \gamma_{\text{PPN}} = 1, r_{\text{unc}}/(\kappa_{\text{unc}} M c^2) = 1$) invert to $8.88 \times 10^{-16}$.
+  \item \textbf{Archive Immutability \& Deterministic SHA-256:} All \texttt{51/51} frozen \texttt{SPSFT v1.0.0} continuum JSON archives are verified byte-for-byte intact, and \texttt{cmb\_3flavor\_nu\_boltzmann\_qed\_theta\_audit\_continuum\_results.json} carries deterministic payload SHA-256 \texttt{30577f328ae3d21502e1319e625e827ad5b6bd005fd01a8c0ad0df432981f54a}.
+\end{enumerate}
+\end{document}

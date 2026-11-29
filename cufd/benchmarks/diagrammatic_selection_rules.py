@@ -9,7 +9,7 @@ quark-flavor (`Delta_d`, `Delta_u`) leaks in macroscopic gravity/cosmology, and 
   1. Explicit Fiber-Projector & Antisymmetric Singlet Orthogonality Theorems (Part A):
      Constructs the Hermitian fiber projectors E_B (9x9), E_d (27x27), and E_u (243x243)
      directly from `LAYER0_ALGEBRA_BUNDLE` and proves:
-       * Color-singlet Cartan/Gell-Mann trace cancellation: Tr(E_B (x) lambda_a) = 0 (a=1..8),
+       * Color-singlet Cartan/Gell-Mann trace cancellation: Tr(E_B (x) lambda_a) = 0 (a=1.8),
          forbidding quark-flavor shifts (c_d = c_u = 0) in color/flavor-neutral macroscopic
          gravity and cosmology.
        * Antisymmetric baryon singlet orthogonality: P_{1_A} E_u = 0 identically on

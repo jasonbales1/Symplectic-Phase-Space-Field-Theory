@@ -21,7 +21,7 @@ Four Coupled Continuum Sectors (Causal Ledger Factors F186-F189):
          Tews, Kruger, Hebeler & Schwenk 2013, PRL 110, 032504) fixed exclusively by
          Gate 46 & Gate 50's zero-anchor (g_A, f_pi, m_pi, m_N) with ZERO new LECs.
        * Evaluates 3-grid (64 -> 96 -> 128) hyperradial coupled (S, D) Sturm-Liouville
-         shifts in 3H, 3He, and 4He plus unordered-triple + (3-1)! = 2 K_3 directed-cycle
+         shifts in 3H, 3He, and 4He plus unordered-triple + (3-1). = 2 K_3 directed-cycle
          non-commutative SU(2)_tau x SU(2)_sigma 1-loop ring saturation in open-shell 12C
          and doubly-magic closed-shell (0s)^4(0p)^12 16O.
 
@@ -50,7 +50,7 @@ Four Coupled Continuum Sectors (Causal Ledger Factors F186-F189):
          AGS/FY d + d S-matrices in 10-state stiff Radau BBN.
 
   4. Sector 4 (F189_G55_STEP21_NUCLEAR_WEP_LAYER0_PROVENANCE, Layer 7):
-       * Verifies Zero-G WEP across A = 2..16 (< 1e-12), 8 bijective Layer-0 UV
+       * Verifies Zero-G WEP across A = 2.16 (< 1e-12), 8 bijective Layer-0 UV
          algebraic inversions (< 1e-12), and SHA-256 immutability of all 41 frozen
          v4.3.0 + v4.4.0 continuum JSON archives.
 """

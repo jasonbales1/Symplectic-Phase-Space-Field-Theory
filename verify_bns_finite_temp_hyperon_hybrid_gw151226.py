@@ -4,7 +4,7 @@ Standalone Referee Gate 47 Verifier (Suite [70] / CUFD v4.3.0)
 ==============================================================
 Verifies `cufd/benchmarks/bns_finite_temp_hyperon_hybrid_gw151226.py`,
 its cached LF JSON archive `bns_finite_temp_hyperon_gw151226_continuum_results.json`,
-and its derivation document `cufd_bns_finite_temp_hyperon_gw151226_derivation.md`.
+and its derivation document `spsft_bns_finite_temp_hyperon_gw151226_derivation.md`.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "bns_finite_temp_hyperon_hybrid_gw151226.py"
-DOC_PATH = REPO_ROOT / "cufd_bns_finite_temp_hyperon_gw151226_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_bns_finite_temp_hyperon_gw151226_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "bns_finite_temp_hyperon_gw151226_continuum_results.json"
 
 REQUIRED_CAUSAL_KEYS: tuple[str, ...] = (

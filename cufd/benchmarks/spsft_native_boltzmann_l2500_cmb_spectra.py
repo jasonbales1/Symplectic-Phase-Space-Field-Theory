@@ -15,8 +15,8 @@ SPSFT Journal II with ZERO `import camb`, ZERO fitted dark-sector parameters
            - Coarse : 200 k-modes x 1,800 conformal-time steps
            - Medium : 300 k-modes x 2,700 conformal-time steps
            - Fine   : 420 k-modes x 3,800 conformal-time steps
-         evolving photon temperature multipoles F_{gamma,0..16}, E-mode polarization
-         multipoles G_{gamma,0..16}, free-streaming neutrino multipoles N_{0..16},
+         evolving photon temperature multipoles F_{gamma,0.16}, E-mode polarization
+         multipoles G_{gamma,0.16}, free-streaming neutrino multipoles N_{0.16},
          baryons (delta_b, v_b) coupled via implicit Thomson slip to Peebles-Seager-
          Hummer H + He I/II recombination, and the covariant 3+1D symplectic
          Hamilton-Jacobi holonomy fluid (delta_hol, v_hol; c_ad^2 < 10^{-30}).

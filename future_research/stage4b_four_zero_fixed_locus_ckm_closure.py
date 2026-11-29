@@ -37,7 +37,7 @@ Resolves the candid Stage A4 sub-problem uncovered in `stage4_hosotani_overlap_y
               symplectic + Berry phase matrix P_u^dag P_d = diag(i, exp(-i*(delta_d + delta_u)), 1)
               with Delta_phi_2 = 2/27 + 2/243 = 20/243 rad): simultaneously reproduces |V_us|, |V_cb|,
               |V_ub|, |V_td|, Jarlskog J_CP, and unitarity angle beta on BOTH SPSFT zero-parameter M_Z
-              masses and PDG 2024 M_Z masses!
+              masses and PDG 2024 M_Z masses.
             - Regime III (Isospin Berry split y_u = 3/8, y_d = 3/8 + 2/243): further rotates the
               unitarity-triangle angle gamma toward PDG's 65.5 deg and |V_td| toward 0.00857.
       Gate 4 (Fixed-Locus Refinement of Orbifold Seesaw TM_1 Lepton Mixing):

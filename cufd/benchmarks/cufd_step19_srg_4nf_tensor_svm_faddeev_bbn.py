@@ -1,7 +1,7 @@
 """
 Suite [68] / Referee Gate 45: CUFD Step 19 — Connected Wegner SRG-Induced & Epelbaum
 Chiral 2pi Four-Nucleon Forces (c_D = c_E = 0), Outer-b_rel Dicluster Tensor+LS SVM
-(A = 2..8), Closed-Shell Pauli-Consistent Haar AQCM+AMD (12C, 16O), and Direct 18-Ch
+(A = 2.8), Closed-Shell Pauli-Consistent Haar AQCM+AMD (12C, 16O), and Direct 18-Ch
 Faddeev ANC + Doublet-2P Pauli-Repulsive Microscopic BBN Closure (Zero G, k = 0).
 
 Resolves the four documented precision residuals of CUFD Step 18 (Referee Gate 41,

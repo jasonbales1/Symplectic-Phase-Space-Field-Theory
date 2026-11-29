@@ -6,7 +6,7 @@ Sigma_{mu nu} Merger FMR, Multi-Event SHA-256 GWOSC Catalog & 3-Detector Polariz
 Upgrades Suite [53] / Gate 30 (`sigma_merger_nested_fmr_3d_pde.py`) and Gate 16
 (`strong_field_2pn_gw.py`) into a 24-thread Numba AoS/FMR production solver across
 4 coupled sectors:
-  1. Sector 1: 4-level (L = 0..3, 2:1) Berger-Oliger subcycled FMR + 6th-order
+  1. Sector 1: 4-level (L = 0.3, 2:1) Berger-Oliger subcycled FMR + 6th-order
      spatial finite differences (FD6) + 8th-order Kreiss-Oliger dissipation (KO8)
      + 7th-order cell-average-preserving tensor-product prolongation (P_7) + cubic
      Hermite temporal interpolation across n_grid in (20, 24, 32) -> (160^3, 192^3, 256^3) eff.

@@ -28,7 +28,7 @@
 \maketitle
 
 \textbf{Target Preprint}: \texttt{SPSFT Paper III} (\texttt{SPSFT\_Journal\_III\_Galactic\_Dynamics\_256Cubed\_Hydro\_GSMF\_and\_Satellites})\\
-\textbf{Executable Solver}: \texttt{cufd/benchmarks/spsft\_bullet\_cluster\_256cubed\_covariant\_pm\_hydro.py}\\
+\textbf{Executable Solver}: \texttt{spsft/benchmarks/spsft\_bullet\_cluster\_256cubed\_covariant\_pm\_hydro.py}\\
 \textbf{Deterministic Archive}: \texttt{spsft\_bullet\_cluster\_256cubed\_covariant\_pm\_hydro\_results.json}\\
 \textbf{Diagnostic Figure}: \texttt{output/fig107\_spsft\_bullet\_cluster\_256cubed\_covariant\_pm\_hydro.png}
 
@@ -36,7 +36,7 @@
 
 \section{Abstract}
 
-The high-velocity post-pericenter galaxy cluster collision \textbf{1E 0657-558 ("Bullet Cluster")} ($z_l = 0.296$) represents the decisive dynamical stress test separating instantaneous baryon-tied modified-gravity laws from genuinely covariant $3+1\mathrm{D}$ field theories: because $\sim 85\%$ of the baryonic mass resides in the collisional intracluster X-ray plasma (\texttt{ICM}) while weak gravitational lensing convergence $\kappa(\mathbf{x}_\perp)$ tracks the collisionless stellar galaxies at $> 8\sigma$ spatial separation (Clowe et al. 2006, \textit{ApJ} \textbf{648}, L109; Brada\v{c} et al. 2006, \textit{ApJ} \textbf{652}, 937), any solver that relabels a fraction of ICM gas as collisionless ("ballistic") particles cannot test whether the field equations themselves decouple gravitational lensing from shocked gas.
+The high-velocity post-pericenter galaxy cluster collision \textbf{1E 0657-558 ("Bullet Cluster")} ($z_l = 0.296$) represents the dynamical test separating instantaneous baryon-tied modified-gravity laws from genuinely covariant $3+1\mathrm{D}$ field theories: because $\sim 85\%$ of the baryonic mass resides in the collisional intracluster X-ray plasma (\texttt{ICM}) while weak gravitational lensing convergence $\kappa(\mathbf{x}_\perp)$ tracks the collisionless stellar galaxies at $> 8\sigma$ spatial separation (Clowe et al. 2006, \textit{ApJ} \textbf{648}, L109; Brada\v{c} et al. 2006, \textit{ApJ} \textbf{652}, 937), any solver that relabels a fraction of ICM gas as collisionless ("ballistic") particles cannot test whether the field equations themselves decouple gravitational lensing from shocked gas.
 
 Eliminating all analytical trajectory prescriptions and setting \texttt{f\_ballistic\_gas\_pasting\_applied = False} (\textbf{\texttt{100.0\%} of the intracluster X-ray gas evolved on the 3D compressible Eulerian grid}), we execute a nested 3-level multi-grid simulation (\texttt{64\textasciicircum{}3} $\to$ \texttt{128\textasciicircum{}3} $\to$ \textbf{\texttt{256\textasciicircum{}3}}, \texttt{16,777,216} HLLC shock-capturing cells + \texttt{524,288} live 3D Cloud-in-Cell \texttt{KDK} leapfrog macro-particles in a $(4{,}400\;\mathrm{kpc})^3$ volume, \texttt{G\_bare = 0.0}, \texttt{k\_free\_parameters = 0}). Both the collisionless stellar galaxies ($M_\star$) and the conserved Noether temporal-holonomy condensate established in \texttt{Paper II} ($\nabla_\mu J_{\mathrm{HJ}}^\mu = 0$, $M_{\mathrm{hol}} = (W_{S^1} - 1)M_b = (2\pi - 1)M_b$, zero electromagnetic/ram-pressure cross section) evolve self-consistently in the live 3D FFT Zero-$G$ gravitational field alongside 2nd-order Strang-split MUSCL-Minmod Toro-Spruce-Speares HLLC hydrodynamics. On the fine $256^3$ mesh ($\Delta x = 17.19\;\mathrm{kpc}$), covariant $3+1\mathrm{D}$ \texttt{SPSFT} reproduces simultaneously:
 \begin{enumerate}

@@ -13,7 +13,7 @@ solvers, exact bijective backward inversions, and peer-reviewed literature citat
      mass M_W = 80,365.50 MeV, 65.9 ppm, 0.389 sigma_tot vs. CMS 2024 80,360.20 +/- 9.90 MeV) and the
      22-basis Hylleraas + relativistic Breit-Pauli / 1-loop QED Kabir-Salpeter Helium ionization solver
      (I_1(He) = 24.587385 eV, 0.213 ppm, -0.523 sigma_exp vs. NIST 24.58739 +/- 0.00001 eV), achieving
-     25/25 (100%) within 1 sigma_tot across the entire 25-observable correlated covariance matrix!
+     25/25 (100%) within 1 sigma_tot across the entire 25-observable correlated covariance matrix.
    - Citations: Veltman (1977, Nucl. Phys. B 123, 89); Sirlin (1980, PRD 22, 971); Djouadi & Verzegnassi
      (1987, PLB 195, 265); Awramik et al. (2004, PRD 69, 053006); CMS Collaboration (2024, Nature 633, 542);
      Hylleraas (1929, Z. Phys. 54, 347); Bethe & Salpeter (1957); Kabir & Salpeter (1957, Phys. Rev. 108, 1256);
@@ -39,7 +39,7 @@ solvers, exact bijective backward inversions, and peer-reviewed literature citat
    - Derives the Weinberg-Kaiser photon shear-viscosity + polarization factor f_shear = 2 D_st D_perp /
      [D_space (D_space + 2)] = 16/15 via 64-node Gauss-Legendre angular quadrature and evaluates the
      non-equilibrium Kramers-Peebles visibility-shell Silk convolution + 2nd-order tight-coupling
-     quadrupole-to-octupole relaxation across high-l acoustic peaks m = 4..7 (l in [1100, 2500]).
+     quadrupole-to-octupole relaxation across high-l acoustic peaks m = 4.7 (l in [1100, 2500]).
    - Citations: Weinberg (1971, ApJ 168, 175); Kaiser (1983, MNRAS 202, 1169); Zaldarriaga & Harari
      (1995, PRD 52, 3276); Hu & Sugiyama (1996, ApJ 471, 542); Planck Collaboration VI (2020, A&A 641, A6).
 

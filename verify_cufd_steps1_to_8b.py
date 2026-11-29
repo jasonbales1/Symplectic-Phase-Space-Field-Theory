@@ -111,12 +111,12 @@ def main() -> None:
         json.loads(jp.read_text(encoding="utf-8"))
 
     for doc_name in (
-        "cufd_step1_to_step4_zero_g_uncertainty_derivation.md",
-        "cufd_step1_to_step5_zero_g_uncertainty_derivation.md",
-        "cufd_step1_to_step6_zero_g_uncertainty_derivation.md",
-        "cufd_step1_to_step7_zero_g_uncertainty_derivation.md",
-        "cufd_step1_to_step8a_zero_g_uncertainty_derivation.md",
-        "cufd_step1_to_step8b_zero_g_uncertainty_derivation.md",
+        "spsft_step1_to_step4_zero_g_uncertainty_derivation.md",
+        "spsft_step1_to_step5_zero_g_uncertainty_derivation.md",
+        "spsft_step1_to_step6_zero_g_uncertainty_derivation.md",
+        "spsft_step1_to_step7_zero_g_uncertainty_derivation.md",
+        "spsft_step1_to_step8a_zero_g_uncertainty_derivation.md",
+        "spsft_step1_to_step8b_zero_g_uncertainty_derivation.md",
     ):
         dp = ROOT / doc_name
         assert dp.exists() and dp.stat().st_size > 20000, f"Missing or incomplete {doc_name}"

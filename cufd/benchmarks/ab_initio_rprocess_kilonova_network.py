@@ -9,7 +9,7 @@ continuum benchmark across 3 nested resolution grids (`450x32 -> 550x32 -> 750x4
 coupled to `n_rad_qrpa = 180 -> 260 -> 360`, `radau_rtol = 1e-5 -> 1e-6 -> 1e-7`,
 and `n_shells_rt = 24 -> 36 -> 48`):
 
-  1. Sector 1 — Zero-Anchor CUFD Nuclear Mass Chart (Z = 26..94, ~3,450 Nuclides),
+  1. Sector 1 — Zero-Anchor CUFD Nuclear Mass Chart (Z = 26.94, ~3,450 Nuclides),
      N = 50, 82, 126 Waiting-Point Shell Drops & Microscopic pn-QRPA + Relativistic
      First-Forbidden Beta-Decay Solver:
        * Chains directly from the 3-grid zero-anchor CUFD Steps 5, 12, 13, and 14

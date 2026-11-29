@@ -6,7 +6,7 @@ Verifies `cufd/benchmarks/kilonova_64grp_cqrpa_henyey_kaon_closure.py`, its
 frozen submodules (`_r51_cqrpa_pvc_trk.py`, `_r52_kilonova_64grp_cocoon.py`,
 `_r53_henyey_kaon_closure.py`), its deterministic LF JSON archive
 `kilonova_64grp_cqrpa_henyey_kaon_continuum_results.json`, and its mathematical
-derivation document `cufd_kilonova_64grp_cqrpa_henyey_kaon_derivation.md`.
+derivation document `spsft_kilonova_64grp_cqrpa_henyey_kaon_derivation.md`.
 
 Usage:
     python -B verify_kilonova_64grp_cqrpa_henyey_kaon.py
@@ -32,7 +32,7 @@ SUBMODULE_PATHS: tuple[Path, ...] = (
     REPO_ROOT / "cufd" / "benchmarks" / "_r52_kilonova_64grp_cocoon.py",
     REPO_ROOT / "cufd" / "benchmarks" / "_r53_henyey_kaon_closure.py",
 )
-DOC_PATH = REPO_ROOT / "cufd_kilonova_64grp_cqrpa_henyey_kaon_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_kilonova_64grp_cqrpa_henyey_kaon_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "kilonova_64grp_cqrpa_henyey_kaon_continuum_results.json"
 CAUSAL_GRAPH_PATH = REPO_ROOT / "output" / "causal_dependency_graph.json"
 

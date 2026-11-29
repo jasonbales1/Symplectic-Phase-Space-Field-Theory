@@ -4,7 +4,7 @@ Standalone Referee Gate 49 Verifier (Suite [72] / CUFD v4.4.0)
 ==============================================================
 Verifies `cufd/benchmarks/qrpa_2qp_pvc_tensor_step15_bns_closure.py`,
 its cached LF JSON archive `qrpa_2qp_pvc_tensor_step15_bns_continuum_results.json`,
-and its derivation document `cufd_qrpa_2qp_pvc_step15_bns_derivation.md`.
+and its derivation document `spsft_qrpa_2qp_pvc_step15_bns_derivation.md`.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "qrpa_2qp_pvc_tensor_step15_bns_closure.py"
-DOC_PATH = REPO_ROOT / "cufd_qrpa_2qp_pvc_step15_bns_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_qrpa_2qp_pvc_step15_bns_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "qrpa_2qp_pvc_tensor_step15_bns_continuum_results.json"
 
 REQUIRED_CAUSAL_KEYS: tuple[str, ...] = (

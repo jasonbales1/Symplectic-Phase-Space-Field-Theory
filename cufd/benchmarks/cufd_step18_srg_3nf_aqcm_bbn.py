@@ -1,10 +1,10 @@
 """
 Suite [64] / Referee Gate 41: CUFD Step 18 — Unitary Wegner SRG Flow, Gate-40
 Dressed Delta(1232) Chiral 2pi+3N Forces (c_D = c_E = 0), Few-Body SVM & 18-Ch
-Faddeev (A = 2..8), Continuous-SO(3) Nested AQCM+AMD (12C, 16O), and Bose-Symmetric
+Faddeev (A = 2.8), Continuous-SO(3) Nested AQCM+AMD (12C, 16O), and Bose-Symmetric
 Saito-OCM Microscopic BBN Closure (Zero G, k = 0).
 
-Resolves Step 17 (Gate 36)'s bare zero-UCOM short-range core underbinding in A = 4..16
+Resolves Step 17 (Gate 36)'s bare zero-UCOM short-range core underbinding in A = 4.16
 and primordial D/H over-burning strictly from first principles (G = 0, k = 0, c_D = c_E = 0,
 zero empirical anchors, zero unfounded numerology):
 
@@ -22,12 +22,12 @@ zero empirical anchors, zero unfounded numerology):
          Fujita-Miyazawa + chiral 2pi 3NF together with the leading unitary
          SRG-induced 3-body commutator dV_3N^ind/ds = [[T_12, V_12(s)], V_23(s)] + cyc.,
          evaluated across 3 continuum 18-ch Faddeev grids (3H, 3He) and 3 nested
-         antisymmetrized SVM tiers across A = 2..8 (2H, 3H, 3He, 4He, 6Li, 7Li, 7Be, 8Be).
+         antisymmetrized SVM tiers across A = 2.8 (2H, 3H, 3He, 4He, 6Li, 7Li, 7Be, 8Be).
 
   2. Sector 2 — Continuous-SO(3) Haar Projected Nested AQCM + AMD (48 -> 96 -> 144)
      for 12C and 16O:
        * Replaces Step 17's degree-5 discrete icosahedral I_60 subgroup (which
-         aliased high-ell cluster overlaps at d = 3..6 fm) with continuous SO(3)
+         aliased high-ell cluster overlaps at d = 3.6 fm) with continuous SO(3)
          Euler / bi-octahedral Haar cubature across 3 strictly nested AQCM+AMD tiers
          (48 -> 96 -> 144: Pure Brink + Multi-zeta AQCM + Frictional-Cooled AMD),
          enforcing Pauli-consistent short-range pair correlation across compact and

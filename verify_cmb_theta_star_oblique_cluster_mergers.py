@@ -4,7 +4,7 @@ Standalone Referee Gate 43 Verifier (Suite [66] / Total Suites 68, v4.2.0)
 ==========================================================================
 Verifies `cufd/benchmarks/cmb_theta_star_oblique_cluster_mergers.py`, its cached
 deterministic JSON archive `cmb_theta_star_oblique_mergers_continuum_results.json`, and
-its mathematical derivation document `cufd_cmb_theta_star_oblique_mergers_derivation.md`.
+its mathematical derivation document `spsft_cmb_theta_star_oblique_mergers_derivation.md`.
 
 Modes:
   - Default (`python verify_cmb_theta_star_oblique_cluster_mergers.py`): fast cached
@@ -25,7 +25,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "cmb_theta_star_oblique_cluster_mergers.py"
-DOC_PATH = REPO_ROOT / "cufd_cmb_theta_star_oblique_mergers_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_cmb_theta_star_oblique_mergers_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "cmb_theta_star_oblique_mergers_continuum_results.json"
 
 REQUIRED_CAUSAL_KEYS: tuple[str, ...] = (

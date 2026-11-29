@@ -12,7 +12,7 @@ Directly addresses Specialist Referee Audit Section 3.3a on Paper V's CKM |V_cb|
       1. `Stage A8` diagonalized the holomorphic 4-zero Yukawa overlap `W_q` (`y_0 = 3/8`)
          assuming an identity kinetic metric `K_ij = delta_ij`, neglecting the unequal dimensions
          of the Hosotani `(48, 45, 45)` orbifold fixed submanifolds `CP^47_fix` (`m_3 = 48`) vs.
-         `CP^44_{omega,omega^2}` (`m_{1,2} = 45`) proven in `Stage A1b`!
+         `CP^44_{omega,omega^2}` (`m_{1,2} = 45`) proven in `Stage A1b`.
       2. Above `M_R`, `Stage A8` used `M_R = 5.65e11 GeV` with 1-loop SM-extrapolated gauge
          couplings rather than `Stage A1b`'s exact 2-loop `Spin(10) -> Pati-Salam` trajectory
          (`M_GUT = 1.602e16 GeV`, `M_R = 6.211e10 GeV`) and omitted the 1-loop `U(1)_{I_{3R}} x U(1)_{B-L}`
@@ -40,7 +40,7 @@ Three Non-Circular Verification Gates (`Zero Free Parameters, Zero Phase/Weight 
                 `|V_ub| = 0.00364 [-0.45s]`, `|V_td| = 0.00855 [-0.10s]`, `beta = 23.9 deg`, `RMS = 1.13 sigma_tot` / `2.57 sigma_exp`),
           (iii) Plus symplectic fiber Berry isospin curvature `Delta y_{d-u} = delta_d - delta_u = 16/243`
                 (`Stage A6` moment-map saddle `(2/27, 2/243)` => `|V_cb|` lifted directly into `[0.0401, 0.0416]`,
-                matching both exclusive `0.0398 +- 0.0006` and inclusive `0.0418 +- 0.0008` PDG determinations!).
+                matching both exclusive `0.0398 +- 0.0006` and inclusive `0.0418 +- 0.0008` PDG determinations).
 """
 
 from __future__ import annotations

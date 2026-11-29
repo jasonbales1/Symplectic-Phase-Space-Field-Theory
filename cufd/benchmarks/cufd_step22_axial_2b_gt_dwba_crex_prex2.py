@@ -1,6 +1,6 @@
 """
 CUFD v4.6.0 — Suite [83] / Referee Gate 60 (CUFD Step 22):
-Ab-Initio Chiral 2-Body Axial Gamow-Teller Currents Across A = 3..100 (Resolving "g_A Quenching"
+Ab-Initio Chiral 2-Body Axial Gamow-Teller Currents Across A = 3.100 (Resolving "g_A Quenching"
 Without Any Empirical q_eff Knob), Relativistic Kummer-Tricomi Dirac Partial-Wave DWBA Parity-Violating
 Electron Scattering for CREX (48Ca) and PREX-2 (208Pb), and Chiral 1B+2B Solar p(p,e+nu)d S_11(0)
 in 10-State Stiff Radau BBN (Causal Ledger Factors F206-F209).

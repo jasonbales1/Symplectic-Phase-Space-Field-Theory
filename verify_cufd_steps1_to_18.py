@@ -4,7 +4,7 @@ Standalone Referee Gate 41 / CUFD Step 18 Verifier (Suite [64] / Total Suites 68
 =========================================================================================
 Verifies `cufd/benchmarks/cufd_step18_srg_3nf_aqcm_bbn.py`, its cached deterministic
 JSON archive `step18_srg_3nf_continuum_results.json`, and its mathematical derivation
-document `cufd_step18_srg_3nf_aqcm_bbn_derivation.md`.
+document `spsft_step18_srg_3nf_aqcm_bbn_derivation.md`.
 
 Modes:
   - Default (`python verify_cufd_steps1_to_18.py`): fast cached verification (< 1.5 s)
@@ -25,7 +25,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
 SOLVER_PATH = REPO_ROOT / "cufd" / "benchmarks" / "cufd_step18_srg_3nf_aqcm_bbn.py"
-DOC_PATH = REPO_ROOT / "cufd_step18_srg_3nf_aqcm_bbn_derivation.md"
+DOC_PATH = REPO_ROOT / "spsft_step18_srg_3nf_aqcm_bbn_derivation.md"
 ARCHIVE_PATH = REPO_ROOT / "step18_srg_3nf_continuum_results.json"
 
 REQUIRED_CAUSAL_KEYS: tuple[str, ...] = (

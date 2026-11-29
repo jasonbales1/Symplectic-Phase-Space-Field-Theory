@@ -85,7 +85,7 @@ def main() -> None:
     # 2. Verify Continuum Archive & Mathematical Derivation Document
     arch_path = ROOT / "phase_space_8d_uniqueness_continuum_results.json"
     assert arch_path.exists() and arch_path.stat().st_size > 8000, f"Missing or incomplete {arch_path.name}"
-    doc_path = ROOT / "cufd_8d_phase_space_spectral_uniqueness_derivation.md"
+    doc_path = ROOT / "spsft_8d_phase_space_spectral_uniqueness_derivation.md"
     assert doc_path.exists() and doc_path.stat().st_size > 18000, f"Missing or incomplete {doc_path.name}"
 
     from cufd.benchmarks.covariant_8d_phase_space_uniqueness import (

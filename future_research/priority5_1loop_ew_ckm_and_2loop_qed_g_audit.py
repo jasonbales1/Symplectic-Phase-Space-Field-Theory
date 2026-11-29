@@ -11,17 +11,17 @@ Two Executable Parts:
   Part A (1-Loop 3x3 Matrix SM Yukawa RGEs From mu_KK = 2.18e17 GeV Down to M_Z):
       Tests whether starting with STRICTLY flavor-universal untwisted spinor weight
           y_u(mu_KK) == y_d(mu_KK) == m_0 / 128 == 48 / 128 == 3 / 8
-      (ZERO +2/243 down-isospin tilt imposed by hand!) and integrating the coupled 3x3 matrix
+      (ZERO +2/243 down-isospin tilt imposed by hand) and integrating the coupled 3x3 matrix
       1-loop Machacek-Vaughn Standard Model Yukawa + gauge RGEs from mu_KK down to M_Z
       radiatively splits y_d(M_Z) - y_u(M_Z) via the non-universal top-Yukawa term
       -(3/2) Y_d (Y_u^dag Y_u), candidly reporting the exact RG shift on |V_us|, |V_cb|,
-      |V_ub|, |V_td|, J_CP, beta, and gamma!
+      |V_ub|, |V_td|, J_CP, beta, and gamma.
   Part B (Complete 0-Loop -> 1-Loop -> 2-Loop QED Perturbative Convergence on Zero-G l_UV & G):
       Evaluates exact 2-loop QED radiative corrections—including the Kallen-Sabry (1955)
       2-loop irreducible vacuum polarization Pi^{(2)}(q^2), Sommerfield-Petermann (1957)
       2-loop magnetic moment a_e^{(2)} = -0.328479 (alpha/pi)^2, and Gray-Broadhurst-Grafe-Schilcher
       (1990) 2-loop pole-to-MSbar mass conversion—across all three non-circular schemes,
-      demonstrating rapid O((alpha/pi)^2) ~ 5 ppm series convergence!
+      demonstrating rapid O((alpha/pi)^2) ~ 5 ppm series convergence.
 """
 
 from __future__ import annotations

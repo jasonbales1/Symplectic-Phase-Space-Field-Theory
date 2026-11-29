@@ -45,7 +45,7 @@ Four Coupled Continuum Sectors (Causal Ledger Factors F170-F173):
          10-state stiff Radau BBN network.
 
   4. Sector 4 (F173_G51_STEP20_NUCLEAR_WEP_LAYER0_PROVENANCE):
-       * Verifies Zero-G WEP across A = 2..16 (< 1e-12), 8 bijective Layer-0 UV
+       * Verifies Zero-G WEP across A = 2.16 (< 1e-12), 8 bijective Layer-0 UV
          algebraic inversions (< 1e-12), and SHA-256 immutability of all 36 frozen
          v4.3.0 continuum JSON archives.
 """

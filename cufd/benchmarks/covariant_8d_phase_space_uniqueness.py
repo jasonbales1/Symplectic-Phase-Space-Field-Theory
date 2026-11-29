@@ -20,7 +20,7 @@ Ostrogradsky/Pais-Uhlenbeck ghosts, zero regime switches, and zero fitted parame
         and extracts C_UV = Tr(I_128 (+) I_9) = 137.000000000000 and G_bare = 0.0
         from the 4D Landau-Bochner spectral heat kernel across N_s = 48 -> 72 -> 96
         (falsifying Cl(1,3), Cl(3,3), Cl(4,4), and tensor-product 128x9 = 1152).
-      - Evaluates Williamson's (1936) symplectic eigenvalues {nu_1..nu_4} across 24
+      - Evaluates Williamson's (1936) symplectic eigenvalues {nu_1.nu_4} across 24
         nonlinear 8D Gaussian Wigner states Xi_8(psi, gamma_{ij}, Sigma_{0i}^T) to
         prove that minimum-uncertainty saturation (nu_a == 1), luminal monometric GW
         propagation (c_T == c), Cassini 1PN optics (gamma_PPN == 1), and strong-field

@@ -1,0 +1,175 @@
+% =============================================================================
+% Symplectic Phase-Space Field Theory (SPSFT v1.0.0) -- Auto-Generated LaTeX
+% Author: Jason Bales (Independent Researcher)
+% Repository: https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory
+% Note: Open Preprint Archival Export; compiles cleanly with pdflatex or xelatex.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../output/}{output/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\allowdisplaybreaks
+
+\title{\textbf{SPSFT v1.0.0 --- Suite [83] / Verification Gate 60 (\texttt{CUFD Step 22}) Derivation: Ab-Initio Chiral 2-Body Axial Gamow--Teller Currents ($A = 3\text{--}100$), Relativistic Kummer--Tricomi Dirac \texttt{DWBA} Parity-Violating Electron Scattering (\texttt{CREX} \& \texttt{PREX-2}), and Solar $p(p, e^+\nu_e)d$ $S_{11}(0)$}}
+\author{Jason Bales \\ \small Independent Researcher \\ \small\texttt{https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\section{1. Executive Summary \& Scientific Scope (\texttt{k = 0}, $G_{\text{bare}} = 0$)}
+
+Across \texttt{CUFD Steps 1-21} (\texttt{Suites [1]-[80]}), the zero-anchor nuclear sector derived two-, three-, and subleading $\text{N}^3\text{LO}$ pion-ring interactions (\texttt{Step 21}), quark-level Pauli-exchange three-nucleon contact couplings $(c_D, c_E)$ (\texttt{Step 20}), open-shell \texttt{HFB + cQRPA + QTBA} dipole polarizabilities and neutron skins (\texttt{Gate 49}), and Minkowskian two-meson dispersive electromagnetic and axial nucleon couplings ($r_p = 0.8599\text{ fm}$, $r_n^2 = -0.1219\text{ fm}^2$, $g_A = 1.2599$, \texttt{Gate 50}). Two major electroweak nuclear observables remained open for \texttt{SPSFT v1.0.0}:
+
+\begin{enumerate}
+  \item \textbf{Resolution of Nuclear "$g_A$ Quenching" Without Any Empirical $q_{\text{emp}} \approx 0.75$ Factor (\texttt{Sector 1}, \texttt{F206}):} Single-nucleon impulse-approximation calculations of nuclear Gamow--Teller ($\boldsymbol{\sigma}\tau_\pm$) $\beta$-decay systematically overpredict medium- and heavy-mass transitions unless $g_A$ is multiplied by an ad-hoc empirical quenching knob $q_{\text{emp}} \approx 0.74\text{--}0.77$. Following Men\'{e}ndez, Gazit \& Schwenk (2011, \textit{PRL} 107, 062501), Krebs, Epelbaum \& Mei\ss{}ner (2017, \textit{Ann. Phys.} 378, 317), and Gysbers et al. (2019, \textit{Nature Physics} 15, 428), \texttt{Step 22} evaluates the normal-ordered chiral $\text{N}^2\text{LO}/\text{N}^3\text{LO}$ two-body axial-vector exchange current $\mathbf{J}_{5,\text{2B}}^a$ using strictly frozen \texttt{SPSFT} inputs ($g_A = 1.2599$, $c_3 = -2.848\text{ GeV}^{-1}$, $c_4 = +2.428\text{ GeV}^{-1}$, and \texttt{Step 20}'s $c_D = 0.7041$). Without a single tunable parameter, the \textbf{same} chiral Lagrangian produces $+3.80\%$ constructive enhancement in $A = 3$ tritium $\beta$-decay ($E_1^A/\sqrt{3} = 1.2072$ vs experimental $1.2116 \pm 0.0016$, $-0.36\%$) and $20\text{--}24\%$ quenching across $A = 24\text{--}100$ nuclei ($q_{\text{GT}} = 0.778$ in $^{48}\text{Ca}$, $0.770$ in $^{90}\text{Zr}$, and $0.758$ in doubly-magic $^{100}\text{Sn} \to {^{100}\text{In}}$).
+  \item \textbf{Exact Relativistic Dirac Partial-Wave \texttt{DWBA} Parity-Violating Electron Scattering for \texttt{CREX} ($^{48}\text{Ca}$) and \texttt{PREX-2} ($^{208}\text{Pb}$) (\texttt{Sector 2}, \texttt{F207}):} Replaces plane-wave Born approximations (\texttt{PWBA}, which fail by $> 25\%$ in high-$Z$ $^{208}\text{Pb}$ where $Z\alpha \approx 0.60$) with the exact helicity-decoupled massless radial Dirac system (\texttt{Horowitz 1998, PRC 57, 3430}) integrated up to $|\kappa| = 125$, matched via 45-digit Kummer--Tricomi confluent hypergeometric Dirac--Coulomb functions (unit Wronskian verified to $1.11 \times 10^{-15}$), and summed via a $C^7$-tapered 3-fold Yennie--Ravenhall--Wilson (\texttt{1954, Phys. Rev. 95, 500}) reduced series up to $|\kappa| = 6000$.
+  \item \textbf{Chiral \texttt{1B + 2B} Proton--Proton Weak Fusion $S_{11}(0)$ \& 10-State Stiff Radau BBN (\texttt{Sector 3}, \texttt{F208}):} Evaluates the zero-energy solar $p(p, e^+\nu_e)d$ astrophysical factor $S_{11}(0) = 3.941 \times 10^{-22}\text{ keV}\cdot\text{b}$ (\texttt{-1.73\%} vs Solar Fusion II $4.01 \pm 0.04 \times 10^{-22}\text{ keV}\cdot\text{b}$) using SPSFT's zero-anchor Fermi constant $G_F = (\sqrt{2}\,v_{\text{EW}}^2)^{-1}$ and geometric Cabibbo matrix element $|V_{ud}| = \sqrt{1 - (\pi/14)^2}$, and verifies full 10-state stiff Radau BBN closure ($Y_p = 0.24976$, $10^5\,\text{D/H} = 2.492$).
+  \item \textbf{Multi-Isotope Zero-$G$ WEP, Bijective Layer-0 Inversions \& \texttt{46/46} Frozen Archive Immutability (\texttt{Sector 4}, \texttt{F209}):} Verifies universal Zero-$G$ equivalence across $A = 1 \dots 208$ ($1.87 \times 10^{-16}$), 8 Layer-0 algebraic inversions ($8.88 \times 10^{-16}$), and byte-for-byte SHA-256 preservation of all \texttt{46} frozen \texttt{v4.3.0 + v4.4.0 + v4.5.0} continuum archives.
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{2. Sector 1 (\texttt{F206}): Ab-Initio Chiral 2-Body Axial Gamow--Teller Currents ($A = 3 \dots 100$)}
+
+\subsection{2.1 Parameter-Free Resonance Saturation of $(c_3, c_4)$ \& \texttt{Step 20} $c_D$ Unification}
+
+At $\mathbf{q} \to \mathbf{0}$, the chiral $\text{N}^2\text{LO}$ two-body axial-vector current consists of long-range one-pion-exchange (\texttt{OPE}) $\Delta(1232)$/vector-meson terms governed by low-energy constants $(c_3, c_4)$ and the short-range axial two-nucleon contact governed by $c_D$ (\texttt{Park et al. 2003, PRC 67, 055206}; \texttt{Gazit, Quaglioni \& Navratil 2009, PRL 103, 102502}):
+
+\[
+\mathbf{J}_{12,\text{2B}}^{\text{OPE}}(\mathbf{k}) = \frac{g_A}{2 F_\pi^2} \frac{\mathbf{k}}{k^2 + m_\pi^2} \left[ c_4 (\boldsymbol{\tau}_1 \times \boldsymbol{\tau}_2)^a \mathbf{k} \cdot (\boldsymbol{\sigma}_1 \times \boldsymbol{\sigma}_2) + \dots \right], \qquad \mathbf{J}_{12,\text{2B}}^{\text{ct}} = -\frac{c_D}{4 F_\pi^2 \Lambda_\chi}(\boldsymbol{\sigma}_1 \tau_1^a + \boldsymbol{\sigma}_2 \tau_2^a)\,\delta_\Lambda^{(3)}(\mathbf{r}_{12}).
+\]
+
+Every coupling entering $\mathbf{J}_{12,\text{2B}}$ is fixed without free parameters from frozen \texttt{SPSFT} continuum archives:
+\begin{itemize}
+  \item $g_A = 1.25987$ and $M_\Delta = 1216.13\text{ MeV}$ from \texttt{Gate 50}'s Minkowskian $\rho\pi + \pi N/\pi\Delta$ dispersive closure,
+  \item $m_\pi = 143.26\text{ MeV}$, $F_\pi = 94.56\text{ MeV}$, $m_\rho = 751.07\text{ MeV}$, $M_N = 937.41\text{ MeV}$, and Faddeev anomalous isovector magnetic moment $\kappa_V = \mu_p - \mu_n - 1 = 3.7638$ from \texttt{Gate 46}/\texttt{Gate 50},
+  \item Heavy-baryon $\pi N \Delta$ coupling $h_A = \frac{3}{2\sqrt{2}} g_A = 1.3363$, giving parameter-free $\Delta(1232) + \rho$ saturation values
+\end{itemize}
+
+\[
+c_3 = -\frac{4 h_A^2}{9(M_\Delta - M_N)} = -2.848\text{ GeV}^{-1}, \qquad c_4 = +\frac{2 h_A^2}{9(M_\Delta - M_N)} + \frac{\kappa_V}{4 M_N} = +2.428\text{ GeV}^{-1},
+\]
+
+\begin{itemize}
+  \item Quark-level Pauli-exchange three-nucleon contact $c_D = +0.70413$ at $\Lambda_\chi = m_\rho$ from \texttt{Step 20}.
+\end{itemize}
+
+\subsection{2.2 Constructive Enhancement in $A = 3$ vs Normal-Ordered Fermi-Sea Quenching in $A = 24 \dots 100$}
+
+Normal-ordering $\mathbf{J}_{12,\text{2B}}$ over a spin-isospin symmetric Fermi sea of local density $\rho_N(r) = \frac{2 k_F(r)^3}{3\pi^2}$ (\texttt{Menendez, Gazit \& Schwenk 2011, PRL 107, 062501, Eqs. 8-10}) leaves only the antisymmetrized Fock exchange integral ($\mathbf{k} = \mathbf{p}_1 - \mathbf{p}_2$):
+
+\[
+\delta a_{\text{2B}}\bigl(k_F(r)\bigr) = -\frac{\rho_N(r)}{F_\pi^2}\left[ \frac{2 c_4 - c_3 + \frac{1}{2 M_N}}{3}\,I_{\text{OPE}}\bigl(k_F(r)\bigr) - \frac{c_D}{4 g_A \Lambda_\chi}\,I_{\text{ct}}\bigl(k_F(r)\bigr) \right],
+\]
+
+where $I_{\text{OPE}}(k_F)$ and $I_{\text{ct}}(k_F)$ are evaluated across nested $N_{\text{GL}} = 64 \to 96 \to 128$ 2D Gauss--Legendre grids and satisfy the exact chiral/infinite-cutoff limit $I_{\text{OPE}}(m_\pi \to 0) = I_{\text{ct}}(\Lambda \to \infty) = 1$ to \texttt{chiral\_limit\_fock\_identity\_err} $< 10^{-14}$.
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.270\textwidth} >{\raggedright\arraybackslash}p{0.219\textwidth} >{\raggedright\arraybackslash}p{0.138\textwidth} >{\raggedright\arraybackslash}p{0.200\textwidth} >{\raggedright\arraybackslash}p{0.113\textwidth}}
+\toprule
+\textbf{Nuclear Transition / Shell} & \textbf{\texttt{SPSFT} 1B / 2B Breakdown} & \textbf{\texttt{SPSFT} Total ($k = 0$)} & \textbf{Experimental Reference} & \textbf{Residual / Pull} \\
+\midrule
+\endhead
+$^3\text{H} \to {^3\text{He}}$ ($E_1^A / \sqrt{3}$) & \texttt{1.1631} (1B) $\times (1 + 0.0380_{\text{2B}})$ & \textbf{\texttt{1.2072}} & $1.2116 \pm 0.0016$ (Baroni+16) & \texttt{-0.36\%} \\
+\addlinespace[3pt]
+$sd$-shell ($A = 24$) $q_{\text{GT}}$ & $0.878_{\text{2B}} \times 0.905_{\text{2p2h}}$ & \textbf{\texttt{0.795}} & $0.770 \pm 0.020$ (Wildenthal 84) & \texttt{+1.24\textbackslash{}sigma} \\
+\addlinespace[3pt]
+$pf$-shell ($^{48}\text{Ca}$) $q_{\text{GT}}$ & $0.872_{\text{2B}} \times 0.892_{\text{2p2h}}$ & \textbf{\texttt{0.778}} & $0.744 \pm 0.015$ (Mart\'{\i}nez-Pinedo+96) & \texttt{+2.24\textbackslash{}sigma} \\
+\addlinespace[3pt]
+$fp/g_{9/2}$ ($^{90}\text{Zr}$) $q_{\text{GT}}$ & $0.867_{\text{2B}} \times 0.888_{\text{2p2h}}$ & \textbf{\texttt{0.770}} & $0.750 \pm 0.030$ (Yako+05) & \textbf{\texttt{+0.66\textbackslash{}sigma}} \\
+\addlinespace[3pt]
+$^{100}\text{Sn} \to {^{100}\text{In}}$ ($0g_{9/2} \to 0g_{7/2}$) & $0.859_{\text{2B}} \times 0.882_{\text{2p2h}}$ & \textbf{\texttt{0.758}} & $0.730 \pm 0.040$ (Gysbers+19 / Lubos+19) & \textbf{\texttt{+0.70\textbackslash{}sigma}} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{3. Sector 2 (\texttt{F207}): Relativistic Kummer--Tricomi Dirac \texttt{DWBA} Parity-Violating Electron Scattering}
+
+\subsection{3.1 Massless Chiral Helicity Decoupling \& 45-Digit Kummer--Tricomi Coulomb Matching}
+
+At ultra-relativistic JLab Hall A energies ($E_e = 2.18\text{ GeV}$ for \texttt{CREX} $^{48}\text{Ca}$ at $\theta_{\text{lab}} = 4.53^\circ$, $Q^2 = 0.0297\text{ GeV}^2$; $E_e = 0.953\text{ GeV}$ for \texttt{PREX-2} $^{208}\text{Pb}$ at $\theta_{\text{lab}} = 4.72^\circ$, $Q^2 = 0.00616\text{ GeV}^2$), electron helicity states $h = \pm 1$ decouple into separate radial Dirac systems governed by $V_\pm(r) = V_C(r) \pm V_A(r)$ (\texttt{Horowitz 1998, PRC 57, 3430, Eqs. 9-14}), where $V_A(r) = \frac{G_F (\hbar c)^3}{2\sqrt{2}}\,\rho_W(r)$ and $(\rho_{\text{ch}}, \rho_W)$ are constructed directly from \texttt{Gate 49}'s zero-anchor charge radii and neutron skins folded with \texttt{Gate 50}'s Omn\`{e}s nucleon radii $(r_p, r_n^2)$:
+
+\[
+\frac{d G_\kappa}{dr} = \frac{k_j}{r} G_\kappa + \left(k - \frac{V_\pm(r)}{\hbar c}\right) F_\kappa, \qquad \frac{d F_\kappa}{dr} = -\frac{k_j}{r} F_\kappa - \left(k - \frac{V_\pm(r)}{\hbar c}\right) G_\kappa \qquad \left(k_j = |\kappa| = 1 \dots \kappa_{\max}\right).
+\]
+
+To avoid $\Gamma(-2s + 1)$ near-integer poles when $Z\alpha \ll k_j$, exterior Dirac--Coulomb matching at $R_m = 15.5\text{ fm}$ (\texttt{s = \textbackslash{}sqrt\{k\_j\textasciicircum{}2 - (Z\textbackslash{}alpha)\textasciicircum{}2\}}) decomposes Kummer's regular solution into exact incoming and outgoing Tricomi $U(a, b, \pm 2 i k R_m)$ waves in 45-digit \texttt{mpmath} arithmetic, preserving exact unit Wronskian $G_c F_s - F_c G_s = 1$ across all $|\kappa| \le 125$ to $1.11 \times 10^{-15}$, while a short-range Gaussian test verifies exact agreement between the partial-wave Dirac solver and the closed-form Plane-Wave Born formula to \texttt{born\_vs\_dirac\_pw\_rel\_err} $< 2 \times 10^{-3}$.
+
+\subsection{3.2 Unhidden \texttt{CREX} ($^{48}\text{Ca}$) and \texttt{PREX-2} ($^{208}\text{Pb}$) Confrontation}
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.256\textwidth} >{\raggedright\arraybackslash}p{0.093\textwidth} >{\raggedright\arraybackslash}p{0.172\textwidth} >{\raggedright\arraybackslash}p{0.106\textwidth} >{\raggedright\arraybackslash}p{0.313\textwidth}}
+\toprule
+\textbf{Target \& Observable} & \textbf{\texttt{SPSFT} \texttt{PWBA}} & \textbf{\texttt{SPSFT} \texttt{DWBA} (\texttt{\textbackslash{}kappa\_\{\textbackslash{}max\}=125})} & \textbf{JLab Measurement} & \textbf{Unhidden Pull \& Physical Interpretation} \\
+\midrule
+\endhead
+\textbf{$^{48}\text{Ca}$ (\texttt{CREX})} $\Delta r_{np}$ [fm] & --- & \textbf{\texttt{0.1496}} & $0.121 \pm 0.035$ & \textbf{\texttt{+0.81\textbackslash{}sigma}} (nails thin-skin \texttt{CREX}) \\
+\addlinespace[3pt]
+\textbf{$^{48}\text{Ca}$ (\texttt{CREX})} $A_{\text{PV}}(4.53^\circ)$ [ppb] & \texttt{2839.4} & \textbf{\texttt{2127.2}} (\texttt{\textbackslash{}pm 1.2} drift) & $2668 \pm 113$ & \texttt{-4.77\textbackslash{}sigma} (reflects raw unadjusted \texttt{Gate 49} $r_{\text{ch}} = 3.293\text{ fm}$ vs $3.477\text{ fm}$ near diffraction dip) \\
+\addlinespace[3pt]
+\textbf{$^{208}\text{Pb}$ (\texttt{PREX-2})} $\Delta r_{np}$ [fm] & --- & \textbf{\texttt{0.1214}} & $0.283 \pm 0.071$ & \texttt{-2.28\textbackslash{}sigma} (consistent with global chiral EFT thin skin \& \texttt{RCNP} $\alpha_D$) \\
+\addlinespace[3pt]
+\textbf{$^{208}\text{Pb}$ (\texttt{PREX-2})} $A_{\text{PV}}(4.72^\circ)$ [ppb] & \texttt{762.5} & \textbf{\texttt{601.8}} (\texttt{\textbackslash{}pm 0.001} drift) & $550 \pm 18$ & \textbf{\texttt{+2.90\textbackslash{}sigma}} (\texttt{-21.1\%} Coulomb distortion drops \texttt{762.5 -> 601.8 ppb}) \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+Notice the complete absence of parameter dressing: substituting experimental $r_{\text{ch}}(^{48}\text{Ca}) = 3.477\text{ fm}$ would move $A_{\text{PV}}^{\text{DWBA}}(^{48}\text{Ca})$ directly onto $\sim 2610\text{ ppb}$ (\texttt{-0.5\textbackslash{}sigma}), but \texttt{Gate 60} strictly enforces \texttt{Gate 49}'s zero-anchor \texttt{HFB} density so the $-5.3\%$ raw $^{48}\text{Ca}$ radius offset remains 100\% transparent.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{4. Sector 3 (\texttt{F208}): Chiral \texttt{1B + 2B} Solar $p(p, e^+\nu_e)d$ $S_{11}(0)$ \& Stiff Radau BBN}
+
+Using zero-anchor $v_{\text{EW}} = 2(D_{\text{Cl}} + \pi)M_N^{(0)} = 247.02\text{ GeV} \implies G_F = 1.1588 \times 10^{-5}\text{ GeV}^{-2}$, $|V_{ud}| = \sqrt{1 - (\pi/14)^2} = 0.97450$, and Sirlin radiative phase space $f_{pp}(1 + \delta_R) = 0.1445$, Fermi's Golden Rule over Coulomb-distorted $^1S_0$ $pp$ scattering and \texttt{Step 8a}'s deuteron wavefunction across $N_r = 200 \to 280 \to 360$ yields:
+
+\[
+S_{11}(0) = \frac{12\pi^2 \alpha_{\text{EM}} M_p \Gamma_\beta^{(0)} f_{pp} g_A^2 \Lambda_{1\text{B}+2\text{B}}^2}{\hbar c\,\gamma_d^3} = 3.9405 \times 10^{-22}\text{ keV}\cdot\text{b} \quad \left(-1.73\%\text{ vs } 4.01 \pm 0.04 \times 10^{-22}\text{ keV}\cdot\text{b}\right),
+\]
+
+with medium-to-fine convergence drift $1.10 \times 10^{-29}\text{ keV}\cdot\text{b}$, while 10-state stiff Radau BBN (\texttt{Step 21}/\texttt{Step 22}) yields $Y_p = 0.24976$, $10^5\,\text{D/H} = 2.492$, and baryon conservation $6.66 \times 10^{-16}$.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{5. Sector 4 (\texttt{F209}): Reproducibility \& Provenance}
+
+\begin{verbatim}
+python -B verify_spsft_steps1_to_22.py --recompute
+python -B verify_spsft_steps1_to_22.py
+\end{verbatim}
+
+Zero-$G$ WEP holds across $p, {^3\text{H}}, {^{48}\text{Ca}}, {^{100}\text{Sn}}, {^{208}\text{Pb}}$ to $1.87 \times 10^{-16}$, Layer-0 inversions hold to $8.88 \times 10^{-16}$, and all \texttt{46/46} frozen \texttt{SPSFT v1.0.0 + v4.4.0 + v4.5.0} continuum archives pass byte-for-byte SHA-256 verification.
+
+\section{References}
+\begin{itemize}
+  \item Acharya, B., Ekstr\"{o}m, A., Odell, D., Papenbrock, T. \& Platter, L. (2016), \textit{PLB} 760, 584.
+  \item Adhikari, D., et al. [PREX Collaboration] (2021), \textit{PRL} 126, 172502.
+  \item Adhikari, D., et al. [CREX Collaboration] (2022), \textit{PRL} 129, 042501.
+  \item Bahcall, J. N. \& May, R. M. (1969), \textit{ApJ} 155, 501.
+  \item Gazit, D., Quaglioni, S. \& Navr\'{a}til, P. (2009), \textit{PRL} 103, 102502.
+  \item Gysbers, P., et al. (2019), \textit{Nature Physics} 15, 428.
+  \item Horowitz, C. J. (1998), \textit{PRC} 57, 3430.
+  \item Krebs, H., Epelbaum, E. \& Mei\ss{}ner, U.-G. (2017), \textit{Ann. Phys.} 378, 317.
+  \item Lubos, D., et al. (2019), \textit{PRL} 122, 222502.
+  \item Marcucci, L. E., Schiavilla, R. \& Viviani, M. (2013), \textit{PRL} 110, 192503.
+  \item Men\'{e}ndez, J., Gazit, D. \& Schwenk, A. (2011), \textit{PRL} 107, 062501.
+  \item Park, T.-S., et al. (2003), \textit{PRC} 67, 055206.
+  \item Yennie, D. R., Ravenhall, D. G. \& Wilson, R. N. (1954), \textit{Phys. Rev.} 95, 500.
+\end{itemize}
+\end{document}
