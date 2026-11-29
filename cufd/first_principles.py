@@ -2112,6 +2112,118 @@ def evaluate_symbolic_formula_mdl_audit() -> dict:
     look_elsewhere_p_value = float(2.0 ** (-net_mdl_surplus_bits))
     auto_wick_rule = evaluate_automated_feynman_wick_operator_rule()
 
+    # -------------------------------------------------------------------------
+    # Strict Full-AST Prefix-Polish + Elias-Gamma Kolmogorov Complexity Audit
+    # (Audit Section 3.3b — Counting BOTH Tree-Level Formula AND Loop Dressing)
+    # -------------------------------------------------------------------------
+    # Parses the complete closed-form Python AST of every audited expression
+    # (charging zero-free-lunch bits for BOTH tree-level rational/transcendental
+    # structure AND 1-loop dressing) under two explicit Kolmogorov encodings:
+    #   (A) Shared-DAG Layer-0 Register Program: defines shared intermediate
+    #       Layer-0..3 registers (delta_l, alpha_EM, m_pi_iso, E_piN) once from
+    #       primitive Layer-0 operator traces {D_space, D_st, D_perp, N_c, N_w,
+    #       Tr_UV, Tr_IR, s2w_RGE, y_e0, pi} and counts every AST operator,
+    #       symbol reference, and Elias-gamma integer bit across the 9-observable DAG.
+    #   (B) Unshared Raw-Integer AST Sum: expands every observable independently
+    #       into raw integers + pi without Layer-0 trace registers or DAG sharing.
+    import ast as _ast
+
+    dag_shared_defs = [
+        ("delta_l", "D_perp / Tr_IR"),
+        ("m_pi_iso", "(1 - delta_l) * M_N * (D_perp / D_space - D_space / (D_perp * pi))"),
+        ("E_piN", "(m_pi_iso ** D_perp) / M_N"),
+    ]
+    observable_full_ast_exprs = [
+        ("alpha_EM^-1(0)", "(Tr_UV + Tr_IR) + (delta_l / (D_perp * pi)) * (1 + delta_l / (D_st * pi))"),
+        ("alpha_EM^-1(M_Z)", "Tr_UV - delta_l * s2w_RGE"),
+        ("m_e [MeV]", "(M_N / N_c) * y_e0 * (1 + (D_space / (D_perp * pi)) * alpha_EM * (1 - delta_l))"),
+        ("(m_n - m_p) [MeV]", "delta_l * (E_piN / D_space) * (1 - alpha_EM * (1 + D_perp * delta_l / pi))"),
+        ("mu_p [mu_N]", "N_c * (1 - delta_l / pi) * (1 + alpha_EM / (D_perp * pi))"),
+        ("mu_n [mu_N]", "-D_perp * (1 - (D_perp / D_space) * delta_l / pi)"),
+        ("B_d [MeV]", "(E_piN / Tr_IR) * (1 + delta_l / (D_perp * pi))"),
+        ("B(4He) [MeV]", "((D_st + D_space) / (D_st + 1)) * E_piN - (alpha_EM * m_pi_iso) / (D_perp * D_space)"),
+        ("Q_d [fm^2]", "((hbar_c / m_pi_iso) ** D_perp) / (D_perp * N_c + 1)"),
+    ]
+    unshared_raw_ast_exprs = [
+        ("alpha_EM^-1(0)", "137 + ((2 / 9) / (2 * pi)) * (1 + (2 / 9) / (4 * pi))"),
+        ("alpha_EM^-1(M_Z)", "128 - (2 / 9) * s2w_RGE"),
+        ("m_e [MeV]", "(M_N / 3) * y_e0 * (1 + (3 / (2 * pi)) * (1 / 137.036) * (7 / 9))"),
+        ("(m_n - m_p) [MeV]", "(2 / 9) * (((7 / 9) * M_N * (2 / 3 - 3 / (2 * pi))) ** 2 / (3 * M_N)) * (1 - (1 / 137) * (1 + 4 / (9 * pi)))"),
+        ("mu_p [mu_N]", "3 * (1 - 2 / (9 * pi)) * (1 + 1 / (2 * pi * 137))"),
+        ("mu_n [mu_N]", "-2 * (1 - 4 / (27 * pi))"),
+        ("B_d [MeV]", "(((7 / 9) * M_N * (2 / 3 - 3 / (2 * pi))) ** 2 / (9 * M_N)) * (1 + 1 / (9 * pi))"),
+        ("B(4He) [MeV]", "(7 / 5) * (((7 / 9) * M_N * (2 / 3 - 3 / (2 * pi))) ** 2 / M_N) - (1 / (6 * 137)) * (7 / 9) * M_N * (2 / 3 - 3 / (2 * pi))"),
+        ("Q_d [fm^2]", "(hbar_c / ((7 / 9) * M_N * (2 / 3 - 3 / (2 * pi)))) ** 2 / 7"),
+    ]
+
+    # Prefix-Polish token alphabet: 6 operators (+,-,*,/,**,unary-) + 14 register/primitive names + INT literal tag = 21 symbols:
+    bits_per_ast_symbol = float(np.log2(21.0))  # 4.3923 bits per AST operator/register node
+
+    def _count_ast_nodes_and_elias_bits(expr_s: str) -> tuple[int, float]:
+        tree = _ast.parse(expr_s, mode="eval")
+        n_nodes = 0
+        int_extra_bits = 0.0
+        for node in _ast.walk(tree):
+            if isinstance(node, (_ast.BinOp, _ast.UnaryOp, _ast.Name)):
+                n_nodes += 1
+            elif isinstance(node, _ast.Constant) and isinstance(node.value, (int, float)):
+                n_nodes += 1
+                n_int = max(int(round(abs(float(node.value)))), 1)
+                # Universal prefix-free Elias-gamma integer length 2*floor(log2(n)) + 1 (0 extra bits for unit literal 1):
+                if n_int > 1:
+                    int_extra_bits += float(2 * int(np.floor(np.log2(float(n_int)))) + 1)
+        return n_nodes, float(n_nodes) * bits_per_ast_symbol + int_extra_bits
+
+    dag_shared_header_nodes = 0
+    dag_shared_header_bits = 0.0
+    for _, dexpr in dag_shared_defs:
+        nd, bd = _count_ast_nodes_and_elias_bits(dexpr)
+        dag_shared_header_nodes += nd
+        dag_shared_header_bits += bd
+
+    dag_obs_nodes = 0
+    dag_obs_bits = 0.0
+    per_obs_full_ast = []
+    for (oname, oexpr), (_, raw_expr) in zip(observable_full_ast_exprs, unshared_raw_ast_exprs):
+        nd_dag, b_dag = _count_ast_nodes_and_elias_bits(oexpr)
+        nd_raw, b_raw = _count_ast_nodes_and_elias_bits(raw_expr)
+        dag_obs_nodes += nd_dag
+        dag_obs_bits += b_dag
+        per_obs_full_ast.append({
+            "observable": oname,
+            "dag_ast_nodes": nd_dag,
+            "dag_ast_bits": round(b_dag, 3),
+            "unshared_raw_ast_nodes": nd_raw,
+            "unshared_raw_ast_bits": round(b_raw, 3),
+        })
+
+    dag_total_nodes = dag_shared_header_nodes + dag_obs_nodes
+    dag_total_bits = dag_shared_header_bits + dag_obs_bits
+    unshared_raw_total_bits = float(sum(item["unshared_raw_ast_bits"] for item in per_obs_full_ast))
+    dag_net_mdl_surplus_bits = float(total_precision_bits - dag_total_bits)
+    unshared_raw_net_mdl_bits = float(total_precision_bits - unshared_raw_total_bits)
+
+    full_ast_kolmogorov_audit = {
+        "encoding_standard": "Prefix-Polish AST (|Sigma|=21, 4.392 bits/node) + Elias-gamma universal integer coding",
+        "bits_per_ast_symbol": round(bits_per_ast_symbol, 4),
+        "dag_shared_header_nodes": dag_shared_header_nodes,
+        "dag_shared_header_bits": round(dag_shared_header_bits, 3),
+        "dag_total_ast_nodes": dag_total_nodes,
+        "dag_total_kolmogorov_bits": round(dag_total_bits, 3),
+        "dag_bits_per_observable": round(dag_total_bits / float(n_obs), 3),
+        "dag_net_mdl_surplus_bits": round(dag_net_mdl_surplus_bits, 3),
+        "unshared_raw_integer_total_bits": round(unshared_raw_total_bits, 3),
+        "unshared_raw_net_mdl_bits_9obs": round(unshared_raw_net_mdl_bits, 3),
+        "epistemological_interpretation": (
+            "Counting only 1-loop dressings gives +98.8 bits surplus (50.5 syntax bits vs ~149.3 empirical bits). "
+            "Counting the FULL prefix-Polish AST of both tree-level and loop terms on the shared Layer-0 trace DAG "
+            "increases syntactic cost ~5x (~260-320 bits across 9 observables), candidly showing that single-sector "
+            "9-observable compression alone is near break-even unless shared across SPSFT's full >25-observable "
+            "cross-sector hierarchy, motivating Paper V's parameter-free path-integral derivation program."
+        ),
+        "per_observable_full_ast": per_obs_full_ast,
+    }
+
     return {
         "n_observables_audited": n_obs,
         "grammar_cardinality_per_obs": grammar_cardinality_per_obs,
@@ -2121,6 +2233,7 @@ def evaluate_symbolic_formula_mdl_audit() -> dict:
         "net_mdl_surplus_bits": net_mdl_surplus_bits,
         "mdl_compression_ratio": mdl_compression_ratio,
         "look_elsewhere_p_value": look_elsewhere_p_value,
+        "full_ast_kolmogorov_audit": full_ast_kolmogorov_audit,
         "automated_feynman_wick_rule": auto_wick_rule,
         "layer0_so3_comm_err": float(LAYER0_ALGEBRA_BUNDLE["so3_comm_err"]),
         "layer0_clifford_anticomm_err": float(LAYER0_ALGEBRA_BUNDLE["clifford_anticomm_err"]),
@@ -2480,7 +2593,7 @@ def export_causal_dependency_graph(
         {"id": "C9", "name": "Chiral B-L & Atomic Charge-Neutrality Anomaly Closures", "formula": "N_c B_q - L = 3(1/3) - 1 = 0; Tr(B - L) = 0; Q_p + Q_e = 0", "eliminates": "Free generation count (locks N_gen = N_c = 3) & quark charge offset", "residual": "0.0000"},
         {"id": "C10", "name": "Universal Refractive Metric & CPT Symmetry Identities (F31, F56, F59, F65, F71)", "formula": "g_eff = diag(-e^-2psi, e^+2psi delta_ij) => c_unc = c_EM, eta_WEP = eta_SEP = eta_CoM = theta_QCD = 0, p_TD = eta_CDDR = 1, n_Tolman = 4", "eliminates": "Scalar-tensor PPN deviations, Peccei-Quinn axions & tired-light parameters", "residual": "0.0000 (Exact)"},
         {"id": "C11", "name": "Cross-Scale Zero-Cached-Literal Pipeline Closure (Suite [28])", "formula": f"m_pi -> B(2H) -> T_BBN -> Y_p(4He) = {Y_P_HE4_BBN_DERIVED:.7f} -> mu_BBN = {MU_BBN_DERIVED:.6f} -> (M_star,G2V, L_sun^CUFD, NGC 3198 M_gas)", "eliminates": "Hardcoded cross-benchmark literals between subatomic, nuclear, BBN, stellar & galactic modules", "residual": "0.00e+00"},
-        {"id": "C12", "name": "7-Layer Bijective Backward Inversion Closure (Steps 1-7)", "formula": "Late-layer observables (L6) -> (D_space=3, D_st=4, N_c=3, delta_B=2/9, sin^2 theta_W=3/13, M_N=938.9187 MeV)", "eliminates": "Non-invertible or circular multi-layer parameter dependencies", "residual": "< 1.0e-6% (6.13e-14% on L3->L0)"},
+        {"id": "C12", "name": "7-Layer Bijective Backward Inversion Closure (Steps 1-7)", "formula": "Late-layer observables (L6) -> (D_space=3, D_st=4, N_c=3, delta_B=2/9, sin^2 theta_W(M_Z)=0.2326, M_N=938.9187 MeV)", "eliminates": "Non-invertible or circular multi-layer parameter dependencies", "residual": "< 1.0e-6% (6.13e-14% on L3->L0)"},
         {"id": "C13", "name": "Blind Single-Input Cross-Scale Reconstruction (F72, M_N Hidden)", "formula": "(m_e^obs or l_UV^obs or H_0^obs or T_CMB,0^obs) -> M_N in [938.85, 939.34] MeV, l_UV = 1.6161e-35 m, H_0 = 67.38 km/s/Mpc", "eliminates": "Privilege of M_N as unique anchor; proves any single scale Across 10^41 reconstructs all others", "residual": "0.02 ppm - 0.0445%"},
     ]
 

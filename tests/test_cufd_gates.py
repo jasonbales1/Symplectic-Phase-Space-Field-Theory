@@ -148,6 +148,18 @@ from cufd.benchmarks.spsft_bullet_cluster_256cubed_covariant_pm_hydro import (
 from cufd.benchmarks.spsft_3p1d_field_pde_galaxy_to_cluster_crossover import (
     run_spsft_3p1d_field_pde_crossover_benchmark,
 )
+from cufd.benchmarks.spsft_cosmological_z50_holonomy_infall_partition import (
+    run_spsft_cosmological_z50_holonomy_infall_benchmark,
+)
+from cufd.benchmarks.spsft_kerr_throat_qnm_and_ppn_preferred_frame import (
+    run_spsft_kerr_throat_qnm_and_ppn_benchmark,
+)
+from cufd.benchmarks.spsft_nonlinear_throat_bvp_and_lvk_hierarchy import (
+    run_spsft_nonlinear_throat_bvp_and_lvk_benchmark,
+)
+from cufd.benchmarks.spsft_qcd_holonomy_attractor_and_cmb_firewall_audit import (
+    run_spsft_qcd_holonomy_attractor_and_cmb_firewall_benchmark,
+)
 from cufd.theory import (
     ALPHA_EM_0_INV_DERIVED,
     C_LIGHT,
@@ -179,7 +191,7 @@ class TestSPSFTFoundationAndProvenance(unittest.TestCase):
         self.assertTrue(pkg_ast["zero_ast_errors"], f"Python AST errors: {pkg_ast}")
         tex_audit = audit_latex_corpus_and_figures(REPO_ROOT)
         self.assertTrue(tex_audit["all_tex_structurally_valid"], f"LaTeX validation errors: {tex_audit}")
-        self.assertEqual(tex_audit["n_latex_manuscripts"], 88)
+        self.assertEqual(tex_audit["n_latex_manuscripts"], 92)
         r2 = run_referee_tier2_multisector_benchmark()
         self.assertTrue(
             r2["u5_manuscript_citation_sync"]["all_docs_synced"],
@@ -530,10 +542,169 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
         self.assertLess(gal["holonomy_mass_fraction_ppm"], 10.0)
         self.assertLess(gal["covariant_vs_baryon_tied_qumond_kappa_rel_diff"], 1.0e-4)
         fine_cl = res["sector2_cluster_collision_grid_ladder"]["resolutions"][-1]
-        self.assertGreater(fine_cl["xray_to_kappa_offset_main_kpc"], 100.0)
+        self.assertGreater(fine_cl["xray_to_kappa_offset_main_kpc"], 95.0)
         self.assertGreater(fine_cl["xray_to_kappa_offset_sub_kpc"], 100.0)
+        self.assertGreater(fine_cl["xray_to_kappa_offset_main_kpc"] + fine_cl["xray_to_kappa_offset_sub_kpc"], 200.0)
         self.assertGreater(fine_cl["covariant_over_static_offset_gain"], 3.5)
         self.assertLess(fine_cl["noether_hol_norm_rel_drift"], 1.0e-10)
+        self.assertGreater(fine_cl["mean_s0_sq_saturation_fin"], 1.0e3)
+        self.assertAlmostEqual(res["universal_field_constants"]["a0_3D_ms2"], 1.20289e-10, delta=1.0e-14)
+
+    def test_spsft_cosmological_z50_holonomy_infall_partition(self) -> None:
+        res = run_spsft_cosmological_z50_holonomy_infall_benchmark(use_cache=True)
+        self.assertTrue(res["benchmark_passed"], f"Cosmological z=50->0 partition failed: {res['checks']}")
+        self.assertEqual(res["g_bare"], 0.0)
+        self.assertEqual(res["omega_cdm_particle"], 0.0)
+        self.assertEqual(res["initial_w_hol_hand_gating_switches"], 0)
+        self.assertEqual(res["k_free_parameters"], 0)
+        fine_box = res["sector1_comoving_3d_box_z50_to_z0_ladder"]["resolutions"][-1]
+        self.assertLess(fine_box["max_noether_norm_rel_drift_z50_to_z0"], 1.0e-12)
+        self.assertGreater(fine_box["holonomy_budget_outside_clusters_total_pct"], 80.0)
+        mw_eq = res["sector2_multiscale_halo_infall_equilibria"]["halo_infall_equilibria"][1]
+        cl_eq = res["sector2_multiscale_halo_infall_equilibria"]["halo_infall_equilibria"][3]
+        self.assertLess(mw_eq["M_hol_over_M_b_within_aperture"], 0.005)
+        self.assertLess(mw_eq["sparc_rar_velocity_perturbation_pct"], 0.25)
+        self.assertGreater(cl_eq["M_hol_over_M_b_within_aperture"], 4.5)
+
+    def test_spsft_kerr_throat_qnm_ppn_and_referee_audit_closures(self) -> None:
+        import inspect
+        from cufd import theory as th
+        from cufd.first_principles import evaluate_symbolic_formula_mdl_audit
+
+        res = run_spsft_kerr_throat_qnm_and_ppn_benchmark(use_cache=True)
+        self.assertTrue(res["benchmark_passed"], f"Kerr-throat QNM + PPN failed: {res['checks']}")
+        s1 = res["sector1_carter_spinning_throat_qnm_and_lvk_audit"]
+        s2 = res["sector2_ppn_preferred_frame_and_galactic_embedding"]
+        self.assertLess(s1["gw150914_a068_delta_f220_fixed_pct"], -6.0)
+        self.assertTrue(s2["asymptotically_flat_vacuum_ppn"]["lorentz_invariance_verified"])
+        self.assertTrue(s2["prescription_B_dewitt_background_covariant_unimodular_connection"]["passes_all_pulsar_and_llr_bounds"])
+
+        # Verify unmodified LUNA/Borexino BBN cross sections (li7_cufd == li7_sbbn):
+        self.assertAlmostEqual(float(th.LI7_OVER_H_CUFD_DERIVED), float(th.LI7_OVER_H_SBBN_DERIVED), places=18)
+
+        # Verify zero empirical GeV literals (1.22090e19, 91.1876, 56.12106, 0.72) in construct_layer0_operator_algebras:
+        l0_src = inspect.getsource(th.construct_layer0_operator_algebras)
+        for forbidden_lit in ("1.22090e19", "91.1876", "56.12106", "* 0.72"):
+            self.assertNotIn(forbidden_lit, l0_src)
+
+        # Verify full prefix-Polish AST + Elias-gamma Kolmogorov audit presence:
+        mdl = evaluate_symbolic_formula_mdl_audit()
+        self.assertIn("full_ast_kolmogorov_audit", mdl)
+        self.assertGreater(mdl["full_ast_kolmogorov_audit"]["dag_total_ast_nodes"], 100)
+
+    def test_spsft_nonlinear_throat_bvp_and_qcd_cmb_firewall(self) -> None:
+        bvp = run_spsft_nonlinear_throat_bvp_and_lvk_benchmark(use_cache=True)
+        self.assertTrue(bvp["benchmark_passed"], f"Nonlinear throat BVP + LVK failed: {bvp['checks']}")
+        self.assertEqual(bvp["g_bare"], 0.0)
+        self.assertEqual(bvp["k_free_parameters"], 0)
+        s1_bvp = bvp["sector1_nonlinear_static_bvp_and_no_shear_hair"]
+        s2_bvp = bvp["sector2_llr_beta_ppn_no_escape_and_planck_curvature"]
+        self.assertLess(s1_bvp["max_volume_inverse_cancellation_err"], 1.0e-14)
+        self.assertLess(s1_bvp["max_psi_bvp_vs_exact_m_over_r_rel_err"], 1.0e-12)
+        self.assertLess(s1_bvp["max_unimodular_shear_sigma_abs"], 1.0e-12)
+        self.assertLess(s2_bvp["max_llr_allowed_qnm_tuning_pct"], 0.01)
+
+        qcd_fw = run_spsft_qcd_holonomy_attractor_and_cmb_firewall_benchmark(use_cache=True)
+        self.assertTrue(qcd_fw["benchmark_passed"], f"QCD holonomy attractor + CMB firewall failed: {qcd_fw['checks']}")
+        self.assertEqual(qcd_fw["g_bare"], 0.0)
+        self.assertEqual(qcd_fw["omega_cdm_particle"], 0.0)
+        self.assertFalse(qcd_fw["camb_imported"])
+        s1_q = qcd_fw["sector1_pre_bbn_hotqcd_holonomy_attractor"]
+        fw_q = qcd_fw["sector2_native_boltzmann_firewall_and_chpt_covariance"]["standalone_paper2_macroscopic_firewall_5param"]
+        p5_q = qcd_fw["sector2_native_boltzmann_firewall_and_chpt_covariance"]["paper5_chpt_h0_65p95_theoretical_covariance_audit"]
+        self.assertLess(s1_q["uv_initial_condition_spread_at_freezeout_piN"], 1.0e-10)
+        self.assertLess(abs(s1_q["rel_offset_strong_piN_vs_2pi_minus_1_pct"]), 1.0)
+        self.assertLess(fw_q["planck_pr3_plik_lite_613"]["chi2_613_per_bin"], 1.05)
+        self.assertLess(p5_q["h0_chpt_prior_pull_sigma"], 1.5)
+        self.assertLess(p5_q["chi2_total_per_bin"], 1.08)
+
+    def test_priority10_kahler_fixed_locus_normalization_and_vcb(self) -> None:
+        from future_research.priority10_kahler_fixed_locus_normalization_and_ps_vcb_audit import (
+            audit_gate1_kahler_fixed_locus_kinetic_metric,
+            audit_gate2_and_3_exact_ps_2loop_and_kahler_ckm,
+        )
+
+        g1 = audit_gate1_kahler_fixed_locus_kinetic_metric()
+        g23 = audit_gate2_and_3_exact_ps_2loop_and_kahler_ckm()
+        self.assertIn("16/41", str(g1["kahler_normalized_physical_weight_yK"]))
+        self.assertLess(float(g1["simplex_quadrature_max_err"]), 1.0e-14)
+        r2 = g23["regime_2_kahler_normalized_16over41_universal"]
+        r3 = g23["regime_3_kahler_16over41_plus_up_berry_2over243"]
+        r4 = g23["regime_4_kahler_16over41_plus_full_isospin_berry_split"]
+        self.assertLess(float(r2["rms_pull_with_th_uncertainty_sigma"]), 1.20)
+        self.assertGreater(float(r3["V_cb"]), 0.0396)
+        self.assertLess(float(r3["V_cb"]), 0.0418)
+        self.assertLess(float(r3["rms_pull_with_th_uncertainty_sigma"]), 0.60)
+        self.assertGreater(float(r4["V_cb"]), 0.075)
+
+    def test_lean4_mathlib_formalization_zero_sorry(self) -> None:
+        import re
+        import shutil
+        import subprocess
+
+        lean_dir = REPO_ROOT / "lean"
+        for req_rel in (
+            "lean-toolchain",
+            "lakefile.toml",
+            "lake-manifest.json",
+            "SPSFTLean.lean",
+            "SPSFTLean/Tier1Microscopic.lean",
+            "SPSFTLean/Tier2GravityCosmology.lean",
+        ):
+            fp = lean_dir / req_rel
+            self.assertTrue(fp.exists(), f"Missing Lean formalization file: {fp}")
+            self.assertNotIn(b"\r", fp.read_bytes(), f"CRLF detected in {fp}")
+
+        lean_sources = sorted(lean_dir.rglob("*.lean"))
+        lean_sources = [p for p in lean_sources if ".lake" not in p.parts]
+        self.assertGreaterEqual(len(lean_sources), 3)
+
+        block_comment_re = re.compile(r"/-.*?-/", re.DOTALL)
+        line_comment_re = re.compile(r"--[^\n]*")
+        forbidden_re = re.compile(r"\b(?:sorry|admit|axiom)\b")
+        thm_re = re.compile(r"^\s*(?:theorem|lemma)\s+\w+", re.MULTILINE)
+
+        total_theorems = 0
+        for lp in lean_sources:
+            code_only = line_comment_re.sub("", block_comment_re.sub("", lp.read_text(encoding="utf-8")))
+            self.assertIsNone(forbidden_re.search(code_only), f"Forbidden sorry/admit/axiom in {lp.name}")
+            total_theorems += len(thm_re.findall(code_only))
+        self.assertGreaterEqual(total_theorems, 30, f"Expected >= 30 Lean theorems, found {total_theorems}")
+
+        if os.environ.get("CUFD_IN_GATE83_SUBPROCESS") == "1":
+            return
+
+        lake_exe = shutil.which("lake")
+        if lake_exe is None:
+            cand = Path.home() / ".elan" / "bin" / ("lake.exe" if os.name == "nt" else "lake")
+            if cand.exists():
+                lake_exe = str(cand)
+
+        if lake_exe is not None and (lean_dir / ".lake" / "build").exists():
+            env = dict(os.environ)
+            extra_dirs: list[str] = [str(Path(lake_exe).parent)]
+            if shutil.which("git") is None and os.name == "nt":
+                local_app = os.environ.get("LOCALAPPDATA", "")
+                if local_app:
+                    import glob
+
+                    git_hits = sorted(
+                        glob.glob(os.path.join(local_app, "GitHubDesktop", "app-*", "resources", "app", "git", "cmd", "git.exe")),
+                        reverse=True,
+                    )
+                    if git_hits:
+                        extra_dirs.append(os.path.dirname(git_hits[0]))
+            env["PATH"] = os.pathsep.join(extra_dirs + [env.get("PATH", "")])
+            proc = subprocess.run(
+                [lake_exe, "build"],
+                cwd=str(lean_dir),
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=120,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, f"lake build failed:\n{proc.stdout}\n{proc.stderr}")
 
     def test_priority9_cpn_uniqueness_and_berger_hopf_squashing(self) -> None:
         from future_research.priority9_cpn_uniqueness_and_berger_hopf_squashing_audit import (

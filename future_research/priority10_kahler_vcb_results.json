@@ -1,0 +1,94 @@
+{
+  "investigation": "SPSFT Priority #10 \u2014 Canonical Fubini-Study Kahler Kinetic Normalization on CP^47_fix (u) CP^44_w (u) CP^44_{w^2}, Exact 2-Loop Pati-Salam Yukawa RGE, and CKM |V_cb| Closure",
+  "zero_g_verified": true,
+  "zero_selection_menus": true,
+  "all_gates_passed": true,
+  "gate1_kahler_fixed_locus_kinetic_metric": {
+    "hosotani_fixed_locus_multiplicities": [
+      45,
+      45,
+      48
+    ],
+    "fubini_study_kinetic_norms_Za": [
+      0.02222222,
+      0.02222222,
+      0.02083333
+    ],
+    "canonical_wavefunction_ratio_Z2_over_Z3": "48/45 = 16/15",
+    "simplex_quadrature_max_err": 1.1449174941446927e-16,
+    "monte_carlo_200k_ratio_rel_err": 0.001826,
+    "holomorphic_uv_weight_y0": "3/8 = 0.375000",
+    "kahler_normalized_physical_weight_yK": "16/41 = 0.390244",
+    "heavy_trace_fraction_before_vs_after_kahler": [
+      0.376398,
+      0.391663
+    ]
+  },
+  "gate2_and_3_exact_ps_2loop_and_kahler_ckm": {
+    "stage1b_M_R_GeV": 62110000000.0,
+    "stage1b_M_GUT_GeV": 1.602e+16,
+    "alpha_2R_at_M_R": 0.018217,
+    "delta_Zprime_1loop_threshold_at_M_R": 0.000725,
+    "regime_1_unnormalized_3over8_exact_PS": {
+      "V_us": 0.22459,
+      "V_cb": 0.03788,
+      "V_ub": 0.00382,
+      "V_td": 0.00852,
+      "V_ts": 0.0371,
+      "J_CP": 3.092e-05,
+      "beta_deg": 25.28,
+      "gamma_deg": 77.58,
+      "alpha_deg": 77.14,
+      "V_cb_pull_vs_exclusive_0p03980_sigma": -3.21,
+      "V_cb_pull_vs_inclusive_0p04182_sigma": -4.64,
+      "rms_pull_exp_only_sigma": 3.038,
+      "rms_pull_with_th_uncertainty_sigma": 1.248
+    },
+    "regime_2_kahler_normalized_16over41_universal": {
+      "V_us": 0.22437,
+      "V_cb": 0.03805,
+      "V_ub": 0.00364,
+      "V_td": 0.00854,
+      "V_ts": 0.03726,
+      "J_CP": 2.9614e-05,
+      "beta_deg": 24.0,
+      "gamma_deg": 78.04,
+      "alpha_deg": 77.96,
+      "V_cb_pull_vs_exclusive_0p03980_sigma": -2.92,
+      "V_cb_pull_vs_inclusive_0p04182_sigma": -4.44,
+      "rms_pull_exp_only_sigma": 2.613,
+      "rms_pull_with_th_uncertainty_sigma": 1.144
+    },
+    "regime_3_kahler_16over41_plus_up_berry_2over243": {
+      "V_us": 0.22428,
+      "V_cb": 0.04055,
+      "V_ub": 0.0036,
+      "V_td": 0.00809,
+      "V_ts": 0.0399,
+      "J_CP": 2.8244e-05,
+      "beta_deg": 22.61,
+      "gamma_deg": 62.3,
+      "alpha_deg": 95.09,
+      "V_cb_pull_vs_exclusive_0p03980_sigma": 1.25,
+      "V_cb_pull_vs_inclusive_0p04182_sigma": -1.49,
+      "rms_pull_exp_only_sigma": 1.361,
+      "rms_pull_with_th_uncertainty_sigma": 0.445
+    },
+    "regime_4_kahler_16over41_plus_full_isospin_berry_split": {
+      "V_us": 0.22357,
+      "V_cb": 0.09145,
+      "V_ub": 0.00469,
+      "V_td": 0.01625,
+      "V_ts": 0.09011,
+      "J_CP": 3.1846e-05,
+      "beta_deg": 5.54,
+      "gamma_deg": 19.99,
+      "alpha_deg": 154.47,
+      "V_cb_pull_vs_exclusive_0p03980_sigma": 86.08,
+      "V_cb_pull_vs_inclusive_0p04182_sigma": 58.38,
+      "rms_pull_exp_only_sigma": 30.86,
+      "rms_pull_with_th_uncertainty_sigma": 11.011
+    }
+  },
+  "figure_path": "output/fig113_spsft_kahler_fixed_locus_vcb_audit.png"
+}

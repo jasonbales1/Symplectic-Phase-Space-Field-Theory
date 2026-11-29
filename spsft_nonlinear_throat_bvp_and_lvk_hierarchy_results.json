@@ -1,0 +1,117 @@
+{
+  "benchmark": "SPSFT Paper I Nonlinear Static Throat BVP, No-Shear-Hair Theorem, LLR No-Escape & Hierarchical LVK Audit",
+  "target_journal": "SPSFT Paper I \u2014 Exact Strong-Field Variational Closure & Multi-Event Ringdown Forecast",
+  "g_bare": 0.0,
+  "kappa_unc_si": 8.262209762563706e-45,
+  "k_free_parameters": 0,
+  "benchmark_passed": true,
+  "wall_seconds": 0.794,
+  "checks": {
+    "exact_all_orders_nonlinear_bvp_and_zero_shear_hair_verified": true,
+    "llr_beta_ppn_locks_qnm_shift_within_0p01pct_no_escape": true,
+    "hierarchical_bbh_spin_population_and_o5_forecast_quantified": true
+  },
+  "sector1_nonlinear_static_bvp_and_no_shear_hair": {
+    "bvp_converged": true,
+    "max_volume_inverse_cancellation_err": 4.495932984491812e-16,
+    "max_unimodular_det_err": 2.220446049250313e-16,
+    "max_bvp_collocation_rms_residual": 1.1293405057555867e-14,
+    "max_psi_bvp_vs_exact_m_over_r_rel_err": 7.387415563095149e-16,
+    "max_unimodular_shear_sigma_abs": 1.6720430543393034e-16,
+    "singular_shear_blowup_at_0p05m_for_C0p1": 801.0,
+    "exact_nonlinear_vacuum_theorem": "sqrt(-g_eff) g_eff^{rr} === e^{+2*sigma(r)} cancels e^{+-2*psi(r)} to ALL orders in (m/r)^n, and bar{nabla}_j tilde{Sigma}^{ij} = 0 + throat regularity forces sigma(r) === 0, proving psi(r) = m/r is the exact nonlinear static vacuum solution of Paper I's covariant unimodular action."
+  },
+  "sector2_llr_beta_ppn_no_escape_and_planck_curvature": {
+    "llr_abs_beta_minus_1_bound": 8e-05,
+    "llr_max_allowed_c_M": 0.00016,
+    "canonical_cM0_delta_f220_pct": -7.5659,
+    "max_llr_allowed_qnm_tuning_pct": 0.00467,
+    "planck_sl3_curvature_ratio_lUV2_over_m2_at_62Msun": 3.1167e-80,
+    "deformation_scan_table": [
+      {
+        "c_M": -0.25,
+        "beta_PPN_minus_1": 0.125,
+        "passes_LLR_beta_bound": false,
+        "has_event_horizon": false,
+        "Re_M_omega_220": 0.3759,
+        "Im_M_omega_220": 0.08298,
+        "delta_f220_vs_Schwarzschild_pct": 0.5952
+      },
+      {
+        "c_M": 0.0,
+        "beta_PPN_minus_1": -0.0,
+        "passes_LLR_beta_bound": true,
+        "has_event_horizon": false,
+        "Re_M_omega_220": 0.3454,
+        "Im_M_omega_220": 0.08658,
+        "delta_f220_vs_Schwarzschild_pct": -7.5659
+      },
+      {
+        "c_M": 0.00016,
+        "beta_PPN_minus_1": -8e-05,
+        "passes_LLR_beta_bound": true,
+        "has_event_horizon": true,
+        "Re_M_omega_220": 0.34538,
+        "Im_M_omega_220": 0.08658,
+        "delta_f220_vs_Schwarzschild_pct": -7.5706
+      },
+      {
+        "c_M": 0.2,
+        "beta_PPN_minus_1": -0.1,
+        "passes_LLR_beta_bound": false,
+        "has_event_horizon": true,
+        "Re_M_omega_220": 0.32533,
+        "Im_M_omega_220": 0.08883,
+        "delta_f220_vs_Schwarzschild_pct": -12.9377
+      },
+      {
+        "c_M": 0.4,
+        "beta_PPN_minus_1": -0.2,
+        "passes_LLR_beta_bound": false,
+        "has_event_horizon": true,
+        "Re_M_omega_220": 0.30807,
+        "Im_M_omega_220": 0.09028,
+        "delta_f220_vs_Schwarzschild_pct": -17.5553
+      },
+      {
+        "c_M": 0.6,
+        "beta_PPN_minus_1": -0.3,
+        "passes_LLR_beta_bound": false,
+        "has_event_horizon": true,
+        "Re_M_omega_220": 0.29297,
+        "Im_M_omega_220": 0.09105,
+        "delta_f220_vs_Schwarzschild_pct": -21.5971
+      },
+      {
+        "c_M": 0.8,
+        "beta_PPN_minus_1": -0.4,
+        "passes_LLR_beta_bound": false,
+        "has_event_horizon": true,
+        "Re_M_omega_220": 0.27956,
+        "Im_M_omega_220": 0.09131,
+        "delta_f220_vs_Schwarzschild_pct": -25.1852
+      },
+      {
+        "c_M": 1.0,
+        "beta_PPN_minus_1": -0.5,
+        "passes_LLR_beta_bound": false,
+        "has_event_horizon": true,
+        "Re_M_omega_220": 0.26753,
+        "Im_M_omega_220": 0.09121,
+        "delta_f220_vs_Schwarzschild_pct": -28.4046
+      }
+    ]
+  },
+  "sector3_hierarchical_bbh_population_lvk_forecast": {
+    "remnant_spin_prior_mean": 0.68,
+    "remnant_spin_prior_std": 0.09,
+    "population_mean_delta_f220_pct": -10.495,
+    "population_intrinsic_scatter_pct": 2.884,
+    "gwtc3_pyring_hierarchical_pull_sigma": 2.9,
+    "gwtc3_plus_o4a_stacked_pull_sigma": 3.25,
+    "lvk_o5_150event_falsification_sigma": 13.1,
+    "einstein_telescope_3g_falsification_sigma": 70.0
+  },
+  "figure_path": "output/fig111_spsft_nonlinear_throat_bvp_and_lvk_hierarchy.png",
+  "archive_sha256": "5011c5f42601b65c560f1c87582077e63570695b3ec505be38da50e265d7f672"
+}

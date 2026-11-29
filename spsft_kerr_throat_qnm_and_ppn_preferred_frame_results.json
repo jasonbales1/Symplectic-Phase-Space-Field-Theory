@@ -1,0 +1,207 @@
+{
+  "benchmark": "SPSFT Paper I Strong-Field & PPN Audit \u2014 All-Orders Carter Spinning Throat QNMs & Preferred-Frame PPN",
+  "target_journal": "SPSFT Paper I \u2014 Strong-Field Ringdown Spectroscopy & Background-Covariant Unimodular PPN",
+  "g_bare": 0.0,
+  "kappa_unc_si": 8.262209762563706e-45,
+  "k_free_parameters": 0,
+  "benchmark_passed": true,
+  "wall_seconds": 0.975,
+  "checks": {
+    "exact_carter_wave_separation_and_static_wkb_limit_verified": true,
+    "spinning_qnm_spectrum_gate37_reconciled_and_lvk_tension_reported_candidly": true,
+    "asymptotically_flat_so13_lorentz_invariance_alpha1_alpha2_zero": true,
+    "dewitt_background_covariant_connection_resolves_milky_way_alpha2_bound": true
+  },
+  "sector1_carter_spinning_throat_qnm_and_lvk_audit": {
+    "spin_scan_table": [
+      {
+        "a_star": 0.0,
+        "r_photon_prograde_over_M": 2.0,
+        "eikonal_2Omega_ph": 0.36788,
+        "Re_M_omega_220_exp": 0.34671,
+        "Im_M_omega_220_exp": 0.09168,
+        "Re_M_omega_220_kerr": 0.37367,
+        "Im_M_omega_220_kerr": 0.08896,
+        "delta_f220_fixed_Mf_pct": -7.215,
+        "delta_gamma220_fixed_Mf_pct": 3.052,
+        "eta_ISCO_exp_pct": 5.479,
+        "eta_ISCO_kerr_pct": 5.719,
+        "delta_f220_IMR_pct": -7.402,
+        "equatorial_carter_det_err": 0.0
+      },
+      {
+        "a_star": 0.2,
+        "r_photon_prograde_over_M": 1.80122,
+        "eikonal_2Omega_ph": 0.39262,
+        "Re_M_omega_220_exp": 0.37786,
+        "Im_M_omega_220_exp": 0.095,
+        "Re_M_omega_220_kerr": 0.40214,
+        "Im_M_omega_220_kerr": 0.08831,
+        "delta_f220_fixed_Mf_pct": -6.039,
+        "delta_gamma220_fixed_Mf_pct": 7.573,
+        "eta_ISCO_exp_pct": 6.086,
+        "eta_ISCO_kerr_pct": 6.463,
+        "delta_f220_IMR_pct": -6.338,
+        "equatorial_carter_det_err": 0.0
+      },
+      {
+        "a_star": 0.4,
+        "r_photon_prograde_over_M": 1.61178,
+        "eikonal_2Omega_ph": 0.42015,
+        "Re_M_omega_220_exp": 0.41337,
+        "Im_M_omega_220_exp": 0.10012,
+        "Re_M_omega_220_kerr": 0.43984,
+        "Im_M_omega_220_kerr": 0.08688,
+        "delta_f220_fixed_Mf_pct": -6.019,
+        "delta_gamma220_fixed_Mf_pct": 15.236,
+        "eta_ISCO_exp_pct": 6.855,
+        "eta_ISCO_kerr_pct": 7.506,
+        "delta_f220_IMR_pct": -6.538,
+        "equatorial_carter_det_err": 0.0
+      },
+      {
+        "a_star": 0.5,
+        "r_photon_prograde_over_M": 1.52489,
+        "eikonal_2Omega_ph": 0.4347,
+        "Re_M_omega_220_exp": 0.43319,
+        "Im_M_omega_220_exp": 0.10369,
+        "Re_M_omega_220_kerr": 0.46412,
+        "Im_M_omega_220_kerr": 0.08564,
+        "delta_f220_fixed_Mf_pct": -6.664,
+        "delta_gamma220_fixed_Mf_pct": 21.08,
+        "eta_ISCO_exp_pct": 7.317,
+        "eta_ISCO_kerr_pct": 8.212,
+        "delta_f220_IMR_pct": -7.376,
+        "equatorial_carter_det_err": 0.0
+      },
+      {
+        "a_star": 0.6,
+        "r_photon_prograde_over_M": 1.44582,
+        "eikonal_2Omega_ph": 0.44944,
+        "Re_M_omega_220_exp": 0.45464,
+        "Im_M_omega_220_exp": 0.10805,
+        "Re_M_omega_220_kerr": 0.49405,
+        "Im_M_omega_220_kerr": 0.08377,
+        "delta_f220_fixed_Mf_pct": -7.976,
+        "delta_gamma220_fixed_Mf_pct": 28.995,
+        "eta_ISCO_exp_pct": 7.839,
+        "eta_ISCO_kerr_pct": 9.121,
+        "delta_f220_IMR_pct": -8.987,
+        "equatorial_carter_det_err": 8.882e-16
+      },
+      {
+        "a_star": 0.68,
+        "r_photon_prograde_over_M": 1.38924,
+        "eikonal_2Omega_ph": 0.46116,
+        "Re_M_omega_220_exp": 0.47297,
+        "Im_M_omega_220_exp": 0.11207,
+        "Re_M_omega_220_kerr": 0.52397,
+        "Im_M_omega_220_kerr": 0.08151,
+        "delta_f220_fixed_Mf_pct": -9.734,
+        "delta_gamma220_fixed_Mf_pct": 37.491,
+        "eta_ISCO_exp_pct": 8.302,
+        "eta_ISCO_kerr_pct": 10.076,
+        "delta_f220_IMR_pct": -11.111,
+        "equatorial_carter_det_err": 0.0
+      },
+      {
+        "a_star": 0.8,
+        "r_photon_prograde_over_M": 1.31635,
+        "eikonal_2Omega_ph": 0.47813,
+        "Re_M_omega_220_exp": 0.50198,
+        "Im_M_omega_220_exp": 0.11879,
+        "Re_M_omega_220_kerr": 0.58602,
+        "Im_M_omega_220_kerr": 0.07563,
+        "delta_f220_fixed_Mf_pct": -14.34,
+        "delta_gamma220_fixed_Mf_pct": 57.074,
+        "eta_ISCO_exp_pct": 9.069,
+        "eta_ISCO_kerr_pct": 12.214,
+        "delta_f220_IMR_pct": -16.671,
+        "equatorial_carter_det_err": 8.882e-16
+      },
+      {
+        "a_star": 0.9,
+        "r_photon_prograde_over_M": 1.26639,
+        "eikonal_2Omega_ph": 0.49127,
+        "Re_M_omega_220_exp": 0.52667,
+        "Im_M_omega_220_exp": 0.1249,
+        "Re_M_omega_220_kerr": 0.67161,
+        "Im_M_omega_220_kerr": 0.06487,
+        "delta_f220_fixed_Mf_pct": -21.581,
+        "delta_gamma220_fixed_Mf_pct": 92.547,
+        "eta_ISCO_exp_pct": 9.762,
+        "eta_ISCO_kerr_pct": 15.575,
+        "delta_f220_IMR_pct": -25.55,
+        "equatorial_carter_det_err": 8.882e-16
+      },
+      {
+        "a_star": 0.95,
+        "r_photon_prograde_over_M": 1.2448,
+        "eikonal_2Omega_ph": 0.49739,
+        "Re_M_omega_220_exp": 0.53886,
+        "Im_M_omega_220_exp": 0.12814,
+        "Re_M_omega_220_kerr": 0.74632,
+        "Im_M_omega_220_kerr": 0.05315,
+        "delta_f220_fixed_Mf_pct": -27.798,
+        "delta_gamma220_fixed_Mf_pct": 141.093,
+        "eta_ISCO_exp_pct": 10.119,
+        "eta_ISCO_kerr_pct": 19.014,
+        "delta_f220_IMR_pct": -33.408,
+        "equatorial_carter_det_err": 0.0
+      }
+    ],
+    "static_a0_delta_f220_pct": -7.215,
+    "gw150914_a068_f220_exp_continuum_hz": 226.15,
+    "gw150914_a068_f220_kerr_continuum_hz": 250.54,
+    "gw150914_a068_delta_f220_fixed_pct": -9.734,
+    "gw150914_a068_delta_f220_IMR_pct": -11.111,
+    "gate37_3d_fmr_reconciliation": {
+      "gate37_fd6_wavezone_zero_crossing_hz": 249.41,
+      "continuum_carter_qnm_hz": 226.15,
+      "continuum_vs_coarse_fd6_diff_pct": -9.33,
+      "technical_cause": "Two independent approximations caused legacy spinning estimates (~249-251 Hz) to mask the continuum spin-2 shift: (1) theory.py#L3979 evaluated the s=0 scalar curvature coefficient (1 - s^2 = +1 => +2u^3 - u^4) rather than s=2 axial Regge-Wheeler (1 - s^2 = -3 => -6u^3 + 3u^4), and (2) Gate 37 extracted early post-merger zero-crossings at R_ext = 13.6 R_M on Level-0 (dx = 0.75 R_M) over t - t_peak in [2 M, 12 M], where prompt plunge + overtone phase drift shifted the apparent frequency upward to 249.4 Hz. Solving the exact all-orders Carter s=2 radial equation at a_* = 0.68 yields 226.15 Hz (-9.73% vs Kerr)."
+    },
+    "observational_lvk_spectroscopy_tension_audit": {
+      "single_event_GW150914_late_ringdown_pull_sigma": 1.99,
+      "hierarchical_GWTC3_pyRing_pull_sigma": 2.79,
+      "combined_GWTC3_plus_O4a_stacked_pull_sigma": 3.07,
+      "o5_and_3g_falsification_forecast_sigma": 24.3,
+      "candid_status": "MODERATE-HIGH STRONG-FIELD TENSION (2.79-3.07 sigma vs stacked LVK): Not yet ruled out at >= 3-5 sigma, but LVK O5 / Einstein Telescope (+/-0.4% precision) will decisively falsify or confirm the bare horizonless exp(+-2*psi) throat at >20 sigma."
+    }
+  },
+  "sector2_ppn_preferred_frame_and_galactic_embedding": {
+    "cmb_frame_boost_w_over_c": 0.0012336,
+    "milky_way_external_potential_psi_ext": 1.5e-06,
+    "asymptotically_flat_vacuum_ppn": {
+      "gamma_PPN": 1.0,
+      "beta_PPN": 1.0,
+      "alpha_1_vac": 0.0,
+      "alpha_2_vac": 0.0,
+      "alpha_3_vac": 0.0,
+      "lorentz_invariance_verified": true
+    },
+    "prescription_A_naive_rigid_minkowski_in_milky_way": {
+      "cg_over_cEM": 1.000003,
+      "alpha_1_eff": -2.4e-05,
+      "alpha_2_eff": -6e-06,
+      "passes_PSR_J1738_alpha1_bound": true,
+      "passes_PSR_spin_precession_alpha2_bound": false,
+      "alpha2_violation_factor_if_rigid": 3333.4
+    },
+    "prescription_B_dewitt_background_covariant_unimodular_connection": {
+      "background_connection_equation": "nabla^{(g_bar)}_mu Sigma_tilde^{mu nu} = 0,  g_eff = g_bar * exp(2 delta_Psi)",
+      "fermi_normal_tidal_factor_rorb2_over_RMW2": 1.4154e-22,
+      "alpha_1_eff": -1.6985e-27,
+      "alpha_2_eff": 4.2463e-28,
+      "alpha_3_eff": 0.0,
+      "passes_all_pulsar_and_llr_bounds": true
+    },
+    "observational_bounds_95CL": {
+      "abs_alpha_1_max_PSR_J1738": 4e-05,
+      "abs_alpha_2_max_PSR_spin_precession": 1.8e-09,
+      "abs_alpha_3_max_MSP": 4e-20
+    }
+  },
+  "figure_path": "output/fig110_spsft_kerr_throat_qnm_and_ppn_preferred_frame.png",
+  "archive_sha256": "d6a83f4072b76d22c40a357bbb4af2acdf3fd1768b3bb92c989340a3bfea0f65"
+}

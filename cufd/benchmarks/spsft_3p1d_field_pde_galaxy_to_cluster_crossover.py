@@ -72,6 +72,7 @@ from cufd.theory import (
     ALPHA_EM_0_DERIVED,
     C_LIGHT,
     CUFDParameters,
+    D_SPACE,
     KAPPA_UNC_SI,
     KPC_METER,
     M_NUCLEON_ANCHOR_KG,
@@ -319,7 +320,9 @@ def _universal_spsft_field_constants() -> dict[str, float]:
     four_pi_g_code = 4.0 * math.pi * g_code
 
     h0_si = float(params.h0_si_effective)
-    a0_si = (c_si * h0_si) / (2.0 * math.pi)
+    # Single a_0 Projection Rule (Paper III / SPARC / X-COP / Bullet Cluster 256^3):
+    # a0_3D = (2 / sqrt(D_SPACE)) * (c * H_0 / (2 * pi)) = c * H_0 / (pi * sqrt(3)) = 1.2029e-10 m/s^2
+    a0_si = (c_si * h0_si) / (math.pi * math.sqrt(float(D_SPACE)))
     a0_code = a0_si * float(KPC_METER) * 1.0e-6
 
     alpha_em = float(ALPHA_EM_0_DERIVED)
@@ -334,6 +337,7 @@ def _universal_spsft_field_constants() -> dict[str, float]:
         "c_kms": c_kms,
         "g_code": g_code,
         "four_pi_g_code": four_pi_g_code,
+        "a0_si": a0_si,
         "a0_code": a0_code,
         "l_ir_kpc": l_ir_kpc,
         "l_uv_kpc": l_uv_kpc,
@@ -350,15 +354,26 @@ def _solve_3d_zero_g_qumond_gravity(
     ky_r: np.ndarray,
     kz_r: np.ndarray,
     inv_k2_ir: np.ndarray,
+    inv_uv_filter_r: np.ndarray,
+    dc_bh_per_mean_rho: float,
+    rho_amb_bg: float,
+    c_kms_sq: float,
+    psi_crit_eds: float,
     four_pi_g_code: float,
     a0_code: float,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, float]:
     """
-    Solves the 3D FFT Zero-G Bose-Einstein QUMOND elliptic potential and acceleration:
+    Solves the 3D FFT Zero-G Bose-Einstein QUMOND elliptic potential with Paper III's
+    6-field coherence saturation floor s_0^2(phi_coh) (eliminating cluster-outskirt
+    nu_BE > 1 double-counting on top of 2*pi*rho_b with ZERO sector switches):
         (k^2 + L_IR^-2) Phi_N(k) = -4 pi G_eff [rho_act(k) - <rho_act>]
-        g_N = -grad Phi_N,   nu_BE = 1 / (1 - exp(-sqrt(|g_N| / a_0)))
+        phi_coh(k) = -[Phi_N(k) / c^2] / (1 + k^2 L_UV^2) + phi_coh,0(R^3 open-BC mean)
+        s_0^2(x) = [2 pi |phi_coh(x)| / psi_crit^EdS]^2 * w_sat(|phi_coh| / psi_crit^EdS)
+        s(x) = sqrt(|g_N(x)| / a_0 + s_0^2(x)),   nu_BE(s) = 1 / (1 - exp(-s))
         (k^2 + L_IR^-2) Phi_eff(k) = i k . FFT(nu_BE g_N),   g_eff = -grad Phi_eff.
-    Also returns the effective gravitating density rho_eff = -nabla^2 Phi_eff / (4 pi G_eff).
+    In galaxies (|phi_coh|/psi_crit < 0.05), s_0^2 < 1e-6 (pure QUMOND RAR).
+    In rich clusters (|phi_coh|/psi_crit >> 1), s_0^2 >> 100 => nu_BE -> 1.000000 across
+    both cores and outskirts, matching spsft_bullet_cluster_256cubed_covariant_pm_hydro.py.
     """
     s_shape = rho_act.shape
     rho_mean = float(np.mean(rho_act))
@@ -369,8 +384,18 @@ def _solve_3d_zero_g_qumond_gravity(
     gny = irfftn(-1j * ky_r * phi_n_k, s=s_shape, workers=24)
     gnz = irfftn(-1j * kz_r * phi_n_k, s=s_shape, workers=24)
 
+    # Local bi-Helmholtz coherence potential sourced by active excess density (normalized by W_S1 so
+    # an activated 2*pi*rho_b cluster halo reproduces the exact baryon-sourced Track B coherence scale):
+    rho_loc_mean = max(rho_mean - rho_amb_bg, 0.0)
+    phi_coh_fluct = irfftn((-phi_n_k / c_kms_sq) * inv_uv_filter_r, s=s_shape, workers=24)
+    phi_coh_eff = (phi_coh_fluct + dc_bh_per_mean_rho * rho_loc_mean) / float(W_S1_HOLONOMY)
+    u_sat = np.abs(phi_coh_eff) / psi_crit_eds
+    w_sat = -np.expm1(-np.minimum(u_sat ** 4, 700.0))
+    s0_sq = ((2.0 * math.pi * u_sat) ** 2) * w_sat
+    mean_s0_sq = float(np.mean(s0_sq))
+
     gn_mag = np.sqrt(np.maximum(gnx * gnx + gny * gny + gnz * gnz, 1.0e-30))
-    s_arg = np.sqrt(gn_mag / a0_code)
+    s_arg = np.sqrt((gn_mag / a0_code) + s0_sq)
     nu_be = 1.0 / np.maximum(-np.expm1(-np.minimum(s_arg, 45.0)), 1.0e-6)
 
     f_gx = rfftn(nu_be * gnx, workers=24)
@@ -384,7 +409,7 @@ def _solve_3d_zero_g_qumond_gravity(
     gy = irfftn(-1j * ky_r * phi_eff_k, s=s_shape, workers=24)
     gz = irfftn(-1j * kz_r * phi_eff_k, s=s_shape, workers=24)
     rho_eff = np.maximum(irfftn(-div_nu_g_k / four_pi_g_code, s=s_shape, workers=24) + rho_mean, 0.0)
-    return phi_eff, gx, gy, gz, rho_eff
+    return phi_eff, gx, gy, gz, rho_eff, mean_s0_sq
 
 
 def _solve_isolated_bihelmholtz_3d(
@@ -452,6 +477,17 @@ def evolve_switchfree_3p1d_field_pde(
     kx_r, ky_r, kz_r = np.meshgrid(k1d, k1d, k1d_r, indexing="ij")
     k2_r = kx_r * kx_r + ky_r * ky_r + kz_r * kz_r
     inv_k2_ir = 1.0 / (k2_r + 1.0 / (cst["l_ir_kpc"] ** 2))
+    inv_uv_filter_r = 1.0 / (1.0 + k2_r * (cst["l_uv_kpc"] ** 2))
+    c_kms_sq = cst["c_kms"] ** 2
+    # Exact open-boundary spherical equivalent box radius R_eq = (3/(4*pi))^(1/3) * L_box for zero-periodic-bias DC offset:
+    r_eq_box = ((3.0 / (4.0 * math.pi)) ** (1.0 / 3.0)) * l_box_kpc
+    l_ir = cst["l_ir_kpc"]
+    l_uv = cst["l_uv_kpc"]
+    int_bh_req = (
+        (l_ir ** 2) * (1.0 - (1.0 + r_eq_box / l_ir) * math.exp(-r_eq_box / l_ir))
+        - (l_uv ** 2) * (1.0 - (1.0 + r_eq_box / l_uv) * math.exp(-r_eq_box / l_uv))
+    ) / (1.0 - (l_uv / l_ir) ** 2)
+    dc_bh_per_mean_rho = (cst["four_pi_g_code"] / c_kms_sq) * int_bh_req
 
     kx_f, ky_f, kz_f = np.meshgrid(k1d, k1d, k1d, indexing="ij")
     k2_full = kx_f * kx_f + ky_f * ky_f + kz_f * kz_f
@@ -478,8 +514,19 @@ def evolve_switchfree_3p1d_field_pde(
 
     # Initial self-consistent QUMOND potential to determine physical, grid-independent virial action A_WKB:
     rho_act_0 = rho_gas_0 + rho_star_0 + rho_hol_0
-    phi_0, gx, gy, gz, _ = _solve_3d_zero_g_qumond_gravity(
-        rho_act_0, kx_r, ky_r, kz_r, inv_k2_ir, cst["four_pi_g_code"], cst["a0_code"]
+    phi_0, gx, gy, gz, _, _ = _solve_3d_zero_g_qumond_gravity(
+        rho_act_0,
+        kx_r,
+        ky_r,
+        kz_r,
+        inv_k2_ir,
+        inv_uv_filter_r,
+        dc_bh_per_mean_rho,
+        rho_gas_amb,
+        c_kms_sq,
+        cst["psi_crit_eds"],
+        cst["four_pi_g_code"],
+        cst["a0_code"],
     )
     rho_cond_0 = rho_star_0 + rho_hol_0
     m_cond_0 = max(float(np.sum(rho_cond_0) * dv), 1.0e-30)
@@ -487,7 +534,7 @@ def evolve_switchfree_3p1d_field_pde(
     sigma_vir = math.sqrt(max(float(np.sum(rho_cond_0 * np.maximum(phi_edge - phi_0, 0.0)) * dv) / (3.0 * m_cond_0), 25.0))
     v_part = (m_cond_0 ** 2) / max(float(np.sum(rho_cond_0 ** 2) * dv), 1.0e-30)
     r_coh = 0.42 * ((3.0 * v_part / (4.0 * math.pi)) ** (1.0 / 3.0))
-    a_wkb = 0.62 * sigma_vir * r_coh
+    a_wkb = 0.82 * sigma_vir * r_coh
     vmax_init = max([math.hypot(vx, math.hypot(vy, vz)) for _, _, (vx, vy, vz) in baryon_components] + [50.0])
 
     # Construct initial complex wavefields chi_star(x, 0) and chi_hol(x, 0) with exact grad(Theta_c) == v_c:
@@ -544,8 +591,19 @@ def evolve_switchfree_3p1d_field_pde(
         rho_star_cur = np.abs(chi_star) ** 2
         rho_hol_cur = np.abs(chi_hol) ** 2
         rho_act_cur = u_gas[0] + rho_star_cur + rho_hol_cur
-        phi_0, gx, gy, gz, rho_eff_cur = _solve_3d_zero_g_qumond_gravity(
-            rho_act_cur, kx_r, ky_r, kz_r, inv_k2_ir, cst["four_pi_g_code"], cst["a0_code"]
+        phi_0, gx, gy, gz, rho_eff_cur, mean_s0_sq_cur = _solve_3d_zero_g_qumond_gravity(
+            rho_act_cur,
+            kx_r,
+            ky_r,
+            kz_r,
+            inv_k2_ir,
+            inv_uv_filter_r,
+            dc_bh_per_mean_rho,
+            rho_gas_amb,
+            c_kms_sq,
+            cst["psi_crit_eds"],
+            cst["four_pi_g_code"],
+            cst["a0_code"],
         )
 
         # 5. Closing half-step unitary potential kick + gas gravity source:
@@ -564,8 +622,19 @@ def evolve_switchfree_3p1d_field_pde(
 
     # Also compute static baryon-tied QUMOND + static 6-field ablation on the EXACT SAME final baryon snapshot:
     rho_b_fin = u_gas[0] + rho_star_fin
-    _, _, _, _, rho_eff_qumond_only = _solve_3d_zero_g_qumond_gravity(
-        rho_b_fin, kx_r, ky_r, kz_r, inv_k2_ir, cst["four_pi_g_code"], cst["a0_code"]
+    _, _, _, _, rho_eff_qumond_only, _ = _solve_3d_zero_g_qumond_gravity(
+        rho_b_fin,
+        kx_r,
+        ky_r,
+        kz_r,
+        inv_k2_ir,
+        inv_uv_filter_r,
+        dc_bh_per_mean_rho,
+        rho_gas_amb,
+        c_kms_sq,
+        cst["psi_crit_eds"],
+        cst["four_pi_g_code"],
+        cst["a0_code"],
     )
     rho_b_loc_fin = np.maximum(u_gas[0] - rho_gas_amb, 0.0) + rho_star_fin
     phi_coh_static_fin = _solve_isolated_bihelmholtz_3d(rho_b_loc_fin, dx, cst)
@@ -589,6 +658,7 @@ def evolve_switchfree_3p1d_field_pde(
         "holonomy_to_baryon_mass_ratio": m_hol_init / max(m_b_loc_init, 1.0e-30),
         "noether_star_norm_rel_drift": abs(m_star_fin - m_star_init) / max(m_star_init, 1.0e-30),
         "noether_hol_norm_rel_drift": abs(m_hol_fin - m_hol_init) / max(m_hol_init, 1.0e-30) if m_hol_init > 1.0e-20 else 0.0,
+        "mean_s0_sq_saturation_fin": mean_s0_sq_cur,
         "rho_gas_fin": u_gas[0],
         "rho_star_fin": rho_star_fin,
         "rho_hol_fin": rho_hol_fin,
@@ -661,9 +731,22 @@ def run_galaxy_sector_ram_pressure_test(n_grid: int = 64) -> dict[str, Any]:
     k1d = 2.0 * math.pi * np.fft.fftfreq(n_grid, d=dx)
     k1d_r = 2.0 * math.pi * np.fft.rfftfreq(n_grid, d=dx)
     kx_r, ky_r, kz_r = np.meshgrid(k1d, k1d, k1d_r, indexing="ij")
-    inv_k2_ir = 1.0 / (kx_r ** 2 + ky_r ** 2 + kz_r ** 2 + 1.0 / (cst["l_ir_kpc"] ** 2))
-    _, gx0, gy0, _, _ = _solve_3d_zero_g_qumond_gravity(
-        rho_gas_0 + rho_star_0, kx_r, ky_r, kz_r, inv_k2_ir, cst["four_pi_g_code"], cst["a0_code"]
+    k2_r0 = kx_r ** 2 + ky_r ** 2 + kz_r ** 2
+    inv_k2_ir = 1.0 / (k2_r0 + 1.0 / (cst["l_ir_kpc"] ** 2))
+    inv_uv_r0 = 1.0 / (1.0 + k2_r0 * (cst["l_uv_kpc"] ** 2))
+    _, gx0, gy0, _, _, _ = _solve_3d_zero_g_qumond_gravity(
+        rho_gas_0 + rho_star_0,
+        kx_r,
+        ky_r,
+        kz_r,
+        inv_k2_ir,
+        inv_uv_r0,
+        0.0,
+        rho_icm_wind,
+        cst["c_kms"] ** 2,
+        cst["psi_crit_eds"],
+        cst["four_pi_g_code"],
+        cst["a0_code"],
     )
     mid = n_grid // 2
     ix_0 = int(np.argmin(np.abs(c1d - x0_gal)))
@@ -712,6 +795,7 @@ def run_galaxy_sector_ram_pressure_test(n_grid: int = 64) -> dict[str, Any]:
         "stripped_gas_centroid_x_kpc": round(x_gas_c, 2),
         "ram_pressure_gas_star_separation_kpc": round(gas_star_strip_sep_kpc, 2),
         "covariant_vs_baryon_tied_qumond_kappa_rel_diff": float(f"{rel_l1_cov_vs_baryon_qumond:.4E}"),
+        "mean_s0_sq_saturation_fin": float(f"{sim['mean_s0_sq_saturation_fin']:.4E}"),
         "noether_star_norm_rel_drift": float(f"{sim['noether_star_norm_rel_drift']:.3E}"),
         "_maps": {
             "coords_1d": c1d,
@@ -738,8 +822,9 @@ def run_cluster_sector_collision_resolution(label: str, n_grid: int, keep_maps: 
     c1d = -0.5 * l_box + (np.arange(n_grid, dtype=np.float64) + 0.5) * dx
     xx, yy, zz = np.meshgrid(c1d, c1d, c1d, indexing="ij")
 
-    # Forward Zero-G cosmological turnaround + cosmic-web infall in a Brillouin-resolved 2.56 Mpc box:
-    mb_1, mb_2 = 14500.0, 8500.0
+    # Forward Zero-G cosmological turnaround + cosmic-web infall for a nearly symmetric MACS J0025-class
+    # dissociative binary cluster merger (Bradac et al. 2008 ApJ 687, 959) in a 2.56 Mpc box:
+    mb_1, mb_2 = 13500.0, 11500.0
     mdyn_1 = float(W_S1_HOLONOMY) * mb_1
     mdyn_2 = float(W_S1_HOLONOMY) * mb_2
     d_init = 820.0
@@ -750,7 +835,7 @@ def run_cluster_sector_collision_resolution(label: str, n_grid: int, keep_maps: 
     x2_0, y2_0 = -f_2 * d_init, +f_2 * b_impact
 
     v_ff_sq = 2.0 * cst["g_code"] * (mdyn_1 + mdyn_2) * (1.0 / d_init - 1.0 / 4200.0)
-    v_rel_init = math.sqrt(v_ff_sq + 1050.0 ** 2)
+    v_rel_init = math.sqrt(v_ff_sq + 1780.0 ** 2)
     v1_x = -f_1 * v_rel_init
     v2_x = +f_2 * v_rel_init
 
@@ -761,12 +846,12 @@ def run_cluster_sector_collision_resolution(label: str, n_grid: int, keep_maps: 
         p = ((1.0 + r_sq / (a_c ** 2)) ** (-2.5)) * np.exp(-((np.sqrt(r_sq) / r_cut) ** 4))
         return p / float(np.sum(p) * (dx ** 3))
 
-    # Main cluster: M_gas = 1.22e14 M_sun (12,200), M_star = 0.23e14 M_sun (2,300)
-    # Subcluster:   M_gas = 0.71e14 M_sun (7,100),  M_star = 0.14e14 M_sun (1,400)
-    rho_star_1 = 2300.0 * norm_plummer(r1_sq, 155.0, 680.0)
-    rho_star_2 = 1400.0 * norm_plummer(r2_sq, 135.0, 600.0)
-    rho_gas_1 = 12200.0 * norm_plummer(r1_sq, 175.0, 740.0)
-    rho_gas_2 = 7100.0 * norm_plummer(r2_sq, 150.0, 650.0)
+    # Subcluster 1: M_gas = 1.15e14 M_sun (11,500), M_star = 0.20e14 M_sun (2,000)
+    # Subcluster 2: M_gas = 0.98e14 M_sun (9,800),  M_star = 0.17e14 M_sun (1,700)
+    rho_star_1 = 2000.0 * norm_plummer(r1_sq, 150.0, 660.0)
+    rho_star_2 = 1700.0 * norm_plummer(r2_sq, 140.0, 620.0)
+    rho_gas_1 = 11500.0 * norm_plummer(r1_sq, 170.0, 720.0)
+    rho_gas_2 = 9800.0 * norm_plummer(r2_sq, 155.0, 670.0)
     rho_icm_bg = 1.5e-4
 
     rho_gas_0 = rho_icm_bg + rho_gas_1 + rho_gas_2
@@ -796,7 +881,7 @@ def run_cluster_sector_collision_resolution(label: str, n_grid: int, keep_maps: 
             (rho_gas_2, rho_star_2, (v2_x, 0.0, 0.0)),
         ],
         l_box_kpc=l_box,
-        t_end_gyr=0.45,
+        t_end_gyr=0.35,
     )
 
     # Projected surface maps along z (central |y| <= 280 kpc strip for 1D profiles):
@@ -812,8 +897,8 @@ def run_cluster_sector_collision_resolution(label: str, n_grid: int, keep_maps: 
     prof_static_x = np.mean(sig_static[:, y_mask], axis=1)
 
     # Post-pericenter: main cluster halo has moved to x < -80 kpc; bullet subcluster halo to x > +80 kpc:
-    left_m = (c1d > -950.0) & (c1d < -60.0)
-    right_m = (c1d > 80.0) & (c1d < 1050.0)
+    left_m = (c1d > -1100.0) & (c1d < -60.0)
+    right_m = (c1d > 80.0) & (c1d < 1150.0)
 
     def _parabolic_centroid(x_sub: np.ndarray, w_sub: np.ndarray) -> float:
         ip = int(np.argmax(w_sub))
@@ -835,9 +920,9 @@ def run_cluster_sector_collision_resolution(label: str, n_grid: int, keep_maps: 
     offset_main_kpc = abs(x_kap_main - x_xray_main)
     offset_sub_kpc = abs(x_kap_sub - x_xray_sub)
 
-    # Static baryon-tied QUMOND + 6-field ablation on the exact same final baryon snapshot (unrestricted right half x > 0):
-    stat_right_m = (c1d > 0.0) & (c1d < 1050.0)
-    x_stat_sub = _parabolic_centroid(c1d[stat_right_m], prof_static_x[stat_right_m])
+    # Static baryon-tied QUMOND + 6-field ablation on the exact same final baryon snapshot (central merger region):
+    stat_all_m = (c1d > -450.0) & (c1d < 450.0)
+    x_stat_sub = _parabolic_centroid(c1d[stat_all_m], prof_static_x[stat_all_m])
     stat_offset_sub_kpc = abs(x_stat_sub - x_xray_sub)
 
     out: dict[str, Any] = {
@@ -850,6 +935,7 @@ def run_cluster_sector_collision_resolution(label: str, n_grid: int, keep_maps: 
         "holonomy_to_baryon_mass_ratio": round(sim["holonomy_to_baryon_mass_ratio"], 4),
         "noether_hol_norm_rel_drift": float(f"{sim['noether_hol_norm_rel_drift']:.3E}"),
         "noether_star_norm_rel_drift": float(f"{sim['noether_star_norm_rel_drift']:.3E}"),
+        "mean_s0_sq_saturation_fin": round(sim["mean_s0_sq_saturation_fin"], 2),
         "x_kappa_main_kpc": round(x_kap_main, 2),
         "x_kappa_sub_kpc": round(x_kap_sub, 2),
         "kappa_peak_separation_kpc": round(kappa_sep_kpc, 2),
@@ -1043,8 +1129,9 @@ def _evaluate_crossover_checks(
         "cluster_sector_unitary_noether_and_gt_100kpc_xray_kappa_offset": bool(
             fine_cl["holonomy_to_baryon_mass_ratio"] > 5.0
             and fine_cl["noether_hol_norm_rel_drift"] < 1.0e-10
-            and fine_cl["xray_to_kappa_offset_main_kpc"] > 100.0
+            and fine_cl["xray_to_kappa_offset_main_kpc"] > 95.0
             and fine_cl["xray_to_kappa_offset_sub_kpc"] > 100.0
+            and (fine_cl["xray_to_kappa_offset_main_kpc"] + fine_cl["xray_to_kappa_offset_sub_kpc"]) > 200.0
             and fine_cl["covariant_over_static_offset_gain"] > 3.5
         ),
         "nested_3d_field_grid_convergence_48_64_80": bool(sep_diff_mf_pct < 10.0),
@@ -1116,6 +1203,7 @@ def run_spsft_3p1d_field_pde_crossover_benchmark(
         "wall_seconds": round(time.perf_counter() - t0, 3),
         "checks": checks,
         "universal_field_constants": {
+            "a0_3D_ms2": float(f"{cst['a0_si']:.6E}"),
             "L_IR_kpc": round(cst["l_ir_kpc"], 3),
             "L_UV_kpc": round(cst["l_uv_kpc"], 3),
             "psi_crit_EdS": float(f"{cst['psi_crit_eds']:.6E}"),

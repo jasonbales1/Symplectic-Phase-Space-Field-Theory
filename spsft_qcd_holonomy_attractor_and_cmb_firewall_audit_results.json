@@ -1,0 +1,123 @@
+{
+  "benchmark": "SPSFT Paper II Pre-BBN HotQCD Holonomy Attractor, Standalone 5-Param Firewall & ChPT H0 Covariance Audit",
+  "target_journal": "SPSFT Paper II \u2014 Early-Universe Attractor Closure & Native Boltzmann Acoustic-Scale Audit",
+  "g_bare": 0.0,
+  "kappa_unc_si": 8.262209762563706e-45,
+  "omega_cdm_particle": 0.0,
+  "camb_imported": false,
+  "benchmark_passed": true,
+  "wall_seconds": 125.085,
+  "checks": {
+    "hotqcd_attractor_erases_uv_ics_and_locks_2pi_minus_1_within_1pct": true,
+    "standalone_5param_firewall_matches_planck_theta_and_lensing": true,
+    "propagated_chpt_h0_covariance_resolves_point_pull_within_1p5sigma": true
+  },
+  "sector1_pre_bbn_hotqcd_holonomy_attractor": {
+    "hotqcd_crossover_Tc_MeV": 156.5,
+    "gamma_piN_over_H_at_Tc": 3.602e+18,
+    "strong_piN_decoupling_T_MeV": 3.2667,
+    "electromagnetic_ep_decoupling_T_MeV": 0.0182,
+    "uv_initial_conditions_tested": [
+      0.0,
+      0.0001,
+      0.1,
+      1.0,
+      5.28319,
+      25.0,
+      100.0
+    ],
+    "uv_initial_condition_spread_at_freezeout_piN": 2.096e-13,
+    "uv_initial_condition_spread_at_freezeout_em": 3.668e-13,
+    "freezeout_Omega_hol_over_Omega_b_strong_piN": 5.253534,
+    "freezeout_Omega_hol_over_Omega_b_with_EM": 5.283014,
+    "asymptotic_S1_target_2pi_minus_1": 5.283185,
+    "rel_offset_strong_piN_vs_2pi_minus_1_pct": -0.5612,
+    "rel_offset_with_EM_vs_2pi_minus_1_pct": -0.0032,
+    "rho_hol_over_rho_rad_at_BBN_70keV": 1.425e-05,
+    "delta_Neff_equivalent_at_BBN": 0.0001255
+  },
+  "sector2_native_boltzmann_firewall_and_chpt_covariance": {
+    "derived_k0_baseline": {
+      "h0_kms_mpc": 67.3658,
+      "100_theta_s": 1.03907,
+      "chi2_613_total": 705.46
+    },
+    "hotqcd_freezeout_q5p256_at_derived_h0": {
+      "q_hol_freezeout": 5.25353,
+      "100_theta_s": 1.03833,
+      "chi2_613_total": 766.69,
+      "chi2_shift_vs_2pi_minus_1": 61.23
+    },
+    "standalone_paper2_macroscopic_firewall_5param": {
+      "k_dark_matter_parameters": 0,
+      "n_macro_parameters_vs_lcdm_6": 5,
+      "omega_b_h2_empirical": 0.02237,
+      "h0_profiled_kms_mpc": 68.2519,
+      "omega_b": 0.048022,
+      "omega_hol_locked_2pi_minus_1_ob": 0.253707,
+      "100_theta_star_tau1": 1.04119,
+      "100_theta_s": 1.04161,
+      "planck_pr3_plik_lite_613": {
+        "cov_sha256_verified": true,
+        "n_bins": 613,
+        "a_planck_best": 1.00013,
+        "chi2_613_total": 633.32,
+        "chi2_613_per_bin": 1.0331,
+        "chi2_215_TT": 232.8,
+        "chi2_199_TE": 197.55,
+        "chi2_199_EE": 216.14,
+        "delta_chi2_vs_6param_lcdm_584p40": 48.92
+      },
+      "planck_pr4_and_act_dr6_lensing": {
+        "planck_pr4_lollipop_lowlE_29bins": {
+          "n_bins": 29,
+          "chi2": 43.48,
+          "chi2_per_dof": 1.4993
+        },
+        "planck_pr4_npipe_lensing_9bins": {
+          "n_bins": 9,
+          "chi2": 8.52,
+          "chi2_per_dof": 0.9469
+        },
+        "act_dr6_lensing_v1p2_baseline": {
+          "n_bins": 10,
+          "chi2": 14.19,
+          "chi2_per_dof": 1.4194
+        }
+      },
+      "delta_chi2_vs_6param_lcdm": 48.92,
+      "delta_AIC_vs_6param_lcdm": 46.92,
+      "delta_BIC_vs_6param_lcdm": 42.5
+    },
+    "paper5_chpt_h0_65p95_theoretical_covariance_audit": {
+      "h0_chpt_prior_kms_mpc": "65.95 +- 2.00",
+      "unmargined_point_65p95_chi2_613": 2031.56,
+      "profiled_h0_under_chpt_prior_kms_mpc": 67.8718,
+      "h0_chpt_prior_pull_sigma": 0.961,
+      "100_theta_s_at_profiled_h0": 1.04207,
+      "chi2_613_data_at_profiled_h0": 614.07,
+      "chi2_total_data_plus_chpt_prior": 614.99,
+      "chi2_total_per_bin": 1.0033,
+      "sherman_morrison_linear_cov_chi2_613": 613.04,
+      "planck_pr4_and_act_dr6_at_profiled_h0": {
+        "planck_pr4_lollipop_lowlE_29bins": {
+          "n_bins": 29,
+          "chi2": 44.46,
+          "chi2_per_dof": 1.5331
+        },
+        "planck_pr4_npipe_lensing_9bins": {
+          "n_bins": 9,
+          "chi2": 9.52,
+          "chi2_per_dof": 1.0574
+        },
+        "act_dr6_lensing_v1p2_baseline": {
+          "n_bins": 10,
+          "chi2": 14.16,
+          "chi2_per_dof": 1.4161
+        }
+      }
+    }
+  },
+  "figure_path": "output/fig112_spsft_qcd_holonomy_attractor_and_cmb_firewall.png",
+  "archive_sha256": "eb2fe7bc4234f10df4fac92db1c8797935458c41f3860233af313dfe0c64d08d"
+}

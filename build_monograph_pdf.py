@@ -1,7 +1,7 @@
 """
 Automated Vector-Typeset Release Monograph PDF Compiler for SPSFT v1.0.0
 ========================================================================
-Compiles all Markdown manuscripts in `export_latex.MANUSCRIPTS` (88 papers in SPSFT v1.0.0)
+Compiles all Markdown manuscripts in `export_latex.MANUSCRIPTS` (90 papers in SPSFT v1.0.0)
 together with embedded diagnostic PNG figures and a clickable PDF Bookmark Outline
 into `output/SPSFT_v1_0_0_Complete_Monograph.pdf` using ReportLab + Pillow + pypdf.
 
@@ -158,7 +158,7 @@ def build_complete_monograph_pdf(output_path: Path = PDF_OUTPUT_PATH) -> dict[st
             "<b>Author:</b> Jason Bales (Independent Researcher)<br/>"
             "<b>Release Version:</b> SPSFT v1.0.0 — Open Preprint Archival Monograph (G_bare = 0, Lambda_bare = 0, k = 0 Free Parameters)<br/>"
             f"<b>Compiled Corpus:</b> {len(MANUSCRIPTS)} Complete Core &amp; Technical Derivation Papers, "
-            "5 Standalone Open Preprints (SPSFT Preprint Series Papers I–V), and 102 Diagnostic Figures.",
+            "5 Standalone Open Preprints (SPSFT Preprint Series Papers I–V), and 107 Diagnostic Figures.",
             sub_style,
         )
     )

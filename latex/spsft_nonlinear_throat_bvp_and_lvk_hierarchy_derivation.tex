@@ -1,0 +1,156 @@
+% =============================================================================
+% Symplectic Phase-Space Field Theory (SPSFT v1.0.0) -- Auto-Generated LaTeX
+% Author: Jason Bales (Independent Researcher)
+% Repository: https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory
+% Note: Open Preprint Archival Export; compiles cleanly with pdflatex or xelatex.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../output/}{output/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\allowdisplaybreaks
+
+\title{\textbf{Exact Nonlinear Static Throat BVP, Unimodular No-Shear-Hair Theorem, Lunar Laser Ranging $\beta_{\mathrm{PPN}}$ No-Escape Bound, and Spin-Weighted Hierarchical LVK Ringdown Forecast (\texttt{SPSFT Paper I} Closure)}}
+\author{Jason Bales \\ \small Independent Researcher \\ \small\texttt{https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{SPSFT Benchmark [132] (\texttt{SPSFT v1.0.0})} \textperiodcentered{} Executable Solver: \texttt{cufd/benchmarks/spsft\_nonlinear\_throat\_bvp\_and\_lvk\_hierarchy.py} \textperiodcentered{} Archive: \texttt{spsft\_nonlinear\_throat\_bvp\_and\_lvk\_hierarchy\_results.json} \textperiodcentered{} Figure: \texttt{output/fig111\_spsft\_nonlinear\_throat\_bvp\_and\_lvk\_hierarchy.png}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{Abstract}
+
+In \texttt{spsft\_kerr\_throat\_qnm\_and\_ppn\_preferred\_frame.py}, evaluating the exact Carter-separable $s = 2$ tensor wave equation on the rotating exponential metric established that a $62\,M_\odot$, $a_\ast = 0.68$ \texttt{GW150914}-like remnant exhibits a fundamental ringdown frequency $f_{220} = 226.15\text{ Hz}$ (\texttt{-9.73\%} vs. Kerr \texttt{250.53 Hz}), creating a candid \texttt{2.79}--\texttt{3.07\textbackslash{}sigma} pull against stacked \texttt{LVK GWTC-3 + O4a} ringdown spectroscopy (\texttt{0} free parameters). A natural theoretical question is whether this \texttt{-7.2\%} to \texttt{-9.7\%} ringdown shift is merely an artifact of using a linearized 1PN harmonic profile $\psi(r) = m/r$, or whether natural nonlinear kinetic deformations of the covariant action could shift $f_{220}$ toward Kerr without introducing fine-tuned parameters. Here we close all three questions analytically and numerically (\texttt{0} free parameters, $G_{\mathrm{bare}} = 0$):
+\begin{enumerate}
+  \item \textbf{Exact All-Orders Nonlinear Vacuum BVP \& Unimodular No-Shear-Hair Theorem:} Varying \texttt{Paper I}'s full nonlinear covariant action on the general static spherically symmetric unimodular ansatz $ds_{\mathrm{eff}}^2 = -e^{-2\psi(r)}dt^2 + e^{+2\psi(r)}[e^{-2\sigma(r)}dr^2 + e^{+\sigma(r)}r^2 d\Omega^2]$ ($\det\tilde{\Sigma}_{ij} \equiv 1$), we prove that $\sqrt{-g_{\mathrm{eff}}}\,g_{\mathrm{eff}}^{rr} = r^2 e^{+2\sigma(r)}$ cancels $e^{\pm 2\psi(r)}$ identically to \textbf{all nonlinear orders} (\texttt{err = 4.50e-16}), while Williamson's unimodular divergence constraint $\bar{\nabla}_j\tilde{\Sigma}^{ij} = 0 \implies (r^3 e^{-2\sigma})' = 3 r^2 e^{\sigma}$ admits $e^{3\sigma(r)} = 1 + C/r^3$ and forces $\sigma(r) \equiv 0$ (\texttt{1.67e-16}) by interior throat regularity ($C \neq 0$ blows up as $r^{-3}$ at $r \to 0^+$). Solving the coupled two-point collocation BVP on $u = m/r \in [0.004, 2.80]$ confirms $\max\lvert\psi_{\mathrm{BVP}}(r) - m/r\rvert/(m/r) = 7.39\times 10^{-16}$.
+  \item \textbf{Lunar Laser Ranging ($\beta_{\mathrm{PPN}}$) No-Escape Theorem \& Planck-Scale Curvature Suppression:} Deforming the bulk kinetic weight to $M(\psi) = e^{-c_M\psi}$ yields $(e^{-c_M\psi}\psi')' = 0 \implies \beta_{\mathrm{PPN}} - 1 = -c_M/2$. Lunar Laser Ranging (\texttt{Williams, Turyshev \& Boggs 2004/2012}: $\lvert\beta_{\mathrm{PPN}} - 1\rvert < 8\times 10^{-5}$) restricts $\lvert c_M\rvert < 1.6\times 10^{-4}$, bounding any Solar-System-consistent ringdown shift adjustment to \textbf{$\lvert\Delta\delta f_{220}\rvert \le 0.00467\% < 0.01\%$}. Meanwhile, Planck-scale $\mathrm{SL}(3,\mathbb{R})/\mathrm{SO}(3)$ four-derivative terms are suppressed at astrophysical throats ($M \sim 62\,M_\odot$) by $(\ell_{\mathrm{UV}}/m)^2 = \mathbf{3.12\times 10^{-80}}$.
+  \item \textbf{Spin-Weighted BBH Population Forecast (\texttt{GWTC-3}, \texttt{O4a}, \texttt{O5}, \texttt{Einstein Telescope}):} Averaging the exact Carter $s = 2$ spinning throat spectrum over the \texttt{GWTC-3} remnant spin distribution ($a_\ast \sim \mathcal{N}(0.68, 0.09^2)$) yields a falsifiable zero-parameter population shift $\langle\delta f_{220}\rangle_{\mathrm{BBH}} = \mathbf{-10.50\% \pm 2.88\%}$, corresponding to \textbf{\texttt{2.90\textbackslash{}sigma}} (\texttt{GWTC-3 pyRing}), \textbf{\texttt{3.25\textbackslash{}sigma}} (\texttt{GWTC-3 + O4a}), \textbf{\texttt{13.1\textbackslash{}sigma}} (\texttt{LVK A+ O5}, \texttt{\textasciitilde{}150} events), and \textbf{\texttt{70.0\textbackslash{}sigma}} (\texttt{Einstein Telescope}).
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{1. Exact All-Orders Nonlinear Static Vacuum BVP \& Unimodular No-Shear-Hair Theorem}
+
+On $(T^\ast M_4, \Omega_{AB})$, the general static spherically symmetric metric compatible with Williamson's opposite-sign symplectic eigenvalues and unit spatial unimodular determinant $\det\tilde{\Sigma}_{ij} = 1$ in Cartesian coordinates $x^i = r n^i$ takes the form
+
+\[
+\tilde{\Sigma}_{ij}(r) = e^{\sigma(r)}\delta_{ij} + \left(e^{-2\sigma(r)} - e^{\sigma(r)}\right) n_i n_j, \qquad \det\tilde{\Sigma}_{ij} = e^{-2\sigma(r)}\left(e^{\sigma(r)}\right)^2 \equiv 1,
+\]
+
+with physical effective line element
+
+\[
+ds_{\mathrm{eff}}^2 = -e^{-2\psi(r)} c^2 dt^2 + e^{+2\psi(r)}\left[e^{-2\sigma(r)} dr^2 + e^{+\sigma(r)} r^2\left(d\theta^2 + \sin^2\theta\,d\varphi^2\right)\right].
+\]
+
+Evaluating the metric determinant and inverse radial metric component explicitly gives
+
+\[
+\sqrt{-g_{\mathrm{eff}}} = e^{-\psi(r)}\cdot e^{+3\psi(r)}\,r^2 \sin\theta = e^{+2\psi(r)}\,r^2\sin\theta, \qquad g_{\mathrm{eff}}^{rr} = e^{-2\psi(r)} e^{+2\sigma(r)},
+\]
+
+so the nonlinear covariant kinetic density cancels $e^{\pm 2\psi(r)}$ \textbf{identically at all orders in $(m/r)^n$}:
+
+\[
+\sqrt{-g_{\mathrm{eff}}}\,g_{\mathrm{eff}}^{rr} = r^2\sin\theta\,e^{+2\sigma(r)} \quad \left(\text{verified numerically to } 4.50\times 10^{-16}\right).
+\]
+
+Next, imposing Paper I's unimodular symplectic divergence constraint $\bar{\nabla}_j\tilde{\Sigma}^{ij} = 0$ on $\tilde{\Sigma}^{ij} = e^{-\sigma}\delta^{ij} + (e^{2\sigma} - e^{-\sigma}) n^i n^j$ yields the exact nonlinear radial ODE
+
+\[
+\frac{d}{dr}\!\left(r^2 e^{2\sigma(r)}\right) - 2 r e^{-\sigma(r)} = 0 \quad \Longleftrightarrow \quad \frac{d}{dr}\!\left(r^3 e^{3\sigma(r)}\right) = 3 r^2 \quad \Longrightarrow \quad e^{3\sigma(r)} = 1 + \frac{C}{r^3}.
+\]
+
+Any nonzero integration constant $C \neq 0$ produces a curvature singularity as $r \to 0^+$ (for instance, $C = 0.1 m^3$ drives $e^{3\sigma(0.05 m)} = 801.0$, whereas $C < 0$ pinches $\det\tilde{\Sigma}$ singular at finite $r = \lvert C\rvert^{1/3} > 0$). Smooth horizonless throat regularity across $r \in (0, \infty)$ uniquely fixes $C = 0 \implies \sigma(r) \equiv 0$, reducing the full nonlinear Euler--Lagrange equation $\frac{d}{dr}(r^2 e^{2\sigma}\psi') = 0$ to $(r^2\psi')' = 0 \implies \psi(r) \equiv m/r$. Direct collocation integration (\texttt{scipy.integrate.solve\_bvp}, \texttt{tol = 1e-13}) of the coupled nonlinear $(\psi, \sigma)$ system on compactified radius $u = m/r \in [0.004, 2.80]$ (\texttt{r/m in [0.357, 250]}, well inside the minimal area throat $r = m$) confirms:
+\begin{itemize}
+  \item Maximum unimodular shear hair $\max_r\lvert\sigma_{\mathrm{BVP}}(r)\rvert = \mathbf{1.67\times 10^{-16}}$;
+  \item Maximum nonlinear BVP collocation residual $= \mathbf{1.13\times 10^{-14}}$;
+  \item Maximum fractional deviation from $\psi(r) = m/r$: $\max_r\lvert\psi_{\mathrm{BVP}}(r) - m/r\rvert/(m/r) = \mathbf{7.39\times 10^{-16}}$.
+\end{itemize}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{2. Lunar Laser Ranging ($\beta_{\mathrm{PPN}}$) No-Escape Bound on Kinetic Deformations}
+
+Could a non-minimal scalar kinetic weight $M(\psi) = e^{-c_M\psi}$ in $\mathcal{L}_{\mathrm{kin}} \propto M(\psi)\,g_{\mathrm{eff}}^{\mu\nu}\partial_\mu\psi\,\partial_\nu\psi$ deform the strong-field throat enough to erase the ringdown shift? Solving the deformed nonlinear vacuum equation $(r^2 e^{-c_M\psi}\psi')' = 0$ yields the exact closed-form solution
+
+\[
+\psi_{c_M}(r) = -\frac{1}{c_M}\ln\!\left(1 - \frac{c_M m}{r}\right) = \frac{m}{r} + \frac{c_M}{2}\frac{m^2}{r^2} + \mathcal{O}\!\left(\frac{m^3}{r^3}\right),
+\]
+
+whose $1/r^2$ post-Newtonian expansion shifts Eddington's 1PN nonlinearity parameter $g_{00} = -1 + 2\frac{m}{r} - 2\beta_{\mathrm{PPN}}\frac{m^2}{r^2} + \cdots$ by
+
+\[
+\beta_{\mathrm{PPN}}(c_M) - 1 = -\frac{c_M}{2}.
+\]
+
+Confronting this identity with Lunar Laser Ranging (\texttt{Williams, Turyshev \& Boggs 2004, PRL 93, 261101; 2012}, $\lvert\beta_{\mathrm{PPN}} - 1\rvert < 8.0\times 10^{-5}$) and 3rd-order Iyer--Will WKB $\ell = m = 2$ tensor QNMs across $c_M \in [-0.25, +1.00]$ establishes a strict \textbf{No-Escape Theorem}:
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.121\textwidth} >{\raggedright\arraybackslash}p{0.133\textwidth} >{\raggedright\arraybackslash}p{0.175\textwidth} >{\raggedright\arraybackslash}p{0.097\textwidth} >{\raggedright\arraybackslash}p{0.113\textwidth} >{\raggedright\arraybackslash}p{0.113\textwidth} >{\raggedright\arraybackslash}p{0.188\textwidth}}
+\toprule
+\textbf{Kinetic Parameter $c_M$} & \textbf{PPN Shift $\beta_{\mathrm{PPN}} - 1$} & \textbf{Passes LLR ($\lvert\beta - 1\rvert < 8\times 10^{-5}$)?} & \textbf{Horizon Status} & \textbf{$\mathrm{Re}(M\omega_{220})$} & \textbf{$\mathrm{Im}(M\omega_{220})$} & \textbf{Static $\delta f_{220}$ vs. GR (\texttt{0.37367})} \\
+\midrule
+\endhead
+\texttt{-0.25000} & \texttt{+0.12500} & \texttt{False} (\texttt{1562x} ruled out) & Horizonless & \texttt{0.37590} & \texttt{0.08298} & \texttt{+0.595\%} \\
+\addlinespace[3pt]
+\textbf{\texttt{0.00000} (Canonical SPSFT)} & \textbf{\texttt{0.00000}} & \textbf{\texttt{True} (Exact $\beta_{\mathrm{PPN}} = 1$)} & \textbf{Horizonless Throat} & \textbf{\texttt{0.34540}} & \textbf{\texttt{0.08658}} & \textbf{\texttt{-7.566\%} (\texttt{WKB3}; \texttt{-7.22\%} Leaver)} \\
+\addlinespace[3pt]
+\textbf{\texttt{+0.00016} (LLR Boundary)} & \textbf{\texttt{-0.00008}} & \textbf{\texttt{True} (Marginal $1\sigma$ LLR)} & Micro-Horizon & \textbf{\texttt{0.34538}} & \textbf{\texttt{0.08658}} & \textbf{\texttt{-7.571\%} ($\lvert\Delta\delta f_{220}\rvert = 0.0047\%$)} \\
+\addlinespace[3pt]
+\texttt{+0.20000} & \texttt{-0.10000} & \texttt{False} (\texttt{1250x} ruled out) & Event Horizon & \texttt{0.32533} & \texttt{0.08883} & \texttt{-12.938\%} \\
+\addlinespace[3pt]
+\texttt{+1.00000} & \texttt{-0.50000} & \texttt{False} (\texttt{6250x} ruled out) & Event Horizon & \texttt{0.26753} & \texttt{0.09121} & \texttt{-28.405\%} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+Every $c_M > 0$ (Yilmaz-type horizon-forming deformation) moves $\delta f_{220}$ \textbf{further negative} (\texttt{-12.9\%} to \texttt{-28.4\%}), whereas shifting $\delta f_{220}$ near zero (\texttt{c\_M \textbackslash{}approx -0.23}) violates Lunar Laser Ranging by \textbf{\texttt{> 1,400x}}. Within the LLR-allowed window $\lvert c_M\rvert \le 1.6\times 10^{-4}$, $\delta f_{220}$ is locked to \textbf{\texttt{0.00467\%}}, and four-derivative Planck-scale curvature terms are suppressed at $62\,M_\odot$ by $(\ell_{\mathrm{UV}}/m)^2 = 3.12\times 10^{-80}$.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{3. Spin-Weighted BBH Population Forecast \& Sharp \texttt{LVK O5} Falsification Criterion}
+
+Integrating the exact Leaver continued-fraction spinning-throat shift $\delta f_{220}(a_\ast)$ over the \texttt{GWTC-3} binary-black-hole remnant spin distribution $a_\ast \sim \mathcal{N}(0.68, 0.09^2)$ yields a sharp, parameter-free multi-event test:
+\begin{itemize}
+  \item \textbf{Population Mean Ringdown Shift:} $\langle\delta f_{220}\rangle_{\mathrm{BBH}} = \mathbf{-10.495\%}$ (intrinsic spin-induced scatter $\sigma_{\mathrm{pop}} = 2.884\%$);
+  \item \textbf{Published \texttt{GWTC-3} \texttt{pyRing} (\texttt{Abbott et al. 2021, arXiv:2112.06861}, $\delta\hat{f}_{220} = +0.02 \pm 0.0425$):} \textbf{\texttt{2.90\textbackslash{}sigma}} tension;
+  \item \textbf{Combined \texttt{GWTC-3 + O4a} Stacked Ringdown Estimate ($\pm 3.5\%$):} \textbf{\texttt{3.25\textbackslash{}sigma}} tension;
+  \item \textbf{\texttt{LVK A+ O5} (\texttt{\textasciitilde{}150} high-SNR ringdowns, $\sigma_{\mathrm{hier}} \approx 0.8\%$):} \textbf{\texttt{13.1\textbackslash{}sigma} decisive falsification or confirmation};
+  \item \textbf{\texttt{Einstein Telescope} / \texttt{Cosmic Explorer} ($\sigma_{\mathrm{hier}} \approx 0.15\%$):} \textbf{\texttt{70.0\textbackslash{}sigma}}.
+\end{itemize}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../output/fig111_spsft_nonlinear_throat_bvp_and_lvk_hierarchy.png}
+\caption{Nonlinear Static Throat BVP and LVK Hierarchy}
+\end{figure}
+
+
+\bigskip\noindent\hrulefill\bigskip
+
+\section{References}
+
+\begin{enumerate}
+  \item \textbf{Papapetrou, A.} (1954), \textit{Z. Phys.} \textbf{139}, 518; \textbf{Boonserm, P., Ng, T., Simpson, A. \& Visser, M.} (2018), \textit{Phys. Rev. D} \textbf{98}, 084048.
+  \item \textbf{Iyer, S. \& Will, C. M.} (1987), \textit{Phys. Rev. D} \textbf{35}, 3621; \textbf{Leaver, E. W.} (1985), \textit{Proc. R. Soc. Lond. A} \textbf{402}, 285.
+  \item \textbf{Williams, J. G., Turyshev, S. G. \& Boggs, D. H.} (2004), \textit{Phys. Rev. Lett.} \textbf{93}, 261101; (2012), \textit{Class. Quantum Grav.} \textbf{29}, 184004.
+  \item \textbf{Abbott, R., et al. [LVK Collaboration]} (2021), \textit{Tests of General Relativity with GWTC-3}, \texttt{arXiv:2112.06861}.
+\end{enumerate}
+\end{document}

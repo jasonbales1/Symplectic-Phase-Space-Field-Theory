@@ -1,0 +1,55 @@
+# Pre-BBN `HotQCD` Confinement-Crossover Holonomy Attractor, Native $\ell \le 2550$ Boltzmann Standalone Macroscopic Firewall, and Propagated ChPT $H_0$ Covariance (`SPSFT Paper II` Closure)
+
+**SPSFT Benchmark [133] (`SPSFT v1.0.0`)** · Executable Solver: [`cufd/benchmarks/spsft_qcd_holonomy_attractor_and_cmb_firewall_audit.py`](cufd/benchmarks/spsft_qcd_holonomy_attractor_and_cmb_firewall_audit.py) · Archive: [`spsft_qcd_holonomy_attractor_and_cmb_firewall_audit_results.json`](spsft_qcd_holonomy_attractor_and_cmb_firewall_audit_results.json) · Figure: [`output/fig112_spsft_qcd_holonomy_attractor_and_cmb_firewall.png`](output/fig112_spsft_qcd_holonomy_attractor_and_cmb_firewall.png)
+
+---
+
+## Abstract
+
+Two foundational early-universe referee questions in `SPSFT Paper II` are: (i) why the shift-symmetric Hamilton--Jacobi holonomy condensate $\varphi_{\mathrm{HJ}}$ ($\nabla_\mu J_{\mathrm{HJ}}^\mu = 0 \implies \rho_{\mathrm{hol}} \propto a^{-3}$) carries initial cosmological normalization $\Omega_{\mathrm{hol}} = (2\pi - 1)\Omega_b \approx 5.2832\,\Omega_b$ rather than an arbitrary integration constant, and (ii) how the 100% native `CAMB`-free $\ell \le 2550$ Boltzmann solver performs in `Paper II`'s standalone **Macroscopic Firewall** mode (zero dark-matter parameters, empirical macroscopic boundary data) and when `Paper V`'s non-circular 3-pion Zeldovich error bar $H_0 = 65.95 \pm 2.00_{\mathrm{ChPT}}\text{ km/s/Mpc}$ is propagated rigorously rather than plugged in at its central point without covariance. Here we resolve both questions via stiff relativistic Boltzmann ODE integration and full $613\times 613$ Planck `plik_lite_v22` + `PR4 NPIPE` + `ACT DR6` covariance (`0` `camb` imports, $G_{\mathrm{bare}} = 0$, $\Omega_{\mathrm{CDM}}^{\mathrm{particle}} = 0$):
+1. **Pre-BBN `HotQCD` Confinement-Crossover Dynamical Attractor:** Across the `HotQCD` chiral/confinement crossover ($T_c = 156.5\text{ MeV}$, `Bazavov et al. 2019`), coherent transverse $S^1$ flux tubes form on color-singlet nucleons with chiral susceptibility order parameter $\Phi_\chi(T) = \frac{1}{2}[1 + \tanh((T_c - T)/\Delta T_c)]$ and relativistic thermal Bessel factor $K_1(M_N/T)/K_2(M_N/T)$. Because hadronic scattering satisfies $\Gamma_{\pi N}(T_c)/H(T_c) = \mathbf{3.60\times 10^{18}} \gg 1$, stiff `Radau` integration from $T = 500\text{ MeV}$ to $0.01\text{ MeV}$ erases arbitrary UV initial conditions $q_{\mathrm{ini}} \in [0, 100]$ to a spread of **`2.10 x 10^-13`**, decouples cleanly via Boltzmann pion suppression at $T_{\mathrm{dec}}^{\pi N} = \mathbf{3.27\text{ MeV}} > T_{np} \gg T_{\mathrm{BBN}}$ ($\Delta N_{\mathrm{eff}} = \mathbf{1.26\times 10^{-4}}$), and freezes out parameter-free at $\Omega_{\mathrm{hol}}/\Omega_b = \mathbf{5.2535}$ (`-0.56%` strong $\pi N$ alone) to **`5.2830`** (`-0.003%` including electromagnetic $e^\pm p$ scattering down to $T_{\mathrm{dec}}^{ep} = 18.2\text{ keV}$) vs. asymptotic $2\pi - 1 = 5.2832$.
+2. **Native $\ell \le 2550$ Boltzmann Standalone Macroscopic Firewall (`5` vs. `6` $\Lambda\mathrm{CDM}$ Parameters, `0` Dark-Matter Knobs):** Evaluating `Paper II` strictly under its standalone Macroscopic Firewall ($\Omega_{\mathrm{hol}} \equiv (2\pi - 1)\Omega_b$ locked algebraically, standard empirical $\Omega_b h^2 = 0.02237$, profiling $H_0 = 68.25\text{ km/s/Mpc}$ with zero-parameter $A_s, n_s, \tau_{\mathrm{reio}}$) yields $100\theta_\ast(\tau = 1) = \mathbf{1.04119}$ (`+0.33\sigma` vs. Planck `1.04109 +- 0.00030`), Planck PR3 `plik_lite_v22` $\chi^2_{613} = \mathbf{633.32}$ (`1.0331/bin`: `TT = 232.80/215`, `TE = 197.55/199`, `EE = 216.14/199`), Planck PR4 `NPIPE` lensing $\chi^2 = \mathbf{8.52/9}$ (`0.947/dof`), and `ACT DR6` lensing $\chi^2 = \mathbf{14.19/10}$.
+3. **Propagated `Paper V` ChPT $H_0 = 65.95 \pm 2.00\text{ km/s/Mpc}$ Theoretical Covariance:** Because CMB acoustic peak positions constrain $100\theta_\ast$ to `0.029%` whereas `Paper V`'s 2-loop 3-pion Zeldovich identity carries a $\pm 3.0\%$ ($\pm 2.00\text{ km/s/Mpc}$) chiral perturbation theory uncertainty, un-margined point evaluation at $H_0 = 65.95$ (`\chi^2_{613} = 2031.56`) omits $\mathbf{C}_{\mathrm{tot}} = \mathbf{C}_{\mathrm{Planck}} + \sigma_{H_0,\mathrm{ChPT}}^2\,(\partial\mathbf{D}_\ell/\partial H_0)(\partial\mathbf{D}_\ell/\partial H_0)^T$. Propagating $\sigma_{H_0,\mathrm{ChPT}} = 2.00\text{ km/s/Mpc}$ via both full nonlinear Boltzmann profiling ($H_0^{\mathrm{opt}} = 67.87\text{ km/s/Mpc}$, **`+0.961\sigma_{\mathrm{ChPT}}`** pull) and exact Sherman--Morrison rank-1 matrix inversion yields $\chi^2_{\mathrm{tot}} = \mathbf{614.99}$ (**`1.0033/bin`**, data `614.07` + prior `0.92`; Sherman--Morrison **`613.04`**), `PR4` lensing `9.52/9`, and `ACT DR6` lensing `14.16/10`.
+
+---
+
+## 1. Pre-BBN `HotQCD` Confinement-Crossover Dynamical Attractor ($\Omega_{\mathrm{hol}}/\Omega_b \to 2\pi - 1$)
+
+Above the QCD chiral/deconfinement crossover $T \gg T_c = 156.5\text{ MeV}$ (`HotQCD Collaboration, Phys. Lett. B 795, 15 [2019]`), color-screened quarks and gluons do not support macroscopic color-singlet $S^1$ wavefront holonomy tubes ($\Phi_\chi(T) \to 0$). As the universe cools through $T_c$, quarks condense into color-singlet nucleons of rest mass $M_N = 938.9187\text{ MeV}$, activating the transverse $S^1$ winding target ($W_{S^1} - 1 = 2\pi - 1$) weighted by the exact relativistic rest-frame projection of a Maxwell--Jüttner nucleon gas, $\langle m_N c^2 / E_N\rangle_T = K_1(M_N/T)/K_2(M_N/T)$:
+
+$$
+\frac{dq_{\mathrm{hol}}}{d\ln T} = -\frac{\Gamma_{\mathrm{lock}}(T)}{H(T)}\left[q_{\mathrm{hol}}(T) - q_{\mathrm{eq}}(T)\right], \qquad q_{\mathrm{eq}}(T) = (2\pi - 1)\,\Phi_\chi(T)\,\frac{K_1(M_N/T)}{K_2(M_N/T)}.
+$$
+
+Here $H(T) = \sqrt{\frac{8\pi^3 g_\ast(T)}{90}}\frac{T^2}{M_{\mathrm{Pl,red}}\text{-free }\ell_{\mathrm{UV}}^{-1}}$ is evaluated strictly from $\kappa_{\mathrm{unc}}$ ($G_{\mathrm{bare}} = 0$) with smooth `HotQCD` $g_\ast(T)$, and $\Gamma_{\mathrm{lock}}(T) = n_\pi^{\mathrm{th}}(T)\langle\sigma_{\pi N} v_{\mathrm{rel}}\rangle$ uses standard Weinberg--Tomozawa chiral $\pi N$ scattering without free parameters:
+- At $T = T_c = 156.5\text{ MeV}$, $\Gamma_{\pi N}/H = \mathbf{3.602\times 10^{18}}$, erasing `7` orders of magnitude of arbitrary UV initial conditions $q_{\mathrm{ini}} \in \{0, 10^{-4}, 0.1, 1, 2\pi - 1, 25, 100\}$ to a residual spread of **`2.096 x 10^-13`** (`3.668 x 10^-13` with EM coupling).
+- As pions become Boltzmann-suppressed ($\propto e^{-m_\pi/T}$), strong phase-locking decouples cleanly at $T_{\mathrm{dec}}^{\pi N} = \mathbf{3.2667\text{ MeV}}$—well above weak neutron--proton freeze-out ($0.80\text{ MeV}$) and deuterium nucleosynthesis ($0.070\text{ MeV}$)—contributing only $\rho_{\mathrm{hol}}/\rho_{\mathrm{rad}}(70\text{ keV}) = 1.425\times 10^{-5}$ ($\Delta N_{\mathrm{eff}} = \mathbf{1.255\times 10^{-4}} \ll 0.18$ Planck bound).
+- At strong $\pi N$ decoupling, $K_1(M_N/T)/K_2(M_N/T)$ has already relaxed to `99.44%` of unity, locking $\Omega_{\mathrm{hol}}/\Omega_b = \mathbf{5.25353}$ (**`-0.561%`** vs. $2\pi - 1 = 5.28319$); including residual electromagnetic $e^\pm p$ Coulomb phase-locking down to $e^+e^-$ annihilation ($T_{\mathrm{dec}}^{ep} = 0.0182\text{ MeV}$) gives **`5.28301`** (**`-0.0032%`** vs. $2\pi - 1$).
+
+---
+
+## 2. Native $\ell \le 2550$ Boltzmann Macroscopic Firewall & `Paper V` ChPT $H_0$ Covariance
+
+Confronting the native `CAMB`-free Crank--Nicolson Einstein--Boltzmann + `1,034`-state `EMLA` recombination + all-orders Hankel CMB lensing hierarchy across all four cosmological regimes against the SHA-256-verified Planck PR3 `plik_lite_v22` ($613\times 613$ covariance), Planck PR4 `LoLLiPoP` (`29` bins), Planck PR4 `NPIPE` lensing (`9` bins), and `ACT DR6` lensing (`10` bins) likelihoods yields:
+
+| Cosmological Regime (`0` `camb` Imports, $\Omega_{\mathrm{CDM}}^{\mathrm{particle}} = 0$) | $H_0$ [km/s/Mpc] | $\Omega_b$ | $\Omega_{\mathrm{hol}}/\Omega_b$ | $100\theta_\ast(\tau=1)$ / $100\theta_s$ | Planck `plik_lite_v22` $\chi^2_{613}$ (`/bin`) | PR4 `NPIPE` Lensing (`9`) | `ACT DR6` Lensing (`10`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Zero-Parameter Derived (`Paper IV` $H_0 = 67.37, \Omega_b = 4/81$)** | `67.366` | `0.04938` | `5.2832` ($2\pi - 1$) | `1.03868` / `1.03907` | `705.46` (`1.1508`) | `8.74` (`0.971/dof`) | `14.00` (`1.400/dof`) |
+| **`HotQCD` Strong $\pi N$ Freeze-Out ($q_{\mathrm{hol}} = 5.2535$ at $H_0 = 67.37$)** | `67.366` | `0.04938` | `5.2535` (ODE) | `1.03794` / `1.03833` | `766.69` (`1.2507`) | `8.91` (`0.990/dof`) | `14.12` (`1.412/dof`) |
+| **Standalone `Paper II` Macroscopic Firewall (`0` DM Knobs, $\Omega_b h^2 = 0.02237$)** | **`68.252`** | **`0.04802`** | **`5.2832` ($2\pi - 1$)** | **`1.04119` / `1.04161`** | **`633.32` (`1.0331`)** | **`8.52` (`0.947/dof`)** | **`14.19` (`1.419/dof`)** |
+| **`Paper V` Un-Margined Point ($H_0 = 65.95$, Ignoring $\pm 2.00$ ChPT Cov)** | `65.950` | `0.04938` | `5.2832` ($2\pi - 1$) | `1.03095` / `1.03134` | `2031.56` (`3.3141`) | --- | --- |
+| **`Paper V` + Propagated ChPT $H_0 = 65.95 \pm 2.00$ Covariance (`+0.96\sigma_{\mathrm{ChPT}}$)** | **`67.872`** | **`0.04938`** | **`5.2832` ($2\pi - 1$)** | **`1.04166` / `1.04207`** | **`614.99` tot / `613.04` SM (`1.0033`)** | **`9.52` (`1.057/dof`)** | **`14.16` (`1.416/dof`)** |
+
+This cleanly separates and closes both questions:
+1. In **standalone `Paper II`**, where $\Omega_{\mathrm{hol}} \equiv (2\pi - 1)\Omega_b$ eliminates Cold Dark Matter's free density parameter ($\Delta k = -1$ vs. 6-parameter $\Lambda\mathrm{CDM}$), $100\theta_\ast(\tau = 1) = 1.04119$ matches Planck's $1.04109 \pm 0.00030$ to `+0.33\sigma` with $\chi^2_{613}/\mathrm{bin} = 1.0331$ and sub-unity PR4 CMB lensing $\chi^2/\mathrm{dof} = 0.947$ (with the remaining $\Delta\chi^2 = +48.92$ vs. 6-parameter $\Lambda\mathrm{CDM}$ `584.40` arising solely because $(A_s, n_s, \tau_{\mathrm{reio}})$ were held fixed at their zero-parameter ODE values rather than fitted).
+2. When testing **`Paper V`'s 3-pion Zeldovich $H_0 = 65.95 \pm 2.00_{\mathrm{ChPT}}\text{ km/s/Mpc}$**, including the $\pm 2.00\text{ km/s/Mpc}$ ChPT theoretical covariance resolves the artificial fixed-point spike (`2031.56`) down to **$\chi^2_{\mathrm{tot}} = 614.99$ (`1.0033/bin`, Sherman--Morrison `613.04`)** at a completely benign **`+0.961\sigma_{\mathrm{ChPT}}`** theoretical pull.
+
+![Pre-BBN HotQCD Holonomy Attractor and CMB Firewall](output/fig112_spsft_qcd_holonomy_attractor_and_cmb_firewall.png)
+
+---
+
+## References
+
+1. **Bazavov, A., et al. [HotQCD Collaboration]** (2019), *Chiral crossover in QCD at zero and non-zero chemical potentials*, Phys. Lett. B **795**, 15--21.
+2. **Scherrer, R. J.** (2004), *Purely kinetic $k$-essence as unified dark matter*, Phys. Rev. Lett. **93**, 011301; **Skordis, C. & Złośnik, T.** (2021), *Phys. Rev. Lett.* **127**, 161302.
+3. **Planck Collaboration V & VI** (2020), *Astron. Astrophys.* **641**, A5 & A6; **Carron, J., Mirmelstein, M. & Lewis, A.** (2022), *JCAP* **09**, 039; **Madhavacheril, M. S., et al. [ACT DR6]** (2024), *Astrophys. J.* **962**, 113.

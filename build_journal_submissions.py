@@ -48,13 +48,19 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "Williamson's unimodular divergence identity $\\bar{\\nabla}_\\mu\\tilde{\\Sigma}^{\\mu\\nu} = 0$ reproduces $\\mathcal{C}_{\\mathrm{rad}} = 1/5$ "
             "while canceling scalar radiation, establishes Hubble-time freeze-out closing the Broderick--Narayan EHT bound, "
             "proves first-order Friedrichs symmetric hyperbolicity (Hughes--Kato--Marsden $H^s$ well-posedness), excision-free "
-            "3+1D two-throat coalescence, and Cartan--Hadamard $\\mathrm{SL}(3,\\mathbb{R})/\\mathrm{SO}(3)$ non-positive curvature dispersion ($K \\le 0$), "
-            "and confronts SPSFT's falsifiable 2PN departures ($a_2 = 2$ vs. GR $7/4$, $|\\delta\\hat{\\varphi}_4| \\le 0.029$) with LVK O3+O4a/O4b, "
-            "3D BNS-MRI kilonova polarimetry, Solar System 2PN, and high-$P,T$ PREM solids."
+            "3+1D two-throat coalescence, Cartan--Hadamard $\\mathrm{SL}(3,\\mathbb{R})/\\mathrm{SO}(3)$ non-positive curvature dispersion ($K \\le 0$), "
+            "and DeWitt coarse-grained background-covariant unimodular PPN ($\\bar{\\nabla}^{(\\bar{g})}_\\mu\\tilde{\\Sigma}^{\\mu\\nu} = 0 \\implies |\\alpha_1|, |\\alpha_2| < 10^{-27}$ "
+            "inside the Milky Way), proves that $\\sqrt{-g_{\\mathrm{eff}}}\\,g_{\\mathrm{eff}}^{rr} = r^2 e^{+2\\sigma}$ and $\\bar{\\nabla}_j\\tilde{\\Sigma}^{ij} = 0$ force zero shear hair "
+            "($\\sigma(r) \\equiv 0$, $\\psi(r) = m/r$ exact to all nonlinear orders) while Lunar Laser Ranging ($|\\beta_{\\mathrm{PPN}} - 1| < 8\\times 10^{-5}$) "
+            "bounds kinetic QNM tuning to $|\\Delta\\delta f_{220}| < 0.005\\%$, and confronts SPSFT's falsifiable 2PN departures ($a_2 = 2$ vs. GR $7/4$, $|\\delta\\hat{\\varphi}_4| \\le 0.029$) "
+            "and all-orders Carter $s = 2$ spinning throat ringdown QNMs ($226.15\\text{ Hz}$ / $-9.73\\%$ at $a_\\ast = 0.68$, BBH population $-10.50\\%$, candid $2.90$--$3.25\\sigma$ "
+            "stacked LVK pull testable at $13.1\\sigma$ in O5 and $70\\sigma$ in ET) with LVK O3+O4a/O4b, 3D BNS-MRI kilonova polarimetry, Solar System 2PN, and PREM solids."
         ),
         "chapters": [
             "spsft_binary_pulsar_quadrupole_derivation.md",
             "spsft_strong_field_throat_eht_freezeout_and_lvk_o4a_derivation.md",
+            "spsft_kerr_throat_qnm_and_ppn_preferred_frame_derivation.md",
+            "spsft_nonlinear_throat_bvp_and_lvk_hierarchy_derivation.md",
             "spsft_nonlinear_cauchy_symmetric_hyperbolicity_derivation.md",
             "cufd_trilogy_part1_emergent_gravity_from_overlapping_uncertainty.md",
             "cufd_paper1_macroscopic_uncertainty_dynamics.md",
@@ -77,18 +83,22 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "stands autonomously on empirical boundary inputs $(G, H_0, \\Omega_b)$ with zero dark-sector free parameters "
             "(epoch-invariant $\\Omega_b(z)/\\Omega_m^{\\mathrm{eff}}(z) = 1/(2\\pi)$, $\\Lambda_{\\mathrm{bare}} = 0$, independent of Papers IV--V). "
             "Building explicitly on Scherrer (2004) purely kinetic $k$-essence dust and Skordis--Z\\l{}o\\'{s}nik (2021 AeST), proves "
+            "pre-BBN HotQCD confinement-crossover dynamical phase-locking ($T_c = 156.5\\text{ MeV}$, UV IC spread $2.1\\times 10^{-13}$, "
+            "$T_{\\mathrm{dec}}^{\\pi N} = 3.27\\text{ MeV}$, $\\Delta N_{\\mathrm{eff}} = 1.26\\times 10^{-4}$, freezing out at $\\Omega_{\\mathrm{hol}}/\\Omega_b = 5.254$--$5.283$ vs. $2\\pi - 1$), "
             "shift-symmetric Noether dust conservation ($c_{\\mathrm{ad}}^2 < 10^{-30}$ at $z = 1090$, preventing static-MOND "
             "Silk-damping collapse), ghost-free inhomogeneous stability ($0.5 \\le c_s^2/c^2 \\le 1$), and coupled 2-fluid "
             "3D particle-mesh clustering matching $\\Lambda$CDM within $1.3\\%$; integrates a 100\\% native CAMB-free "
             "Crank--Nicolson Einstein--Boltzmann hierarchy ($\\ell \\le 2550$, $\\ell_{\\max} = 26$) coupled to untuned ($F_{\\mathrm{fudge}} = 1$) "
             "1,034-state Gordon--Burgess EMLA + Chluba--Sunyaev radiative-transfer recombination and all-orders Hankel CMB lensing, confronting "
-            "Planck PR4 NPIPE lensing ($\\chi^2 = 8.74/9$), ACT DR6 lensing ($\\chi^2 = 14.00/10$), Planck PR4 LoLLiPoP ($44.21/29$), "
-            "Planck PR3 613-bin TTTEEE ($\\chi^2_{613} = 705.48$ [$1.151/\\mathrm{bin}$, $A_{\\mathrm{Pl}} = 1.0007$] vs. $726.25$ 3-level Peebles "
-            "ablation and $628.21$ in Gate 100), SPT-3G D1, and DESI DR2 alongside an un-penalized "
+            "standalone Macroscopic Firewall Planck PR3 613-bin TTTEEE ($100\\theta_\\ast = 1.04119$, $\\chi^2_{613} = 633.32$ [$1.033/\\mathrm{bin}$], "
+            "PR4 NPIPE lensing $8.52/9$, ACT DR6 lensing $14.19/10$), zero-parameter derived baseline ($\\chi^2_{613} = 705.48$ vs. $726.25$ 3-level Peebles "
+            "and $614.99$ [$1.003/\\mathrm{bin}$, Sherman--Morrison $613.04$] propagating Paper V's ChPT $H_0 = 65.95 \\pm 2.00$ covariance), SPT-3G D1, and DESI DR2 alongside an un-penalized "
             "24-walker joint Bayesian MCMC null test ($p = 0.914$, $\\ln B_{01} = +10.27$, $\\Delta\\mathrm{BIC} = -31.19$)."
         ),
         "chapters": [
             "spsft_covariant_3p1d_dust_to_qumond_stability_derivation.md",
+            "spsft_qcd_holonomy_attractor_and_cmb_firewall_derivation.md",
+            "spsft_cosmological_z50_holonomy_infall_partition_derivation.md",
             "spsft_native_boltzmann_l2500_cmb_spectra_derivation.md",
             "cufd_coupled_bbn_yp_recombination_visibility_theta_derivation.md",
             "cufd_cmb_hyrec_multilevel_ew3d_pk_derivation.md",
@@ -115,10 +125,12 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "Bose--Einstein occupancy and closes the MOND cluster deficit via Gunn--Gott spherical virialization across "
             "$L_{\\mathrm{IR}} = (c/H_0)\\alpha_{\\mathrm{EM}}\\Omega_b$ ($\\Psi_{\\mathrm{crit}}^{\\mathrm{EdS}} = 9\\pi^2\\alpha_{\\mathrm{EM}}^2\\Omega_b^3 = 5.668(11)\\times 10^{-7}$, "
             "$\\sigma_{\\mathrm{crit}} = 225.7\\text{ km/s}$). Confronts Gaia wide binaries/triples, fast bars, 175 SPARC galaxies, "
-            "Chandra/XMM groups, 12 X-COP clusters, a switch-free $3+1\\mathrm{D}$ continuum Eulerian field-PDE galaxy-to-cluster "
-            "crossover solver ($N_{\\mathrm{particles}} = 0$, proving $0.05\\text{ ppm}$ holonomy suppression and zero detached dark-matter "
-            "remnant in ram-stripped galaxies alongside unitary caustic-free $(116.8, 113.4)\\text{ kpc}$ per-halo [$230.2\\text{ kpc}$ bilateral] "
-            "X-ray-to-$\\kappa$ offsets [$4.49\\times$ static QUMOND] in supersonic cluster mergers), a $64^3 \\to 128^3 \\to 256^3$ "
+            "Chandra/XMM groups, 12 X-COP clusters, a comoving $z = 50 \\to 0$ cosmological holonomy infall and partition solver "
+            "(zero hand-gating, proving $96.1\\%$ of conserved $\\Omega_{\\mathrm{hol}}$ resides in $>255\\text{ kpc}$ cosmic-web filaments/voids, "
+            "$0.030\\%$ of $M_b$ enters Milky-Way disks, and $5.43\\,M_b$ condenses into $147.7\\text{ kpc}$ Lane--Emden cluster cores), "
+            "a switch-free $3+1\\mathrm{D}$ continuum Eulerian field-PDE galaxy-to-cluster crossover solver ($N_{\\mathrm{particles}} = 0$, "
+            "$a_{0,\\mathrm{3D}} = cH_0/(\\pi\\sqrt{3})$, $s_0^2(\\phi_{\\mathrm{coh}})$ cluster saturation, $(99.2, 123.1)\\text{ kpc}$ per-halo "
+            "[$222.2\\text{ kpc}$ bilateral] X-ray-to-$\\kappa$ offsets [$4.95\\times$ static QUMOND, $1.42\\%$ convergence]), a $64^3 \\to 128^3 \\to 256^3$ "
             "compressible MUSCL-HLLC + live N-body PM covariant $3+1\\mathrm{D}$ Bullet Cluster (`1E 0657-558`) simulation with $100\\%$ of ICM gas on the Eulerian grid "
             "($f_{\\mathrm{ballistic}} = 0$, proving covariant holonomy reproduces Clowe+06/Bradac+06 offsets while static QUMOND "
             "drags $\\kappa$ onto central gas), genuine KDK leapfrog $32^3$--$128^3$ disk zoom-ins, satellite planes, and direct "
@@ -126,6 +138,7 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
         ),
         "chapters": [
             "cufd_trilogy_part2_galaxies_clusters_and_zero_gravity_cosmology.md",
+            "spsft_cosmological_z50_holonomy_infall_partition_derivation.md",
             "spsft_3p1d_field_pde_galaxy_to_cluster_crossover_derivation.md",
             "spsft_bullet_cluster_256cubed_covariant_pm_hydro_derivation.md",
             "cufd_cosmic_web_128_weno5_reionization_derivation.md",
@@ -179,7 +192,7 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
         "title": "Symplectic Phase-Space Field Theory V: Microscopic (4+274)D Spin^c Orbifold Spectral Action, Gross-Perry-Sorkin Hopf Worldline Instantons, Yukawa Overlap Textures, and Seesaw Baryogenesis",
         "abstract": (
             "Audits the UV topological boundary conditions of Paper IV via explicit, non-circular Zero-$G$ quantum "
-            "path integrals and spectral geometry (Stages A1--A8 and Priorities \\#1--\\#9, independent of standalone Papers I--III): proves "
+            "path integrals and spectral geometry (Stages A1--A8 and Priorities \\#1--\\#10, independent of standalone Papers I--III): proves "
             "Quantum Fisher--Bures ray-space uniqueness of $\\mathbb{CP}^{137}$ (rank $274$ vs. separable $\\mathbb{CP}^{127}\\times\\mathbb{CP}^9$ rank $272$), "
             "the arithmetic lock $2^{2D-1}+(D-1)^2+1 \\equiv 0 \\pmod 6 \\iff D_{\\mathrm{st}} \\equiv 4 \\pmod 6$ uniquely selecting $(4, 137)$ below $D = 10$, and "
             "$(4+274)\\mathrm{D}$ $\\mathrm{Spin}^c$ Weyl reduction on $\\mathbb{CP}^{137}/\\mathbb{Z}_3$ with 1-loop Hosotani global minimum "
@@ -190,9 +203,10 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "($1/138 \\to 137.32$, $+0.21\\%$, CODATA at $\\lambda = 0.7957$) under $\\mu$-independent Kaplunovsky--Hall matching ($\\alpha_{\\mathrm{EM}}^{-1}(0) \\in [136.55, 137.32]$, "
             "midpoint $136.93 \\pm 0.38_{\\mathrm{Hopf}}$ [$-0.075\\%$], recovering $99.93\\%$ of $\\log_{10}(G m_e^2/\\hbar c)$); "
             "proves 3-loop QED convergence ($+0.11\\text{ ppm}$ 3L--2L shift, $0.00056\\text{ ppm}$ matched scheme drift) at "
-            "empirical $m_{e,\\mathrm{pole}}$ giving $G = (6.67412 \\pm 0.00277_{\\mathrm{wp}})\\times 10^{-11}$; evolves UV-universal "
-            "$y_u = y_d = 3/8$ Yukawa overlaps via 2-loop RGEs "
-            "(CKM RMS pull $1.29\\sigma_{\\mathrm{tot}}$); and evaluates $\\mathbb{CP}^{47}_{\\mathrm{fix}}$ seesaw leptogenesis "
+            "empirical $m_{e,\\mathrm{pole}}$ giving $G = (6.67412 \\pm 0.00277_{\\mathrm{wp}})\\times 10^{-11}$; proves canonical $(48, 45, 45)$ "
+            "Fubini--Study K\\\"{a}hler kinetic normalization maps holomorphic $3/8 \\mapsto y_{\\mathrm{K}} = 16/41$ ($1.14\\sigma_{\\mathrm{tot}}$ universal) "
+            "and $+2/243$ singlet Berry quantum yields $|V_{cb}| = 0.04055$ (CKM RMS $0.45\\sigma_{\\mathrm{tot}}$ / $1.36\\sigma_{\\mathrm{exp}}$); "
+            "and evaluates $\\mathbb{CP}^{47}_{\\mathrm{fix}}$ seesaw leptogenesis "
             "($\\eta_B \\in [2.27, 6.20]\\times 10^{-10}$) and full 3-pion Zeldovich $H_0 = 65.95 \\pm 2.00_{\\mathrm{ChPT}}\\text{ km/s/Mpc}$."
         ),
         "chapters": [

@@ -363,6 +363,22 @@ MANUSCRIPTS = [
         "spsft_3p1d_field_pde_galaxy_to_cluster_crossover_derivation.md",
         "spsft_3p1d_field_pde_galaxy_to_cluster_crossover_derivation.tex",
     ),
+    (
+        "spsft_cosmological_z50_holonomy_infall_partition_derivation.md",
+        "spsft_cosmological_z50_holonomy_infall_partition_derivation.tex",
+    ),
+    (
+        "spsft_kerr_throat_qnm_and_ppn_preferred_frame_derivation.md",
+        "spsft_kerr_throat_qnm_and_ppn_preferred_frame_derivation.tex",
+    ),
+    (
+        "spsft_nonlinear_throat_bvp_and_lvk_hierarchy_derivation.md",
+        "spsft_nonlinear_throat_bvp_and_lvk_hierarchy_derivation.tex",
+    ),
+    (
+        "spsft_qcd_holonomy_attractor_and_cmb_firewall_derivation.md",
+        "spsft_qcd_holonomy_attractor_and_cmb_firewall_derivation.tex",
+    ),
 ]
 
 UNICODE_MATH_MAP = {
