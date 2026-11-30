@@ -663,4 +663,121 @@ theorem local_darboux_vs_global_chart_optical_2pn (u : ℝ) (hu : u < 2) :
   rw [hid, add_div, mul_div_cancel_right₀ _ hden]
   ring
 
+/-! ## 5. Regular Hayward/Planck-Core Horizon Threshold & Extremal Hawking Turnaround (`Paper I`) -/
+
+/-- Regular UV-Planck-saturated Schwarzschild/Hayward lapse
+`f_reg(r) = 1 - 2 r_unc r^2 / (r^3 + 2 r_unc l_UV^2)`. -/
+def regularPlanckLapse (rUnc lUV r : ℝ) : ℝ :=
+  1 - (2 * rUnc * r ^ 2) / (r ^ 3 + 2 * rUnc * lUV ^ 2)
+
+/-- **Regular Planck-Core Origin Nonsingularity & Extremal Horizon Threshold (`Paper I`):**
+For any `l_UV > 0` and `r_unc > 0`, `f_reg(0) = 1` (nonsingular de Sitter core at `r = 0`), and at the
+critical Planck-remnant mass `r_unc,crit = (3√3 / 4) l_UV` (`M_crit = (3√3 / 4) M_UV`), the degenerate
+horizon sits at `r_* = √3 l_UV` (`f_reg(r_*) = 0`). -/
+theorem regular_planck_core_extremal_threshold (lUV rUnc : ℝ)
+    (hl : 0 < lUV) (hrU : 0 < rUnc) :
+    regularPlanckLapse rUnc lUV 0 = 1 ∧
+    regularPlanckLapse ((3 * Real.sqrt 3 / 4) * lUV) lUV (Real.sqrt 3 * lUV) = 0 := by
+  have hsq3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hpos3 : 0 < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+  have hden0 : (0 : ℝ) ^ 3 + 2 * rUnc * lUV ^ 2 ≠ 0 := by positivity
+  have hcube : (Real.sqrt 3 * lUV) ^ 3 = 3 * Real.sqrt 3 * lUV ^ 3 := by
+    calc
+      (Real.sqrt 3 * lUV) ^ 3 = Real.sqrt 3 ^ 2 * Real.sqrt 3 * lUV ^ 3 := by ring
+      _ = 3 * Real.sqrt 3 * lUV ^ 3 := by rw [hsq3]
+  have hsq_r : (Real.sqrt 3 * lUV) ^ 2 = 3 * lUV ^ 2 := by
+    calc
+      (Real.sqrt 3 * lUV) ^ 2 = Real.sqrt 3 ^ 2 * lUV ^ 2 := by ring
+      _ = 3 * lUV ^ 2 := by rw [hsq3]
+  refine ⟨?_, ?_⟩
+  · unfold regularPlanckLapse
+    simp
+  · unfold regularPlanckLapse
+    rw [hcube, hsq_r]
+    have hden_star : 3 * Real.sqrt 3 * lUV ^ 3 + 2 * (3 * Real.sqrt 3 / 4 * lUV) * lUV ^ 2 ≠ 0 := by
+      positivity
+    field_simp [hden_star]
+    ring
+
+/-- **Exact Hawking Surface-Gravity Derivative & Zero-Temperature Remnant Turnaround (`HasDerivAt`):**
+For `l_UV > 0`, `r_unc > 0`, and `r ≥ 0`, `f_reg(r)` has exact radial derivative
+`f_reg'(r) = 2 r_unc r (r^3 - 4 r_unc l_UV^2) / (r^3 + 2 r_unc l_UV^2)^2`. Evaluated on any horizon root
+satisfying `r_+^3 = 2 r_unc (r_+^2 - l_UV^2)` (`r_+ > 0`), the Hawking surface-gravity slope simplifies
+identically to `f_reg'(r_+) = (r_+^2 - 3 l_UV^2) / r_+^3`, vanishing at `r_* = √3 l_UV` (`T_H(r_*) = 0`). -/
+theorem regular_planck_core_hawking_surface_gravity_hasDerivAt
+    (rUnc lUV r : ℝ) (hl : 0 < lUV) (hrU : 0 < rUnc) (hr : 0 ≤ r) :
+    let d_f := (2 * rUnc * r * (r ^ 3 - 4 * rUnc * lUV ^ 2)) / (r ^ 3 + 2 * rUnc * lUV ^ 2) ^ 2
+    HasDerivAt (regularPlanckLapse rUnc lUV) d_f r ∧
+    (0 < r → r ^ 3 = 2 * rUnc * (r ^ 2 - lUV ^ 2) →
+      d_f = (r ^ 2 - 3 * lUV ^ 2) / r ^ 3) ∧
+    (((Real.sqrt 3 * lUV) ^ 2 - 3 * lUV ^ 2) / (Real.sqrt 3 * lUV) ^ 3 = 0) := by
+  intro d_f
+  have hden_pos : 0 < r ^ 3 + 2 * rUnc * lUV ^ 2 := by positivity
+  have hnum : HasDerivAt (fun x : ℝ => 2 * rUnc * x ^ 2) (4 * rUnc * r) r := by
+    convert (hasDerivAt_pow 2 r).const_mul (2 * rUnc) using 1
+    ring
+  have hden : HasDerivAt (fun x : ℝ => x ^ 3 + 2 * rUnc * lUV ^ 2) (3 * r ^ 2) r := by
+    convert (hasDerivAt_pow 3 r).add (hasDerivAt_const r (2 * rUnc * lUV ^ 2)) using 1
+    ring
+  have hquot := hnum.div hden hden_pos.ne'
+  have hf : HasDerivAt (regularPlanckLapse rUnc lUV) d_f r := by
+    unfold regularPlanckLapse
+    convert (hasDerivAt_const r (1 : ℝ)).sub hquot using 1
+    dsimp [d_f]
+    field_simp [hden_pos.ne']
+    ring
+  have hsq3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  refine ⟨hf, ?_, ?_⟩
+  · intro hr_pos hroot
+    dsimp [d_f]
+    have hsum : r ^ 3 + 2 * rUnc * lUV ^ 2 = 2 * rUnc * r ^ 2 := by linarith
+    have hdiff : r ^ 3 - 4 * rUnc * lUV ^ 2 = 2 * rUnc * (r ^ 2 - 3 * lUV ^ 2) := by linarith
+    rw [hsum, hdiff]
+    field_simp [hrU.ne', hr_pos.ne']
+    ring
+  · have htop : (Real.sqrt 3 * lUV) ^ 2 - 3 * lUV ^ 2 = 0 := by
+      calc
+        (Real.sqrt 3 * lUV) ^ 2 - 3 * lUV ^ 2 = Real.sqrt 3 ^ 2 * lUV ^ 2 - 3 * lUV ^ 2 := by ring
+        _ = 0 := by rw [hsq3]; ring
+    rw [htop, zero_div]
+
+/-- **Sub-Critical Mass Strictly Horizonless Theorem (`Paper I`):**
+For every `l_UV > 0`, every sub-critical uncertainty radius `0 < r_unc < (3√3 / 4) l_UV`
+(`M < M_crit = (3√3 / 4) M_UV`, including all elementary and hadronic particles), and every `r ≥ 0`,
+`regularPlanckLapse rUnc lUV r > 0` strictly (no trapped horizon can form). -/
+theorem subcritical_mass_strictly_horizonless (rUnc lUV r : ℝ)
+    (hl : 0 < lUV) (hrU_lo : 0 < rUnc) (hrU_hi : rUnc < (3 * Real.sqrt 3 / 4) * lUV) (hr : 0 ≤ r) :
+    0 < regularPlanckLapse rUnc lUV r := by
+  unfold regularPlanckLapse
+  have hden_pos : 0 < r ^ 3 + 2 * rUnc * lUV ^ 2 := by positivity
+  have hsq3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hpos3 : 0 < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+  have hnum_pos : 0 < r ^ 3 - 2 * rUnc * r ^ 2 + 2 * rUnc * lUV ^ 2 := by
+    by_cases hle : r ^ 2 ≤ lUV ^ 2
+    · have h1 : 0 ≤ 2 * rUnc * (lUV ^ 2 - r ^ 2) := by nlinarith
+      rcases eq_or_lt_of_le hr with rfl | hr_pos
+      · have h0 : 0 < 2 * rUnc * lUV ^ 2 := by positivity
+        linarith
+      · have hr3 : 0 < r ^ 3 := pow_pos hr_pos 3
+        linarith
+    · push_neg at hle
+      have hstrict : 2 * rUnc * (r ^ 2 - lUV ^ 2) <
+          (3 * Real.sqrt 3 / 2) * lUV * (r ^ 2 - lUV ^ 2) := by nlinarith
+      have hfac : r ^ 3 - (3 * Real.sqrt 3 / 2) * lUV * (r ^ 2 - lUV ^ 2) =
+          (r - Real.sqrt 3 * lUV) ^ 2 * (r + (Real.sqrt 3 / 2) * lUV) := by
+        calc
+          r ^ 3 - (3 * Real.sqrt 3 / 2) * lUV * (r ^ 2 - lUV ^ 2)
+            = r ^ 3 - (3 * Real.sqrt 3 / 2) * lUV * r ^ 2 + (3 * Real.sqrt 3 / 2) * lUV ^ 3 := by ring
+          _ = r ^ 3 - (3 * Real.sqrt 3 / 2) * lUV * r ^ 2 +
+                (Real.sqrt 3 ^ 2 * Real.sqrt 3 / 2) * lUV ^ 3 := by rw [hsq3]
+          _ = (r - Real.sqrt 3 * lUV) ^ 2 * (r + (Real.sqrt 3 / 2) * lUV) := by ring
+      have hnonneg : 0 ≤ (r - Real.sqrt 3 * lUV) ^ 2 * (r + (Real.sqrt 3 / 2) * lUV) := by
+        apply mul_nonneg (sq_nonneg _)
+        positivity
+      linarith
+  have hdiv_lt : (2 * rUnc * r ^ 2) / (r ^ 3 + 2 * rUnc * lUV ^ 2) < 1 := by
+    rw [div_lt_one hden_pos]
+    linarith
+  linarith
+
 end SPSFTLean.Tier2

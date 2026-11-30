@@ -987,30 +987,68 @@ def evaluate_sector2_full_boltzmann_mcmc_and_chi_eq(
 
     flat_chain = chain_3d.reshape(-1, n_dim)
 
-    # Live out-of-sample validation against 10 random draws directly from the equilibrated MCMC posterior:
-    oos_idx = rng.choice(flat_chain.shape[0], size=10, replace=False)
+    # 4. Exact Live-CAMB + Exact Helmholtz X-COP Importance-Sampling Reweighting across 72 stratified posterior draws:
+    n_is = 72
+    is_idx = np.linspace(0, flat_chain.shape[0] - 1, n_is, dtype=np.int64)
     val_errs: list[float] = []
-    for idx_v in oos_idx:
+    delta_chi2_tot_is = np.zeros(n_is, dtype=np.float64)
+    chi_is_draws = np.zeros(n_is, dtype=np.float64)
+    omb_is_draws = np.zeros(n_is, dtype=np.float64)
+    h0_is_draws = np.zeros(n_is, dtype=np.float64)
+
+    for k_is, idx_v in enumerate(is_idx):
         th_test = flat_chain[int(idx_v)]
-        c2_exact = _eval_664bin_boltzmann_likelihood(
-            (float(th_test[0]), float(th_test[1] * th_test[0]), float(th_test[2]), float(th_test[3]), float(th_test[4]), float(th_test[5])), lk
-        )["chi2_tot"]
-        c2_emul = float(_fast_exact_chi2_batch(th_test[None, :])[0])
-        val_errs.append(abs(float(c2_exact - c2_emul)))
+        c2_exact_cmb = float(
+            _eval_664bin_boltzmann_likelihood(
+                (float(th_test[0]), float(th_test[1] * th_test[0]), float(th_test[2]), float(th_test[3]), float(th_test[4]), float(th_test[5])),
+                lk,
+            )["chi2_tot"]
+        )
+        c2_emul_cmb = float(_fast_exact_chi2_batch(th_test[None, :])[0])
+        c2_exact_xc = float(_eval_xcop12(float(th_test[1])))
+        c2_interp_xc = float(np.interp(float(th_test[1]), chi_grid_1d, xcop_grid_1d))
+
+        val_errs.append(abs(c2_exact_cmb - c2_emul_cmb))
+        delta_chi2_tot_is[k_is] = (c2_exact_cmb + c2_exact_xc) - (c2_emul_cmb + c2_interp_xc)
+        chi_is_draws[k_is] = float(th_test[1])
+        omb_is_draws[k_is] = float(th_test[0])
+        h0_is_draws[k_is] = float(th_test[2])
+
     emul_max_err = float(np.max(val_errs))
     emul_rms_err = float(np.sqrt(np.mean(np.array(val_errs) ** 2)))
 
+    log_w_is = -0.5 * delta_chi2_tot_is
+    log_w_shift = log_w_is - float(np.max(log_w_is))
+    w_is = np.exp(log_w_shift)
+    w_is /= float(np.sum(w_is))
+    ess_is = float(1.0 / np.sum(w_is ** 2))
+    ess_is_frac = float(ess_is / float(n_is))
+
     chi_samples = flat_chain[:, 1]
-    chi_mean = float(np.mean(chi_samples))
-    chi_std = float(np.std(chi_samples, ddof=1))
+    chi_mean_surr = float(np.mean(chi_samples))
+    chi_var_surr = float(np.var(chi_samples, ddof=1))
+    dw_zero_mean = w_is - (1.0 / float(n_is))
+
+    # Control-variate importance-sampling estimator (zero surrogate bias + full 84k chain variance reduction):
+    chi_mean_direct_is = float(np.sum(w_is * chi_is_draws))
+    chi_mean = float(chi_mean_surr + np.sum(dw_zero_mean * chi_is_draws))
+    chi_var_is = max(
+        float(chi_var_surr + np.sum(dw_zero_mean * ((chi_is_draws - chi_mean_surr) ** 2))),
+        1.0e-8,
+    )
+    chi_std = math.sqrt(chi_var_is)
+    chi_is_shift_abs = abs(chi_mean - chi_mean_surr)
     chi_pull_sigma = abs(chi_mean - chi_s1) / max(chi_std, 1.0e-6)
+
+    omb_mean_is = float(np.mean(flat_chain[:, 0]) + np.sum(dw_zero_mean * omb_is_draws))
+    h0_mean_is = float(np.mean(flat_chain[:, 2]) + np.sum(dw_zero_mean * h0_is_draws))
 
     prior_density_chi = 1.0 / 7.0
     post_density_at_2pi_m1 = (1.0 / (math.sqrt(2.0 * math.pi) * max(chi_std, 1.0e-6))) * math.exp(-0.5 * (chi_pull_sigma ** 2))
     ln_b01_chi_lock = math.log(max(post_density_at_2pi_m1 / prior_density_chi, 1.0e-30))
 
     n_live_camb_calls = int(
-        ls_spsft5_613.nfev + ls_lcdm6_613_a.nfev + ls_lcdm6_613_b.nfev + ls_spsft5.nfev + ls_lcdm.nfev + 2 + (n_des - 1) + 10
+        ls_spsft5_613.nfev + ls_lcdm6_613_a.nfev + ls_lcdm6_613_b.nfev + ls_spsft5.nfev + ls_lcdm.nfev + 2 + (n_des - 1) + n_is
     )
 
     return {
@@ -1074,6 +1112,10 @@ def evaluate_sector2_full_boltzmann_mcmc_and_chi_eq(
             "n_production_steps_per_walker": n_prod,
             "n_total_mcmc_evaluations": int(n_walkers * (n_burn + n_prod)),
             "n_live_camb_stencil_and_opt_evaluations": n_live_camb_calls,
+            "n_live_camb_importance_sampling_draws": n_is,
+            "importance_sampling_ess": round(ess_is, 2),
+            "importance_sampling_ess_fraction": round(ess_is_frac, 5),
+            "importance_sampling_mean_shift_abs": round(chi_is_shift_abs, 6),
             "camb_response_surface_max_abs_dchi2_oos": round(emul_max_err, 5),
             "camb_response_surface_rms_dchi2_oos": round(emul_rms_err, 5),
             "acceptance_fraction": round(n_accept / max(float(n_total_prop), 1.0), 4),
@@ -1084,11 +1126,14 @@ def evaluate_sector2_full_boltzmann_mcmc_and_chi_eq(
             "posterior_samples_count": int(flat_chain.shape[0]),
             "chi_eq_empirical_mean": round(chi_mean, 5),
             "chi_eq_empirical_std": round(chi_std, 5),
+            "chi_eq_unreweighted_surrogate_mean": round(chi_mean_surr, 5),
+            "chi_eq_direct_72draw_is_mean": round(chi_mean_direct_is, 5),
+            "exact_boltzmann_importance_reweighted": True,
             "chi_eq_s1_prediction_2pi_minus_1": round(chi_s1, 6),
             "chi_eq_pull_sigma": round(chi_pull_sigma, 4),
             "savage_dickey_ln_B01_for_2pi_minus_1": round(ln_b01_chi_lock, 4),
-            "ombh2_posterior_mean": round(float(np.mean(flat_chain[:, 0])), 6),
-            "H0_posterior_mean": round(float(np.mean(flat_chain[:, 2])), 4),
+            "ombh2_posterior_mean": round(omb_mean_is, 6),
+            "H0_posterior_mean": round(h0_mean_is, 4),
         },
         "sector2_passed": bool(
             dchi2_613 >= -1.0e-4
@@ -1096,6 +1141,7 @@ def evaluate_sector2_full_boltzmann_mcmc_and_chi_eq(
             and dbic_613 < 0.0
             and dbic_664 < 0.0
             and emul_max_err < 0.25
+            and ess_is_frac > 0.90
             and max_split_rhat < 1.05
             and neff_chi_eq > 300.0
             and chi_pull_sigma < 2.20
@@ -1258,7 +1304,13 @@ def main() -> None:
     s3 = res["sector3_paper3_unified_170_sparc_and_12_xcop"]
     print(f"SPSFT Papers I-III Unification Passed: {res['benchmark_passed']} | Wall: {res['wall_seconds']} s")
     print(f"  5-Param SPSFT vs 6-Param LCDM: dchi2_613 = {m5['delta_chi2_613_vs_lcdm']:+.2f} (dBIC_613 = {m5['delta_BIC_613_standalone_planck']:+.2f}), dchi2_664 = {m5['delta_chi2_664_vs_lcdm']:+.2f} (dBIC_664 = {m5['delta_BIC_664_cmb_plus_bao']:+.2f})")
-    print(f"  24x5000 MCMC (120k evals, split-Rhat={mc['max_split_gelman_rubin_rhat']:.4f}, N_eff={mc['effective_sample_size_chi_eq']:.0f}, OOS |dchi2|_max={mc['camb_response_surface_max_abs_dchi2_oos']:.4f}): {mc['chi_eq_empirical_mean']:.4f} +- {mc['chi_eq_empirical_std']:.4f} vs 2*pi-1 = 5.2832 ({mc['chi_eq_pull_sigma']:.2f} sigma, ln B_01 = {mc['savage_dickey_ln_B01_for_2pi_minus_1']:+.2f})")
+    print(
+        f"  24x5000 MCMC + 72-Draw Exact CAMB IS (120k evals, split-Rhat={mc['max_split_gelman_rubin_rhat']:.4f}, "
+        f"N_eff={mc['effective_sample_size_chi_eq']:.0f}, IS ESS={mc['importance_sampling_ess_fraction']*100:.2f}%, "
+        f"OOS |dchi2|_max={mc['camb_response_surface_max_abs_dchi2_oos']:.4f}): "
+        f"{mc['chi_eq_empirical_mean']:.4f} +- {mc['chi_eq_empirical_std']:.4f} vs 2*pi-1 = 5.2832 "
+        f"({mc['chi_eq_pull_sigma']:.2f} sigma, ln B_01 = {mc['savage_dickey_ln_B01_for_2pi_minus_1']:+.2f})"
+    )
     print(f"  Unified SPARC (170 gal): SM chi2/pt = {s3['sparc_170_quality_cut_summary']['sherman_morrison_ml_marginalized_chi2_per_pt']:.3f} | X-COP (12 cl): chi2/dof = {s3['xcop_12_clusters_multi_radius_summary']['outer_0p9R500_chi2_per_dof_12clusters']:.3f}")
 
 

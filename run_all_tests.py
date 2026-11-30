@@ -1551,9 +1551,9 @@ def main() -> None:
         f"V_core,min = (4/3)π l_UV³ = {sfr['v_bh_core_min_m3']:.5e} m³"
     )
     print(
-        f"  • Strong-Field Exponential Phase-Space Refraction (Horizonless Compact Objects): "
-        f"Event Horizon = {sfr['has_event_horizon']} | Singularity = {sfr['has_curvature_singularity']} | "
-        f"R_shadow / R_unc = 3√3 = {sfr['r_shadow_over_rg_cufd']:.4f} [WKB Scalar Upper 2e = {sfr['r_shadow_over_rg_wkb_scalar']:.4f}]"
+        f"  • Strong-Field Local-Darboux C = +2 Horizon & Regular Planck Core: "
+        f"Outer Horizon = {sfr['has_event_horizon']} (M_crit = {sfr['m_bh_extremal_crit_kg']:.4e} kg) | Singularity = {sfr['has_curvature_singularity']} | "
+        f"R_shadow / R_unc = 3√3 = {sfr['r_shadow_over_rg_gr']:.4f} [Global-Chart Ablation 2e = {sfr['r_shadow_over_rg_wkb_scalar']:.4f}]"
     )
     print(
         f"  • EHT Shadow Diameters & Star S2 Precession (F34/F58/F62/F81): "

@@ -1464,13 +1464,50 @@ def evaluate_uv_and_nucleon_bounce(params: CUFDParameters, elem_bundle: dict | N
         "lambda_tidal_gw170817_upper": lambda_tidal_gw170817_upper,
     }
 
+    # Regular Local-Darboux C = +2 Outer Horizon + Nonsingular Hayward/Planck Core (Paper I):
+    #   f_reg(r) = 1 - 2 * r_unc(M) * r^2 / (r^3 + 2 * r_unc(M) * l_UV^2)
+    #   Extremal remnant threshold: r_* = sqrt(3) * l_UV, M_crit = (3*sqrt(3)/4) * M_UV, T_H(r_*) = 0.
+    r_star_extremal_m = float(np.sqrt(3.0) * L_PLANCK_M)
+    m_bh_extremal_crit_kg = float((3.0 * np.sqrt(3.0) / 4.0) * M_PLANCK_KG)
+    r_core_gw150914_m = float(((2.0 * r_ph_remnant_m * (L_PLANCK_M ** 2)) ** (1.0 / 3.0)))
+    r_horizon_outer_gw150914_m = float(2.0 * r_ph_remnant_m)
+    t_hawking_peak_k = float(
+        (HBAR * C_LIGHT) / (4.0 * np.pi * 1.380649e-23 * (3.0 * L_PLANCK_M)) * (1.0 - 3.0 / 9.0)
+    )
+    # Verify sub-critical proton (m_p << M_crit) has f_reg(r) > 0 everywhere (strictly horizonless):
+    r_unc_proton_m = float((M_NUCLEON_KG / M_PLANCK_KG) * L_PLANCK_M)
+    r_test_grid = np.geomspace(1.0e-4 * L_PLANCK_M, 1.0e4 * L_PLANCK_M, 512)
+    f_reg_proton_min = float(
+        np.min(1.0 - (2.0 * r_unc_proton_m * (r_test_grid ** 2)) / ((r_test_grid ** 3) + 2.0 * r_unc_proton_m * (L_PLANCK_M ** 2)))
+    )
+
     strong_field_refraction = {
-        "has_event_horizon": False,
+        "has_event_horizon": True,
+        "retired_global_chart_has_event_horizon": False,
         "has_curvature_singularity": False,
         "r_bh_core_max_m": r_bh_core_max_m,
         "v_bh_core_min_m3": v_bh_core_min_m3,
         "a_bh_core_surface_m2": a_bh_core_surface_m2,
         "m_bh_threshold_kg": float(M_PLANCK_KG),
+        "m_bh_extremal_crit_kg": m_bh_extremal_crit_kg,
+        "r_star_extremal_horizon_m": r_star_extremal_m,
+        "local_darboux_c2_regular_planck_core": {
+            "lapse_formula": "f_reg(r) = 1 - 2*r_unc(M)*r^2 / (r^3 + 2*r_unc(M)*l_UV^2)",
+            "outer_kerr_schwarzschild_horizon_above_m_crit": True,
+            "interior_r0_curvature_singularity": False,
+            "r_star_over_l_uv": float(np.sqrt(3.0)),
+            "m_crit_over_m_uv": float(3.0 * np.sqrt(3.0) / 4.0),
+            "m_crit_kg": m_bh_extremal_crit_kg,
+            "t_hawking_at_r_star_k": 0.0,
+            "r_plus_peak_hawking_over_l_uv": 3.0,
+            "t_hawking_peak_k": t_hawking_peak_k,
+            "gw150914_62msun_r_core_m": r_core_gw150914_m,
+            "gw150914_62msun_r_horizon_m": r_horizon_outer_gw150914_m,
+            "gw150914_core_to_horizon_ratio": float(r_core_gw150914_m / r_horizon_outer_gw150914_m),
+            "subcritical_proton_min_lapse": f_reg_proton_min,
+            "sgra_shadow_darboux_schwarzschild_uas": float(2.0 * r_shadow_coeff_gr * theta_g_sgra_eht_uas),
+            "m87_shadow_darboux_schwarzschild_uas": float(2.0 * r_shadow_coeff_gr * theta_g_m87_uas),
+        },
         "r_shadow_over_rg_cufd": r_shadow_coeff_cufd,
         "r_shadow_over_rg_wkb_scalar": r_shadow_coeff_wkb_scalar,
         "r_shadow_over_rg_gr": r_shadow_coeff_gr,

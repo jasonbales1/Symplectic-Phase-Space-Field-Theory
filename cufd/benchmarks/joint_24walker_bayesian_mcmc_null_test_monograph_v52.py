@@ -88,7 +88,7 @@ A0_3D_EFFECTIVE: float = float(A0_THEORETICAL) * (2.0 / math.sqrt(3.0))
 MCMC_24WALKER_SCHEDULES: tuple[tuple[str, int, int], ...] = (
     ("coarse_12k", 24, 500),
     ("medium_24k", 24, 1500),
-    ("fine_60k", 24, 3000),
+    ("fine_60k", 24, 4200),
 )
 
 PRIOR_BOUNDS = np.array(

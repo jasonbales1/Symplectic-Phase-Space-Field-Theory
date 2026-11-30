@@ -705,6 +705,14 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
             self.assertTrue(fp.exists(), f"Missing Lean formalization file: {fp}")
             self.assertNotIn(b"\r", fp.read_bytes(), f"CRLF detected in {fp}")
 
+        tier2_txt = (lean_dir / "SPSFTLean" / "Tier2GravityCosmology.lean").read_text(encoding="utf-8")
+        for req_t2 in (
+            "regular_planck_core_extremal_threshold",
+            "regular_planck_core_hawking_surface_gravity_hasDerivAt",
+            "subcritical_mass_strictly_horizonless",
+        ):
+            self.assertIn(req_t2, tier2_txt)
+
         tier3_txt = (lean_dir / "SPSFTLean" / "Tier3ContinuumMatrices.lean").read_text(encoding="utf-8")
         for req_tok in (
             "Mathlib.MeasureTheory.Integral.FundThmCalculus",
@@ -731,7 +739,7 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
             code_only = line_comment_re.sub("", block_comment_re.sub("", lp.read_text(encoding="utf-8")))
             self.assertIsNone(forbidden_re.search(code_only), f"Forbidden sorry/admit/axiom in {lp.name}")
             total_theorems += len(thm_re.findall(code_only))
-        self.assertGreaterEqual(total_theorems, 50, f"Expected >= 50 Lean theorems, found {total_theorems}")
+        self.assertGreaterEqual(total_theorems, 54, f"Expected >= 54 Lean theorems, found {total_theorems}")
 
         if os.environ.get("CUFD_IN_GATE83_SUBPROCESS") == "1":
             return
@@ -962,14 +970,26 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
         self.assertIn(f"{fa['dag_net_mdl_surplus_bits']:.2f}", str(fa["epistemological_interpretation"]))
         self.assertNotIn("near break-even", str(fa["epistemological_interpretation"]))
 
-        # 2. Pre-BBN attractor input disclosure + Gate 97 M_N^(-2) scaling + CI Lean job:
+        # 2. Pre-BBN attractor input disclosure + Gate 97 M_N^(-2) scaling + zero hadronic calibration literals + CI Lean job:
         qcd_fw = run_spsft_qcd_holonomy_attractor_and_cmb_firewall_benchmark(use_cache=_USE_CACHE)
         self.assertTrue(bool(qcd_fw["sector1_pre_bbn_hotqcd_holonomy_attractor"]["chi_eq_2pi_minus_1_is_postulated_input_not_derived"]))
+        g97_res = run_coupled_pion_loop_bse_3body_faddeev_benchmark(use_cache=True)
+        self.assertEqual(int(g97_res["k_hadronic_phenomenological_calibrations_disclosed"]), 0)
         g97_src = (REPO_ROOT / "cufd" / "benchmarks" / "coupled_pion_loop_bse_3body_faddeev_closure.py").read_text(encoding="utf-8")
         self.assertIn("(mn_r ** (-2)) * (mpi_r ** 3)", g97_src)
         self.assertNotIn("mn_r * (mpi_r ** 3)", g97_src)
         ci_txt = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
         self.assertIn("leanprover/lean-action", ci_txt)
+
+        # 2b. Regular local-Darboux C = +2 Planck core & sub-critical horizonlessness in uv_planck_bounce:
+        from cufd.benchmarks.uv_planck_bounce import evaluate_uv_and_nucleon_bounce
+
+        sfr_uv = evaluate_uv_and_nucleon_bounce(CUFDParameters())["strong_field_refraction"]
+        self.assertTrue(bool(sfr_uv["has_event_horizon"]))
+        self.assertFalse(bool(sfr_uv["has_curvature_singularity"]))
+        reg_core = sfr_uv["local_darboux_c2_regular_planck_core"]
+        self.assertEqual(float(reg_core["t_hawking_at_r_star_k"]), 0.0)
+        self.assertGreater(float(reg_core["subcritical_proton_min_lapse"]), 0.999999)
 
         # 3. Unified cached & live (`use_cache=True` == `use_cache=False`) Planck-centered 24-walker MCMC (Gate 100):
         g100_cached = run_joint_24walker_mcmc_null_test_v52_benchmark(use_cache=True, write_archive=False)
@@ -1027,6 +1047,8 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
         self.assertGreaterEqual(int(mc["n_production_steps_per_walker"]), 2000)
         self.assertLess(float(mc["max_split_gelman_rubin_rhat"]), 1.05)
         self.assertLess(float(mc["camb_response_surface_max_abs_dchi2_oos"]), 0.25)
+        self.assertTrue(bool(mc["exact_boltzmann_importance_reweighted"]))
+        self.assertGreater(float(mc["importance_sampling_ess_fraction"]), 0.95)
         self.assertLess(float(mc["chi_eq_pull_sigma"]), 2.0)
         self.assertGreater(float(mc["savage_dickey_ln_B01_for_2pi_minus_1"]), 1.5)
 

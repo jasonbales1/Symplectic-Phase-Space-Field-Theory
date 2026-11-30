@@ -5,7 +5,7 @@
   "omega_cdm_particle": 0.0,
   "k_dark_sector_parameters": 0,
   "benchmark_passed": true,
-  "wall_seconds": 68.937,
+  "wall_seconds": 86.063,
   "checks": {
     "sector1_paper1_c2_strong_field_and_null_pocket_ok": true,
     "sector2_paper2_full_664bin_boltzmann_mcmc_and_chi_eq_ok": true,
@@ -125,9 +125,13 @@
       "n_burn_in_steps_per_walker": 1500,
       "n_production_steps_per_walker": 3500,
       "n_total_mcmc_evaluations": 120000,
-      "n_live_camb_stencil_and_opt_evaluations": 121,
-      "camb_response_surface_max_abs_dchi2_oos": 0.12738,
-      "camb_response_surface_rms_dchi2_oos": 0.0439,
+      "n_live_camb_stencil_and_opt_evaluations": 183,
+      "n_live_camb_importance_sampling_draws": 72,
+      "importance_sampling_ess": 71.95,
+      "importance_sampling_ess_fraction": 0.99934,
+      "importance_sampling_mean_shift_abs": 0.000333,
+      "camb_response_surface_max_abs_dchi2_oos": 0.18263,
+      "camb_response_surface_rms_dchi2_oos": 0.05422,
       "acceptance_fraction": 0.515,
       "max_split_gelman_rubin_rhat": 1.0275,
       "split_rhat_per_param": [
@@ -141,13 +145,16 @@
       "tau_int_chi_eq": 69.73,
       "effective_sample_size_chi_eq": 1204.7,
       "posterior_samples_count": 84000,
-      "chi_eq_empirical_mean": 5.22926,
-      "chi_eq_empirical_std": 0.04242,
+      "chi_eq_empirical_mean": 5.22959,
+      "chi_eq_empirical_std": 0.04246,
+      "chi_eq_unreweighted_surrogate_mean": 5.22926,
+      "chi_eq_direct_72draw_is_mean": 5.23853,
+      "exact_boltzmann_importance_reweighted": true,
       "chi_eq_s1_prediction_2pi_minus_1": 5.283185,
-      "chi_eq_pull_sigma": 1.2713,
-      "savage_dickey_ln_B01_for_2pi_minus_1": 3.379,
-      "ombh2_posterior_mean": 0.022527,
-      "H0_posterior_mean": 68.3382
+      "chi_eq_pull_sigma": 1.2623,
+      "savage_dickey_ln_B01_for_2pi_minus_1": 3.3895,
+      "ombh2_posterior_mean": 0.022526,
+      "H0_posterior_mean": 68.336
     },
     "sector2_passed": true
   },
@@ -272,5 +279,5 @@
     "sector3_passed": true
   },
   "figure_path": "output/fig115_spsft_papers1to3_boltzmann_mcmc_and_unified_rar_xcop.png",
-  "archive_sha256": "88f90a0521f92dad054ad57bf12e66bd3b427c1b2d8bc82cd5d41847d966fee9"
+  "archive_sha256": "a9d9205e5695aa8908b638737ab4fabaabc65d441f2c25f16bd8c6427a89d294"
 }

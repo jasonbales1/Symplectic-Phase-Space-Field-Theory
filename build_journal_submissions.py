@@ -101,8 +101,8 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "candidly reporting the $+43.79$ Wilks $5.36\\sigma$ likelihood-ratio gap and standalone $\\Delta\\mathrm{BIC}_{613} = +5.28 > 0$ favoring 6-parameter $\\Lambda$CDM vs. $584.42$, "
             "and $614.99$ [$1.003/\\mathrm{bin}$, Sherman--Morrison $613.04$] propagating Paper V's ChPT $H_0 = 65.95 \\pm 2.00$ covariance), "
             "converged Gauss--Newton full-spectrum CAMB $\\ell \\le 2550$ 5-parameter standalone optimization ($k = 5$ standard non-DM parameters $\\omega_b, H_0, \\ln(10^{10}A_s), n_s, \\tau_{\\mathrm{reio}}$ vs. $k = 6$ $\\Lambda$CDM across 664 exact CMB+BAO bins: standalone Planck $\\chi^2_{613} = 584.73$ vs. $583.24$, $\\Delta\\chi^2_{613} = +1.48$, $\\Delta\\mathrm{BIC}_{613} = -4.93$, and 664-bin $\\chi^2_{664} = 642.63$ vs. $641.16$, $\\Delta\\chi^2_{664} = +1.48$, $\\Delta\\mathrm{AIC}_{664} = -0.52$, $\\Delta\\mathrm{BIC}_{664} = -5.02$), "
-            "an equilibrated $24 \\times 5{,}000 = 120{,}000$-step free-$\\chi_{\\mathrm{eq}}$ Goodman--Weare MCMC ($\\max\\hat{R}_{\\mathrm{split}} = 1.0275$, $N_{\\mathrm{eff}} = 1{,}205$, live CAMB OOS $|\\Delta\\chi^2|_{\\max} = 0.127$, measuring $\\chi_{\\mathrm{eq}}^{\\mathrm{obs}} = 5.229 \\pm 0.042$, $1.27\\sigma$ vs. $2\\pi - 1 = 5.2832$, Savage--Dickey $\\ln B_{01} = +3.38$, explicitly disclosing unit $S^1$ phase-fiber winding as the single topological postulate), "
-            "SPT-3G D1, and DESI DR2 alongside a Planck-centered 24-walker joint Bayesian MCMC null test ($D_M^2 = 4.93$, $p = 0.294$, $\\sum m_\\nu = 0.035 \\pm 0.021\\text{ eV}$, un-pooled sector $\\Delta\\mathrm{BIC} = -7.99$)."
+            "an equilibrated $24 \\times 5{,}000 = 120{,}000$-step free-$\\chi_{\\mathrm{eq}}$ Goodman--Weare MCMC reweighted by 72 exact live-CAMB + exact Helmholtz X-COP importance-sampling draws ($\\max\\hat{R}_{\\mathrm{split}} = 1.0275$, $N_{\\mathrm{eff}} = 1{,}205$, IS ESS $= 99.93\\%$, live CAMB OOS $|\\Delta\\chi^2|_{\\max} = 0.183$, measuring exact Boltzmann $\\chi_{\\mathrm{eq}}^{\\mathrm{obs}} = 5.230 \\pm 0.043$, $1.26\\sigma$ vs. $2\\pi - 1 = 5.2832$, Savage--Dickey $\\ln B_{01} = +3.39$, explicitly disclosing unit $S^1$ phase-fiber winding as the single topological postulate), "
+            "SPT-3G D1, and DESI DR2 alongside a Planck-centered 24-walker joint Bayesian MCMC null test ($D_M^2 = 5.39$, $p = 0.249$, $\\sum m_\\nu = 0.034 \\pm 0.021\\text{ eV}$, un-pooled sector $\\Delta\\mathrm{BIC} = -7.98$)."
         ),
         "chapters": [
             "spsft_covariant_3p1d_dust_to_qumond_stability_derivation.md",
@@ -193,6 +193,8 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "spsft_step20_quark_cd_ce_rgm_fy4b_bbn_derivation.md",
             "spsft_step21_dpg_mec_n3lo_3nf_gamow_hoyle_derivation.md",
             "spsft_step25_nonlocal_dirac_fock_yukawa_lsym_pves_derivation.md",
+            "spsft_relativistic_atomic_tower_dhfb_qed_apv_derivation.md",
+            "spsft_mcdhf_rccsd_atomic_stages14_kilonova_derivation.md",
             "spsft_trilogy_part3_subatomic_and_nuclear_scale_foundation.md",
         ],
         "appendix_chapters": [
@@ -224,7 +226,7 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "$\\mathrm{Spin}(10)$ $\\mathbf{10}_H\\oplus\\overline{\\mathbf{126}}_H$ Georgi--Jarlskog / `Stage A5b--A7` Babu--Mohapatra "
             "running with 3L QCD + 2L EW + 1L Pati--Salam $X_\\mu/Z'$ matching ($m_b = 4.71\\text{ GeV}$ [$+12.4\\%$], $m_s = 87.9\\text{ MeV}$ [$-5.9\\%$], "
             "and $4.65\\%$ agreement between $\\exp(-\\pi\\tilde{x}_\\star)$ and $2/243$ for $m_c = 1.75$--$1.80\\text{ GeV}$ without Layer-2 $1/(3\\pi)$ multipliers, "
-            "Priorities \\#11--\\#12, alongside 51 machine-checked Lean 4 theorems); "
+            "Priorities \\#11--\\#12, alongside 54 machine-checked Lean 4 theorems); "
             "and evaluates $\\mathbb{CP}^{47}_{\\mathrm{fix}}$ seesaw leptogenesis "
             "($\\eta_B \\in [2.27, 6.20]\\times 10^{-10}$) and full 3-pion Zeldovich $H_0 = 65.95 \\pm 2.00_{\\mathrm{ChPT}}\\text{ km/s/Mpc}$."
         ),

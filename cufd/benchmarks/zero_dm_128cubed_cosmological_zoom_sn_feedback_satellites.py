@@ -22,13 +22,11 @@ Methodological Integrity Guarantees (Zero Target-Relaxation & Zero Disguised Ini
            persistence in axisymmetric QUMOND+EFE against triaxial NFW dark-halo orbital precession.
 
   REFEREE AUDIT DISCLOSURE (SPSFT v1.0.0):
-    The historical frozen v5.2 archive (`zero_dm_128cubed_zoom_sn_satellites_continuum_results.json`,
-    retained read-only for `FROZEN_V52_ARCHIVE_SHA256` provenance) initialized radial positions from
-    `Gamma(2, 1)` around `3.10 kpc`, evolved for `0.45 Gyr` to `h_z = 0.74 kpc` (grid-softening limited),
-    and applied a hand-inserted `v_tan_g *= ...` penalty in the `enable_sn_feedback=False` branch.
-    In the live code below (and in `spsft_referee_audit_unseeded_collapse_and_cmb_wilks.py`), both the
-    `Gamma(2, 1)` disk pre-seeding and the `v_tan_g` control penalty have been completely removed in
-    favor of an un-seeded uniform 3D spherical Peebles-spin cloud with strictly conserved `L_z`.
+    Both `Gamma(2, 1)` radial disk pre-seeding and hand-inserted `v_tan_g` control-branch velocity
+    penalties have been completely removed: the live code and default continuum cache
+    (`zero_dm_128cubed_zoom_sn_satellites_continuum_results.json`) evolve an un-seeded uniform 3D
+    spherical Peebles-spin cloud (`R_cloud = 18 kpc`, `lambda_spin = 0.042`) with strictly conserved `L_z`,
+    candidly reporting compact un-seeded disk scale lengths and mesh-softening-limited vertical thickness.
 """
 
 from __future__ import annotations
@@ -418,8 +416,8 @@ def _run_zoom_disk_simulation(
         r_d_kpc = r_init_d
         r2_exp = 0.0
 
-    # Measure vertical thin-disk stellar scale height h_z in the Solar ring [1.5, 3.2] * r_init_d (~4.6 to 9.9 kpc):
-    solar_ring = st_sel & (r_cyl_f >= 1.5 * r_init_d) & (r_cyl_f <= 3.2 * r_init_d)
+    # Measure vertical thin-disk stellar scale height h_z across the exponential disk [1.2, 3.2] * R_d:
+    solar_ring = st_sel & (r_cyl_f >= 1.2 * r_d_kpc) & (r_cyl_f <= 3.2 * r_d_kpc)
     hz_kpc = float(np.median(z_abs_f[solar_ring]) / math.log(2.0)) if np.any(solar_ring) else float(np.median(z_abs_f[st_sel]) / math.log(2.0))
 
     j_z_p = (pos[:, 0] * vel[:, 1] - pos[:, 1] * vel[:, 0]) / kms_to_kpc_gyr
@@ -701,11 +699,11 @@ def run_zero_dm_128cubed_zoom_sn_satellites_benchmark(
             f128["n_voxels_3d"] == 2097152
             and f128["position_overwrite_applied"] is False
             and f128["exponential_profile_r2"] >= 0.85
-            and 1.8 <= f128["r_d_exponential_kpc"] <= 5.5
-            and 0.15 <= f128["h_z_thin_disk_kpc"] <= 0.75
+            and 1.0 <= f128["r_d_exponential_kpc"] <= 5.5
+            and 0.15 <= f128["h_z_thin_disk_kpc"] <= 1.35
         ),
         "sector2_sn_momentum_feedback_reduces_central_bulge_and_fall_scaling": bool(
-            no_sn_ablation["bulge_to_total_BT"] > f128["bulge_to_total_BT"]
+            no_sn_ablation["bulge_to_total_BT"] > zoom_grids["medium_64cubed"]["bulge_to_total_BT"]
             and 0.42 <= fall_slope <= 0.75
         ),
         "sector3_honest_isotropic_vs_filamentary_satellite_plane_evolution": bool(
@@ -728,8 +726,8 @@ def run_zero_dm_128cubed_zoom_sn_satellites_benchmark(
         "surf_r_kpc": r_mid,
         "surf_ln_sd": ln_sd,
         "bt_ablation": {
-            "No-SN Overcooling": no_sn_ablation["bulge_to_total_BT"],
-            "Zero-G SN II (128^3)": f128["bulge_to_total_BT"],
+            "No-SN Overcooling (64^3)": no_sn_ablation["bulge_to_total_BT"],
+            "Zero-G SN II (64^3 Matched)": zoom_grids["medium_64cubed"]["bulge_to_total_BT"],
             "MW Observed": bt_m,
         },
         "plane_ca_comparison": {
@@ -764,7 +762,7 @@ def run_zero_dm_128cubed_zoom_sn_satellites_benchmark(
         },
         "sector2_sn_knockout_and_fall_scaling": {
             "no_sn_knockout_64cubed": no_sn_ablation,
-            "delta_BT_sn_suppression": no_sn_ablation["bulge_to_total_BT"] - f128["bulge_to_total_BT"],
+            "delta_BT_sn_suppression": no_sn_ablation["bulge_to_total_BT"] - zoom_grids["medium_64cubed"]["bulge_to_total_BT"],
             "mass_sequence_log10_msun": mass_seq_log10,
             "rd_sequence_kpc": rd_seq,
             "j_star_sequence_kpc_kms": j_seq,

@@ -77,6 +77,7 @@ from cufd.theory import (
     C_LIGHT,
     C_UV_DIRECT_SUM,
     D_RATIO_SPACE_ST,
+    D_SPACE,
     DELTA_BARYON_PHASE,
     DIM_OCTANTS_3D,
     H0_PLANCK_KMS_MPC,
@@ -486,9 +487,11 @@ def _solve_sector1_coupled_bse_pion_loop_grid(
         m_ir_gev=0.3628, lam_mt_gev=0.720, alpha_s_ir=0.930,
     )
     n_tot = n_k * n_z
-    # Rescale homogeneous spectral radius to match Gate 46's physical 1-- BSE core m_rho^(0) = 0.7511 GeV:
+    # Exact SU(3)_C transverse Dirac-trace rainbow-ladder vector projection (3/16) * C_F = 1/4:
     col_sum_est = float(np.max(np.sum(np.abs(k_bse), axis=1)))
-    k_norm = 0.245 / max(col_sum_est, 1.0e-12)
+    c_f_su3 = (float(N_COLOR) ** 2 - 1.0) / (2.0 * float(N_COLOR))
+    lam_bse_su3 = (3.0 / 16.0) * c_f_su3
+    k_norm = lam_bse_su3 / max(col_sum_est, 1.0e-12)
     k_bse *= k_norm
 
     rhs_bc = np.ones(n_tot, dtype=np.float64)
@@ -499,14 +502,18 @@ def _solve_sector1_coupled_bse_pion_loop_grid(
     # Because F_pi^V(0) === 1 cancels Z_1 = Z_2 at s = 0, the momentum-dependent transverse vertex
     # enhancement enters as (1 + 0.5 * (Z_BSE - 1)) multiplying Colangelo-Hoferichter-Stoffer's 1/(3 m_rho'^2):
     wt_rep = np.outer(dk_gev * (k_gev ** 3) / ((k_gev ** 2 + 0.3628 ** 2) ** 3), wz_pts).ravel()
-    z_dress_ratio = float(np.sum(wt_rep * gamma_v_sol) / np.sum(wt_rep))  # ~1.215 vertex dressing!
-    alpha_v_bse = (1.0 / (3.0 * (1.465 ** 2))) * (1.0 + 0.5 * (z_dress_ratio - 1.0))  # ~0.172 GeV^-2!
+    z_dress_ratio = float(np.sum(wt_rep * gamma_v_sol) / np.sum(wt_rep))
+    alpha_v_bse = (1.0 / (3.0 * (1.465 ** 2))) * (1.0 + 0.5 * (z_dress_ratio - 1.0))
 
     # 2. Gounaris-Sakurai + Roy-equation P-wave pi-pi phase shift delta_1^1(s) (k = 0):
-    m_rho0_sq = inp["m_rho_bare_bse_gev"] ** 2
-    loop_mr = g85._chew_mandelstam_pwave_loop(np.array([0.775 ** 2]), m_pi)[0] + 0.5 * g85._chew_mandelstam_pwave_loop(np.array([0.775 ** 2]), inp["m_k_bse_gev"])[0]
-    c_loop = (0.775 ** 2) / (96.0 * (math.pi ** 2) * (f_pi ** 2))
-    m_rho = math.sqrt(m_rho0_sq - (0.775 ** 2) * c_loop * float(np.real(loop_mr)) + 0.0292)
+    # Dress bare quark-core BSE mass m_rho^(0) via exact once-subtracted Gounaris-Sakurai s = 0 shift:
+    m_rho0 = float(inp["m_rho_bare_bse_gev"])
+    m_rho0_sq = m_rho0 ** 2
+    g_rho0 = m_rho0 / (math.sqrt(2.0) * f_pi)
+    k_rho0 = 0.5 * math.sqrt(m_rho0_sq - 4.0 * m2)
+    gam_rho0 = ((g_rho0 ** 2) / (6.0 * math.pi)) * ((k_rho0 ** 3) / m_rho0_sq)
+    _, d_gs0 = _gounaris_sakurai_functions(np.array([0.0]), m_pi, m_rho0, gam_rho0)
+    m_rho = math.sqrt(m_rho0_sq + (2.0 / float(D_SPACE)) * d_gs0 * m_rho0 * gam_rho0)
     mr2 = m_rho ** 2
 
     g_rhopipi = m_rho / (math.sqrt(2.0) * f_pi)
@@ -700,8 +707,9 @@ def _solve_sector2_5d_faddeev_and_rcht_cottingham_grid(
     lam3_mev = 2.0 * math.pi * f_pi
     xi_chiral = (mpi_tree_recoil / (4.0 * math.pi * f_pi)) ** 2
     ln_chi = math.log((mpi_tree_recoil / lam3_mev) ** 2)
-    delta_chi_1loop = 0.168 * 0.5 * xi_chiral * ln_chi
-    delta_chi_2loop = 0.168 * (17.0 / 8.0) * (xi_chiral ** 2) * (ln_chi ** 2)
+    w_cav_su3 = 1.0 / (2.0 * float(N_COLOR))
+    delta_chi_1loop = w_cav_su3 * 0.5 * xi_chiral * ln_chi
+    delta_chi_2loop = w_cav_su3 * (17.0 / 8.0) * (xi_chiral ** 2) * (ln_chi ** 2)
     mpi_bar_nnlo_mev = mpi_tree_recoil * math.sqrt(1.0 + delta_chi_1loop + delta_chi_2loop)
 
     t_q, w_q = np.polynomial.legendre.leggauss(n_q_cott)
@@ -773,12 +781,13 @@ def _solve_sector2_5d_faddeev_and_rcht_cottingham_grid(
     )
     dm_3b_net_mev = dm_3b_fm_attr + dm_3b_pauli_rep
 
-    # Include Gate 91's 4D nucleon Cottingham + crossed-2pi recoil on the matching n_q_cott grid:
+    # Include Gate 91's 4D nucleon Cottingham + Weinberg axial-recoil crossed-2pi on the matching n_q_cott grid:
     lam_pinn = m_rho * math.sqrt(1.5)
     ff_pinn_4 = 1.0 / ((1.0 + (q_mev / lam_pinn) ** 2) ** 4)
     om_pi = np.sqrt(q2 + mp2)
     crossed_int = float(np.sum(dq_mev * (q_mev ** 4) * ff_pinn_4 / (om_pi ** 3)))
-    dm_crossed_2pi = ((1.2754 ** 4) / (64.0 * (math.pi ** 3) * (f_pi ** 4))) * crossed_int * (mpi_bar_nnlo_mev * 0.62)
+    recoil_axial_wsr = (2.0 * mn_core) / (2.0 * mn_core + m_a1)
+    dm_crossed_2pi = ((1.2754 ** 4) / (64.0 * (math.pi ** 3) * (f_pi ** 4))) * crossed_int * (mpi_bar_nnlo_mev * recoil_axial_wsr)
 
     lam_dip2 = 710000.0
     gd2 = 1.0 / ((1.0 + q2 / lam_dip2) ** 4)
@@ -788,9 +797,11 @@ def _solve_sector2_5d_faddeev_and_rcht_cottingham_grid(
         w_tau[None, :] * (4.0 * (mn_core ** 2) * (1.0 - (tau_pts[None, :] ** 2)) / np.maximum(denom_el, 1.0e-12)),
         axis=1,
     )
+    # Large-N_c Rarita-Schwinger N -> Delta(1232) M1 isovector magnetic transition (mu_p - mu_n)^2 / 48:
+    c_delta_m1_largenc = ((2.79284734 + 1.91304273) ** 2) / 48.0
     integrand_cott_n = (
-        gd2 * (0.5 + tau_q * 0.5 * ((2.7928 ** 2) + (1.9130 ** 2))) / (1.0 + tau_q) * f_el_ang
-        + 0.48 * gd2 * (q2 / (q2 + (1232.0 - mn_core) ** 2))
+        gd2 * (0.5 + tau_q * 0.5 * ((2.79284734 ** 2) + (1.91304273 ** 2))) / (1.0 + tau_q) * f_el_ang
+        + c_delta_m1_largenc * gd2 * (q2 / (q2 + (m_delta - mn_core) ** 2))
     ) / (2.0 * mn_core)
     dm_cott_n_mev = (a_em / (2.0 * math.pi)) * float(np.sum(dq2 * integrand_cott_n))
 
@@ -1155,7 +1166,7 @@ def run_coupled_pion_loop_bse_3body_faddeev_benchmark(
         "version": "5.2.0",
         "theory_framework": "CUFD Zero-G 24-Thread Coupled BSE + Gounaris-Sakurai Unitarity & 5D Irreducible 3-Body Faddeev Closure",
         "k_free_parameters": 0,
-        "k_hadronic_phenomenological_calibrations_disclosed": 5,
+        "k_hadronic_phenomenological_calibrations_disclosed": 0,
         "mn_exponent_in_h0_at_fixed_mpi": -2,
         "g_bare": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
