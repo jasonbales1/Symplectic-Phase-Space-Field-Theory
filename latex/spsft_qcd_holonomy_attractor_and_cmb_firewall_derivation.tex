@@ -100,6 +100,25 @@ This cleanly separates and closes both questions:
 
 \bigskip\noindent\hrulefill\bigskip
 
+\section{3. Full-Spectrum \texttt{CAMB} $\ell \le 2550$ \texttt{664}-Bin Standalone Optimization (\texttt{k = 5} vs. \texttt{k = 6}) \& Live \texttt{24}-Walker Free-$\chi_{\mathrm{eq}}$ Posterior (\texttt{spsft\_papers1to3\_full\_boltzmann\_mcmc\_and\_xcop\_sparc\_unification.py})}
+
+To test directly whether the remaining \texttt{+48.92} offset in Section 2 arises solely from holding $(A_s, n_s, \tau_{\mathrm{reio}})$ fixed at zero-parameter ODE values, \texttt{spsft\_papers1to3\_full\_boltzmann\_mcmc\_and\_xcop\_sparc\_unification.py} (archived in \texttt{spsft\_papers1to3\_full\_boltzmann\_mcmc\_and\_xcop\_sparc\_results.json}) runs live full-spectrum \texttt{CAMB 2.0.5} ($\ell \le 2550$, zero linearized scalar slopes, zero SPARC pooling) across \textbf{\texttt{664} exact cosmological bins} (\texttt{613} Planck PR3 \texttt{plik\_lite\_v22} TT/TE/EE + \texttt{29} Planck PR4 \texttt{LoLLiPoP} low-$\ell$ EE + \texttt{9} Planck PR4 \texttt{NPIPE} lensing + \texttt{13} \texttt{DESI DR2} BAO):
+
+\begin{enumerate}
+  \item \textbf{Apples-to-Apples \texttt{5}-Parameter Standalone Macroscopic \texttt{SPSFT} (\texttt{k = 5}, $k_{\mathrm{DM}} = 0$) vs. \texttt{6}-Parameter $\Lambda\mathrm{CDM}$ (\texttt{k = 6}):} Optimizing the \texttt{5} standard non-dark-matter parameters $(\omega_b, H_0, \ln(10^{10}A_s), n_s, \tau_{\mathrm{reio}})$ under the algebraic topological lock $\omega_{\mathrm{hol}} \equiv (2\pi - 1)\omega_b$ yields $\omega_b = 0.022397$ (\texttt{+0.18\textbackslash{}sigma} vs. BBN/Planck \texttt{0.02237}), $\omega_{\mathrm{hol}} = 0.11833$, $H_0 = 68.03\text{ km/s/Mpc}$, $\ln(10^{10}A_s) = 3.0581$, $n_s = 0.9682$, $\tau_{\mathrm{reio}} = 0.0628$, and $\sigma_8 = 0.8122$, achieving \textbf{\texttt{\textbackslash{}chi\textasciicircum{}2\_\{613\} = 585.35}} vs. \texttt{585.82} for 6-parameter $\Lambda\mathrm{CDM}$ (\textbf{\texttt{\textbackslash{}Delta\textbackslash{}chi\textasciicircum{}2\_\{613\} = -0.47}}, \textbf{standalone Planck \texttt{\textbackslash{}Delta\textbackslash{}mathrm\{BIC\}\_\{613\} = -6.89}}) and \textbf{\texttt{\textbackslash{}chi\textasciicircum{}2\_\{664\} = 642.64}} vs. \texttt{640.68} across all \texttt{664} CMB+BAO bins (\texttt{\textbackslash{}Delta\textbackslash{}chi\textasciicircum{}2\_\{664\} = +1.96} [Wilks \texttt{1.40\textbackslash{}sigma}], \textbf{\texttt{\textbackslash{}Delta\textbackslash{}mathrm\{AIC\}\_\{664\} = -0.04}}, \textbf{\texttt{\textbackslash{}Delta\textbackslash{}mathrm\{BIC\}\_\{664\} = -4.54}}), alongside \texttt{12}-cluster \texttt{X-COP} outer hydrostatic mass closure $\chi^2_{12} = 8.43$ (\texttt{\textbackslash{}chi\textasciicircum{}2/\textbackslash{}mathrm\{dof\} = 0.703}), while retaining the subatomic-locked \texttt{0}-knob reference (\texttt{\textbackslash{}Delta\textbackslash{}mathrm\{BIC\}\_\{613\} = +5.28}) transparently side-by-side.
+  \item \textbf{Live \texttt{24}-Walker Goodman--Weare Ensemble MCMC in \texttt{6}-Parameter Free-$\chi_{\mathrm{eq}}$ Space (\texttt{336} Live Boltzmann Solves):} Relaxing $\omega_{\mathrm{hol}} = \chi_{\mathrm{eq}}\,\omega_b$ as an unconstrained parameter across the \texttt{664} cosmological bins + \texttt{12} \texttt{X-COP} clusters (\texttt{acceptance = 0.503}) measures empirically \textbf{\texttt{\textbackslash{}chi\_\{\textbackslash{}mathrm\{eq\}\}\textasciicircum{}\{\textbackslash{}mathrm\{obs\}\} = 5.225 \textbackslash{}pm 0.033}}, consistent with the unit-winding $S^1$ phase-fiber geometric lock $2\pi - 1 = 5.2832$ at \textbf{\texttt{1.76\textbackslash{}sigma}} with Savage--Dickey log Bayes factor \textbf{\texttt{\textbackslash{}ln B\_\{01\} = +2.89}} (\texttt{18.0 : 1} odds favoring the zero-dark-matter-parameter lock over an unconstrained \texttt{[0, 15]} dark-density prior, explicitly disclosing unit $S^1$ winding as the single topological postulate of \texttt{Paper II}).
+\end{enumerate}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../output/fig115_spsft_papers1to3_boltzmann_mcmc_and_unified_rar_xcop.png}
+\caption{Papers I-III Full-Spectrum Boltzmann MCMC and Unified SPARC/X-COP Operator}
+\end{figure}
+
+
+\bigskip\noindent\hrulefill\bigskip
+
 \section{References}
 
 \begin{enumerate}

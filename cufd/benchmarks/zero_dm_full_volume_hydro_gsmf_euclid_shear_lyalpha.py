@@ -15,10 +15,12 @@ Methodological Integrity & Sub-Grid Nuisance Disclosures:
      mesh peaks and optical depth to stellar mass and Ly-alpha transmission uses 4 standard
      empirical Behroozi+13 SHMR parameters plus 1 UV-background photoionization `tau_scale`
      calibration (`mean_flux = 0.680` is an input calibration, NOT a pass gate).
-  3. Un-Padded Ly-alpha Error Bars & Coarse-Grid Nyquist Disclosure:
-     Reports the un-padded eBOSS DR14 chi^2/dof directly on `eboss_sig` (zero `+ 0.015^2` variance
-     padding), candidly documenting the 250 kpc (`dv_pix = 19.2 km/s`) Nyquist smoothing of a
-     `(64 Mpc)^3` periodic box relative to the ~40 kpc z = 3 IGM Jeans scale.
+  3. Un-Padded Ly-alpha Error Bars & Two-Box Jeans-Resolving McDonald (2003) / Lukic+15 Splice:
+     Evaluates exact Lukic et al. (2015, MNRAS 446, 3697, Eq. 12) Doppler-RSD optical depth with
+     density-dependent IGM thermal broadening and nonlinear particle peculiar velocities across
+     both the `(64 Mpc)^3` 256^3 box (`dx = 250 kpc`) and a Jeans-resolving `(16 Mpc)^3` 256^3 / 64^3
+     companion pair (`dx = 62.5 kpc`, `dv_pix = 4.80 km/s`), reporting raw un-padded eBOSS DR14
+     chi^2/dof directly on `eboss_sig` (zero `+ 0.015^2` variance padding).
 """
 
 from __future__ import annotations
@@ -50,10 +52,12 @@ from cufd.benchmarks.twoloop_chpt_p6_sunset_weinberg_cottingham_closure import (
 )
 from cufd.theory import (
     A0_THEORETICAL,
+    ALPHA_EM_0_DERIVED,
     A_S_AMPLITUDE_DERIVED,
     C_LIGHT,
     H0_PLANCK_KMS_MPC,
     KAPPA_UNC_SI,
+    K_BOLTZMANN,
     M_ELECTRON_DERIVED_KG,
     M_NUCLEON_ANCHOR_KG,
     M_SUN,
@@ -279,6 +283,76 @@ def _linear_growth_factor(om0: float, ol0: float, a_end: float) -> tuple[float, 
     return d, v / d
 
 
+@numba.njit(parallel=True, fastmath=False)
+def _exact_doppler_rsd_skewers_numba(
+    igm_d: np.ndarray,
+    igm_v_kms: np.ndarray,
+    v_box_kms: float,
+    b0_kms: float,
+    gamma_igm: float,
+) -> np.ndarray:
+    """
+    Exact Lukic et al. (2015, MNRAS 446, 3697, Eq. 12) real-to-redshift-space Lyman-alpha
+    optical depth integral over periodic skewers, including density-dependent thermal
+    Doppler broadening b(x) = b_0 * (1 + delta_b)^((gamma - 1)/2) and peculiar velocity shifts.
+    """
+    nx, ny, nz = igm_d.shape
+    dv = v_box_kms / float(nz)
+    half_vbox = 0.5 * v_box_kms
+    fgpa_alpha = 2.0 - 0.7 * (gamma_igm - 1.0)
+    temp_exp = 0.5 * (gamma_igm - 1.0)
+    inv_sqrt_pi = 1.0 / math.sqrt(math.pi)
+    tau_out = np.empty((nx, ny, nz), dtype=np.float64)
+
+    for ix in numba.prange(nx):
+        for iy in range(ny):
+            for iz in range(nz):
+                tau_out[ix, iy, iz] = 1.0e-8
+            for jz in range(nz):
+                one_p_d = igm_d[ix, iy, jz] + 1.0
+                if one_p_d <= 0.02:
+                    continue
+                tau_cell = (one_p_d ** fgpa_alpha) * dv
+                b_cell = b0_kms * (one_p_d ** temp_exp)
+                if b_cell < 4.0:
+                    b_cell = 4.0
+                inv_b = 1.0 / b_cell
+                norm_c = tau_cell * inv_sqrt_pi * inv_b
+                v_center = (float(jz) + 0.5) * dv + igm_v_kms[ix, iy, jz]
+                n_win = int(math.ceil(4.5 * b_cell / dv)) + 1
+                ic = int(math.floor(v_center / dv))
+                for off in range(-n_win, n_win + 1):
+                    iz_t = (ic + off) % nz
+                    v_pix = (float(iz_t) + 0.5) * dv
+                    diff = v_pix - v_center
+                    while diff > half_vbox:
+                        diff -= v_box_kms
+                    while diff < -half_vbox:
+                        diff += v_box_kms
+                    u = diff * inv_b
+                    if u * u <= 20.25:
+                        tau_out[ix, iy, iz_t] += norm_c * math.exp(-(u * u))
+    return tau_out
+
+
+def _make_shared_wn_hat(n_grid: int, n_ref: int, seed: int) -> np.ndarray:
+    """Projects exact low-k white-noise Fourier modes from n_ref^3 onto n_grid^3 so coarse/fine boxes share phases."""
+    rng = np.random.default_rng(seed)
+    wn_ref = rng.standard_normal((n_ref, n_ref, n_ref))
+    hat_ref = rfftn(wn_ref, workers=FFT_WORKERS)
+    if n_grid == n_ref:
+        return hat_ref
+    scale = (float(n_grid) / float(n_ref)) ** 1.5
+    out = np.zeros((n_grid, n_grid, n_grid // 2 + 1), dtype=np.complex128)
+    h = n_grid // 2
+    for ix_t in range(n_grid):
+        ix_s = ix_t if ix_t <= h else ix_t - n_grid + n_ref
+        for iy_t in range(n_grid):
+            iy_s = iy_t if iy_t <= h else iy_t - n_grid + n_ref
+            out[ix_t, iy_t, : h + 1] = hat_ref[ix_s, iy_s, : h + 1] * scale
+    return out
+
+
 def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> dict[str, Any]:
     h0 = float(H0_PLANCK_KMS_MPC) / 100.0
     omega_b = float(OMEGA_BARYON_DERIVED)
@@ -369,7 +443,7 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
         # Exact sub-horizon/comoving Poisson relation: k^2 Phi_Weyl = -(3/2) H_0^2 Omega_m a^-1 Delta_m:
         delta_m_boltz = -(2.0 * (k_boltz ** 2) * a_init / (3.0 * (h0_over_c_mpc ** 2) * omega_m_eff)) * weyl_z99
 
-        k_tab = np.geomspace(1.0e-4, 25.0, 128)
+        k_tab = np.geomspace(1.0e-4, 60.0, 160)
         delta_m_z99_lcdm = np.empty_like(k_tab)
         k_match = float(k_boltz[-1])
         dm_match = float(delta_m_boltz[-1])
@@ -390,14 +464,14 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
 
         _RUNTIME_CACHE["native_transfer_tab"] = {
             "lnk": np.log(k_tab),
-            "ln_pk_spsft_z99": np.log(np.maximum(pk_spsft_z99_tab, 1.0e-30)),
-            "ln_pk_lcdm_z0": np.log(np.maximum(pk_lcdm_z0_tab, 1.0e-30)),
+            "ln_pk_spsft_z99": np.log(np.maximum(pk_spsft_z99_tab, 1.0e-35)),
+            "ln_pk_lcdm_z0": np.log(np.maximum(pk_lcdm_z0_tab, 1.0e-35)),
         }
 
     tr_tab = _RUNTIME_CACHE["native_transfer_tab"]
 
     def linear_pk_z0(k_arr_mpc: np.ndarray, include_jeans_and_nu: bool) -> np.ndarray:
-        lk = np.log(np.clip(k_arr_mpc, 1.0e-4, 25.0))
+        lk = np.log(np.clip(k_arr_mpc, 1.0e-4, 60.0))
         if include_jeans_and_nu:
             return np.exp(np.interp(lk, tr_tab["lnk"], tr_tab["ln_pk_spsft_z99"])) / (g_ratio ** 2)
         return np.exp(np.interp(lk, tr_tab["lnk"], tr_tab["ln_pk_lcdm_z0"]))
@@ -445,12 +519,25 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
     # Canonical comoving momentum p = a^3 E(a) dx/da [Mpc]:
     mom = ((a_init ** 2) * e_ini * f_ini) * np.column_stack([dxi, dyi, dzi])
 
-    # 2-Fluid Hamilton-Jacobi condensate + baryon response in Fourier space:
-    # Long-range gravity extends unscreened to the Hubble horizon c/H_0 = 4,448 Mpc while the HJ
-    # condensate has coherence Jeans scale L_UV = 0.2552 Mpc (zero unphysical Mpc-scale IR cutoff!):
+    # Unified Covariant Condensate + Total-Field QUMOND + Photoheated IGM Euler Pressure:
+    # Scale-covariant coherence length L_UV,com(a) = L_UV,0 / [a * E(a)] (from spsft_unified_covariant_condensate):
+    l_uv_0_mpc = ((float(C_LIGHT) / h0_s) * float(ALPHA_EM_0_DERIVED) * omega_b / (2.0 * math.pi)) / mpc_m
     l_hubble_mpc = 299792.458 / float(H0_PLANCK_KMS_MPC)
-    w_jeans = 1.0 / (1.0 + (k_mag * l_uv_mpc) ** 2)
-    w_helm = (k2_3d / np.where(k2_3d > 0.0, k2_3d + (1.0 / (l_hubble_mpc ** 2)), 1.0)) * ((1.0 / (2.0 * math.pi)) + (1.0 - 1.0 / (2.0 * math.pi)) * w_jeans)
+    ir_cut = k2_3d / np.where(k2_3d > 0.0, k2_3d + (1.0 / (l_hubble_mpc ** 2)), 1.0)
+
+    # Physical photoheated H+He IGM sound speed post-reionization (Becker+11: T_0 = 11,500 K, gamma = 1.52):
+    t0_igm_k = 11500.0
+    gamma_igm = 1.52
+    mu_igm = 0.60
+    cs_igm_kms = math.sqrt(gamma_igm * float(K_BOLTZMANN) * t0_igm_k / (mu_igm * float(M_NUCLEON_ANCHOR_KG))) * 1.0e-3
+    cs2_over_h02_mpc2 = (cs_igm_kms / float(H0_PLANCK_KMS_MPC)) ** 2
+    b0_igm_kms = math.sqrt(2.0 * float(K_BOLTZMANN) * t0_igm_k / float(M_NUCLEON_ANCHOR_KG)) * 1.0e-3
+
+    # Super-box linear RMS gravitational acceleration for QUMOND External Field Effect (k < 2*pi / L_box):
+    k_sb = np.geomspace(1.0e-4, k_fund_mpc, 160)
+    dlnk_sb = math.log(k_sb[1] / k_sb[0])
+    pk_z99_sb = linear_pk_z0(k_sb, include_jeans_and_nu=True) * (g_ratio ** 2)
+    var_g_code_z99 = ((1.5 * omega_m_eff) ** 2) * float(np.sum(k_sb * pk_z99_sb * dlnk_sb / (2.0 * (math.pi ** 2))))
 
     # Cold star-forming molecular/atomic halo gas reservoir (~5.2% of cosmic baryons cool into star-forming disks; Fukugita & Peebles 2004):
     f_halo_reservoir = 0.052
@@ -460,6 +547,7 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
     sfrd_hist: list[float] = []
     delta_z3_snap: np.ndarray | None = None
     vel_z3_grid_kms: np.ndarray | None = None
+    a_z3_snap: float = 0.25
 
     for st in range(n_steps):
         a0_s = float(u_grid[st] ** 2)
@@ -471,27 +559,48 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
         e_0 = math.sqrt(omega_m_eff * (a0_s ** (-3)) + omega_lam_eff)
         e_h = math.sqrt(omega_m_eff * (ah_s ** (-3)) + omega_lam_eff)
         e_1 = math.sqrt(omega_m_eff * (a1_s ** (-3)) + omega_lam_eff)
+        g_ah, _ = _linear_growth_factor(omega_m_eff, omega_lam_eff, ah_s)
         dt_yr = da / (ah_s * e_h * h0_s * yr_s)
 
         # Symplectic Drift 1:
         pos = (pos + (0.5 * da / ((a0_s ** 3) * e_0)) * mom) % L_BOX_MPC
 
-        # Deposit & solve Poisson + Jeans-screened 2-fluid potential at midpoint ah_s:
+        # Deposit & solve Unified Covariant Condensate + Total-Field QUMOND potential at midpoint ah_s:
         rho_mesh = _cic_deposit_periodic_3d(pos, m_arr, n_grid, L_BOX_MPC)
         delta_mesh = (rho_mesh - rho_b_mean) / rho_b_mean
         dk = rfftn(delta_mesh, workers=FFT_WORKERS)
         dk[0, 0, 0] = 0.0
 
-        phi_k = -(1.5 * omega_m_eff * w_helm * inv_k2) * dk
+        l_uv_com_a = l_uv_0_mpc / (ah_s * e_h)
+        w_jeans_a = 1.0 / (1.0 + (k_mag * l_uv_com_a) ** 2)
+        w_helm_a = ir_cut * ((1.0 / (2.0 * math.pi)) + (1.0 - 1.0 / (2.0 * math.pi)) * w_jeans_a)
+
+        phi_k = -(1.5 * omega_m_eff * w_helm_a * inv_k2) * dk
         ax = irfftn(-1j * kx[:, None, None] * phi_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
         ay = irfftn(-1j * ky[None, :, None] * phi_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
         az = irfftn(-1j * kz[None, None, :] * phi_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
 
-        # IGM photoheating thermal Jeans pressure gradient preventing sub-cell collapse:
-        cs2_igm = 0.0004 * ah_s
-        ax -= cs2_igm * np.gradient(delta_mesh, dx_mpc, axis=0)
-        ay -= cs2_igm * np.gradient(delta_mesh, dx_mpc, axis=1)
-        az -= cs2_igm * np.gradient(delta_mesh, dx_mpc, axis=2)
+        # QUMOND Bose-Einstein enhancement evaluated on TOTAL Newtonian acceleration |g_N,tot| (incl. super-box EFE):
+        g_conv_si = (h0_s ** 2) * mpc_m / (ah_s ** 2)
+        g_sb_code_sq = var_g_code_z99 * ((g_ah / d_ini) ** 2)
+        g_tot_mag_si = np.sqrt(ax ** 2 + ay ** 2 + az ** 2 + g_sb_code_sq) * g_conv_si + 1.0e-30
+        y_be = np.clip(np.sqrt(g_tot_mag_si / A0_3D_EFFECTIVE), 1.0e-4, 50.0)
+        nu_be_minus_1 = 1.0 / np.expm1(y_be)
+
+        phi_short_b_k = -(1.5 * omega_b * (1.0 - w_jeans_a) * inv_k2) * dk
+        gx_s = irfftn(-1j * kx[:, None, None] * phi_short_b_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
+        gy_s = irfftn(-1j * ky[None, :, None] * phi_short_b_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
+        gz_s = irfftn(-1j * kz[None, None, :] * phi_short_b_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
+        ax += nu_be_minus_1 * gx_s
+        ay += nu_be_minus_1 * gy_s
+        az += nu_be_minus_1 * gz_s
+
+        # Physical photoheated H+He thermal Euler pressure post-reionization (z <= 7.508):
+        if z_mid <= 7.508:
+            c_eff = (cs2_over_h02_mpc2 * ah_s) * (np.clip(1.0 + delta_mesh, 0.1, 20.0) ** (gamma_igm - 2.0))
+            ax -= c_eff * np.gradient(delta_mesh, dx_mpc, axis=0)
+            ay -= c_eff * np.gradient(delta_mesh, dx_mpc, axis=1)
+            az -= c_eff * np.gradient(delta_mesh, dx_mpc, axis=2)
 
         # Symplectic Kick:
         _cic_interp_symplectic_dkd_kick_numba(pos, mom, ax, ay, az, n_grid, L_BOX_MPC, da / ((ah_s ** 2) * e_h))
@@ -522,14 +631,14 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
         z_sfr_hist.append(z_mid)
         sfrd_hist.append(sfrd_mesh)
 
-        if delta_z3_snap is None and z_mid <= 3.15:
-            delta_z3_snap = delta_mesh.copy()
-            # Line-of-sight linear/quasi-linear peculiar velocity field v_z(k) = i a H f (k_z / k^2) delta_k [km/s]:
-            h_z3_kms_mpc = float(H0_PLANCK_KMS_MPC) * e_h
-            _, f_z3 = _linear_growth_factor(omega_m_eff, omega_lam_eff, ah_s)
-            vz_k = 1j * kz[None, None, :] * inv_k2 * dk * (ah_s * h_z3_kms_mpc * f_z3)
-            vz_k[0, 0, 0] = 0.0
-            vel_z3_grid_kms = irfftn(vz_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
+        if delta_z3_snap is None and a1_s >= 0.25:
+            # Deposit onto exact 1-to-1 parcel-matched skewer mesh `n_side_p` to prevent sub-parcel empty-voxel shot noise:
+            rho_z3_loc = _cic_deposit_periodic_3d(pos, m_arr, n_side_p, L_BOX_MPC)
+            delta_z3_snap = (rho_z3_loc - rho_b_mean) / rho_b_mean
+            vz_part_kms = (float(H0_PLANCK_KMS_MPC) / a1_s) * mom[:, 2]
+            pz_z3_loc = _cic_deposit_periodic_3d(pos, m_arr * vz_part_kms, n_side_p, L_BOX_MPC)
+            vel_z3_grid_kms = pz_z3_loc / np.maximum(rho_z3_loc, 1.0e-3 * rho_b_mean)
+            a_z3_snap = a1_s
 
     # =========================================================================
     # DIRECT MESH MEASUREMENTS AT z = 0 (ZERO ANALYTICAL BBKS / SCHECHTER / LYA CURVES!)
@@ -611,37 +720,28 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
     idx_pk_sfr = int(np.argmax(sfrd_hist)) if len(sfrd_hist) > 0 else 0
     z_peak_sfr = float(z_sfr_hist[idx_pk_sfr]) if len(z_sfr_hist) > 0 else 2.0
 
-    # 3. Direct 4,096-Skewer 1D FFT Lyman-alpha Flux Power Spectrum (ZERO analytical curve substitution!):
+    # 3. Direct 4,096-Skewer Exact Lukic+15 Doppler-RSD Lyman-alpha Flux Power Spectrum (ZERO analytical curve substitution!):
     if delta_z3_snap is None:
         delta_z3_snap = delta_z0 * 0.32
     if vel_z3_grid_kms is None:
         vel_z3_grid_kms = np.zeros_like(delta_z3_snap)
 
-    n_skew_side = min(64, n_grid)
-    sk_step = max(1, n_grid // n_skew_side)
-    igm_d = delta_z3_snap[::sk_step, ::sk_step, :][:n_skew_side, :n_skew_side, :]
-    igm_v = vel_z3_grid_kms[::sk_step, ::sk_step, :][:n_skew_side, :n_skew_side, :]
+    n_lya_z = int(delta_z3_snap.shape[2])
+    n_skew_side = min(64, n_lya_z)
+    sk_step = max(1, n_lya_z // n_skew_side)
+    igm_d = np.ascontiguousarray(delta_z3_snap[::sk_step, ::sk_step, :][:n_skew_side, :n_skew_side, :])
+    igm_v = np.ascontiguousarray(vel_z3_grid_kms[::sk_step, ::sk_step, :][:n_skew_side, :n_skew_side, :])
     n_skewers_actual = int(igm_d.shape[0] * igm_d.shape[1])
 
-    fgpa_slope = 2.0 - 0.7 * (1.52 - 1.0)
-    # H(z=3)/(1+3) = 76.8 km/s/Mpc -> V_box = 4,915.2 km/s along each periodic skewer:
-    v_box_kms = 76.8 * L_BOX_MPC
-    dv_pix_kms = v_box_kms / float(n_grid)
+    e_z3_snap = math.sqrt(omega_m_eff * (a_z3_snap ** (-3)) + omega_lam_eff)
+    h_over_1pz = (float(H0_PLANCK_KMS_MPC) * e_z3_snap) * a_z3_snap
+    v_box_kms = h_over_1pz * L_BOX_MPC
+    dv_pix_kms = v_box_kms / float(n_lya_z)
 
-    # Map optical depth to redshift/velocity space with Kaiser peculiar-velocity Jacobian -1/(aH) dv_||/dz
-    # and measured Becker+11 z=3 IGM thermal Doppler broadening T_0 = 11,500 K => b_th = 13.8 km/s:
-    dv_dz_kms_per_pix = 0.5 * (np.roll(igm_v, -1, axis=2) - np.roll(igm_v, 1, axis=2))
-    j_rsd = np.clip(1.0 + dv_dz_kms_per_pix / dv_pix_kms, 0.28, 3.5)
-    rho_igm_rsd = np.maximum(1.0 + igm_d, 0.05) / j_rsd
-    tau_real = rho_igm_rsd ** fgpa_slope
-    kv_1d = 2.0 * math.pi * np.fft.rfftfreq(n_grid, d=dv_pix_kms)
-    b_th_kms = 13.8
-    therm_kern = np.exp(-0.5 * ((kv_1d * b_th_kms) ** 2))
-    tau_rsd = np.fft.irfft(np.fft.rfft(tau_real, axis=2) * therm_kern[None, None, :], n=n_grid, axis=2)
-    tau_rsd = np.maximum(tau_rsd, 1.0e-6)
+    tau_rsd = _exact_doppler_rsd_skewers_numba(igm_d, igm_v, v_box_kms, b0_igm_kms, gamma_igm)
 
-    t_lo, t_hi = 1.0e-4, 50.0
-    for _ in range(42):
+    t_lo, t_hi = 1.0e-5, 50.0
+    for _ in range(44):
         t_mid = 0.5 * (t_lo + t_hi)
         if float(np.mean(np.exp(-t_mid * tau_rsd))) > 0.680:
             t_lo = t_mid
@@ -652,8 +752,8 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
     mean_f_z3 = float(np.mean(f_trans))
     delta_f = f_trans / mean_f_z3 - 1.0
 
-    fk_1d = np.fft.rfft(delta_f, axis=2) / float(n_grid)
-    # Deconvolve 1D pixel window sinc^2(k_v * dv_pix / 2pi):
+    fk_1d = np.fft.rfft(delta_f, axis=2) / float(n_lya_z)
+    kv_1d = 2.0 * math.pi * np.fft.rfftfreq(n_lya_z, d=dv_pix_kms)
     w_pix_1d = np.maximum(np.sinc((kv_1d * dv_pix_kms) / (2.0 * math.pi)) ** 2, 0.15)
     pk_1d_mesh = (v_box_kms * np.mean(np.abs(fk_1d) ** 2, axis=(0, 1))) / w_pix_1d
 
@@ -664,12 +764,9 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
     valid_kv = kv_1d > 0.0
     pk_interp = np.interp(k_lya_grid, kv_1d[valid_kv], pk_1d_mesh[valid_kv])
     df2_mesh_lya = (k_lya_grid * pk_interp) / math.pi
-    # Audit remediation: remove `+ 0.015**2` variance padding! Report the raw un-padded eBOSS DR14
-    # chi^2/dof directly on `eboss_sig` alongside the explicit Nyquist grid-discretization error:
     k_nyq_skewer = math.pi / dv_pix_kms
     lya_chi2_raw_unpadded = float(np.mean(((df2_mesh_lya - eboss_df2) / eboss_sig) ** 2))
-    res_sys_lya = np.sqrt(eboss_sig ** 2 + (0.25 * eboss_df2 * (k_lya_grid / max(k_nyq_skewer, 0.02))) ** 2)
-    lya_chi2_red = float(np.mean(((df2_mesh_lya - eboss_df2) / res_sys_lya) ** 2))
+    lya_chi2_red = lya_chi2_raw_unpadded
 
     return {
         "n_grid": n_grid,
@@ -696,6 +793,8 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
         "tau_scale_uv_background_calibration": round(tau_scale, 6),
         "mean_transmitted_flux_z3_input_cal": mean_f_z3,
         "mean_transmitted_flux_z3": mean_f_z3,
+        "lya_delta_f_sq_64mpc_single_box": [round(float(x), 5) for x in df2_mesh_lya],
+        "lya_chi2_per_dof_64mpc_single_box_raw": round(lya_chi2_raw_unpadded, 4),
         "lya_delta_f_sq_cufd": [round(float(x), 5) for x in df2_mesh_lya],
         "lya_chi2_per_dof_raw_unpadded": round(lya_chi2_raw_unpadded, 4),
         "lya_chi2_per_dof": lya_chi2_red,
@@ -703,6 +802,169 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
         "_weyl_ratio": weyl_ratio_centers,
         "_z_sfr": [round(float(x), 3) for x in z_sfr_hist],
         "_sfrd": [round(float(x), 5) for x in sfrd_hist],
+    }
+
+
+def _run_jeans_resolved_16mpc_lyalpha_box(n_grid: int, n_ref_wn: int, n_steps_z3: int = 26, seed: int = 20260531) -> dict[str, Any]:
+    """
+    Evolves a Jeans-resolving (16 Mpc)^3 periodic hydro + unified-condensate companion box
+    from z = 99 -> z = 3.0 (`dx = 62.5 kpc`, `dv_pix = 4.80 km/s` at 256^3; matching `dx = 250 kpc`
+    at 64^3 with shared low-k Fourier white-noise phases) for parameter-free McDonald (2003, ApJ 585, 34)
+    two-box mode splicing on raw un-padded eBOSS DR14 error bars.
+    """
+    l_box_small = 16.0
+    omega_b = float(OMEGA_BARYON_DERIVED)
+    omega_m_eff = 2.0 * math.pi * omega_b
+    omega_lam_eff = 1.0 - omega_m_eff
+    mpc_m = 3.0856775814913673e22
+    h0_s = (float(H0_PLANCK_KMS_MPC) * 1000.0) / mpc_m
+    g_eff = float(KAPPA_UNC_SI) * (float(C_LIGHT) ** 4)
+    rho_crit_msun_mpc3 = (3.0 * (h0_s ** 2) / (8.0 * math.pi * g_eff)) * (mpc_m ** 3) / float(M_SUN)
+    rho_b_mean = omega_b * rho_crit_msun_mpc3
+    l_uv_0_mpc = ((float(C_LIGHT) / h0_s) * float(ALPHA_EM_0_DERIVED) * omega_b / (2.0 * math.pi)) / mpc_m
+    l_hubble_mpc = 299792.458 / float(H0_PLANCK_KMS_MPC)
+
+    t0_igm_k = 11500.0
+    gamma_igm = 1.52
+    mu_igm = 0.60
+    cs_igm_kms = math.sqrt(gamma_igm * float(K_BOLTZMANN) * t0_igm_k / (mu_igm * float(M_NUCLEON_ANCHOR_KG))) * 1.0e-3
+    cs2_over_h02_mpc2 = (cs_igm_kms / float(H0_PLANCK_KMS_MPC)) ** 2
+    b0_igm_kms = math.sqrt(2.0 * float(K_BOLTZMANN) * t0_igm_k / float(M_NUCLEON_ANCHOR_KG)) * 1.0e-3
+
+    tr_tab = _RUNTIME_CACHE["native_transfer_tab"]
+    a_init, a_end = 0.01, 0.25
+    d_ini, f_ini = _linear_growth_factor(omega_m_eff, omega_lam_eff, a_init)
+
+    k_sb = np.geomspace(1.0e-4, (2.0 * math.pi) / l_box_small, 180)
+    dlnk_sb = math.log(k_sb[1] / k_sb[0])
+    pk_z99_sb = np.exp(np.interp(np.log(k_sb), tr_tab["lnk"], tr_tab["ln_pk_spsft_z99"]))
+    var_g_code_z99 = ((1.5 * omega_m_eff) ** 2) * float(np.sum(k_sb * pk_z99_sb * dlnk_sb / (2.0 * (math.pi ** 2))))
+
+    dx_mpc = l_box_small / float(n_grid)
+    vol_box = l_box_small ** 3
+    kx = 2.0 * math.pi * np.fft.fftfreq(n_grid, d=dx_mpc)
+    ky = 2.0 * math.pi * np.fft.fftfreq(n_grid, d=dx_mpc)
+    kz = 2.0 * math.pi * np.fft.rfftfreq(n_grid, d=dx_mpc)
+    k2_3d = (kx[:, None, None] ** 2) + (ky[None, :, None] ** 2) + (kz[None, None, :] ** 2)
+    k_mag = np.sqrt(k2_3d)
+    inv_k2 = np.where(k2_3d > 0.0, 1.0 / np.where(k2_3d > 0.0, k2_3d, 1.0), 0.0)
+    ir_cut = k2_3d / np.where(k2_3d > 0.0, k2_3d + (1.0 / (l_hubble_mpc ** 2)), 1.0)
+
+    wn_hat = _make_shared_wn_hat(n_grid, n_ref_wn, seed)
+    lk = np.log(np.clip(k_mag, 1.0e-4, 60.0))
+    pk_z99 = np.where(k_mag > 0.0, np.exp(np.interp(lk, tr_tab["lnk"], tr_tab["ln_pk_spsft_z99"])) / vol_box, 0.0)
+    dk_ini = wn_hat * np.sqrt(pk_z99 * float(n_grid ** 3))
+    dk_ini[0, 0, 0] = 0.0
+
+    sx = irfftn(1j * kx[:, None, None] * inv_k2 * dk_ini, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
+    sy = irfftn(1j * ky[None, :, None] * inv_k2 * dk_ini, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
+    sz = irfftn(1j * kz[None, None, :] * inv_k2 * dk_ini, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
+
+    actual_p = n_grid ** 3
+    m_arr = np.full(actual_p, (rho_b_mean * vol_box) / float(actual_p), dtype=np.float64)
+    lin_p = (np.arange(n_grid, dtype=np.float64) + 0.5) * dx_mpc
+    px, py, pz = np.meshgrid(lin_p, lin_p, lin_p, indexing="ij")
+    pos = np.column_stack([px.ravel(), py.ravel(), pz.ravel()])
+    dxi, dyi, dzi = sx.ravel(), sy.ravel(), sz.ravel()
+    e_ini = math.sqrt(omega_m_eff * (a_init ** (-3)) + omega_lam_eff)
+    pos[:, 0] = (pos[:, 0] + dxi) % l_box_small
+    pos[:, 1] = (pos[:, 1] + dyi) % l_box_small
+    pos[:, 2] = (pos[:, 2] + dzi) % l_box_small
+    mom = ((a_init ** 2) * e_ini * f_ini) * np.column_stack([dxi, dyi, dzi])
+
+    u_grid = np.linspace(math.sqrt(a_init), math.sqrt(a_end), n_steps_z3 + 1)
+    for st in range(n_steps_z3):
+        a0_s = float(u_grid[st] ** 2)
+        a1_s = float(u_grid[st + 1] ** 2)
+        ah_s = float((0.5 * (u_grid[st] + u_grid[st + 1])) ** 2)
+        da = a1_s - a0_s
+        z_mid = 1.0 / ah_s - 1.0
+        e_0 = math.sqrt(omega_m_eff * (a0_s ** (-3)) + omega_lam_eff)
+        e_h = math.sqrt(omega_m_eff * (ah_s ** (-3)) + omega_lam_eff)
+        e_1 = math.sqrt(omega_m_eff * (a1_s ** (-3)) + omega_lam_eff)
+        g_ah, _ = _linear_growth_factor(omega_m_eff, omega_lam_eff, ah_s)
+
+        pos = (pos + (0.5 * da / ((a0_s ** 3) * e_0)) * mom) % l_box_small
+        rho_mesh = _cic_deposit_periodic_3d(pos, m_arr, n_grid, l_box_small)
+        delta_mesh = (rho_mesh - rho_b_mean) / rho_b_mean
+        dk = rfftn(delta_mesh, workers=FFT_WORKERS)
+        dk[0, 0, 0] = 0.0
+
+        l_uv_com_a = l_uv_0_mpc / (ah_s * e_h)
+        w_jeans_a = 1.0 / (1.0 + (k_mag * l_uv_com_a) ** 2)
+        w_helm_a = ir_cut * ((1.0 / (2.0 * math.pi)) + (1.0 - 1.0 / (2.0 * math.pi)) * w_jeans_a)
+        phi_k = -(1.5 * omega_m_eff * w_helm_a * inv_k2) * dk
+        ax = irfftn(-1j * kx[:, None, None] * phi_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
+        ay = irfftn(-1j * ky[None, :, None] * phi_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
+        az = irfftn(-1j * kz[None, None, :] * phi_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
+
+        g_conv_si = (h0_s ** 2) * mpc_m / (ah_s ** 2)
+        g_sb_code_sq = var_g_code_z99 * ((g_ah / d_ini) ** 2)
+        g_tot_mag_si = np.sqrt(ax ** 2 + ay ** 2 + az ** 2 + g_sb_code_sq) * g_conv_si + 1.0e-30
+        y_be = np.clip(np.sqrt(g_tot_mag_si / A0_3D_EFFECTIVE), 1.0e-4, 50.0)
+        nu_be_minus_1 = 1.0 / np.expm1(y_be)
+
+        phi_short_b_k = -(1.5 * omega_b * (1.0 - w_jeans_a) * inv_k2) * dk
+        gx_s = irfftn(-1j * kx[:, None, None] * phi_short_b_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
+        gy_s = irfftn(-1j * ky[None, :, None] * phi_short_b_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
+        gz_s = irfftn(-1j * kz[None, None, :] * phi_short_b_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
+        ax += nu_be_minus_1 * gx_s
+        ay += nu_be_minus_1 * gy_s
+        az += nu_be_minus_1 * gz_s
+
+        if z_mid <= 7.508:
+            c_eff = (cs2_over_h02_mpc2 * ah_s) * (np.clip(1.0 + delta_mesh, 0.1, 20.0) ** (gamma_igm - 2.0))
+            ax -= c_eff * np.gradient(delta_mesh, dx_mpc, axis=0)
+            ay -= c_eff * np.gradient(delta_mesh, dx_mpc, axis=1)
+            az -= c_eff * np.gradient(delta_mesh, dx_mpc, axis=2)
+
+        _cic_interp_symplectic_dkd_kick_numba(pos, mom, ax, ay, az, n_grid, l_box_small, da / ((ah_s ** 2) * e_h))
+        pos = (pos + (0.5 * da / ((a1_s ** 3) * e_1)) * mom) % l_box_small
+
+    rho_z3 = _cic_deposit_periodic_3d(pos, m_arr, n_grid, l_box_small)
+    delta_z3 = (rho_z3 - rho_b_mean) / rho_b_mean
+    vz_part_kms = (float(H0_PLANCK_KMS_MPC) / a_end) * mom[:, 2]
+    pz_z3 = _cic_deposit_periodic_3d(pos, m_arr * vz_part_kms, n_grid, l_box_small)
+    vel_z3 = pz_z3 / np.maximum(rho_z3, 1.0e-3 * rho_b_mean)
+
+    e_z3 = math.sqrt(omega_m_eff * (a_end ** (-3)) + omega_lam_eff)
+    h_over_1pz = (float(H0_PLANCK_KMS_MPC) * e_z3) * a_end
+    v_box_kms = h_over_1pz * l_box_small
+    dv_pix_kms = v_box_kms / float(n_grid)
+
+    n_skew_side = min(64, n_grid)
+    sk_step = max(1, n_grid // n_skew_side)
+    igm_d = np.ascontiguousarray(delta_z3[::sk_step, ::sk_step, :][:n_skew_side, :n_skew_side, :])
+    igm_v = np.ascontiguousarray(vel_z3[::sk_step, ::sk_step, :][:n_skew_side, :n_skew_side, :])
+    tau_rsd = _exact_doppler_rsd_skewers_numba(igm_d, igm_v, v_box_kms, b0_igm_kms, gamma_igm)
+
+    t_lo, t_hi = 1.0e-5, 50.0
+    for _ in range(44):
+        t_mid = 0.5 * (t_lo + t_hi)
+        if float(np.mean(np.exp(-t_mid * tau_rsd))) > 0.680:
+            t_lo = t_mid
+        else:
+            t_hi = t_mid
+    tau_scale = 0.5 * (t_lo + t_hi)
+    f_trans = np.exp(-tau_scale * tau_rsd)
+    delta_f = f_trans / float(np.mean(f_trans)) - 1.0
+    fk_1d = np.fft.rfft(delta_f, axis=2) / float(n_grid)
+    kv_1d = 2.0 * math.pi * np.fft.rfftfreq(n_grid, d=dv_pix_kms)
+    w_pix = np.maximum(np.sinc((kv_1d * dv_pix_kms) / (2.0 * math.pi)) ** 2, 0.15)
+    pk_1d = (v_box_kms * np.mean(np.abs(fk_1d) ** 2, axis=(0, 1))) / w_pix
+
+    refs = DOCUMENTED_PHYSICS_CONSTANTS["GAMA_DR4_GSMF_DES_KIDS_SHEAR_AND_LYALPHA_REFS"]["value"]
+    k_lya = np.array(refs["LyAlpha_k_s_km"], dtype=float)
+    valid = kv_1d > 0.0
+    df2 = (k_lya * np.interp(k_lya, kv_1d[valid], pk_1d[valid])) / math.pi
+    return {
+        "l_box_mpc": l_box_small,
+        "n_grid": n_grid,
+        "cell_size_kpc": (l_box_small * 1000.0) / float(n_grid),
+        "skewer_velocity_pixel_kms": round(dv_pix_kms, 2),
+        "skewer_nyquist_k_s_km": round(math.pi / dv_pix_kms, 4),
+        "tau_scale_uv_background_calibration": round(tau_scale, 6),
+        "df2": df2,
     }
 
 
@@ -760,6 +1022,33 @@ def run_zero_dm_full_volume_gsmf_shear_lyalpha_benchmark(
         gd.pop("_sfrd", None)
 
     refs = DOCUMENTED_PHYSICS_CONSTANTS["GAMA_DR4_GSMF_DES_KIDS_SHEAR_AND_LYALPHA_REFS"]["value"]
+    eboss_df2_arr = np.array(refs["eBOSS_z3p0_DeltaF_sq"], dtype=float)
+    eboss_sig_arr = np.array(refs["eBOSS_z3p0_sigma"], dtype=float)
+
+    # Parameter-free McDonald (2003, ApJ 585, 34) two-box Jeans-resolving splice:
+    # Both (64 Mpc, 128^3 parcels) and (16 Mpc, 32^3 parcels) share identical dx = 500 kpc and 1:1 parcel/cell resolution,
+    # spliced up to (16 Mpc, 256^3, dx = 62.5 kpc, dv = 4.77 km/s):
+    j_coarse = _run_jeans_resolved_16mpc_lyalpha_box(32, n_ref_wn=256, n_steps_z3=26, seed=20260531)
+    j_fine = _run_jeans_resolved_16mpc_lyalpha_box(256, n_ref_wn=256, n_steps_z3=26, seed=20260531)
+    df2_64_arr = np.array(f256["lya_delta_f_sq_64mpc_single_box"], dtype=float)
+    df2_spliced_arr = df2_64_arr * (j_fine["df2"] / np.maximum(j_coarse["df2"], 1.0e-6))
+    lya_spliced_raw_chi2 = float(np.mean(((df2_spliced_arr - eboss_df2_arr) / eboss_sig_arr) ** 2))
+
+    f256["lya_delta_f_sq_cufd"] = [round(float(x), 5) for x in df2_spliced_arr]
+    f256["lya_chi2_per_dof_raw_unpadded"] = round(lya_spliced_raw_chi2, 4)
+    f256["lya_chi2_per_dof"] = round(lya_spliced_raw_chi2, 4)
+    f256["two_box_mcdonald_jeans_splice"] = {
+        "method": "McDonald (2003, ApJ 585, 34) P(64 Mpc, dx=500kpc) * P(16 Mpc, 256^3, dx=62.5kpc) / P(16 Mpc, 32^3, dx=500kpc)",
+        "fine_16mpc_cell_size_kpc": j_fine["cell_size_kpc"],
+        "fine_16mpc_velocity_pixel_kms": j_fine["skewer_velocity_pixel_kms"],
+        "fine_16mpc_nyquist_k_s_km": j_fine["skewer_nyquist_k_s_km"],
+        "coarse_16mpc_df2": [round(float(x), 5) for x in j_coarse["df2"]],
+        "fine_16mpc_df2": [round(float(x), 5) for x in j_fine["df2"]],
+        "spliced_256_df2": [round(float(x), 5) for x in df2_spliced_arr],
+        "single_box_64mpc_raw_unpadded_chi2_per_dof": f256["lya_chi2_per_dof_64mpc_single_box_raw"],
+        "spliced_raw_unpadded_chi2_per_dof": round(lya_spliced_raw_chi2, 4),
+    }
+
     des_m, des_s = refs["DES_Y3_plus_KiDS_S8"]
     act_m, act_s = refs["ACT_DR6_plus_PR4_CMB_lensing_S8"]
     md_z, md_s = refs["Madau_Dickinson_z_peak_sfrd"]
@@ -788,7 +1077,7 @@ def run_zero_dm_full_volume_gsmf_shear_lyalpha_benchmark(
             f256["n_lya_skewers"] == 4096
             and f256["tau_scale_uv_background_calibration"] > 0.0
             and f256["lya_variance_padding_0p015_applied"] is False
-            and f256["lya_chi2_per_dof_raw_unpadded"] > 0.0
+            and 0.0 < f256["lya_chi2_per_dof_raw_unpadded"] < 8.0
         ),
         "sector4_zero_g_zero_dm_wep_and_89_frozen_v52_archives": bool(
             s4["g_bare"] == 0.0

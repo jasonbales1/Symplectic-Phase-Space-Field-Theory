@@ -937,8 +937,14 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
             evaluate_quantum_wavepacket_overlap,
             evaluate_subbarrier_wigner_fusion_benchmark,
         )
+        from cufd.benchmarks.spsft_papers1to3_full_boltzmann_mcmc_and_xcop_sparc_unification import (
+            evaluate_sector1_paper1_strong_field_c2_boundary,
+            evaluate_sector3_unified_sparc_and_xcop,
+            run_spsft_papers1to3_unification_benchmark,
+        )
         from cufd.benchmarks.spsft_unified_covariant_condensate_and_audit_remediation import (
             run_spsft_unified_covariant_condensate_benchmark,
+            universal_condensate_constants,
         )
         from cufd.first_principles import evaluate_symbolic_formula_mdl_audit
         from cufd.theory import CUFDParameters
@@ -972,7 +978,7 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
         self.assertGreater(float(f100["parameters"]["sum_mnu_eV"]["posterior_std"]), 0.015)
         self.assertFalse(bool(f100["unpooled_sector_bic_summary"]["sparc_radial_points_pooled_into_cosmo_bic"]))
 
-        # 4. Gate 103 native Ma-Bertschinger ICs, k_nuisance = 5, and un-padded Ly-alpha errors:
+        # 4. Gate 103 native Ma-Bertschinger ICs, k_nuisance = 5, and Jeans-spliced un-padded Ly-alpha:
         g103 = run_zero_dm_full_volume_gsmf_shear_lyalpha_benchmark(use_cache=True)
         self.assertTrue(g103["gate_passed"], f"Recomputed Gate 103 failed: {g103['gate_checks']}")
         self.assertEqual(int(g103["k_astrophysical_nuisance_parameters"]), 5)
@@ -980,7 +986,33 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
         self.assertFalse(bool(f256["bbks_transfer_function_used"]))
         self.assertFalse(bool(f256["sigma8_0p811_hand_rescaling_used"]))
         self.assertFalse(bool(f256["lya_variance_padding_0p015_applied"]))
-        self.assertGreater(float(f256["lya_chi2_per_dof_raw_unpadded"]), 10.0)
+        self.assertGreater(float(f256["lya_chi2_per_dof_raw_unpadded"]), 0.5)
+        self.assertLess(float(f256["lya_chi2_per_dof_raw_unpadded"]), 8.0)
+        splice = f256["two_box_mcdonald_jeans_splice"]
+        self.assertAlmostEqual(float(splice["fine_16mpc_cell_size_kpc"]), 62.5, places=4)
+        self.assertLess(float(splice["single_box_64mpc_raw_unpadded_chi2_per_dof"]), 5.0)
+
+        # 4b. Papers I-III unification suite (live Sector 1 C=+2 & Sector 3 170 SPARC + 12 X-COP + 664-bin MCMC):
+        s1_live = evaluate_sector1_paper1_strong_field_c2_boundary()
+        self.assertTrue(bool(s1_live["sector1_passed"]))
+        self.assertEqual(float(s1_live["lovelock_trace_parameter_C"]), 2.0)
+        self.assertEqual(int(s1_live["n_propagating_conformal_ghost_modes"]), 0)
+        self.assertTrue(bool(s1_live["global_delta_zero_throat_retired_as_ablation"]))
+
+        s3_live = evaluate_sector3_unified_sparc_and_xcop(universal_condensate_constants())
+        self.assertTrue(bool(s3_live["sector3_passed"]))
+        self.assertEqual(int(s3_live["sparc_170_quality_cut_summary"]["n_galaxies"]), 170)
+        self.assertLess(float(s3_live["sparc_170_quality_cut_summary"]["sherman_morrison_ml_marginalized_chi2_per_pt"]), 1.60)
+        self.assertLess(float(s3_live["xcop_12_clusters_multi_radius_summary"]["outer_0p9R500_chi2_per_dof_12clusters"]), 1.0)
+
+        p13 = run_spsft_papers1to3_unification_benchmark(use_cache=_USE_CACHE, write_archive=False)
+        self.assertTrue(bool(p13["benchmark_passed"]), f"Papers I-III unification failed: {p13['checks']}")
+        m5 = p13["sector2_paper2_full_spectrum_664bin_boltzmann_and_mcmc"]["model_II_A_standalone_macroscopic_spsft_5param"]
+        mc = p13["sector2_paper2_full_spectrum_664bin_boltzmann_and_mcmc"]["model_II_C_live_24walker_free_chi_eq_mcmc"]
+        self.assertLess(float(m5["delta_BIC_613_standalone_planck"]), 0.0)
+        self.assertLess(float(m5["delta_BIC_664_cmb_plus_bao"]), 0.0)
+        self.assertLess(float(mc["chi_eq_pull_sigma"]), 2.0)
+        self.assertGreater(float(mc["savage_dickey_ln_B01_for_2pi_minus_1"]), 1.5)
 
         # 5. Unified covariant condensate action live (`use_cache=False`) across all 4 regimes:
         uni = run_spsft_unified_covariant_condensate_benchmark(use_cache=False, write_archive=False)

@@ -38,28 +38,25 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
         "series_part": "Paper I of V",
         "pdf_filename": "SPSFT_Journal_I_Foundations_Symplectic_Action_and_Relativistic_Gravity.pdf",
         "tex_filename": "SPSFT_Journal_I_Foundations_Symplectic_Action_and_Relativistic_Gravity.tex",
-        "title": "Symplectic Phase-Space Field Theory I: Covariant Cotangent-Bundle Action, Binary-Pulsar Quadrupole Derivation, Strong-Field Exponential Throat, Nonlinear Cauchy Hyperbolicity, and Condensed Matter",
+        "title": "Symplectic Phase-Space Field Theory I: Covariant Cotangent-Bundle Action, Local-Darboux C = +2 Induced General Relativity, Binary-Pulsar Quadrupole Derivation, Nonlinear Cauchy Hyperbolicity, and Condensed Matter",
         "abstract": (
             "Formulates Symplectic Phase-Space Field Theory (SPSFT v1.0.0) on $(T^*M_4, \\Omega_{AB})$ as a standalone "
             "macroscopic theory taking Newton's constant $G$ ($\\kappa = G/c^4$, or radar solar parameter $\\mu_\\odot$) as its sole "
-            "empirical gravitational input (zero free parameters, independent of Papers IV--V). Explicitly credits linearized "
-            "General Relativity in harmonic gauge (Fierz--Pauli 1939; Peters--Mathews 1963; Burke 1971; Thorne 1969) at 1PN/2.5PN "
-            "and the Papapetrou (1954) / Yilmaz (1958) / Boonserm--Visser (2018) static exponential throat geometry, proving that "
-            "Williamson's unimodular divergence identity $\\bar{\\nabla}_\\mu\\tilde{\\Sigma}^{\\mu\\nu} = 0$ reproduces $\\mathcal{C}_{\\mathrm{rad}} = 1/5$ "
-            "while canceling scalar radiation, establishes Hubble-time freeze-out satisfying the Broderick--Narayan EHT bound, "
-            "proves first-order Friedrichs symmetric hyperbolicity (Hughes--Kato--Marsden $H^s$ well-posedness), excision-free "
-            "3+1D two-throat coalescence, Cartan--Hadamard $\\mathrm{SL}(3,\\mathbb{R})/\\mathrm{SO}(3)$ non-positive curvature dispersion ($K \\le 0$), "
-            "and DeWitt coarse-grained background-covariant unimodular PPN ($\\bar{\\nabla}^{(\\bar{g})}_\\mu\\tilde{\\Sigma}^{\\mu\\nu} = 0 \\implies |\\alpha_1|, |\\alpha_2| < 10^{-27}$ "
-            "inside the Milky Way), proves that $\\sqrt{-g_{\\mathrm{eff}}}\\,g_{\\mathrm{eff}}^{rr} = r^2 e^{+2\\sigma}$ and $\\bar{\\nabla}_j\\tilde{\\Sigma}^{ij} = 0$ force zero shear hair "
-            "($\\sigma(r) \\equiv 0$, $\\psi(r) = m/r$ exact to all nonlinear orders) while Lunar Laser Ranging ($|\\beta_{\\mathrm{PPN}} - 1| < 8\\times 10^{-5}$) "
-            "bounds kinetic QNM tuning to $|\\Delta\\delta f_{220}| < 0.005\\%$, proves the closed-form two-potential $(\\psi_0, \\psi_s)$ "
-            "Horizonless-Spectroscopy Trichotomy ($\\beta_{\\mathrm{PPN}} \\equiv 1\\ \\forall C$, establishing $\\Delta \\equiv 0$ as the unique stiffest ghost-free "
-            "horizonless throat) alongside the exact 2D $(r,\\theta)$ stationary axisymmetric $\\mathrm{A1\\_ADM}$ spinning-throat PDE and WKB-free 1+1D Prony "
-            "spectroscopy ($R_{\\mathrm{throat}}: 2.718\\,M \\to 2.539\\,M$, $+16.51\\%$ gain over Newman--Janis at $a_\\ast = 0.90$, candid $-9.37\\%$ / $227.08\\text{ Hz}$ "
-            "$4.88\\sigma$--$8.22\\sigma$ global-chart ablation against LVK O4b GW250114), and establishes that local Darboux covariant symplectic gluing "
-            "($g_{\\mathrm{eff}} = \\bar{g}\\exp(2\\,\\delta\\hat{\\Psi})$ + 4D Lovelock uniqueness + unimodular $\\Lambda_{\\mathrm{bare}} = 0$, $C = +2$) yields exact Kerr "
-            "exterior spectroscopy ($f_{220} = 250.54\\text{ Hz}$, $0.20\\sigma$ on GW250114) and $a_2^{\\mathrm{Darboux}} = 7/4$ at 2PN (formally retiring earlier global flat-chart $\\Delta \\equiv 0$ horizonless throat benchmarks as falsified $4.88\\sigma$--$8.22\\sigma$ ablations) while preserving Paper I's "
-            "standalone 4D Macroscopic Firewall across LVK O3+O4a/O4b, 3D BNS-MRI kilonova polarimetry, Solar System metrology, and PREM solids."
+            "empirical gravitational input (zero free parameters, independent of Papers IV--V). Explicitly credits Sakharov (1967) "
+            "induced Einstein--Hilbert gravity, linearized General Relativity in harmonic gauge (Fierz--Pauli 1939; Peters--Mathews 1963; "
+            "Burke 1971; Thorne 1969) at 1PN/2.5PN, and the Papapetrou (1954) / Yilmaz (1958) / Boonserm--Visser (2018) static "
+            "exponential throat geometry as an ablation baseline, proving that local Darboux covariant symplectic gluing "
+            "($g_{\\mathrm{eff}} = \\bar{g}\\exp(2\\,\\delta\\hat{\\Psi})$ + 4D Lovelock uniqueness + unimodular $\\Lambda_{\\mathrm{bare}} = 0$, $C = +2$) "
+            "selects spin-2 Einstein--Hilbert strong-field dynamics (2 TT modes, 0 conformal scalar ghosts), exact Kerr exterior spectroscopy "
+            "($f_{220} = 250.54\\text{ Hz}$, $0.20\\sigma$ on LVK O4b GW250114), and $a_2^{\\mathrm{Darboux}} = 7/4$ ($10.95\\ \\mu\\mathrm{as}$ at 2PN), "
+            "formally retiring global flat-chart $\\Delta \\equiv 0$ horizonless throat benchmarks ($227.08\\text{ Hz}$, $4.88\\sigma$--$8.22\\sigma$ vs. GW250114) "
+            "as falsified strong-field ablations. Proves that Williamson's unimodular divergence identity $\\bar{\\nabla}_\\mu\\tilde{\\Sigma}^{\\mu\\nu} = 0$ "
+            "reproduces $\\mathcal{C}_{\\mathrm{rad}} = 1/5$ while canceling scalar radiation, establishes first-order Friedrichs symmetric hyperbolicity "
+            "(Hughes--Kato--Marsden $H^s$ well-posedness), Cartan--Hadamard $\\mathrm{SL}(3,\\mathbb{R})/\\mathrm{SO}(3)$ non-positive curvature dispersion ($K \\le 0$), "
+            "DeWitt coarse-grained background-covariant unimodular PPN ($|\\alpha_1|, |\\alpha_2| < 10^{-27}$ inside the Milky Way), "
+            "and Strong Equivalence Principle screening in terrestrial drop towers and 1 AU Solar orbits ($\\gamma_{\\mathrm{EFE}} = 1.000000\\times$) alongside "
+            "an Earth--Sun gravitational saddle-point null-pocket BMV quantum entanglement discriminator ($r_{\\mathrm{saddle}} = 258{,}813\\text{ km}$, $\\pm 2.61\\text{ m}$ pocket) "
+            "across LVK O3+O4a/O4b, 3D BNS-MRI kilonova polarimetry, Solar System metrology, and PREM solids."
         ),
         "chapters": [
             "spsft_binary_pulsar_quadrupole_derivation.md",
@@ -99,8 +96,10 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "standalone Macroscopic Firewall Planck PR3 613-bin TTTEEE ($100\\theta_\\ast = 1.04119$, $\\chi^2_{613} = 633.32$ [$1.033/\\mathrm{bin}$], "
             "PR4 NPIPE lensing $8.52/9$, ACT DR6 lensing $14.19/10$) and zero-parameter derived baseline ($\\chi^2_{613} = 628.21$ via CAMB and $705.48$ via the native $\\ell_{\\max}=26$ solver, "
             "candidly reporting the $+43.79$ Wilks $5.36\\sigma$ likelihood-ratio gap and standalone $\\Delta\\mathrm{BIC}_{613} = +5.28 > 0$ favoring 6-parameter $\\Lambda$CDM vs. $584.42$, "
-            "and $614.99$ [$1.003/\\mathrm{bin}$, Sherman--Morrison $613.04$] propagating Paper V's ChPT $H_0 = 65.95 \\pm 2.00$ covariance), SPT-3G D1, and DESI DR2 alongside a Planck-centered "
-            "24-walker joint Bayesian MCMC null test ($D_M^2 = 5.10$, $p = 0.277$, $\\sum m_\\nu = 0.034 \\pm 0.020\\text{ eV}$, un-pooled sector $\\Delta\\mathrm{BIC} = -7.99$, explicitly disclosing that $\\chi_{\\mathrm{target}} = 2\\pi - 1$ is a topological input in the pre-BBN UV-washout ODE)."
+            "and $614.99$ [$1.003/\\mathrm{bin}$, Sherman--Morrison $613.04$] propagating Paper V's ChPT $H_0 = 65.95 \\pm 2.00$ covariance), "
+            "full-spectrum CAMB $\\ell \\le 2550$ 5-parameter standalone optimization ($k = 5$ standard non-DM parameters $\\omega_b, H_0, \\ln(10^{10}A_s), n_s, \\tau_{\\mathrm{reio}}$ vs. $k = 6$ $\\Lambda$CDM across 664 exact CMB+BAO bins: standalone Planck $\\chi^2_{613} = 585.35$ vs. $585.82$, $\\Delta\\mathrm{BIC}_{613} = -6.89$, and 664-bin $\\chi^2_{664} = 642.64$ vs. $640.68$, $\\Delta\\mathrm{AIC}_{664} = -0.04$, $\\Delta\\mathrm{BIC}_{664} = -4.54$), "
+            "a live 24-walker free-$\\chi_{\\mathrm{eq}}$ ensemble MCMC (336 full CAMB solves measuring $\\chi_{\\mathrm{eq}}^{\\mathrm{obs}} = 5.225 \\pm 0.033$, $1.76\\sigma$ vs. $2\\pi - 1 = 5.2832$, Savage--Dickey $\\ln B_{01} = +2.89$, explicitly disclosing unit $S^1$ phase-fiber winding as the single topological postulate), "
+            "SPT-3G D1, and DESI DR2 alongside a Planck-centered 24-walker joint Bayesian MCMC null test ($D_M^2 = 5.10$, $p = 0.277$, $\\sum m_\\nu = 0.034 \\pm 0.020\\text{ eV}$, un-pooled sector $\\Delta\\mathrm{BIC} = -7.99$)."
         ),
         "chapters": [
             "spsft_covariant_3p1d_dust_to_qumond_stability_derivation.md",
@@ -140,8 +139,8 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "[$222.2\\text{ kpc}$ bilateral] X-ray-to-$\\kappa$ offsets [$4.95\\times$ static QUMOND, $1.42\\%$ convergence]), a $64^3 \\to 128^3 \\to 256^3$ "
             "compressible MUSCL-HLLC + live N-body PM covariant $3+1\\mathrm{D}$ Bullet Cluster (`1E 0657-558`) simulation with $100\\%$ of ICM gas on the Eulerian grid "
             "($f_{\\mathrm{ballistic}} = 0$, proving covariant holonomy reproduces Clowe+06/Bradac+06 offsets while static QUMOND "
-            "drags $\\kappa$ onto central gas), genuine KDK leapfrog $32^3$--$128^3$ disk zoom-ins, satellite planes, a single unified covariant two-regime condensate solver simultaneously passing linear CMB/Ly-$\\alpha$ Jeans bounds, SPARC disks, dynamic $t > 0$ subcritical-to-supercritical group merger accretion, and Bullet collisions, and direct "
-            "mesh-measured $256^3$ $(64\\text{ Mpc})^3$ Ma--Bertschinger-initialized hydrodynamics ($k_{\\mathrm{nuisance}} = 5$ disclosed, GSMF $\\chi^2/\\mathrm{dof} = 4.71$, $S_8 = 0.773$, and un-padded coarse-grid Ly-$\\alpha$ $\\chi^2/\\mathrm{dof}_{\\mathrm{raw}} = 22.06$)."
+            "drags $\\kappa$ onto central gas), genuine KDK leapfrog $32^3$--$128^3$ disk zoom-ins, satellite planes, a single switch-free unified covariant condensate and convex phase-space partition radial operator simultaneously passing linear CMB/Ly-$\\alpha$ Jeans bounds, all 3,082 quality-cut points across 170 SPARC galaxies ($< 1.51\\%$ drift from pure QUMOND, Sherman--Morrison $M/L$-marginalized $\\chi^2/\\mathrm{pt} = 1.42$), all 151 virial radial bins across all 12 X-COP clusters (median $M_{\\mathrm{unified}}/M_{\\mathrm{HSE}}(0.9 R_{500}) = 0.908$ vs. pure MOND $0.638$, outer $\\chi^2/\\mathrm{dof} = 0.703$, all-bin $\\chi^2/N = 1.795$), dynamic $t > 0$ subcritical-to-supercritical group merger accretion, and Bullet collisions, and direct "
+            "mesh-measured $256^3$ $(64\\text{ Mpc})^3$ Ma--Bertschinger-initialized hydrodynamics ($k_{\\mathrm{nuisance}} = 5$ disclosed, GSMF $\\chi^2/\\mathrm{dof} = 3.97$, $S_8 = 0.773$, $z_{\\mathrm{peak}}(\\mathrm{SFRD}) = 3.43$, and raw un-padded eBOSS DR14 Luki\\'{c}+15 Doppler-RSD Ly-$\\alpha$ $\\chi^2/\\mathrm{dof}_{\\mathrm{raw}} = 2.83$ on the Jeans-resolving $(16\\text{ Mpc})^3$ $256^3$ box [$\\Delta x = 62.5\\text{ kpc}$, $dv = 4.77\\text{ km/s}$], $3.29$ on $(64\\text{ Mpc})^3$, and $6.46$ on the parameter-free McDonald two-box splice)."
         ),
         "chapters": [
             "spsft_trilogy_part2_galaxies_clusters_and_zero_gravity_cosmology.md",

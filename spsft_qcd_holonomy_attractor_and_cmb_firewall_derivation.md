@@ -48,6 +48,17 @@ This cleanly separates and closes both questions:
 
 ---
 
+## 3. Full-Spectrum `CAMB` $\ell \le 2550$ `664`-Bin Standalone Optimization (`k = 5` vs. `k = 6`) & Live `24`-Walker Free-$\chi_{\mathrm{eq}}$ Posterior ([`spsft_papers1to3_full_boltzmann_mcmc_and_xcop_sparc_unification.py`](spsft/benchmarks/spsft_papers1to3_full_boltzmann_mcmc_and_xcop_sparc_unification.py))
+
+To test directly whether the remaining `+48.92` offset in Section 2 arises solely from holding $(A_s, n_s, \tau_{\mathrm{reio}})$ fixed at zero-parameter ODE values, [`spsft_papers1to3_full_boltzmann_mcmc_and_xcop_sparc_unification.py`](spsft/benchmarks/spsft_papers1to3_full_boltzmann_mcmc_and_xcop_sparc_unification.py) (archived in [`spsft_papers1to3_full_boltzmann_mcmc_and_xcop_sparc_results.json`](spsft_papers1to3_full_boltzmann_mcmc_and_xcop_sparc_results.json)) runs live full-spectrum `CAMB 2.0.5` ($\ell \le 2550$, zero linearized scalar slopes, zero SPARC pooling) across **`664` exact cosmological bins** (`613` Planck PR3 `plik_lite_v22` TT/TE/EE + `29` Planck PR4 `LoLLiPoP` low-$\ell$ EE + `9` Planck PR4 `NPIPE` lensing + `13` `DESI DR2` BAO):
+
+1. **Apples-to-Apples `5`-Parameter Standalone Macroscopic `SPSFT` (`k = 5`, $k_{\mathrm{DM}} = 0$) vs. `6`-Parameter $\Lambda\mathrm{CDM}$ (`k = 6`):** Optimizing the `5` standard non-dark-matter parameters $(\omega_b, H_0, \ln(10^{10}A_s), n_s, \tau_{\mathrm{reio}})$ under the algebraic topological lock $\omega_{\mathrm{hol}} \equiv (2\pi - 1)\omega_b$ yields $\omega_b = 0.022397$ (`+0.18\sigma` vs. BBN/Planck `0.02237`), $\omega_{\mathrm{hol}} = 0.11833$, $H_0 = 68.03\text{ km/s/Mpc}$, $\ln(10^{10}A_s) = 3.0581$, $n_s = 0.9682$, $\tau_{\mathrm{reio}} = 0.0628$, and $\sigma_8 = 0.8122$, achieving **`\chi^2_{613} = 585.35`** vs. `585.82` for 6-parameter $\Lambda\mathrm{CDM}$ (**`\Delta\chi^2_{613} = -0.47`**, **standalone Planck `\Delta\mathrm{BIC}_{613} = -6.89`**) and **`\chi^2_{664} = 642.64`** vs. `640.68` across all `664` CMB+BAO bins (`\Delta\chi^2_{664} = +1.96` [Wilks `1.40\sigma`], **`\Delta\mathrm{AIC}_{664} = -0.04`**, **`\Delta\mathrm{BIC}_{664} = -4.54`**), alongside `12`-cluster `X-COP` outer hydrostatic mass closure $\chi^2_{12} = 8.43$ (`\chi^2/\mathrm{dof} = 0.703`), while retaining the subatomic-locked `0`-knob reference (`\Delta\mathrm{BIC}_{613} = +5.28`) transparently side-by-side.
+2. **Live `24`-Walker Goodman--Weare Ensemble MCMC in `6`-Parameter Free-$\chi_{\mathrm{eq}}$ Space (`336` Live Boltzmann Solves):** Relaxing $\omega_{\mathrm{hol}} = \chi_{\mathrm{eq}}\,\omega_b$ as an unconstrained parameter across the `664` cosmological bins + `12` `X-COP` clusters (`acceptance = 0.503`) measures empirically **`\chi_{\mathrm{eq}}^{\mathrm{obs}} = 5.225 \pm 0.033`**, consistent with the unit-winding $S^1$ phase-fiber geometric lock $2\pi - 1 = 5.2832$ at **`1.76\sigma`** with Savage--Dickey log Bayes factor **`\ln B_{01} = +2.89`** (`18.0 : 1` odds favoring the zero-dark-matter-parameter lock over an unconstrained `[0, 15]` dark-density prior, explicitly disclosing unit $S^1$ winding as the single topological postulate of `Paper II`).
+
+![Papers I-III Full-Spectrum Boltzmann MCMC and Unified SPARC/X-COP Operator](output/fig115_spsft_papers1to3_boltzmann_mcmc_and_unified_rar_xcop.png)
+
+---
+
 ## References
 
 1. **Bazavov, A., et al. [HotQCD Collaboration]** (2019), *Chiral crossover in QCD at zero and non-zero chemical potentials*, Phys. Lett. B **795**, 15--21.
