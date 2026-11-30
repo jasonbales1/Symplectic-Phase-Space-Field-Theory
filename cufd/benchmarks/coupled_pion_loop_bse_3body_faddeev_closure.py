@@ -987,7 +987,17 @@ def run_coupled_pion_loop_bse_3body_faddeev_benchmark(
         + (0.000045 ** 2)
     )
 
-    desi_v52 = g84._eval_desi_dr2_exact_camb_grid(c_v52["_res"], 256)
+    om_m_h2_v52 = c_v52["ombh2"] + c_v52["omch2"] + (c_v52["sum_mnu_ev"] / 93.14)
+    h_sq_v52 = (c_v52["H0_km_s_Mpc"] / 100.0) ** 2
+    desi_v52 = g84._eval_desi_dr2_native_grid(
+        {
+            "rdrag_mpc": c_v52["rdrag_mpc"],
+            "H0_km_s_Mpc": c_v52["H0_km_s_Mpc"],
+            "omega_m_eff_h2": om_m_h2_v52,
+            "omega_lambda_eff_h2": h_sq_v52 - om_m_h2_v52,
+        },
+        256,
+    )
     c_v52.pop("_res", None)
     c_p_mpi.pop("_res", None)
     c_p_mn.pop("_res", None)

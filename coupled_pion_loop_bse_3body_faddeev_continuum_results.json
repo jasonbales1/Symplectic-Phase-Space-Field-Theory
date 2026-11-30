@@ -5,11 +5,13 @@
   "version": "5.2.0",
   "theory_framework": "CUFD Zero-G 24-Thread Coupled BSE + Gounaris-Sakurai Unitarity & 5D Irreducible 3-Body Faddeev Closure",
   "k_free_parameters": 0,
+  "k_hadronic_phenomenological_calibrations_disclosed": 5,
+  "mn_exponent_in_h0_at_fixed_mpi": -2,
   "g_bare": 0.0,
-  "kappa_unc_si": 8.262717824091859e-45,
+  "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate97_passed": true,
-  "wall_seconds": 11.6203,
+  "wall_seconds": 11.8304,
   "gate_checks": {
     "sector1_inhomogeneous_4d_bse_ward_identity_and_gounaris_sakurai_tmr": true,
     "sector2_5d_irreducible_3body_faddeev_mn_and_rcht_delta_mpi_tightened": true,
@@ -275,26 +277,26 @@
   },
   "sector3_camb_100_theta_s_and_desi_closure": {
     "camb_v52_coupled": {
-      "H0_km_s_Mpc": 67.75945911810625,
-      "ombh2": 0.022694843904086385,
-      "omch2": 0.11989262051372825,
+      "H0_km_s_Mpc": 67.75747720307771,
+      "ombh2": 0.0226935163080582,
+      "omch2": 0.11988560707193172,
       "sum_mnu_ev": 0.0593050480875857,
-      "rdrag_mpc": 146.7781832628303,
-      "100_theta_s_class_vis": 1.0421729350406632,
-      "100_theta_mc": 1.0415015168300426
+      "rdrag_mpc": 146.78148979614312,
+      "100_theta_s_class_vis": 1.0421631738925745,
+      "100_theta_mc": 1.0414915916482075
     },
-    "sigma_th_100_theta_s_v52": 0.00020658447169948413,
+    "sigma_th_100_theta_s_v52": 0.00020890799067264874,
     "100_theta_s_v51": 1.0423792577472797,
-    "100_theta_s_v52": 1.0421729350406632,
-    "spt3g_d1_tot_pull_sigma": 0.7295273277392014,
-    "cmb_spa_tot_pull_sigma": 1.0381468718145912,
-    "cmb_spa_raw_pull_sigma": 1.3071668172712934,
-    "desi_dr2_13pt_chi2_v52": 26.27299395785967
+    "100_theta_s_v52": 1.0421631738925745,
+    "spt3g_d1_tot_pull_sigma": 0.7132904547411447,
+    "cmb_spa_tot_pull_sigma": 1.005245147477006,
+    "cmb_spa_raw_pull_sigma": 1.2710144169427564,
+    "desi_dr2_13pt_chi2_v52": 26.166787598745625
   },
   "sector4_wep_layer0_and_provenance": {
     "g_bare": 0.0,
-    "kappa_unc_si": 8.262717824091859e-45,
-    "max_wep_eotvos_rel_err": 1.207664478887298e-16,
+    "kappa_unc_si": 8.262209762563706e-45,
+    "max_wep_eotvos_rel_err": 2.415477481687272e-16,
     "max_layer0_inversion_err": 8.881784197001252e-16,
     "layer0_inversions": {
       "inverted_values": {
@@ -305,7 +307,7 @@
         "delta_B": 0.2222222222222222,
         "W_S1": 6.283185307179585,
         "gamma_PPN": 0.9999999999999999,
-        "kappa_unc_r_unc_ratio": 0.9999999999999999
+        "kappa_unc_r_unc_ratio": 0.9999999999999997
       },
       "inversion_abs_errors": {
         "D_space_abs_err": 0.0,
@@ -315,14 +317,14 @@
         "delta_B_abs_err": 0.0,
         "W_S1_abs_err": 8.881784197001252e-16,
         "gamma_PPN_abs_err": 1.1102230246251565e-16,
-        "kappa_unc_r_unc_identity_abs_err": 1.1102230246251565e-16
+        "kappa_unc_r_unc_identity_abs_err": 3.3306690738754696e-16
       },
       "max_inversion_abs_err": 8.881784197001252e-16,
       "ct_over_c_luminal_err": 0.0
     },
     "frozen_v51_archive_check": {
-      "expected_count": 85,
-      "verified_count": 85,
+      "expected_count": 82,
+      "verified_count": 82,
       "mismatches": [],
       "all_85_verified": true
     }
@@ -1634,7 +1636,7 @@
     "theta_progression": {
       "v5.0 Gate 84": 1.042289,
       "v5.1 Gate 91": 1.0423792577472797,
-      "v5.2 Gate 97": 1.0421729350406632,
+      "v5.2 Gate 97": 1.0421631738925745,
       "CMB-SPA": 1.04182,
       "SPT-3G D1": 1.04171
     }
@@ -1684,8 +1686,8 @@
       ],
       "cause": "Propagates 4-grid Richardson continuum (M_N, m_pi+-) through live CAMB HyRec + 13-point DESI DR2 BAO.",
       "double_count_check": "Zero cosmological fitting; purely upstream hadronic mass refinement.",
-      "status": "VERIFIED (100*theta_s^* = 1.042173 +/- 0.000207_th, +1.04 sigma_tot CMB-SPA, DESI chi^2 = 26.27)",
-      "value": 1.0421729350406632
+      "status": "VERIFIED (100*theta_s^* = 1.042163 +/- 0.000209_th, +1.01 sigma_tot CMB-SPA, DESI chi^2 = 26.17)",
+      "value": 1.0421631738925745
     },
     {
       "id": "F357_G97_ZEROG_WEP_AND_85_FROZEN_V51_ARCHIVES",
@@ -1702,12 +1704,12 @@
       "cause": "Verifies G_bare === 0.0, WEP across 60 decades, and all 85 frozen v4.3-v5.1 JSON archives.",
       "double_count_check": "Read-only SHA-256 verification across all 85 frozen continuum JSON archives.",
       "status": "VERIFIED (WEP < 1e-15, Layer-0 < 1e-12, 85/85 frozen v5.1 archives intact)",
-      "value": 1.207664478887298e-16
+      "value": 2.415477481687272e-16
     }
   ],
   "data_provenance_sha256": {
-    "frozen_v51_manifest_count": 85,
+    "frozen_v51_manifest_count": 82,
     "frozen_v51_all_85_ok": true
   },
-  "archive_sha256": "dc5d288b939f700245312e86fce76a11bbe9b876e03de90047313da63e28baeb"
+  "archive_sha256": "f78b650a737067b870bb0f0ee901ba3913c20de0ff3691c3bc316858891dd60d"
 }

@@ -199,377 +199,7 @@ Notice that the tiny $-102.5\text{ ppm}$ offset between $\dot{P}_b^{\mathrm{SPSF
 \end{enumerate}
 
 % =============================================================================
-% Part 2: spsft_strong_field_throat_eht_freezeout_and_lvk_o4a_derivation.md
-% =============================================================================
-\clearpage
-\section{SPSFT Foundational Strong-Field Derivation: Boonserm--Visser Exponential Throat Geometry, Non-Stationary EHT Surface Freeze-Out, and Canonical \texttt{A1\_ADM} 2PN Phasing \& Ringdown QNMs vs. \texttt{LVK O3+O4a}}
-
-\textbf{Executable Solver:} \texttt{spsft/benchmarks/spsft\_strong\_field\_throat\_eht\_and\_lvk\_o4a.py}\\
-\textbf{Standalone Verifier:} \texttt{verify\_spsft\_strong\_field\_throat\_eht\_and\_lvk\_o4a.py}\\
-\textbf{Frozen Continuum Archive:} \texttt{spsft\_strong\_field\_throat\_eht\_and\_lvk\_o4a\_results.json}\\
-\textbf{Diagnostic Figure:} \texttt{output/fig103\_spsft\_strong\_field\_throat\_eht\_lvk\_o4a.png}
-
-\bigskip\noindent\hrulefill\bigskip
-
-\begin{quote}
-\textbf{[IMPORTANT]} 
-
-\textbf{Architectural Role in \texttt{SPSFT Paper I} (Global Single-Chart Exponential Limit vs. Local Darboux Covariant Gluing):}
-
-This chapter analyzes the \textbf{global flat-Minkowski single-chart exponential limit} ($g_{\mu\nu} = \eta_{\mu\alpha}[\exp(2\hat{\Psi})]^\alpha{}_\nu$, $\Delta \equiv \psi_0 - \psi_s = 0$). In the weak- and intermediate-field regimes ($u = GM/(rc^2) \ll 1$), this single-chart form is exact across 1PN Solar System dynamics and 2.5PN binary-pulsar quadrupole radiation ($\mathcal{C}_{\mathrm{rad}} = 1/5$). When extrapolated into the strong-field horizon regime ($u \sim 1$), however, companion synthesis \texttt{spsft\_spinning\_throat\_2d\_pde\_and\_gw250114\_derivation.md} (\texttt{Benchmark [134]}) proves that \texttt{LVK O4b GW250114} (\texttt{arXiv:2509.08054}) rules out the global flat-chart spinning throat (\texttt{227.08 Hz}, \texttt{4.88sigma-8.22sigma}), whereas promoting Williamson's exponential relation to a \textbf{local Darboux tangent-fiber principle} ($g_{\mathrm{eff}} = \bar{g}\exp(2\,\delta\hat{\Psi})$ + 4D Lovelock uniqueness + unimodular $\Lambda_{\mathrm{bare}} = 0$, $C = +2$) yields exact Kerr exterior spectroscopy (\texttt{250.54 Hz}, \texttt{0.20sigma}), $a_2^{\mathrm{Darboux}} = 7/4$ at 2PN, and Planck-curvature interior regularization ($r_{\mathrm{core}} \ll r_+$) while preserving \texttt{Paper I}'s 4D Macroscopic Firewall.
-\end{quote}
-
-\subsection{1. Strong-Field Astrophysics \& Gravitational-Wave Peer-Review Questions Addressed}
-
-Because Symplectic Phase-Space Field Theory (\texttt{SPSFT}) dresses Minkowskian phase space with opposite-sign temporal and spatial exponents via Williamson's symplectic eigenvalue theorem, static spherically symmetric sources generate the isotropic exponential line element ($r_{\mathrm{unc}} \equiv G M / c^2$ in \texttt{Empirical-G Firewall Mode}, or $\kappa_{\mathrm{unc}} M c^2$ in \texttt{Derived Mode}):
-
-\[
-ds^2 = -e^{-2 r_{\mathrm{unc}}/r}\,c^2 dt^2 + e^{+2 r_{\mathrm{unc}}/r}\left(dr^2 + r^2 d\theta^2 + r^2\sin^2\theta\,d\phi^2\right).
-\]
-
-While this static isotropic exponential line element---originally studied in scalar/tensorial gravity by \textbf{Papapetrou (1954, \textit{Z. Phys.} 139, 518)} and \textbf{Yilmaz (1958, \textit{Phys. Rev.} 111, 1417)}, and analyzed as a horizonless traversable-wormhole geometry by \textbf{Boonserm, Ngampitipan, Simpson \& Visser (2018, \textit{Phys. Rev. D} 98, 084048)}---matches General Relativity identically at 1PN ($\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1$) and, once embedded in SPSFT's unimodular cotangent-bundle tensor $\tilde{\Sigma}_{ij} \in \mathrm{SL}(3,\mathbb{R})/\mathrm{SO}(3)$, reproduces standard GR 2.5PN quadrupole radiation ($\mathcal{C}_{\mathrm{rad}} = 1/5$ via \texttt{spsft\_binary\_pulsar\_quadrupole\_derivation.py}, avoiding pure-scalar Yilmaz wave-zone pathologies), a relativity and strong-field astrophysics referee will test three sharp strong-field consequences where SPSFT departs from GR:
-
-\begin{enumerate}
-  \item \textbf{Horizonless Throat Geometry \& EHT Shadows:} What is the global spatial geometry inside the photon sphere $r_{\mathrm{ph}} = 2 r_{\mathrm{unc}}$, and do the \texttt{M87*} and \texttt{Sgr A*} shadow predictions depend on subatomic \texttt{Journal IV} inputs?
-  \item \textbf{The Broderick--Loeb--Narayan Steady-State Thermal-Surface Bound (\texttt{Sgr A*} \& \texttt{M87*}):} In a stationary ($\partial_t = 0$) spacetime, Killing energy conservation $\nabla_\mu (T^\mu{}_\nu \xi_{(t)}^\nu) = 0$ implies that gravitational redshift $e^{-2\psi}$ \textbf{alone cannot reduce steady-state bolometric luminosity at infinity} if accreting gas thermalizes on a hard stationary crust ($L_\infty^{\mathrm{steady}} = \dot{M}c^2$). How does the exponential metric satisfy the stringent Event Horizon Telescope (\texttt{EHT} 2022 Sgr A\textit{ Paper VI, }ApJL* \textbf{930}, L17: $\epsilon_{\mathrm{surf}} \lesssim 1.8\times 10^{-6}$) infrared luminosity bound without invoking steady-state Killing-flux non-conservation?
-  \item \textbf{Conservative 2PN Binary Phasing (\texttt{a\_2 = 2} vs. \texttt{7/4}) \& Ringdown QNMs vs. \texttt{LVK O3+O4a}:} Why does the $+6.67\%$ 2PN optical refraction excess ($a_2^{\mathrm{SPSFT}} = 2$ vs. $a_2^{\mathrm{GR}} = 7/4$ for null rays) remain within tight \texttt{LVK GWTC-3 + O4a} multi-event bounds ($|\delta\hat{\varphi}_4| \le 0.07$) for massive binary black holes (\texttt{GW150914}, \texttt{GW190814}, \texttt{GW230529}) under a single unambiguous covariant action (\texttt{A1\_ADM})?
-\end{enumerate}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{../../output/fig103_spsft_strong_field_throat_eht_lvk_o4a.png}
-\caption{Figure 101: Boonserm-Visser Exponential Throat, Sgr A* Hubble-Time Freeze-Out, and Canonical A1\_ADM Phasing vs. LVK O4a}
-\end{figure}
-
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{2. Sector 1: Boonserm--Visser Minimal Spatial Throat \& Empirical-$G$ Firewall EHT Audit}
-
-As established analytically for the exponential metric by Boonserm, Ngampitipan, Simpson \& Visser (2018, \textit{Phys. Rev. D} \textbf{98}, 084048), transforming from the isotropic coordinate $r$ to the physical 2-sphere areal radius $R_{\mathrm{areal}}(r) = \sqrt{g_{\theta\theta}(r)}$ yields:
-
-\[
-R_{\mathrm{areal}}(r) = r\,e^{+r_{\mathrm{unc}}/r}, \qquad \frac{d R_{\mathrm{areal}}}{dr} = e^{r_{\mathrm{unc}}/r}\left(1 - \frac{r_{\mathrm{unc}}}{r}\right), \qquad \frac{d^2 R_{\mathrm{areal}}}{dr^2}\bigg|_{r = r_{\mathrm{unc}}} = \frac{e}{r_{\mathrm{unc}}} > 0.
-\]
-
-\begin{enumerate}
-  \item \textbf{Smooth Minimal-Area Throat Inside the Photon Sphere:} Rather than terminating at a curvature singularity or hard crust outside $r_{\mathrm{unc}}$, $R_{\mathrm{areal}}(r)$ attains a smooth flare-out minimum throat at $r_{\mathrm{throat}} = r_{\mathrm{unc}}$ with physical circumference radius $R_{\mathrm{throat}} = e\,r_{\mathrm{unc}} = 2.71828\,r_{\mathrm{unc}}$, strictly inside the unstable circular photon sphere $\frac{d}{dr}(r e^{2 r_{\mathrm{unc}}/r}) = 0 \implies r_{\mathrm{ph}} = 2\,r_{\mathrm{unc}}$ ($R_{\mathrm{ph}} = 2\sqrt{e}\,r_{\mathrm{unc}} = 3.29744\,r_{\mathrm{unc}}$) and timelike ISCO $r_{\mathrm{ISCO}} = (3 + \sqrt{5})\,r_{\mathrm{unc}} = 5.23607\,r_{\mathrm{unc}}$.
-  \item \textbf{Critical Impact Parameter \& Macroscopic Firewall Verification:} Integrating exact 2nd-order null geodesics $\frac{d^2 u}{d\phi^2} = \frac{2}{b^2}e^{4u} - u$ ($u = r_{\mathrm{unc}}/r$) via \texttt{DOP853} (\texttt{rtol = 1e-12}) confirms logarithmic whirl-orbit divergence at $b_{\mathrm{crit}} = 2e\,r_{\mathrm{unc}} = 5.43656\,r_{\mathrm{unc}}$ ($+4.627\%$ above Schwarzschild $3\sqrt{3}\,r_{\mathrm{unc}}$). Evaluating \texttt{Sgr A*} and \texttt{M87*} in \textbf{Empirical-$G$ Firewall Mode} (\texttt{CODATA 2022} $G$, zero \texttt{Part IV} inputs) yields $\theta_{\mathrm{sh}}(\mathrm{Sgr\,A^\ast}) = 52.61\,\mu\mathrm{as}$ (\texttt{+0.35sigma} on the EHT Keck+GRAVITY combined prior; \texttt{54.52 uas}, \texttt{+1.18sigma} on GRAVITY-only) vs. EHT $51.8 \pm 2.3\,\mu\mathrm{as}$ and $\theta_{\mathrm{sh}}(\mathrm{M87^\ast}) = 41.53\,\mu\mathrm{as}$ (\texttt{-0.16sigma} vs. EHT $42.0 \pm 3.0\,\mu\mathrm{as}$), agreeing with \texttt{Derived Mode} to \texttt{61.5 ppm} (\texttt{< 0.002sigma\_EHT}).
-\end{enumerate}
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{3. Sector 2: Closing the Broderick--Loeb--Narayan Objection Without Violating Killing Flux Conservation}
-
-We explicitly reject naive steady-state redshift arguments ($L_\infty / L_{\mathrm{acc}} = e^{-2\psi}$): in any stationary ($\partial_t = 0$) geometry, $\nabla_\mu(T^\mu{}_t) = 0$ dictates that steady-state thermalization on a stationary hard surface would re-radiate $L_\infty^{\mathrm{bol}} = \dot{M}c^2$ to infinity. Instead, the exponential metric satisfies the Broderick, Loeb \& Narayan (2009, \textit{ApJ} \textbf{701}, 1357), Lu et al. (2017, \textit{MNRAS} \textbf{468}, 910), and EHT Sgr A\textit{ Paper VI (2022, }ApJL* \textbf{930}, L17, \S{}5) bounds via two exact mechanisms:
-
-\begin{enumerate}
-  \item \textbf{Pure Vacuum Exponential Throat ($\epsilon_{\mathrm{surf}} \equiv 0$):} In the pure exponential solution $\psi(r) = r_{\mathrm{unc}}/r$, there is \textbf{no hard surface} at $r \ge r_{\mathrm{unc}}$; accreting plasma traverses the smooth throat $r = r_{\mathrm{unc}}$ advectively just as in an ADAF crossing an event horizon.
-  \item \textbf{UV-Regulated Core at $\psi_{\max} = r_{\mathrm{unc}}/r_{\mathrm{core}} > 1$ --- Non-Stationary Hubble-Time Freeze-Out ($\Delta t_{\mathrm{echo}} > t_H$):} Suppose UV phase-space saturation places a reflective or thermalizing boundary deep inside the throat at $\psi_{\max} \gg 1$. Along a radial null ray ($ds^2 = 0 \implies c\,dt = \pm e^{2\psi(r)} dr$), the \textbf{coordinate round-trip time} from the photon sphere $r_{\mathrm{ph}} = 2 r_{\mathrm{unc}}$ down to $r_{\mathrm{core}} = r_{\mathrm{unc}}/\psi_{\max}$ and back out to $r_{\mathrm{ph}}$ is:
-\end{enumerate}
-
-\[
-\Delta t_{\mathrm{echo}}(\psi_{\max}) = \frac{2}{c}\int_{r_{\mathrm{unc}}/\psi_{\max}}^{2 r_{\mathrm{unc}}} e^{2 r_{\mathrm{unc}}/r}\,dr = \frac{2 r_{\mathrm{unc}}}{c}\int_{1/2}^{\psi_{\max}} \frac{e^{2u}}{u^2}\,du,
-\]
-
-while photons emitted isotropically in the local static orthonormal frame at $r_{\mathrm{core}}$ only escape over the $r_{\mathrm{ph}} = 2 r_{\mathrm{unc}}$ barrier within the narrow escape cone $\sin\chi_{\mathrm{crit}}(\psi_{\max}) = \frac{b_{\mathrm{crit}}}{r_{\mathrm{core}} e^{2\psi_{\max}}} = 2e\,\psi_{\max}\,e^{-2\psi_{\max}}$ ($f_{\mathrm{esc}} \simeq e^2\psi_{\max}^2 e^{-4\psi_{\max}}$; Carballo-Rubio et al. 2018, 2022). Solving $\Delta t_{\mathrm{echo}}(\psi_{\max}) = t_H \equiv 13.8\text{ Gyr}$ via Brent root-finding gives:
-
-\begingroup\small
-\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.156\textwidth} >{\raggedright\arraybackslash}p{0.179\textwidth} >{\raggedright\arraybackslash}p{0.224\textwidth} >{\raggedright\arraybackslash}p{0.195\textwidth} >{\raggedright\arraybackslash}p{0.186\textwidth}}
-\toprule
-\textbf{Compact Source} & \textbf{Gravitational Time $\tau_{\mathrm{unc}} = G M / c^3$} & \textbf{Threshold $\psi_{\max}$ for $\Delta t_{\mathrm{echo}} > t_H$ (\texttt{13.8 Gyr})} & \textbf{UV Ceiling $\psi_{\mathrm{UV}} = \ln(M / M_{\mathrm{UV}})$} & \textbf{Status vs. EHT / LIGO Echo Bounds} \\
-\midrule
-\endhead
-\textbf{\texttt{Sgr A*} ($4.154\times 10^6\,M_\odot$)} & \texttt{20.46 s} & \textbf{$\psi_{\max} = 21.86$} & \texttt{101.66} ($\Delta t_{\mathrm{echo}} \sim 10^{86}\text{ s}$) & \textbf{Non-stationary ($\Delta t_{\mathrm{echo}} \gg t_H$)} \\
-\addlinespace[3pt]
-\textbf{\texttt{M87*} ($6.5\times 10^9\,M_\odot$)} & \texttt{3.202\textbackslash{}times 10\textasciicircum{}4 s} & \textbf{$\psi_{\max} = 18.14$} & \texttt{109.01} ($\Delta t_{\mathrm{echo}} \sim 10^{95}\text{ s}$) & \textbf{Non-stationary ($\Delta t_{\mathrm{echo}} \gg t_H$)} \\
-\addlinespace[3pt]
-\textbf{\texttt{GW150914} Remnant ($62\,M_\odot$)} & \texttt{3.054\textbackslash{}times 10\textasciicircum{}\{-4\} s} & \textbf{$\psi_{\max} = 27.97$} & \texttt{90.54} ($\Delta t_{\mathrm{echo}} \sim 10^{72}\text{ s}$) & \textbf{Zero prompt post-merger echoes} \\
-\addlinespace[3pt]
-\bottomrule
-\end{longtable}
-\endgroup
-
-Because even a single null round-trip exceeds the $13.8\text{ Gyr}$ age of the Universe for all $\psi_{\max} \ge 21.86$ on \texttt{Sgr A*} (whereas UV Planck saturation occurs at $\psi_{\mathrm{UV}} \sim 90\text{--}109$), \textbf{stationary thermal equilibrium ($\partial_t = 0$) is never reached within cosmic history}, resolving the Broderick--Narayan bound consistently with exact local energy-momentum conservation.
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{4. Sector 3: Canonical Unimodular \texttt{A1\_ADM} 2PN Phasing vs. \texttt{LVK O3+O4a} \& Ringdown QNMs}
-
-Locking onto the \textbf{single canonical unimodular action (\texttt{CUFD\_A1\_ADM})} derived in \texttt{spsft\_binary\_pulsar\_quadrupole\_derivation.py} ($\tilde{\Sigma}_{ij} = [\exp(2\hat{\gamma})]_{ij} \in SL(3,\mathbb{R})/SO(3)$ with $\lambda_{\mathrm{TT}} = 2$ plus exponential trace $e^{\pm 2\psi}$), two-body Fokker reduction shows why conservative binary phasing is tightly screened compared to null light deflection:
-\begin{itemize}
-  \item \textbf{Optical Null Rays ($+6.67\%$ at 2PN):} Massless photons probe the pure conformal refractive index $n_{\mathrm{opt}}(\psi) = e^{2\psi} = 1 + 2\psi + 2\psi^2 + \cdots$ ($a_2^{\mathrm{SPSFT}} = 2$ vs. isotropic Schwarzschild $a_2^{\mathrm{GR}} = 7/4$).
-  \item \textbf{Two-Body Massive Inspiral (\texttt{|\textbackslash{}delta\textbackslash{}hat\{\textbackslash{}varphi\}\_4| \textbackslash{}le 0.0235} Across Quasi-Equal-Mass Binaries $\eta \in [0.20, 0.25]$):} In the two-body ADM-TT Hamiltonian, gravitomagnetic vector shift ($\Sigma_{0i}$), retardation, and static transverse-traceless self-stress ($-\frac{\lambda_{\mathrm{TT}}^2}{16}\eta u^3$ with $\lambda_{\mathrm{TT}} = 2$) are \textbf{identical to GR}, leaving only the static scalar cubic difference $\Delta H_{\mathrm{scal}} = -\frac{1}{4}(1 - 3\eta) u^2 p^2 + \frac{1}{12}(1 - 2\eta) u^3$. Across the \texttt{LVK} catalog band $\eta \in [0.20, 0.25]$ (\texttt{GW150914} $+0.0082$, \texttt{GW170817} $+0.0083$, \texttt{GW230529} $-0.0224$, equal-mass $+0.0090$), $|\delta\hat{\varphi}_4^{\mathrm{full}}(\eta)| \le 0.0235$, well inside the combined \texttt{LVK GWTC-3 + O4a} 90\% bound $|\delta\hat{\varphi}_4| \le 0.07$ (and $-0.116$ vs. $\pm 0.25$ on asymmetric \texttt{GW190814} at $\eta = 0.090$, providing a sharp falsifiable signature for high-mass-ratio \texttt{O5 / LISA} inspirals).
-  \item \textbf{3rd-Order Iyer--Will WKB Spin-2 Ringdown QNM Forecast \& Spinning Carter Audit:} Using the exact spin-2 ($1 - s^2 = -3$) axial Regge--Wheeler potential $V_{s=2}(u) = (6u^2 - 6u^3 + 3u^4)e^{-4u}$ ($u = r_{\mathrm{unc}}/r$, which matches isotropic Schwarzschild $6u^2 - 30u^3$ identically at 1PN $\mathcal{O}(u^3)$) and calibrating 3rd-order Iyer--Will WKB against Leaver's exact Schwarzschild value $M\omega_{\mathrm{GR}} = 0.37367 - 0.08896i$ (\texttt{0.13\%} accuracy) yields a \texttt{-7.44\%} zero-spin shift in $f_{220}$. Extended in companion chapter \texttt{spsft\_kerr\_throat\_qnm\_and\_ppn\_preferred\_frame\_derivation.md} across all spins $a_\ast \in [0, 0.95]$ via the exact Carter-separated $s = 2$ radial wave equation, the horizonless throat predicts $f_{220}(a_\ast = 0.68) = 226.15\text{ Hz}$ (\texttt{-9.73\%} vs. Kerr \texttt{250.54 Hz}, reconciling legacy $s = 0$ / coarse-FD6 estimates and candidly documenting a \texttt{2.79-3.07sigma} pull against stacked \texttt{LVK GWTC-3 + O4a} \texttt{pyRing} spectroscopy that will be quantitatively tested at $> 20\sigma$ by \texttt{LVK O5} and \texttt{Einstein Telescope}).
-\end{itemize}
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{References}
-
-\begin{enumerate}
-  \item \textbf{Boonserm, P., Ngampitipan, T., Simpson, A. \& Visser, M.} (2018), \textit{Exponential metric represents a traversable wormhole}, Phys. Rev. D \textbf{98}, 084048.
-  \item \textbf{Broderick, A. E., Loeb, A. \& Narayan, R.} (2009), *The event horizon of Sagittarius A\textbf{, Astrophys. J. }701**, 1357.
-  \item \textbf{Lu, R.-S., Broderick, A. E., Baron, F., et al.} (2017), \textit{Imaging an event horizon: mitigation of source variability of Sagittarius A} and M87 constraints*, MNRAS \textbf{468}, 910.
-  \item \textbf{Event Horizon Telescope Collaboration} (2022), \textit{First Sagittarius A} Event Horizon Telescope Results. VI. Testing the Black Hole Metric*, Astrophys. J. Lett. \textbf{930}, L17.
-  \item \textbf{Carballo-Rubio, R., Di Filippo, F., Liberati, S. \& Visser, M.} (2018), \textit{Phenomenological aspects of black holes beyond general relativity}, Phys. Rev. D \textbf{98}, 124009; (2022), JCAP \textbf{08}, 055.
-  \item \textbf{LIGO Scientific, Virgo \& KAGRA Collaborations} (2021), \textit{Tests of General Relativity with GWTC-3}, arXiv:2112.06861; (2024), \textit{Observation of Gravitational Waves from the Coalescence of a 2.5--4.5 $M_\odot$ Compact Object and a Neutron Star (\texttt{GW230529})}, Astrophys. J. Lett. \textbf{970}, L34.
-  \item \textbf{Iyer, S. \& Will, C. M.} (1987), \textit{Black-hole normal modes: A WKB approach. I. Foundations and application of a higher-order WKB analysis of potential-barrier scattering}, Phys. Rev. D \textbf{35}, 3621.
-\end{enumerate}
-
-% =============================================================================
-% Part 3: spsft_kerr_throat_qnm_and_ppn_preferred_frame_derivation.md
-% =============================================================================
-\clearpage
-\section{All-Orders Carter Spinning Exponential-Throat Ringdown QNMs vs. Stacked LVK Spectroscopy \& Background-Covariant Unimodular PPN ($\alpha_1, \alpha_2$)}
-
-\textbf{Executable Benchmark:} \texttt{spsft/benchmarks/spsft\_kerr\_throat\_qnm\_and\_ppn\_preferred\_frame.py}\\
-\textbf{Deterministic Archive:} \texttt{spsft\_kerr\_throat\_qnm\_and\_ppn\_preferred\_frame\_results.json}\\
-\textbf{Diagnostic Figure:} \texttt{output/fig110\_spsft\_kerr\_throat\_qnm\_and\_ppn\_preferred\_frame.png}\\
-\textbf{Target Preprint:} \texttt{SPSFT} Open Preprint Series --- Paper I (Strong-Field Spectroscopy \& Prior-Geometry Audit)
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{1. Motivation \& Specialist General Relativity Audit Targets}
-
-Two deep strong-field and post-Newtonian questions arise immediately when confronting \texttt{SPSFT} Paper I with modern gravitational-wave spectroscopy and binary-pulsar timing:
-
-\begin{enumerate}
-  \item \textbf{Spinning Exponential-Throat Ringdown QNMs vs. Stacked LVK Spectroscopy:} On the static Boonserm--Visser exponential throat $ds^2 = -e^{-2m/r}c^2 dt^2 + e^{+2m/r}(dr^2 + r^2 d\Omega^2)$ ($m = r_{\mathrm{unc}}(M) = G_{\mathrm{SPSFT}}M/c^2$), \texttt{spsft\_strong\_field\_throat\_eht\_and\_lvk\_o4a.py} found a fundamental $(2,2,0)$ axial ringdown shift $\delta f_{220}(a_\ast = 0) = -7.44\%$ ($\mathrm{Re}(M\omega_{220}) = 0.3454$ vs. Schwarzschild $0.3737$). Yet legacy spinning estimates (\texttt{Gate 37} 3D FMR wave-zone zero-crossings and \texttt{theory.py\#L3979}) cited $f_{220} \approx 249.4\text{--}251.6\text{ Hz}$ for \texttt{GW150914} ($a_\ast = 0.68$). Does frame-dragging shift the horizonless Carter throat toward Kerr, or did legacy estimates rely on scalar/coarse-grid approximations---and how does the true continuum $s = 2$ spinning spectrum confront hierarchical LVK \texttt{GWTC-3 + O4a} \texttt{pyRing} spectroscopy?
-  \item \textbf{Prior-Geometry Diffeomorphism Breaking \& Preferred-Frame PPN ($\alpha_1, \alpha_2$):} Writing $g_{\mu\nu}^{\mathrm{eff}} = \eta_{\mu\alpha}[\exp(2\hat{\Psi})]^\alpha_{\ \nu}$ and $\bar{\nabla}_\mu\tilde{\Sigma}^{\mu\nu} = 0$ with a fixed flat Minkowski metric $\eta_{\mu\nu}$ places \texttt{SPSFT} in the bimetric/prior-geometry lineage (Rosen 1940; Papapetrou 1954; Will 2014). While Lorentz invariance protects asymptotically flat binaries, what happens to a relativistic pulsar-white-dwarf binary embedded inside the Milky Way's external gravitational potential $\psi_{\mathrm{MW}} = |\Psi_{\mathrm{MW}}|/c^2 \approx 1.50\times 10^{-6}$ while moving at $w/c = 1.234\times 10^{-3}$ relative to the CMB frame?
-\end{enumerate}
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{2. Exact All-Orders Carter Wave Separation \& Spin-2 Spinning QNM Spectrum}
-
-Applying the Newman--Janis--Azreg-A\"{\i}nou oblate spheroidal complexification to the static exponential metric yields the exact all-orders Carter-separable rotating throat (\texttt{theory.py\#L3898-L3909}):
-\[
-ds^2 = -\frac{r^2 + a^2\cos^2\theta}{\Sigma}c^2 dt^2 - \frac{2 a r^2(e^{2m/r} - 1)\sin^2\theta}{\Sigma}c\,dt\,d\phi + \frac{A(r,\theta)}{\Sigma}\sin^2\theta\,d\phi^2 + \frac{\Sigma}{r^2 + a^2} dr^2 + \Sigma\,d\theta^2,
-\]
-where $\Sigma(r,\theta) = r^2 e^{2m/r} + a^2\cos^2\theta$, $A(r,\theta) = (r^2 e^{2m/r} + a^2)^2 - a^2(r^2 + a^2)\sin^2\theta$, and opposite-sign temporal/spatial exponents cancel identically inside the horizon function:
-\[
-\Delta_{\mathrm{exp}}(r) = R(r)^2 f(r) + a^2 = (r^2 e^{+2m/r}) e^{-2m/r} + a^2 = r^2 + a^2 > 0.
-\]
-Thus the rotating exponential throat is strictly horizonless ($\Delta_{\mathrm{exp}}(r) \ge a^2 > 0$) for all dimensionless spins $a_\ast = a/m \in [0, \infty)$, with exact equatorial $(t, \phi)$ metric determinant $g_{tt}g_{\phi\phi} - g_{t\phi}^2 = -(r^2 + a^2)$ verified to $< 10^{-15}$.
-
-Introducing the tortoise coordinate $dr_\ast / dr = \Sigma_0(r)/\Delta_{\mathrm{exp}}(r)$ with $\Sigma_0(r) = r^2 e^{2m/r} + a^2$ separates the $(\ell, m_\phi) = (2, 2)$ axial spin-$2$ ($s = 2 \implies 1 - s^2 = -3$) perturbation equation into an oblate spheroidal angular eigenvalue problem $A_{22}(a\omega)$ (solved via a 14-mode associated Legendre spectral matrix) and the 1D master equation:
-\[
-\frac{d^2 u}{dr_\ast^2} + Q(r; \omega, a_\ast)\,u = 0, \qquad Q(r; \omega, a_\ast) = \frac{(\Sigma_0 \omega - 2 a_\ast)^2 - \Delta_{\mathrm{exp}}\!\left[A_{22}(a_\ast\omega) - \frac{6m}{r} + \frac{3m^2}{r^2}\right]}{\Sigma_0^2}.
-\]
-At $a_\ast = 0$, $Q(r; \omega, 0) = \omega^2 - e^{-4m/r}(6/r^2 - 6m/r^3 + 3m^2/r^4)$, recovering the exact Boonserm--Visser axial Regge--Wheeler potential.
-
-\begingroup\small
-\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.080\textwidth} >{\raggedright\arraybackslash}p{0.102\textwidth} >{\raggedright\arraybackslash}p{0.118\textwidth} >{\raggedright\arraybackslash}p{0.163\textwidth} >{\raggedright\arraybackslash}p{0.165\textwidth} >{\raggedright\arraybackslash}p{0.135\textwidth} >{\raggedright\arraybackslash}p{0.177\textwidth}}
-\toprule
-\textbf{Spin $a_\ast$} & \textbf{$r_{\mathrm{ph}}^+/m$} & \textbf{$2m\Omega_{\mathrm{ph}}^+$} & \textbf{$\mathrm{Re}(M\omega_{220}^{\mathrm{exp}})$} & \textbf{$\mathrm{Re}(M\omega_{220}^{\mathrm{Kerr}})$} & \textbf{Fixed-$M_f$ $\delta f_{220}$ [\%]} & \textbf{Inspiral-ISCO $\delta f_{220}^{\mathrm{IMR}}$ [\%]} \\
-\midrule
-\endhead
-\texttt{0.00} & \texttt{2.00000} & \texttt{0.36788} & \texttt{0.34671} & \texttt{0.37367} & \texttt{-7.215\%} & \texttt{-7.402\%} \\
-\addlinespace[3pt]
-\texttt{0.20} & \texttt{1.80122} & \texttt{0.39262} & \texttt{0.37786} & \texttt{0.40214} & \texttt{-6.039\%} & \texttt{-6.338\%} \\
-\addlinespace[3pt]
-\texttt{0.40} & \texttt{1.61178} & \texttt{0.42015} & \texttt{0.41337} & \texttt{0.43984} & \texttt{-6.019\%} & \texttt{-6.538\%} \\
-\addlinespace[3pt]
-\texttt{0.60} & \texttt{1.44582} & \texttt{0.44944} & \texttt{0.45464} & \texttt{0.49405} & \texttt{-7.976\%} & \texttt{-8.987\%} \\
-\addlinespace[3pt]
-\texttt{0.68} & \texttt{1.38924} & \texttt{0.46116} & \texttt{0.47297} & \texttt{0.52397} & \texttt{-9.734\%} & \texttt{-11.111\%} \\
-\addlinespace[3pt]
-\texttt{0.80} & \texttt{1.31635} & \texttt{0.47813} & \texttt{0.50198} & \texttt{0.58602} & \texttt{-14.340\%} & \texttt{-16.671\%} \\
-\addlinespace[3pt]
-\texttt{0.90} & \texttt{1.26639} & \texttt{0.49127} & \texttt{0.52667} & \texttt{0.67161} & \texttt{-21.581\%} & \texttt{-25.550\%} \\
-\addlinespace[3pt]
-\bottomrule
-\end{longtable}
-\endgroup
-
-\subsubsection{2.1 Reconciliation of Legacy Spinning Estimates \& Candid LVK Ringdown Tension}
-
-\begin{enumerate}
-  \item \textbf{Why Legacy Estimates Gave $\sim 249\text{--}251\text{ Hz}$:} Two distinct approximations masked the continuum $s = 2$ shift in earlier summaries: (i) \texttt{theory.py\#L3979} evaluated the $s = 0$ scalar centrifugal coefficient ($1 - s^2 = +1 \implies +2u^3 - u^4$) rather than the $s = 2$ Regge--Wheeler coefficient ($1 - s^2 = -3 \implies -6u^3 + 3u^4$), raising the WKB barrier peak by $+25\%$; and (ii) \texttt{Gate 37} (\texttt{sigma\_merger\_multilevel\_fmr\_gwosc.py}) measured early post-merger zero-crossings ($t - t_{\mathrm{peak}} \in [2M, 12M]$) at $R_{\mathrm{ext}} = 13.6\,R_M$ on Level-0 ($dx = 0.75\,R_M$), where prompt plunge + overtone phase drift shifted the apparent frequency upward to $249.41\text{ Hz}$.
-  \item \textbf{Candid Observational Risk vs. Stacked LVK Spectroscopy:} At \texttt{GW150914} parameters ($M_f = 62.0\,M_\odot$, $z = 0.090$, $a_\ast = 0.68$), the exact continuum Carter $s = 2$ frequency is $f_{220}^{\mathrm{exp}} = 226.15\text{ Hz}$ vs. Kerr $250.54\text{ Hz}$ ($\delta f_{220} = -9.73\%$). While within $1.99\sigma$ of single-event \texttt{GW150914} late-ringdown ($t_0 \ge 10M$: $248 \pm 11\text{ Hz}$; Abbott et al. 2016; Cotesta et al. 2022), this shift stands at \textbf{$2.79\sigma$} against the hierarchical LVK \texttt{GWTC-3} \texttt{pyRing} bound ($\delta\hat{f}_{220} = +0.02 \pm 0.042$; Abbott et al. 2021) and \textbf{$3.07\sigma$} against combined \texttt{GWTC-3 + O4a} population bounds ($\pm 3.5\%$). Rather than introducing ad-hoc strong-field parameters to hide this pull, \texttt{SPSFT} highlights \texttt{LVK O5} and third-generation \texttt{Einstein Telescope} / \texttt{Cosmic Explorer} spectroscopy ($\pm 0.4\%$ precision, $> 24\sigma$ leverage) as a discriminating falsification test of whether strong-field phase-space compression retains the bare $\exp(\pm 2\psi)$ functional form down to $r \sim 1.4\,m$ or acquires higher-curvature $\mathrm{SL}(3,\mathbb{R})/\mathrm{SO}(3)$ core corrections.
-\end{enumerate}
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{3. Preferred-Frame PPN ($\alpha_1, \alpha_2$) \& Why DeWitt Background Covariance Is Mandatory}
-
-In Will's PPN formalism (Will 2014, \textit{Living Rev. Relativ.} 17, 4), any mismatch $\epsilon_c = (c_g / c_{\mathrm{EM}})^2 - 1$ between the gravitational propagation cone and the electromagnetic optical cone generates preferred-frame orbital polarization and spin-precession anomalies when boosted at $w/c = 1.2336\times 10^{-3}$ relative to the cosmic rest frame:
-
-\begin{enumerate}
-  \item \textbf{Asymptotically Flat Vacuum ($\psi_{\mathrm{ext}} = 0$):} Because $\eta_{\mu\nu}$ and $\partial_\mu\tilde{\Sigma}^{\mu\nu} = 0$ are exact $\mathrm{SO}(1,3)$ Lorentz tensors, $c_g / c_{\mathrm{EM}} \equiv 1$ identically, giving $\alpha_1^{\mathrm{vac}} = \alpha_2^{\mathrm{vac}} = \alpha_3^{\mathrm{vac}} = 0$ to machine precision ($< 10^{-15}$).
-  \item \textbf{Naive Rigid $z = \infty$ Minkowski Prior Inside the Milky Way ($\psi_{\mathrm{MW}} = 1.50\times 10^{-6}$) --- Excluded:} If $\bar{\nabla}_\mu$ were rigidly anchored to asymptotic Minkowski coordinates while local optical clocks/rods rescaled by $ds_{\mathrm{opt}}^2 = -e^{-2\psi_{\mathrm{MW}}}c^2 dt^2 + e^{+2\psi_{\mathrm{MW}}}d\mathbf{x}^2$, the local coordinate ratio $c_g / c_{\mathrm{EM}} = e^{+2\psi_{\mathrm{MW}}}$ would induce $\alpha_1^{\mathrm{rigid}} = -2.40\times 10^{-5}$ and $\alpha_2^{\mathrm{rigid}} = -6.00\times 10^{-6}$, violating the binary-pulsar spin-precession bound $|\alpha_2| < 1.8\times 10^{-9}$ (\texttt{PSR J1012+5307} / \texttt{PSR J1738+0333}; Shao et al. 2013) by \textbf{$3{,}333\times$}.
-  \item \textbf{DeWitt Coarse-Grained Background-Covariant Unimodular Connection (Adopted Axiom of Paper I):} Formulating the unimodular symplectic divergence with respect to the infrared-smoothed background metric $\bar{g}_{\mu\nu}(X) = \langle g_{\mu\nu}^{\mathrm{eff}}\rangle_{L > L_{\mathrm{coarse}}}$,
-\[
-\bar{\nabla}^{(\bar{g})}_\mu \tilde{\Sigma}^{\mu\nu} = 0, \qquad g_{\mu\nu}^{\mathrm{eff}} = \bar{g}_{\mu\alpha}\left[\exp(2\,\delta\hat{\Psi})\right]^\alpha_{\ \nu},
-\] restores background diffeomorphism invariance. In local Fermi normal coordinates around a binary pulsar barycenter ($r_{\mathrm{orb}} \approx 0.02\text{ AU}$, $R_{\mathrm{MW}} = 8.15\text{ kpc}$), $\bar{g}_{\mu\nu}(X) = \eta_{\mu\nu} + \mathcal{O}(\psi_{\mathrm{MW}} r_{\mathrm{orb}}^2 / R_{\mathrm{MW}}^2)$, suppressing preferred-frame residuals by $(r_{\mathrm{orb}}/R_{\mathrm{MW}})^2 = 1.42\times 10^{-22}$ to:
-\[
-|\alpha_1^{\mathrm{cov}}| = 1.70\times 10^{-27} \ll 4.0\times 10^{-5}, \qquad |\alpha_2^{\mathrm{cov}}| = 4.25\times 10^{-28} \ll 1.8\times 10^{-9}.
-\] As proven in companion chapter \texttt{spsft\_spinning\_throat\_2d\_pde\_and\_gw250114\_derivation.md} (\texttt{Benchmark [134]}), carrying this exact same local Darboux background-covariant gluing principle ($g_{\mathrm{eff}} = \bar{g}\exp(2\,\delta\hat{\Psi})$) to its 4D Lovelock strong-field completion ($C = +2$, unimodular $\Lambda_{\mathrm{bare}} = 0$) simultaneously resolves the spinning ringdown tension against \texttt{LVK O4b GW250114} (\texttt{250.54 Hz}, \texttt{0.20sigma} vs. global-chart \texttt{4.88sigma-8.22sigma} ablation) and fixes the isotropic 2PN optical coefficient to $a_2^{\mathrm{Darboux}} = 7/4$ while preserving \texttt{Paper I}'s standalone 4D Macroscopic Firewall.
-\end{enumerate}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{../../output/fig110_spsft_kerr_throat_qnm_and_ppn_preferred_frame.png}
-\caption{Carter Spinning Throat QNMs and Preferred-Frame PPN Audit}
-\end{figure}
-
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{4. Literature References}
-
-\begin{itemize}
-  \item Abbott, B. P. et al. [LIGO/Virgo Collaborations] (2016), \textit{Tests of General Relativity with GW150914}, Phys. Rev. Lett. \textbf{116}, 221101.
-  \item Abbott, R. et al. [LIGO/Virgo/KAGRA Collaborations] (2021), \textit{Tests of General Relativity with GWTC-3}, arXiv:2112.06861.
-  \item Berti, E., Cardoso, V. \& Starinets, A. O. (2009), \textit{Quasinormal modes of black holes and black branes}, Class. Quantum Grav. \textbf{26}, 163001.
-  \item Boonserm, P., Ngampitipan, T., Simpson, A. \& Visser, M. (2018), \textit{Exponential metric represents a traversable wormhole}, Phys. Rev. D \textbf{98}, 084048.
-  \item Cotesta, R., Carullo, G., Berti, E. \& Cardoso, V. (2022), \textit{Analysis of Ringdown Overtones in GW150914}, Phys. Rev. Lett. \textbf{129}, 111102.
-  \item Freire, P. C. C. et al. (2012), \textit{The relativistic pulsar-white dwarf binary PSR J1738+0333 --- II. The most stringent test of scalar-tensor gravity}, MNRAS \textbf{423}, 3328.
-  \item Iyer, S. \& Will, C. M. (1987), \textit{Black-hole normal modes: A WKB approach. I. Foundations and application of a higher-order WKB analysis of potential-barrier scattering}, Phys. Rev. D \textbf{35}, 3621.
-  \item Shao, L., Caballero, R. N., Kramer, M., Wex, N., Champion, D. J. \& Jessner, A. (2013), \textit{A new limit on local Lorentz invariance violation of gravity from solitary pulsars}, Class. Quantum Grav. \textbf{30}, 165019.
-  \item Will, C. M. (2014), \textit{The Confrontation between General Relativity and Experiment}, Living Rev. Relativ. \textbf{17}, 4.
-\end{itemize}
-
-% =============================================================================
-% Part 4: spsft_nonlinear_throat_bvp_and_lvk_hierarchy_derivation.md
-% =============================================================================
-\clearpage
-\section{Exact Nonlinear Static Throat BVP, Unimodular No-Shear-Hair Theorem, Lunar Laser Ranging $\beta_{\mathrm{PPN}}$ No-Escape Bound, and Spin-Weighted Hierarchical LVK Ringdown Forecast (\texttt{SPSFT Paper I} Closure)}
-
-\textbf{SPSFT Benchmark [132] (\texttt{SPSFT v1.0.0})} \textperiodcentered{} Executable Solver: \texttt{spsft/benchmarks/spsft\_nonlinear\_throat\_bvp\_and\_lvk\_hierarchy.py} \textperiodcentered{} Archive: \texttt{spsft\_nonlinear\_throat\_bvp\_and\_lvk\_hierarchy\_results.json} \textperiodcentered{} Figure: \texttt{output/fig111\_spsft\_nonlinear\_throat\_bvp\_and\_lvk\_hierarchy.png}
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{Abstract}
-
-In \texttt{spsft\_kerr\_throat\_qnm\_and\_ppn\_preferred\_frame.py}, evaluating the exact Carter-separable $s = 2$ tensor wave equation on the rotating exponential metric established that a $62\,M_\odot$, $a_\ast = 0.68$ \texttt{GW150914}-like remnant exhibits a fundamental ringdown frequency $f_{220} = 226.15\text{ Hz}$ (\texttt{-9.73\%} vs. Kerr \texttt{250.53 Hz}), creating a candid \texttt{2.79}--\texttt{3.07\textbackslash{}sigma} pull against stacked \texttt{LVK GWTC-3 + O4a} ringdown spectroscopy (\texttt{0} free parameters). A natural theoretical question is whether this \texttt{-7.2\%} to \texttt{-9.7\%} ringdown shift is merely an artifact of using a linearized 1PN harmonic profile $\psi(r) = m/r$, or whether natural nonlinear kinetic deformations of the covariant action could shift $f_{220}$ toward Kerr without introducing fine-tuned parameters. Here we close all three questions analytically and numerically (\texttt{0} free parameters, $G_{\mathrm{bare}} = 0$):
-\begin{enumerate}
-  \item \textbf{Exact All-Orders Nonlinear Vacuum BVP \& Unimodular No-Shear-Hair Theorem:} Varying \texttt{Paper I}'s full nonlinear covariant action on the general static spherically symmetric unimodular ansatz $ds_{\mathrm{eff}}^2 = -e^{-2\psi(r)}dt^2 + e^{+2\psi(r)}[e^{-2\sigma(r)}dr^2 + e^{+\sigma(r)}r^2 d\Omega^2]$ ($\det\tilde{\Sigma}_{ij} \equiv 1$), we prove that $\sqrt{-g_{\mathrm{eff}}}\,g_{\mathrm{eff}}^{rr} = r^2 e^{+2\sigma(r)}$ cancels $e^{\pm 2\psi(r)}$ identically to \textbf{all nonlinear orders} (\texttt{err = 4.50e-16}), while Williamson's unimodular divergence constraint $\bar{\nabla}_j\tilde{\Sigma}^{ij} = 0 \implies (r^3 e^{-2\sigma})' = 3 r^2 e^{\sigma}$ admits $e^{3\sigma(r)} = 1 + C/r^3$ and forces $\sigma(r) \equiv 0$ (\texttt{1.67e-16}) by interior throat regularity ($C \neq 0$ blows up as $r^{-3}$ at $r \to 0^+$). Solving the coupled two-point collocation BVP on $u = m/r \in [0.004, 2.80]$ confirms $\max\lvert\psi_{\mathrm{BVP}}(r) - m/r\rvert/(m/r) = 7.39\times 10^{-16}$.
-  \item \textbf{Lunar Laser Ranging ($\beta_{\mathrm{PPN}}$) No-Escape Theorem \& Planck-Scale Curvature Suppression:} Deforming the bulk kinetic weight to $M(\psi) = e^{-c_M\psi}$ yields $(e^{-c_M\psi}\psi')' = 0 \implies \beta_{\mathrm{PPN}} - 1 = -c_M/2$. Lunar Laser Ranging (\texttt{Williams, Turyshev \& Boggs 2004/2012}: $\lvert\beta_{\mathrm{PPN}} - 1\rvert < 8\times 10^{-5}$) restricts $\lvert c_M\rvert < 1.6\times 10^{-4}$, bounding any Solar-System-consistent ringdown shift adjustment to \textbf{$\lvert\Delta\delta f_{220}\rvert \le 0.00467\% < 0.01\%$}. Meanwhile, Planck-scale $\mathrm{SL}(3,\mathbb{R})/\mathrm{SO}(3)$ four-derivative terms are suppressed at astrophysical throats ($M \sim 62\,M_\odot$) by $(\ell_{\mathrm{UV}}/m)^2 = \mathbf{3.12\times 10^{-80}}$.
-  \item \textbf{Spin-Weighted BBH Population Forecast (\texttt{GWTC-3}, \texttt{O4a}, \texttt{O5}, \texttt{Einstein Telescope}) \& Resolution via Local Darboux Covariant Gluing (\texttt{Benchmark [134]}):} Averaging the exact Carter $s = 2$ global-chart spinning throat spectrum over the \texttt{GWTC-3} remnant spin distribution ($a_\ast \sim \mathcal{N}(0.68, 0.09^2)$) yields a falsifiable zero-parameter global-chart population shift $\langle\delta f_{220}\rangle_{\mathrm{BBH}} = \mathbf{-10.50\% \pm 2.88\%}$, corresponding to \textbf{\texttt{2.90\textbackslash{}sigma}} (\texttt{GWTC-3 pyRing}), \textbf{\texttt{3.25\textbackslash{}sigma}} (\texttt{GWTC-3 + O4a}), \textbf{\texttt{13.1\textbackslash{}sigma}} (\texttt{LVK A+ O5}, \texttt{\textasciitilde{}150} events), and \textbf{\texttt{70.0\textbackslash{}sigma}} (\texttt{Einstein Telescope}). Together with the LLR $\beta_{\mathrm{PPN}}$ no-escape theorem above, this proves that \textbf{no single-chart scalar kinetic deformation} can reconcile global flat-chart $e^{\pm 2\psi}$ throats with \texttt{LVK O4b GW250114} (\texttt{4.88\textbackslash{}sigma}--\texttt{8.22\textbackslash{}sigma} in \texttt{spsft\_spinning\_throat\_2d\_pde\_and\_gw250114\_derivation.md}), uniquely motivating \texttt{Paper I}'s \textbf{local Darboux covariant symplectic gluing closure} ($g_{\mathrm{eff}} = \bar{g}\exp(2\,\delta\hat{\Psi})$, Lovelock $C = +2$, Kerr exterior \texttt{0.20\textbackslash{}sigma} on \texttt{GW250114}).
-\end{enumerate}
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{1. Exact All-Orders Nonlinear Static Vacuum BVP \& Unimodular No-Shear-Hair Theorem}
-
-On $(T^\ast M_4, \Omega_{AB})$, the general static spherically symmetric metric compatible with Williamson's opposite-sign symplectic eigenvalues and unit spatial unimodular determinant $\det\tilde{\Sigma}_{ij} = 1$ in Cartesian coordinates $x^i = r n^i$ takes the form
-
-\[
-\tilde{\Sigma}_{ij}(r) = e^{\sigma(r)}\delta_{ij} + \left(e^{-2\sigma(r)} - e^{\sigma(r)}\right) n_i n_j, \qquad \det\tilde{\Sigma}_{ij} = e^{-2\sigma(r)}\left(e^{\sigma(r)}\right)^2 \equiv 1,
-\]
-
-with physical effective line element
-
-\[
-ds_{\mathrm{eff}}^2 = -e^{-2\psi(r)} c^2 dt^2 + e^{+2\psi(r)}\left[e^{-2\sigma(r)} dr^2 + e^{+\sigma(r)} r^2\left(d\theta^2 + \sin^2\theta\,d\varphi^2\right)\right].
-\]
-
-Evaluating the metric determinant and inverse radial metric component explicitly gives
-
-\[
-\sqrt{-g_{\mathrm{eff}}} = e^{-\psi(r)}\cdot e^{+3\psi(r)}\,r^2 \sin\theta = e^{+2\psi(r)}\,r^2\sin\theta, \qquad g_{\mathrm{eff}}^{rr} = e^{-2\psi(r)} e^{+2\sigma(r)},
-\]
-
-so the nonlinear covariant kinetic density cancels $e^{\pm 2\psi(r)}$ \textbf{identically at all orders in $(m/r)^n$}:
-
-\[
-\sqrt{-g_{\mathrm{eff}}}\,g_{\mathrm{eff}}^{rr} = r^2\sin\theta\,e^{+2\sigma(r)} \quad \left(\text{verified numerically to } 4.50\times 10^{-16}\right).
-\]
-
-Next, imposing Paper I's unimodular symplectic divergence constraint $\bar{\nabla}_j\tilde{\Sigma}^{ij} = 0$ on $\tilde{\Sigma}^{ij} = e^{-\sigma}\delta^{ij} + (e^{2\sigma} - e^{-\sigma}) n^i n^j$ yields the exact nonlinear radial ODE
-
-\[
-\frac{d}{dr}\!\left(r^2 e^{2\sigma(r)}\right) - 2 r e^{-\sigma(r)} = 0 \quad \Longleftrightarrow \quad \frac{d}{dr}\!\left(r^3 e^{3\sigma(r)}\right) = 3 r^2 \quad \Longrightarrow \quad e^{3\sigma(r)} = 1 + \frac{C}{r^3}.
-\]
-
-Any nonzero integration constant $C \neq 0$ produces a curvature singularity as $r \to 0^+$ (for instance, $C = 0.1 m^3$ drives $e^{3\sigma(0.05 m)} = 801.0$, whereas $C < 0$ pinches $\det\tilde{\Sigma}$ singular at finite $r = \lvert C\rvert^{1/3} > 0$). Smooth horizonless throat regularity across $r \in (0, \infty)$ uniquely fixes $C = 0 \implies \sigma(r) \equiv 0$, reducing the full nonlinear Euler--Lagrange equation $\frac{d}{dr}(r^2 e^{2\sigma}\psi') = 0$ to $(r^2\psi')' = 0 \implies \psi(r) \equiv m/r$. Direct collocation integration (\texttt{scipy.integrate.solve\_bvp}, \texttt{tol = 1e-13}) of the coupled nonlinear $(\psi, \sigma)$ system on compactified radius $u = m/r \in [0.004, 2.80]$ (\texttt{r/m in [0.357, 250]}, well inside the minimal area throat $r = m$) confirms:
-\begin{itemize}
-  \item Maximum unimodular shear hair $\max_r\lvert\sigma_{\mathrm{BVP}}(r)\rvert = \mathbf{1.67\times 10^{-16}}$;
-  \item Maximum nonlinear BVP collocation residual $= \mathbf{1.13\times 10^{-14}}$;
-  \item Maximum fractional deviation from $\psi(r) = m/r$: $\max_r\lvert\psi_{\mathrm{BVP}}(r) - m/r\rvert/(m/r) = \mathbf{7.39\times 10^{-16}}$.
-\end{itemize}
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{2. Lunar Laser Ranging ($\beta_{\mathrm{PPN}}$) No-Escape Bound on Kinetic Deformations}
-
-Could a non-minimal scalar kinetic weight $M(\psi) = e^{-c_M\psi}$ in $\mathcal{L}_{\mathrm{kin}} \propto M(\psi)\,g_{\mathrm{eff}}^{\mu\nu}\partial_\mu\psi\,\partial_\nu\psi$ deform the strong-field throat enough to erase the ringdown shift? Solving the deformed nonlinear vacuum equation $(r^2 e^{-c_M\psi}\psi')' = 0$ yields the exact closed-form solution
-
-\[
-\psi_{c_M}(r) = -\frac{1}{c_M}\ln\!\left(1 - \frac{c_M m}{r}\right) = \frac{m}{r} + \frac{c_M}{2}\frac{m^2}{r^2} + \mathcal{O}\!\left(\frac{m^3}{r^3}\right),
-\]
-
-whose $1/r^2$ post-Newtonian expansion shifts Eddington's 1PN nonlinearity parameter $g_{00} = -1 + 2\frac{m}{r} - 2\beta_{\mathrm{PPN}}\frac{m^2}{r^2} + \cdots$ by
-
-\[
-\beta_{\mathrm{PPN}}(c_M) - 1 = -\frac{c_M}{2}.
-\]
-
-Confronting this identity with Lunar Laser Ranging (\texttt{Williams, Turyshev \& Boggs 2004, PRL 93, 261101; 2012}, $\lvert\beta_{\mathrm{PPN}} - 1\rvert < 8.0\times 10^{-5}$) and 3rd-order Iyer--Will WKB $\ell = m = 2$ tensor QNMs across $c_M \in [-0.25, +1.00]$ establishes a strict \textbf{No-Escape Theorem}:
-
-\begingroup\small
-\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.121\textwidth} >{\raggedright\arraybackslash}p{0.133\textwidth} >{\raggedright\arraybackslash}p{0.175\textwidth} >{\raggedright\arraybackslash}p{0.097\textwidth} >{\raggedright\arraybackslash}p{0.113\textwidth} >{\raggedright\arraybackslash}p{0.113\textwidth} >{\raggedright\arraybackslash}p{0.188\textwidth}}
-\toprule
-\textbf{Kinetic Parameter $c_M$} & \textbf{PPN Shift $\beta_{\mathrm{PPN}} - 1$} & \textbf{Passes LLR ($\lvert\beta - 1\rvert < 8\times 10^{-5}$)?} & \textbf{Horizon Status} & \textbf{$\mathrm{Re}(M\omega_{220})$} & \textbf{$\mathrm{Im}(M\omega_{220})$} & \textbf{Static $\delta f_{220}$ vs. GR (\texttt{0.37367})} \\
-\midrule
-\endhead
-\texttt{-0.25000} & \texttt{+0.12500} & \texttt{False} (\texttt{1562x} ruled out) & Horizonless & \texttt{0.37590} & \texttt{0.08298} & \texttt{+0.595\%} \\
-\addlinespace[3pt]
-\textbf{\texttt{0.00000} (Canonical SPSFT)} & \textbf{\texttt{0.00000}} & \textbf{\texttt{True} (Exact $\beta_{\mathrm{PPN}} = 1$)} & \textbf{Horizonless Throat} & \textbf{\texttt{0.34540}} & \textbf{\texttt{0.08658}} & \textbf{\texttt{-7.566\%} (\texttt{WKB3}; \texttt{-7.22\%} Leaver)} \\
-\addlinespace[3pt]
-\textbf{\texttt{+0.00016} (LLR Boundary)} & \textbf{\texttt{-0.00008}} & \textbf{\texttt{True} (Marginal $1\sigma$ LLR)} & Micro-Horizon & \textbf{\texttt{0.34538}} & \textbf{\texttt{0.08658}} & \textbf{\texttt{-7.571\%} ($\lvert\Delta\delta f_{220}\rvert = 0.0047\%$)} \\
-\addlinespace[3pt]
-\texttt{+0.20000} & \texttt{-0.10000} & \texttt{False} (\texttt{1250x} ruled out) & Event Horizon & \texttt{0.32533} & \texttt{0.08883} & \texttt{-12.938\%} \\
-\addlinespace[3pt]
-\texttt{+1.00000} & \texttt{-0.50000} & \texttt{False} (\texttt{6250x} ruled out) & Event Horizon & \texttt{0.26753} & \texttt{0.09121} & \texttt{-28.405\%} \\
-\addlinespace[3pt]
-\bottomrule
-\end{longtable}
-\endgroup
-
-Every $c_M > 0$ (Yilmaz-type horizon-forming deformation) moves $\delta f_{220}$ \textbf{further negative} (\texttt{-12.9\%} to \texttt{-28.4\%}), whereas shifting $\delta f_{220}$ near zero (\texttt{c\_M \textbackslash{}approx -0.23}) violates Lunar Laser Ranging by \textbf{\texttt{> 1,400x}}. Within the LLR-allowed window $\lvert c_M\rvert \le 1.6\times 10^{-4}$, $\delta f_{220}$ is locked to \textbf{\texttt{0.00467\%}}, and four-derivative Planck-scale curvature terms are suppressed at $62\,M_\odot$ by $(\ell_{\mathrm{UV}}/m)^2 = 3.12\times 10^{-80}$.
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{3. Spin-Weighted BBH Population Forecast \& Sharp \texttt{LVK O5} Falsification Criterion}
-
-Integrating the exact Leaver continued-fraction spinning-throat shift $\delta f_{220}(a_\ast)$ over the \texttt{GWTC-3} binary-black-hole remnant spin distribution $a_\ast \sim \mathcal{N}(0.68, 0.09^2)$ yields a sharp, parameter-free multi-event test:
-\begin{itemize}
-  \item \textbf{Population Mean Ringdown Shift:} $\langle\delta f_{220}\rangle_{\mathrm{BBH}} = \mathbf{-10.495\%}$ (intrinsic spin-induced scatter $\sigma_{\mathrm{pop}} = 2.884\%$);
-  \item \textbf{Published \texttt{GWTC-3} \texttt{pyRing} (\texttt{Abbott et al. 2021, arXiv:2112.06861}, $\delta\hat{f}_{220} = +0.02 \pm 0.0425$):} \textbf{\texttt{2.90\textbackslash{}sigma}} tension;
-  \item \textbf{Combined \texttt{GWTC-3 + O4a} Stacked Ringdown Estimate ($\pm 3.5\%$):} \textbf{\texttt{3.25\textbackslash{}sigma}} tension;
-  \item \textbf{\texttt{LVK A+ O5} (\texttt{\textasciitilde{}150} high-SNR ringdowns, $\sigma_{\mathrm{hier}} \approx 0.8\%$):} \textbf{\texttt{13.1\textbackslash{}sigma} discriminating falsification or confirmation};
-  \item \textbf{\texttt{Einstein Telescope} / \texttt{Cosmic Explorer} ($\sigma_{\mathrm{hier}} \approx 0.15\%$):} \textbf{\texttt{70.0\textbackslash{}sigma}}.
-\end{itemize}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{../../output/fig111_spsft_nonlinear_throat_bvp_and_lvk_hierarchy.png}
-\caption{Nonlinear Static Throat BVP and LVK Hierarchy}
-\end{figure}
-
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{References}
-
-\begin{enumerate}
-  \item \textbf{Papapetrou, A.} (1954), \textit{Z. Phys.} \textbf{139}, 518; \textbf{Boonserm, P., Ng, T., Simpson, A. \& Visser, M.} (2018), \textit{Phys. Rev. D} \textbf{98}, 084048.
-  \item \textbf{Iyer, S. \& Will, C. M.} (1987), \textit{Phys. Rev. D} \textbf{35}, 3621; \textbf{Leaver, E. W.} (1985), \textit{Proc. R. Soc. Lond. A} \textbf{402}, 285.
-  \item \textbf{Williams, J. G., Turyshev, S. G. \& Boggs, D. H.} (2004), \textit{Phys. Rev. Lett.} \textbf{93}, 261101; (2012), \textit{Class. Quantum Grav.} \textbf{29}, 184004.
-  \item \textbf{Abbott, R., et al. [LVK Collaboration]} (2021), \textit{Tests of General Relativity with GWTC-3}, \texttt{arXiv:2112.06861}.
-\end{enumerate}
-
-% =============================================================================
-% Part 5: spsft_spinning_throat_2d_pde_and_gw250114_derivation.md
+% Part 2: spsft_spinning_throat_2d_pde_and_gw250114_derivation.md
 % =============================================================================
 \clearpage
 \section{Two-Potential $(\psi_0,\psi_s)$ Horizonless-Spectroscopy Trichotomy, Exact 2D Stationary Axisymmetric Spinning-Throat PDE, Local Darboux $C = +2$ Covariant Gluing Closure, and Confrontation with \texttt{GW250114} (\texttt{SPSFT Paper I} Strong-Field Synthesis)}
@@ -730,7 +360,7 @@ giving $\Delta\theta_{2\mathrm{PN}}^{\mathrm{Darboux}}(R_\odot) = \frac{15\pi}{4
 \end{enumerate}
 
 % =============================================================================
-% Part 6: spsft_nonlinear_cauchy_symmetric_hyperbolicity_derivation.md
+% Part 3: spsft_nonlinear_cauchy_symmetric_hyperbolicity_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT Foundational Mathematical-Relativity Derivation: First-Order Friedrichs Symmetric Hyperbolicity, Hughes--Kato--Marsden $H^s$ Cauchy Well-Posedness, and Excision-Free Pure-Vacuum $3+1\mathrm{D}$ Two-Throat Coalescence}
@@ -815,7 +445,7 @@ Defining $\tilde{\gamma}_2 \equiv \gamma_2\alpha / M = \gamma_2 e^{\psi_s}$ and 
 \end{enumerate}
 
 % =============================================================================
-% Part 7: spsft_trilogy_part1_emergent_gravity_from_overlapping_uncertainty.md
+% Part 4: spsft_trilogy_part1_emergent_gravity_from_overlapping_uncertainty.md
 % =============================================================================
 \clearpage
 \section{Symplectic Phase-Space Field Theory (Part I): Relativistic Gravitation from Covariant Cotangent-Bundle Symplectic Geometry --- Variational Action, Binary-Pulsar Quadrupole Derivation, Solar System Metrology, and Strong-Field Cores ($G_{\text{bare}} = 0$)}
@@ -863,7 +493,7 @@ Specifically, SPSFT operates through four tightly coupled physical mechanisms go
 
 \textbf{Clarifying Classical Field Superposition vs. Quantum Uncertainty \& Relation to Emergent-Gravity Literature:}
 
-1. \textbf{Role of $\hbar$ vs. Classical Linear Field Interaction ($2\nabla\psi_A\cdot\nabla\psi_B$):} Quantum phase-space kinematics ($\hbar$) enters \texttt{SPSFT} in three specific places: (a) Williamson's (1936) symplectic eigenvalue theorem on $(T^\ast M_4, \Omega = dx^\mu \wedge dp_\mu)$, which locks opposite-sign temporal and spatial exponents $ds^2 = -e^{-2\psi}c^2 dt^2 + e^{+2\psi}\tilde{\Sigma}_{ij}\,dx^i dx^j$ ($\gamma_{\mathrm{PPN}} = 1$), (b) two-body Compton WKB barrier tunneling $\alpha_{\mathrm{unc}}^{(2\text{-body})} \propto \exp(-3/(4\alpha_{\mathrm{EM}}))$, which fixes $\ell_{\mathrm{UV}}$ and $G_{\mathrm{SPSFT}} = \ell_{\mathrm{UV}}^2 c^3/\hbar$, and (c) horizon Bose--Einstein statistics $\nu_{\mathrm{BE}}(y) = (1 - e^{-\sqrt{y}})^{-1}$ at $a_0 = cH_0/(\pi\sqrt{3})$. Once $G_{\mathrm{SPSFT}}$ absorbs $\hbar$, the cross-term $\frac{c^4}{8\pi G_{\mathrm{SPSFT}}}\int 2\nabla\psi_A\cdot\nabla\psi_B\,d^3x$ is \textbf{standard classical linear field interaction energy} ($+U_{AB} - 2U_{AB} = -U_{AB}$), exactly as in Poisson electrostatics or Newtonian potential theory---it does \textit{not} require macroscopic bodies $A$ and $B$ to have overlapping single-particle quantum wavefunctions $|\Psi_B|^2$.
+1. \textbf{Role of $\hbar$, Geometric Units ($\kappa_{\mathrm{unc}} \equiv G_{\mathrm{eff}}/c^4$), and Classical Linear Field Interaction ($2\nabla\psi_A\cdot\nabla\psi_B$ vs. Matter Wavefunction Overlap):} Quantum phase-space kinematics ($\hbar$) enters \texttt{SPSFT} in three specific places: (a) Williamson's (1936) symplectic eigenvalue theorem on $(T^\ast M_4, \Omega = dx^\mu \wedge dp_\mu)$, which locks opposite-sign temporal and spatial exponents $ds^2 = -e^{-2\psi}c^2 dt^2 + e^{+2\psi}\tilde{\Sigma}_{ij}\,dx^i dx^j$ ($\gamma_{\mathrm{PPN}} = 1$), (b) two-body Compton WKB barrier tunneling $\alpha_{\mathrm{unc}}^{(2\text{-body})} \propto \exp(-3/(4\alpha_{\mathrm{EM}}))$ in \texttt{Papers IV-V}, which models $\ell_{\mathrm{UV}}$ and $G_{\mathrm{SPSFT}} = \ell_{\mathrm{UV}}^2 c^3/\hbar$ (note that in standalone macroscopic \texttt{Papers I-III}, writing $\kappa_{\mathrm{unc}} \equiv G_{\mathrm{eff}}/c^4$ and $r_{\mathrm{unc}}(M) \equiv \kappa_{\mathrm{unc}}Mc^2 = G_{\mathrm{eff}}M/c^2$ is a \textbf{geometric-units reparameterization} of Newton's constant, not an independent dynamical elimination of $G$; whether $G$ is emergent is tested solely by the microscopic derivation of $\ell_{\mathrm{UV}}/M_{\mathrm{UV}}$ in \texttt{Papers IV-V}), and (c) horizon Bose--Einstein statistics $\nu_{\mathrm{BE}}(y) = (1 - e^{-\sqrt{y}})^{-1}$ at $a_0 = cH_0/(\pi\sqrt{3})$. Once $G_{\mathrm{SPSFT}}$ absorbs $\hbar$, each subatomic constituent $i$ sources a \textbf{massless classical $1/r$ phase-space/metric dressing potential} $\psi_i(\mathbf{x}) = r_{\mathrm{unc}}(m_i)/|\mathbf{x} - \mathbf{x}_i|$ (analogous to an electrostatic Coulomb tail, embedded as the non-propagating elliptic-constrained scalar potential inside the spin-2 Einstein--Hilbert action so $\gamma_{\mathrm{PPN}} = +1$ and GW energy is positive definite), and the cross-term $\frac{c^4}{8\pi G_{\mathrm{SPSFT}}}\int 2\nabla\psi_A\cdot\nabla\psi_B\,d^3x$ is \textbf{standard classical linear Poisson field interaction energy} ($+U_{AB} - 2U_{AB} = -U_{AB}$)---it is \textit{not} a Hilbert-space inner product $\langle\Psi_A \mid \Psi_B\rangle$ of short-range femtometer/nanometer Schr\"{o}dinger matter wavefunctions.
 
 2. \textbf{Comparison with Prior Emergent \& Entropic Gravity Proposals:} \texttt{SPSFT} stands in the lineage of \textbf{Sakharov (1967)}, \textbf{Jacobson (1995, \textit{PRL} 75, 1260)}, \textbf{Milgrom (1999, \textit{Phys. Lett. A} 253, 273)}, \textbf{Padmanabhan (2010, \textit{Rep. Prog. Phys.} 73, 046901)}, and \textbf{Verlinde (2011, \textit{JHEP} 04, 029; 2017, \textit{SciPost Phys.} 2, 016)}, while addressing four open challenges of earlier entropic-gravity frameworks: (i) \textbf{Kobakhidze (2011, \textit{PRD} 83, 021502)} demonstrated that entropic holographic-screen forces induce irreversible decoherence incompatible with Colella--Overhauser--Werner (\texttt{COW}) gravitational quantum interferometry, whereas \texttt{SPSFT} derives a conservative Hamiltonian action $S_{\mathrm{SPSFT}}[\Sigma_{\mu\nu}, \Psi_{\mathrm{SM}}]$ that preserves unitary Schr\"{o}dinger/Dirac phase evolution ($\Delta\Phi_{\mathrm{COW}} = 54.33\text{ rad}$); (ii) \textbf{Lelli, McGaugh \& Schombert (2017, \textit{MNRAS} 468, L68)} showed that Verlinde's (2017) apparent-dark-matter integral disagrees systematically with inner dwarf and spiral rotation curves in SPARC, whereas \texttt{SPSFT}'s Bose--Einstein QUMOND response $\nu_{\mathrm{BE}}(y) = (1 - e^{-\sqrt{y}})^{-1}$ matches the 175-galaxy SPARC RAR and 12 X-COP galaxy clusters; (iii) whereas Jacobson (1995), Padmanabhan (2010), and Verlinde (2011, 2017) take $G$ (or horizon entropy density $1/(4\ell_P^2)$) as an empirical postulate, \texttt{SPSFT} derives $\ell_{\mathrm{UV}}$ from subatomic WKB tunneling; and (iv) \texttt{SPSFT} derives binary-pulsar 2.5PN quadrupole radiation ($\mathcal{C}_{\mathrm{rad}} = 1/5$) and pre-recombination CMB acoustic oscillations directly from its covariant action.
 
@@ -1711,7 +1341,7 @@ At 2PN order, $e^{2\psi} = 1 + 2\psi + \frac{3}{2}\epsilon_{\text{2PN}}\psi^2$ h
 \end{itemize}
 
 % =============================================================================
-% Part 8: spsft_paper1_macroscopic_uncertainty_dynamics.md
+% Part 5: spsft_paper1_macroscopic_uncertainty_dynamics.md
 % =============================================================================
 \clearpage
 \section{Symplectic Phase-Space Field Theory I: 4D Phase-Space Action, Solar System 1PN/2PN Metrology, Galaxies, Cluster Collisions, and Zero-Gravity Cosmology}
@@ -2283,7 +1913,7 @@ Exported programmatically by \texttt{export\_causal\_dependency\_graph} into \te
 \end{enumerate}
 
 % =============================================================================
-% Part 9: spsft_wetterich_frg_6field_action_derivation.md
+% Part 6: spsft_wetterich_frg_6field_action_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT v1.0.0 Technical Derivation --- Suite [77] / Verification Gate 54: Explicit Wetterich Functional Renormalization Group (\texttt{FRG}) Derivation of the 6-Field Action, Hubbard--Stratonovich 1PI Equivalence \& Ostrogradsky-Ghost-Free Hamiltonian Positivity}
@@ -2452,7 +2082,7 @@ Evaluating \texttt{\_eval\_1field\_nonlocal\_1pi\_operator} (with \textbf{zero} 
 \end{enumerate}
 
 % =============================================================================
-% Part 10: spsft_sigma_merger_multilevel_fmr_gwosc_derivation.md
+% Part 7: spsft_sigma_merger_multilevel_fmr_gwosc_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT Suite [60] / Verification Gate 37 (v4.0.0): Multi-Level ($256^3$-Effective BBH \& Quarter-km BNS) Berger--Oliger 3+1D $\Sigma_{\mu\nu}$ FMR, Multi-Event SHA-256 GWOSC Catalog \& 3-Detector Polarization}
@@ -2777,7 +2407,7 @@ For \texttt{GW170814}, the \texttt{L1 -> H1} arrival lag convention is $t_{\text
 \end{enumerate}
 
 % =============================================================================
-% Part 11: spsft_bns_viscous_torus_lvk_o4a_gw230529_derivation.md
+% Part 8: spsft_bns_viscous_torus_lvk_o4a_gw230529_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT v1.0.0 -- Suite [105] / Verification Gate 82 Derivation: Post-Merger 2D Axisymmetric Viscous + Neutrino + $^4\text{He}$-Recombination Torus Secular Wind (\texttt{AT2017gfo}) and \texttt{LVK O4a} \texttt{GW230529\_181500} Lower-Mass-Gap (\texttt{3.6 + 1.4 M\_sun}) \texttt{NSBH} Closure (\texttt{F294--F297})}
@@ -2904,7 +2534,7 @@ To verify numerical convergence of the coupled viscous-spreading, \texttt{NDAF -
 \end{enumerate}
 
 % =============================================================================
-% Part 12: spsft_end_to_end_3d_bns_mri_kilonova_lvk_o4b_derivation.md
+% Part 9: spsft_end_to_end_3d_bns_mri_kilonova_lvk_o4b_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT v1.0.0 -- Suite [117] / Verification Gate 94 Derivation: End-to-End 3D BNS Merger $\to$ 3D MRI Torus $\to$ Polarized \texttt{Stages I--IV} Sobolev Monte Carlo Kilonova Pipeline, \texttt{GW190425} Prompt Collapse, and \texttt{LVK O4a/O4b} 2PN Phasing Confrontation (\texttt{F342--F345})}
@@ -3018,7 +2648,7 @@ Consequently:
 \end{itemize}
 
 % =============================================================================
-% Part 13: spsft_zero_g_bloch_crystal_solids_prem_core_derivation.md
+% Part 10: spsft_zero_g_bloch_crystal_solids_prem_core_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT v1.0.0 -- Suite [101] / Verification Gate 78 Derivation: Zero-$G$ Periodic 3D Bloch Crystal Solids, Quantum Phonon Debye Thermodynamics, and High-Pressure (\texttt{360 GPa}) Earth \texttt{PREM} Inner-Core Seismology Closure (\texttt{F278--F281})}
@@ -3180,7 +2810,7 @@ To guarantee discretization independence across both reciprocal Brillouin-zone m
 \end{enumerate}
 
 % =============================================================================
-% Part 14: spsft_quasiparticle_g0w0_highpt_prem_transitions_derivation.md
+% Part 11: spsft_quasiparticle_g0w0_highpt_prem_transitions_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT v1.0.0 -- Suite [113] / Verification Gate 90 Derivation: Quasiparticle \texttt{G0W0} + \texttt{ACFDT-RPA} Screened-Exchange Crystalline Solids (\texttt{C, Si, Al, Cu, MgO}) and High-$P,T$ (\texttt{5,500 K}) Anharmonic Zero-$G$ \texttt{PREM} \texttt{410/660 km} \& \texttt{5,150 km} \texttt{ICB} Transitions (\texttt{F326--F329})}
@@ -3285,6 +2915,379 @@ python -B verify_quasiparticle_g0w0_highpt_prem_transitions.py
   \item Hedin, L. (1965), \textit{Phys. Rev.} \textbf{139}, A796; Hybertsen, M. S. \& Louie, S. G. (1986), \textit{PRB} \textbf{34}, 5390 [\texttt{G0W0} \texttt{GPP} quasiparticle band gaps].
   \item Katsura, T. et al. (2004), \textit{JGR} \textbf{109}, B02209; Katsura, T. et al. (2010), \textit{PEPI} \textbf{183}, 212 [\texttt{410/660 km} mantle phase transitions].
   \item Anzellini, S. et al. (2013), \textit{Science} \textbf{340}, 464 [\texttt{hcp-Fe} laser-heated DAC melting]; Dziewonski, A. M. \& Anderson, D. L. (1981), \textit{PEPI} \textbf{25}, 297 [\texttt{PREM}].
+\end{enumerate}
+
+\clearpage
+\appendix
+
+% =============================================================================
+% Part 12: spsft_strong_field_throat_eht_freezeout_and_lvk_o4a_derivation.md
+% =============================================================================
+\clearpage
+\section{Retired Global Flat-Chart Horizonless Throat Ablation (Superseded by Local-Darboux C = +2 Kerr Exterior): SPSFT Foundational Strong-Field Derivation: Boonserm--Visser Exponential Throat Geometry, Non-Stationary EHT Surface Freeze-Out, and Canonical \texttt{A1\_ADM} 2PN Phasing \& Ringdown QNMs vs. \texttt{LVK O3+O4a}}
+
+\textbf{Executable Solver:} \texttt{spsft/benchmarks/spsft\_strong\_field\_throat\_eht\_and\_lvk\_o4a.py}\\
+\textbf{Standalone Verifier:} \texttt{verify\_spsft\_strong\_field\_throat\_eht\_and\_lvk\_o4a.py}\\
+\textbf{Frozen Continuum Archive:} \texttt{spsft\_strong\_field\_throat\_eht\_and\_lvk\_o4a\_results.json}\\
+\textbf{Diagnostic Figure:} \texttt{output/fig103\_spsft\_strong\_field\_throat\_eht\_lvk\_o4a.png}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\begin{quote}
+\textbf{[IMPORTANT]} 
+
+\textbf{Architectural Role in \texttt{SPSFT Paper I} (Global Single-Chart Exponential Limit vs. Local Darboux Covariant Gluing):}
+
+This chapter analyzes the \textbf{global flat-Minkowski single-chart exponential limit} ($g_{\mu\nu} = \eta_{\mu\alpha}[\exp(2\hat{\Psi})]^\alpha{}_\nu$, $\Delta \equiv \psi_0 - \psi_s = 0$). In the weak- and intermediate-field regimes ($u = GM/(rc^2) \ll 1$), this single-chart form is exact across 1PN Solar System dynamics and 2.5PN binary-pulsar quadrupole radiation ($\mathcal{C}_{\mathrm{rad}} = 1/5$). When extrapolated into the strong-field horizon regime ($u \sim 1$), however, companion synthesis \texttt{spsft\_spinning\_throat\_2d\_pde\_and\_gw250114\_derivation.md} (\texttt{Benchmark [134]}) proves that \texttt{LVK O4b GW250114} (\texttt{arXiv:2509.08054}) rules out the global flat-chart spinning throat (\texttt{227.08 Hz}, \texttt{4.88sigma-8.22sigma}), whereas promoting Williamson's exponential relation to a \textbf{local Darboux tangent-fiber principle} ($g_{\mathrm{eff}} = \bar{g}\exp(2\,\delta\hat{\Psi})$ + 4D Lovelock uniqueness + unimodular $\Lambda_{\mathrm{bare}} = 0$, $C = +2$) yields exact Kerr exterior spectroscopy (\texttt{250.54 Hz}, \texttt{0.20sigma}), $a_2^{\mathrm{Darboux}} = 7/4$ at 2PN, and Planck-curvature interior regularization ($r_{\mathrm{core}} \ll r_+$) while preserving \texttt{Paper I}'s 4D Macroscopic Firewall.
+\end{quote}
+
+\subsection{1. Strong-Field Astrophysics \& Gravitational-Wave Peer-Review Questions Addressed}
+
+Because Symplectic Phase-Space Field Theory (\texttt{SPSFT}) dresses Minkowskian phase space with opposite-sign temporal and spatial exponents via Williamson's symplectic eigenvalue theorem, static spherically symmetric sources generate the isotropic exponential line element ($r_{\mathrm{unc}} \equiv G M / c^2$ in \texttt{Empirical-G Firewall Mode}, or $\kappa_{\mathrm{unc}} M c^2$ in \texttt{Derived Mode}):
+
+\[
+ds^2 = -e^{-2 r_{\mathrm{unc}}/r}\,c^2 dt^2 + e^{+2 r_{\mathrm{unc}}/r}\left(dr^2 + r^2 d\theta^2 + r^2\sin^2\theta\,d\phi^2\right).
+\]
+
+While this static isotropic exponential line element---originally studied in scalar/tensorial gravity by \textbf{Papapetrou (1954, \textit{Z. Phys.} 139, 518)} and \textbf{Yilmaz (1958, \textit{Phys. Rev.} 111, 1417)}, and analyzed as a horizonless traversable-wormhole geometry by \textbf{Boonserm, Ngampitipan, Simpson \& Visser (2018, \textit{Phys. Rev. D} 98, 084048)}---matches General Relativity identically at 1PN ($\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1$) and, once embedded in SPSFT's unimodular cotangent-bundle tensor $\tilde{\Sigma}_{ij} \in \mathrm{SL}(3,\mathbb{R})/\mathrm{SO}(3)$, reproduces standard GR 2.5PN quadrupole radiation ($\mathcal{C}_{\mathrm{rad}} = 1/5$ via \texttt{spsft\_binary\_pulsar\_quadrupole\_derivation.py}, avoiding pure-scalar Yilmaz wave-zone pathologies), a relativity and strong-field astrophysics referee will test three sharp strong-field consequences where SPSFT departs from GR:
+
+\begin{enumerate}
+  \item \textbf{Horizonless Throat Geometry \& EHT Shadows:} What is the global spatial geometry inside the photon sphere $r_{\mathrm{ph}} = 2 r_{\mathrm{unc}}$, and do the \texttt{M87*} and \texttt{Sgr A*} shadow predictions depend on subatomic \texttt{Journal IV} inputs?
+  \item \textbf{The Broderick--Loeb--Narayan Steady-State Thermal-Surface Bound (\texttt{Sgr A*} \& \texttt{M87*}):} In a stationary ($\partial_t = 0$) spacetime, Killing energy conservation $\nabla_\mu (T^\mu{}_\nu \xi_{(t)}^\nu) = 0$ implies that gravitational redshift $e^{-2\psi}$ \textbf{alone cannot reduce steady-state bolometric luminosity at infinity} if accreting gas thermalizes on a hard stationary crust ($L_\infty^{\mathrm{steady}} = \dot{M}c^2$). How does the exponential metric satisfy the stringent Event Horizon Telescope (\texttt{EHT} 2022 Sgr A\textit{ Paper VI, }ApJL* \textbf{930}, L17: $\epsilon_{\mathrm{surf}} \lesssim 1.8\times 10^{-6}$) infrared luminosity bound without invoking steady-state Killing-flux non-conservation?
+  \item \textbf{Conservative 2PN Binary Phasing (\texttt{a\_2 = 2} vs. \texttt{7/4}) \& Ringdown QNMs vs. \texttt{LVK O3+O4a}:} Why does the $+6.67\%$ 2PN optical refraction excess ($a_2^{\mathrm{SPSFT}} = 2$ vs. $a_2^{\mathrm{GR}} = 7/4$ for null rays) remain within tight \texttt{LVK GWTC-3 + O4a} multi-event bounds ($|\delta\hat{\varphi}_4| \le 0.07$) for massive binary black holes (\texttt{GW150914}, \texttt{GW190814}, \texttt{GW230529}) under a single unambiguous covariant action (\texttt{A1\_ADM})?
+\end{enumerate}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../../output/fig103_spsft_strong_field_throat_eht_lvk_o4a.png}
+\caption{Figure 101: Boonserm-Visser Exponential Throat, Sgr A* Hubble-Time Freeze-Out, and Canonical A1\_ADM Phasing vs. LVK O4a}
+\end{figure}
+
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{2. Sector 1: Boonserm--Visser Minimal Spatial Throat \& Empirical-$G$ Firewall EHT Audit}
+
+As established analytically for the exponential metric by Boonserm, Ngampitipan, Simpson \& Visser (2018, \textit{Phys. Rev. D} \textbf{98}, 084048), transforming from the isotropic coordinate $r$ to the physical 2-sphere areal radius $R_{\mathrm{areal}}(r) = \sqrt{g_{\theta\theta}(r)}$ yields:
+
+\[
+R_{\mathrm{areal}}(r) = r\,e^{+r_{\mathrm{unc}}/r}, \qquad \frac{d R_{\mathrm{areal}}}{dr} = e^{r_{\mathrm{unc}}/r}\left(1 - \frac{r_{\mathrm{unc}}}{r}\right), \qquad \frac{d^2 R_{\mathrm{areal}}}{dr^2}\bigg|_{r = r_{\mathrm{unc}}} = \frac{e}{r_{\mathrm{unc}}} > 0.
+\]
+
+\begin{enumerate}
+  \item \textbf{Smooth Minimal-Area Throat Inside the Photon Sphere:} Rather than terminating at a curvature singularity or hard crust outside $r_{\mathrm{unc}}$, $R_{\mathrm{areal}}(r)$ attains a smooth flare-out minimum throat at $r_{\mathrm{throat}} = r_{\mathrm{unc}}$ with physical circumference radius $R_{\mathrm{throat}} = e\,r_{\mathrm{unc}} = 2.71828\,r_{\mathrm{unc}}$, strictly inside the unstable circular photon sphere $\frac{d}{dr}(r e^{2 r_{\mathrm{unc}}/r}) = 0 \implies r_{\mathrm{ph}} = 2\,r_{\mathrm{unc}}$ ($R_{\mathrm{ph}} = 2\sqrt{e}\,r_{\mathrm{unc}} = 3.29744\,r_{\mathrm{unc}}$) and timelike ISCO $r_{\mathrm{ISCO}} = (3 + \sqrt{5})\,r_{\mathrm{unc}} = 5.23607\,r_{\mathrm{unc}}$.
+  \item \textbf{Critical Impact Parameter \& Macroscopic Firewall Verification:} Integrating exact 2nd-order null geodesics $\frac{d^2 u}{d\phi^2} = \frac{2}{b^2}e^{4u} - u$ ($u = r_{\mathrm{unc}}/r$) via \texttt{DOP853} (\texttt{rtol = 1e-12}) confirms logarithmic whirl-orbit divergence at $b_{\mathrm{crit}} = 2e\,r_{\mathrm{unc}} = 5.43656\,r_{\mathrm{unc}}$ ($+4.627\%$ above Schwarzschild $3\sqrt{3}\,r_{\mathrm{unc}}$). Evaluating \texttt{Sgr A*} and \texttt{M87*} in \textbf{Empirical-$G$ Firewall Mode} (\texttt{CODATA 2022} $G$, zero \texttt{Part IV} inputs) yields $\theta_{\mathrm{sh}}(\mathrm{Sgr\,A^\ast}) = 52.61\,\mu\mathrm{as}$ (\texttt{+0.35sigma} on the EHT Keck+GRAVITY combined prior; \texttt{54.52 uas}, \texttt{+1.18sigma} on GRAVITY-only) vs. EHT $51.8 \pm 2.3\,\mu\mathrm{as}$ and $\theta_{\mathrm{sh}}(\mathrm{M87^\ast}) = 41.53\,\mu\mathrm{as}$ (\texttt{-0.16sigma} vs. EHT $42.0 \pm 3.0\,\mu\mathrm{as}$), agreeing with \texttt{Derived Mode} to \texttt{61.5 ppm} (\texttt{< 0.002sigma\_EHT}).
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{3. Sector 2: Closing the Broderick--Loeb--Narayan Objection Without Violating Killing Flux Conservation}
+
+We explicitly reject naive steady-state redshift arguments ($L_\infty / L_{\mathrm{acc}} = e^{-2\psi}$): in any stationary ($\partial_t = 0$) geometry, $\nabla_\mu(T^\mu{}_t) = 0$ dictates that steady-state thermalization on a stationary hard surface would re-radiate $L_\infty^{\mathrm{bol}} = \dot{M}c^2$ to infinity. Instead, the exponential metric satisfies the Broderick, Loeb \& Narayan (2009, \textit{ApJ} \textbf{701}, 1357), Lu et al. (2017, \textit{MNRAS} \textbf{468}, 910), and EHT Sgr A\textit{ Paper VI (2022, }ApJL* \textbf{930}, L17, \S{}5) bounds via two exact mechanisms:
+
+\begin{enumerate}
+  \item \textbf{Pure Vacuum Exponential Throat ($\epsilon_{\mathrm{surf}} \equiv 0$):} In the pure exponential solution $\psi(r) = r_{\mathrm{unc}}/r$, there is \textbf{no hard surface} at $r \ge r_{\mathrm{unc}}$; accreting plasma traverses the smooth throat $r = r_{\mathrm{unc}}$ advectively just as in an ADAF crossing an event horizon.
+  \item \textbf{UV-Regulated Core at $\psi_{\max} = r_{\mathrm{unc}}/r_{\mathrm{core}} > 1$ --- Non-Stationary Hubble-Time Freeze-Out ($\Delta t_{\mathrm{echo}} > t_H$):} Suppose UV phase-space saturation places a reflective or thermalizing boundary deep inside the throat at $\psi_{\max} \gg 1$. Along a radial null ray ($ds^2 = 0 \implies c\,dt = \pm e^{2\psi(r)} dr$), the \textbf{coordinate round-trip time} from the photon sphere $r_{\mathrm{ph}} = 2 r_{\mathrm{unc}}$ down to $r_{\mathrm{core}} = r_{\mathrm{unc}}/\psi_{\max}$ and back out to $r_{\mathrm{ph}}$ is:
+\end{enumerate}
+
+\[
+\Delta t_{\mathrm{echo}}(\psi_{\max}) = \frac{2}{c}\int_{r_{\mathrm{unc}}/\psi_{\max}}^{2 r_{\mathrm{unc}}} e^{2 r_{\mathrm{unc}}/r}\,dr = \frac{2 r_{\mathrm{unc}}}{c}\int_{1/2}^{\psi_{\max}} \frac{e^{2u}}{u^2}\,du,
+\]
+
+while photons emitted isotropically in the local static orthonormal frame at $r_{\mathrm{core}}$ only escape over the $r_{\mathrm{ph}} = 2 r_{\mathrm{unc}}$ barrier within the narrow escape cone $\sin\chi_{\mathrm{crit}}(\psi_{\max}) = \frac{b_{\mathrm{crit}}}{r_{\mathrm{core}} e^{2\psi_{\max}}} = 2e\,\psi_{\max}\,e^{-2\psi_{\max}}$ ($f_{\mathrm{esc}} \simeq e^2\psi_{\max}^2 e^{-4\psi_{\max}}$; Carballo-Rubio et al. 2018, 2022). Solving $\Delta t_{\mathrm{echo}}(\psi_{\max}) = t_H \equiv 13.8\text{ Gyr}$ via Brent root-finding gives:
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.156\textwidth} >{\raggedright\arraybackslash}p{0.179\textwidth} >{\raggedright\arraybackslash}p{0.224\textwidth} >{\raggedright\arraybackslash}p{0.195\textwidth} >{\raggedright\arraybackslash}p{0.186\textwidth}}
+\toprule
+\textbf{Compact Source} & \textbf{Gravitational Time $\tau_{\mathrm{unc}} = G M / c^3$} & \textbf{Threshold $\psi_{\max}$ for $\Delta t_{\mathrm{echo}} > t_H$ (\texttt{13.8 Gyr})} & \textbf{UV Ceiling $\psi_{\mathrm{UV}} = \ln(M / M_{\mathrm{UV}})$} & \textbf{Status vs. EHT / LIGO Echo Bounds} \\
+\midrule
+\endhead
+\textbf{\texttt{Sgr A*} ($4.154\times 10^6\,M_\odot$)} & \texttt{20.46 s} & \textbf{$\psi_{\max} = 21.86$} & \texttt{101.66} ($\Delta t_{\mathrm{echo}} \sim 10^{86}\text{ s}$) & \textbf{Non-stationary ($\Delta t_{\mathrm{echo}} \gg t_H$)} \\
+\addlinespace[3pt]
+\textbf{\texttt{M87*} ($6.5\times 10^9\,M_\odot$)} & \texttt{3.202\textbackslash{}times 10\textasciicircum{}4 s} & \textbf{$\psi_{\max} = 18.14$} & \texttt{109.01} ($\Delta t_{\mathrm{echo}} \sim 10^{95}\text{ s}$) & \textbf{Non-stationary ($\Delta t_{\mathrm{echo}} \gg t_H$)} \\
+\addlinespace[3pt]
+\textbf{\texttt{GW150914} Remnant ($62\,M_\odot$)} & \texttt{3.054\textbackslash{}times 10\textasciicircum{}\{-4\} s} & \textbf{$\psi_{\max} = 27.97$} & \texttt{90.54} ($\Delta t_{\mathrm{echo}} \sim 10^{72}\text{ s}$) & \textbf{Zero prompt post-merger echoes} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+Because even a single null round-trip exceeds the $13.8\text{ Gyr}$ age of the Universe for all $\psi_{\max} \ge 21.86$ on \texttt{Sgr A*} (whereas UV Planck saturation occurs at $\psi_{\mathrm{UV}} \sim 90\text{--}109$), \textbf{stationary thermal equilibrium ($\partial_t = 0$) is never reached within cosmic history}, resolving the Broderick--Narayan bound consistently with exact local energy-momentum conservation.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{4. Sector 3: Canonical Unimodular \texttt{A1\_ADM} 2PN Phasing vs. \texttt{LVK O3+O4a} \& Ringdown QNMs}
+
+Locking onto the \textbf{single canonical unimodular action (\texttt{CUFD\_A1\_ADM})} derived in \texttt{spsft\_binary\_pulsar\_quadrupole\_derivation.py} ($\tilde{\Sigma}_{ij} = [\exp(2\hat{\gamma})]_{ij} \in SL(3,\mathbb{R})/SO(3)$ with $\lambda_{\mathrm{TT}} = 2$ plus exponential trace $e^{\pm 2\psi}$), two-body Fokker reduction shows why conservative binary phasing is tightly screened compared to null light deflection:
+\begin{itemize}
+  \item \textbf{Optical Null Rays ($+6.67\%$ at 2PN):} Massless photons probe the pure conformal refractive index $n_{\mathrm{opt}}(\psi) = e^{2\psi} = 1 + 2\psi + 2\psi^2 + \cdots$ ($a_2^{\mathrm{SPSFT}} = 2$ vs. isotropic Schwarzschild $a_2^{\mathrm{GR}} = 7/4$).
+  \item \textbf{Two-Body Massive Inspiral (\texttt{|\textbackslash{}delta\textbackslash{}hat\{\textbackslash{}varphi\}\_4| \textbackslash{}le 0.0235} Across Quasi-Equal-Mass Binaries $\eta \in [0.20, 0.25]$):} In the two-body ADM-TT Hamiltonian, gravitomagnetic vector shift ($\Sigma_{0i}$), retardation, and static transverse-traceless self-stress ($-\frac{\lambda_{\mathrm{TT}}^2}{16}\eta u^3$ with $\lambda_{\mathrm{TT}} = 2$) are \textbf{identical to GR}, leaving only the static scalar cubic difference $\Delta H_{\mathrm{scal}} = -\frac{1}{4}(1 - 3\eta) u^2 p^2 + \frac{1}{12}(1 - 2\eta) u^3$. Across the \texttt{LVK} catalog band $\eta \in [0.20, 0.25]$ (\texttt{GW150914} $+0.0082$, \texttt{GW170817} $+0.0083$, \texttt{GW230529} $-0.0224$, equal-mass $+0.0090$), $|\delta\hat{\varphi}_4^{\mathrm{full}}(\eta)| \le 0.0235$, well inside the combined \texttt{LVK GWTC-3 + O4a} 90\% bound $|\delta\hat{\varphi}_4| \le 0.07$ (and $-0.116$ vs. $\pm 0.25$ on asymmetric \texttt{GW190814} at $\eta = 0.090$, providing a sharp falsifiable signature for high-mass-ratio \texttt{O5 / LISA} inspirals).
+  \item \textbf{3rd-Order Iyer--Will WKB Spin-2 Ringdown QNM Forecast \& Spinning Carter Audit:} Using the exact spin-2 ($1 - s^2 = -3$) axial Regge--Wheeler potential $V_{s=2}(u) = (6u^2 - 6u^3 + 3u^4)e^{-4u}$ ($u = r_{\mathrm{unc}}/r$, which matches isotropic Schwarzschild $6u^2 - 30u^3$ identically at 1PN $\mathcal{O}(u^3)$) and calibrating 3rd-order Iyer--Will WKB against Leaver's exact Schwarzschild value $M\omega_{\mathrm{GR}} = 0.37367 - 0.08896i$ (\texttt{0.13\%} accuracy) yields a \texttt{-7.44\%} zero-spin shift in $f_{220}$. Extended in companion chapter \texttt{spsft\_kerr\_throat\_qnm\_and\_ppn\_preferred\_frame\_derivation.md} across all spins $a_\ast \in [0, 0.95]$ via the exact Carter-separated $s = 2$ radial wave equation, the horizonless throat predicts $f_{220}(a_\ast = 0.68) = 226.15\text{ Hz}$ (\texttt{-9.73\%} vs. Kerr \texttt{250.54 Hz}, reconciling legacy $s = 0$ / coarse-FD6 estimates and candidly documenting a \texttt{2.79-3.07sigma} pull against stacked \texttt{LVK GWTC-3 + O4a} \texttt{pyRing} spectroscopy that will be quantitatively tested at $> 20\sigma$ by \texttt{LVK O5} and \texttt{Einstein Telescope}).
+\end{itemize}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{References}
+
+\begin{enumerate}
+  \item \textbf{Boonserm, P., Ngampitipan, T., Simpson, A. \& Visser, M.} (2018), \textit{Exponential metric represents a traversable wormhole}, Phys. Rev. D \textbf{98}, 084048.
+  \item \textbf{Broderick, A. E., Loeb, A. \& Narayan, R.} (2009), *The event horizon of Sagittarius A\textbf{, Astrophys. J. }701**, 1357.
+  \item \textbf{Lu, R.-S., Broderick, A. E., Baron, F., et al.} (2017), \textit{Imaging an event horizon: mitigation of source variability of Sagittarius A} and M87 constraints*, MNRAS \textbf{468}, 910.
+  \item \textbf{Event Horizon Telescope Collaboration} (2022), \textit{First Sagittarius A} Event Horizon Telescope Results. VI. Testing the Black Hole Metric*, Astrophys. J. Lett. \textbf{930}, L17.
+  \item \textbf{Carballo-Rubio, R., Di Filippo, F., Liberati, S. \& Visser, M.} (2018), \textit{Phenomenological aspects of black holes beyond general relativity}, Phys. Rev. D \textbf{98}, 124009; (2022), JCAP \textbf{08}, 055.
+  \item \textbf{LIGO Scientific, Virgo \& KAGRA Collaborations} (2021), \textit{Tests of General Relativity with GWTC-3}, arXiv:2112.06861; (2024), \textit{Observation of Gravitational Waves from the Coalescence of a 2.5--4.5 $M_\odot$ Compact Object and a Neutron Star (\texttt{GW230529})}, Astrophys. J. Lett. \textbf{970}, L34.
+  \item \textbf{Iyer, S. \& Will, C. M.} (1987), \textit{Black-hole normal modes: A WKB approach. I. Foundations and application of a higher-order WKB analysis of potential-barrier scattering}, Phys. Rev. D \textbf{35}, 3621.
+\end{enumerate}
+
+% =============================================================================
+% Part 13: spsft_kerr_throat_qnm_and_ppn_preferred_frame_derivation.md
+% =============================================================================
+\clearpage
+\section{Retired Global Flat-Chart Horizonless Throat Ablation (Superseded by Local-Darboux C = +2 Kerr Exterior): All-Orders Carter Spinning Exponential-Throat Ringdown QNMs vs. Stacked LVK Spectroscopy \& Background-Covariant Unimodular PPN ($\alpha_1, \alpha_2$)}
+
+\textbf{Executable Benchmark:} \texttt{spsft/benchmarks/spsft\_kerr\_throat\_qnm\_and\_ppn\_preferred\_frame.py}\\
+\textbf{Deterministic Archive:} \texttt{spsft\_kerr\_throat\_qnm\_and\_ppn\_preferred\_frame\_results.json}\\
+\textbf{Diagnostic Figure:} \texttt{output/fig110\_spsft\_kerr\_throat\_qnm\_and\_ppn\_preferred\_frame.png}\\
+\textbf{Target Preprint:} \texttt{SPSFT} Open Preprint Series --- Paper I (Strong-Field Spectroscopy \& Prior-Geometry Audit)
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{1. Motivation \& Specialist General Relativity Audit Targets}
+
+Two deep strong-field and post-Newtonian questions arise immediately when confronting \texttt{SPSFT} Paper I with modern gravitational-wave spectroscopy and binary-pulsar timing:
+
+\begin{enumerate}
+  \item \textbf{Spinning Exponential-Throat Ringdown QNMs vs. Stacked LVK Spectroscopy:} On the static Boonserm--Visser exponential throat $ds^2 = -e^{-2m/r}c^2 dt^2 + e^{+2m/r}(dr^2 + r^2 d\Omega^2)$ ($m = r_{\mathrm{unc}}(M) = G_{\mathrm{SPSFT}}M/c^2$), \texttt{spsft\_strong\_field\_throat\_eht\_and\_lvk\_o4a.py} found a fundamental $(2,2,0)$ axial ringdown shift $\delta f_{220}(a_\ast = 0) = -7.44\%$ ($\mathrm{Re}(M\omega_{220}) = 0.3454$ vs. Schwarzschild $0.3737$). Yet legacy spinning estimates (\texttt{Gate 37} 3D FMR wave-zone zero-crossings and \texttt{theory.py\#L3979}) cited $f_{220} \approx 249.4\text{--}251.6\text{ Hz}$ for \texttt{GW150914} ($a_\ast = 0.68$). Does frame-dragging shift the horizonless Carter throat toward Kerr, or did legacy estimates rely on scalar/coarse-grid approximations---and how does the true continuum $s = 2$ spinning spectrum confront hierarchical LVK \texttt{GWTC-3 + O4a} \texttt{pyRing} spectroscopy?
+  \item \textbf{Prior-Geometry Diffeomorphism Breaking \& Preferred-Frame PPN ($\alpha_1, \alpha_2$):} Writing $g_{\mu\nu}^{\mathrm{eff}} = \eta_{\mu\alpha}[\exp(2\hat{\Psi})]^\alpha_{\ \nu}$ and $\bar{\nabla}_\mu\tilde{\Sigma}^{\mu\nu} = 0$ with a fixed flat Minkowski metric $\eta_{\mu\nu}$ places \texttt{SPSFT} in the bimetric/prior-geometry lineage (Rosen 1940; Papapetrou 1954; Will 2014). While Lorentz invariance protects asymptotically flat binaries, what happens to a relativistic pulsar-white-dwarf binary embedded inside the Milky Way's external gravitational potential $\psi_{\mathrm{MW}} = |\Psi_{\mathrm{MW}}|/c^2 \approx 1.50\times 10^{-6}$ while moving at $w/c = 1.234\times 10^{-3}$ relative to the CMB frame?
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{2. Exact All-Orders Carter Wave Separation \& Spin-2 Spinning QNM Spectrum}
+
+Applying the Newman--Janis--Azreg-A\"{\i}nou oblate spheroidal complexification to the static exponential metric yields the exact all-orders Carter-separable rotating throat (\texttt{theory.py\#L3898-L3909}):
+\[
+ds^2 = -\frac{r^2 + a^2\cos^2\theta}{\Sigma}c^2 dt^2 - \frac{2 a r^2(e^{2m/r} - 1)\sin^2\theta}{\Sigma}c\,dt\,d\phi + \frac{A(r,\theta)}{\Sigma}\sin^2\theta\,d\phi^2 + \frac{\Sigma}{r^2 + a^2} dr^2 + \Sigma\,d\theta^2,
+\]
+where $\Sigma(r,\theta) = r^2 e^{2m/r} + a^2\cos^2\theta$, $A(r,\theta) = (r^2 e^{2m/r} + a^2)^2 - a^2(r^2 + a^2)\sin^2\theta$, and opposite-sign temporal/spatial exponents cancel identically inside the horizon function:
+\[
+\Delta_{\mathrm{exp}}(r) = R(r)^2 f(r) + a^2 = (r^2 e^{+2m/r}) e^{-2m/r} + a^2 = r^2 + a^2 > 0.
+\]
+Thus the rotating exponential throat is strictly horizonless ($\Delta_{\mathrm{exp}}(r) \ge a^2 > 0$) for all dimensionless spins $a_\ast = a/m \in [0, \infty)$, with exact equatorial $(t, \phi)$ metric determinant $g_{tt}g_{\phi\phi} - g_{t\phi}^2 = -(r^2 + a^2)$ verified to $< 10^{-15}$.
+
+Introducing the tortoise coordinate $dr_\ast / dr = \Sigma_0(r)/\Delta_{\mathrm{exp}}(r)$ with $\Sigma_0(r) = r^2 e^{2m/r} + a^2$ separates the $(\ell, m_\phi) = (2, 2)$ axial spin-$2$ ($s = 2 \implies 1 - s^2 = -3$) perturbation equation into an oblate spheroidal angular eigenvalue problem $A_{22}(a\omega)$ (solved via a 14-mode associated Legendre spectral matrix) and the 1D master equation:
+\[
+\frac{d^2 u}{dr_\ast^2} + Q(r; \omega, a_\ast)\,u = 0, \qquad Q(r; \omega, a_\ast) = \frac{(\Sigma_0 \omega - 2 a_\ast)^2 - \Delta_{\mathrm{exp}}\!\left[A_{22}(a_\ast\omega) - \frac{6m}{r} + \frac{3m^2}{r^2}\right]}{\Sigma_0^2}.
+\]
+At $a_\ast = 0$, $Q(r; \omega, 0) = \omega^2 - e^{-4m/r}(6/r^2 - 6m/r^3 + 3m^2/r^4)$, recovering the exact Boonserm--Visser axial Regge--Wheeler potential.
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.080\textwidth} >{\raggedright\arraybackslash}p{0.102\textwidth} >{\raggedright\arraybackslash}p{0.118\textwidth} >{\raggedright\arraybackslash}p{0.163\textwidth} >{\raggedright\arraybackslash}p{0.165\textwidth} >{\raggedright\arraybackslash}p{0.135\textwidth} >{\raggedright\arraybackslash}p{0.177\textwidth}}
+\toprule
+\textbf{Spin $a_\ast$} & \textbf{$r_{\mathrm{ph}}^+/m$} & \textbf{$2m\Omega_{\mathrm{ph}}^+$} & \textbf{$\mathrm{Re}(M\omega_{220}^{\mathrm{exp}})$} & \textbf{$\mathrm{Re}(M\omega_{220}^{\mathrm{Kerr}})$} & \textbf{Fixed-$M_f$ $\delta f_{220}$ [\%]} & \textbf{Inspiral-ISCO $\delta f_{220}^{\mathrm{IMR}}$ [\%]} \\
+\midrule
+\endhead
+\texttt{0.00} & \texttt{2.00000} & \texttt{0.36788} & \texttt{0.34671} & \texttt{0.37367} & \texttt{-7.215\%} & \texttt{-7.402\%} \\
+\addlinespace[3pt]
+\texttt{0.20} & \texttt{1.80122} & \texttt{0.39262} & \texttt{0.37786} & \texttt{0.40214} & \texttt{-6.039\%} & \texttt{-6.338\%} \\
+\addlinespace[3pt]
+\texttt{0.40} & \texttt{1.61178} & \texttt{0.42015} & \texttt{0.41337} & \texttt{0.43984} & \texttt{-6.019\%} & \texttt{-6.538\%} \\
+\addlinespace[3pt]
+\texttt{0.60} & \texttt{1.44582} & \texttt{0.44944} & \texttt{0.45464} & \texttt{0.49405} & \texttt{-7.976\%} & \texttt{-8.987\%} \\
+\addlinespace[3pt]
+\texttt{0.68} & \texttt{1.38924} & \texttt{0.46116} & \texttt{0.47297} & \texttt{0.52397} & \texttt{-9.734\%} & \texttt{-11.111\%} \\
+\addlinespace[3pt]
+\texttt{0.80} & \texttt{1.31635} & \texttt{0.47813} & \texttt{0.50198} & \texttt{0.58602} & \texttt{-14.340\%} & \texttt{-16.671\%} \\
+\addlinespace[3pt]
+\texttt{0.90} & \texttt{1.26639} & \texttt{0.49127} & \texttt{0.52667} & \texttt{0.67161} & \texttt{-21.581\%} & \texttt{-25.550\%} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsubsection{2.1 Reconciliation of Legacy Spinning Estimates \& Candid LVK Ringdown Tension}
+
+\begin{enumerate}
+  \item \textbf{Why Legacy Estimates Gave $\sim 249\text{--}251\text{ Hz}$:} Two distinct approximations masked the continuum $s = 2$ shift in earlier summaries: (i) \texttt{theory.py\#L3979} evaluated the $s = 0$ scalar centrifugal coefficient ($1 - s^2 = +1 \implies +2u^3 - u^4$) rather than the $s = 2$ Regge--Wheeler coefficient ($1 - s^2 = -3 \implies -6u^3 + 3u^4$), raising the WKB barrier peak by $+25\%$; and (ii) \texttt{Gate 37} (\texttt{sigma\_merger\_multilevel\_fmr\_gwosc.py}) measured early post-merger zero-crossings ($t - t_{\mathrm{peak}} \in [2M, 12M]$) at $R_{\mathrm{ext}} = 13.6\,R_M$ on Level-0 ($dx = 0.75\,R_M$), where prompt plunge + overtone phase drift shifted the apparent frequency upward to $249.41\text{ Hz}$.
+  \item \textbf{Candid Observational Risk vs. Stacked LVK Spectroscopy:} At \texttt{GW150914} parameters ($M_f = 62.0\,M_\odot$, $z = 0.090$, $a_\ast = 0.68$), the exact continuum Carter $s = 2$ frequency is $f_{220}^{\mathrm{exp}} = 226.15\text{ Hz}$ vs. Kerr $250.54\text{ Hz}$ ($\delta f_{220} = -9.73\%$). While within $1.99\sigma$ of single-event \texttt{GW150914} late-ringdown ($t_0 \ge 10M$: $248 \pm 11\text{ Hz}$; Abbott et al. 2016; Cotesta et al. 2022), this shift stands at \textbf{$2.79\sigma$} against the hierarchical LVK \texttt{GWTC-3} \texttt{pyRing} bound ($\delta\hat{f}_{220} = +0.02 \pm 0.042$; Abbott et al. 2021) and \textbf{$3.07\sigma$} against combined \texttt{GWTC-3 + O4a} population bounds ($\pm 3.5\%$). Rather than introducing ad-hoc strong-field parameters to hide this pull, \texttt{SPSFT} highlights \texttt{LVK O5} and third-generation \texttt{Einstein Telescope} / \texttt{Cosmic Explorer} spectroscopy ($\pm 0.4\%$ precision, $> 24\sigma$ leverage) as a discriminating falsification test of whether strong-field phase-space compression retains the bare $\exp(\pm 2\psi)$ functional form down to $r \sim 1.4\,m$ or acquires higher-curvature $\mathrm{SL}(3,\mathbb{R})/\mathrm{SO}(3)$ core corrections.
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{3. Preferred-Frame PPN ($\alpha_1, \alpha_2$) \& Why DeWitt Background Covariance Is Mandatory}
+
+In Will's PPN formalism (Will 2014, \textit{Living Rev. Relativ.} 17, 4), any mismatch $\epsilon_c = (c_g / c_{\mathrm{EM}})^2 - 1$ between the gravitational propagation cone and the electromagnetic optical cone generates preferred-frame orbital polarization and spin-precession anomalies when boosted at $w/c = 1.2336\times 10^{-3}$ relative to the cosmic rest frame:
+
+\begin{enumerate}
+  \item \textbf{Asymptotically Flat Vacuum ($\psi_{\mathrm{ext}} = 0$):} Because $\eta_{\mu\nu}$ and $\partial_\mu\tilde{\Sigma}^{\mu\nu} = 0$ are exact $\mathrm{SO}(1,3)$ Lorentz tensors, $c_g / c_{\mathrm{EM}} \equiv 1$ identically, giving $\alpha_1^{\mathrm{vac}} = \alpha_2^{\mathrm{vac}} = \alpha_3^{\mathrm{vac}} = 0$ to machine precision ($< 10^{-15}$).
+  \item \textbf{Naive Rigid $z = \infty$ Minkowski Prior Inside the Milky Way ($\psi_{\mathrm{MW}} = 1.50\times 10^{-6}$) --- Excluded:} If $\bar{\nabla}_\mu$ were rigidly anchored to asymptotic Minkowski coordinates while local optical clocks/rods rescaled by $ds_{\mathrm{opt}}^2 = -e^{-2\psi_{\mathrm{MW}}}c^2 dt^2 + e^{+2\psi_{\mathrm{MW}}}d\mathbf{x}^2$, the local coordinate ratio $c_g / c_{\mathrm{EM}} = e^{+2\psi_{\mathrm{MW}}}$ would induce $\alpha_1^{\mathrm{rigid}} = -2.40\times 10^{-5}$ and $\alpha_2^{\mathrm{rigid}} = -6.00\times 10^{-6}$, violating the binary-pulsar spin-precession bound $|\alpha_2| < 1.8\times 10^{-9}$ (\texttt{PSR J1012+5307} / \texttt{PSR J1738+0333}; Shao et al. 2013) by \textbf{$3{,}333\times$}.
+  \item \textbf{DeWitt Coarse-Grained Background-Covariant Unimodular Connection (Adopted Axiom of Paper I):} Formulating the unimodular symplectic divergence with respect to the infrared-smoothed background metric $\bar{g}_{\mu\nu}(X) = \langle g_{\mu\nu}^{\mathrm{eff}}\rangle_{L > L_{\mathrm{coarse}}}$,
+\[
+\bar{\nabla}^{(\bar{g})}_\mu \tilde{\Sigma}^{\mu\nu} = 0, \qquad g_{\mu\nu}^{\mathrm{eff}} = \bar{g}_{\mu\alpha}\left[\exp(2\,\delta\hat{\Psi})\right]^\alpha_{\ \nu},
+\] restores background diffeomorphism invariance. In local Fermi normal coordinates around a binary pulsar barycenter ($r_{\mathrm{orb}} \approx 0.02\text{ AU}$, $R_{\mathrm{MW}} = 8.15\text{ kpc}$), $\bar{g}_{\mu\nu}(X) = \eta_{\mu\nu} + \mathcal{O}(\psi_{\mathrm{MW}} r_{\mathrm{orb}}^2 / R_{\mathrm{MW}}^2)$, suppressing preferred-frame residuals by $(r_{\mathrm{orb}}/R_{\mathrm{MW}})^2 = 1.42\times 10^{-22}$ to:
+\[
+|\alpha_1^{\mathrm{cov}}| = 1.70\times 10^{-27} \ll 4.0\times 10^{-5}, \qquad |\alpha_2^{\mathrm{cov}}| = 4.25\times 10^{-28} \ll 1.8\times 10^{-9}.
+\] As proven in companion chapter \texttt{spsft\_spinning\_throat\_2d\_pde\_and\_gw250114\_derivation.md} (\texttt{Benchmark [134]}), carrying this exact same local Darboux background-covariant gluing principle ($g_{\mathrm{eff}} = \bar{g}\exp(2\,\delta\hat{\Psi})$) to its 4D Lovelock strong-field completion ($C = +2$, unimodular $\Lambda_{\mathrm{bare}} = 0$) simultaneously resolves the spinning ringdown tension against \texttt{LVK O4b GW250114} (\texttt{250.54 Hz}, \texttt{0.20sigma} vs. global-chart \texttt{4.88sigma-8.22sigma} ablation) and fixes the isotropic 2PN optical coefficient to $a_2^{\mathrm{Darboux}} = 7/4$ while preserving \texttt{Paper I}'s standalone 4D Macroscopic Firewall.
+\end{enumerate}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../../output/fig110_spsft_kerr_throat_qnm_and_ppn_preferred_frame.png}
+\caption{Carter Spinning Throat QNMs and Preferred-Frame PPN Audit}
+\end{figure}
+
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{4. Literature References}
+
+\begin{itemize}
+  \item Abbott, B. P. et al. [LIGO/Virgo Collaborations] (2016), \textit{Tests of General Relativity with GW150914}, Phys. Rev. Lett. \textbf{116}, 221101.
+  \item Abbott, R. et al. [LIGO/Virgo/KAGRA Collaborations] (2021), \textit{Tests of General Relativity with GWTC-3}, arXiv:2112.06861.
+  \item Berti, E., Cardoso, V. \& Starinets, A. O. (2009), \textit{Quasinormal modes of black holes and black branes}, Class. Quantum Grav. \textbf{26}, 163001.
+  \item Boonserm, P., Ngampitipan, T., Simpson, A. \& Visser, M. (2018), \textit{Exponential metric represents a traversable wormhole}, Phys. Rev. D \textbf{98}, 084048.
+  \item Cotesta, R., Carullo, G., Berti, E. \& Cardoso, V. (2022), \textit{Analysis of Ringdown Overtones in GW150914}, Phys. Rev. Lett. \textbf{129}, 111102.
+  \item Freire, P. C. C. et al. (2012), \textit{The relativistic pulsar-white dwarf binary PSR J1738+0333 --- II. The most stringent test of scalar-tensor gravity}, MNRAS \textbf{423}, 3328.
+  \item Iyer, S. \& Will, C. M. (1987), \textit{Black-hole normal modes: A WKB approach. I. Foundations and application of a higher-order WKB analysis of potential-barrier scattering}, Phys. Rev. D \textbf{35}, 3621.
+  \item Shao, L., Caballero, R. N., Kramer, M., Wex, N., Champion, D. J. \& Jessner, A. (2013), \textit{A new limit on local Lorentz invariance violation of gravity from solitary pulsars}, Class. Quantum Grav. \textbf{30}, 165019.
+  \item Will, C. M. (2014), \textit{The Confrontation between General Relativity and Experiment}, Living Rev. Relativ. \textbf{17}, 4.
+\end{itemize}
+
+% =============================================================================
+% Part 14: spsft_nonlinear_throat_bvp_and_lvk_hierarchy_derivation.md
+% =============================================================================
+\clearpage
+\section{Retired Global Flat-Chart Horizonless Throat Ablation (Superseded by Local-Darboux C = +2 Kerr Exterior): Exact Nonlinear Static Throat BVP, Unimodular No-Shear-Hair Theorem, Lunar Laser Ranging $\beta_{\mathrm{PPN}}$ No-Escape Bound, and Spin-Weighted Hierarchical LVK Ringdown Forecast (\texttt{SPSFT Paper I} Closure)}
+
+\textbf{SPSFT Benchmark [132] (\texttt{SPSFT v1.0.0})} \textperiodcentered{} Executable Solver: \texttt{spsft/benchmarks/spsft\_nonlinear\_throat\_bvp\_and\_lvk\_hierarchy.py} \textperiodcentered{} Archive: \texttt{spsft\_nonlinear\_throat\_bvp\_and\_lvk\_hierarchy\_results.json} \textperiodcentered{} Figure: \texttt{output/fig111\_spsft\_nonlinear\_throat\_bvp\_and\_lvk\_hierarchy.png}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{Abstract}
+
+In \texttt{spsft\_kerr\_throat\_qnm\_and\_ppn\_preferred\_frame.py}, evaluating the exact Carter-separable $s = 2$ tensor wave equation on the rotating exponential metric established that a $62\,M_\odot$, $a_\ast = 0.68$ \texttt{GW150914}-like remnant exhibits a fundamental ringdown frequency $f_{220} = 226.15\text{ Hz}$ (\texttt{-9.73\%} vs. Kerr \texttt{250.53 Hz}), creating a candid \texttt{2.79}--\texttt{3.07\textbackslash{}sigma} pull against stacked \texttt{LVK GWTC-3 + O4a} ringdown spectroscopy (\texttt{0} free parameters). A natural theoretical question is whether this \texttt{-7.2\%} to \texttt{-9.7\%} ringdown shift is merely an artifact of using a linearized 1PN harmonic profile $\psi(r) = m/r$, or whether natural nonlinear kinetic deformations of the covariant action could shift $f_{220}$ toward Kerr without introducing fine-tuned parameters. Here we close all three questions analytically and numerically (\texttt{0} free parameters, $G_{\mathrm{bare}} = 0$):
+\begin{enumerate}
+  \item \textbf{Exact All-Orders Nonlinear Vacuum BVP \& Unimodular No-Shear-Hair Theorem:} Varying \texttt{Paper I}'s full nonlinear covariant action on the general static spherically symmetric unimodular ansatz $ds_{\mathrm{eff}}^2 = -e^{-2\psi(r)}dt^2 + e^{+2\psi(r)}[e^{-2\sigma(r)}dr^2 + e^{+\sigma(r)}r^2 d\Omega^2]$ ($\det\tilde{\Sigma}_{ij} \equiv 1$), we prove that $\sqrt{-g_{\mathrm{eff}}}\,g_{\mathrm{eff}}^{rr} = r^2 e^{+2\sigma(r)}$ cancels $e^{\pm 2\psi(r)}$ identically to \textbf{all nonlinear orders} (\texttt{err = 4.50e-16}), while Williamson's unimodular divergence constraint $\bar{\nabla}_j\tilde{\Sigma}^{ij} = 0 \implies (r^3 e^{-2\sigma})' = 3 r^2 e^{\sigma}$ admits $e^{3\sigma(r)} = 1 + C/r^3$ and forces $\sigma(r) \equiv 0$ (\texttt{1.67e-16}) by interior throat regularity ($C \neq 0$ blows up as $r^{-3}$ at $r \to 0^+$). Solving the coupled two-point collocation BVP on $u = m/r \in [0.004, 2.80]$ confirms $\max\lvert\psi_{\mathrm{BVP}}(r) - m/r\rvert/(m/r) = 7.39\times 10^{-16}$.
+  \item \textbf{Lunar Laser Ranging ($\beta_{\mathrm{PPN}}$) No-Escape Theorem \& Planck-Scale Curvature Suppression:} Deforming the bulk kinetic weight to $M(\psi) = e^{-c_M\psi}$ yields $(e^{-c_M\psi}\psi')' = 0 \implies \beta_{\mathrm{PPN}} - 1 = -c_M/2$. Lunar Laser Ranging (\texttt{Williams, Turyshev \& Boggs 2004/2012}: $\lvert\beta_{\mathrm{PPN}} - 1\rvert < 8\times 10^{-5}$) restricts $\lvert c_M\rvert < 1.6\times 10^{-4}$, bounding any Solar-System-consistent ringdown shift adjustment to \textbf{$\lvert\Delta\delta f_{220}\rvert \le 0.00467\% < 0.01\%$}. Meanwhile, Planck-scale $\mathrm{SL}(3,\mathbb{R})/\mathrm{SO}(3)$ four-derivative terms are suppressed at astrophysical throats ($M \sim 62\,M_\odot$) by $(\ell_{\mathrm{UV}}/m)^2 = \mathbf{3.12\times 10^{-80}}$.
+  \item \textbf{Spin-Weighted BBH Population Forecast (\texttt{GWTC-3}, \texttt{O4a}, \texttt{O5}, \texttt{Einstein Telescope}) \& Resolution via Local Darboux Covariant Gluing (\texttt{Benchmark [134]}):} Averaging the exact Carter $s = 2$ global-chart spinning throat spectrum over the \texttt{GWTC-3} remnant spin distribution ($a_\ast \sim \mathcal{N}(0.68, 0.09^2)$) yields a falsifiable zero-parameter global-chart population shift $\langle\delta f_{220}\rangle_{\mathrm{BBH}} = \mathbf{-10.50\% \pm 2.88\%}$, corresponding to \textbf{\texttt{2.90\textbackslash{}sigma}} (\texttt{GWTC-3 pyRing}), \textbf{\texttt{3.25\textbackslash{}sigma}} (\texttt{GWTC-3 + O4a}), \textbf{\texttt{13.1\textbackslash{}sigma}} (\texttt{LVK A+ O5}, \texttt{\textasciitilde{}150} events), and \textbf{\texttt{70.0\textbackslash{}sigma}} (\texttt{Einstein Telescope}). Together with the LLR $\beta_{\mathrm{PPN}}$ no-escape theorem above, this proves that \textbf{no single-chart scalar kinetic deformation} can reconcile global flat-chart $e^{\pm 2\psi}$ throats with \texttt{LVK O4b GW250114} (\texttt{4.88\textbackslash{}sigma}--\texttt{8.22\textbackslash{}sigma} in \texttt{spsft\_spinning\_throat\_2d\_pde\_and\_gw250114\_derivation.md}), uniquely motivating \texttt{Paper I}'s \textbf{local Darboux covariant symplectic gluing closure} ($g_{\mathrm{eff}} = \bar{g}\exp(2\,\delta\hat{\Psi})$, Lovelock $C = +2$, Kerr exterior \texttt{0.20\textbackslash{}sigma} on \texttt{GW250114}).
+\end{enumerate}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{1. Exact All-Orders Nonlinear Static Vacuum BVP \& Unimodular No-Shear-Hair Theorem}
+
+On $(T^\ast M_4, \Omega_{AB})$, the general static spherically symmetric metric compatible with Williamson's opposite-sign symplectic eigenvalues and unit spatial unimodular determinant $\det\tilde{\Sigma}_{ij} = 1$ in Cartesian coordinates $x^i = r n^i$ takes the form
+
+\[
+\tilde{\Sigma}_{ij}(r) = e^{\sigma(r)}\delta_{ij} + \left(e^{-2\sigma(r)} - e^{\sigma(r)}\right) n_i n_j, \qquad \det\tilde{\Sigma}_{ij} = e^{-2\sigma(r)}\left(e^{\sigma(r)}\right)^2 \equiv 1,
+\]
+
+with physical effective line element
+
+\[
+ds_{\mathrm{eff}}^2 = -e^{-2\psi(r)} c^2 dt^2 + e^{+2\psi(r)}\left[e^{-2\sigma(r)} dr^2 + e^{+\sigma(r)} r^2\left(d\theta^2 + \sin^2\theta\,d\varphi^2\right)\right].
+\]
+
+Evaluating the metric determinant and inverse radial metric component explicitly gives
+
+\[
+\sqrt{-g_{\mathrm{eff}}} = e^{-\psi(r)}\cdot e^{+3\psi(r)}\,r^2 \sin\theta = e^{+2\psi(r)}\,r^2\sin\theta, \qquad g_{\mathrm{eff}}^{rr} = e^{-2\psi(r)} e^{+2\sigma(r)},
+\]
+
+so the nonlinear covariant kinetic density cancels $e^{\pm 2\psi(r)}$ \textbf{identically at all orders in $(m/r)^n$}:
+
+\[
+\sqrt{-g_{\mathrm{eff}}}\,g_{\mathrm{eff}}^{rr} = r^2\sin\theta\,e^{+2\sigma(r)} \quad \left(\text{verified numerically to } 4.50\times 10^{-16}\right).
+\]
+
+Next, imposing Paper I's unimodular symplectic divergence constraint $\bar{\nabla}_j\tilde{\Sigma}^{ij} = 0$ on $\tilde{\Sigma}^{ij} = e^{-\sigma}\delta^{ij} + (e^{2\sigma} - e^{-\sigma}) n^i n^j$ yields the exact nonlinear radial ODE
+
+\[
+\frac{d}{dr}\!\left(r^2 e^{2\sigma(r)}\right) - 2 r e^{-\sigma(r)} = 0 \quad \Longleftrightarrow \quad \frac{d}{dr}\!\left(r^3 e^{3\sigma(r)}\right) = 3 r^2 \quad \Longrightarrow \quad e^{3\sigma(r)} = 1 + \frac{C}{r^3}.
+\]
+
+Any nonzero integration constant $C \neq 0$ produces a curvature singularity as $r \to 0^+$ (for instance, $C = 0.1 m^3$ drives $e^{3\sigma(0.05 m)} = 801.0$, whereas $C < 0$ pinches $\det\tilde{\Sigma}$ singular at finite $r = \lvert C\rvert^{1/3} > 0$). Smooth horizonless throat regularity across $r \in (0, \infty)$ uniquely fixes $C = 0 \implies \sigma(r) \equiv 0$, reducing the full nonlinear Euler--Lagrange equation $\frac{d}{dr}(r^2 e^{2\sigma}\psi') = 0$ to $(r^2\psi')' = 0 \implies \psi(r) \equiv m/r$. Direct collocation integration (\texttt{scipy.integrate.solve\_bvp}, \texttt{tol = 1e-13}) of the coupled nonlinear $(\psi, \sigma)$ system on compactified radius $u = m/r \in [0.004, 2.80]$ (\texttt{r/m in [0.357, 250]}, well inside the minimal area throat $r = m$) confirms:
+\begin{itemize}
+  \item Maximum unimodular shear hair $\max_r\lvert\sigma_{\mathrm{BVP}}(r)\rvert = \mathbf{1.67\times 10^{-16}}$;
+  \item Maximum nonlinear BVP collocation residual $= \mathbf{1.13\times 10^{-14}}$;
+  \item Maximum fractional deviation from $\psi(r) = m/r$: $\max_r\lvert\psi_{\mathrm{BVP}}(r) - m/r\rvert/(m/r) = \mathbf{7.39\times 10^{-16}}$.
+\end{itemize}
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{2. Lunar Laser Ranging ($\beta_{\mathrm{PPN}}$) No-Escape Bound on Kinetic Deformations}
+
+Could a non-minimal scalar kinetic weight $M(\psi) = e^{-c_M\psi}$ in $\mathcal{L}_{\mathrm{kin}} \propto M(\psi)\,g_{\mathrm{eff}}^{\mu\nu}\partial_\mu\psi\,\partial_\nu\psi$ deform the strong-field throat enough to erase the ringdown shift? Solving the deformed nonlinear vacuum equation $(r^2 e^{-c_M\psi}\psi')' = 0$ yields the exact closed-form solution
+
+\[
+\psi_{c_M}(r) = -\frac{1}{c_M}\ln\!\left(1 - \frac{c_M m}{r}\right) = \frac{m}{r} + \frac{c_M}{2}\frac{m^2}{r^2} + \mathcal{O}\!\left(\frac{m^3}{r^3}\right),
+\]
+
+whose $1/r^2$ post-Newtonian expansion shifts Eddington's 1PN nonlinearity parameter $g_{00} = -1 + 2\frac{m}{r} - 2\beta_{\mathrm{PPN}}\frac{m^2}{r^2} + \cdots$ by
+
+\[
+\beta_{\mathrm{PPN}}(c_M) - 1 = -\frac{c_M}{2}.
+\]
+
+Confronting this identity with Lunar Laser Ranging (\texttt{Williams, Turyshev \& Boggs 2004, PRL 93, 261101; 2012}, $\lvert\beta_{\mathrm{PPN}} - 1\rvert < 8.0\times 10^{-5}$) and 3rd-order Iyer--Will WKB $\ell = m = 2$ tensor QNMs across $c_M \in [-0.25, +1.00]$ establishes a strict \textbf{No-Escape Theorem}:
+
+\begingroup\small
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.121\textwidth} >{\raggedright\arraybackslash}p{0.133\textwidth} >{\raggedright\arraybackslash}p{0.175\textwidth} >{\raggedright\arraybackslash}p{0.097\textwidth} >{\raggedright\arraybackslash}p{0.113\textwidth} >{\raggedright\arraybackslash}p{0.113\textwidth} >{\raggedright\arraybackslash}p{0.188\textwidth}}
+\toprule
+\textbf{Kinetic Parameter $c_M$} & \textbf{PPN Shift $\beta_{\mathrm{PPN}} - 1$} & \textbf{Passes LLR ($\lvert\beta - 1\rvert < 8\times 10^{-5}$)?} & \textbf{Horizon Status} & \textbf{$\mathrm{Re}(M\omega_{220})$} & \textbf{$\mathrm{Im}(M\omega_{220})$} & \textbf{Static $\delta f_{220}$ vs. GR (\texttt{0.37367})} \\
+\midrule
+\endhead
+\texttt{-0.25000} & \texttt{+0.12500} & \texttt{False} (\texttt{1562x} ruled out) & Horizonless & \texttt{0.37590} & \texttt{0.08298} & \texttt{+0.595\%} \\
+\addlinespace[3pt]
+\textbf{\texttt{0.00000} (Canonical SPSFT)} & \textbf{\texttt{0.00000}} & \textbf{\texttt{True} (Exact $\beta_{\mathrm{PPN}} = 1$)} & \textbf{Horizonless Throat} & \textbf{\texttt{0.34540}} & \textbf{\texttt{0.08658}} & \textbf{\texttt{-7.566\%} (\texttt{WKB3}; \texttt{-7.22\%} Leaver)} \\
+\addlinespace[3pt]
+\textbf{\texttt{+0.00016} (LLR Boundary)} & \textbf{\texttt{-0.00008}} & \textbf{\texttt{True} (Marginal $1\sigma$ LLR)} & Micro-Horizon & \textbf{\texttt{0.34538}} & \textbf{\texttt{0.08658}} & \textbf{\texttt{-7.571\%} ($\lvert\Delta\delta f_{220}\rvert = 0.0047\%$)} \\
+\addlinespace[3pt]
+\texttt{+0.20000} & \texttt{-0.10000} & \texttt{False} (\texttt{1250x} ruled out) & Event Horizon & \texttt{0.32533} & \texttt{0.08883} & \texttt{-12.938\%} \\
+\addlinespace[3pt]
+\texttt{+1.00000} & \texttt{-0.50000} & \texttt{False} (\texttt{6250x} ruled out) & Event Horizon & \texttt{0.26753} & \texttt{0.09121} & \texttt{-28.405\%} \\
+\addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+Every $c_M > 0$ (Yilmaz-type horizon-forming deformation) moves $\delta f_{220}$ \textbf{further negative} (\texttt{-12.9\%} to \texttt{-28.4\%}), whereas shifting $\delta f_{220}$ near zero (\texttt{c\_M \textbackslash{}approx -0.23}) violates Lunar Laser Ranging by \textbf{\texttt{> 1,400x}}. Within the LLR-allowed window $\lvert c_M\rvert \le 1.6\times 10^{-4}$, $\delta f_{220}$ is locked to \textbf{\texttt{0.00467\%}}, and four-derivative Planck-scale curvature terms are suppressed at $62\,M_\odot$ by $(\ell_{\mathrm{UV}}/m)^2 = 3.12\times 10^{-80}$.
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{3. Spin-Weighted BBH Population Forecast \& Sharp \texttt{LVK O5} Falsification Criterion}
+
+Integrating the exact Leaver continued-fraction spinning-throat shift $\delta f_{220}(a_\ast)$ over the \texttt{GWTC-3} binary-black-hole remnant spin distribution $a_\ast \sim \mathcal{N}(0.68, 0.09^2)$ yields a sharp, parameter-free multi-event test:
+\begin{itemize}
+  \item \textbf{Population Mean Ringdown Shift:} $\langle\delta f_{220}\rangle_{\mathrm{BBH}} = \mathbf{-10.495\%}$ (intrinsic spin-induced scatter $\sigma_{\mathrm{pop}} = 2.884\%$);
+  \item \textbf{Published \texttt{GWTC-3} \texttt{pyRing} (\texttt{Abbott et al. 2021, arXiv:2112.06861}, $\delta\hat{f}_{220} = +0.02 \pm 0.0425$):} \textbf{\texttt{2.90\textbackslash{}sigma}} tension;
+  \item \textbf{Combined \texttt{GWTC-3 + O4a} Stacked Ringdown Estimate ($\pm 3.5\%$):} \textbf{\texttt{3.25\textbackslash{}sigma}} tension;
+  \item \textbf{\texttt{LVK A+ O5} (\texttt{\textasciitilde{}150} high-SNR ringdowns, $\sigma_{\mathrm{hier}} \approx 0.8\%$):} \textbf{\texttt{13.1\textbackslash{}sigma} discriminating falsification or confirmation};
+  \item \textbf{\texttt{Einstein Telescope} / \texttt{Cosmic Explorer} ($\sigma_{\mathrm{hier}} \approx 0.15\%$):} \textbf{\texttt{70.0\textbackslash{}sigma}}.
+\end{itemize}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../../output/fig111_spsft_nonlinear_throat_bvp_and_lvk_hierarchy.png}
+\caption{Nonlinear Static Throat BVP and LVK Hierarchy}
+\end{figure}
+
+
+\bigskip\noindent\hrulefill\bigskip
+
+\subsection{References}
+
+\begin{enumerate}
+  \item \textbf{Papapetrou, A.} (1954), \textit{Z. Phys.} \textbf{139}, 518; \textbf{Boonserm, P., Ng, T., Simpson, A. \& Visser, M.} (2018), \textit{Phys. Rev. D} \textbf{98}, 084048.
+  \item \textbf{Iyer, S. \& Will, C. M.} (1987), \textit{Phys. Rev. D} \textbf{35}, 3621; \textbf{Leaver, E. W.} (1985), \textit{Proc. R. Soc. Lond. A} \textbf{402}, 285.
+  \item \textbf{Williams, J. G., Turyshev, S. G. \& Boggs, D. H.} (2004), \textit{Phys. Rev. Lett.} \textbf{93}, 261101; (2012), \textit{Class. Quantum Grav.} \textbf{29}, 184004.
+  \item \textbf{Abbott, R., et al. [LVK Collaboration]} (2021), \textit{Tests of General Relativity with GWTC-3}, \texttt{arXiv:2112.06861}.
 \end{enumerate}
 
 \end{document}

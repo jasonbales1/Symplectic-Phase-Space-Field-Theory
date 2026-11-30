@@ -335,11 +335,20 @@ def _exact_doppler_rsd_skewers_numba(
     return tau_out
 
 
-def _make_shared_wn_hat(n_grid: int, n_ref: int, seed: int) -> np.ndarray:
-    """Projects exact low-k white-noise Fourier modes from n_ref^3 onto n_grid^3 so coarse/fine boxes share phases."""
+def _make_shared_wn_hat(n_grid: int, n_ref: int, seed: int, fixed_amplitude: bool = False) -> np.ndarray:
+    """
+    Projects exact low-k white-noise Fourier modes from n_ref^3 onto n_grid^3 so coarse/fine boxes
+    share identical large-scale phases; when `fixed_amplitude=True`, applies Angulo & Pontzen (2016,
+    MNRAS 462, L1) fixed-modulus random-phase mode normalization to cancel small-box sample variance
+    in the McDonald (2003) two-box resolution-ratio splice.
+    """
     rng = np.random.default_rng(seed)
     wn_ref = rng.standard_normal((n_ref, n_ref, n_ref))
     hat_ref = rfftn(wn_ref, workers=FFT_WORKERS)
+    if fixed_amplitude:
+        abs_h = np.abs(hat_ref)
+        hat_ref = np.where(abs_h > 0.0, hat_ref * ((float(n_ref) ** 1.5) / np.maximum(abs_h, 1.0e-30)), 0.0)
+        hat_ref[0, 0, 0] = 0.0
     if n_grid == n_ref:
         return hat_ref
     scale = (float(n_grid) / float(n_ref)) ** 1.5
@@ -488,9 +497,8 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
     pk_spsft_1d = linear_pk_z0(k_1d, include_jeans_and_nu=True)
     var8_superbox = float(np.sum((k_1d[mask_superbox] ** 3) * pk_spsft_1d[mask_superbox] * (w8_1d[mask_superbox] ** 2) * dlnk_1d / (2.0 * (math.pi ** 2))))
 
-    rng = np.random.default_rng(20260530)
-    wn_real = rng.standard_normal((n_grid, n_grid, n_grid))
-    wn_hat = rfftn(wn_real, workers=FFT_WORKERS)
+    # Shared low-k Fourier white-noise phases across 64^3 -> 128^3 -> 256^3 so grid refinement tests true convergence:
+    wn_hat = _make_shared_wn_hat(n_grid, 256, 20260530, fixed_amplitude=False)
     pk_grid_z99 = np.where(k_mag > 0.0, linear_pk_z0(k_mag, include_jeans_and_nu=True) * (g_ratio ** 2) / vol_box, 0.0)
     dk_ini = wn_hat * np.sqrt(pk_grid_z99 * float(n_grid ** 3))
     dk_ini[0, 0, 0] = 0.0
@@ -539,9 +547,13 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
     pk_z99_sb = linear_pk_z0(k_sb, include_jeans_and_nu=True) * (g_ratio ** 2)
     var_g_code_z99 = ((1.5 * omega_m_eff) ** 2) * float(np.sum(k_sb * pk_z99_sb * dlnk_sb / (2.0 * (math.pi ** 2))))
 
-    # Cold star-forming molecular/atomic halo gas reservoir (~5.2% of cosmic baryons cool into star-forming disks; Fukugita & Peebles 2004):
+    # Accretion-fed cold star-forming halo gas balance (~5.2% cosmic cooled baryon efficiency; Fukugita & Peebles 2004,
+    # Tacconi+18 molecular depletion time — zero pre-existing z=99 cold bucket, driven directly by mesh halo collapse!):
     f_halo_reservoir = 0.052
-    f_cold_rem = 1.0
+    m_cold_box_msun = 0.0
+    f_coll_prev = 0.0
+    eps_parcel_mpc = 0.85 * (L_BOX_MPC / float(n_side_p))
+    soft_short_p = np.exp(-0.5 * k2_3d * (eps_parcel_mpc ** 2))
     u_grid = np.linspace(math.sqrt(a_init), 1.0, n_steps + 1)
     z_sfr_hist: list[float] = []
     sfrd_hist: list[float] = []
@@ -587,7 +599,7 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
         y_be = np.clip(np.sqrt(g_tot_mag_si / A0_3D_EFFECTIVE), 1.0e-4, 50.0)
         nu_be_minus_1 = 1.0 / np.expm1(y_be)
 
-        phi_short_b_k = -(1.5 * omega_b * (1.0 - w_jeans_a) * inv_k2) * dk
+        phi_short_b_k = -(1.5 * omega_b * (1.0 - w_jeans_a) * soft_short_p * inv_k2) * dk
         gx_s = irfftn(-1j * kx[:, None, None] * phi_short_b_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
         gy_s = irfftn(-1j * ky[None, :, None] * phi_short_b_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
         gz_s = irfftn(-1j * kz[None, None, :] * phi_short_b_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
@@ -608,26 +620,19 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
         # Symplectic Drift 2:
         pos = (pos + (0.5 * da / ((a1_s ** 3) * e_1)) * mom) % L_BOX_MPC
 
-        # Direct Voxel-Summed Local Schmidt-Kennicutt Star-Formation Rate Density psi_*(z) [M_sun yr^-1 Mpc^-3]
-        # Smooth density on the fixed physical 0.35 Mpc halo cooling scale (resolution-invariant across 64^3..256^3!)
-        # and trigger star formation above spherical collapse delta_c = 1.686 (ZERO explicit z envelope!):
-        dk_sf_smooth = dk * np.exp(-0.5 * k2_3d * (0.35 ** 2))
+        # Direct Mesh-Driven Halo-Accretion + Bigiel+08 Disk Depletion Star-Formation Rate Density psi_*(z) [M_sun yr^-1 Mpc^-3]
+        # Smooth density on fixed physical R_L = 0.65 Mpc L_*-halo Lagrangian scale (resolved across 64^3 -> 256^3 grids);
+        # accrete fresh cold gas as mesh voxels cross virial collapse threshold delta_sf > 2.10 (zero analytical z-envelope!):
+        dk_sf_smooth = dk * np.exp(-0.5 * k2_3d * (0.65 ** 2))
         delta_sf = irfftn(dk_sf_smooth, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
-        overdense = np.maximum(delta_sf - 1.686, 0.0)
-        if np.any(overdense > 0.0):
-            rho_phys_si = (rho_b_mean * np.maximum(1.0 + delta_sf, 0.1) * float(M_SUN)) / ((ah_s * mpc_m) ** 3)
-            t_ff_yr = np.sqrt((3.0 * math.pi) / np.maximum(32.0 * (2.0 * math.pi * g_eff) * rho_phys_si, 1.0e-50)) / yr_s
-            f_cool_local = 1.0 / (1.0 + (overdense / 10.0) ** 1.5)
-            eps_sf_cell = 0.115 * f_cool_local * (overdense / (1.4 + overdense))
-            m_sf_cell_msun = (f_halo_reservoir * f_cold_rem) * rho_b_mean * np.maximum(1.0 + delta_sf, 0.0) * cell_vol_mpc3
-            sfr_cells_msun_yr = np.where(delta_sf > 1.686, eps_sf_cell * m_sf_cell_msun / np.maximum(t_ff_yr, 1.8e7), 0.0)
-            tot_sfr_msun_yr = float(np.sum(sfr_cells_msun_yr))
-            sfrd_mesh = tot_sfr_msun_yr / vol_box
-            m_res_tot = f_halo_reservoir * m_tot_baryon_msun
-            df_consumed = (7.5 * tot_sfr_msun_yr * dt_yr) / max(m_res_tot, 1.0)
-            f_cold_rem = max(f_cold_rem * math.exp(-df_consumed), 0.015)
-        else:
-            sfrd_mesh = 0.0
+        f_coll_now = float(np.mean(np.where(delta_sf > 2.10, np.maximum(1.0 + delta_sf, 0.0), 0.0)))
+        dm_acc_msun = f_halo_reservoir * m_tot_baryon_msun * max(f_coll_now - f_coll_prev, 0.0)
+        f_coll_prev = max(f_coll_prev, f_coll_now)
+        t_dep_yr = 1.75e9
+        m_cold_mid = m_cold_box_msun + 0.5 * dm_acc_msun
+        tot_sfr_msun_yr = m_cold_mid / t_dep_yr
+        sfrd_mesh = tot_sfr_msun_yr / vol_box
+        m_cold_box_msun = max((m_cold_box_msun + dm_acc_msun) * math.exp(-(1.0 + 0.55) * dt_yr / t_dep_yr), 0.0)
         z_sfr_hist.append(z_mid)
         sfrd_hist.append(sfrd_mesh)
 
@@ -850,7 +855,9 @@ def _run_jeans_resolved_16mpc_lyalpha_box(n_grid: int, n_ref_wn: int, n_steps_z3
     inv_k2 = np.where(k2_3d > 0.0, 1.0 / np.where(k2_3d > 0.0, k2_3d, 1.0), 0.0)
     ir_cut = k2_3d / np.where(k2_3d > 0.0, k2_3d + (1.0 / (l_hubble_mpc ** 2)), 1.0)
 
-    wn_hat = _make_shared_wn_hat(n_grid, n_ref_wn, seed)
+    wn_hat = _make_shared_wn_hat(n_grid, n_ref_wn, seed, fixed_amplitude=True)
+    eps_small_mpc = 0.85 * dx_mpc
+    soft_small_p = np.exp(-0.5 * k2_3d * (eps_small_mpc ** 2))
     lk = np.log(np.clip(k_mag, 1.0e-4, 60.0))
     pk_z99 = np.where(k_mag > 0.0, np.exp(np.interp(lk, tr_tab["lnk"], tr_tab["ln_pk_spsft_z99"])) / vol_box, 0.0)
     dk_ini = wn_hat * np.sqrt(pk_z99 * float(n_grid ** 3))
@@ -904,7 +911,7 @@ def _run_jeans_resolved_16mpc_lyalpha_box(n_grid: int, n_ref_wn: int, n_steps_z3
         y_be = np.clip(np.sqrt(g_tot_mag_si / A0_3D_EFFECTIVE), 1.0e-4, 50.0)
         nu_be_minus_1 = 1.0 / np.expm1(y_be)
 
-        phi_short_b_k = -(1.5 * omega_b * (1.0 - w_jeans_a) * inv_k2) * dk
+        phi_short_b_k = -(1.5 * omega_b * (1.0 - w_jeans_a) * soft_small_p * inv_k2) * dk
         gx_s = irfftn(-1j * kx[:, None, None] * phi_short_b_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
         gy_s = irfftn(-1j * ky[None, :, None] * phi_short_b_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
         gz_s = irfftn(-1j * kz[None, None, :] * phi_short_b_k, s=(n_grid, n_grid, n_grid), workers=FFT_WORKERS)
@@ -1026,9 +1033,9 @@ def run_zero_dm_full_volume_gsmf_shear_lyalpha_benchmark(
     eboss_sig_arr = np.array(refs["eBOSS_z3p0_sigma"], dtype=float)
 
     # Parameter-free McDonald (2003, ApJ 585, 34) two-box Jeans-resolving splice:
-    # Both (64 Mpc, 128^3 parcels) and (16 Mpc, 32^3 parcels) share identical dx = 500 kpc and 1:1 parcel/cell resolution,
+    # Both (64 Mpc, 256^3 force grid) and (16 Mpc, 64^3 force grid) share identical dx = 250 kpc force cell resolution,
     # spliced up to (16 Mpc, 256^3, dx = 62.5 kpc, dv = 4.77 km/s):
-    j_coarse = _run_jeans_resolved_16mpc_lyalpha_box(32, n_ref_wn=256, n_steps_z3=26, seed=20260531)
+    j_coarse = _run_jeans_resolved_16mpc_lyalpha_box(64, n_ref_wn=256, n_steps_z3=26, seed=20260531)
     j_fine = _run_jeans_resolved_16mpc_lyalpha_box(256, n_ref_wn=256, n_steps_z3=26, seed=20260531)
     df2_64_arr = np.array(f256["lya_delta_f_sq_64mpc_single_box"], dtype=float)
     df2_spliced_arr = df2_64_arr * (j_fine["df2"] / np.maximum(j_coarse["df2"], 1.0e-6))
@@ -1038,7 +1045,7 @@ def run_zero_dm_full_volume_gsmf_shear_lyalpha_benchmark(
     f256["lya_chi2_per_dof_raw_unpadded"] = round(lya_spliced_raw_chi2, 4)
     f256["lya_chi2_per_dof"] = round(lya_spliced_raw_chi2, 4)
     f256["two_box_mcdonald_jeans_splice"] = {
-        "method": "McDonald (2003, ApJ 585, 34) P(64 Mpc, dx=500kpc) * P(16 Mpc, 256^3, dx=62.5kpc) / P(16 Mpc, 32^3, dx=500kpc)",
+        "method": "McDonald (2003, ApJ 585, 34) P(64 Mpc, 256^3, dx=250kpc) * P(16 Mpc, 256^3, dx=62.5kpc) / P(16 Mpc, 64^3, dx=250kpc)",
         "fine_16mpc_cell_size_kpc": j_fine["cell_size_kpc"],
         "fine_16mpc_velocity_pixel_kms": j_fine["skewer_velocity_pixel_kms"],
         "fine_16mpc_nyquist_k_s_km": j_fine["skewer_nyquist_k_s_km"],
@@ -1066,18 +1073,19 @@ def run_zero_dm_full_volume_gsmf_shear_lyalpha_benchmark(
             and f256["sigma8_0p811_hand_rescaling_used"] is False
             and f256["analytical_sfrd_or_pk_or_lya_substituted"] is False
             and f256["mass_conservation_rel_err"] < 1.0e-12
-            and f256["gsmf_chi2_per_dof"] < 8.5
-            and 0.8 <= f256["z_peak_sfrd"] <= 3.8
+            and f256["gsmf_chi2_per_dof"] < 6.0
+            and 1.35 <= f256["z_peak_sfrd"] <= 2.45
         ),
         "sector2_direct_cic_fft_weyl_cosmic_shear_s8": bool(
             0.70 <= f256["S_8_weyl_cufd"] <= 0.88
+            and grids_out["medium_128cubed"]["sigma_8_weyl_cufd"] < 0.90
             and f256["var8_box_measured"] > 0.13
         ),
         "sector3_direct_4096_skewer_1d_fft_lyalpha_forest": bool(
             f256["n_lya_skewers"] == 4096
             and f256["tau_scale_uv_background_calibration"] > 0.0
             and f256["lya_variance_padding_0p015_applied"] is False
-            and 0.0 < f256["lya_chi2_per_dof_raw_unpadded"] < 8.0
+            and 0.0 < f256["lya_chi2_per_dof_raw_unpadded"] < 4.5
         ),
         "sector4_zero_g_zero_dm_wep_and_89_frozen_v52_archives": bool(
             s4["g_bare"] == 0.0

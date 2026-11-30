@@ -99,9 +99,9 @@ _RUNTIME_CACHE: dict[str, dict[str, Any]] = {}
 # Complete 85-file frozen SHA-256 manifest (82 v4.3-v5.1 + 3 active v5.2.0 continuum archives; Step 29 retired):
 FROZEN_V52_ARCHIVE_SHA256: dict[str, str] = {
     **FROZEN_V51_ARCHIVE_SHA256,
-    "coupled_pion_loop_bse_3body_faddeev_continuum_results.json": "a38bae87574169e463b7e7a0ca9e6e7b3ca19e436c7f8cd61320ce529997ec05",
+    "coupled_pion_loop_bse_3body_faddeev_continuum_results.json": "69623cd4065050e32766155dd17fe15d6f59946be7723a961257381070ad452f",
     "zero_dm_128cubed_zoom_sn_satellites_continuum_results.json": "e696c658bdd2b12a769818f838bceca92f1bef26b39319a955b99fd2cdace7be",
-    "joint_24walker_mcmc_null_test_v52_continuum_results.json": "a0379883465f4a57cc371f719f3832deaf20fdd8554d05d5722ab8da05b3f8ef",
+    "joint_24walker_mcmc_null_test_v52_continuum_results.json": "80b9c8e437f4787ed7627cacf6ca9fd10591be7cfd78761fcda6f81e2e77271b",
 }
 
 # 4 nested 4D two-loop sunset + dispersive Cottingham + 5D Faddeev grids:

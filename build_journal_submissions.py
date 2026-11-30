@@ -60,9 +60,6 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
         ),
         "chapters": [
             "spsft_binary_pulsar_quadrupole_derivation.md",
-            "spsft_strong_field_throat_eht_freezeout_and_lvk_o4a_derivation.md",
-            "spsft_kerr_throat_qnm_and_ppn_preferred_frame_derivation.md",
-            "spsft_nonlinear_throat_bvp_and_lvk_hierarchy_derivation.md",
             "spsft_spinning_throat_2d_pde_and_gw250114_derivation.md",
             "spsft_nonlinear_cauchy_symmetric_hyperbolicity_derivation.md",
             "spsft_trilogy_part1_emergent_gravity_from_overlapping_uncertainty.md",
@@ -73,6 +70,12 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "spsft_end_to_end_3d_bns_mri_kilonova_lvk_o4b_derivation.md",
             "spsft_zero_g_bloch_crystal_solids_prem_core_derivation.md",
             "spsft_quasiparticle_g0w0_highpt_prem_transitions_derivation.md",
+        ],
+        "appendix_prefix": "Retired Global Flat-Chart Horizonless Throat Ablation (Superseded by Local-Darboux C = +2 Kerr Exterior): ",
+        "appendix_chapters": [
+            "spsft_strong_field_throat_eht_freezeout_and_lvk_o4a_derivation.md",
+            "spsft_kerr_throat_qnm_and_ppn_preferred_frame_derivation.md",
+            "spsft_nonlinear_throat_bvp_and_lvk_hierarchy_derivation.md",
         ],
     },
     {
@@ -97,9 +100,9 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "PR4 NPIPE lensing $8.52/9$, ACT DR6 lensing $14.19/10$) and zero-parameter derived baseline ($\\chi^2_{613} = 628.21$ via CAMB and $705.48$ via the native $\\ell_{\\max}=26$ solver, "
             "candidly reporting the $+43.79$ Wilks $5.36\\sigma$ likelihood-ratio gap and standalone $\\Delta\\mathrm{BIC}_{613} = +5.28 > 0$ favoring 6-parameter $\\Lambda$CDM vs. $584.42$, "
             "and $614.99$ [$1.003/\\mathrm{bin}$, Sherman--Morrison $613.04$] propagating Paper V's ChPT $H_0 = 65.95 \\pm 2.00$ covariance), "
-            "full-spectrum CAMB $\\ell \\le 2550$ 5-parameter standalone optimization ($k = 5$ standard non-DM parameters $\\omega_b, H_0, \\ln(10^{10}A_s), n_s, \\tau_{\\mathrm{reio}}$ vs. $k = 6$ $\\Lambda$CDM across 664 exact CMB+BAO bins: standalone Planck $\\chi^2_{613} = 585.35$ vs. $585.82$, $\\Delta\\mathrm{BIC}_{613} = -6.89$, and 664-bin $\\chi^2_{664} = 642.64$ vs. $640.68$, $\\Delta\\mathrm{AIC}_{664} = -0.04$, $\\Delta\\mathrm{BIC}_{664} = -4.54$), "
-            "a live 24-walker free-$\\chi_{\\mathrm{eq}}$ ensemble MCMC (336 full CAMB solves measuring $\\chi_{\\mathrm{eq}}^{\\mathrm{obs}} = 5.225 \\pm 0.033$, $1.76\\sigma$ vs. $2\\pi - 1 = 5.2832$, Savage--Dickey $\\ln B_{01} = +2.89$, explicitly disclosing unit $S^1$ phase-fiber winding as the single topological postulate), "
-            "SPT-3G D1, and DESI DR2 alongside a Planck-centered 24-walker joint Bayesian MCMC null test ($D_M^2 = 5.10$, $p = 0.277$, $\\sum m_\\nu = 0.034 \\pm 0.020\\text{ eV}$, un-pooled sector $\\Delta\\mathrm{BIC} = -7.99$)."
+            "converged Gauss--Newton full-spectrum CAMB $\\ell \\le 2550$ 5-parameter standalone optimization ($k = 5$ standard non-DM parameters $\\omega_b, H_0, \\ln(10^{10}A_s), n_s, \\tau_{\\mathrm{reio}}$ vs. $k = 6$ $\\Lambda$CDM across 664 exact CMB+BAO bins: standalone Planck $\\chi^2_{613} = 584.73$ vs. $583.24$, $\\Delta\\chi^2_{613} = +1.48$, $\\Delta\\mathrm{BIC}_{613} = -4.93$, and 664-bin $\\chi^2_{664} = 642.63$ vs. $641.16$, $\\Delta\\chi^2_{664} = +1.48$, $\\Delta\\mathrm{AIC}_{664} = -0.52$, $\\Delta\\mathrm{BIC}_{664} = -5.02$), "
+            "an equilibrated $24 \\times 5{,}000 = 120{,}000$-step free-$\\chi_{\\mathrm{eq}}$ Goodman--Weare MCMC ($\\max\\hat{R}_{\\mathrm{split}} = 1.0275$, $N_{\\mathrm{eff}} = 1{,}205$, live CAMB OOS $|\\Delta\\chi^2|_{\\max} = 0.127$, measuring $\\chi_{\\mathrm{eq}}^{\\mathrm{obs}} = 5.229 \\pm 0.042$, $1.27\\sigma$ vs. $2\\pi - 1 = 5.2832$, Savage--Dickey $\\ln B_{01} = +3.38$, explicitly disclosing unit $S^1$ phase-fiber winding as the single topological postulate), "
+            "SPT-3G D1, and DESI DR2 alongside a Planck-centered 24-walker joint Bayesian MCMC null test ($D_M^2 = 4.93$, $p = 0.294$, $\\sum m_\\nu = 0.035 \\pm 0.021\\text{ eV}$, un-pooled sector $\\Delta\\mathrm{BIC} = -7.99$)."
         ),
         "chapters": [
             "spsft_covariant_3p1d_dust_to_qumond_stability_derivation.md",
@@ -139,8 +142,8 @@ JOURNAL_SUBMISSION_SPECS: tuple[dict[str, Any], ...] = (
             "[$222.2\\text{ kpc}$ bilateral] X-ray-to-$\\kappa$ offsets [$4.95\\times$ static QUMOND, $1.42\\%$ convergence]), a $64^3 \\to 128^3 \\to 256^3$ "
             "compressible MUSCL-HLLC + live N-body PM covariant $3+1\\mathrm{D}$ Bullet Cluster (`1E 0657-558`) simulation with $100\\%$ of ICM gas on the Eulerian grid "
             "($f_{\\mathrm{ballistic}} = 0$, proving covariant holonomy reproduces Clowe+06/Bradac+06 offsets while static QUMOND "
-            "drags $\\kappa$ onto central gas), genuine KDK leapfrog $32^3$--$128^3$ disk zoom-ins, satellite planes, a single switch-free unified covariant condensate and convex phase-space partition radial operator simultaneously passing linear CMB/Ly-$\\alpha$ Jeans bounds, all 3,082 quality-cut points across 170 SPARC galaxies ($< 1.51\\%$ drift from pure QUMOND, Sherman--Morrison $M/L$-marginalized $\\chi^2/\\mathrm{pt} = 1.42$), all 151 virial radial bins across all 12 X-COP clusters (median $M_{\\mathrm{unified}}/M_{\\mathrm{HSE}}(0.9 R_{500}) = 0.908$ vs. pure MOND $0.638$, outer $\\chi^2/\\mathrm{dof} = 0.703$, all-bin $\\chi^2/N = 1.795$), dynamic $t > 0$ subcritical-to-supercritical group merger accretion, and Bullet collisions, and direct "
-            "mesh-measured $256^3$ $(64\\text{ Mpc})^3$ Ma--Bertschinger-initialized hydrodynamics ($k_{\\mathrm{nuisance}} = 5$ disclosed, GSMF $\\chi^2/\\mathrm{dof} = 3.97$, $S_8 = 0.773$, $z_{\\mathrm{peak}}(\\mathrm{SFRD}) = 3.43$, and raw un-padded eBOSS DR14 Luki\\'{c}+15 Doppler-RSD Ly-$\\alpha$ $\\chi^2/\\mathrm{dof}_{\\mathrm{raw}} = 2.83$ on the Jeans-resolving $(16\\text{ Mpc})^3$ $256^3$ box [$\\Delta x = 62.5\\text{ kpc}$, $dv = 4.77\\text{ km/s}$], $3.29$ on $(64\\text{ Mpc})^3$, and $6.46$ on the parameter-free McDonald two-box splice)."
+            "drags $\\kappa$ onto central gas), genuine KDK leapfrog $32^3$--$128^3$ disk zoom-ins, satellite planes, one variational covariant condensate action with a single universal constant $\\hbar_{\\mathrm{eff}}^{\\mathrm{univ}} = 3.0753\\text{ km/s}\\cdot\\text{kpc}$ ($1.0000\\times$ across all 4 regimes, Gateaux reciprocity $4.00\\times 10^{-10}$, $c_s(z=3) = 0.0438\\text{ km/s}$ with Bohm pressure, $(28\\text{ Mpc})^3$ comoving infall merger $M_{\\mathrm{cond}}/M_b = 5.39$ vs. $0.031$ galaxy control [$173.5\\times$ selectivity], and Bullet X-ray-to-$\\kappa$ offset $589.7\\text{ kpc}$) plus an exact 1D spherical Helmholtz BVP radial operator across all 3,082 quality-cut points of 170 SPARC galaxies ($< 0.084\\%$ drift from pure QUMOND, Sherman--Morrison $\\chi^2/\\mathrm{pt} = 1.419$) and all 151 virial radial bins of all 12 X-COP clusters (median $M_{\\mathrm{unified}}/M_{\\mathrm{HSE}}(0.9 R_{500}) = 0.921$ vs. pure MOND $0.638$, outer $\\chi^2/\\mathrm{dof} = 0.643$, all-bin $\\chi^2/N = 1.227$), and direct "
+            "mesh-measured $256^3$ $(64\\text{ Mpc})^3$ Ma--Bertschinger-initialized hydrodynamics ($k_{\\mathrm{nuisance}} = 5$ disclosed, shared-phase $\\sigma_8 = 0.7616 \\to 0.7601 \\to 0.7621$, $S_8 = 0.775$, GSMF $\\chi^2/\\mathrm{dof} = 4.73$, accretion-fed $z_{\\mathrm{peak}}(\\mathrm{SFRD}) = 2.13$ [$+0.93\\sigma$ vs. Madau--Dickinson], and raw un-padded eBOSS Luki\\'{c}+15 Doppler-RSD Ly-$\\alpha$ $\\chi^2/\\mathrm{dof}_{\\mathrm{raw}} = 2.92$ on $(64\\text{ Mpc})^3$ and $3.24$ on the cell-matched $250\\text{ kpc} \\to 62.5\\text{ kpc}$ McDonald two-box Jeans splice)."
         ),
         "chapters": [
             "spsft_trilogy_part2_galaxies_clusters_and_zero_gravity_cosmology.md",
@@ -328,6 +331,7 @@ def build_all_five_journal_submissions(out_dir: Path = JOURNAL_OUT_DIR) -> dict[
             n_figs += c_figs
 
         appendix_list = spec.get("appendix_chapters", [])
+        app_prefix = spec.get("appendix_prefix", "Exploratory Closed-Form Spectral Ansatze (Quarantined Tier B): ")
         if appendix_list:
             section_blocks.append("\n\\clearpage\n\\appendix\n")
             for i_a, md_a in enumerate(appendix_list, start=1):
@@ -338,7 +342,7 @@ def build_all_five_journal_submissions(out_dir: Path = JOURNAL_OUT_DIR) -> dict[
                 sec_tex, c_figs = _extract_chapter_latex_body(md_p, len(spec["chapters"]) + i_a)
                 sec_tex = sec_tex.replace(
                     "\\section{",
-                    "\\section{Exploratory Closed-Form Spectral Ansatze (Quarantined Tier B): ",
+                    f"\\section{{{app_prefix}",
                     1,
                 )
                 section_blocks.append(sec_tex)

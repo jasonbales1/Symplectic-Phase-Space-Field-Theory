@@ -971,28 +971,38 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
         ci_txt = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
         self.assertIn("leanprover/lean-action", ci_txt)
 
-        # 3. Live (`use_cache=False`) Planck-centered 24-walker MCMC (Gate 100):
+        # 3. Unified cached & live (`use_cache=True` == `use_cache=False`) Planck-centered 24-walker MCMC (Gate 100):
+        g100_cached = run_joint_24walker_mcmc_null_test_v52_benchmark(use_cache=True, write_archive=False)
         g100 = run_joint_24walker_mcmc_null_test_v52_benchmark(use_cache=False, write_archive=False)
+        self.assertTrue(g100_cached["gate_passed"], f"Cached Gate 100 failed: {g100_cached['gate_checks']}")
         self.assertTrue(g100["gate_passed"], f"Live un-rigged Gate 100 failed: {g100['gate_checks']}")
+        f100_c = g100_cached["sector1_and_2_24walker_mcmc_null_test"]["fine_60k_summary"]
         f100 = g100["sector1_and_2_24walker_mcmc_null_test"]["fine_60k_summary"]
+        self.assertGreater(float(f100_c["parameters"]["sum_mnu_eV"]["posterior_std"]), 0.015)
         self.assertGreater(float(f100["parameters"]["sum_mnu_eV"]["posterior_std"]), 0.015)
+        self.assertGreater(float(f100_c["mahalanobis_D2_4d"]), 3.0)
+        self.assertAlmostEqual(float(f100_c["delta_BIC_k0_minus_k4"]), float(f100["delta_BIC_k0_minus_k4"]), delta=0.25)
         self.assertFalse(bool(f100["unpooled_sector_bic_summary"]["sparc_radial_points_pooled_into_cosmo_bic"]))
 
-        # 4. Gate 103 native Ma-Bertschinger ICs, k_nuisance = 5, and Jeans-spliced un-padded Ly-alpha:
+        # 4. Gate 103 native Ma-Bertschinger ICs, shared-phase sigma_8 convergence, accretion SFRD & un-padded Ly-alpha:
         g103 = run_zero_dm_full_volume_gsmf_shear_lyalpha_benchmark(use_cache=True)
         self.assertTrue(g103["gate_passed"], f"Recomputed Gate 103 failed: {g103['gate_checks']}")
         self.assertEqual(int(g103["k_astrophysical_nuisance_parameters"]), 5)
+        m128 = g103["sector1_256cubed_periodic_volume_and_gsmf"]["grids"]["medium_128cubed"]
         f256 = g103["sector1_256cubed_periodic_volume_and_gsmf"]["fine_256cubed_summary"]
+        self.assertLess(float(m128["sigma_8_weyl_cufd"]), 0.90)
         self.assertFalse(bool(f256["bbks_transfer_function_used"]))
         self.assertFalse(bool(f256["sigma8_0p811_hand_rescaling_used"]))
         self.assertFalse(bool(f256["lya_variance_padding_0p015_applied"]))
+        self.assertGreaterEqual(float(f256["z_peak_sfrd"]), 1.35)
+        self.assertLessEqual(float(f256["z_peak_sfrd"]), 2.45)
         self.assertGreater(float(f256["lya_chi2_per_dof_raw_unpadded"]), 0.5)
-        self.assertLess(float(f256["lya_chi2_per_dof_raw_unpadded"]), 8.0)
+        self.assertLess(float(f256["lya_chi2_per_dof_raw_unpadded"]), 4.5)
         splice = f256["two_box_mcdonald_jeans_splice"]
         self.assertAlmostEqual(float(splice["fine_16mpc_cell_size_kpc"]), 62.5, places=4)
-        self.assertLess(float(splice["single_box_64mpc_raw_unpadded_chi2_per_dof"]), 5.0)
+        self.assertLess(float(splice["single_box_64mpc_raw_unpadded_chi2_per_dof"]), 4.5)
 
-        # 4b. Papers I-III unification suite (live Sector 1 C=+2 & Sector 3 170 SPARC + 12 X-COP + 664-bin MCMC):
+        # 4b. Papers I-III unification suite (live Sector 1 C=+2, exact 1D Helmholtz Sector 3, converged 664-bin CAMB + 120k MCMC):
         s1_live = evaluate_sector1_paper1_strong_field_c2_boundary()
         self.assertTrue(bool(s1_live["sector1_passed"]))
         self.assertEqual(float(s1_live["lovelock_trace_parameter_C"]), 2.0)
@@ -1004,22 +1014,33 @@ class TestSPSFTLivePhysicsAndLaTeXVerification(unittest.TestCase):
         self.assertEqual(int(s3_live["sparc_170_quality_cut_summary"]["n_galaxies"]), 170)
         self.assertLess(float(s3_live["sparc_170_quality_cut_summary"]["sherman_morrison_ml_marginalized_chi2_per_pt"]), 1.60)
         self.assertLess(float(s3_live["xcop_12_clusters_multi_radius_summary"]["outer_0p9R500_chi2_per_dof_12clusters"]), 1.0)
+        self.assertLess(float(s3_live["xcop_12_clusters_multi_radius_summary"]["all_151_virial_bins_chi2_per_N"]), 2.0)
 
         p13 = run_spsft_papers1to3_unification_benchmark(use_cache=_USE_CACHE, write_archive=False)
         self.assertTrue(bool(p13["benchmark_passed"]), f"Papers I-III unification failed: {p13['checks']}")
         m5 = p13["sector2_paper2_full_spectrum_664bin_boltzmann_and_mcmc"]["model_II_A_standalone_macroscopic_spsft_5param"]
         mc = p13["sector2_paper2_full_spectrum_664bin_boltzmann_and_mcmc"]["model_II_C_live_24walker_free_chi_eq_mcmc"]
+        self.assertGreaterEqual(float(m5["delta_chi2_613_vs_lcdm"]), 0.0)
+        self.assertGreaterEqual(float(m5["delta_chi2_664_vs_lcdm"]), 0.0)
         self.assertLess(float(m5["delta_BIC_613_standalone_planck"]), 0.0)
         self.assertLess(float(m5["delta_BIC_664_cmb_plus_bao"]), 0.0)
+        self.assertGreaterEqual(int(mc["n_production_steps_per_walker"]), 2000)
+        self.assertLess(float(mc["max_split_gelman_rubin_rhat"]), 1.05)
+        self.assertLess(float(mc["camb_response_surface_max_abs_dchi2_oos"]), 0.25)
         self.assertLess(float(mc["chi_eq_pull_sigma"]), 2.0)
         self.assertGreater(float(mc["savage_dickey_ln_B01_for_2pi_minus_1"]), 1.5)
 
-        # 5. Unified covariant condensate action live (`use_cache=False`) across all 4 regimes:
+        # 5. Unified covariant condensate action live (`use_cache=False`) across all 4 regimes with universal hbar_eff:
         uni = run_spsft_unified_covariant_condensate_benchmark(use_cache=False, write_archive=False)
         self.assertTrue(uni["benchmark_passed"], f"Unified covariant condensate failed: {uni['checks']}")
+        self.assertAlmostEqual(float(uni["hbar_eff_ratio_max_over_min"]), 1.0, places=12)
+        self.assertTrue(bool(uni["variational_gateaux_audit"]["variational_reciprocity_verified"]))
+        self.assertTrue(bool(uni["regime1_linear_cmb_and_lyalpha"]["bohm_quantum_pressure_included"]))
+        self.assertGreater(float(uni["regime3_dynamic_subcritical_to_supercritical_merger"]["merged_cluster_M_cond_over_M_b"]), 4.0)
+        self.assertFalse(bool(uni["regime4_bullet_cluster_collision"]["hand_copied_5p283_gas_init_used"]))
         self.assertGreater(
             float(uni["regime3_dynamic_subcritical_to_supercritical_merger"]["accreted_excess_ratio_merged_over_subcritical_ctrl"]),
-            2.5,
+            25.0,
         )
 
         # 6. SEP-consistent BMV (1 AU & drop tower == 1.0, Earth-Sun saddle > 10x) & ab initio metal screening:
