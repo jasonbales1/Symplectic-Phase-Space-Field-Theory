@@ -103,7 +103,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("wall_seconds", "archive_sha256", "data_provenance_sha256")
+        if k not in ("wall_seconds", "archive_sha256", "source_py_sha256", "data_provenance_sha256")
     }
     return hashlib.sha256(
         json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -1114,7 +1114,7 @@ def run_zero_dm_full_volume_gsmf_shear_lyalpha_benchmark(
         "suite": "Suite [126] — Direct Mesh-Measured 256^3 Periodic Hydrodynamics: Histogrammed GSMF, FFT S_8 & 4,096-Skewer 1D FFT Ly-alpha",
         "suite_number": 126,
         "gate_number": 103,
-        "version": "5.3.0",
+        "version": "1.0.0",
         "theory_framework": "SPSFT Direct Mesh-Measured Periodic 256^3 (64 Mpc)^3 Cosmological Hydrodynamics",
         "k_dark_sector_parameters": 0,
         "k_astrophysical_nuisance_parameters": 5,

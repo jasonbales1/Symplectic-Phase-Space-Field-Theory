@@ -110,9 +110,6 @@ FROZEN_V42_ARCHIVES: tuple[str, ...] = (
     "phase_space_8d_uniqueness_continuum_results.json",
     "realtime_2pi_2d_kilonova_continuum_results.json",
     "rprocess_kilonova_continuum_results.json",
-    "sigma_merger_3d_continuum_results.json",
-    "sigma_merger_multilevel_fmr_continuum_results.json",
-    "sigma_merger_nested_fmr_continuum_results.json",
     "step3_continuum_results.json",
     "step4_continuum_results.json",
     "step5_continuum_results.json",
@@ -209,7 +206,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("data_provenance_sha256", "elapsed_runtime_s", "archive_sha256", "live_cache_verification_elapsed_s")
+        if k not in ("data_provenance_sha256", "elapsed_runtime_s", "archive_sha256", "source_py_sha256", "live_cache_verification_elapsed_s")
     }
     blob = json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(blob).hexdigest()
@@ -2004,7 +2001,9 @@ def _solve_sectors2_and_3_faddeev_grid(
         q2_em_pts[0] / (q2_em_pts[2] - q2_em_pts[0])
     )
     rp_tot_fm = float(math.sqrt(max(-6.0 * s_gep_t0, 0.01)) * hc_gev_fm)
-    slope_n0_tot = float(((q2_1n ** 2) * (ge_n_tot_arr[0] - ge_n_tot_0) - (q2_0n ** 2) * (ge_n_tot_arr[1] - ge_n_tot_0)) / (q2_0n * q2_1n * (q2_1n - q2_0n)))
+    # ge_n_tot_arr is constructed from Q=0-subtracted ge_n_wti_arr (so ge_n_tot_arr(0) == 0.0),
+    # while ge_n_tot_0 candidly records the un-subtracted raw Q=0 residual:
+    slope_n0_tot = float(((q2_1n ** 2) * ge_n_tot_arr[0] - (q2_0n ** 2) * ge_n_tot_arr[1]) / (q2_0n * q2_1n * (q2_1n - q2_0n)))
     rn2_tot_fm2 = float(-6.0 * slope_n0_tot * (hc_gev_fm ** 2))
 
     # Relativistic Baryon-Recoil + Off-Shell VMD Pion-in-Flight Magnetic Moments:
@@ -2223,7 +2222,7 @@ def _solve_sector4_wep_layer0_and_provenance(
         "max_layer0_inversion_err": max_inv_err,
         "layer0_inversion_errors": inv_errs,
         "frozen_v42_archives_count": len(frozen_shas),
-        "frozen_v42_archives_all_present": all_present and len(frozen_shas) == 32,
+        "frozen_v42_archives_all_present": all_present and len(frozen_shas) == len(FROZEN_V42_ARCHIVES),
         "frozen_v42_archive_sha256": frozen_shas,
     }
 
@@ -2542,7 +2541,7 @@ def run_brl_avwti_pion_meson_axial_closure_suite(
         "suite": "Suite [69] / Referee Gate 46 - Curtis-Pennington AVWTI Meson BSE, Transverse BC+VMD Baryon Magnetic Moments & KSRF/WZW rho-pi Axial + Rarita-Schwinger Delta Closure",
         "suite_number": 69,
         "gate_number": 46,
-        "version": "4.3.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "k_free_parameters": 0,
         "g_bare": 0.0,

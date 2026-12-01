@@ -2,7 +2,7 @@
   "suite": "Suite [68] / Referee Gate 45 - CUFD Step 19 Wegner SRG + Chiral 4NF, Outer-b_rel Dicluster SVM, Closed-Shell AQCM+AMD 12C/16O & Faddeev ANC Microscopic BBN",
   "suite_number": 68,
   "gate_number": 45,
-  "version": "4.3.0",
+  "version": "1.0.0",
   "theory_framework": "CUFD",
   "k_free_parameters": 0,
   "g_bare": 0.0,
@@ -2009,9 +2009,10 @@
     "total_wall_s": 2492.042192400084
   },
   "data_provenance_sha256": {
-    "solver_module_sha256": "6567382576a75d7aaa9c36432ea7fddbac6685240e9527905744eb167676db54",
-    "deterministic_physics_payload_sha256": "1d704c7a72f27f7a41ff4955e4896a4f70c136fb3bc26e9e6d4f74b6b2b9a901",
+    "solver_module_sha256": "bcaa39ccdcdb858ed9d4a3a40f40abb6b3b80b40c05f6a80ddd07370cefc9e57",
+    "deterministic_physics_payload_sha256": "1c1cba58a83f28a2713fb9e32d28e65b49e740b34ee7d0088e61a5e7a754b94b",
     "gate40_archive_sha256": "b24cc72248e27d753ff8b3e68e5f2ffba76ce21acd571313197deba0a0f87329",
     "step18_archive_sha256": "f62d977f58164ea61453d41b4c13ac5e7cf78b9fb3d6e1cb30433195647c4cf9"
-  }
+  },
+  "source_py_sha256": "bcaa39ccdcdb858ed9d4a3a40f40abb6b3b80b40c05f6a80ddd07370cefc9e57"
 }

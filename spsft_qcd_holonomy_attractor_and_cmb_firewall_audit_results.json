@@ -121,5 +121,6 @@
     }
   },
   "figure_path": "output/fig112_spsft_qcd_holonomy_attractor_and_cmb_firewall.png",
-  "archive_sha256": "37103352dff0be309e33ab12c48574a335a58f2c957b256c88b291b934c99433"
+  "archive_sha256": "0db76ee74c56a9c131ad4fbcda613851fbd5fc1cd0afdfbccef41f3d8bfc49c0",
+  "source_py_sha256": "57d6444a1420ae41b8cc1f65a2020a17d261cd780f56831dfd5c0ccca229b98c"
 }

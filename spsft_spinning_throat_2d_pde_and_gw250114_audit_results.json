@@ -387,5 +387,6 @@
     }
   },
   "figure_path": "output/fig114_spsft_spinning_throat_2d_pde_and_gw250114.png",
-  "archive_sha256": "361370a0ce13638af7d765b8137a4f123d7fb698daad7144b5d7dfc604318cc0"
+  "archive_sha256": "2ad3503f802712b8515c448d8f1f2e2c049653a5696408f97bd58f35697425ae",
+  "source_py_sha256": "ef605fb984ac8ea4fd6b1f8eb394a4a5b968a36f152932a4eeaeff647ddf61f0"
 }

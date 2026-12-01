@@ -2,7 +2,7 @@
   "suite": "Suite [126] \u2014 Direct Mesh-Measured 256^3 Periodic Hydrodynamics: Histogrammed GSMF, FFT S_8 & 4,096-Skewer 1D FFT Ly-alpha",
   "suite_number": 126,
   "gate_number": 103,
-  "version": "5.3.0",
+  "version": "1.0.0",
   "theory_framework": "SPSFT Direct Mesh-Measured Periodic 256^3 (64 Mpc)^3 Cosmological Hydrodynamics",
   "k_dark_sector_parameters": 0,
   "k_astrophysical_nuisance_parameters": 5,
@@ -652,5 +652,6 @@
     "frozen_v52_manifest_count": 85,
     "frozen_v52_all_89_ok": true
   },
-  "archive_sha256": "ec2c216b3a0a2f6fa9cada091c772c232b025b446bbc9c8a2a4b5dc2c2fa92bf"
+  "archive_sha256": "c3029983af4c628449d0e66625221d7b5d262883e01095a3093262a2b65f9c3e",
+  "source_py_sha256": "3ec8415e54bde349e86979189bae00fbf29cda3e9bfe51d6dcf1192a01f9a52f"
 }

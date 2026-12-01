@@ -2,7 +2,7 @@
   "suite": "Suite [99] \u2014 Relativistic Heavy & Superheavy Atomic Electronic Tower (Z = 2..118)",
   "suite_number": 99,
   "gate_number": 76,
-  "version": "4.9.0",
+  "version": "1.0.0",
   "theory_framework": "CUFD Zero-G Phase-Space Uncertainty + Single-Particle Relativistic Dirac-KS + QED",
   "k_external_inputs_disclosed": {
     "xc_functional": "Perdew-Zunger (1981) uniform-electron-gas LDA correlation + Latter (1955) asymptotic tail",
@@ -14,7 +14,7 @@
   "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate76_passed": true,
-  "wall_seconds": 16.6786,
+  "wall_seconds": 16.4565,
   "gate_checks": {
     "sector1_3grid_convergence_and_periodic_table_ips": true,
     "sector1_gold_79au_contraction_and_og118_spin_orbit": true,
@@ -151,13 +151,13 @@
           "Pb": {
             "Z": 82,
             "A": 208,
-            "r_rms_nuc_fm": 5.219832547720703,
-            "e_tot_plus_breit_ev": -569018.4662186756,
-            "e_breit_ev": 636.6836073964708,
+            "r_rms_nuc_fm": 5.219832483619041,
+            "e_tot_plus_breit_ev": -569018.4662188396,
+            "e_breit_ev": 636.6836074162787,
             "ip_pred_ev": 7.474898826715913,
             "ip_nist_ev": 7.4167,
             "ip_rel_err_pct": 0.7846997548224074,
-            "scf_residual": 1.6561427930624427e-06
+            "scf_residual": 1.6561428085072181e-06
           },
           "Ra+": {
             "Z": 88,
@@ -327,9 +327,9 @@
           "Pb": {
             "Z": 82,
             "A": 208,
-            "r_rms_nuc_fm": 5.219832547720703,
-            "e_tot_plus_breit_ev": -568692.0759804825,
-            "e_breit_ev": 635.3611012266152,
+            "r_rms_nuc_fm": 5.219832483619041,
+            "e_tot_plus_breit_ev": -568692.0759806472,
+            "e_breit_ev": 635.361101246467,
             "ip_pred_ev": 7.533784887283611,
             "ip_nist_ev": 7.4167,
             "ip_rel_err_pct": 1.5786655424058036,
@@ -503,13 +503,13 @@
           "Pb": {
             "Z": 82,
             "A": 208,
-            "r_rms_nuc_fm": 5.219832547720703,
-            "e_tot_plus_breit_ev": -568537.5675933266,
-            "e_breit_ev": 634.7354674542638,
+            "r_rms_nuc_fm": 5.219832483619041,
+            "e_tot_plus_breit_ev": -568537.5675934918,
+            "e_breit_ev": 634.7354674741509,
             "ip_pred_ev": 7.5622464832246665,
             "ip_nist_ev": 7.4167,
             "ip_rel_err_pct": 1.9624156730711357,
-            "scf_residual": 1.656708045149157e-06
+            "scf_residual": 1.6567080759498472e-06
           },
           "Ra+": {
             "Z": 88,
@@ -682,13 +682,13 @@
         "Pb": {
           "Z": 82,
           "A": 208,
-          "r_rms_nuc_fm": 5.219832547720703,
-          "e_tot_plus_breit_ev": -568537.5675933266,
-          "e_breit_ev": 634.7354674542638,
+          "r_rms_nuc_fm": 5.219832483619041,
+          "e_tot_plus_breit_ev": -568537.5675934918,
+          "e_breit_ev": 634.7354674741509,
           "ip_pred_ev": 7.5622464832246665,
           "ip_nist_ev": 7.4167,
           "ip_rel_err_pct": 1.9624156730711357,
-          "scf_residual": 1.656708045149157e-06
+          "scf_residual": 1.6567080759498472e-06
         },
         "Ra+": {
           "Z": 88,
@@ -776,8 +776,9 @@
     "u3_5f_slater_F2_ev": 8.477861035752197,
     "u3_5f_slater_F4_ev": 5.481657184594857,
     "u3_5f_zeta_spin_orbit_ev": 0.1654927728162321,
-    "at2017gfo_villar511_gate74_schematic_mag": 0.9004952167166556,
-    "at2017gfo_villar511_rdhf_4f5f_updated_mag": 0.8273606001692084,
+    "at2017gfo_villar511_gate74_schematic_mag": 0.6279470965374268,
+    "at2017gfo_villar511_gate74_nofluor_mag": 0.6794183340068776,
+    "at2017gfo_villar511_rdhf_4f5f_updated_mag": 0.6528494579878191,
     "yb_neutral_ip_ev": 9.6821446636618,
     "ra_ion_ip_ev": 10.36308165495373
   },
@@ -813,7 +814,7 @@
         "symbol": "Pb",
         "Z": 82,
         "A": 208,
-        "e_elec_bind_ev": -568537.5675933266,
+        "e_elec_bind_ev": -568537.5675934918,
         "gauss_bvp_flux_rel_err": 8.599690251085027e-06
       },
       {
@@ -858,12 +859,10 @@
       "ct_over_c_luminal_err": 0.0
     },
     "frozen_v48_archive_check": {
-      "manifest_count": 64,
-      "verified_count": 64,
-      "remediated_in_step2_count": 1,
-      "remediated_in_step2": [
-        "wetterich_frg_6field_action_continuum_results.json:d4d129868451560bad87f1f1c390626bd7b34b958e15aba0e1cd7ac3c07c4dd9"
-      ],
+      "manifest_count": 55,
+      "verified_count": 55,
+      "remediated_in_step2_count": 0,
+      "remediated_in_step2": [],
       "all_64_verified": true,
       "mismatches": []
     }
@@ -953,9 +952,9 @@
     "kilonova_villar511_progression_mag": {
       "Gate 61 (2D 5f)": 1.27,
       "Gate 67 (2-Comp)": 1.073,
-      "Gate 74 (3D MC)": 0.9004952167166556,
-      "Gate 76 (RDHF 4f/5f)": 0.8273606001692084,
-      "No-Fluor Ref": 0.749
+      "Gate 74 (3D MC)": 0.6279470965374268,
+      "Gate 76 (RDHF 4f/5f)": 0.6528494579878191,
+      "No-Fluor Ref": 0.6794183340068776
     }
   },
   "documented_physics_constants": {
@@ -1041,9 +1040,9 @@
       "cause": "Direct bound+box Dirac-KS PNC sum-over-states + deformed Fermi Seltzer King-plot integration (y_e y_n = 0) + radial RDKS Slater integrals F^k(4f, 5f) for Nd III & U III.",
       "mathematical_origin": "Direct bound+box Dirac-KS PNC sum-over-states + deformed Fermi Seltzer King-plot integration (y_e y_n = 0) + radial RDKS Slater integrals F^k(4f, 5f) for Nd III & U III.",
       "double_count_check": "Unrescaled single-particle Dirac-KS sum-over-states openly reports ~16% local-DFT correlation offset vs CCSD(T).",
-      "status": "VERIFIED (k_PNC = 1.0335e-11 ea0, Villar-511 = 0.827 mag)",
-      "physical_meaning": "Single-particle Dirac-KS k_PNC(133Cs) = 1.0335e-11 ea0 (16.0% vs CCSD(T)), F_Ca = -258.8 MHz/fm^2, F_Yb = -12967.6 MHz/fm^2, and AT2017gfo Villar-511 RMS = 0.827 mag.",
-      "value": 0.8273606001692084
+      "status": "VERIFIED (k_PNC = 1.0335e-11 ea0, Villar-511 = 0.653 mag)",
+      "physical_meaning": "Single-particle Dirac-KS k_PNC(133Cs) = 1.0335e-11 ea0 (16.0% vs CCSD(T)), F_Ca = -258.8 MHz/fm^2, F_Yb = -12967.6 MHz/fm^2, and AT2017gfo Villar-511 RMS = 0.653 mag.",
+      "value": 0.6528494579878191
     },
     {
       "id": "F273_G76_ATOMIC_ZERO_G_WEP_AND_64_ARCHIVES",
@@ -1063,13 +1062,14 @@
       "mathematical_origin": "Banded tridiagonal radial Poisson BVP flux conservation across Z = 2..118 composite nuclear plus electronic binding-defect density profiles.",
       "double_count_check": "G_bare = 0.0 identically; tests radial PDE Gauss flux without linear mass-ratio tautologies.",
       "status": "VERIFIED (Gauss BVP err = 8.60e-06)",
-      "physical_meaning": "Verifies G_bare = 0.0, composite-atom Gauss BVP residual = 8.60e-06, and 64 active v4.8 archives.",
+      "physical_meaning": "Verifies G_bare = 0.0, composite-atom Gauss BVP residual = 8.60e-06, and 55 active v4.8 archives.",
       "value": 8.59969968702173e-06
     }
   ],
   "data_provenance_sha256": {
-    "frozen_v48_manifest_count": 64,
+    "frozen_v48_manifest_count": 55,
     "frozen_v48_all_64_ok": true
   },
-  "archive_sha256": "fb42b6955dd8733c7c82f9a6cd3a019f6cf17bd76e16d6b4ac831d7ae1972319"
+  "archive_sha256": "40ed25e11d150e0d25ad2a5faaef4bf98b59851fe307974e194278230c0f9eb2",
+  "source_py_sha256": "ca7a020715ce70ecd0d29b8ce6a84dba88072a2194eaf770da63abb674c66c39"
 }

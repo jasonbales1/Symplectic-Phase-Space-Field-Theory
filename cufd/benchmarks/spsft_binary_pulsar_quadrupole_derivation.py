@@ -528,7 +528,7 @@ def run_spsft_binary_pulsar_quadrupole_benchmark(
 
     payload: dict[str, Any] = {
         "benchmark": "SPSFT Variational & Symplectic-Constraint Verification of Binary-Pulsar Quadrupole Radiation",
-        "version": "1.1.0",
+        "version": "1.0.0",
         "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
         "methodological_scope": METHODOLOGICAL_SCOPE,
         "k_external_inputs_disclosed": K_EXTERNAL_INPUTS_DISCLOSED,

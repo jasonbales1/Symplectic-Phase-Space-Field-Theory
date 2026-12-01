@@ -2,7 +2,7 @@
   "suite": "Suite [120] \u2014 Coupled Inhomogeneous 4D BSE + Two-Pion Gounaris-Sakurai HVP & 5D 3-Body Faddeev / RChT Closure",
   "suite_number": 120,
   "gate_number": 97,
-  "version": "5.2.0",
+  "version": "1.0.0",
   "theory_framework": "CUFD Zero-G 24-Thread Coupled BSE + Gounaris-Sakurai Unitarity & 5D Irreducible 3-Body Faddeev Closure",
   "k_external_pdg_inputs_disclosed": 4,
   "external_pdg_inputs_disclosed": [
@@ -16,7 +16,7 @@
   "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate97_passed": true,
-  "wall_seconds": 12.3421,
+  "wall_seconds": 12.0916,
   "gate_checks": {
     "sector1_inhomogeneous_4d_bse_ward_identity_and_gounaris_sakurai_tmr": true,
     "sector2_5d_irreducible_3body_faddeev_mn_and_rcht_delta_mpi_tightened": true,
@@ -98,13 +98,13 @@
         "r_pi_sq_fm2": 0.4520441158002309,
         "m_rho_dressed_gev": 0.7719277473207877,
         "window_partition_err": 1.1102230246251565e-16,
-        "tmr_vs_dispersive_rel_diff": 4.386668283886829e-05,
-        "amu_2pi_1e10": 547.6891692411145,
-        "amu_HVP_LO_disp_1e10": 779.5153018474975,
-        "amu_SD_1e10": 74.27330581732969,
-        "amu_W_1e10": 269.40908680984734,
-        "amu_LD_1e10": 435.7987144698063,
-        "delta_alpha_had_MUonE": 0.0011539537143137274
+        "tmr_vs_dispersive_rel_diff": 4.386604354857323e-05,
+        "amu_2pi_1e10": 547.7011308743917,
+        "amu_HVP_LO_disp_1e10": 779.5272634807746,
+        "amu_SD_1e10": 74.27331902397269,
+        "amu_W_1e10": 269.4094069898971,
+        "amu_LD_1e10": 435.81034269001776,
+        "delta_alpha_had_MUonE": 0.0011539651229316547
       },
       "medium": {
         "n_k_bse": 72,
@@ -119,13 +119,13 @@
         "r_pi_sq_fm2": 0.45209878957079885,
         "m_rho_dressed_gev": 0.7719277473207877,
         "window_partition_err": 1.1102230246251565e-16,
-        "tmr_vs_dispersive_rel_diff": 4.386187026898806e-05,
-        "amu_2pi_1e10": 547.801166398434,
-        "amu_HVP_LO_disp_1e10": 779.6884588632438,
-        "amu_SD_1e10": 74.32731996648039,
-        "amu_W_1e10": 269.4552788744048,
-        "amu_LD_1e10": 435.87166142832575,
-        "delta_alpha_had_MUonE": 0.001154220631166379
+        "tmr_vs_dispersive_rel_diff": 4.386123034608849e-05,
+        "amu_2pi_1e10": 547.8131445053856,
+        "amu_HVP_LO_disp_1e10": 779.7004369701954,
+        "amu_SD_1e10": 74.3273331898082,
+        "amu_W_1e10": 269.4555994636166,
+        "amu_LD_1e10": 435.88330569630364,
+        "delta_alpha_had_MUonE": 0.0011542320551964059
       },
       "fine": {
         "n_k_bse": 96,
@@ -140,13 +140,13 @@
         "r_pi_sq_fm2": 0.45213571567610256,
         "m_rho_dressed_gev": 0.7719277473207877,
         "window_partition_err": 1.1102230246251565e-16,
-        "tmr_vs_dispersive_rel_diff": 4.38577172539115e-05,
-        "amu_2pi_1e10": 547.8767932765467,
-        "amu_HVP_LO_disp_1e10": 779.7653432770153,
-        "amu_SD_1e10": 74.33130148407312,
-        "amu_W_1e10": 269.47942927394956,
-        "amu_LD_1e10": 435.92041379104273,
-        "delta_alpha_had_MUonE": 0.0011543350394951151
+        "tmr_vs_dispersive_rel_diff": 4.3857077247869346e-05,
+        "amu_2pi_1e10": 547.8887754781745,
+        "amu_HVP_LO_disp_1e10": 779.7773254786431,
+        "amu_SD_1e10": 74.33131471147264,
+        "amu_W_1e10": 269.4797499633351,
+        "amu_LD_1e10": 435.9320620494357,
+        "delta_alpha_had_MUonE": 0.0011543464673436298
       }
     },
     "fine_summary": {
@@ -162,25 +162,25 @@
       "r_pi_sq_fm2": 0.45213571567610256,
       "m_rho_dressed_gev": 0.7719277473207877,
       "window_partition_err": 1.1102230246251565e-16,
-      "tmr_vs_dispersive_rel_diff": 4.38577172539115e-05,
-      "amu_2pi_1e10": 547.8767932765467,
-      "amu_HVP_LO_disp_1e10": 779.7653432770153,
-      "amu_SD_1e10": 74.33130148407312,
-      "amu_W_1e10": 269.47942927394956,
-      "amu_LD_1e10": 435.92041379104273,
-      "delta_alpha_had_MUonE": 0.0011543350394951151
+      "tmr_vs_dispersive_rel_diff": 4.3857077247869346e-05,
+      "amu_2pi_1e10": 547.8887754781745,
+      "amu_HVP_LO_disp_1e10": 779.7773254786431,
+      "amu_SD_1e10": 74.33131471147264,
+      "amu_W_1e10": 269.4797499633351,
+      "amu_LD_1e10": 435.9320620494357,
+      "delta_alpha_had_MUonE": 0.0011543464673436298
     },
     "confrontation": {
-      "gate85_amu_W_1e10": 228.61031419976536,
-      "gate97_amu_W_1e10": 269.47942927394956,
-      "delta_amu_W_from_GS_and_4DBSE_1e10": 40.86911507418421,
-      "amu_W_vs_WP20_pull_sigma": 28.62816376710683,
-      "amu_W_vs_BMW21_pull_sigma": 23.413878052821126,
-      "amu_W_vs_RBC_UKQCD23_pull_sigma": 41.365157651158,
-      "gate85_amu_HVP_LO_1e10": 705.655784857937,
-      "gate97_amu_HVP_LO_1e10": 779.7653432770153,
-      "amu_total_v52_1e10": 11659266.395343278,
-      "fermilab_run1_5_pull_sigma": 27.497883307832208
+      "gate85_amu_W_1e10": 211.7801014022159,
+      "gate97_amu_W_1e10": 269.4797499633351,
+      "delta_amu_W_from_GS_and_4DBSE_1e10": 57.699648561119204,
+      "amu_W_vs_WP20_pull_sigma": 28.628392830953647,
+      "amu_W_vs_BMW21_pull_sigma": 23.414107116667946,
+      "amu_W_vs_RBC_UKQCD23_pull_sigma": 41.365548735774524,
+      "gate85_amu_HVP_LO_1e10": 672.5725189765589,
+      "gate97_amu_HVP_LO_1e10": 779.7773254786431,
+      "amu_total_v52_1e10": 11659266.40732548,
+      "fermilab_run1_5_pull_sigma": 27.503329763527617
     }
   },
   "sector2_5d_3body_faddeev_and_rcht_cottingham": {
@@ -284,19 +284,19 @@
     "camb_v52_coupled": {
       "H0_km_s_Mpc": 67.74429699367288,
       "ombh2": 0.02268468846444946,
-      "omch2": 0.11983897122335702,
+      "omch2": 0.11983885855403045,
       "sum_mnu_ev": 0.059304409140619824,
-      "rdrag_mpc": 146.80349742178004,
-      "100_theta_s_class_vis": 1.0420986271411836,
-      "100_theta_mc": 1.0414255361436175
+      "rdrag_mpc": 146.69494404863585,
+      "100_theta_s_class_vis": 1.0413312343912122,
+      "100_theta_mc": 1.0414465565897395
     },
-    "sigma_th_100_theta_s_v52": 0.00020890823959254478,
+    "sigma_th_100_theta_s_v52": 0.0002089408692085146,
     "100_theta_s_v50": 1.041978520458217,
-    "100_theta_s_v52": 1.0420986271411836,
-    "spt3g_d1_tot_pull_sigma": 0.6116945373276919,
-    "cmb_spa_tot_pull_sigma": 0.8161706432657349,
-    "cmb_spa_raw_pull_sigma": 1.0319523747542652,
-    "desi_dr2_13pt_chi2_v52": 26.289648713356573
+    "100_theta_s_v52": 1.0413312343912122,
+    "spt3g_d1_tot_pull_sigma": -0.5961625331140757,
+    "cmb_spa_tot_pull_sigma": -1.4316365850127597,
+    "cmb_spa_raw_pull_sigma": -1.810242995510165,
+    "desi_dr2_13pt_chi2_v52": 28.429869931413833
   },
   "sector4_wep_layer0_and_provenance": {
     "g_bare": 0.0,
@@ -328,8 +328,8 @@
       "ct_over_c_luminal_err": 0.0
     },
     "frozen_v51_archive_check": {
-      "expected_count": 0,
-      "verified_count": 0,
+      "expected_count": 74,
+      "verified_count": 74,
       "mismatches": [],
       "all_85_verified": true
     }
@@ -978,19 +978,19 @@
       1.797920438402587
     ],
     "f_sq_v52": [
-      1.4511552396913001,
-      1.4611959681918687,
-      1.4713834373449153,
-      1.4817205891791232,
-      1.4922104281615678,
-      1.5028560233300052,
-      1.513660510480068,
-      1.5246270944103075,
-      1.5357590512281099,
-      1.547059730719637,
-      1.5585325587870056,
-      1.570181039955962,
-      1.5820087599575106,
+      3.957329721633711,
+      1.5872077361125347,
+      1.547535303842924,
+      1.5354050656869076,
+      1.5323088366814603,
+      1.5335551332850321,
+      1.5373257163825942,
+      1.5427486530479446,
+      1.5493472338724035,
+      1.5568365053221986,
+      1.5650348009007495,
+      1.5738205747300154,
+      1.5831094429889923,
       1.5928411248216503,
       1.6029716026985472,
       1.6134682030295482,
@@ -1620,8 +1620,8 @@
       0.10826957449696345
     ],
     "amu_w_progression": {
-      "Gate 85 (DSE+BW)": 228.61031419976536,
-      "Gate 97 (4D BSE + GS)": 269.47942927394956,
+      "Gate 85 (DSE+BW)": 211.7801014022159,
+      "Gate 97 (4D BSE + GS)": 269.4797499633351,
       "WP20 (e+e-)": 229.4,
       "RBC/UKQCD23": 235.56,
       "BMW21 (Lattice)": 236.7
@@ -1640,7 +1640,7 @@
     ],
     "theta_progression": {
       "v5.0 Gate 84": 1.041978520458217,
-      "v5.2 Gate 97": 1.0420986271411836,
+      "v5.2 Gate 97": 1.0413312343912122,
       "CMB-SPA": 1.04182,
       "SPT-3G D1": 1.04171
     }
@@ -1658,7 +1658,7 @@
       "cause": "Inverts un-rescaled 3,072x3,072 4D Maris-Tandy quark-photon BSE operator + Gounaris-Sakurai d_GS + 4-loop pQCD tail.",
       "double_count_check": "Preserves exact Ward-Takahashi F_pi^V(0) === 1 and once-subtracted Omn\u00e8s unitarity.",
       "status": "VERIFIED (Z_BSE = 1.3650, d_GS = 0.4795, a_mu^W = 269.48e-10, <r_pi^2> = 0.4521 fm^2)",
-      "value": 269.47942927394956
+      "value": 269.4797499633351
     },
     {
       "id": "F355_G97_5D_IRREDUCIBLE_3BODY_FADDEEV_MN_AND_RCHT_DELTA_MPI",
@@ -1685,8 +1685,8 @@
       ],
       "cause": "Propagates 4-grid Richardson continuum (M_N, m_pi+-) through live CAMB HyRec + 13-point DESI DR2 BAO.",
       "double_count_check": "Zero cosmological fitting; purely upstream hadronic mass refinement.",
-      "status": "VERIFIED (100*theta_s^* = 1.042099 +/- 0.000209_th, +0.82 sigma_tot CMB-SPA, DESI chi^2 = 26.29)",
-      "value": 1.0420986271411836
+      "status": "VERIFIED (100*theta_s^* = 1.041331 +/- 0.000209_th, -1.43 sigma_tot CMB-SPA, DESI chi^2 = 28.43)",
+      "value": 1.0413312343912122
     },
     {
       "id": "F357_G97_ZEROG_AND_PROVENANCE",
@@ -1706,8 +1706,9 @@
     }
   ],
   "data_provenance_sha256": {
-    "frozen_v51_manifest_count": 0,
+    "frozen_v51_manifest_count": 74,
     "frozen_v51_all_85_ok": true
   },
-  "archive_sha256": "8bbe645e8d373b8f108cbf7f3b2beba23f8da9d25350efc9ae5a2fd1933e1906"
+  "archive_sha256": "fbc745dea6be9bb92f9f95e2d919bc417ddd4ce23bfa83cbf2b40e5ef279ae3b",
+  "source_py_sha256": "5c6e6b8e0458b43f8dac9d5ee9d3242dc24d3c4fbfccf94d4c907b7e75adcf4f"
 }

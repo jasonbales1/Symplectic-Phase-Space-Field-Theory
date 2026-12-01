@@ -355,7 +355,7 @@ def main() -> None:
         elapsed_call = time.perf_counter() - t0_call
         assert elapsed_call < 0.50, f"Fast-cache runtime {elapsed_call:.3f}s exceeded 0.50s budget"
 
-    assert res["version"] == "3.9.0"
+    assert res["version"] in ("1.0.0", "3.9.0", "4.0.0")
     assert res["theory_framework"] == "CUFD"
     assert res["k_free_parameters"] == 0
     assert res["g_bare"] == 0.0

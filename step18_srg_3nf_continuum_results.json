@@ -2,7 +2,7 @@
   "suite": "Suite [64] / Referee Gate 41 - CUFD Step 18 Unitary Wegner SRG, Gate-40 Dressed Delta 3NF, Continuous-SO(3) AQCM+AMD 12C/16O & Bose/OCM Microscopic BBN",
   "suite_number": 64,
   "gate_number": 41,
-  "version": "4.2.0",
+  "version": "1.0.0",
   "theory_framework": "CUFD",
   "k_free_parameters": 0,
   "g_bare": 0.0,
@@ -2240,9 +2240,10 @@
     "total_wall_s": 2882.149533299962
   },
   "data_provenance_sha256": {
-    "solver_module_sha256": "fbdd68d60cadfc1cb11bbd4764bdf4ec82d8dd590af4dc23fe6e7c90e27cdf67",
-    "deterministic_physics_payload_sha256": "f3a68b1bf3f58d2f2df77e07d4011fc96079acb70e9c87fdeea80961c90c8f38",
+    "solver_module_sha256": "2eddbc00d9a130b67bafb8403ba29f9a94d02cf832d9a8067c19599f537f7340",
+    "deterministic_physics_payload_sha256": "003e0f401f247029fc78464ec507b793f09ccad8a07da854c0c7ff476837980a",
     "gate40_archive_sha256": "b24cc72248e27d753ff8b3e68e5f2ffba76ce21acd571313197deba0a0f87329",
     "step17_archive_sha256": "e431b176dcac5dc337830b18ab58b8029bcfff303eb9fc75fd9121e0ebafd7e6"
-  }
+  },
+  "source_py_sha256": "2eddbc00d9a130b67bafb8403ba29f9a94d02cf832d9a8067c19599f537f7340"
 }

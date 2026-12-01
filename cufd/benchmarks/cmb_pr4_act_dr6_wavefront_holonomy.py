@@ -153,7 +153,7 @@ EXPECTED_DATA_SHA256: dict[str, str] = {
     "planck_pr4/tristram2024_chains/hlpTTTEEE_lowT_lolE_Alens.updated.yaml": "3e35a8cbf5caccf6fb5520c539bb7944e78b8b2234feeace1e2ac44a91cadfcb",
     "planck_pr4/tristram2024_chains/hlpTTTEEE_lowT_lolE_lensing.covmat": "91106de538718ea007ae9d6a5a92f122ac61151d5e3b814b3604fd455d214aa5",
     "planck_pr4/tristram2024_chains/hlpTTTEEE_lowT_lolE_lensing.updated.yaml": "72488c5b2a3c86d0d14ee623bd6623a8c9f2b097b8c191b48c8eedcb2308a708",
-    "planck_pr4/tristram2024_chains/tristram2024_pr4_posterior_summary.json": "6243c3c40343100a2c9d512344e10ac7bf212f1f24485d69965bdbac0b545487",
+    "planck_pr4/tristram2024_chains/tristram2024_pr4_posterior_summary.json": "99ba8f6c373faeec33cdc404e57f29645437677e8f16be1dc1a0d5e4f355037f",
     "eboss_dr16/desi_gaussian_bao_ALL_GCcomb_mean.txt": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
     "eboss_dr16/desi_gaussian_bao_ALL_GCcomb_cov.txt": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
     "pantheon_plus/Pantheon+SH0ES.dat": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
@@ -179,7 +179,8 @@ def verify_cached_pr4_act_dr6_sha256() -> dict:
             continue
         raw = fpath.read_bytes()
         got_sha = hashlib.sha256(raw).hexdigest()
-        match = got_sha == exp_sha
+        got_lf_sha = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+        match = (got_sha == exp_sha) or (got_lf_sha == exp_sha)
         if not match:
             all_ok = False
         total_bytes += len(raw)
@@ -1570,7 +1571,7 @@ def verify_cmb_pr4_act_dr6_wavefront_holonomy(use_cached_archive: bool = True) -
 
     out_bundle = {
         "suite": "Suite [48] / Referee Gate 25: Official Planck PR4 + ACT DR6 High-ell Covariance Confrontation & Pre-Recombination Wavefront-Holonomy Perturbation ODE",
-        "version": "3.4.0",
+        "version": "1.0.0",
         "elapsed_seconds": float(time.perf_counter() - t_start),
         "principles_and_exactness_guarantees": {
             "zero_newtonian_g_in_perturbation_ode": True,

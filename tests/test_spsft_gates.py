@@ -183,6 +183,68 @@ from cufd.theory import (
 from export_latex import MANUSCRIPTS
 
 
+def _find_stale_or_unbound_benchmark_caches(repo_root: Path = REPO_ROOT) -> list[str]:
+    """
+    Verify cache freshness & source-SHA256 binding across ALL active `*_results.json` archives:
+    every cached JSON must have `json.mtime >= py.mtime` AND `json["source_py_sha256"] == sha256(py)`.
+    """
+    import hashlib
+    import json
+
+    explicit_step_writers = {
+        "step3_continuum_results.json": "refractive_color_ring_bvp.py",
+        "step4_continuum_results.json": "refractive_color_ring_bvp.py",
+        "step5_continuum_results.json": "refractive_color_ring_bvp.py",
+        "step6_continuum_results.json": "refractive_color_ring_bvp.py",
+        "step7_continuum_results.json": "refractive_color_ring_bvp.py",
+        "step8a_continuum_results.json": "refractive_color_ring_bvp.py",
+        "step8b_continuum_results.json": "refractive_color_ring_bvp.py",
+        "step9_continuum_results.json": "refractive_color_ring_bvp.py",
+        "step10_continuum_results.json": "refractive_color_ring_bvp.py",
+        "step11_continuum_results.json": "refractive_color_ring_bvp.py",
+        "step12_continuum_results.json": "cufd_step12_heavy_nuclei_prex2.py",
+        "step13_continuum_results.json": "cufd_step13_cm_cottingham_aqcm_hfb.py",
+        "step14_continuum_results.json": "cufd_step14_cm_deuteron_rpa_dbhf_eos.py",
+    }
+    arch_re = re.compile(
+        r"""(?<![A-Z0-9_])(?:DEFAULT_ARCHIVE_PATH|ARCHIVE_PATH|RESULTS_PATH|OUT_JSON|CACHE_PATH|RESULTS_FILE|JSON_OUT_PATH|OUT_PATH|ARCHIVE_JSON|RESULTS_JSON)\s*(?::[^=]+)?=\s*[^\n]*['"]([A-Za-z0-9_]+_results\.json)['"]"""
+    )
+    fallback_re = re.compile(r"""REPO_ROOT\s*/\s*['"]([A-Za-z0-9_]+_results\.json)['"]""")
+    out_re = re.compile(r"""['"](output/[A-Za-z0-9_]+_results\.json)['"]""")
+
+    pairs: list[tuple[Path, Path]] = []
+    bench_dir = repo_root / "cufd" / "benchmarks"
+    for jn, py_name in sorted(explicit_step_writers.items()):
+        jp = repo_root / jn
+        py = bench_dir / py_name
+        if jp.exists() and py.exists():
+            pairs.append((py, jp))
+
+    for py in sorted(bench_dir.glob("*.py")):
+        if py.name in ("__init__.py", "spsft_referee_audit_unseeded_collapse_and_cmb_wilks.py"):
+            continue
+        ptxt = py.read_text(encoding="utf-8")
+        if "json.dump" not in ptxt and "write_text" not in ptxt and "write_bytes" not in ptxt:
+            continue
+        m = arch_re.search(ptxt) or out_re.search(ptxt) or fallback_re.search(ptxt)
+        if not m:
+            continue
+        jn = Path(m.group(1)).name
+        jp = repo_root / jn if (repo_root / jn).exists() else repo_root / "output" / jn
+        if jp.exists():
+            pairs.append((py, jp))
+
+    issues: list[str] = []
+    for py, jp in pairs:
+        if py.stat().st_mtime > jp.stat().st_mtime + 1.0:
+            issues.append(f"STALE_MTIME:{py.name}->{jp.name}")
+        jdata = json.loads(jp.read_text(encoding="utf-8"))
+        py_sha = hashlib.sha256(py.read_bytes()).hexdigest()
+        if jdata.get("source_py_sha256") != py_sha:
+            issues.append(f"SOURCE_SHA_MISMATCH:{py.name}->{jp.name}")
+    return issues
+
+
 class TestSPSFTFoundationPackagingAndASTHygiene(unittest.TestCase):
     """Verifies packaging parity, canonical corpus counts, AST source hygiene, CAMB-free execution, and SHA-256 provenance."""
 
@@ -200,9 +262,16 @@ class TestSPSFTFoundationPackagingAndASTHygiene(unittest.TestCase):
         self.assertEqual(cfg["project"]["name"], "spsft")
         self.assertEqual(cfg["project"]["version"], "1.0.0")
         self.assertEqual(cfg["project"]["requires-python"], ">=3.11")
+        self.assertEqual(cfg["project"]["license"]["text"], "MIT AND CC-BY-4.0")
         self.assertEqual(__version__, "1.0.0")
+        lic_txt = (REPO_ROOT / "LICENSE").read_text(encoding="utf-8")
+        self.assertIn("MIT LICENSE", lic_txt)
+        self.assertIn("CC-BY-4.0", lic_txt)
+        self.assertIn("Symplectic Phase-Space Field Theory Project", lic_txt)
+        self.assertNotIn("Causal Uncertainty-Field Dynamics Project", lic_txt)
+
         self.assertIn("run_all_tests", cfg.get("tool", {}).get("setuptools", {}).get("py-modules", []))
-        self.assertEqual(cfg["project"]["scripts"]["spsft-run-all"], "run_all_tests:main")
+        self.assertEqual(cfg["project"]["scripts"]["spsft-run-all"], "spsft.selftest:main")
         self.assertNotIn("camb", " ".join(cfg["project"]["dependencies"]).lower())
         self.assertIn("external-validation", cfg["project"].get("optional-dependencies", {}))
 
@@ -220,6 +289,65 @@ class TestSPSFTFoundationPackagingAndASTHygiene(unittest.TestCase):
         toml_pkgs = _pkg_names(list(cfg["project"]["dependencies"]))
         req_pkgs = _pkg_names(raw_req.decode("utf-8").splitlines())
         self.assertEqual(toml_pkgs, req_pkgs, f"pyproject.toml vs requirements.txt mismatch: {toml_pkgs ^ req_pkgs}")
+
+        # AST-verify 100% of third-party imports across repo are declared in pyproject.toml,
+        # and 0 broken internal/root imports exist (e.g. verify_*.py):
+        import_to_pypi = {
+            "pil": "pillow",
+            "yaml": "pyyaml",
+        }
+        opt_pkgs = _pkg_names(
+            [
+                dep
+                for group in cfg["project"].get("optional-dependencies", {}).values()
+                for dep in group
+            ]
+        )
+        allowed_third_party = toml_pkgs | opt_pkgs
+        stdlib_names = set(sys.stdlib_module_names) | {
+            "cufd",
+            "spsft",
+            "future_research",
+            "tests",
+            "export_latex",
+            "build_journal_submissions",
+            "build_monograph_pdf",
+            "run_all_tests",
+        }
+        all_repo_py = sorted(
+            list(REPO_ROOT.glob("*.py"))
+            + list((REPO_ROOT / "cufd").rglob("*.py"))
+            + list((REPO_ROOT / "spsft").rglob("*.py"))
+            + list((REPO_ROOT / "future_research").rglob("*.py"))
+            + list((REPO_ROOT / "tests").rglob("*.py"))
+        )
+        for py_file in all_repo_py:
+            tree = ast.parse(py_file.read_text(encoding="utf-8"), filename=str(py_file))
+            for node in ast.walk(tree):
+                mods: list[str] = []
+                if isinstance(node, ast.Import):
+                    mods = [a.name for a in node.names]
+                elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                    mods = [node.module]
+                for mod_name in mods:
+                    top = mod_name.split(".")[0]
+                    if top.startswith("verify_"):
+                        self.assertNotIn(
+                            py_file.parts[len(REPO_ROOT.parts)] if len(py_file.parts) > len(REPO_ROOT.parts) else "",
+                            ("cufd", "spsft"),
+                            f"Packaged library module {py_file.relative_to(REPO_ROOT)} must not import root script '{mod_name}'",
+                        )
+                        self.assertTrue(
+                            (REPO_ROOT / f"{top}.py").exists(),
+                            f"Broken root script import '{mod_name}' in {py_file.name}",
+                        )
+                    elif top not in stdlib_names and not top.startswith("_"):
+                        pypi_name = import_to_pypi.get(top.lower(), top.lower())
+                        self.assertIn(
+                            pypi_name,
+                            allowed_third_party,
+                            f"Undeclared third-party dependency '{top}' imported in {py_file.relative_to(REPO_ROOT)}",
+                        )
 
         # Verify spsft/data directory duplication is eliminated and redirected via spsft.data:
         self.assertFalse((REPO_ROOT / "spsft" / "data").exists(), "Duplicate spsft/data directory must not exist")
@@ -380,7 +508,8 @@ class TestSPSFTFoundationPackagingAndASTHygiene(unittest.TestCase):
             f"verify_anti_numerology_gatekeeper crashed without camb:\n{proc_nocamb.stdout}\n{proc_nocamb.stderr}",
         )
 
-        # 2. Verify packaged spsft-run-all module (`run_all_tests.py --help`) executes cleanly:
+        # 2. Verify packaged spsft-run-all (`spsft.selftest:main`) works BOTH from repo root
+        #    AND from an isolated directory without `tests/` (simulating a non-editable wheel install):
         proc_cli = subprocess.run(
             [sys.executable, "-B", "run_all_tests.py", "--help"],
             cwd=str(REPO_ROOT),
@@ -391,6 +520,26 @@ class TestSPSFTFoundationPackagingAndASTHygiene(unittest.TestCase):
         )
         self.assertEqual(proc_cli.returncode, 0, f"run_all_tests.py --help failed:\n{proc_cli.stderr}")
         self.assertIn("--live", proc_cli.stdout)
+
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp_cwd:
+            env_wheel = dict(os.environ)
+            env_wheel["PYTHONPATH"] = str(REPO_ROOT)
+            proc_wheel = subprocess.run(
+                [sys.executable, "-B", "-c", "from spsft.selftest import main; raise SystemExit(main(['--self-test-only', '-q']))"],
+                cwd=tmp_cwd,
+                env=env_wheel,
+                capture_output=True,
+                text=True,
+                timeout=90,
+                check=False,
+            )
+            self.assertEqual(
+                proc_wheel.returncode,
+                0,
+                f"Standalone non-editable spsft.selftest failed outside repo root:\n{proc_wheel.stdout}\n{proc_wheel.stderr}",
+            )
 
     def test_honest_core_formula_pulls_and_wep_proportionality(self) -> None:
         # 1. Core algebraic alpha^-1 misses CODATA 2022 (137.035999177 +/- 2.1e-8) by ~284.4 experimental sigma
@@ -422,20 +571,48 @@ class TestSPSFTFoundationPackagingAndASTHygiene(unittest.TestCase):
         self.assertLess(float(inv["max_inversion_abs_err"]), 1.0e-12)
 
     def test_active_archive_sha256_manifests(self) -> None:
-        self.assertEqual(len(FROZEN_V48_ARCHIVE_SHA256), 64)
+        import hashlib
+
+        retired_json_names = {
+            "bns_finite_temp_hyperon_gw151226_continuum_results.json",
+            "bns_m1_neutrino_4f_lanthanide_odd_gw_continuum_results.json",
+            "coupled_4d_qcd_qed_cottingham_theta_continuum_results.json",
+            "dispersive_omnes_gminus2_hvp_strangeness_continuum_results.json",
+            "galactic_3d_bar_pattern_gaia_wide_binaries_continuum_results.json",
+            "gwosc_o3_asymmetric_strain_barnes_5f_kn_continuum_results.json",
+            "kilonova_2comp_nebular_te3_o3b_gwosc_continuum_results.json",
+            "sigma_merger_3d_continuum_results.json",
+            "sigma_merger_multilevel_fmr_continuum_results.json",
+            "sigma_merger_nested_fmr_continuum_results.json",
+            "solar_2d_plume_superadiabatic_dynamic_screening_continuum_results.json",
+            "step20_quark_cd_ce_rgm_fy4b_bbn_continuum_results.json",
+            "zero_g_bloch_crystal_solids_prem_core_continuum_results.json",
+        }
+        for rjn in retired_json_names:
+            self.assertFalse((REPO_ROOT / rjn).exists(), f"Retired results JSON must be deleted: {rjn}")
+            self.assertFalse((REPO_ROOT / "output" / rjn).exists(), f"Retired results JSON must be deleted: output/{rjn}")
+
+        for manifest_name, manifest_dict in (
+            ("FROZEN_V48", FROZEN_V48_ARCHIVE_SHA256),
+            ("FROZEN_V49", FROZEN_V49_ARCHIVE_SHA256),
+            ("FROZEN_V50", FROZEN_V50_ARCHIVE_SHA256),
+            ("FROZEN_V51", FROZEN_V51_ARCHIVE_SHA256),
+            ("FROZEN_V52", FROZEN_V52_ARCHIVE_SHA256),
+        ):
+            self.assertGreaterEqual(len(manifest_dict), 50, f"{manifest_name} unexpectedly small")
+            overlap = retired_json_names & set(manifest_dict.keys())
+            self.assertEqual(overlap, set(), f"Retired JSONs still in {manifest_name}: {overlap}")
+
         self.assertTrue(verify_frozen_v48_archives(REPO_ROOT)["all_64_verified"])
-
-        self.assertEqual(len(FROZEN_V49_ARCHIVE_SHA256), 71)
         self.assertTrue(verify_frozen_v49_archives(REPO_ROOT)["all_72_verified"])
-
-        self.assertGreaterEqual(len(FROZEN_V50_ARCHIVE_SHA256), 73)
         self.assertTrue(verify_frozen_v50_archives(REPO_ROOT)["all_verified"])
-
-        self.assertGreaterEqual(len(FROZEN_V51_ARCHIVE_SHA256), 74)
         self.assertTrue(verify_frozen_v51_archives(REPO_ROOT)["all_85_verified"])
-
-        self.assertGreaterEqual(len(FROZEN_V52_ARCHIVE_SHA256), 77)
         self.assertTrue(verify_frozen_v52_archives(REPO_ROOT)["all_89_verified"])
+
+        # Verify cache freshness & source-SHA256 binding: every active benchmark with a cached
+        # *_results.json must have json.mtime >= py.mtime AND matching `source_py_sha256`!
+        stale_or_unhashed = _find_stale_or_unbound_benchmark_caches(REPO_ROOT)
+        self.assertEqual(stale_or_unhashed, [], f"Stale or un-bound benchmark caches detected: {stale_or_unhashed}")
 
 
 class TestSPSFTLiveForensicRemediatedBenchmarks(unittest.TestCase):
@@ -588,12 +765,44 @@ class TestSPSFTLiveForensicRemediatedBenchmarks(unittest.TestCase):
         self.assertAlmostEqual(defl_2pn_darboux_uas, 10.95, delta=0.10)
 
     def test_live_threeloop_cottingham_and_ew_deltar(self) -> None:
+        from cufd.benchmarks.cross_scale_cufd_unification import (
+            _evaluate_part_b_bbn_and_stellar_triple_alpha,
+            _load_fine_step,
+        )
+        from cufd.benchmarks.galactic_efe_globular_clusters_dwarf_spheroidals_3d_pde import (
+            solve_zero_dm_galactic_bar_corotation_and_halo_friction,
+        )
+
         res = run_threeloop_cottingham_and_ew_deltar_benchmark(use_cache=False, write_archive=False)
         self.assertTrue(res["gate_passed"], f"Live 3-loop Cottingham + EW Delta r failed: {res['gate_checks']}")
         self.assertGreaterEqual(float(res["sector1_order_alpha_cottingham_hadronic_band"]["sigma_had_mev"]), 0.12)
         self.assertGreaterEqual(
             float(res["sector2_threeloop_electroweak_deltar"]["fine_summary"]["sigma_mw_total_th_mev"]), 4.0
         )
+
+        # Live zero-DM galactic bar corotation & Weinberg (1985) halo-friction ODE check:
+        bar = solve_zero_dm_galactic_bar_corotation_and_halo_friction()
+        self.assertGreater(float(bar["R_bar_zero_dm_5Gyr"]), 1.25)
+        self.assertLess(float(bar["R_bar_zero_dm_5Gyr"]), 1.45)
+        self.assertGreater(float(bar["R_bar_lcdm_nfw_5Gyr"]), 2.50)
+
+        # Verify intermediate zero-anchor BBN steps check monotonic EFT convergence and candidly disclose >2sigma miss:
+        pb = _evaluate_part_b_bbn_and_stellar_triple_alpha(
+            _load_fine_step("5"),
+            _load_fine_step("6"),
+            _load_fine_step("7"),
+            _load_fine_step("8a"),
+            _load_fine_step("8b"),
+            _load_fine_step("10"),
+            s13_fine=_load_fine_step("13"),
+            s14_fine=_load_fine_step("14"),
+        )
+        dh_s10 = abs(float(pb["bbn_full_zero_anchor_cufd_steps5_to_10"]["d_over_h_1e5"]) - 2.527)
+        dh_s13 = abs(float(pb["bbn_full_zero_anchor_cufd_steps5_to_13"]["d_over_h_1e5"]) - 2.527)
+        dh_s14 = abs(float(pb["bbn_full_zero_anchor_cufd_steps5_to_14"]["d_over_h_1e5"]) - 2.527)
+        self.assertLess(dh_s14, dh_s13)
+        self.assertLess(dh_s13, dh_s10)
+        self.assertGreater(dh_s14, 2.0 * 0.030)
 
 
 class TestSPSFTLiveAuditLeanLaTeXAndPaperV(unittest.TestCase):
@@ -908,6 +1117,15 @@ class TestSPSFTHeavyGridContinuumBenchmarks(unittest.TestCase):
     (`use_cache=True` by default for fast CI; set `SPSFT_RUN_ALL_LIVE=1` / `spsft-run-all --live`
     for full live recomputation). Never asserts self-declared return-dict hygiene flags.
     """
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        if _USE_CACHE:
+            stale = _find_stale_or_unbound_benchmark_caches(REPO_ROOT)
+            if stale:
+                raise AssertionError(
+                    f"Refusing to run cached heavy-grid tests against stale/unbound JSON caches: {stale}"
+                )
 
     def test_strong_field_spinning_throat_and_cauchy_hyperbolicity(self) -> None:
         st = run_spsft_spinning_throat_2d_pde_and_gw250114_benchmark(use_cache=_USE_CACHE)

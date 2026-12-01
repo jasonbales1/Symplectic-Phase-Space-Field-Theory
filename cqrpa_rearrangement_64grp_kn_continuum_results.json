@@ -2,7 +2,7 @@
   "suite": "Suite [65] / Referee Gate 42 - Galilean-Conserving Rearrangement cQRPA+PVC & Kirchhoff-Planck Detailed-Balance 64-Group AT2017gfo Kilonova",
   "suite_number": 65,
   "gate_number": 42,
-  "version": "4.2.0",
+  "version": "1.0.0",
   "theory_framework": "CUFD",
   "k_free_parameters": 0,
   "g_bare": 0.0,
@@ -7132,9 +7132,10 @@
     "total_wall_s": 547.8241758999648
   },
   "data_provenance_sha256": {
-    "solver_module_sha256": "9dfb6eb925475bf83ff14be05f0f33e5b0f8f76345d463b8cfcd1493d1ecc2d3",
-    "deterministic_physics_payload_sha256": "c1071c226a32a04674b170e47b780c1a392b2510e38c08ebc23412407772fbd0",
+    "solver_module_sha256": "ab0eed5db1829c734fec698d884d9e6690551e8a3538abced4f895520d539c48",
+    "deterministic_physics_payload_sha256": "c7046dd51cbb83a9201938408ec1a8d37d6a7b610b18ad59903af9f44e5c17af",
     "gate39_archive_sha256": "a19b610a0f8196e2503b3560641ad15debdd6288e04974ec4ea915bd7f2a1905",
     "step14_archive_sha256": "91c6632a10430bdaaf0d5b58a5474f88c333727f2ce613e56ad48d1d614dfa4c"
-  }
+  },
+  "source_py_sha256": "ab0eed5db1829c734fec698d884d9e6690551e8a3538abced4f895520d539c48"
 }

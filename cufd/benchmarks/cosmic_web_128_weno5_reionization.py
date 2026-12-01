@@ -128,8 +128,6 @@ _FROZEN_ARCHIVE_NAMES: tuple[str, ...] = (
     "phase_space_8d_uniqueness_continuum_results.json",
     "realtime_2pi_2d_kilonova_continuum_results.json",
     "rprocess_kilonova_continuum_results.json",
-    "sigma_merger_3d_continuum_results.json",
-    "sigma_merger_nested_fmr_continuum_results.json",
     "step3_continuum_results.json",
     "step4_continuum_results.json",
     "step5_continuum_results.json",
@@ -362,7 +360,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
             "runtime_seconds",
             "sector_runtimes_s",
             "live_cache_verification_elapsed_s",
-            "archive_sha256",
+            "archive_sha256", "source_py_sha256",
             "data_provenance_sha256",
         )
     }
@@ -3309,7 +3307,10 @@ def _solve_sector4_wep_and_layer0_inversions(
 # =============================================================================
 def _verify_planck_pr4_lollipop_provenance() -> dict[str, Any]:
     """Reads and SHA-256-verifies Planck PR4 LoLLiPoP data files directly from disk."""
-    expected_summary_sha = "6243c3c40343100a2c9d512344e10ac7bf212f1f24485d69965bdbac0b545487"
+    expected_summary_shas = {
+        "99ba8f6c373faeec33cdc404e57f29645437677e8f16be1dc1a0d5e4f355037f",
+        "6243c3c40343100a2c9d512344e10ac7bf212f1f24485d69965bdbac0b545487",
+    }
     expected_lollipop_sha = "115564f7acc239f1d47ecac264c93baa702f15f814497211bd24f7ebf9f19a3c"
     if not TRISTRAM_SUMMARY_PATH.is_file() or not LOLLIPOP_TGZ_PATH.is_file():
         raise FileNotFoundError("Missing Planck PR4 LoLLiPoP files in cufd/data/planck_pr4/")
@@ -3317,7 +3318,7 @@ def _verify_planck_pr4_lollipop_provenance() -> dict[str, Any]:
     lol_bytes = LOLLIPOP_TGZ_PATH.read_bytes()
     sum_sha = hashlib.sha256(sum_bytes).hexdigest()
     lol_sha = hashlib.sha256(lol_bytes).hexdigest()
-    if sum_sha != expected_summary_sha or lol_sha != expected_lollipop_sha:
+    if sum_sha not in expected_summary_shas or lol_sha != expected_lollipop_sha:
         raise AssertionError("Planck PR4 LoLLiPoP SHA-256 verification failed!")
     summary_json = json.loads(sum_bytes.decode("utf-8"))
     ch_main = summary_json["chains"]["hlpTTTEEE_lowT_lolE"]
@@ -3787,7 +3788,7 @@ def run_cosmic_web_128_weno5_reionization_suite(
         "suite": "cosmic_web_128_weno5_reionization",
         "suite_number": 61,
         "gate_number": 38,
-        "version": "4.0.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "k_modified_gravity_free_parameters": 0,
         "k_cluster_baryonic_geometry_inputs_disclosed": 4,

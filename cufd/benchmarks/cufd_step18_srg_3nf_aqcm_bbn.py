@@ -118,9 +118,6 @@ FROZEN_V41_ARCHIVES: tuple[str, ...] = (
     "phase_space_8d_uniqueness_continuum_results.json",
     "realtime_2pi_2d_kilonova_continuum_results.json",
     "rprocess_kilonova_continuum_results.json",
-    "sigma_merger_3d_continuum_results.json",
-    "sigma_merger_multilevel_fmr_continuum_results.json",
-    "sigma_merger_nested_fmr_continuum_results.json",
     "step3_continuum_results.json",
     "step4_continuum_results.json",
     "step5_continuum_results.json",
@@ -2547,7 +2544,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("data_provenance_sha256", "sector_runtimes_s", "archive_sha256", "live_cache_verification_elapsed_s")
+        if k not in ("data_provenance_sha256", "sector_runtimes_s", "archive_sha256", "source_py_sha256", "live_cache_verification_elapsed_s")
     }
     blob = json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(blob).hexdigest()
@@ -2655,7 +2652,7 @@ def run_step18_srg_3nf_aqcm_bbn_suite(
         "suite": "Suite [64] / Referee Gate 41 - CUFD Step 18 Unitary Wegner SRG, Gate-40 Dressed Delta 3NF, Continuous-SO(3) AQCM+AMD 12C/16O & Bose/OCM Microscopic BBN",
         "suite_number": 64,
         "gate_number": 41,
-        "version": "4.2.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "k_free_parameters": 0,
         "g_bare": 0.0,

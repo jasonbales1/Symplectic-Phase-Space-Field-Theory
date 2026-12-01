@@ -1,6 +1,6 @@
 {
   "benchmark": "SPSFT Variational & Symplectic-Constraint Verification of Binary-Pulsar Quadrupole Radiation",
-  "version": "1.1.0",
+  "version": "1.0.0",
   "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
   "methodological_scope": "Sector 1 starts from the standard linearized GR Fierz-Pauli spin-2 TT action (induced via Paper I's 4D Lovelock uniqueness + local Darboux C = +2 symplectic gluing) to verify Euler-Lagrange/Noether normalization, unimodular scalar-radiation cancellation at null infinity, and the 1/5 STF orbital quadrupole flux across eccentric binary pulsars.",
   "k_external_inputs_disclosed": {
@@ -302,5 +302,6 @@
     "ns_wd_gauss_bvp_max_rel_err": 8.599761383056026e-06
   },
   "max_wep_rel_err": 8.599761383056026e-06,
-  "archive_sha256": "91d830d0d03434b2e4bb1355a17440f50a891080466e6890f4dd33476c7059cf"
+  "archive_sha256": "0893c898616d2c69752999b9c37bf07906927a59bf75cebe75bc27e5517897a8",
+  "source_py_sha256": "37b0cc847affd08d24a58affaa4f23df4e3cac768846d18d62d31f3caf777908"
 }

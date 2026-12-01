@@ -1,8 +1,13 @@
 {
   "suite": "Suite [50] / Referee Gate 27",
-  "version": "3.6.0",
+  "version": "1.0.0",
   "theory_framework": "CUFD Zero-Anchor, Zero-G Ab-Initio r-Process Network & AT2017gfo Kilonova Confrontation",
-  "wall_clock_generation_s": 356.23738229996525,
+  "k_external_inputs_disclosed": {
+    "gw170817_component_masses": "GW170817 LVK low-spin binary neutron star gravitational masses (m_1, m_2) = (1.46, 1.27) M_sun (Abbott et al. 2017, PRL 119, 161101), Step 14 cold TOV baryonic masses (M_b1, M_b2) = (1.6321830478995127, 1.40019441959857) M_sun, and active Gate 33 multigroup Sobolev kilonova ejecta mass budget M_ej,tot = 0.067195 M_sun (`multigroup_sobolev_kilonova_continuum_results.json`).",
+    "ngc4993_host_reddening_and_redshift": "NGC 4993 Hubble-flow velocity v_CMB = 2782 km/s, z = 0.009783 (Hjorth et al. 2017, ApJL 848, L31) and Milky Way foreground E(B-V) = 0.105 mag (Schlafly & Finkbeiner 2011; Villar et al. 2017)."
+  },
+  "gate_passed": true,
+  "wall_clock_generation_s": 409.43152230000123,
   "principles_and_exactness_guarantees": {
     "strict_zero_newtonian_g_throughout": true,
     "strict_zero_anchor_steps5_to_14_chained": true,
@@ -51,7 +56,7 @@
       "n_rad_qrpa": 180,
       "radau_rtol": 1e-05,
       "n_shells_rt": 24,
-      "wall_s": 99.30799020000268,
+      "wall_s": 109.71777910005767,
       "a_vol_mev": 16.53193113956076,
       "a_surf_mev": 19.672612538497074,
       "ni78_t12_s": 0.023429441561226113,
@@ -75,7 +80,7 @@
       "n_rad_qrpa": 260,
       "radau_rtol": 1e-06,
       "n_shells_rt": 36,
-      "wall_s": 100.66817489999812,
+      "wall_s": 130.96363379992545,
       "a_vol_mev": 15.90191428722828,
       "a_surf_mev": 18.997874294779535,
       "ni78_t12_s": 0.02674664994374384,
@@ -99,7 +104,7 @@
       "n_rad_qrpa": 360,
       "radau_rtol": 1e-07,
       "n_shells_rt": 48,
-      "wall_s": 155.19183140003588,
+      "wall_s": 167.6034873999888,
       "a_vol_mev": 15.733264562155522,
       "a_surf_mev": 18.831946111515858,
       "ni78_t12_s": 0.02781474999084947,
@@ -477,7 +482,7 @@
         "ye_init": 0.36662547198629336,
         "tau_dyn_s": 0.01131308792536517,
         "s_ent_kb": 28.169511746815957,
-        "wall_s": 39.14051679999102,
+        "wall_s": 38.74258640001062,
         "nfev": 12401,
         "njev": 321,
         "baryon_conservation_err": 8.881784197001252e-16,
@@ -557,7 +562,7 @@
         "ye_init": 0.2222222222222222,
         "tau_dyn_s": 0.035998025346834134,
         "s_ent_kb": 18.84955592153876,
-        "wall_s": 44.38122800004203,
+        "wall_s": 43.86624450003728,
         "nfev": 14444,
         "njev": 405,
         "baryon_conservation_err": 2.220446049250313e-16,
@@ -637,7 +642,7 @@
         "ye_init": 0.13138682312423006,
         "tau_dyn_s": 0.016982197333596263,
         "s_ent_kb": 12.566370614359172,
-        "wall_s": 38.59201570006553,
+        "wall_s": 38.23898670007475,
         "nfev": 13002,
         "njev": 329,
         "baryon_conservation_err": 3.3306690738754696e-16,
@@ -6389,5 +6394,6 @@
       0.007934155979849988
     ]
   },
-  "all_gate27_passed": true
+  "all_gate27_passed": true,
+  "source_py_sha256": "589771083e16b2c4f911ef68da0b2d96f1d9da106760d52d298475f0cf005f48"
 }

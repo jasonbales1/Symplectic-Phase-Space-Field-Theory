@@ -1,6 +1,6 @@
 {
   "suite": "Suite [51] / Referee Gate 28: Covariant 8D Phase-Space Spectral-Action Uniqueness & UV-to-IR Coarse-Graining Proof",
-  "version": "3.7.0",
+  "version": "1.0.0",
   "elapsed_runtime_s": 12.068534899968654,
   "data_provenance": {
     "all_sha256_verified": true,
@@ -2636,5 +2636,6 @@
     "sector3_passed": true,
     "sector4_passed": true
   },
-  "all_gate28_passed": true
+  "all_gate28_passed": true,
+  "source_py_sha256": "758dee4429579a97e8a0f2cdb02a0bab647ea949f6c5d2a12b05d64edde341c1"
 }

@@ -1,6 +1,6 @@
 {
   "suite": "Suite [56] / Referee Gate 33: Multi-Group Frequency-Resolved 2D Sobolev Expansion-Opacity & UV-to-NIR Fluorescence Kilonova Transfer",
-  "version": "3.9.0",
+  "version": "1.0.0",
   "theory_framework": "CUFD",
   "elapsed_runtime_s": 121.30053240002599,
   "k_free_parameters": 0,
@@ -48,10 +48,10 @@
       }
     },
     "upstream_archives_sha256": {
-      "rprocess_kilonova_continuum_results.json": "a92301e080a889e266c56a7a124736d2b3718862a49c925644dcac57d0b1e29f",
-      "realtime_2pi_2d_kilonova_continuum_results.json": "9b8355f34216dc5cd14ed77566f874da3e0267069911dfc84fd5326456ebb93a"
+      "rprocess_kilonova_continuum_results.json": "d76490ae8f534e880316d57f645b47122a3fedcf95d974e92dc9c3e535055bbf",
+      "realtime_2pi_2d_kilonova_continuum_results.json": "ca927bda4058285b5b5c794556b4c90a53db690f0d91795f01d4ea7718303285"
     },
-    "deterministic_solver_sha256": "054905beafbecc8858543eb6a650f33453f5b7aee07b7be4223ebf643c36a417"
+    "deterministic_solver_sha256": "aaf0e8a28202e04116350300f138ddc32894c6d7974ef315691c33ad6d617472"
   },
   "causal_ledger_entries": [
     {
@@ -17957,5 +17957,6 @@
       ]
     }
   },
-  "all_gate33_passed": true
+  "all_gate33_passed": true,
+  "source_py_sha256": "5311ce28bb910def32b93f7379d76c665c82e122d6383adf9ec5c0f65f700b47"
 }

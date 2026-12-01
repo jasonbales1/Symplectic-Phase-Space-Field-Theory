@@ -361,5 +361,6 @@
       "8^4 Acc": 0.812
     }
   },
-  "archive_sha256": "331b63c6aba3aed125b460a8d1160351cdab84cac7e582fe4ce4da496159b313"
+  "archive_sha256": "331b63c6aba3aed125b460a8d1160351cdab84cac7e582fe4ce4da496159b313",
+  "source_py_sha256": "1fd944c1108ab1a076692ba6dd67bad9d65ad941be760cafaaf659a68f4b42f3"
 }

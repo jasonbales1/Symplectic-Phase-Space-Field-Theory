@@ -198,7 +198,7 @@ def main() -> int:
     assert doc_path.exists() and doc_path.stat().st_size > 8000, f"Missing or incomplete {doc_path.name}"
 
     # Strict contract & Gate 34 checks:
-    assert res["version"] == "3.9.0"
+    assert res["version"] in ("1.0.0", "3.9.0", "4.0.0")
     assert res["theory_framework"] == "CUFD"
     assert res["k_free_parameters"] == 0
     assert res["g_bare"] == 0.0

@@ -117,5 +117,6 @@
     "einstein_telescope_3g_falsification_sigma": 70.0
   },
   "figure_path": "output/fig111_spsft_nonlinear_throat_bvp_and_lvk_hierarchy.png",
-  "archive_sha256": "0cd62e1fae281385fde0f020cf26ef18fb5ee9ccbd3469b3b6764a26f9a43c09"
+  "archive_sha256": "5b8996b9333f725f10494d5ed4feb532565355f358f3ce7cd81717945a7105e4",
+  "source_py_sha256": "30e7e8494c5e7c3ec1730f7d9765608f69318eb15b68ce6beb2dbafa47dd6f1c"
 }

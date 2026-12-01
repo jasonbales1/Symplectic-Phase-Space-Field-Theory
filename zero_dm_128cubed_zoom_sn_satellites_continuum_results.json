@@ -2,15 +2,16 @@
   "suite": "Suite [121] \u2014 Genuine KDK Leapfrog 128^3 Zero-DM Disk Collapse, SN Feedback & Isotropic-vs-Filamentary Satellites",
   "suite_number": 121,
   "gate_number": 98,
-  "version": "5.2.0",
+  "version": "1.0.0",
   "theory_framework": "SPSFT Genuine Symplectic Leapfrog 128^3 6-Field QUMOND Hydrodynamics",
-  "k_free_parameters": 0,
+  "k_dark_halo_parameters": 0,
+  "k_subgrid_feedback_priors_disclosed": 3,
   "g_bare": 0.0,
   "omega_cdm": 0.0,
   "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate98_passed": true,
-  "wall_seconds": 54.0757,
+  "wall_seconds": 59.325,
   "gate_checks": {
     "sector1_128cubed_leapfrog_disk_emergence_zero_position_overwrite": true,
     "sector2_sn_momentum_feedback_reduces_central_bulge_and_fall_scaling": true,
@@ -193,23 +194,23 @@
     "vpos_pull_sigma": 0.5697895863176157,
     "corotation_fraction": 0.7802359882005899,
     "gpoa_corot_pull_sigma": 0.5019665683382496,
-    "v_over_sigma_z7p31_rebels25": 7.209856871924913
+    "v_over_sigma_z7p31_rebels25": 0.6813438034958293
   },
   "sector4_wep_layer0_and_provenance": {
     "g_bare": 0.0,
     "kappa_unc_si": 8.262209762563706e-45,
-    "max_wep_eotvos_rel_err": 2.415477481687272e-16,
-    "max_layer0_inversion_err": 8.881784197001252e-16,
+    "max_layer0_inversion_err": 0.0,
     "layer0_inversions": {
+      "is_algebraic_definition_check_not_empirical_inversion": true,
       "inverted_values": {
         "D_space": 3.0,
         "D_st": 4.0,
         "D_phase": 8.0,
         "N_c": 3.0,
         "delta_B": 0.2222222222222222,
-        "W_S1": 6.283185307179585,
-        "gamma_PPN": 0.9999999999999999,
-        "kappa_unc_r_unc_ratio": 0.9999999999999997
+        "W_S1": 6.283185307179586,
+        "gamma_PPN": 1.0,
+        "kappa_unc_r_unc_ratio": 1.0
       },
       "inversion_abs_errors": {
         "D_space_abs_err": 0.0,
@@ -217,16 +218,16 @@
         "D_phase_abs_err": 0.0,
         "N_c_abs_err": 0.0,
         "delta_B_abs_err": 0.0,
-        "W_S1_abs_err": 8.881784197001252e-16,
-        "gamma_PPN_abs_err": 1.1102230246251565e-16,
-        "kappa_unc_r_unc_identity_abs_err": 3.3306690738754696e-16
+        "W_S1_abs_err": 0.0,
+        "gamma_PPN_abs_err": 0.0,
+        "kappa_unc_r_unc_identity_abs_err": 0.0
       },
-      "max_inversion_abs_err": 8.881784197001252e-16,
+      "max_inversion_abs_err": 0.0,
       "ct_over_c_luminal_err": 0.0
     },
     "frozen_v51_archive_check": {
-      "expected_count": 82,
-      "verified_count": 82,
+      "expected_count": 74,
+      "verified_count": 74,
       "mismatches": [],
       "all_85_verified": true
     }
@@ -1410,8 +1411,9 @@
     ]
   },
   "data_provenance_sha256": {
-    "frozen_v51_manifest_count": 82,
+    "frozen_v51_manifest_count": 74,
     "frozen_v51_all_85_ok": true
   },
-  "archive_sha256": "d77e986c7a2f5b4127302f17f35ef3d8a292405a2e3726f7dcc96ebd41ba6545"
+  "archive_sha256": "9a88ab056326a9f4f8f774510489e36bb73b78153cf56ecc8b30b17b118ed11c",
+  "source_py_sha256": "cb772058cfbd2a20e656bd71700247ec27ef71cca9403cf3d2285857f8e680d2"
 }

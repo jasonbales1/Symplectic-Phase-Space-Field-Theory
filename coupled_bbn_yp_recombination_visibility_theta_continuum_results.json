@@ -1,6 +1,6 @@
 {
   "suite": "SPSFT Native CAMB-Free BBN + Recombination + Apples-to-Apples Acoustic Angle & DESI DR2 BAO",
-  "version": "1.1.0",
+  "version": "1.0.0",
   "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT) \u2014 Coupled 3S1-3D1 Chiral Deuteron BBN & Native CAMB-Free Recombination",
   "k_external_inputs_disclosed": {
     "upstream_archive_inputs": "Gate 101 (m_pi+-, m_N), Gate 105 Cottingham (Delta M_np = 1.3706 +- 0.1705 MeV), Step 5 chiral (f_pi, g_A), Gate 65 3-flavor neutrino Boltzmann T_CMB,0 & N_eff, and Gate 72 Raman shift",
@@ -481,5 +481,6 @@
       1.7694
     ]
   },
-  "archive_sha256": "a48f4eda2538e2cdfdaf92c34601bf5831f0fa821045872abef2eefe143a4993"
+  "archive_sha256": "fcbcf923f067e86faa3c9fb4de7c1017aee8a108d6a638bd2587777aa5e8bcf9",
+  "source_py_sha256": "f463aa7ee88a80d432551b0a6ff08d1bd04f94bf6da41fdd0de70d74739dfb5b"
 }

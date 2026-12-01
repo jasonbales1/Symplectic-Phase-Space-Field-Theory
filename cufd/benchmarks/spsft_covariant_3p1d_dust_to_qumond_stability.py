@@ -642,7 +642,7 @@ def run_spsft_covariant_3p1d_dust_to_qumond_stability_benchmark(
 
     payload: dict[str, Any] = {
         "suite": "SPSFT Covariant 3+1D Hamilton-Jacobi Dust-to-QUMOND Unification & 3x3 Stability Benchmark",
-        "version": "1.1.0",
+        "version": "1.0.0",
         "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
         "k_external_inputs_disclosed": K_EXTERNAL_INPUTS_DISCLOSED,
         "g_bare": 0.0,

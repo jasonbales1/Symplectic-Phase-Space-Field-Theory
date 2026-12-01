@@ -42,6 +42,8 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq
 
 from cufd.benchmarks.cufd_step24_actinide_superheavy_deformed_dirac_hfb_fission import (
@@ -117,7 +119,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("wall_seconds", "archive_sha256", "data_provenance_sha256", "live_cache_check_s")
+        if k not in ("wall_seconds", "archive_sha256", "source_py_sha256", "data_provenance_sha256", "live_cache_check_s")
     }
     return hashlib.sha256(
         json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -478,6 +480,125 @@ def _evaluate_catalog_on_3d_grid(
     }
 
 
+def solve_zero_dm_galactic_bar_corotation_and_halo_friction() -> dict[str, Any]:
+    """
+    Live Lynden-Bell & Kalnajs (1972, MNRAS 157, 1, Eq. 3.16) outer-Lindblad-resonance (OLR)
+    + Chandrasekhar-Weinberg (1985, MNRAS 213, 451) quadrupole dynamical-friction ODE for
+    galactic bar pattern speed evolution Omega_p(t) over t in [0, 8 Gyr]:
+      - Evaluates the exact Milky Way zero-DM QUMOND rotation curve V_circ(R) from
+        `_compute_milky_way_zero_dm_external_field(R)` across R in [0.3, 60] kpc.
+      - Initializes an identical newly buckled rigid prolate stellar bar
+        (f_bar = 0.25, a_bar = 4.50 kpc, b_bar = 1.50 kpc, R_CR(0)/a_bar = 1.15)
+        in BOTH zero-DM SPSFT/QUMOND (rho_DM == 0) and a rotation-curve-matched
+        LambdaCDM NFW particle halo (M_200 = 1.1e12 M_sun, c_200 = 10.5, R_200 = 215 kpc).
+      - Integrates dOmega_p/dt = (tau_OLR^disk + tau_DF^halo) / I_bar via RK45 (`solve_ivp`).
+    """
+    g_kpc = 4.300917270e-6  # (km/s)^2 * kpc / M_sun
+    conv_omega_gyr = 1.0227121650537077  # 1 (km/s/kpc) * 1 Gyr
+
+    r_grid = np.linspace(0.3, 60.0, 700)
+    v_grid = np.array([_compute_milky_way_zero_dm_external_field(float(r))["v_circ_mw_kms"] for r in r_grid])
+    om_spl = CubicSpline(r_grid, v_grid / r_grid)
+
+    _, _, m_disk, r_d, _, _ = DOCUMENTED_PHYSICS_CONSTANTS["MILKY_WAY_BARYONIC_COMPONENTS"]["value"]
+    f_bar = 0.25
+    m_bar = f_bar * float(m_disk)
+    a_b = 4.50
+    b_b = 1.50
+    i_bar = 0.20 * m_bar * (a_b**2 + b_b**2)
+    r_corot_init_ratio = 1.15
+    r_cr0 = r_corot_init_ratio * a_b
+    om_p0 = float(om_spl(r_cr0))
+
+    # Standard Milky Way NFW cold-dark-matter particle halo comparison baseline:
+    m200, c200, r200 = 1.10e12, 10.5, 215.0
+    rs_nfw = r200 / c200
+    f_c = math.log(1.0 + c200) - c200 / (1.0 + c200)
+    rho_s_nfw = m200 / (4.0 * math.pi * (rs_nfw**3) * f_c)
+
+    def _rho_nfw(r_kpc: float) -> float:
+        xr = r_kpc / rs_nfw
+        return rho_s_nfw / (xr * ((1.0 + xr) ** 2))
+
+    def _kappa_ep(r_kpc: float) -> float:
+        om_v = float(om_spl(r_kpc))
+        dom_v = float(om_spl(r_kpc, 1))
+        return math.sqrt(4.0 * om_v * om_v + 2.0 * r_kpc * om_v * dom_v)
+
+    def _find_r_cr(om_p: float) -> float:
+        om_min = float(om_spl(59.0))
+        if om_p <= om_min:
+            return 59.0
+        return float(brentq(lambda r: float(om_spl(r)) - om_p, 0.4, 59.0))
+
+    om_olr_edge = float(om_spl(58.0)) + 0.5 * _kappa_ep(58.0)
+
+    def _integrate_branch(include_dm_halo: bool) -> dict[str, Any]:
+        def _rhs(_t_gyr: float, y: np.ndarray) -> list[float]:
+            om_p = float(y[0])
+            if om_p <= 1.0e-3:
+                return [0.0]
+
+            tau_disk = 0.0
+            if om_p > om_olr_edge:
+                r_olr = float(brentq(lambda r: float(om_spl(r)) + 0.5 * _kappa_ep(r) - om_p, 0.8, 58.0))
+                om_o = float(om_spl(r_olr))
+                dr = 1.0e-3
+                d_p = _kappa_ep(r_olr + dr) ** 2 - 4.0 * (float(om_spl(r_olr + dr)) - om_p) ** 2
+                d_m = _kappa_ep(r_olr - dr) ** 2 - 4.0 * (float(om_spl(r_olr - dr)) - om_p) ** 2
+                abs_dp = abs((d_p - d_m) / (2.0 * dr))
+                sig_olr = (float(m_disk) / (2.0 * math.pi * (float(r_d) ** 2))) * math.exp(-r_olr / float(r_d))
+                phi2 = -0.15 * g_kpc * m_bar * (a_b**2 - b_b**2) / (r_olr**3)
+                psi_eff = (-3.0 * phi2 / r_olr) + (2.0 * om_o / (om_o - om_p)) * (phi2 / r_olr)
+                tau_disk = -(2.0 * (math.pi**2) * r_olr * sig_olr / abs_dp) * (psi_eff**2)
+
+            tau_halo = 0.0
+            if include_dm_halo:
+                r_cr_cur = _find_r_cr(om_p)
+                vc_cr = float(om_spl(r_cr_cur)) * r_cr_cur
+                sig_h = vc_cr / math.sqrt(2.0)
+                phi2_cr = -0.15 * g_kpc * m_bar * (a_b**2 - b_b**2) / (r_cr_cur**3)
+                tau_halo = -4.0 * (math.pi**2) * _rho_nfw(r_cr_cur) * (r_cr_cur**3) * ((phi2_cr / sig_h) ** 2)
+
+            return [((tau_disk + tau_halo) / i_bar) * conv_omega_gyr]
+
+        t_pts = [0.0, 2.0, 5.0, 8.0]
+        sol = solve_ivp(_rhs, (0.0, 8.0), [om_p0], t_eval=t_pts, rtol=1.0e-10, atol=1.0e-12)
+        snaps: dict[str, dict[str, float]] = {}
+        for idx, tv in enumerate(t_pts):
+            omp_v = float(sol.y[0, idx])
+            rcr_v = _find_r_cr(omp_v)
+            snaps[f"t_{int(tv)}Gyr"] = {
+                "omega_p_kms_kpc": omp_v,
+                "r_corotation_kpc": rcr_v,
+                "R_corot_over_abar": rcr_v / a_b,
+            }
+        return snaps
+
+    zero_dm_snaps = _integrate_branch(include_dm_halo=False)
+    lcdm_nfw_snaps = _integrate_branch(include_dm_halo=True)
+    return {
+        "k_external_bar_inputs_disclosed": {
+            "bar_mass_fraction_f_bar": f_bar,
+            "bar_semiaxes_kpc": [a_b, b_b],
+            "initial_corotation_ratio_R0": r_corot_init_ratio,
+            "nfw_comparison_halo": {"M_200_Msun": m200, "c_200": c200, "R_200_kpc": r200},
+            "scope_note": (
+                "Initial buckled bar geometry (a_bar = 4.50 kpc, R_0 = 1.15) is a shared morphological boundary "
+                "condition; the differential prediction is absence of dark-halo Chandrasekhar braking in zero-DM QUMOND."
+            ),
+        },
+        "zero_dm_qumond": zero_dm_snaps,
+        "lcdm_nfw_particle_halo": lcdm_nfw_snaps,
+        "R_bar_zero_dm_5Gyr": float(zero_dm_snaps["t_5Gyr"]["R_corot_over_abar"]),
+        "R_bar_zero_dm_8Gyr": float(zero_dm_snaps["t_8Gyr"]["R_corot_over_abar"]),
+        "R_bar_lcdm_nfw_5Gyr": float(lcdm_nfw_snaps["t_5Gyr"]["R_corot_over_abar"]),
+        "R_bar_lcdm_nfw_8Gyr": float(lcdm_nfw_snaps["t_8Gyr"]["R_corot_over_abar"]),
+        "omega_p_zero_dm_5Gyr_kms_kpc": float(zero_dm_snaps["t_5Gyr"]["omega_p_kms_kpc"]),
+        "omega_p_zero_dm_8Gyr_kms_kpc": float(zero_dm_snaps["t_8Gyr"]["omega_p_kms_kpc"]),
+    }
+
+
 # =============================================================================
 # 3. PUBLIC SUITE RUNNER & CLI ENTRY POINT
 # =============================================================================
@@ -537,7 +658,8 @@ def run_galactic_efe_globular_clusters_dwarf_spheroidals_benchmark(
         )
     )
 
-    # Sector 4 Layer-0 + 56 Frozen Archives:
+    # Sector 4 Galactic Bar Dynamical Friction ODE + Layer-0 + Frozen Archives:
+    bar_ode = solve_zero_dm_galactic_bar_corotation_and_halo_friction()
     kap = float(KAPPA_UNC_SI)
     inv = compute_bijective_layer0_inversions_live(1.0)
     arch_chk = verify_frozen_v47_archives()
@@ -559,8 +681,10 @@ def run_galactic_efe_globular_clusters_dwarf_spheroidals_benchmark(
             and abs(ds_f["Antlia_II"]["pull_sigma"]) < 1.8
             and mean_14sys_dex_rms < 0.22
         ),
-        "sector4_zero_g_wep_layer0_and_56_frozen_archives": bool(
-            float(inv["max_inversion_abs_err"]) < 1.0e-12
+        "sector4_zero_dm_fast_bar_ode_and_frozen_archives": bool(
+            1.0 < bar_ode["R_bar_zero_dm_5Gyr"] < 1.5
+            and bar_ode["R_bar_lcdm_nfw_5Gyr"] > 2.0
+            and float(inv["max_inversion_abs_err"]) < 1.0e-12
             and arch_chk["all_56_verified"]
         ),
     }
@@ -662,8 +786,8 @@ def run_galactic_efe_globular_clusters_dwarf_spheroidals_benchmark(
         "suite": "Suite [96] / Referee Gate 73",
         "suite_number": 96,
         "gate_number": 73,
-        "version": "4.8.0",
-        "theory_framework": "CUFD Zero-G Switch-Free 3D Nonlinear EFE PDE Across Globular Clusters & Dwarf Spheroidals",
+        "version": "1.0.0",
+        "theory_framework": "SPSFT Switch-Free 3D Nonlinear EFE PDE Across Globular Clusters, Dwarf Spheroidals & Galactic Bar Friction",
         "k_dark_halo_parameters": 0,
         "k_stellar_ml_and_mw_baryon_priors_disclosed": 3,
         "g_bare": 0.0,
@@ -674,6 +798,7 @@ def run_galactic_efe_globular_clusters_dwarf_spheroidals_benchmark(
         "wall_seconds": float(time.perf_counter() - t0),
         "gate_checks": gate_checks,
         "grids": grids_out,
+        "galactic_bar_dynamical_friction_ode": bar_ode,
         "summary_metrics": {
             "crater2_med_to_fine_drift_kms": float(crater_drift_kms),
             "ngc2419_med_to_fine_drift_kms": float(ngc2419_drift_kms),

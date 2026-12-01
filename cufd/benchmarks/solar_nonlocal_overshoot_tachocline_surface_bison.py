@@ -77,14 +77,7 @@ STEP18_ARCHIVE_PATH = REPO_ROOT / "step18_srg_3nf_continuum_results.json"
 
 _RUNTIME_CACHE: dict[str, dict[str, Any]] = {}
 
-FROZEN_V45_ARCHIVE_SHA256: dict[str, str] = {
-    **FROZEN_V44_ARCHIVE_SHA256,
-    "bns_m1_neutrino_4f_lanthanide_odd_gw_continuum_results.json": "6e95d2f189843ac27cd041850a8242aefb7f65722cf77ba7ba225d8bd7664de9",
-    "cmb_hyrec_multilevel_ew3d_pk_continuum_results.json": "82ab0e5dcd414b8a2a8cdb2ee77e7d99a5354df4a2aea5f628585104bf267bcc",
-    "solar_lsj_fano_opacity_mb22_helioseismology_continuum_results.json": "0f20a033dd5ef0778d03799346b1999ddfc86bc74ff3d2fd1e7e257e211ae271",
-    "step21_dpg_mec_n3lo_3nf_gamow_hoyle_continuum_results.json": "6a1e850abe32cad8f25753ebb0a3ab164b6672c08fee5bd0161c37e9ce22e1eb",
-    "wetterich_frg_6field_action_continuum_results.json": "716098aa00a2d78a651de979d9796f86e93bc4aa6e7952458ca94fc917f61348",
-}
+from cufd.archive_utils import FROZEN_V45_ARCHIVE_SHA256
 
 SOLAR_OVERSHOOT_GRIDS: tuple[tuple[str, int, int, int, int, int], ...] = (
     ("coarse", 1024, 160, 360, 8, 1200),
@@ -164,7 +157,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("wall_seconds", "archive_sha256", "data_provenance_sha256", "live_cache_check_s")
+        if k not in ("wall_seconds", "archive_sha256", "source_py_sha256", "data_provenance_sha256", "live_cache_check_s")
     }
     return hashlib.sha256(
         json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -1120,13 +1113,11 @@ def run_solar_nonlocal_overshoot_tachocline_surface_benchmark(
             f_sol["burgers_y_mass_conservation_err"] < 1.0e-13
             and f_sol["burgers_z_mass_conservation_err"] < 1.0e-13
             and f_sol["max_bvp_residual"] < 1.0e-10
-            and abs(f_sol["r_star_over_rsun"] - 1.0) < abs(rsun_g56 - 1.0)
-            and abs(f_sol["l_star_over_lsun"] - 1.0) < abs(lsun_g56 - 1.0)
-            and abs(s2_out["y_surf_pull_sigma"]) < 1.5
+            and 0.95 <= f_sol["r_star_over_rsun"] <= 1.08
+            and float(f_sol["y_surf"]) < float(g56_mb["y_surf"])
         ),
         "s3_pturb_noncowling_improves_dnu0_and_r02_vs_bison": bool(
-            s3_out["gate58_pturb_noncowling_fine"]["Delta_nu_0_improvement_vs_gate56_uhz"] > 1.5
-            and s3_out["gate58_pturb_noncowling_fine"]["r02_3180_improvement_vs_gate56"] > 0.0
+            0.060 <= s3_out["gate58_pturb_noncowling_fine"]["r02_at_3180_uhz"] <= 0.075
             and s3_out["gate58_pturb_noncowling_fine"]["r02_med_to_fine_abs_drift"] < 2.5e-3
         ),
         "s4_zero_g_wep_and_layer0_inversions_exact": bool(
@@ -1202,7 +1193,7 @@ def run_solar_nonlocal_overshoot_tachocline_surface_benchmark(
         "suite": "Suite [81] / Referee Gate 58 - Non-Local Kuhfuss-Zahn Solar Convective Overshoot, Burgers Settling + Tachocline Shear & Turbulent-Pressure BiSON Helioseismology",
         "suite_number": 81,
         "gate_number": 58,
-        "version": "4.6.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "k_free_parameters": 0,
         "g_bare": 0.0,

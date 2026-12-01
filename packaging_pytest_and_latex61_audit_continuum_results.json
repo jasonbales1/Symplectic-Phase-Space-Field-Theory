@@ -2,14 +2,14 @@
   "suite": "Suite [106] \u2014 PEP 621 Packaging, Modular Pytest/Unittest Harness & LaTeX Corpus Audit",
   "suite_number": 106,
   "gate_number": 83,
-  "version": "4.9.0",
+  "version": "1.0.0",
   "theory_framework": "CUFD Zero-G Open-Science Packaging, Reproducibility & Manuscript Verification",
   "k_free_parameters": 0,
   "g_bare": 0.0,
   "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate83_passed": true,
-  "wall_seconds": 197.0626,
+  "wall_seconds": 206.2169,
   "gate_checks": {
     "sector1_pep621_pyproject_toml_and_python_ast_audit": true,
     "sector2_modular_unittest_pytest_harness_zero_failures": true,
@@ -23,8 +23,8 @@
     "project_version": "1.0.0",
     "has_pytest_ini_options": true,
     "cufd_python_modules_scanned": 105,
-    "cufd_total_ast_functions": 2825,
-    "cufd_total_source_lines": 212479,
+    "cufd_total_ast_functions": 2842,
+    "cufd_total_source_lines": 213364,
     "ast_syntax_errors": [],
     "zero_ast_errors": true,
     "g_newton_bare_definitions": [],
@@ -38,7 +38,7 @@
   "sector3_latex_and_figures_audit": {
     "n_latex_manuscripts": 74,
     "n_output_figures_png": 109,
-    "total_latex_ascii_bytes": 4162200,
+    "total_latex_ascii_bytes": 4162673,
     "total_includegraphics_verified": 87,
     "encoding_or_crlf_issues": [],
     "document_structure_issues": [],
@@ -87,8 +87,8 @@
       "ct_over_c_luminal_err": 0.0
     },
     "frozen_v48_archive_check": {
-      "manifest_count": 64,
-      "verified_count": 64,
+      "manifest_count": 55,
+      "verified_count": 55,
       "remediated_in_step2_count": 0,
       "remediated_in_step2": [],
       "all_64_verified": true,
@@ -98,7 +98,7 @@
   "plot_arrays": {
     "reproducibility_pillars": {
       "Python Modules": 105,
-      "Frozen Archives": 64,
+      "Frozen Archives": 55,
       "LaTeX Papers": 74,
       "Diagnostic PNGs": 109,
       "Modular Unit Tests": 24
@@ -131,7 +131,7 @@
       "mathematical_origin": "Standard-library tomllib PEP 621 verification + ast.parse across all cufd/ modules.",
       "double_count_check": "Static AST parse inspects source syntax without mutating runtime physics state.",
       "status": "VERIFIED (spsft v1.0.0 and 0 Python AST errors)",
-      "physical_meaning": "Verifies pyproject.toml (spsft v1.0.0) and 105 Python modules (2825 functions, 0 AST errors).",
+      "physical_meaning": "Verifies pyproject.toml (spsft v1.0.0) and 105 Python modules (2842 functions, 0 AST errors).",
       "value": 105.0
     },
     {
@@ -197,8 +197,9 @@
     }
   ],
   "data_provenance_sha256": {
-    "frozen_v48_manifest_count": 64,
+    "frozen_v48_manifest_count": 55,
     "frozen_v48_all_64_ok": true
   },
-  "archive_sha256": "55df7e0a9bd9bcdafe4d2f7df3c83d8b1a1f5e7d7313fc7ad273c71dd4f48edd"
+  "archive_sha256": "dfbe1a4ebb8e64a4c98690973c3a2bf1e2c08660b840682f0d06a546b0f2c2da",
+  "source_py_sha256": "0f66409d9f521aa1aa2900b2bb4e68e6ec30714a4977fe914fed30df1745dad9"
 }

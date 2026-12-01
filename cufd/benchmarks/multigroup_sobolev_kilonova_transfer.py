@@ -187,7 +187,7 @@ def _strip_nondet_timing_keys(obj: Any) -> Any:
 
 
 def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
-    stable = _strip_nondet_timing_keys(payload)
+    stable = _strip_nondet_timing_keys({k: v for k, v in payload.items() if k != "source_py_sha256"})
     raw = json.dumps(stable, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
 
@@ -2501,7 +2501,7 @@ def run_multigroup_sobolev_kilonova_benchmark(
             "Suite [56] / Referee Gate 33: Multi-Group Frequency-Resolved 2D Sobolev "
             "Expansion-Opacity & UV-to-NIR Fluorescence Kilonova Transfer"
         ),
-        "version": "3.9.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "elapsed_runtime_s": elapsed_total_s,
         "k_free_parameters": 0,

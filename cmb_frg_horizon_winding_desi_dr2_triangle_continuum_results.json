@@ -2,7 +2,7 @@
   "suite": "Suite [102] \u2014 Finite-T Wetterich FRG Winding Flow, DESI DR2 BAO & Joint Acoustic Triangle",
   "suite_number": 102,
   "gate_number": 79,
-  "version": "4.9.0",
+  "version": "1.0.0",
   "theory_framework": "SPSFT Cosmological Horizon Winding, Uncalibrated Drag Horizon & DESI DR2 Closure",
   "k_external_inputs_disclosed": {
     "radiation_and_recombination_inputs": "FIRAS T_CMB,0 = 2.7255 K, standard neutrino N_eff = 3.044, primordial helium Y_p = 0.2453 in the coupled He+H Peebles-Seager recombination drag solver, and Gate 72 100*theta_s baseline",
@@ -893,5 +893,6 @@
     "frozen_v48_manifest_count": 64,
     "frozen_v48_all_64_ok": true
   },
-  "archive_sha256": "9c8d98cd3fac475bd8d450f276c55ab012f12383878ece9d0fc849ea3869ec72"
+  "archive_sha256": "9249a598beb153305c5581e5b1ab03ad15dacff9f0429923d4161195777f89f0",
+  "source_py_sha256": "ef3081d279d47da77047e857138063a130a08c76a9efc9903770171c9d3fbd21"
 }

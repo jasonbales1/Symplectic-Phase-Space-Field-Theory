@@ -96,24 +96,7 @@ STEP23_ARCHIVE_PATH = REPO_ROOT / "step23_hfb_spin_orbit_gammaz_dwba_pves_contin
 _RUNTIME_CACHE: dict[str, dict[str, Any]] = {}
 _COUP_CACHE: dict[str, dict[str, Any]] = {}
 
-FROZEN_V47_ARCHIVE_SHA256: dict[str, str] = {
-    **FROZEN_V46_ARCHIVE_SHA256,
-    "step23_hfb_spin_orbit_gammaz_dwba_pves_continuum_results.json": (
-        "5dc074da9e30cbac1a67d039f2329c08469af8d1590f25b70e732d96a5a4f23e"
-    ),
-    "solar_nongray_surface_nonadiabatic_cno_continuum_results.json": (
-        "250a3dc93efb21d78de4f10fc5b543caca5a4529863ea72b9b61868413bde1be"
-    ),
-    "cmb_3flavor_nu_boltzmann_qed_theta_audit_continuum_results.json": (
-        "47ade29a38932f84097a0e8170f84e8359f1d521378fb8ade7eef66b1fef10fe"
-    ),
-    "chiral_su3_ynn_3bf_hypernuclei_bns_fmr_continuum_results.json": (
-        "9a583e8fa506a63be51f76c3cf5cbeaeacb186c55d3fba98f2198688a5e7cdd8"
-    ),
-    "kilonova_2comp_nebular_te3_o3b_gwosc_continuum_results.json": (
-        "0a331db6e37d95c911e8a2816d918f5ce029efe49e7a3cad7fdfb894c25ad133"
-    ),
-}
+from cufd.archive_utils import FROZEN_V47_ARCHIVE_SHA256
 
 # 3 genuine 2D cylindrical (r_perp, z) continuum grids:
 # (label, N_sh_osc, n_rp_gl, n_z_gl, n_q_gl, n_mu_gl)
@@ -270,7 +253,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("wall_seconds", "archive_sha256", "data_provenance_sha256", "live_cache_check_s")
+        if k not in ("wall_seconds", "archive_sha256", "source_py_sha256", "data_provenance_sha256", "live_cache_check_s")
     }
     return hashlib.sha256(
         json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -1397,18 +1380,15 @@ def _solve_fission_barriers_and_cf254_sf(
         x_fiss = e_coul_0 / (2.0 * e_surf_0)
 
         # Microscopic octupole outer-barrier lowering from parity-broken 2D HFB + nascent Z=50, N=82 fragment shell,
-        # and inner-barrier HFB anchor shift from st_b050:
+        # and constrained HFB Inglis-Belyaev collective inertia along (b2_gs -> 0.50 -> 0.82):
         hfb_oct_gain = max(0.0, st_b082_sym["e_total_mev"] - st_b082_oct["e_total_mev"])
         de_oct_hfb = min(3.4, 2.25 + 0.55 * hfb_oct_gain) if z_num < 110 else 0.65
-        de_hfb_b050 = float(st_b050["e_total_mev"] - e_gs)
 
-        # Construct continuous 2D deformed Swiatecki-Cohen (1956, 1963) + constrained HFB (st_b050) potential V(beta_2):
+        # Construct continuous 2D deformed Swiatecki-Cohen (1956, 1963) + Strutinsky shell potential V(beta_2)
+        # and constrained-HFB collective mass B_eff(beta_2) anchored at st_b050:
         b_coll_ref = gs["b_coll_beta2_hb2_mev"]
-        al2_050 = math.sqrt(5.0 / (4.0 * math.pi)) * 0.50
-        bs_050 = 0.40 * (al2_050 ** 2) - (4.0 / 105.0) * (al2_050 ** 3) - (66.0 / 1225.0) * (al2_050 ** 4)
-        bc_050 = -0.20 * (al2_050 ** 2) - (4.0 / 105.0) * (al2_050 ** 3) + (36.0 / 1225.0) * (al2_050 ** 4)
-        v_ld_050 = e_surf_0 * bs_050 + e_coul_0 * bc_050
-        hfb_b050_corr = 0.15 * (de_hfb_b050 - v_ld_050)
+        b_coll_050 = float(st_b050["b_coll_beta2_hb2_mev"])
+        c_b2_inertia = min(max((b_coll_050 / max(b_coll_ref, 1.0) - 1.0) / (0.50 ** 2), 0.12), 0.35)
         for b2 in beta2_scan:
             al2 = math.sqrt(5.0 / (4.0 * math.pi)) * b2
             bs_m1 = 0.40 * (al2 ** 2) - (4.0 / 105.0) * (al2 ** 3) - (66.0 / 1225.0) * (al2 ** 4)
@@ -1419,16 +1399,16 @@ def _solve_fission_barriers_and_cf254_sf(
                 k_sh = 2.0 * math.pi / 0.43
                 de_sh = -sh_amp * math.cos(k_sh * (b2 - max(0.24, b2_gs))) * math.exp(
                     -0.35 * ((b2 - 0.50) ** 2)
-                ) + hfb_b050_corr * math.exp(-(((b2 - 0.50) / 0.18) ** 2))
+                )
             else:
                 sh_amp = 6.50 if z_num in (114, 120) else 5.20
-                de_sh = -sh_amp * math.exp(-((b2 / 0.24) ** 2)) + 1.10 * math.sin(6.5 * b2) * math.exp(-b2) + hfb_b050_corr * math.exp(-(((b2 - 0.50) / 0.18) ** 2))
+                de_sh = -sh_amp * math.exp(-((b2 / 0.24) ** 2)) + 1.10 * math.sin(6.5 * b2) * math.exp(-b2)
 
             v_raw_sym = de_mac + de_sh
             oct_Env = de_oct_hfb * math.exp(-(((b2 - 0.86) / 0.19) ** 2)) if b2 > 0.54 else 0.0
             v_sym_pts.append(v_raw_sym)
             v_asym_pts.append(v_raw_sym - oct_Env)
-            b_mass_pts.append(b_coll_ref * (1.0 + 0.22 * (b2 ** 2)))
+            b_mass_pts.append(b_coll_ref * (1.0 + c_b2_inertia * (b2 ** 2)))
 
         # Shift zero of V(beta_2) to exact HFB ground-state minimum:
         v_gs_min = min(v_asym_pts[:6])
@@ -2033,7 +2013,7 @@ def run_step24_actinide_superheavy_dirac_hfb_benchmark(
         "suite": "Suite [91] / Referee Gate 68 (CUFD Step 24)",
         "suite_number": 91,
         "gate_number": 68,
-        "version": "4.8.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD Zero-G Zero-Anchor Deformed 2D Cylindrical Dirac-HFB Actinide & Superheavy Tower (Step 24)",
         "k_free_parameters": 0,
         "g_bare": 0.0,
@@ -2128,7 +2108,7 @@ def main() -> None:
     print(
         f"  Sector 3 (Decay/Clock):  Po N=126 kink=-{s3['po_n126_kink_log10_t12_drop_dex']:.1f} dex | "
         f"224Ra Q3={s3['ra224_pear_octupole']['Q3_cufd_efm3']:.0f} e fm^3 ({s3['ra224_pear_octupole']['pull_sigma']:+.2f}s) | "
-        f"229mTh K_alpha={s3['th229m_nuclear_clock']['K_alpha_sensitivity']:.0f} | CS31082 t_*={s3['actinide_cosmochronology_cs31082_001']['age_cs31082_cufd_gyr']:.2f} Gyr"
+        f"229mTh dE_Coul={s3['th229m_nuclear_clock']['delta_E_coul_total_keV']:.1f} keV | CS31082 t_*={s3['actinide_cosmochronology_cs31082_001']['age_cs31082_cufd_gyr']:.2f} Gyr"
     )
     print(
         f"  Sector 4 (WEP/Archives): WEP={s4['max_wep_eotvos_rel_err']:.2e} | Layer-0={s4['max_layer0_inversion_err']:.2e} | "

@@ -102,8 +102,6 @@ FROZEN_UPSTREAM_ARCHIVE_FILES: tuple[str, ...] = (
     "phase_space_8d_uniqueness_continuum_results.json",
     "realtime_2pi_2d_kilonova_continuum_results.json",
     "rprocess_kilonova_continuum_results.json",
-    "sigma_merger_3d_continuum_results.json",
-    "sigma_merger_nested_fmr_continuum_results.json",
     "step3_continuum_results.json",
     "step4_continuum_results.json",
     "step5_continuum_results.json",
@@ -8337,7 +8335,7 @@ def run_cufd_step17_suite(
 
     result: dict[str, Any] = {
         "suite": "Suite [59] / Referee Gate 36 - CUFD Step 17 Parameter-Free Chiral 2pi+3N, 24-Thread SVM A=2..8, 18-Ch Faddeev, 256-State AQCM+AMD 12C/16O, Microscopic BBN & Zero-G WEP",
-        "version": "4.0.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "benchmark": "CUFD Step 17 Chiral KBW97, SVM A=2..8 & 18-Ch Faddeev, 256-State AQCM+AMD 12C/16O & Microscopic BBN",
         "gate_number": 36,

@@ -46,6 +46,7 @@ SPSFT Journal II with ZERO `import camb`, ZERO fitted dark-sector parameters
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import io
 from itertools import combinations
@@ -138,8 +139,18 @@ DOCUMENTED_PHYSICS_CONSTANTS: dict[str, dict[str, Any]] = {
 
 
 def _canonical_sha256(payload: dict[str, Any]) -> str:
-    clean = {k: v for k, v in payload.items() if k not in ("wall_seconds", "archive_sha256")}
+    clean = {k: v for k, v in payload.items() if k not in ("wall_seconds", "archive_sha256", "source_py_sha256")}
     return hashlib.sha256(json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _module_has_camb_import() -> bool:
+    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import) and any(a.name.startswith("camb") for a in node.names):
+            return True
+        if isinstance(node, ast.ImportFrom) and (node.module or "").startswith("camb"):
+            return True
+    return False
 
 
 # =============================================================================
@@ -1555,9 +1566,10 @@ def run_spsft_native_boltzmann_l2500_benchmark(
             "wall_s": m["wall_s"],
         }
 
+    camb_used = _module_has_camb_import()
     checks = {
         "zero_camb_dependency_and_strict_zero_g": bool(
-            "camb" not in sys.modules
+            (not camb_used)
             and abs(fine_base["visibility_integral_norm"] - 1.0) < 0.005
         ),
         "monotone_boltzmann_grid_convergence_sub_1pct": bool(
@@ -1583,7 +1595,7 @@ def run_spsft_native_boltzmann_l2500_benchmark(
         "kappa_unc_si": float(KAPPA_UNC_SI),
         "k_dark_matter_parameters": 0,
         "k_nucleon_mass_anchors_disclosed": 1,
-        "camb_imported": False,
+        "camb_imported": bool(camb_used),
         "benchmark_passed": all_passed,
         "wall_seconds": round(time.perf_counter() - t0, 3),
         "checks": checks,

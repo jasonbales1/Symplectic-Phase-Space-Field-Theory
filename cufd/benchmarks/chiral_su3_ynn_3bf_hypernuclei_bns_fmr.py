@@ -2006,7 +2006,7 @@ def run_chiral_su3_ynn_3bf_hypernuclei_bns_benchmark(
 
     out: dict[str, Any] = {
         "suite": "CUFD v4.7.0 Suite [89] / Referee Gate 66 — Chiral SU(3) YNN 3BF, Periodic-Table Hypernuclei & Quarter-km BNS FMR",
-        "version": "4.7.0",
+        "version": "1.0.0",
         "causal_factors": ["F230", "F231", "F232", "F233"],
         "gate_passed": all_passed,
         "free_parameters": 0,

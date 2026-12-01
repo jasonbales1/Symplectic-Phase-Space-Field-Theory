@@ -730,7 +730,7 @@ def run_bns_viscous_torus_lvk_o4a_gw230529_benchmark(
         "suite": "Suite [105] — Post-Merger Implicit Viscous/Neutrino Torus Wind & LVK O4a GW230529_181500 Closure",
         "suite_number": 105,
         "gate_number": 82,
-        "version": "4.9.0",
+        "version": "1.0.0",
         "theory_framework": "SPSFT Relativistic Merger Torus Outflow & O4a Mass-Gap Kerr-BH + NS Dynamics",
         "k_external_inputs_disclosed": K_EXTERNAL_INPUTS_DISCLOSED,
         "g_bare": 0.0,

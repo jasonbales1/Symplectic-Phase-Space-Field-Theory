@@ -2545,7 +2545,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("elapsed_runtime_s", "live_cache_verification_elapsed_s")
+        if k not in ("elapsed_runtime_s", "live_cache_verification_elapsed_s", "source_py_sha256")
     }
     if "data_provenance_sha256" in clean:
         clean["data_provenance_sha256"] = {
@@ -2789,7 +2789,7 @@ def run_ew_box_vmd_mec_pvc_benchmark(use_cache: bool = True, recompute: bool = F
             "Suite [57] / Referee Gate 34: 1-Loop Electroweak gamma-W Box, "
             "Covariant VMD MEC-E2 Deuteron & Self-Consistent PVC Neutron-Skin Closure"
         ),
-        "version": "3.9.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "elapsed_runtime_s": elapsed_s,
         "k_free_parameters": 0,

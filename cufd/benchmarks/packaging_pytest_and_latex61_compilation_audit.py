@@ -501,7 +501,7 @@ def run_packaging_pytest_and_latex61_audit_benchmark(
         "suite": "Suite [106] — PEP 621 Packaging, Modular Pytest/Unittest Harness & LaTeX Corpus Audit",
         "suite_number": 106,
         "gate_number": 83,
-        "version": "4.9.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD Zero-G Open-Science Packaging, Reproducibility & Manuscript Verification",
         "k_free_parameters": 0,
         "g_bare": 0.0,

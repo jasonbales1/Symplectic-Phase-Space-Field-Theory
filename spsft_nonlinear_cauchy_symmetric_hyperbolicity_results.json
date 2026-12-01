@@ -625,5 +625,6 @@
       ]
     }
   },
-  "archive_sha256": "98a4f93b18691cce3700da60ee0721f36633506db340ec1cb54d611c549add49"
+  "archive_sha256": "9411ebec7ead02a33e19ddaa29c706fed87efb097cda6da6d3b9ffe5a53fd564",
+  "source_py_sha256": "7c43c65c9af9a5058fb8cbfdef78a7d0ec2b8308d4743d6f316653bcf93aafca"
 }

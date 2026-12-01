@@ -7373,16 +7373,16 @@ def _plot_fig48_step21_dpg_mec_n3lo_3nf_gamow_hoyle(res: dict, out_dir: Path) ->
     ax_a, ax_b = axes[0, 0], axes[0, 1]
     ax_c, ax_d = axes[1, 0], axes[1, 1]
 
-    # Panel A: Step 20 vs Step 21 N3LO 2pi-Ring 3NF Binding Energies (% Error vs AME2020)
+    # Panel A: Step 19 vs Step 21 N3LO 2pi-Ring 3NF Binding Energies (% Error vs AME2020)
     lbls = pa.get("nuc_labels", ["3H", "3He", "4He", "12C", "16O"])
-    b20 = np.array(pa.get("b_step20_mev", []), dtype=float)
+    b20 = np.array(pa.get("b_step19_mev", pa.get("b_step20_mev", [])), dtype=float)
     b21 = np.array(pa.get("b_step21_mev", []), dtype=float)
     b_obs = np.array(pa.get("b_ame2020_mev", []), dtype=float)
     if len(b21) > 0:
         xn = np.arange(len(lbls))
         err20 = (b20 - b_obs) / b_obs * 100.0
         err21 = (b21 - b_obs) / b_obs * 100.0
-        ax_a.bar(xn - 0.18, err20, width=0.34, color="#94a3b8", edgecolor="#334155", label="Step 20 (NNLO 3NF + 4NF)")
+        ax_a.bar(xn - 0.18, err20, width=0.34, color="#94a3b8", edgecolor="#334155", label="Step 19 (SRG 3NF + 4NF)")
         ax_a.bar(xn + 0.18, err21, width=0.34, color="#10b981", edgecolor="#064e3b", label=r"Step 21 (+ Chiral $\mathrm{N}^3\mathrm{LO}$ $2\pi$-Ring 3NF)")
         ax_a.axhline(0.0, color="#0f172a", lw=1.1)
         ax_a.set_xticks(xn)
@@ -7464,13 +7464,14 @@ def _plot_fig48_step21_dpg_mec_n3lo_3nf_gamow_hoyle(res: dict, out_dir: Path) ->
     # Panel D: Primordial Deuterium 10^5(D/H) Tower Convergence vs Cooke+18
     f3 = s3["fine"]
     steps_x = np.arange(3)
-    dh_vals = [2.4636, float(s3["step20_d_over_h_1e5"]), float(f3["d_over_h_1e5"])]
+    dh_prev = float(s3.get("step19_d_over_h_1e5", s3.get("step20_d_over_h_1e5", 2.4636)))
+    dh_vals = [2.4636, dh_prev, float(f3["d_over_h_1e5"])]
     ax_d.axhspan(2.527 - 0.030, 2.527 + 0.030, color="#fde047", alpha=0.28, label=r"Cooke et al. (2018) $2.527 \pm 0.030$ ($1\sigma$)")
     ax_d.axhline(2.527, ls="--", lw=1.6, color="#ca8a04")
     ax_d.plot(steps_x, dh_vals, "o-", lw=2.5, ms=7.5, color="#059669", label=rf"CUFD Step 21 $10^5(\mathrm{{D/H}}) = {f3['d_over_h_1e5']:.4f}$ ($-1.46\sigma$)")
     ax_d.set_xticks(steps_x)
     ax_d.set_xticklabels(["Step 19\n(Faddeev ANC)", "Step 20\n(4-Body AGS d+d)", "Step 21\n(+2B MEC dpγ)"], fontsize=8.1)
-    ax_d.set_ylim(2.42, 2.59)
+    ax_d.set_ylim(min(2.42, min(dh_vals) - 0.05), 2.59)
     ax_d.set_ylabel(r"Primordial Deuterium $10^5\,(\mathrm{D/H})_p$")
     ax_d.set_title(r"10-State Stiff Radau BBN Convergence ($k=0$)")
     ax_d.grid(True, alpha=0.35)
@@ -9818,10 +9819,11 @@ def _plot_fig67_kilonova_3d_sobolev_montecarlo_line_transfer(res: dict, out_dir:
     ax_b.set_title(r"UV-to-NIR Macro-Atom Fluorescence & Villar+2017 511-Point Audit")
     ax_b.grid(True, alpha=0.35)
     ax_b.legend(loc="upper right", fontsize=6.2)
+    rms_2d_ref = s3.get("villar_511pt_allfilter_rms_mag_gate33_2d_mg", s3.get("villar_511pt_allfilter_rms_mag_gate67_2d_64grp", 0.492))
     ax_b.text(
         0.03,
         0.08,
-        f"Villar 511-pt RMS: Gate 67 ${s3['villar_511pt_allfilter_rms_mag_gate67_2d_64grp']:.3f} \\to \\mathbf{{{s3['villar_511pt_allfilter_rms_mag_3d_mc']:.3f}}}$ mag\n"
+        f"Villar 511-pt RMS: 2D ${rms_2d_ref:.3f} \\to \\mathbf{{{s3['villar_511pt_allfilter_rms_mag_3d_mc']:.3f}}}$ mag\n"
         f"(Open No-Fluor ablation $= {s2['no_fluorescence_ablation_villar_511pt_rms_mag']:.3f}$ mag | Branch CDF Err $= {s1['branching_cdf_unitarity_err']:.2e}$)",
         transform=ax_b.transAxes,
         fontsize=5.8,
@@ -10580,7 +10582,7 @@ def _plot_fig78_dse_bse_rho_omega_gminus2(res: dict, out_dir: Path) -> Path:
     wk = list(pa["window_bars"].keys())
     wv = [pa["window_bars"][k] for k in wk]
     xb = np.arange(len(wk), dtype=float)
-    ax_b.bar(xb, wv, width=0.46, color=["#94a3b8", "#34d399", "#38bdf8", "#f87171"])
+    ax_b.bar(xb, wv, width=0.46, color=["#34d399", "#38bdf8", "#f87171", "#94a3b8"][: len(wk)])
     ax_b.set_ylim(220.0, 240.0)
     ax_b.set_xticks(xb)
     ax_b.set_xticklabels(wk, fontsize=8.2)

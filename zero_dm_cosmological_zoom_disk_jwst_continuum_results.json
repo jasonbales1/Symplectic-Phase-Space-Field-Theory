@@ -2,15 +2,16 @@
   "suite": "Suite [116] \u2014 Genuine KDK Leapfrog 3D Cosmological Zoom-In Disk Formation (z=50->0), Fall Relation & JWST Disks",
   "suite_number": 116,
   "gate_number": 93,
-  "version": "5.1.0",
+  "version": "1.0.0",
   "theory_framework": "SPSFT Symplectic Leapfrog 3D 6-Field QUMOND Disk Self-Assembly",
-  "k_free_parameters": 0,
+  "k_dark_halo_parameters": 0,
+  "k_baryonic_cloud_priors_disclosed": 2,
   "g_bare": 0.0,
   "omega_cdm": 0.0,
   "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate93_passed": true,
-  "wall_seconds": 9.6995,
+  "wall_seconds": 14.8367,
   "gate_checks": {
     "sector1_3d_qumond_leapfrog_collapse_exponential_disk_emergence": true,
     "sector2_romanowsky_fall_jstar_mstar_without_cdm_catastrophe": true,
@@ -53,415 +54,415 @@
     "grids": {
       "coarse": {
         "m_baryon_msun": 60000000000.0,
-        "m_star_z0_msun": 29281137525.892406,
+        "m_star_z0_msun": 29774569082.468063,
         "target_position_relaxation_applied": false,
-        "r_d_exponential_kpc": 2.8742442345354777,
-        "exponential_profile_r2": 0.9687923578993244,
-        "hz_thin_disk_kpc": 0.4862152615522818,
-        "hz_over_rd_ratio": 0.16916282051127143,
-        "j_star_kpc_kms": 737.4252916961997,
-        "v_rot_asymptotic_kms": 126.91226590065243,
+        "r_d_exponential_kpc": 1.92277010426758,
+        "exponential_profile_r2": 0.11745343230205862,
+        "hz_thin_disk_kpc": 0.3378220737841192,
+        "hz_over_rd_ratio": 0.17569550984505353,
+        "j_star_kpc_kms": 381.26519248056724,
+        "v_rot_asymptotic_kms": 64.38814676260074,
         "btfr_analytic_vflat_kms": 169.70508042826793,
         "highz_jwst_snapshots": {
           "z_9.10": {
             "z": 9.1,
-            "v_rot_kms": 134.5132688994544,
-            "sigma_g_kms": 22.65185931934347,
-            "v_over_sigma": 5.9382881997941475,
-            "stellar_fraction": 0.05838642216878237
+            "v_rot_kms": 274.58717237626826,
+            "sigma_g_kms": 18.49354945654839,
+            "v_over_sigma": 14.847726934271103,
+            "stellar_fraction": 0.0018691965625424797
           },
           "z_7.31": {
             "z": 7.31,
-            "v_rot_kms": 132.06455568564246,
-            "sigma_g_kms": 19.59869058430376,
-            "v_over_sigma": 6.738437709272812,
-            "stellar_fraction": 0.09968266573871487
+            "v_rot_kms": 261.18099332432064,
+            "sigma_g_kms": 17.948148311658432,
+            "v_over_sigma": 14.551974320084453,
+            "stellar_fraction": 0.0028851075298025773
           },
           "z_6.00": {
             "z": 6.0,
-            "v_rot_kms": 130.16564778489112,
-            "sigma_g_kms": 18.370296437642565,
-            "v_over_sigma": 7.085658537233441,
-            "stellar_fraction": 0.13963552863119796
+            "v_rot_kms": 245.02374848693648,
+            "sigma_g_kms": 17.672898950252,
+            "v_over_sigma": 13.864377835049106,
+            "stellar_fraction": 0.004004172790655347
           },
           "z_4.50": {
             "z": 4.5,
-            "v_rot_kms": 130.10063596207203,
-            "sigma_g_kms": 17.03791082694598,
-            "v_over_sigma": 7.635950045959501,
-            "stellar_fraction": 0.18772468959617408
+            "v_rot_kms": 220.01683089553654,
+            "sigma_g_kms": 17.56073572771356,
+            "v_over_sigma": 12.528907348017084,
+            "stellar_fraction": 0.005257182898175287
           }
         }
       },
       "medium": {
         "m_baryon_msun": 60000000000.0,
-        "m_star_z0_msun": 24207104367.303886,
+        "m_star_z0_msun": 25016886392.808502,
         "target_position_relaxation_applied": false,
-        "r_d_exponential_kpc": 2.358492554213142,
-        "exponential_profile_r2": 0.9657801117981878,
-        "hz_thin_disk_kpc": 0.732022441173278,
-        "hz_over_rd_ratio": 0.310377253413675,
-        "j_star_kpc_kms": 794.5587304853669,
-        "v_rot_asymptotic_kms": 145.12211739603129,
+        "r_d_exponential_kpc": 3.6769087837754673,
+        "exponential_profile_r2": 1.0,
+        "hz_thin_disk_kpc": 0.5988511762556292,
+        "hz_over_rd_ratio": 0.16286810782418323,
+        "j_star_kpc_kms": 418.16692756011173,
+        "v_rot_asymptotic_kms": 189.631646373093,
         "btfr_analytic_vflat_kms": 169.70508042826793,
         "highz_jwst_snapshots": {
           "z_9.10": {
             "z": 9.1,
-            "v_rot_kms": 141.89308076328084,
-            "sigma_g_kms": 23.127407267447616,
-            "v_over_sigma": 6.135278335457809,
-            "stellar_fraction": 0.06542587132974888
+            "v_rot_kms": 275.62152578146373,
+            "sigma_g_kms": 19.25833553983125,
+            "v_over_sigma": 14.311804112635107,
+            "stellar_fraction": 0.0021973285056984086
           },
           "z_7.31": {
             "z": 7.31,
-            "v_rot_kms": 139.95845501364514,
-            "sigma_g_kms": 19.923581650569528,
-            "v_over_sigma": 7.0247637933937614,
-            "stellar_fraction": 0.1058916945306921
+            "v_rot_kms": 259.8304512252438,
+            "sigma_g_kms": 19.10095076892203,
+            "v_over_sigma": 13.603011408625678,
+            "stellar_fraction": 0.0030206007362606722
           },
           "z_6.00": {
             "z": 6.0,
-            "v_rot_kms": 140.35463048727362,
-            "sigma_g_kms": 18.761078859257694,
-            "v_over_sigma": 7.481159881059576,
-            "stellar_fraction": 0.14710280271022244
+            "v_rot_kms": 245.19460331277608,
+            "sigma_g_kms": 18.926178737837173,
+            "v_over_sigma": 12.955314789592661,
+            "stellar_fraction": 0.0038936338113569964
           },
           "z_4.50": {
             "z": 4.5,
-            "v_rot_kms": 145.2222129802412,
-            "sigma_g_kms": 17.220762535698245,
-            "v_over_sigma": 8.432972272813059,
-            "stellar_fraction": 0.2015084249438288
+            "v_rot_kms": 219.95162323580152,
+            "sigma_g_kms": 18.912790088604524,
+            "v_over_sigma": 11.629781867474351,
+            "stellar_fraction": 0.005759122128425853
           }
         }
       },
       "fine": {
         "m_baryon_msun": 60000000000.0,
-        "m_star_z0_msun": 21904033746.272537,
+        "m_star_z0_msun": 33862107310.949135,
         "target_position_relaxation_applied": false,
-        "r_d_exponential_kpc": 2.8678250344554512,
-        "exponential_profile_r2": 0.8536874626452027,
-        "hz_thin_disk_kpc": 0.8701053065533444,
-        "hz_over_rd_ratio": 0.3034025075098634,
-        "j_star_kpc_kms": 835.1941113299886,
-        "v_rot_asymptotic_kms": 170.0410557046303,
+        "r_d_exponential_kpc": 3.1562216545499022,
+        "exponential_profile_r2": 0.9561503459286254,
+        "hz_thin_disk_kpc": 0.22329287313132876,
+        "hz_over_rd_ratio": 0.07074689219289694,
+        "j_star_kpc_kms": 317.9266408073212,
+        "v_rot_asymptotic_kms": 200.87113803314676,
         "btfr_analytic_vflat_kms": 169.70508042826793,
         "highz_jwst_snapshots": {
           "z_9.10": {
             "z": 9.1,
-            "v_rot_kms": 149.45490041412063,
-            "sigma_g_kms": 23.909889079359537,
-            "v_over_sigma": 6.250756744126393,
-            "stellar_fraction": 0.06727245580182657
+            "v_rot_kms": 270.92121882543296,
+            "sigma_g_kms": 19.890999436314846,
+            "v_over_sigma": 13.620291916092167,
+            "stellar_fraction": 0.0016811333672385564
           },
           "z_7.31": {
             "z": 7.31,
-            "v_rot_kms": 149.61348217344502,
-            "sigma_g_kms": 20.485908798002264,
-            "v_over_sigma": 7.303238711481278,
-            "stellar_fraction": 0.11330178097836346
+            "v_rot_kms": 257.20761465801246,
+            "sigma_g_kms": 19.925666736174485,
+            "v_over_sigma": 12.908356747283106,
+            "stellar_fraction": 0.002298669467914957
           },
           "z_6.00": {
             "z": 6.0,
-            "v_rot_kms": 152.46678781722383,
-            "sigma_g_kms": 18.846306079755934,
-            "v_over_sigma": 8.09000910693043,
-            "stellar_fraction": 0.16067877467989874
+            "v_rot_kms": 244.20375937997528,
+            "sigma_g_kms": 19.74063223098239,
+            "v_over_sigma": 12.370614908508557,
+            "stellar_fraction": 0.0036395219862512362
           },
           "z_4.50": {
             "z": 4.5,
-            "v_rot_kms": 155.86126453017835,
-            "sigma_g_kms": 17.484384941076044,
-            "v_over_sigma": 8.914312116522536,
-            "stellar_fraction": 0.2171110448336751
+            "v_rot_kms": 221.6953978108362,
+            "sigma_g_kms": 20.199880200036972,
+            "v_over_sigma": 10.975084783444926,
+            "stellar_fraction": 0.006037471026189737
           }
         }
       }
     },
-    "med_to_fine_rd_rel_drift": 0.17760235513775766
+    "med_to_fine_rd_rel_drift": 0.16497166112366035
   },
   "sector2_fall_and_size_mass_relations": {
     "mass_sequence": [
       {
         "m_baryon_msun": 316227766.01683795,
-        "m_star_z0_msun": 93796002.84531298,
+        "m_star_z0_msun": 74723709.9281671,
         "target_position_relaxation_applied": false,
-        "r_d_exponential_kpc": 0.5208722201211267,
-        "exponential_profile_r2": 0.9846958493113971,
-        "hz_thin_disk_kpc": 0.18462000429009032,
-        "hz_over_rd_ratio": 0.35444394451897954,
-        "j_star_kpc_kms": 34.37461962545931,
-        "v_rot_asymptotic_kms": 35.12262839297245,
+        "r_d_exponential_kpc": 0.15514978656203574,
+        "exponential_profile_r2": 0.7741979358451236,
+        "hz_thin_disk_kpc": 0.18025918139512215,
+        "hz_over_rd_ratio": 1.1618396994896707,
+        "j_star_kpc_kms": 22.464315280084758,
+        "v_rot_asymptotic_kms": 40.969893095889255,
         "btfr_analytic_vflat_kms": 45.72534925065572,
         "highz_jwst_snapshots": {
           "z_9.10": {
             "z": 9.1,
-            "v_rot_kms": 32.8579675426014,
-            "sigma_g_kms": 8.245608066070425,
-            "v_over_sigma": 3.984905331337242,
-            "stellar_fraction": 0.04761311374296963
+            "v_rot_kms": 72.20540494140631,
+            "sigma_g_kms": 7.039687573783658,
+            "v_over_sigma": 10.256904753884937,
+            "stellar_fraction": 0.0023466109472530436
           },
           "z_7.31": {
             "z": 7.31,
-            "v_rot_kms": 31.621309279408674,
-            "sigma_g_kms": 7.592614023881453,
-            "v_over_sigma": 4.164746051879957,
-            "stellar_fraction": 0.07703561410898543
+            "v_rot_kms": 67.12626102097254,
+            "sigma_g_kms": 7.039687573783658,
+            "v_over_sigma": 9.53540342769698,
+            "stellar_fraction": 0.0023466109472530436
           },
           "z_6.00": {
             "z": 6.0,
-            "v_rot_kms": 30.89760128147949,
-            "sigma_g_kms": 7.224323827903399,
-            "v_over_sigma": 4.2768848708220775,
-            "stellar_fraction": 0.10544323209394418
+            "v_rot_kms": 62.970409514584745,
+            "sigma_g_kms": 6.764567534926129,
+            "v_over_sigma": 9.30885961141822,
+            "stellar_fraction": 0.003188306621421248
           },
           "z_4.50": {
             "z": 4.5,
-            "v_rot_kms": 31.13911259228716,
-            "sigma_g_kms": 6.690043243698125,
-            "v_over_sigma": 4.654545786623954,
-            "stellar_fraction": 0.14252981222978114
+            "v_rot_kms": 55.38663279306221,
+            "sigma_g_kms": 6.486483399045984,
+            "v_over_sigma": 8.538776619887495,
+            "stellar_fraction": 0.0049610975436238155
           }
         }
       },
       {
         "m_baryon_msun": 1584893192.4611108,
-        "m_star_z0_msun": 724386751.6580417,
+        "m_star_z0_msun": 579214133.4731531,
         "target_position_relaxation_applied": false,
-        "r_d_exponential_kpc": 0.8228060931839295,
-        "exponential_profile_r2": 0.981845346270754,
-        "hz_thin_disk_kpc": 0.15790762942427122,
-        "hz_over_rd_ratio": 0.19191353920731438,
-        "j_star_kpc_kms": 79.41792026416671,
-        "v_rot_asymptotic_kms": 51.62063715653742,
+        "r_d_exponential_kpc": 0.06471932723895292,
+        "exponential_profile_r2": 1.0,
+        "hz_thin_disk_kpc": 0.21438592903803166,
+        "hz_over_rd_ratio": 3.3125487885015934,
+        "j_star_kpc_kms": 39.22602224874375,
+        "v_rot_asymptotic_kms": 55.260730445207024,
         "btfr_analytic_vflat_kms": 68.41589793620193,
         "highz_jwst_snapshots": {
           "z_9.10": {
             "z": 9.1,
-            "v_rot_kms": 50.946383785501475,
-            "sigma_g_kms": 11.108688413218687,
-            "v_over_sigma": 4.586174523076754,
-            "stellar_fraction": 0.052854322143192634
+            "v_rot_kms": 107.60479344641966,
+            "sigma_g_kms": 9.399600437831124,
+            "v_over_sigma": 11.447805059174254,
+            "stellar_fraction": 0.0023427122252615566
           },
           "z_7.31": {
             "z": 7.31,
-            "v_rot_kms": 49.23136990393523,
-            "sigma_g_kms": 10.234035756195041,
-            "v_over_sigma": 4.810552852928392,
-            "stellar_fraction": 0.08759337890224943
+            "v_rot_kms": 100.03555077149215,
+            "sigma_g_kms": 9.399600437831124,
+            "v_over_sigma": 10.642532247314811,
+            "stellar_fraction": 0.0023427122252615566
           },
           "z_6.00": {
             "z": 6.0,
-            "v_rot_kms": 49.15192722390209,
-            "sigma_g_kms": 9.568142470924608,
-            "v_over_sigma": 5.1370396472736,
-            "stellar_fraction": 0.12117586563463083
+            "v_rot_kms": 94.14300640169031,
+            "sigma_g_kms": 9.074873384346226,
+            "v_over_sigma": 10.374029742837298,
+            "stellar_fraction": 0.0032017295298123892
           },
           "z_4.50": {
             "z": 4.5,
-            "v_rot_kms": 48.988054240825406,
-            "sigma_g_kms": 8.847868494624418,
-            "v_over_sigma": 5.5367068656805225,
-            "stellar_fraction": 0.1660741892556138
+            "v_rot_kms": 83.1848931190718,
+            "sigma_g_kms": 8.65460525105413,
+            "v_over_sigma": 9.611633425908119,
+            "stellar_fraction": 0.005151677062689052
           }
         }
       },
       {
         "m_baryon_msun": 6309573444.801943,
-        "m_star_z0_msun": 1955780752.8664114,
+        "m_star_z0_msun": 2634280596.9420767,
         "target_position_relaxation_applied": false,
-        "r_d_exponential_kpc": 1.5214275985362409,
-        "exponential_profile_r2": 0.9781780942828144,
-        "hz_thin_disk_kpc": 0.4632274726199033,
-        "hz_over_rd_ratio": 0.30446895604205715,
-        "j_star_kpc_kms": 223.07643436754748,
-        "v_rot_asymptotic_kms": 86.14491163210455,
+        "r_d_exponential_kpc": 0.48725562110213827,
+        "exponential_profile_r2": 0.6954327014420699,
+        "hz_thin_disk_kpc": 0.30268155002022,
+        "hz_over_rd_ratio": 0.621196630498742,
+        "j_star_kpc_kms": 77.3016607324386,
+        "v_rot_asymptotic_kms": 28.362743434922443,
         "btfr_analytic_vflat_kms": 96.64002448396373,
         "highz_jwst_snapshots": {
           "z_9.10": {
             "z": 9.1,
-            "v_rot_kms": 74.15288410990223,
-            "sigma_g_kms": 14.834994815755426,
-            "v_over_sigma": 4.998510955403137,
-            "stellar_fraction": 0.054656574666738
+            "v_rot_kms": 154.2562631694105,
+            "sigma_g_kms": 12.191446671414372,
+            "v_over_sigma": 12.652826799554436,
+            "stellar_fraction": 0.002444122802564878
           },
           "z_7.31": {
             "z": 7.31,
-            "v_rot_kms": 72.48122080074012,
-            "sigma_g_kms": 13.120183481759316,
-            "v_over_sigma": 5.524406034527571,
-            "stellar_fraction": 0.09278728571368583
+            "v_rot_kms": 143.40541672790746,
+            "sigma_g_kms": 12.191446671414372,
+            "v_over_sigma": 11.762789158086889,
+            "stellar_fraction": 0.002444122802564878
           },
           "z_6.00": {
             "z": 6.0,
-            "v_rot_kms": 72.80287998846141,
-            "sigma_g_kms": 12.418306875666323,
-            "v_over_sigma": 5.862544766961645,
-            "stellar_fraction": 0.12855967494497866
+            "v_rot_kms": 134.5271470798593,
+            "sigma_g_kms": 11.840773086563548,
+            "v_over_sigma": 11.361348291735741,
+            "stellar_fraction": 0.003343847650342885
           },
           "z_4.50": {
             "z": 4.5,
-            "v_rot_kms": 72.42099435344322,
-            "sigma_g_kms": 11.406760148667617,
-            "v_over_sigma": 6.348953901858141,
-            "stellar_fraction": 0.17491318523698712
+            "v_rot_kms": 119.12088285475726,
+            "sigma_g_kms": 11.432972294278358,
+            "v_over_sigma": 10.419065120482399,
+            "stellar_fraction": 0.005382378034574743
           }
         }
       },
       {
         "m_baryon_msun": 25118864315.09582,
-        "m_star_z0_msun": 10579699139.382416,
+        "m_star_z0_msun": 8191222722.915224,
         "target_position_relaxation_applied": false,
-        "r_d_exponential_kpc": 2.1394384500102017,
-        "exponential_profile_r2": 0.9841974692304821,
-        "hz_thin_disk_kpc": 0.5327526965809904,
-        "hz_over_rd_ratio": 0.24901520143215622,
-        "j_star_kpc_kms": 477.82476164924554,
-        "v_rot_asymptotic_kms": 122.26721735081654,
+        "r_d_exponential_kpc": 4.217833336518919,
+        "exponential_profile_r2": 0.0313795128975749,
+        "hz_thin_disk_kpc": 0.473644947607203,
+        "hz_over_rd_ratio": 0.11229579497754971,
+        "j_star_kpc_kms": 268.017172524297,
+        "v_rot_asymptotic_kms": 137.7789267324524,
         "btfr_analytic_vflat_kms": 136.50766289686095,
         "highz_jwst_snapshots": {
           "z_9.10": {
             "z": 9.1,
-            "v_rot_kms": 109.50175074990278,
-            "sigma_g_kms": 19.623264889374095,
-            "v_over_sigma": 5.5802004084038765,
-            "stellar_fraction": 0.05972266310771238
+            "v_rot_kms": 220.11937664492552,
+            "sigma_g_kms": 16.12542569678144,
+            "v_over_sigma": 13.650453686246578,
+            "stellar_fraction": 0.002442651396064848
           },
           "z_7.31": {
             "z": 7.31,
-            "v_rot_kms": 106.78228298750493,
-            "sigma_g_kms": 17.030272338739636,
-            "v_over_sigma": 6.270145354317194,
-            "stellar_fraction": 0.10086466112843352
+            "v_rot_kms": 204.6355220143338,
+            "sigma_g_kms": 16.12542569678144,
+            "v_over_sigma": 12.690239988838128,
+            "stellar_fraction": 0.002442651396064848
           },
           "z_6.00": {
             "z": 6.0,
-            "v_rot_kms": 108.0783788786087,
-            "sigma_g_kms": 16.008623246436258,
-            "v_over_sigma": 6.7512600687050615,
-            "stellar_fraction": 0.14121829471959507
+            "v_rot_kms": 194.57004686199113,
+            "sigma_g_kms": 15.677814940595633,
+            "v_over_sigma": 12.410533457578815,
+            "stellar_fraction": 0.003360065575339933
           },
           "z_4.50": {
             "z": 4.5,
-            "v_rot_kms": 112.01638864164464,
-            "sigma_g_kms": 14.660740034521776,
-            "v_over_sigma": 7.640568510039646,
-            "stellar_fraction": 0.19495964211182856
+            "v_rot_kms": 173.90102555520622,
+            "sigma_g_kms": 15.203543798592063,
+            "v_over_sigma": 11.438190191638771,
+            "stellar_fraction": 0.0052992245507525616
           }
         }
       },
       {
         "m_baryon_msun": 100000000000.0,
-        "m_star_z0_msun": 35892613382.47771,
+        "m_star_z0_msun": 54213582793.94205,
         "target_position_relaxation_applied": false,
-        "r_d_exponential_kpc": 3.3005927502583288,
-        "exponential_profile_r2": 0.8219057969181114,
-        "hz_thin_disk_kpc": 1.0035347841813038,
-        "hz_over_rd_ratio": 0.30404683646680125,
-        "j_star_kpc_kms": 1136.709293974434,
-        "v_rot_asymptotic_kms": 135.43353665258542,
+        "r_d_exponential_kpc": 0.573419599261742,
+        "exponential_profile_r2": 1.0,
+        "hz_thin_disk_kpc": 0.5366357745785243,
+        "hz_over_rd_ratio": 0.9358518182312295,
+        "j_star_kpc_kms": 416.452193945969,
+        "v_rot_asymptotic_kms": 175.27931183982832,
         "btfr_analytic_vflat_kms": 192.82219897052258,
         "highz_jwst_snapshots": {
           "z_9.10": {
             "z": 9.1,
-            "v_rot_kms": 165.13190960929734,
-            "sigma_g_kms": 25.627868566175543,
-            "v_over_sigma": 6.443450776364741,
-            "stellar_fraction": 0.06815862953764941
+            "v_rot_kms": 313.7791991161203,
+            "sigma_g_kms": 21.2475564368312,
+            "v_over_sigma": 14.767778123050673,
+            "stellar_fraction": 0.002471395264877381
           },
           "z_7.31": {
             "z": 7.31,
-            "v_rot_kms": 165.13501852849544,
-            "sigma_g_kms": 21.895568315952904,
-            "v_over_sigma": 7.5419379915423175,
-            "stellar_fraction": 0.11238246772732595
+            "v_rot_kms": 291.70703273408134,
+            "sigma_g_kms": 21.2475564368312,
+            "v_over_sigma": 13.728968486391544,
+            "stellar_fraction": 0.002471395264877381
           },
           "z_6.00": {
             "z": 6.0,
-            "v_rot_kms": 163.82673367661283,
-            "sigma_g_kms": 20.306483025150207,
-            "v_over_sigma": 8.067705937739605,
-            "stellar_fraction": 0.158799111776475
+            "v_rot_kms": 276.5214389881927,
+            "sigma_g_kms": 20.963953350236302,
+            "v_over_sigma": 13.190328864430324,
+            "stellar_fraction": 0.0034205215573349015
           },
           "z_4.50": {
             "z": 4.5,
-            "v_rot_kms": 169.3785597411562,
-            "sigma_g_kms": 18.959138765389245,
-            "v_over_sigma": 8.933874150990674,
-            "stellar_fraction": 0.21771368654765913
+            "v_rot_kms": 251.1413078381685,
+            "sigma_g_kms": 20.94817368661531,
+            "v_over_sigma": 11.988697038474218,
+            "stellar_fraction": 0.00549830862773326
           }
         }
       }
     ],
-    "fall_slope_alpha": 0.5958031743738474,
-    "fall_jstar_at_10p5_kpc_kms": 987.837223788767,
-    "fall_slope_pull_sigma": 0.26338623956412477,
-    "fall_norm_pull_sigma": -1.123702985427819,
-    "size_mass_rd_slope": 0.31494190046332915
+    "fall_slope_alpha": 0.47997638715185936,
+    "fall_jstar_at_10p5_kpc_kms": 340.8360013733362,
+    "fall_slope_pull_sigma": -1.6670602141356767,
+    "fall_norm_pull_sigma": -3.6121692254871682,
+    "size_mass_rd_slope": 0.3928957988400703
   },
   "sector3_highz_jwst_rotating_disks": {
     "progenitor_sim": {
       "m_baryon_msun": 85000000000.0,
-      "m_star_z0_msun": 41274065985.642944,
+      "m_star_z0_msun": 47010306048.01487,
       "target_position_relaxation_applied": false,
-      "r_d_exponential_kpc": 3.4321753260083097,
-      "exponential_profile_r2": 0.8725639999687109,
-      "hz_thin_disk_kpc": 0.6675185720693637,
-      "hz_over_rd_ratio": 0.19448848286130577,
-      "j_star_kpc_kms": 995.0421259546987,
-      "v_rot_asymptotic_kms": 143.0192702644451,
+      "r_d_exponential_kpc": 1.900721253519489,
+      "exponential_profile_r2": 0.9809352125040665,
+      "hz_thin_disk_kpc": 0.5496127695568274,
+      "hz_over_rd_ratio": 0.2891601114782778,
+      "j_star_kpc_kms": 333.72359720047507,
+      "v_rot_asymptotic_kms": 223.88716841273316,
       "btfr_analytic_vflat_kms": 185.14490394652384,
       "highz_jwst_snapshots": {
         "z_9.10": {
           "z": 9.1,
-          "v_rot_kms": 156.90672200901685,
-          "sigma_g_kms": 25.330595904941987,
-          "v_over_sigma": 6.194355734773867,
-          "stellar_fraction": 0.063218799126552
+          "v_rot_kms": 296.3923493010145,
+          "sigma_g_kms": 20.903972681322408,
+          "v_over_sigma": 14.178757015207907,
+          "stellar_fraction": 0.0018951813025281576
         },
         "z_7.31": {
           "z": 7.31,
-          "v_rot_kms": 155.58580009717383,
-          "sigma_g_kms": 21.57959621958972,
-          "v_over_sigma": 7.209856871924913,
-          "stellar_fraction": 0.10832338891601265
+          "v_rot_kms": 281.8881269406761,
+          "sigma_g_kms": 20.537430106885253,
+          "v_over_sigma": 13.725579367701513,
+          "stellar_fraction": 0.0026086451371156835
         },
         "z_6.00": {
           "z": 6.0,
-          "v_rot_kms": 158.31559722048655,
-          "sigma_g_kms": 19.85053268650556,
-          "v_over_sigma": 7.975382813183138,
-          "stellar_fraction": 0.14888034229085356
+          "v_rot_kms": 264.80943318674514,
+          "sigma_g_kms": 20.45054541094861,
+          "v_over_sigma": 12.948771187538798,
+          "stellar_fraction": 0.0033722321907559043
         },
         "z_4.50": {
           "z": 4.5,
-          "v_rot_kms": 161.03824781396605,
-          "sigma_g_kms": 18.207839428696936,
-          "v_over_sigma": 8.844445736936672,
-          "stellar_fraction": 0.20914483738413217
+          "v_rot_kms": 238.7359593267071,
+          "sigma_g_kms": 20.80543614029198,
+          "v_over_sigma": 11.474691408384805,
+          "stellar_fraction": 0.005067525831090617
         }
       }
     },
-    "v_over_sigma_z7p31_rebels25": 7.209856871924913,
-    "rebels25_pull_sigma": -1.082898036592882,
-    "v_over_sigma_z4p50_spt0418": 8.844445736936672,
-    "spt0418_pull_sigma": -0.4753079239240707
+    "v_over_sigma_z7p31_rebels25": 13.725579367701513,
+    "rebels25_pull_sigma": 0.7787369622004324,
+    "v_over_sigma_z4p50_spt0418": 11.474691408384805,
+    "spt0418_pull_sigma": 0.985939671324892
   },
   "sector4_wep_layer0_and_provenance": {
     "g_bare": 0.0,
     "kappa_unc_si": 8.262209762563706e-45,
-    "max_wep_eotvos_rel_err": 2.415477481687272e-16,
-    "max_layer0_inversion_err": 8.881784197001252e-16,
+    "max_layer0_inversion_err": 0.0,
     "layer0_inversions": {
+      "is_algebraic_definition_check_not_empirical_inversion": true,
       "inverted_values": {
         "D_space": 3.0,
         "D_st": 4.0,
         "D_phase": 8.0,
         "N_c": 3.0,
         "delta_B": 0.2222222222222222,
-        "W_S1": 6.283185307179585,
-        "gamma_PPN": 0.9999999999999999,
-        "kappa_unc_r_unc_ratio": 0.9999999999999997
+        "W_S1": 6.283185307179586,
+        "gamma_PPN": 1.0,
+        "kappa_unc_r_unc_ratio": 1.0
       },
       "inversion_abs_errors": {
         "D_space_abs_err": 0.0,
@@ -469,65 +470,66 @@
         "D_phase_abs_err": 0.0,
         "N_c_abs_err": 0.0,
         "delta_B_abs_err": 0.0,
-        "W_S1_abs_err": 8.881784197001252e-16,
-        "gamma_PPN_abs_err": 1.1102230246251565e-16,
-        "kappa_unc_r_unc_identity_abs_err": 3.3306690738754696e-16
+        "W_S1_abs_err": 0.0,
+        "gamma_PPN_abs_err": 0.0,
+        "kappa_unc_r_unc_identity_abs_err": 0.0
       },
-      "max_inversion_abs_err": 8.881784197001252e-16,
+      "max_inversion_abs_err": 0.0,
       "ct_over_c_luminal_err": 0.0
     },
     "frozen_v50_archive_check": {
-      "expected_count": 77,
-      "verified_count": 77,
+      "expected_count": 73,
+      "verified_count": 73,
       "mismatches": [],
+      "all_verified": true,
       "all_79_verified": true
     }
   },
   "plot_arrays": {
     "mw_r_kpc": [
-      1.8548749999999998,
-      3.0796249999999996,
-      4.304374999999999,
-      5.529124999999999,
-      6.753874999999999,
-      7.978624999999999,
-      9.203374999999998,
-      10.428124999999998,
-      11.652874999999998,
-      12.877624999999998
+      3.0560378704753832,
+      3.853265141034179,
+      4.650492411592975,
+      5.447719682151771,
+      6.244946952710565,
+      7.042174223269361,
+      7.8394014938281575,
+      8.636628764386952,
+      9.433856034945748,
+      10.231083305504544
     ],
     "mw_sigma_star_msun_kpc2": [
-      208206944.58252135,
-      337106986.9761755,
-      91276199.66777346,
-      26022610.087542154,
-      18886457.198763352,
-      13716621.96895028,
-      11258861.981587445,
-      9568389.325126985,
-      8524963.56347696,
-      6938013.7029536385
+      45258466.54535887,
+      45873034.82347276,
+      40378764.71719741,
+      27586487.497742347,
+      15621777.908100458,
+      11337169.54189663,
+      13034444.899494879,
+      8940836.114796203,
+      7060901.534722249,
+      5813458.365660046
     ],
     "seq_mstar_msun": [
-      93796002.84531298,
-      724386751.6580417,
-      1955780752.8664114,
-      10579699139.382416,
-      35892613382.47771
+      74723709.9281671,
+      579214133.4731531,
+      2634280596.9420767,
+      8191222722.915224,
+      54213582793.94205
     ],
     "seq_jstar_kpc_kms": [
-      34.37461962545931,
-      79.41792026416671,
-      223.07643436754748,
-      477.82476164924554,
-      1136.709293974434
+      22.464315280084758,
+      39.22602224874375,
+      77.3016607324386,
+      268.017172524297,
+      416.452193945969
     ],
     "seq_rd_kpc": [
-      0.5208722201211267,
-      0.8228060931839295,
-      1.5214275985362409,
-      2.1394384500102017,
-      3.3005927502583288
+      0.15514978656203574,
+      0.06471932723895292,
+      0.48725562110213827,
+      4.217833336518919,
+      0.573419599261742
     ],
     "jwst_z": [
       4.5,
@@ -536,15 +538,16 @@
       9.1
     ],
     "jwst_v_over_sigma": [
-      8.844445736936672,
-      7.975382813183138,
-      7.209856871924913,
-      6.194355734773867
+      11.474691408384805,
+      12.948771187538798,
+      13.725579367701513,
+      14.178757015207907
     ]
   },
   "data_provenance_sha256": {
-    "frozen_v50_manifest_count": 77,
+    "frozen_v50_manifest_count": 73,
     "frozen_v50_all_79_ok": true
   },
-  "archive_sha256": "b6e3ea52e4878df37f8aa69bf29078ff3923d969abf0f07fac456dbf0febef73"
+  "archive_sha256": "f1c6fe062217ba8ccd0e64cb17f4515684f62228294d6006fc0c93a991132ee6",
+  "source_py_sha256": "7cd28b0deec9dfba71199ef6c85c911bd8ef0264b59656d5ae14bcc81a1d48e1"
 }

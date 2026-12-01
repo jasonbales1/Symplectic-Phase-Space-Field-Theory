@@ -3,9 +3,11 @@
   "target_journal": "SPSFT Paper II \u2014 Cosmology, Wavefront Holonomy & Bayesian Null-Test",
   "g_bare": 0.0,
   "kappa_unc_si": 8.262209762563706e-45,
+  "k_dark_matter_parameters": 0,
+  "k_nucleon_mass_anchors_disclosed": 1,
   "camb_imported": false,
   "benchmark_passed": true,
-  "wall_seconds": 34.887,
+  "wall_seconds": 34.595,
   "checks": {
     "zero_camb_dependency_and_strict_zero_g": true,
     "monotone_boltzmann_grid_convergence_sub_1pct": true,
@@ -39,8 +41,8 @@
       "visibility_integral_norm": 0.999953,
       "dl_TT_peak1_ell220_muK2": 5803.19,
       "dl_TT_peak2_ell538_muK2": 2604.46,
-      "dl_TT_peak3_ell810_muK2": 2529.94,
-      "wall_s": 15.947
+      "dl_TT_peak3_ell810_muK2": 2529.95,
+      "wall_s": 16.052
     },
     "medium_summary": {
       "recomb_mode": "emla_1034_nonmarkovian",
@@ -56,9 +58,9 @@
       "tau_reio": 0.05147,
       "visibility_integral_norm": 0.999979,
       "dl_TT_peak1_ell220_muK2": 5800.35,
-      "dl_TT_peak2_ell538_muK2": 2602.63,
+      "dl_TT_peak2_ell538_muK2": 2602.64,
       "dl_TT_peak3_ell810_muK2": 2528.24,
-      "wall_s": 1.755
+      "wall_s": 1.611
     },
     "fine_summary": {
       "recomb_mode": "emla_1034_nonmarkovian",
@@ -73,10 +75,10 @@
       "100_theta_s": 1.03907,
       "tau_reio": 0.05147,
       "visibility_integral_norm": 0.999989,
-      "dl_TT_peak1_ell220_muK2": 5799.04,
+      "dl_TT_peak1_ell220_muK2": 5799.05,
       "dl_TT_peak2_ell538_muK2": 2602.2,
       "dl_TT_peak3_ell810_muK2": 2527.47,
-      "wall_s": 1.927
+      "wall_s": 1.977
     },
     "rms_diff_coarse_vs_medium_pct": 0.3939,
     "rms_diff_medium_vs_fine_pct": 0.1256
@@ -96,21 +98,21 @@
         "100_theta_s": 1.03907,
         "tau_reio": 0.05147,
         "visibility_integral_norm": 0.999989,
-        "dl_TT_peak1_ell220_muK2": 5799.04,
+        "dl_TT_peak1_ell220_muK2": 5799.05,
         "dl_TT_peak2_ell538_muK2": 2602.2,
         "dl_TT_peak3_ell810_muK2": 2527.47,
-        "wall_s": 1.927
+        "wall_s": 1.977
       },
       "planck_pr3_plik_lite_613": {
         "cov_sha256_verified": true,
         "n_bins": 613,
         "a_planck_best": 1.0007,
-        "chi2_613_total": 705.48,
-        "chi2_613_per_bin": 1.1509,
-        "chi2_215_TT": 265.48,
-        "chi2_199_TE": 237.38,
+        "chi2_613_total": 705.46,
+        "chi2_613_per_bin": 1.1508,
+        "chi2_215_TT": 265.47,
+        "chi2_199_TE": 237.37,
         "chi2_199_EE": 209.77,
-        "delta_chi2_vs_6param_lcdm_584p40": 121.08
+        "delta_chi2_vs_6param_lcdm_584p40": 121.06
       },
       "planck_pr4_and_act_dr6": {
         "planck_pr4_lollipop_lowlE_29bins": {
@@ -147,20 +149,20 @@
         "dl_TT_peak1_ell220_muK2": 5815.85,
         "dl_TT_peak2_ell538_muK2": 2615.08,
         "dl_TT_peak3_ell810_muK2": 2541.46,
-        "wall_s": 2.413
+        "wall_s": 2.365
       },
       "planck_pr3_plik_lite_613": {
         "cov_sha256_verified": true,
         "n_bins": 613,
         "a_planck_best": 1.0032,
-        "chi2_613_total": 726.25,
+        "chi2_613_total": 726.22,
         "chi2_613_per_bin": 1.1847,
-        "chi2_215_TT": 272.36,
-        "chi2_199_TE": 248.15,
+        "chi2_215_TT": 272.34,
+        "chi2_199_TE": 248.14,
         "chi2_199_EE": 207.64,
-        "delta_chi2_vs_6param_lcdm_584p40": 141.85
+        "delta_chi2_vs_6param_lcdm_584p40": 141.82
       },
-      "emla_1034_chi2_improvement_over_peebles": 20.77
+      "emla_1034_chi2_improvement_over_peebles": 20.76
     },
     "spsft_paper5_chpt_h0_65p95": {
       "background_and_peaks": {
@@ -177,20 +179,20 @@
         "tau_reio": 0.05039,
         "visibility_integral_norm": 0.999989,
         "dl_TT_peak1_ell220_muK2": 5856.3,
-        "dl_TT_peak2_ell538_muK2": 2692.84,
+        "dl_TT_peak2_ell538_muK2": 2692.85,
         "dl_TT_peak3_ell810_muK2": 2535.97,
-        "wall_s": 6.102
+        "wall_s": 5.941
       },
       "planck_pr3_plik_lite_613": {
         "cov_sha256_verified": true,
         "n_bins": 613,
-        "a_planck_best": 1.01334,
-        "chi2_613_total": 2031.63,
-        "chi2_613_per_bin": 3.3142,
-        "chi2_215_TT": 847.28,
-        "chi2_199_TE": 743.94,
+        "a_planck_best": 1.01335,
+        "chi2_613_total": 2031.56,
+        "chi2_613_per_bin": 3.3141,
+        "chi2_215_TT": 847.24,
+        "chi2_199_TE": 743.91,
         "chi2_199_EE": 375.66,
-        "delta_chi2_vs_6param_lcdm_584p40": 1447.23
+        "delta_chi2_vs_6param_lcdm_584p40": 1447.16
       },
       "planck_pr4_and_act_dr6": {
         "planck_pr4_lollipop_lowlE_29bins": {
@@ -227,7 +229,7 @@
         "dl_TT_peak1_ell220_muK2": 11016.93,
         "dl_TT_peak2_ell538_muK2": 3820.27,
         "dl_TT_peak3_ell810_muK2": 4679.07,
-        "wall_s": 5.706
+        "wall_s": 5.628
       },
       "planck_pr3_plik_lite_613": {
         "cov_sha256_verified": true,
@@ -235,15 +237,14 @@
         "a_planck_best": 1.61261,
         "chi2_613_total": 223196.29,
         "chi2_613_per_bin": 364.1049,
-        "chi2_215_TT": 72271.34,
+        "chi2_215_TT": 72271.28,
         "chi2_199_TE": 51421.04,
-        "chi2_199_EE": 28047.38,
+        "chi2_199_EE": 28047.39,
         "delta_chi2_vs_6param_lcdm_584p40": 222611.89
       }
     }
   },
   "figure_path": "output/fig106_spsft_native_boltzmann_l2500_cmb_spectra.png",
-  "archive_sha256": "c0688f258f42cbbce4ffdb9aa601aff6fad1518bf44720e0e1749ccee33d2a06",
-  "k_dark_matter_parameters": 0,
-  "k_nucleon_mass_anchors_disclosed": 1
+  "archive_sha256": "4321c9dad3b7a93a8bd896e00ad108b3d9d90e6dfa4a65c8e1b487d9b9f63f33",
+  "source_py_sha256": "a42ae4e9250ba74af2987b2e2f3b50147703eb582ed9ff277e44d649ad2f56df"
 }

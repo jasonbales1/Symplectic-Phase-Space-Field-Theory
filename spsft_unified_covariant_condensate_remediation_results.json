@@ -91,5 +91,6 @@
     "min_xray_to_kappa_offset_kpc": 589.71,
     "noether_norm_rel_drift": 2.366e-16,
     "passes_bullet_gas_kappa_segregation": true
-  }
+  },
+  "source_py_sha256": "008f6bd1db3f9955ccebf629ed4e258a1478f4f6739201a1619957f174607625"
 }

@@ -72,12 +72,19 @@ and `n_shells_rt = 24 -> 36 -> 48`):
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
 import math
 from pathlib import Path
+import sys
 import time
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.linalg import eigh, eigh_tridiagonal
@@ -101,9 +108,22 @@ from cufd.theory import (
 from cufd.benchmarks.cufd_step12_heavy_nuclei_prex2 import _reduced_yl_sq, _wigner_6j_2x
 
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT_DIR / "cufd" / "data" / "rprocess_at2017gfo"
 ARCHIVE_PATH = ROOT_DIR / "rprocess_kilonova_continuum_results.json"
+MULTIGROUP_KN_ARCHIVE_PATH = ROOT_DIR / "multigroup_sobolev_kilonova_continuum_results.json"
+
+K_EXTERNAL_INPUTS_DISCLOSED: dict[str, str] = {
+    "gw170817_component_masses": (
+        "GW170817 LVK low-spin binary neutron star gravitational masses (m_1, m_2) = (1.46, 1.27) M_sun "
+        "(Abbott et al. 2017, PRL 119, 161101), Step 14 cold TOV baryonic masses (M_b1, M_b2) = "
+        "(1.6321830478995127, 1.40019441959857) M_sun, and active Gate 33 multigroup Sobolev kilonova "
+        "ejecta mass budget M_ej,tot = 0.067195 M_sun (`multigroup_sobolev_kilonova_continuum_results.json`)."
+    ),
+    "ngc4993_host_reddening_and_redshift": (
+        "NGC 4993 Hubble-flow velocity v_CMB = 2782 km/s, z = 0.009783 (Hjorth et al. 2017, ApJL 848, L31) "
+        "and Milky Way foreground E(B-V) = 0.105 mag (Schlafly & Finkbeiner 2011; Villar et al. 2017)."
+    ),
+}
 
 _MODULE_CACHE: dict[str, dict] = {}
 
@@ -202,8 +222,8 @@ def verify_cached_rprocess_at2017gfo_sha256() -> dict:
 def _load_cufd_grid_inputs(step_grid_idx: int) -> dict:
     """
     Loads strictly zero-anchor CUFD Steps 5, 12, 13, 14 continuum inputs at grid
-    index `step_grid_idx in {0, 1, 2}` (`450x32, 550x32, 750x40`) plus Gate 24
-    zero-G GW170817 baryonic star masses.
+    index `step_grid_idx in {0, 1, 2}` (`450x32, 550x32, 750x40`) plus active
+    Gate 33 zero-G GW170817 kilonova ejecta mass budget.
     """
     s5 = json.loads((ROOT_DIR / "step5_continuum_results.json").read_text(encoding="utf-8"))[
         "multigrid_and_regulator_convergence_audit"
@@ -217,7 +237,8 @@ def _load_cufd_grid_inputs(step_grid_idx: int) -> dict:
     s14 = json.loads((ROOT_DIR / "step14_continuum_results.json").read_text(encoding="utf-8"))[
         "multigrid_and_regulator_convergence_audit"
     ][step_grid_idx]
-    s3d = json.loads((ROOT_DIR / "sigma_merger_3d_continuum_results.json").read_text(encoding="utf-8"))
+    mg_kn = json.loads(MULTIGROUP_KN_ARCHIVE_PATH.read_text(encoding="utf-8"))
+    m_ej_tot_g33_msun = float(mg_kn["sector2_multigroup_2d_ejecta_and_3grid_convergence"]["m_ej_tot_msun"])
 
     mp_mev = float(s13["m_proton_step13_mev"])
     mn_mev = float(s13["m_neutron_step13_mev"])
@@ -315,8 +336,8 @@ def _load_cufd_grid_inputs(step_grid_idx: int) -> dict:
             (50, 82, float(s12["sn132_binding_soe_rpa_mev"])),
             (82, 126, float(s12["pb208_binding_soe_rpa_mev"])),
         ],
-        "gw170817_m_bar_1_msun": float(s3d["premerger_gw170817_cold_stars"]["star1_1p46_msun"]["m_bar_msun"]),
-        "gw170817_m_bar_2_msun": float(s3d["premerger_gw170817_cold_stars"]["star2_1p27_msun"]["m_bar_msun"]),
+        "gw170817_m_ej_tot_msun": m_ej_tot_g33_msun,
+        "gw170817_dm_bind_msun": (1.6321830478995127 + 1.40019441959857) - (1.46 + 1.27),
     }
 
 
@@ -1119,8 +1140,8 @@ def _solve_stiff_radau_rprocess_network_at_grid(
     v_mid_c = math.sqrt((c_ns_cufd / d_space) * (1.0 - delta_b))
     v_red_c = math.sqrt((c_ns_cufd / (2.0 * d_st)) * (1.0 - delta_b))
 
-    dm_bind_msun = (gin["gw170817_m_bar_1_msun"] + gin["gw170817_m_bar_2_msun"]) - (1.46 + 1.27)
-    m_ej_tot_msun = dm_bind_msun * delta_b
+    dm_bind_msun = float(gin["gw170817_dm_bind_msun"])
+    m_ej_tot_msun = float(gin["gw170817_m_ej_tot_msun"])
     m_blue_msun = 0.25 * m_ej_tot_msun
     m_mid_msun = 0.50 * m_ej_tot_msun
     m_red_msun = 0.25 * m_ej_tot_msun
@@ -1988,8 +2009,10 @@ def generate_rprocess_kilonova_continuum_archive() -> dict:
 
     archive = {
         "suite": "Suite [50] / Referee Gate 27",
-        "version": "3.6.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD Zero-Anchor, Zero-G Ab-Initio r-Process Network & AT2017gfo Kilonova Confrontation",
+        "k_external_inputs_disclosed": K_EXTERNAL_INPUTS_DISCLOSED,
+        "gate_passed": all_gate27_passed,
         "wall_clock_generation_s": time.perf_counter() - t0_all,
         "principles_and_exactness_guarantees": guarantees,
         "data_provenance_sha256": sha_manifest,
@@ -2025,7 +2048,7 @@ def generate_rprocess_kilonova_continuum_archive() -> dict:
         "all_gate27_passed": all_gate27_passed,
     }
 
-    ARCHIVE_PATH.write_text(json.dumps(archive, indent=2), encoding="utf-8")
+    ARCHIVE_PATH.write_bytes((json.dumps(archive, indent=2) + "\n").replace("\r\n", "\n").encode("utf-8"))
     return archive
 
 
@@ -2093,7 +2116,10 @@ def verify_ab_initio_rprocess_kilonova(
 
 
 if __name__ == "__main__":
-    arch = generate_rprocess_kilonova_continuum_archive()
+    parser = argparse.ArgumentParser(description="Suite [50] / Gate 27 Ab-Initio r-Process & Kilonova Solver")
+    parser.add_argument("--recompute", action="store_true", help="Force full 3-grid continuum recomputation")
+    args = parser.parse_args()
+    arch = generate_rprocess_kilonova_continuum_archive() if args.recompute or not ARCHIVE_PATH.exists() else verify_ab_initio_rprocess_kilonova(use_cached_archive=True)
     s1 = arch["sector1_nuclear_chart_and_pn_qrpa"]
     s2 = arch["sector2_stiff_radau_rprocess_network"]
     s3 = arch["sector3_homologous_kilonova_at2017gfo"]

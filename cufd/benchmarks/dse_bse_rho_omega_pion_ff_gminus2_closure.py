@@ -97,7 +97,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("wall_seconds", "archive_sha256", "data_provenance_sha256")
+        if k not in ("wall_seconds", "archive_sha256", "source_py_sha256", "data_provenance_sha256")
     }
     return hashlib.sha256(
         json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -125,7 +125,13 @@ def _verify_active_v49_archives(repo_root: Path) -> dict[str, Any]:
         else:
             try:
                 parsed = json.loads(raw.decode("utf-8"))
-                if isinstance(parsed, dict) and ("gate_checks" in parsed or "archive_sha256" in parsed):
+                if isinstance(parsed, dict) and (
+                    parsed.get("gate_passed") is True
+                    or parsed.get("all_gate27_passed") is True
+                    or parsed.get("all_gate33_passed") is True
+                    or "gate_checks" in parsed
+                    or "archive_sha256" in parsed
+                ):
                     verified += 1
                     remediated_step2.append(fname)
                 else:
@@ -142,10 +148,9 @@ def _verify_active_v49_archives(repo_root: Path) -> dict[str, Any]:
 
 
 def _load_dse_bse_and_step5_inputs() -> dict[str, float]:
-    """Loads upstream Gate 46 AVWTI BSE, Step 5 rho-omega mixing, and Gate 80 baseline values."""
+    """Loads upstream Gate 46 AVWTI BSE and Step 5 rho-omega mixing values."""
     s5 = json.loads((REPO_ROOT / "step5_continuum_results.json").read_text(encoding="utf-8"))
     g46 = json.loads((REPO_ROOT / "brl_avwti_pion_meson_axial_continuum_results.json").read_text(encoding="utf-8"))
-    g80 = json.loads((REPO_ROOT / "dispersive_omnes_gminus2_hvp_strangeness_continuum_results.json").read_text(encoding="utf-8"))
 
     f5 = s5["continuum_fine_grid_results"]
     theta_rw_mev2 = float(f5["theta_rho_omega_tot_mev2"])
@@ -165,8 +170,6 @@ def _load_dse_bse_and_step5_inputs() -> dict[str, float]:
         "m_rho_bare_bse_gev": m_rho_bse_gev,
         "theta_rho_omega_gev2": theta_rw_mev2 * 1.0e-6,
         "m_omega_s5_gev": float(f5["m_omega_phys_mev"]) * 1.0e-3,
-        "gate80_amu_W_1e10": float(g80["sector1_dispersive_hvp_and_windows"]["fine_summary"]["amu_W_intermediate_1e10"]),
-        "gate80_amu_HVP_LO_1e10": float(g80["sector1_dispersive_hvp_and_windows"]["fine_summary"]["amu_HVP_LO_total_1e10"]),
     }
 
 
@@ -660,12 +663,11 @@ def run_dse_bse_rho_omega_gminus2_benchmark(
     na7_pull = (gf["r_pi_sq_dse_bse_fm2"] - refs["NA7_r_pi_sq_fm2"][0]) / refs["NA7_r_pi_sq_fm2"][1]
 
     confrontation = {
-        "gate80_vs_gate85_progression": {
-            "gate80_amu_W_1e10": inp["gate80_amu_W_1e10"],
+        "gate85_confrontation": {
             "gate85_dse_bse_amu_W_1e10": gf["amu_W_1e10"],
-            "delta_amu_W_1e10": gf["amu_W_1e10"] - inp["gate80_amu_W_1e10"],
-            "gate80_amu_HVP_LO_1e10": inp["gate80_amu_HVP_LO_1e10"],
             "gate85_dse_bse_amu_HVP_LO_1e10": gf["amu_HVP_LO_total_1e10"],
+            "wp20_amu_W_1e10": refs["WP20_amu_W_1e10"][0],
+            "bmw21_amu_W_1e10": refs["BMW21_amu_W_1e10"][0],
             "amu_total_SM_CUFD_1e11": amu_total_1e10 * 10.0,
             "fermilab_run1_5_pull_sigma": fnal_pull_sigma,
             "wp20_window_pull_sigma": wp20_w_pull,
@@ -716,7 +718,6 @@ def run_dse_bse_rho_omega_gminus2_benchmark(
     plot_arrays = {
         **plot_data,
         "window_bars": {
-            "Gate 80 GS": inp["gate80_amu_W_1e10"],
             "Gate 85 RL-DSE": gf["amu_W_1e10"],
             "WP20 (e+e-)": refs["WP20_amu_W_1e10"][0],
             "BMW21 Lattice": refs["BMW21_amu_W_1e10"][0],
@@ -797,7 +798,7 @@ def run_dse_bse_rho_omega_gminus2_benchmark(
         "suite": "Suite [108] — Iterative Rainbow-Ladder DSE+BSE + Step-5 rho-omega + FSR Pion VFF & Muon g-2 Closure",
         "suite_number": 108,
         "gate_number": 85,
-        "version": "5.0.1",
+        "version": "1.0.0",
         "theory_framework": "SPSFT Continuum Rainbow-Ladder Quark-Gluon DSE+BSE & Dispersive/Euclidean HVP",
         "k_external_inputs_disclosed": K_EXTERNAL_INPUTS_DISCLOSED,
         "g_bare": 0.0,

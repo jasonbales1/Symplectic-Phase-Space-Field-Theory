@@ -432,5 +432,6 @@
       "FLAG24 Nf=5": 213.0
     }
   },
-  "archive_sha256": "773a92cfbd584675b8c0bcbe4c5e3920073548c2632576ee9104fa2c46020e6f"
+  "archive_sha256": "773a92cfbd584675b8c0bcbe4c5e3920073548c2632576ee9104fa2c46020e6f",
+  "source_py_sha256": "76dc5a84c2b5b5ccc272a4a29c68ba7e2494fd0276ce0477a29a2c7a7f2b164b"
 }

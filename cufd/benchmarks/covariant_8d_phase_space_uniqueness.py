@@ -1416,7 +1416,7 @@ def run_covariant_8d_phase_space_uniqueness_benchmark(force_recompute: bool = Fa
 
     out_payload = {
         "suite": "Suite [51] / Referee Gate 28: Covariant 8D Phase-Space Spectral-Action Uniqueness & UV-to-IR Coarse-Graining Proof",
-        "version": "3.7.0",
+        "version": "1.0.0",
         "elapsed_runtime_s": elapsed_s,
         "data_provenance": prov,
         "sector1_8d_clifford_spectral_and_symplectic_uniqueness": s1,

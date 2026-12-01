@@ -190,7 +190,8 @@
     "wall_seconds_tier": 370.138
   },
   "figure_path": "output/fig107_spsft_bullet_cluster_256cubed_covariant_pm_hydro.png",
-  "archive_sha256": "7c1018da3af7b08cda23687ed8cf73e430ebea93921aff7079a1bca2cc4f712a",
+  "archive_sha256": "7bc05173fec91aabd7d4e489b5e37c7a0d22d3c2e855ad280dc468f326c4bcc9",
   "k_dark_halo_parameters": 0,
-  "k_cluster_baryonic_priors_disclosed": 4
+  "k_cluster_baryonic_priors_disclosed": 4,
+  "source_py_sha256": "5911663f0e282092661a7f52b024aa7bdcde7f26b0f14cac85fa3b2266d58112"
 }

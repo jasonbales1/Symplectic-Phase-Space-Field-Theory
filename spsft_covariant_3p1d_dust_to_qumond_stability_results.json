@@ -1,6 +1,6 @@
 {
   "suite": "SPSFT Covariant 3+1D Hamilton-Jacobi Dust-to-QUMOND Unification & 3x3 Stability Benchmark",
-  "version": "1.1.0",
+  "version": "1.0.0",
   "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
   "k_external_inputs_disclosed": {
     "acoustic_perturbation_inputs": "Planck/BBN empirical firewall comparison Omega_b h^2 = 0.02237, radiation density omega_r = 4.18343e-5, and tight-coupling Silk diffusion scale k_D(z_rec) = 0.135 Mpc^-1",
@@ -1085,5 +1085,6 @@
       ]
     }
   },
-  "archive_sha256": "bee3ad475469090de13a59d2de275aa9ce9f3249fdcdc6b348428f51eb1f573d"
+  "archive_sha256": "9e1b2f8bdb5d3f7ccd26d3ad5e542ee56dac09a0baad7ee6dc7f5db3b3028451",
+  "source_py_sha256": "ed7c6e8c1c645c6139640658612b782083c45a72cfd4cc1851db42659ee888cc"
 }

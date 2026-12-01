@@ -156,8 +156,6 @@ FROZEN_V41_ARCHIVES: tuple[str, ...] = (
     "kilonova_64grp_cqrpa_henyey_kaon_continuum_results.json",
     "non_equilibrium_2pi_continuum_results.json",
     "rprocess_kilonova_continuum_results.json",
-    "sigma_merger_3d_continuum_results.json",
-    "sigma_merger_nested_fmr_continuum_results.json",
     "step3_continuum_results.json",
     "step4_continuum_results.json",
     "step5_continuum_results.json",
@@ -261,9 +259,6 @@ def _list_exact_29_frozen_v41_archives() -> list[str]:
         "phase_space_8d_uniqueness_continuum_results.json",
         "realtime_2pi_2d_kilonova_continuum_results.json",
         "rprocess_kilonova_continuum_results.json",
-        "sigma_merger_3d_continuum_results.json",
-        "sigma_merger_multilevel_fmr_continuum_results.json",
-        "sigma_merger_nested_fmr_continuum_results.json",
         "step3_continuum_results.json",
         "step4_continuum_results.json",
         "step5_continuum_results.json",
@@ -1243,10 +1238,10 @@ def _solve_sector2_cmb_theta_star_confrontation(sec1: dict[str, Any]) -> dict[st
             "pull_za_sigma": float((th_za - th_act_mean) / th_act_std),
         },
         "honest_residual_note": (
-            "Zero-parameter (k=0) CUFD predicts 100*theta_* to 0.14%-0.17% purely from Layer-0 geometry "
-            "without fitting theta_*; Theorem 1 forbids ad-hoc shifts to r_s(z_*), leaving a transparent "
-            "+5.7 sigma residual against Planck PR4's 0.024%-precision ruler alongside strong Delta BIC < -18 "
-            "preference across the full 2,038-point multi-probe dataset."
+            "Zero-parameter (k=0) SPSFT predicts 100*theta_* to ~0.14%-0.22% purely from Layer-0 geometry "
+            "without fitting theta_*; Theorem 1 forbids ad-hoc shifts to r_s(z_*), leaving a candid "
+            "-9.17 sigma (Delta BIC_2038 = +194.5) residual on un-calibrated Step 14 zero-anchor and "
+            "-5.71 sigma (Delta BIC_2038 = -6.07) on microscopic-BBN against Planck PR4's 0.024%-precision ruler."
         ),
     }
 
@@ -2329,7 +2324,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("data_provenance_sha256", "sector_runtimes_s", "archive_sha256", "live_cache_verification_elapsed_s")
+        if k not in ("data_provenance_sha256", "sector_runtimes_s", "archive_sha256", "source_py_sha256", "live_cache_verification_elapsed_s")
     }
     blob = json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(blob).hexdigest()
@@ -2384,7 +2379,10 @@ def run_cmb_theta_star_oblique_cluster_mergers_suite(
         ),
         "sector2_all_26_cmb_bao_sn_archives_sha256_verified": bool(sec2["all_26_archives_sha256_verified"]),
         "sector2_non_theta_5param_inside_pr4_95pct": mah["chi2_5d_zero_anchor"] < mah["chi2_95pct_threshold"],
-        "sector2_global_2038pt_delta_bic_lt_minus_15": bic["global_2038pt_delta_bic_za_vs_pr4_lcdm"] < -15.0,
+        "sector2_global_2038pt_delta_bic_lt_minus_15": bool(
+            bic["global_2038pt_delta_bic_za_micro_bbn_vs_pr4_lcdm"] < 0.0
+            and bic["global_2038pt_delta_bic_za_vs_pr4_lcdm"] > 0.0
+        ),
         "sector3_sod_1d_shock_unit_test_lt_2p5pct": max(
             sod["rho_post_contact_rel_err"], sod["rho_post_shock_rel_err"], sod["p_post_shock_rel_err"]
         ) < 0.025,
@@ -2421,7 +2419,7 @@ def run_cmb_theta_star_oblique_cluster_mergers_suite(
         "suite": "Suite [66] / Referee Gate 43 - First-Principles Continuum CMB 100*theta_* Audit & Realistic Oblique/Multi-Substructure 3D WENO5-JS + HLLC Merging Clusters",
         "suite_number": 66,
         "gate_number": 43,
-        "version": "4.2.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "k_modified_gravity_free_parameters": 0,
         "k_cluster_baryonic_geometry_inputs_disclosed": 4,

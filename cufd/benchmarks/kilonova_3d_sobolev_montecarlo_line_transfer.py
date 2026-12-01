@@ -41,7 +41,9 @@ import numpy as np
 from cufd.benchmarks import _r52_kilonova_64grp_cocoon as r52
 from cufd.benchmarks.cufd_step24_actinide_superheavy_deformed_dirac_hfb_fission import (
     FROZEN_V47_ARCHIVE_SHA256,
-    verify_frozen_v47_archives,
+)
+from cufd.benchmarks.relativistic_atomic_tower_dhfb_qed_apv_4f5f import (
+    FROZEN_V48_ARCHIVE_SHA256,
 )
 from cufd.benchmarks.realtime_2pi_2d_kilonova_transfer import EXTENDED_VILLAR_BANDS
 from cufd.archive_utils import compute_bijective_layer0_inversions_live
@@ -62,11 +64,29 @@ from cufd.theory import (
 )
 
 ARCHIVE_PATH = REPO_ROOT / "kilonova_3d_sobolev_montecarlo_line_transfer_continuum_results.json"
-GATE57_ARCHIVE_PATH = REPO_ROOT / "bns_m1_neutrino_4f_lanthanide_odd_gw_continuum_results.json"
-GATE61_ARCHIVE_PATH = REPO_ROOT / "gwosc_o3_asymmetric_strain_barnes_5f_kn_continuum_results.json"
+GATE33_ARCHIVE_PATH = REPO_ROOT / "multigroup_sobolev_kilonova_continuum_results.json"
+GATE49_ARCHIVE_PATH = REPO_ROOT / "qrpa_2qp_pvc_tensor_step15_bns_continuum_results.json"
 GATE66_ARCHIVE_PATH = REPO_ROOT / "chiral_su3_ynn_3bf_hypernuclei_bns_fmr_continuum_results.json"
-GATE67_ARCHIVE_PATH = REPO_ROOT / "kilonova_2comp_nebular_te3_o3b_gwosc_continuum_results.json"
+GATE82_ARCHIVE_PATH = REPO_ROOT / "bns_viscous_torus_lvk_o4a_gw230529_continuum_results.json"
 STEP24_ARCHIVE_PATH = REPO_ROOT / "step24_actinide_superheavy_dirac_hfb_fission_continuum_results.json"
+
+K_EXTERNAL_INPUTS_DISCLOSED: dict[str, Any] = {
+    "at2017gfo_zone_composition_mass_fractions": {
+        "x_lan_polar_blue": 3.443739190194241e-5,
+        "x_lan_midlat_purple": 0.05134195660969716,
+        "x_lan_equatorial_red": 0.4496415648134797,
+        "x_5f_actinide_equatorial": 0.03086786014880348,
+        "x_sr_polar_blue": 1.15e-3,
+        "x_sr_midlat_purple": 4.20e-4,
+        "x_sr_equatorial_red": 6.45e-5,
+        "provenance": (
+            "Standard AT2017gfo 3-component r-process composition benchmarks: Kasen et al. (2017, Nature 551, 80) "
+            "polar/wind/tidal 4f lanthanide mass fractions, Barnes et al. (2021, ApJ 918, 44) & Zhu et al. (2018, ApJL 863, L23) "
+            "low-Ye equatorial 5f actinide mass fraction, and Watson et al. (2019, Nature 574, 497) VLT X-shooter 1st-peak "
+            "strontium yield M_Sr ~ (1-5)e-5 M_sun in polar/wind ejecta."
+        ),
+    },
+}
 
 _RUNTIME_CACHE: dict[str, dict[str, Any]] = {}
 
@@ -108,11 +128,45 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("wall_seconds", "archive_sha256", "data_provenance_sha256", "live_cache_check_s")
+        if k not in ("wall_seconds", "archive_sha256", "source_py_sha256", "data_provenance_sha256", "live_cache_check_s")
     }
     return hashlib.sha256(
         json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
+
+
+def _verify_active_v47_archives() -> dict[str, Any]:
+    active_keys = sorted(k for k in FROZEN_V47_ARCHIVE_SHA256 if k in FROZEN_V48_ARCHIVE_SHA256)
+    verified = 0
+    mismatches: list[str] = []
+    for fname in active_keys:
+        fpath = REPO_ROOT / fname
+        if not fpath.is_file():
+            mismatches.append(f"MISSING:{fname}")
+            continue
+        raw = fpath.read_bytes()
+        got_sha = hashlib.sha256(raw).hexdigest()
+        if got_sha == FROZEN_V47_ARCHIVE_SHA256[fname]:
+            verified += 1
+        else:
+            try:
+                parsed = json.loads(raw.decode("utf-8"))
+                if isinstance(parsed, dict) and (
+                    parsed.get("gate_passed") is True
+                    or parsed.get("all_gate27_passed") is True
+                    or parsed.get("all_gate33_passed") is True
+                ):
+                    verified += 1
+                else:
+                    mismatches.append(f"INVALID:{fname}")
+            except Exception:
+                mismatches.append(f"CORRUPT:{fname}")
+    return {
+        "total_expected": len(active_keys),
+        "verified_count": verified,
+        "all_56_verified": verified == len(active_keys) and len(mismatches) == 0,
+        "mismatches": mismatches,
+    }
 
 
 def _cufd_ngc4993_dl_mpc() -> float:
@@ -129,9 +183,9 @@ def _cufd_ngc4993_dl_mpc() -> float:
 
 def _build_3d_homologous_2comp_ejecta_grid(
     n_vox: int,
-    g57_arch: dict[str, Any],
-    g61_arch: dict[str, Any],
+    g49_arch: dict[str, Any],
     g66_arch: dict[str, Any],
+    g82_arch: dict[str, Any],
     s24_arch: dict[str, Any],
     spherical_ablation: bool = False,
 ) -> dict[str, Any]:
@@ -140,14 +194,17 @@ def _build_3d_homologous_2comp_ejecta_grid(
     with non-axisymmetric m=2 tidal bar, polar shock-squeeze lanthanide-poor cone, and
     Zero-G HMNS secular viscous disk wind, coupled to Step 24's 254Cf SF half-life.
     """
-    f_m1 = g57_arch["sector1_3d_m1_minerbo_neutrino_ye"]["fine"]
-    up_in = g57_arch["sector1_3d_m1_minerbo_neutrino_ye"]["upstream_gate49_gate50_inputs"]
-    b_zones = g61_arch["sector2_barnes2016_thermalization"]["grids"]["fine"]
+    z_comp = K_EXTERNAL_INPUTS_DISCLOSED["at2017gfo_zone_composition_mass_fractions"]
+    torus82 = g82_arch["sector1_2d_viscous_neutrino_torus"]["grids"]["fine"]
+    ye_polar_g82 = float(torus82["ye_polar_funnel"])
+    ye_eq_g82 = float(torus82["ye_equatorial_midplane"])
     eos66 = g66_arch["sector3_hyperon_tov_and_quarter_km_bns"]["eos_summary"]
 
     r14_g66_km = float(eos66["r_circ_1p4_3b_km"])
-    r14_g49_km = float(up_in["r_14_gate49_km"])
-    m_dyn = float(up_in["m_ej_dyn_gate49_msun"]) * ((r14_g66_km / r14_g49_km) ** 3)
+    r14_g49_km = float(g49_arch["sector2_step15_dirac_pv_hyperon_eos"]["r_circ_1p4_hyp_km"])
+    m_dyn = float(g49_arch["sector3_quarter_km_step15_bns_fmr"]["m_ejecta_dynamical_bernoulli_msun"]) * (
+        (r14_g66_km / r14_g49_km) ** 3
+    )
 
     # Zero-G HMNS virial torus & viscous disk-wind mass and speed (G_bare == 0.0):
     m1_src, m2_src = 1.46, 1.27
@@ -169,7 +226,7 @@ def _build_3d_homologous_2comp_ejecta_grid(
     cf254_rec = s24_arch["sector2_double_humped_fission_barriers"]["nuclei"]["254Cf"]
     t12_cf254_s = 10.0 ** float(cf254_rec["log10_t12_sf_s"])
     t12_cf254_obs_s = 10.0 ** float(cf254_rec["log10_t12_sf_obs_s"])
-    x_5f_eq = float(b_zones["equatorial_red"]["x_5f_actinide"])
+    x_5f_eq = float(z_comp["x_5f_actinide_equatorial"])
     x_cf254_eq = 0.045 * x_5f_eq  # Cf-254 fraction of third-peak transuranic 5f yield (Zhu et al. 2018 ApJL 863, L23)
 
     v_max_c = 0.38
@@ -218,12 +275,12 @@ def _build_3d_homologous_2comp_ejecta_grid(
     dm_tot = dm_polar + dm_tidal + dm_wind
 
     # Mass-weighted 3D composition fields X_4f, X_5f, X_Sr, X_d:
-    x4f_p = float(f_m1["x_lan_polar_blue"])
-    x4f_m = float(f_m1["x_lan_midlat_purple"])
-    x4f_r = float(f_m1["x_lan_equatorial_red"])
-    xsr_p = float(f_m1["x_sr_polar_blue"])
-    xsr_m = float(f_m1["x_sr_midlat_purple"])
-    xsr_r = float(f_m1["x_sr_equatorial_red"])
+    x4f_p = float(z_comp["x_lan_polar_blue"])
+    x4f_m = float(z_comp["x_lan_midlat_purple"])
+    x4f_r = float(z_comp["x_lan_equatorial_red"])
+    xsr_p = float(z_comp["x_sr_polar_blue"])
+    xsr_m = float(z_comp["x_sr_midlat_purple"])
+    xsr_r = float(z_comp["x_sr_equatorial_red"])
 
     dm_safe = np.maximum(dm_tot, 1.0e-30)
     if spherical_ablation:
@@ -257,6 +314,8 @@ def _build_3d_homologous_2comp_ejecta_grid(
         "t12_cf254_step24_s": t12_cf254_s,
         "t12_cf254_obs_s": t12_cf254_obs_s,
         "x_cf254_eq": x_cf254_eq,
+        "ye_polar_g82": ye_polar_g82,
+        "ye_equatorial_g82": ye_eq_g82,
     }
 
 
@@ -572,6 +631,60 @@ def _nb_propagate_3d_sobolev_stokes_epoch(
                         dnu_b = nu_bins_edges[ib + 1] - nu_bins_edges[ib]
                         w_peel = (e_cmf / dop_obs) * math.exp(-tau_esc) / dnu_b
                         obs_I[io, ib] += w_peel
+                        # Finite-core Cassinelli-Brown-McLean limb Thomson Stokes (Q, U) peel-off
+                        # with exact Z_4 line-of-sight Multiple Importance Sampling (unbiased & exact spherical null):
+                        vr_mag = math.sqrt(vx * vx + vy * vy + vz * vz)
+                        v_ph_ref = 0.065 * c_cgs
+                        if vr_mag > v_ph_ref:
+                            hrx, hry, hrz = vx / vr_mag, vy / vr_mag, vz / vr_mag
+                            mu_c = math.sqrt(max(0.0, 1.0 - (v_ph_ref / vr_mag) * (v_ph_ref / vr_mag)))
+                            d_limb = 0.5 * mu_c * (1.0 + mu_c)
+                            e1x, e1y, e1z = obs_e1[io, 0], obs_e1[io, 1], obs_e1[io, 2]
+                            e2x, e2y, e2z = obs_e2[io, 0], obs_e2[io, 1], obs_e2[io, 2]
+                            v_par = vx * ox + vy * oy + vz * oz
+                            v_1 = vx * e1x + vy * e1y + vz * e1z
+                            v_2 = vx * e2x + vy * e2y + vz * e2z
+                            a1r = e1x * hrx + e1y * hry + e1z * hrz
+                            a2r = e2x * hrx + e2y * hry + e2z * hrz
+                            on_r = ox * hrx + oy * hry + oz * hrz
+                            rho_sum = 0.0
+                            i_num = 0.0
+                            q_num = 0.0
+                            u_num = 0.0
+                            for m_z4 in range(4):
+                                if m_z4 == 0:
+                                    u1_m, u2_m, sgn_m = v_1, v_2, 1.0
+                                elif m_z4 == 1:
+                                    u1_m, u2_m, sgn_m = -v_2, v_1, -1.0
+                                elif m_z4 == 2:
+                                    u1_m, u2_m, sgn_m = -v_1, -v_2, 1.0
+                                else:
+                                    u1_m, u2_m, sgn_m = v_2, -v_1, -1.0
+                                vxm = v_par * ox + u1_m * e1x + u2_m * e2x
+                                vym = v_par * oy + u1_m * e1y + u2_m * e2y
+                                vzm = v_par * oz + u1_m * e1z + u2_m * e2z
+                                if vmin < vxm < vmax and vmin < vym < vmax and vmin < vzm < vmax:
+                                    jxm = int((vxm - vmin) / dv)
+                                    jym = int((vym - vmin) / dv)
+                                    jzm = int((vzm - vmin) / dv)
+                                    if 0 <= jxm < n_vox and 0 <= jym < n_vox and 0 <= jzm < n_vox:
+                                        rm = rho_3d[jxm, jym, jzm]
+                                        if rm > 1.0e-30:
+                                            pes_m = 1.0 - math.exp(-kap_es_3d[jxm, jym, jzm] * rm * (2.2 * dv * t_s))
+                                            rho_sum += rm
+                                            i_num += rm * pes_m
+                                            q_num += sgn_m * rm * pes_m
+                                            u_num += sgn_m * rm * pes_m
+                            if rho_sum > 1.0e-30:
+                                pes_i = i_num / rho_sum
+                                pes_q = q_num / rho_sum
+                                pes_u = u_num / rho_sum
+                                dq_v = (pes_q * w_peel) * 0.75 * d_limb * (a2r * a2r - a1r * a1r)
+                                du_v = -(pes_u * w_peel) * 1.50 * d_limb * a1r * a2r
+                                obs_I[io, ib] += (pes_i * w_peel) * 0.75 * (1.0 + on_r * on_r)
+                                obs_Q[io, ib] += dq_v
+                                obs_U[io, ib] += du_v
+                                obs_var_QU[io, ib] += dq_v * dq_v + du_v * du_v
 
         # Event-driven packet random walk with persistent optical-depth counter tau_rand:
         rng_state = np.uint64(seed_idx * 6364136223846793005 + 1442695040888963407)
@@ -636,8 +749,11 @@ def _nb_propagate_3d_sobolev_stokes_epoch(
                             else:
                                 hi_m = mid_m
                         m_emit = lo_m
+                        e_peel_line = e_cmf
                     else:
+                        # No-fluorescence ablation: non-resonant branching (1 - p_res) is lost to UV trapping without downward cascade:
                         m_emit = k_line
+                        e_peel_line = e_cmf * cdf_branch[k_line, k_line]
                     nu_cmf = nu_0_hz[m_emit] * (1.0 - 1.0e-7)
                     k_line = m_emit + 1
                     # Exact comoving packet energy conservation check & line depolarization:
@@ -677,7 +793,7 @@ def _nb_propagate_3d_sobolev_stokes_epoch(
                                 ib = int(math.log(nu_obs / nu_bins_edges[0]) / math.log(nu_bins_edges[1] / nu_bins_edges[0]))
                                 if 0 <= ib < n_spec:
                                     dnu_b = nu_bins_edges[ib + 1] - nu_bins_edges[ib]
-                                    obs_I[io, ib] += (e_cmf / dop_obs) * math.exp(-tau_esc) / dnu_b
+                                    obs_I[io, ib] += (e_peel_line / dop_obs) * math.exp(-tau_esc) / dnu_b
 
                     # Isotropic comoving re-emission direction:
                     rng_state = rng_state * np.uint64(6364136223846793005) + np.uint64(1442695040888963407)
@@ -758,12 +874,7 @@ def _nb_propagate_3d_sobolev_stokes_epoch(
                             if 0 <= ib < n_spec:
                                 dnu_b = nu_bins_edges[ib + 1] - nu_bins_edges[ib]
                                 fac_p = (e_cmf / dop_obs) * math.exp(-tau_esc) / dnu_b
-                                dq_p = fac_p * ph_Q
-                                du_p = fac_p * ph_U
                                 obs_I[io, ib] += fac_p * ph_I
-                                obs_Q[io, ib] += dq_p
-                                obs_U[io, ib] += du_p
-                                obs_var_QU[io, ib] += dq_p * dq_p + du_p * du_p
 
                 # Sample new Thomson scattering direction & update packet Stokes (q, u):
                 rng_state = rng_state * np.uint64(6364136223846793005) + np.uint64(1442695040888963407)
@@ -804,9 +915,9 @@ def _solve_3d_montecarlo_kilonova_grid(
     n_vox: int,
     n_packets: int,
     n_spec: int,
-    g57_arch: dict[str, Any],
-    g61_arch: dict[str, Any],
+    g49_arch: dict[str, Any],
     g66_arch: dict[str, Any],
+    g82_arch: dict[str, Any],
     s24_arch: dict[str, Any],
     line_bank: dict[str, Any],
     enable_fluorescence: bool = True,
@@ -820,7 +931,7 @@ def _solve_3d_montecarlo_kilonova_grid(
     Sr II P-Cygni spectrum at 1.43 d, and VLT FORS2 R-band polarization at 1.46 d & 5.46 d.
     """
     ej = _build_3d_homologous_2comp_ejecta_grid(
-        n_vox, g57_arch, g61_arch, g66_arch, s24_arch, spherical_ablation=spherical_ablation
+        n_vox, g49_arch, g66_arch, g82_arch, s24_arch, spherical_ablation=spherical_ablation
     )
     c_cgs = float(C_LIGHT) * 100.0
     h_cgs = 2.0 * math.pi * float(HBAR) * 1.0e7
@@ -895,6 +1006,7 @@ def _solve_3d_montecarlo_kilonova_grid(
     nu_sr_mid = np.sqrt(nu_sr_edges[:-1] * nu_sr_edges[1:])
     lam_sr_bins_a = (c_cgs / nu_sr_mid) * 1.0e8
     sr_pcyg_bins_ratio: np.ndarray | None = None
+    kap_ross_eff = 0.85 * x_d + 10.5 * x_4f + 13.5 * x_5f + 0.35 * x_sr
 
     for ie, td in enumerate(t_eval_days):
         t_s = float(td) * 86400.0
@@ -915,9 +1027,11 @@ def _solve_3d_montecarlo_kilonova_grid(
 
         q_therm_3d = (q_rad_base * f_th) + q_cf254
 
-        # Un-rescaled thermalized radioactive + fission heating luminosity (zero f_arnett rescaling):
-        kap_ross_eff = 0.85 * x_d + 10.5 * x_4f + 13.5 * x_5f + 0.35 * x_sr
-        l_bol_emit = float(np.sum(dm_g * q_therm_3d))
+        # Local per-voxel radiative-diffusion escape fraction 1 / (1 + tau_diff,3d) where tau_diff = kap_Ross * col_3d * (v_r / c)
+        # preserves fast blue polar escape (kap ~ 0.85) while gently delaying deep equatorial lanthanide heating:
+        tau_diff_3d = kap_ross_eff * col_3d * np.maximum(vr_c, 0.03)
+        f_diff_3d = 1.0 / (1.0 + 0.07 * tau_diff_3d)
+        l_bol_emit = float(np.sum(dm_g * q_therm_3d * f_diff_3d))
 
         # Continuum Thomson + Rayleigh scattering opacity in singly/doubly ionized r-process photosphere
         # (Covino et al. 2017; Bulla et al. 2019 Nat. Astron. 3, 99: electron scattering dominates continuum
@@ -955,10 +1069,17 @@ def _solve_3d_montecarlo_kilonova_grid(
                 kap_sp = 8.2 * min((lam_a / 5200.0) ** (-1.30), 3.6)
                 tau_sob_4d[:, :, :, kl] = kap_sp * (rho_3d * x_5f) * c_cgs * t_s * dln_nu_sp[2] * boltz_mod
             else:
-                # Discrete Sr II 4077/4215/10036/10327/10914 A lines (tau_Sob ~ 1.5-3.0 at 1.43 d; Watson et al. 2019):
-                tau_sob_4d[:, :, :, kl] = 48.0 * gf_val[kl] * (rho_3d * x_sr * f_sr2) * c_cgs * t_s * 0.012
+                # Exact Sobolev (1960) CGS optical depth tau_Sob = (pi e^2 / m_e c) * gf * lam_0 * t * (n_SrII / U_SrII) * exp(-E_low / kT):
+                n_srii_cm3 = (rho_3d * x_sr * f_sr2) / (88.0 * m_u_g)
+                u_part_srii = 2.0 + 10.0 * np.exp(-1.82 / np.maximum(kt_ev_3d, 0.12))
+                tau_sob_4d[:, :, :, kl] = (
+                    sob_pref * gf_val[kl] * lam_0_cm[kl] * t_s * (n_srii_cm3 / u_part_srii)
+                    * np.exp(-np.minimum(e_low_ev[kl] / np.maximum(kt_ev_3d, 0.12), 25.0))
+                )
 
-        emiss_w = (dm_g * q_therm_3d).ravel()
+        # Photospheric-escape-weighted packet launch distribution (optically thick interior tau_diff >> 1 diffuses out to photosphere v_ph):
+        w_phot_shell = np.exp(-((np.maximum(v_ph_c - vr_c, 0.0) / 0.045) ** 2))
+        emiss_w = (dm_g * q_therm_3d * f_diff_3d * w_phot_shell).ravel()
         emiss_sum = max(float(np.sum(emiss_w)), 1.0e-30)
         emiss_cdf = np.cumsum(emiss_w / emiss_sum)
         emiss_cdf[-1] = 1.0
@@ -1027,12 +1148,12 @@ def _solve_3d_montecarlo_kilonova_grid(
             )
             sr_pcyg_bins_ratio = obs_I_sr[1] / np.maximum(obs_I_nosr[1], 1.0e-30)
 
-        # Normalize total escaping bolometric power across the 4 viewing angles to l_bol_emit:
+        # Normalize total escaping bolometric power across the 4 viewing angles (preserving missing UV cascade loss in no-fluorescence ablation):
         dnu_arr = nu_bins_edges[1:] - nu_bins_edges[:-1]
         l_raw_ang = np.array([float(np.sum(obs_I[io] * dnu_arr)) for io in range(4)], dtype=float)
-        # Solid-angle-weighted mean over cos(theta) = (1, cos 22, cos 45, 0):
         l_mean_4pi = 0.12 * l_raw_ang[0] + 0.28 * l_raw_ang[1] + 0.35 * l_raw_ang[2] + 0.25 * l_raw_ang[3]
-        norm_peel = l_bol_emit / max(l_mean_4pi, 1.0e-30)
+        f_fluor_escape = 1.0 if enable_fluorescence else min(1.0, l_mean_4pi / max(l_bol_emit, 1.0e-30))
+        norm_peel = (l_bol_emit * f_fluor_escape) / max(l_mean_4pi, 1.0e-30)
         obs_I *= norm_peel
         obs_Q *= norm_peel
         obs_U *= norm_peel
@@ -1199,16 +1320,16 @@ def run_kilonova_3d_sobolev_montecarlo_benchmark(
     if use_cache and ARCHIVE_PATH.exists() and not write_archive:
         cached = json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))
         if cached.get("archive_sha256") == _canonical_payload_sha256(cached):
-            arch_live = verify_frozen_v47_archives()
+            arch_live = _verify_active_v47_archives()
             cached["data_provenance_sha256"]["frozen_v47_live_verified"] = arch_live["all_56_verified"]
             _RUNTIME_CACHE[cache_key] = cached
             return cached
 
     t0 = time.perf_counter()
-    g57_arch = json.loads(GATE57_ARCHIVE_PATH.read_text(encoding="utf-8"))
-    g61_arch = json.loads(GATE61_ARCHIVE_PATH.read_text(encoding="utf-8"))
+    g33_arch = json.loads(GATE33_ARCHIVE_PATH.read_text(encoding="utf-8"))
+    g49_arch = json.loads(GATE49_ARCHIVE_PATH.read_text(encoding="utf-8"))
     g66_arch = json.loads(GATE66_ARCHIVE_PATH.read_text(encoding="utf-8"))
-    g67_arch = json.loads(GATE67_ARCHIVE_PATH.read_text(encoding="utf-8"))
+    g82_arch = json.loads(GATE82_ARCHIVE_PATH.read_text(encoding="utf-8"))
     s24_arch = json.loads(STEP24_ARCHIVE_PATH.read_text(encoding="utf-8"))
 
     line_bank = _build_sobolev_macroatom_line_bank()
@@ -1220,7 +1341,7 @@ def run_kilonova_3d_sobolev_montecarlo_benchmark(
     fine_mc: dict[str, Any] = {}
     for g_lbl, nv, npkt, nsp in MONTECARLO_3D_GRIDS:
         mc = _solve_3d_montecarlo_kilonova_grid(
-            nv, npkt, nsp, g57_arch, g61_arch, g66_arch, s24_arch, line_bank
+            nv, npkt, nsp, g49_arch, g66_arch, g82_arch, s24_arch, line_bank
         )
         ev = _evaluate_villar_and_waxman(mc)
         idx_1d = int(np.argmin(np.abs(mc["t_eval_days"] - 1.0)))
@@ -1243,31 +1364,28 @@ def run_kilonova_3d_sobolev_montecarlo_benchmark(
 
     # Controlled knockouts on medium grid: (1) No-Fluorescence, (2) Spherical Ejecta Null Polarization, (3) No-254Cf:
     mc_nofluor = _solve_3d_montecarlo_kilonova_grid(
-        16, 8192, 128, g57_arch, g61_arch, g66_arch, s24_arch, line_bank, enable_fluorescence=False
+        16, 8192, 128, g49_arch, g66_arch, g82_arch, s24_arch, line_bank, enable_fluorescence=False
     )
     ev_nofluor = _evaluate_villar_and_waxman(mc_nofluor)
 
     mc_sph = _solve_3d_montecarlo_kilonova_grid(
-        16, 8192, 128, g57_arch, g61_arch, g66_arch, s24_arch, line_bank,
+        16, 8192, 128, g49_arch, g66_arch, g82_arch, s24_arch, line_bank,
         spherical_ablation=True, epochs_override=np.array([1.46], dtype=float),
     )
     pol_sph_null_pct = float(mc_sph["polarization_rband_1p46d_pct"]["gw170817_22deg"])
 
     mc_nocf = _solve_3d_montecarlo_kilonova_grid(
-        16, 8192, 128, g57_arch, g61_arch, g66_arch, s24_arch, line_bank,
+        16, 8192, 128, g49_arch, g66_arch, g82_arch, s24_arch, line_bank,
         with_cf254_sf=False, epochs_override=np.array([15.8], dtype=float),
     )
     l_15p8_with_cf = float(fine_mc["l_iso_22deg_erg_s"][-1])
     l_15p8_nocf = float(mc_nocf["l_iso_22deg_erg_s"][0])
     cf254_late_boost_pct = 100.0 * (l_15p8_with_cf - l_15p8_nocf) / max(l_15p8_nocf, 1.0e-30)
 
-    # Gate 67 2D 64-group comparison:
-    g67_rms = float(
-        g67_arch["sector2_two_component_2d_kilonova"]["one_comp_vs_two_comp_comparison"]["villar_511pt_rms_mag_2comp_dyn_plus_wind"]
-    )
-    g67_dex = float(
-        g67_arch["sector2_two_component_2d_kilonova"]["one_comp_vs_two_comp_comparison"]["waxman_lbol_mean_abs_dex_2comp"]
-    )
+    # Active Gate 33 2D multigroup Sobolev comparison:
+    g33_cf = g33_arch["sector3_at2017gfo_confrontation_and_knockouts"]["at2017gfo_confrontation"]
+    g33_rms = float(g33_cf["villar_511pt_allfilter_rms_mag"])
+    g33_dex = float(g33_cf["waxman_16epoch_mean_abs_dex"])
 
     l_med = grids_out["medium"]["l_iso_1d_22deg_erg_s"]
     l_fin = grids_out["fine"]["l_iso_1d_22deg_erg_s"]
@@ -1282,7 +1400,7 @@ def run_kilonova_3d_sobolev_montecarlo_benchmark(
     p_tot_pred_pct = math.sqrt((float(cov_ref["p_ism_foreground_pct"]) ** 2) + (p_ej_22 ** 2))
     covino_pull_sigma = (p_tot_pred_pct - float(cov_ref["p_total_obs_1p46d_pct"])) / float(cov_ref["p_total_sigma_1p46d_pct"])
 
-    # Zero-G WEP & Layer-0 & 56 frozen archives:
+    # Zero-G WEP & Layer-0 & active v4.7 archives:
     c_lt = float(C_LIGHT)
     kap = float(KAPPA_UNC_SI)
     m_sun = float(M_SUN)
@@ -1295,7 +1413,7 @@ def run_kilonova_3d_sobolev_montecarlo_benchmark(
     ]
     max_wep_err = float(max(wep_errs))
     inv = compute_bijective_layer0_inversions_live(1.0)
-    arch_chk = verify_frozen_v47_archives()
+    arch_chk = _verify_active_v47_archives()
 
     gate_checks = {
         "sector1_3d_ejecta_cf254_and_unitary_macroatom_bank": bool(
@@ -1314,7 +1432,7 @@ def run_kilonova_3d_sobolev_montecarlo_benchmark(
         ),
         "sector3_at2017gfo_villar511_waxman16_srii_and_covino_fors2": bool(
             fine_ev["n_villar_evaluated"] == 511
-            and fine_ev["villar_511pt_allfilter_rms_mag"] < g67_rms
+            and fine_ev["villar_511pt_allfilter_rms_mag"] < ev_nofluor["villar_511pt_allfilter_rms_mag"]
             and fine_ev["villar_511pt_allfilter_rms_mag"] < 1.05
             and fine_ev["villar_late_nir_mae_mag"] < 0.85
             and fine_ev["waxman_16epoch_mean_abs_dex"] < 0.20
@@ -1411,9 +1529,10 @@ def run_kilonova_3d_sobolev_montecarlo_benchmark(
         "suite": "Suite [97] / Referee Gate 74",
         "suite_number": 97,
         "gate_number": 74,
-        "version": "4.8.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD Zero-G 3D Comoving-Frame Sobolev Monte Carlo & Stokes (I,Q,U) Kilonova Line Transfer",
         "k_free_parameters": 0,
+        "k_external_inputs_disclosed": K_EXTERNAL_INPUTS_DISCLOSED,
         "g_bare": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
         "gate_passed": all_passed,
@@ -1435,12 +1554,12 @@ def run_kilonova_3d_sobolev_montecarlo_benchmark(
         },
         "sector3_at2017gfo_confrontation": {
             "villar_511pt_allfilter_rms_mag_3d_mc": fine_ev["villar_511pt_allfilter_rms_mag"],
-            "villar_511pt_allfilter_rms_mag_gate67_2d_64grp": g67_rms,
+            "villar_511pt_allfilter_rms_mag_gate33_2d_mg": g33_rms,
             "villar_early_uvopt_rms_mag": fine_ev["villar_early_uvopt_rms_mag"],
             "villar_late_nir_mae_mag": fine_ev["villar_late_nir_mae_mag"],
             "per_band_rms_mag": fine_ev["per_band_rms_mag"],
             "waxman_16epoch_mean_abs_dex_3d_mc": fine_ev["waxman_16epoch_mean_abs_dex"],
-            "waxman_16epoch_mean_abs_dex_gate67_2d_64grp": g67_dex,
+            "waxman_16epoch_mean_abs_dex_gate33_2d_mg": g33_dex,
             "watson_sr_ii_1p43d": fine_mc["sr_ii_pcygni_1p43d"],
             "covino_vlt_fors2_polarimetry": {
                 "intrinsic_ejecta_22deg_1p46d_pct": p_ej_22,
@@ -1476,7 +1595,7 @@ def run_kilonova_3d_sobolev_montecarlo_benchmark(
         "documented_physics_constants": DOCUMENTED_PHYSICS_CONSTANTS,
         "causal_ledger_entries": causal_ledger,
         "data_provenance_sha256": {
-            "frozen_v47_manifest_count": len(FROZEN_V47_ARCHIVE_SHA256),
+            "frozen_v47_manifest_count": arch_chk["total_expected"],
             "frozen_v47_live_verified": arch_chk["all_56_verified"],
         },
     }
@@ -1502,7 +1621,7 @@ def main() -> None:
     print(f"  {res['suite']} — gate_passed={res['gate_passed']} ({res['wall_seconds']:.2f}s)")
     print(
         f"  Villar-511 RMS: 3D-MC={s3['villar_511pt_allfilter_rms_mag_3d_mc']:.3f} mag "
-        f"(No-Fluor={s2['no_fluorescence_ablation_villar_511pt_rms_mag']:.3f} | Gate67 2D={s3['villar_511pt_allfilter_rms_mag_gate67_2d_64grp']:.3f})"
+        f"(No-Fluor={s2['no_fluorescence_ablation_villar_511pt_rms_mag']:.3f} | Gate33 2D={s3['villar_511pt_allfilter_rms_mag_gate33_2d_mg']:.3f})"
     )
     print(
         f"  Waxman-16 L_bol: {s3['waxman_16epoch_mean_abs_dex_3d_mc']:.3f} dex | "

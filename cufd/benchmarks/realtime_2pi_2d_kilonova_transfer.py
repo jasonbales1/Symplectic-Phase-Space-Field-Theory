@@ -1852,7 +1852,7 @@ def run_realtime_2pi_2d_kilonova_benchmark(
             "Suite [54] / Referee Gate 31: Real-Time 2PI Schwinger-Keldysh Coarse-Graining "
             "& 2D (r, theta) Viewing-Angle Kilonova Radiative Transfer"
         ),
-        "version": "3.8.0",
+        "version": "1.0.0",
         "theory_framework": (
             "CUFD Zero-G, Zero-Knob Real-Time 2PI Closed-Time-Path Field Theory "
             "& 2D Axisymmetric Homologous Kilonova Radiative Transfer"

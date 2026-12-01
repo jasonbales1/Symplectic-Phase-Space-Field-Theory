@@ -126,8 +126,6 @@ _FROZEN_ARCHIVE_NAMES: tuple[str, ...] = (
     "phase_space_8d_uniqueness_continuum_results.json",
     "realtime_2pi_2d_kilonova_continuum_results.json",
     "rprocess_kilonova_continuum_results.json",
-    "sigma_merger_3d_continuum_results.json",
-    "sigma_merger_nested_fmr_continuum_results.json",
     "step3_continuum_results.json",
     "step4_continuum_results.json",
     "step5_continuum_results.json",
@@ -199,7 +197,7 @@ def _strip_volatile_timing_and_hash_keys(obj: Any) -> Any:
 
 def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     """Computes deterministic SHA-256 over physics/provenance fields, excluding runtime & file hashes."""
-    clean = _strip_volatile_timing_and_hash_keys(payload)
+    clean = _strip_volatile_timing_and_hash_keys({k: v for k, v in payload.items() if k != "source_py_sha256"})
     encoded = json.dumps(clean, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
 
@@ -771,7 +769,7 @@ def run_kilonova_64grp_cqrpa_henyey_kaon_suite(
         "suite": "kilonova_64grp_cqrpa_henyey_kaon_closure",
         "suite_number": 62,
         "gate_number": 39,
-        "version": "4.0.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "k_free_parameters": 0,
         "g_bare": 0.0,

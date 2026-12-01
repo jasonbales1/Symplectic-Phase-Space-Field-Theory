@@ -895,5 +895,6 @@
       "be8_intrinsic_prolate_q2_unc_over_mass_fm2": 3.154128044506413,
       "c12_intrinsic_oblate_q2_unc_over_mass_fm2": -1.539094671985503
     }
-  ]
+  ],
+  "source_py_sha256": "282a1c3cb67253f59c1eeeaa59354f1f24afcfd3264e92eb8e8dd2d47909de30"
 }

@@ -2,7 +2,7 @@
   "suite": "Suite [105] \u2014 Post-Merger Implicit Viscous/Neutrino Torus Wind & LVK O4a GW230529_181500 Closure",
   "suite_number": 105,
   "gate_number": 82,
-  "version": "4.9.0",
+  "version": "1.0.0",
   "theory_framework": "SPSFT Relativistic Merger Torus Outflow & O4a Mass-Gap Kerr-BH + NS Dynamics",
   "k_external_inputs_disclosed": {
     "torus_astrophysical_inputs": "GW170817 initial remnant torus M_disk,0 = 0.125 M_sun around M_rem = 2.58 M_sun, Shakura-Sunyaev MRI viscosity alpha_MRI = 0.032, and Qian-Woosley weak Urca cross sections",
@@ -497,5 +497,6 @@
     "frozen_v48_manifest_count": 64,
     "frozen_v48_all_64_ok": true
   },
-  "archive_sha256": "9f77d03ec9b5dd99ca4d60dc05e7fbd1700e71d560858a94f2549566c5baa563"
+  "archive_sha256": "b4526fdf4d552217181260777863b15868452d13e0d9a9eaaae97c9ed3fae476",
+  "source_py_sha256": "bf4a930eb8222c7b848c4e44b2f667038eac121d5fa43b7811d32ed2d276f912"
 }

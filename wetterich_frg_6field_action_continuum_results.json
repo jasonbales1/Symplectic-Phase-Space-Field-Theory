@@ -2,7 +2,7 @@
   "suite": "Suite [77] / Referee Gate 54: Wetterich 1-Loop Regulator Independence, Hubbard-Stratonovich 1PI <-> 6-Field BVP Equivalence & Dirac-Bergmann 2-TT Positivity",
   "suite_number": 77,
   "gate_number": 54,
-  "version": "4.5.0",
+  "version": "1.0.0",
   "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
   "k_macroscopic_scale_inputs_disclosed": 3,
   "k_astrophysical_priors_disclosed": 2,
@@ -10,7 +10,7 @@
   "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate54_passed": true,
-  "wall_seconds": 2.3021992999128997,
+  "wall_seconds": 2.453536199987866,
   "gate_checks": {
     "s1_1loop_running_regulator_independent": true,
     "s1_debye_bose_qhat_exact": true,
@@ -577,5 +577,6 @@
       "double_count_check": "Read-only SHA-256 audit across all 41 prior continuum JSON archives",
       "status": "VERIFIED (41/41 SHA-256 exact)"
     }
-  ]
+  ],
+  "source_py_sha256": "6f3f97922a2d8147f2df847977ba8002856bd86c2c8f2874e5f26894e9e6d536"
 }

@@ -1097,5 +1097,6 @@
       ]
     }
   },
-  "archive_sha256": "71e25fef08811742f491f5bfa650b06920b4a04f8dcecb302a28cd47dee12fa0"
+  "archive_sha256": "c0214f766734bc83e6188adf4ccd5921392ce75f53cc4bbff6f7a7e67ba2019a",
+  "source_py_sha256": "a0ba92d6cb680fd3ef85e6473d973aac4785e494ebcf27aa050ae14b25204f1e"
 }

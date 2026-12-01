@@ -73,8 +73,8 @@ from cufd.theory import (
 ARCHIVE_PATH = REPO_ROOT / "step22_axial_2b_gt_dwba_crex_prex2_continuum_results.json"
 STEP5_ARCHIVE_PATH = REPO_ROOT / "step5_continuum_results.json"
 STEP8A_ARCHIVE_PATH = REPO_ROOT / "step8a_continuum_results.json"
+STEP13_ARCHIVE_PATH = REPO_ROOT / "step13_continuum_results.json"
 STEP19_ARCHIVE_PATH = REPO_ROOT / "step19_srg_4nf_faddeev_bbn_continuum_results.json"
-STEP20_ARCHIVE_PATH = REPO_ROOT / "step20_quark_cd_ce_rgm_fy4b_bbn_continuum_results.json"
 STEP21_ARCHIVE_PATH = REPO_ROOT / "step21_dpg_mec_n3lo_3nf_gamow_hoyle_continuum_results.json"
 GATE46_ARCHIVE_PATH = REPO_ROOT / "brl_avwti_pion_meson_axial_continuum_results.json"
 GATE49_ARCHIVE_PATH = REPO_ROOT / "qrpa_2qp_pvc_tensor_step15_bns_continuum_results.json"
@@ -172,7 +172,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("wall_seconds", "archive_sha256", "data_provenance_sha256", "live_cache_check_s")
+        if k not in ("wall_seconds", "archive_sha256", "source_py_sha256", "data_provenance_sha256", "live_cache_check_s")
     }
     return hashlib.sha256(
         json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -183,14 +183,15 @@ def _load_zero_anchor_nuclear_electroweak_inputs() -> dict[str, Any]:
     """Loads strictly zero-anchor hadronic, chiral, nuclear & electroweak couplings from frozen archives."""
     s5 = json.loads(STEP5_ARCHIVE_PATH.read_text(encoding="utf-8"))
     s8a = json.loads(STEP8A_ARCHIVE_PATH.read_text(encoding="utf-8"))
+    s13 = json.loads(STEP13_ARCHIVE_PATH.read_text(encoding="utf-8"))
     s19 = json.loads(STEP19_ARCHIVE_PATH.read_text(encoding="utf-8"))
-    s20 = json.loads(STEP20_ARCHIVE_PATH.read_text(encoding="utf-8"))
     s21 = json.loads(STEP21_ARCHIVE_PATH.read_text(encoding="utf-8"))
     g46 = json.loads(GATE46_ARCHIVE_PATH.read_text(encoding="utf-8"))
     g49 = json.loads(GATE49_ARCHIVE_PATH.read_text(encoding="utf-8"))
     g50 = json.loads(GATE50_ARCHIVE_PATH.read_text(encoding="utf-8"))
 
     mn0_seed_mev = float(s5["continuum_fine_grid_results"]["m_nucleon_chiral_seed_mev"])
+    dm_np_s13_mev = float(s13["continuum_fine_grid_results"]["dm_np_step13_mev"])
     v_ew_gev = 2.0 * (float(DIM_CLIFFORD_4_3) + math.pi) * (mn0_seed_mev * 1.0e-3)
     gf_derived_gev2 = 1.0 / (math.sqrt(2.0) * (v_ew_gev ** 2))
 
@@ -211,7 +212,7 @@ def _load_zero_anchor_nuclear_electroweak_inputs() -> dict[str, Any]:
     rn2_fm2 = float(s1_50["rn2_total_omnes_fm2"])
     kappa_v = float(s1_50["mup_total_omnes_mun"]) - float(s1_50["mun_total_omnes_mun"]) - 1.0
 
-    cd_lec = float(s20["sector1_quark_cd_ce_and_4nf"]["c_d_cufd_lambda_chi"])
+    cd_lec = float(s19["sector1_wegner_4nf_svm_faddeev"]["c_d_contact"])
     lam_chi_mev = float(mrho_mev)
 
     # Parameter-free HBChPT Delta(1232) + rho resonance saturation of pi-N axial/2pi LECs (c_3, c_4):
@@ -228,6 +229,7 @@ def _load_zero_anchor_nuclear_electroweak_inputs() -> dict[str, Any]:
 
     return {
         "mn0_seed_mev": mn0_seed_mev,
+        "dm_np_s13_mev": dm_np_s13_mev,
         "v_ew_gev": v_ew_gev,
         "gf_derived_gev2": gf_derived_gev2,
         "mpi_mev": mpi_mev,
@@ -249,7 +251,6 @@ def _load_zero_anchor_nuclear_electroweak_inputs() -> dict[str, Any]:
         "pd_deuteron": pd_deut,
         "g49_nuclei": g49["sector1_qtba_tensor_cqrpa"]["nuclei"],
         "s19_arch": s19,
-        "s20_arch": s20,
         "s21_arch": s21,
     }
 
@@ -879,8 +880,8 @@ def _solve_sector3_chiral_pp_fusion_and_bbn(inp: dict[str, Any]) -> dict[str, An
     rho_d_fm = 1.764   # deuteron effective range [fm]
 
     # Bahcall & May (1969, ApJ 155, 501) / Kamionkowski & Bahcall (1994, ApJ 420, 884)
-    # phase-space integral f_pp * (1 + delta_rad) using computed q_max_mev (no experimental w0_pp overwrite):
-    q_max_mev = b_deut_mev - float(DELTA_M_NP_DERIVED_MEV) - me_mev
+    # phase-space integral f_pp * (1 + delta_rad) using Step 13 Cottingham dm_np (no experimental w0_pp overwrite):
+    q_max_mev = b_deut_mev - float(inp["dm_np_s13_mev"]) - me_mev
     w0 = 1.0 + q_max_mev / me_mev
     xi_f, wi_f = np.polynomial.legendre.leggauss(96)
     w_pts = 0.5 * (w0 - 1.0) * xi_f + 0.5 * (w0 + 1.0)
@@ -1000,6 +1001,7 @@ def _solve_sector3_chiral_pp_fusion_and_bbn(inp: dict[str, Any]) -> dict[str, An
     mu_pd = (2.0 / 3.0) * inp["m_avg_mev"]
     mu_dd = inp["m_avg_mev"]
     bbn_res = evaluate_continuum_stiff_bbn_with_overrides(
+        q_np_override_mev=float(inp["dm_np_s13_mev"]),
         sigv_dpg_override_cm3s=(t9_grid, _therm_avg(np.array(s21_fc["sfac_dpg_total_evb"]) * 1.0e-6, mu_pd, 1.0)),
         sigv_ddn_override_cm3s=(t9_grid, _therm_avg(np.array(s21_fc["sfac_ddn_kevb"]) * 1.0e-3, mu_dd, 1.0)),
         sigv_ddp_override_cm3s=(t9_grid, _therm_avg(np.array(s21_fc["sfac_ddp_kevb"]) * 1.0e-3, mu_dd, 1.0)),
@@ -1215,7 +1217,7 @@ def run_step22_axial_2b_gt_dwba_crex_prex2_benchmark(recompute: bool = False) ->
         "suite": "Suite [83] / Referee Gate 60 (CUFD Step 22) - Ab-Initio Chiral 2B Axial Gamow-Teller Quenching, Relativistic Dirac DWBA CREX/PREX-2 PVES & p(p,e+nu)d S_11(0)",
         "suite_number": 83,
         "gate_number": 60,
-        "version": "4.6.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "k_free_parameters": 0,
         "g_bare": 0.0,
@@ -1235,7 +1237,8 @@ def run_step22_axial_2b_gt_dwba_crex_prex2_benchmark(recompute: bool = False) ->
     payload["data_provenance_sha256"] = {
         "deterministic_payload_sha256": det_sha,
         "solver_module_sha256": hashlib.sha256(solver_path.read_bytes()).hexdigest(),
-        "step20_archive_sha256": hashlib.sha256(STEP20_ARCHIVE_PATH.read_bytes()).hexdigest(),
+        "step13_archive_sha256": hashlib.sha256(STEP13_ARCHIVE_PATH.read_bytes()).hexdigest(),
+        "step19_archive_sha256": hashlib.sha256(STEP19_ARCHIVE_PATH.read_bytes()).hexdigest(),
         "step21_archive_sha256": hashlib.sha256(STEP21_ARCHIVE_PATH.read_bytes()).hexdigest(),
         "gate46_archive_sha256": hashlib.sha256(GATE46_ARCHIVE_PATH.read_bytes()).hexdigest(),
         "gate49_archive_sha256": hashlib.sha256(GATE49_ARCHIVE_PATH.read_bytes()).hexdigest(),

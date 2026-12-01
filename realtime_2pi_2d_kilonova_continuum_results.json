@@ -1,6 +1,6 @@
 {
   "suite": "Suite [54] / Referee Gate 31: Real-Time 2PI Schwinger-Keldysh Coarse-Graining & 2D (r, theta) Viewing-Angle Kilonova Radiative Transfer",
-  "version": "3.8.0",
+  "version": "1.0.0",
   "theory_framework": "CUFD Zero-G, Zero-Knob Real-Time 2PI Closed-Time-Path Field Theory & 2D Axisymmetric Homologous Kilonova Radiative Transfer",
   "elapsed_runtime_s": 15.967856100061908,
   "principles_and_exactness_guarantees": {
@@ -5375,5 +5375,6 @@
       }
     }
   },
-  "all_gate31_passed": true
+  "all_gate31_passed": true,
+  "source_py_sha256": "ce0da694912fbddf32524694631f9b5a7a26d1f28355da5827db0255d5b97cc9"
 }

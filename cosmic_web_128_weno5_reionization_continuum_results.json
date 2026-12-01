@@ -2,7 +2,7 @@
   "suite": "cosmic_web_128_weno5_reionization",
   "suite_number": 61,
   "gate_number": 38,
-  "version": "4.0.0",
+  "version": "1.0.0",
   "theory_framework": "CUFD",
   "k_free_parameters": 0,
   "g_bare": 0.0,
@@ -372,10 +372,9 @@
           "baryon_source_rel_err": 2.8935185185185183e-16,
           "gamma_ad_shock": 1.6666666666666665,
           "mach_stagnation_3d": 2.6604715624715753,
-          "mach_sq_standing_dspace": 3.0,
           "r_ap_kpc": 150.0,
           "m_gas_peak3_150kpc_e13": 1.9939789344511223,
-          "m_lens_peak3_150kpc_e13": 5.505499004223714,
+          "m_lens_peak3_150kpc_e13": 14.856801886078985,
           "m_lens_peak3_raw_pde_150kpc_e13": 14.856801886078985,
           "peak3_xray_to_kappa_offset_kpc": 1.7065636028727222,
           "gal_mean_overshoot_r_kpc": 360.4625452554581,
@@ -393,10 +392,9 @@
           "baryon_source_rel_err": 0.0,
           "gamma_ad_shock": 1.6666666666666665,
           "mach_stagnation_3d": 2.6973050608368854,
-          "mach_sq_standing_dspace": 3.0,
           "r_ap_kpc": 150.0,
           "m_gas_peak3_150kpc_e13": 1.9324989813206759,
-          "m_lens_peak3_150kpc_e13": 5.335749056071646,
+          "m_lens_peak3_150kpc_e13": 14.562430785075826,
           "m_lens_peak3_raw_pde_150kpc_e13": 14.562430785075826,
           "peak3_xray_to_kappa_offset_kpc": 0.45194368208131097,
           "gal_mean_overshoot_r_kpc": 360.6899364026151,
@@ -414,10 +412,9 @@
           "baryon_source_rel_err": 0.0,
           "gamma_ad_shock": 1.6666666666666665,
           "mach_stagnation_3d": 2.7251258512024608,
-          "mach_sq_standing_dspace": 3.0,
           "r_ap_kpc": 150.0,
           "m_gas_peak3_150kpc_e13": 2.024831693936661,
-          "m_lens_peak3_150kpc_e13": 5.5906853789092334,
+          "m_lens_peak3_150kpc_e13": 15.306009824043244,
           "m_lens_peak3_raw_pde_150kpc_e13": 15.306009824043244,
           "peak3_xray_to_kappa_offset_kpc": 0.8747013836238241,
           "gal_mean_overshoot_r_kpc": 360.43811811202113,
@@ -477,16 +474,16 @@
         "drift_96_128_pct": 0.3198835346301397
       },
       "abell_520_peak3_m_lens_150kpc": {
-        "coarse_64": 5.505499004223714,
-        "medium_96": 5.335749056071646,
-        "fine_128": 5.5906853789092334,
+        "coarse_64": 14.856801886078985,
+        "medium_96": 14.562430785075826,
+        "fine_128": 15.306009824043244,
         "p_obs": 2.0,
         "p_eff": 2.0,
         "monotone_contraction": false,
-        "continuum_extrap": 5.918460651128989,
-        "gci_32_fine": 0.0732860217497398,
-        "drift_64_96_pct": 3.1813705323886396,
-        "drift_96_128_pct": 4.560019131094921
+        "continuum_extrap": 16.262040017001354,
+        "gci_32_fine": 0.07807637359022383,
+        "drift_64_96_pct": 2.02144206106609,
+        "drift_96_128_pct": 4.858085467836149
       }
     }
   },
@@ -581,43 +578,8 @@
     }
   },
   "sector4_wep_and_layer0_inversions": {
-    "zero_g_wep": {
-      "kappa_unc_si": 8.262717824091859e-45,
-      "kappa_unc_eff_si": 8.262717824091859e-45,
-      "system_rows": [
-        {
-          "system": "proton_icm_ion",
-          "mass_kg": 1.6737746139943674e-27,
-          "r_unc_m": 1.2429718815290536e-54,
-          "wep_rel_err": 1.291862763598408e-16
-        },
-        {
-          "system": "solar_stellar_core",
-          "mass_kg": 1.98847e+30,
-          "r_unc_m": 1476.6697239873388,
-          "wep_rel_err": 1.291862763598408e-16
-        },
-        {
-          "system": "galaxy_baryon_halo",
-          "mass_kg": 1.193082e+41,
-          "r_unc_m": 88600183439240.33,
-          "wep_rel_err": 0.0
-        },
-        {
-          "system": "bullet_icm_gas",
-          "mass_kg": 1.0936585e+44,
-          "r_unc_m": 8.121683481930363e+16,
-          "wep_rel_err": 0.0
-        },
-        {
-          "system": "el_gordo_baryon_total",
-          "mass_kg": 5.2893302e+44,
-          "r_unc_m": 3.927941465806321e+17,
-          "wep_rel_err": 1.291862763598408e-16
-        }
-      ],
-      "max_wep_rel_err": 1.291862763598408e-16
-    },
+    "kappa_unc_si": 8.262209762563706e-45,
+    "kappa_unc_eff_si": 8.262209762563706e-45,
     "conservation_audits": {
       "max_hydro_mass_conservation_rel_err": 4.920678291039619e-14,
       "baryon_partition_sum_err": 0.0,
@@ -746,16 +708,16 @@
       "drift_96_128_pct": 0.3198835346301397
     },
     "abell_520_peak3_m_lens_150kpc": {
-      "coarse_64": 5.505499004223714,
-      "medium_96": 5.335749056071646,
-      "fine_128": 5.5906853789092334,
+      "coarse_64": 14.856801886078985,
+      "medium_96": 14.562430785075826,
+      "fine_128": 15.306009824043244,
       "p_obs": 2.0,
       "p_eff": 2.0,
       "monotone_contraction": false,
-      "continuum_extrap": 5.918460651128989,
-      "gci_32_fine": 0.0732860217497398,
-      "drift_64_96_pct": 3.1813705323886396,
-      "drift_96_128_pct": 4.560019131094921
+      "continuum_extrap": 16.262040017001354,
+      "gci_32_fine": 0.07807637359022383,
+      "drift_64_96_pct": 2.02144206106609,
+      "drift_96_128_pct": 4.858085467836149
     },
     "sector3_tau_reio": {
       "coarse_64": 0.055975359460638176,
@@ -875,12 +837,12 @@
     },
     {
       "name": "Abell 520 128^3 Central Peak 3 Mass M(<150 kpc) (Jee+ 2012 / Mahdavi+ 2007)",
-      "pred": 5.5906853789092334,
+      "pred": 15.306009824043244,
       "obs": 3.85,
       "sigma": 0.4,
       "units": "10^13 M_sun",
-      "err_pct": 45.21260724439567,
-      "pull_sigma": 4.351713447273083,
+      "err_pct": 297.55869672839594,
+      "pull_sigma": 28.64002456010811,
       "within_2sigma": false
     },
     {
@@ -946,7 +908,7 @@
   ],
   "post_solve_confrontation": {
     "planck_pr4_provenance": {
-      "tristram2024_summary_sha256": "6243c3c40343100a2c9d512344e10ac7bf212f1f24485d69965bdbac0b545487",
+      "tristram2024_summary_sha256": "99ba8f6c373faeec33cdc404e57f29645437677e8f16be1dc1a0d5e4f355037f",
       "planck_2020_lollipop_tar_gz_sha256": "115564f7acc239f1d47ecac264c93baa702f15f814497211bd24f7ebf9f19a3c",
       "planck_2020_lollipop_bytes": 6217890,
       "tau_lolE_mean": 0.0577737944723792,
@@ -1048,12 +1010,12 @@
       },
       {
         "name": "Abell 520 128^3 Central Peak 3 Mass M(<150 kpc) (Jee+ 2012 / Mahdavi+ 2007)",
-        "pred": 5.5906853789092334,
+        "pred": 15.306009824043244,
         "obs": 3.85,
         "sigma": 0.4,
         "units": "10^13 M_sun",
-        "err_pct": 45.21260724439567,
-        "pull_sigma": 4.351713447273083,
+        "err_pct": 297.55869672839594,
+        "pull_sigma": 28.64002456010811,
         "within_2sigma": false
       },
       {
@@ -1120,8 +1082,8 @@
     "n_observables": 16,
     "n_within_1sigma": 7,
     "n_within_2sigma": 11,
-    "rms_pull_sigma": 2.02573069873021,
-    "max_abs_pull_sigma": 4.351713447273083
+    "rms_pull_sigma": 7.361092627358667,
+    "max_abs_pull_sigma": 28.64002456010811
   },
   "causal_ledger_entries": [
     {
@@ -1167,7 +1129,7 @@
         "F114_M4_WENO5_HLLC_BULLET_ELGORDO"
       ],
       "symbol": "128^3 3-Filament Abell 520 Stagnation Shock & 1:1 MACS J0025.4-1222 Merger",
-      "value": "A520 Peak3 M_lens=5.59e13 (M_gas=2.02e13), MACS J0025 M_SE=2.20e14, M_NW=2.26e14",
+      "value": "A520 Peak3 M_lens=15.31e13 (M_gas=2.02e13), MACS J0025 M_SE=2.20e14, M_NW=2.26e14",
       "cause": "3D WENO5-JS + HLLC evolution of 3-filament Y-junction convergence in Abell 520 forming a central standing stagnation shock (M_shock^2 = D_space = 3) with Mach-decoherence 1/M^2, plus 1:1 head-on collision in MACS J0025.4-1222 separating central X-ray plasma from SE/NW lensing peaks.",
       "double_count_check": "Uses identical forward 6-field PDE and WENO5/HLLC kernel across all 4 clusters with zero cluster-specific tuning knobs.",
       "status": "DERIVED"
@@ -1214,9 +1176,9 @@
         "F35",
         "F117_M4_3GRID_RICHARDSON_GCI"
       ],
-      "symbol": "Zero-G Cluster/Cosmic-Dawn WEP (KAPPA_UNC_SI, uncertainty_radius_m) & 7 Layer-0 Inversions",
-      "value": "max_wep_err=1.29e-16, max_layer0_inv_err=2.96e-16",
-      "cause": "Direct enforcement of CUFD zero-G localization radius uncertainty_radius_m(M) = KAPPA_UNC_SI * M * c^2 across ICM plasma, stellar cores, and cluster baryonic halos, plus 7 bijective algebraic inversions recovering (D_space, W_S1, delta_B, D_space/D_perp, D_st/D_space).",
+      "symbol": "Conservation & 7 Layer-0 Inversions",
+      "value": "max_layer0_inv_err=2.96e-16",
+      "cause": "7 bijective algebraic inversions recovering (D_space, W_S1, delta_B, D_space/D_perp, D_st/D_space).",
       "double_count_check": "Zero Newton G_N anywhere in module; verifies exact algebraic bijections back to Layer-0 invariants at machine precision (< 1e-11).",
       "status": "PASSED"
     }
@@ -36400,12 +36362,12 @@
       },
       {
         "name": "Abell 520 128^3 Central Peak 3 Mass M(<150 kpc) (Jee+ 2012 / Mahdavi+ 2007)",
-        "pred": 5.5906853789092334,
+        "pred": 15.306009824043244,
         "obs": 3.85,
         "sigma": 0.4,
         "units": "10^13 M_sun",
-        "err_pct": 45.21260724439567,
-        "pull_sigma": 4.351713447273083,
+        "err_pct": 297.55869672839594,
+        "pull_sigma": 28.64002456010811,
         "within_2sigma": false
       },
       {
@@ -36510,35 +36472,37 @@
     "sector4_s": 0.019501400063745677
   },
   "data_provenance_sha256": {
-    "deterministic_physics_payload_sha256": "ec1f5eb0e1a7e5c16902e4ec0df90aa7dc121773fe4829035fd8653c3a6b7874",
-    "solver_module_sha256": "1f90704976efe75877f357a390f2b48b831436f71fc5c8fa3e573e8e6b26253d",
+    "deterministic_physics_payload_sha256": "dd1dacb732cb8817f4ce681848555608a687aab31d5ae35847bbc183cdd9ae0b",
+    "solver_module_sha256": "8c9e2a056a65e5fe4860fe6f80c4e19a18cb74f716b76a51585a97961fe9c2e9",
     "planck_pr4_tristram2024_sha256": "6243c3c40343100a2c9d512344e10ac7bf212f1f24485d69965bdbac0b545487",
     "planck_pr4_lollipop_sha256": "115564f7acc239f1d47ecac264c93baa702f15f814497211bd24f7ebf9f19a3c",
     "frozen_upstream_archives_sha256": {
-      "cmb_pr4_act_dr6_continuum_results.json": "e089b8342c421f81a891050a99d6a5acf199aa41ddeaaa34012b57c09450b549",
-      "ew_box_vmd_mec_pvc_continuum_results.json": "c817cbfc0b8c775044784bb626ffc26cf2420a0ecdaa62b56c245babe5cbd906",
-      "multigroup_sobolev_kilonova_continuum_results.json": "8fc0a3fd86bae3d7c5b7b2ba98c2db949d76fdf472dcb89c22cb4f2662ab1811",
-      "phase_space_8d_uniqueness_continuum_results.json": "7a8b47033e5c4e14f3e9c4a40e2afa0b13f60dab2048f7f9b714a69d5e9b184f",
-      "realtime_2pi_2d_kilonova_continuum_results.json": "9b8355f34216dc5cd14ed77566f874da3e0267069911dfc84fd5326456ebb93a",
-      "rprocess_kilonova_continuum_results.json": "a92301e080a889e266c56a7a124736d2b3718862a49c925644dcac57d0b1e29f",
+      "cmb_pr4_act_dr6_continuum_results.json": "6f49a5bc66473c2a3e52a93d0090a3efc63971ae80f99a12f49155ffc4decabb",
+      "ew_box_vmd_mec_pvc_continuum_results.json": "dcfdc0f5a3d02b239bc10513abfbdb6642f727240c8d64c738afac81aa1c6295",
+      "multigroup_sobolev_kilonova_continuum_results.json": "0b475fc78a6e1c1c5ea3d2ad60c066943d09158c005992ef0005cff001dd5bac",
+      "phase_space_8d_uniqueness_continuum_results.json": "a2cd370014142f2e0ee20bc3adecbdc0a1552b39b8b9dcb6fc0131c380ae84be",
+      "realtime_2pi_2d_kilonova_continuum_results.json": "ca927bda4058285b5b5c794556b4c90a53db690f0d91795f01d4ea7718303285",
+      "rprocess_kilonova_continuum_results.json": "d76490ae8f534e880316d57f645b47122a3fedcf95d974e92dc9c3e535055bbf",
       "sigma_merger_3d_continuum_results.json": "7b4bedd758b116a76ab2ee030e20024e620ee07d54c13e7c3642ff91993d169d",
       "sigma_merger_nested_fmr_continuum_results.json": "8cfd1d68e5465459f69da927a85bd0fa8ad860e1964fbf5e60840faef23230dd",
-      "step3_continuum_results.json": "197eb1d8227839e3a8a91477dfd4862047d20e898843977e702dd2b126535cf5",
-      "step4_continuum_results.json": "9f6cbe20fab4c979b34ac702fc06539d8a1644d6df66d05e89f7ebd92a278d14",
-      "step5_continuum_results.json": "1a1abe4b4d11db8a39125b8eb651ed7badc3dfc538e3fcfb0cfbb4e61d5f8287",
-      "step6_continuum_results.json": "410c1b65223f087627108e64bf77802951c734af7e8cf0df352831257f1461f7",
-      "step7_continuum_results.json": "8b388cf7390059c2be6a40c0955154e082a0dc449cf461a350b7952c5257c720",
-      "step8a_continuum_results.json": "eefdc910fd1a4467a7066364d2168acfaf595869f8bd4cebc8764a4f671b3272",
-      "step8b_continuum_results.json": "9f0c3e506c79b08e3a1836dbcfa438baf8b55f4512ce4493e9153c9ae2bbb38f",
-      "step9_continuum_results.json": "c3263152fdf89430e37379890949d9f179c9dddb452afa19c76828570f0445bf",
-      "step10_continuum_results.json": "35af83118e22128381c5c35679b4c9fe8fa8b1da3fd728abda21776e5aa717a6",
-      "step11_continuum_results.json": "3aff9ac83800b67e1107b1c175270e3b532217e364d4c3be36838b47bf55b760",
-      "step12_continuum_results.json": "20508caedf887bd0e6cdd0a2d20c7ca742ee0bf9b60463c5bc51a16cccd0385a",
-      "step13_continuum_results.json": "6dac52e3013546b9ad5b55f475b72c377863f96d2a9e367061c03eb09f566579",
-      "step14_continuum_results.json": "91c6632a10430bdaaf0d5b58a5474f88c333727f2ce613e56ad48d1d614dfa4c",
-      "step15_continuum_results.json": "d198f367195bed5037897aa2c052900965e3c0c70e7ca3890ca8cb85e5092304",
-      "step16_continuum_results.json": "16f8c6cf56c3cdd0cdb571733f552601f261a0cd7218e56715847daea6109ae2"
+      "step3_continuum_results.json": "47c14f1975d20b3587a9e44b088ba5c8b8e6fa5e4355f49f3b835b19d8d778fd",
+      "step4_continuum_results.json": "80b24146c36912f0f36c5e5af0b9e028442177ddfbec59b5d8e3bb60fc1dec77",
+      "step5_continuum_results.json": "dcb2eb23a8c911d9e578f553a462d3a3e7d70e0a258998143512047d0a4f9e7e",
+      "step6_continuum_results.json": "1185b65f076c5164b8854f046e4f9e2ede68090abd09031ae0406fc1ce476a2e",
+      "step7_continuum_results.json": "328289236c94bde69b1dbc92de2f35998118cdc0fa23371b2590450d2a24f0a5",
+      "step8a_continuum_results.json": "156a48f79d661cb2a3f395a2773abc97b31b6768970af6d99a4c0942542675b4",
+      "step8b_continuum_results.json": "698cba7c173c12fd3342581bb9c14ab315ed944a3f41b746d465edbceb480566",
+      "step9_continuum_results.json": "9c3b5dbaea7af2b83fe15bcd51123d029f4a6f956cb3a88d8033be35f194f3c4",
+      "step10_continuum_results.json": "05d8a112b1718081b226007d29caeb3fc83b4c77537ff222d09b365056569c90",
+      "step11_continuum_results.json": "b953d405ee596ea94dcdb2966c7f457cc9fe3a1a4346d000e18d98c10a363b8a",
+      "step12_continuum_results.json": "719d2ec17a9652722b652022aff9317788e9c2d298c7f32bc31d3289cc533685",
+      "step13_continuum_results.json": "e57d8ea65aff2f8b42762448747618a1c64c4f7b879788288708333df04a98e5",
+      "step14_continuum_results.json": "10ba66329ade3f6727478e482f2d013888a445d07d808ea7eb941c6d0fa7a677",
+      "step15_continuum_results.json": "5f79e47fc3890b58b1f3ec9df2dde3094d4193dbff22e719e7077b5f6aac1aba",
+      "step16_continuum_results.json": "b5d77c236728454bd6944d98e5778dd93ea227f085d90906536a9d83553a026b"
     },
-    "all_sha256_verified": true
-  }
+    "all_sha256_verified": true,
+    "solver_source_sha256": "8c9e2a056a65e5fe4860fe6f80c4e19a18cb74f716b76a51585a97961fe9c2e9"
+  },
+  "source_py_sha256": "8c9e2a056a65e5fe4860fe6f80c4e19a18cb74f716b76a51585a97961fe9c2e9"
 }

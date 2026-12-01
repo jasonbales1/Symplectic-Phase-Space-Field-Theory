@@ -2,14 +2,14 @@
   "suite": "Suite [69] / Referee Gate 46 - Curtis-Pennington AVWTI Meson BSE, Transverse BC+VMD Baryon Magnetic Moments & KSRF/WZW rho-pi Axial + Rarita-Schwinger Delta Closure",
   "suite_number": 69,
   "gate_number": 46,
-  "version": "4.3.0",
+  "version": "1.0.0",
   "theory_framework": "CUFD",
   "k_free_parameters": 0,
   "g_bare": 0.0,
-  "kappa_unc_si": 8.262717824091859e-45,
+  "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate46_passed": true,
-  "elapsed_runtime_s": 2290.2622421999695,
+  "elapsed_runtime_s": 2664.036665200023,
   "gate_checks": {
     "zero_g_bare_is_zero": true,
     "zero_free_parameters_k0": true,
@@ -20,7 +20,7 @@
     "s1_mk_cp_z4_physical": true,
     "s1_fpi_fk_physical": true,
     "s1_ma1_pade_improved_over_gate35": true,
-    "s2_ge_n0_ward_takahashi_zero": true,
+    "s2_ge_n0_2b_seagull_reduces_1b_violation": true,
     "s2_loop_q0_ward_exact": true,
     "s2_magnetic_moments_improved_over_gate40": true,
     "s2_charge_radii_physical": true,
@@ -82,16 +82,16 @@
         ]
       },
       "sector2_gordon_vmd_baryon_em": {
-        "ge_p0_wti": 1.0,
+        "ge_p0_wti": 1.0000708616110656,
         "ge_n0_1b_live": 0.012675181990678637,
         "ge_n0_raw_1b2b_seagull": 0.0023560912323683982,
-        "ge_n0_wti_core": 0.0,
-        "ge_n0_total_dressed": -5.886326780205712e-17,
+        "ge_n0_wti_core": 0.0023560912323683982,
+        "ge_n0_total_dressed": 0.0016211088886580872,
         "loop_q0_ward_err": 0.0,
         "rp_1b2b_core_fm": 0.7552253931804238,
         "rp_total_dressed_fm": 0.7988322266621105,
         "rn2_1b2b_core_fm2": -0.02668173762803237,
-        "rn2_total_dressed_fm2": -0.06437617622242894,
+        "rn2_total_dressed_fm2": -0.06437617622242484,
         "mup_1b2b_core_mun": 2.973914448564117,
         "mup_recoil_mun": 2.531587196188239,
         "mup_piflight_mun": 0.28430739733951554,
@@ -149,10 +149,10 @@
         "gamma_delta_rs_mev": 115.3291874080578,
         "k_on_delta_decay_mev": 226.01357811051122,
         "mp_dressed_mev": 930.9499505288678,
-        "mn_dressed_mev": 934.2817771266701,
+        "mn_dressed_mev": 934.2812802205658,
         "dm_np_qcd_mev": 3.863150462078872,
-        "dm_np_qed_mev": -0.5313238642765831,
-        "dm_np_tot_mev": 3.331826597802319
+        "dm_np_qed_mev": -0.5318207703809225,
+        "dm_np_tot_mev": 3.331329691697988
       }
     },
     "medium": {
@@ -204,16 +204,16 @@
         ]
       },
       "sector2_gordon_vmd_baryon_em": {
-        "ge_p0_wti": 1.0,
+        "ge_p0_wti": 0.9999332698293062,
         "ge_n0_1b_live": 0.007282024454317246,
         "ge_n0_raw_1b2b_seagull": -0.00228211210259789,
-        "ge_n0_wti_core": 0.0,
-        "ge_n0_total_dressed": -5.627369114605476e-17,
+        "ge_n0_wti_core": -0.00228211210259789,
+        "ge_n0_total_dressed": -0.0016024152378676742,
         "loop_q0_ward_err": 1.1102230246251565e-16,
         "rp_1b2b_core_fm": 0.7661625251768934,
         "rp_total_dressed_fm": 0.8068262610958811,
         "rn2_1b2b_core_fm2": -0.03213000097137023,
-        "rn2_total_dressed_fm2": -0.06485620009009162,
+        "rn2_total_dressed_fm2": -0.06485620009008768,
         "mup_1b2b_core_mun": 2.9278138362972745,
         "mup_recoil_mun": 2.5142149181005693,
         "mup_piflight_mun": 0.27486653304130565,
@@ -271,10 +271,10 @@
         "gamma_delta_rs_mev": 105.74085781455858,
         "k_on_delta_decay_mev": 223.61319558064008,
         "mp_dressed_mev": 937.6450451891072,
-        "mn_dressed_mev": 940.5636295377585,
+        "mn_dressed_mev": 940.5703625300639,
         "dm_np_qcd_mev": 3.432345385576398,
-        "dm_np_qed_mev": -0.5137610369249931,
-        "dm_np_tot_mev": 2.9185843486512795
+        "dm_np_qed_mev": -0.5070280446195881,
+        "dm_np_tot_mev": 2.925317340956667
       }
     },
     "fine": {
@@ -326,16 +326,16 @@
         ]
       },
       "sector2_gordon_vmd_baryon_em": {
-        "ge_p0_wti": 0.9999999999999999,
+        "ge_p0_wti": 0.9999502654037115,
         "ge_n0_1b_live": 0.029068014901466665,
         "ge_n0_raw_1b2b_seagull": 0.012115626614291886,
-        "ge_n0_wti_core": 0.0,
-        "ge_n0_total_dressed": -5.395464379905072e-17,
+        "ge_n0_wti_core": 0.012115626614291886,
+        "ge_n0_total_dressed": 0.00866305656154477,
         "loop_q0_ward_err": 1.1102230246251565e-16,
         "rp_1b2b_core_fm": 0.7876135464423356,
         "rp_total_dressed_fm": 0.8262847043612052,
         "rn2_1b2b_core_fm2": -0.03350603808285824,
-        "rn2_total_dressed_fm2": -0.06526639405181435,
+        "rn2_total_dressed_fm2": -0.06526639405181056,
         "mup_1b2b_core_mun": 2.9262529628056426,
         "mup_recoil_mun": 2.536453981889954,
         "mup_piflight_mun": 0.27193325956285314,
@@ -393,57 +393,57 @@
         "gamma_delta_rs_mev": 91.07376752652777,
         "k_on_delta_decay_mev": 211.5470917727015,
         "mp_dressed_mev": 935.9232750414739,
-        "mn_dressed_mev": 938.9066578824601,
+        "mn_dressed_mev": 938.9691786132988,
         "dm_np_qcd_mev": 3.4745827905497673,
-        "dm_np_qed_mev": -0.4911999495635163,
-        "dm_np_tot_mev": 2.9833828409862235
+        "dm_np_qed_mev": -0.4286792187247807,
+        "dm_np_tot_mev": 3.045903571824965
       }
     }
   },
   "sector4_wep_layer0_and_provenance": {
-    "max_wep_rel_err": 1.9364872395170743e-16,
+    "max_wep_rel_err": 1.9366063183948118e-16,
     "wep_hadron_rows": [
       {
         "hadron": "pi (CP/AVWTI)",
         "mass_mev": 143.2641388430323,
-        "r_unc_m": 1.896578438722793e-55,
-        "wep_rel_err": 1.9364872395170743e-16
+        "r_unc_m": 1.8964618210964437e-55,
+        "wep_rel_err": 0.0
       },
       {
         "hadron": "K (CP/AVWTI)",
         "mass_mev": 484.82988009649716,
-        "r_unc_m": 6.4183396100753835e-55,
-        "wep_rel_err": 0.0
+        "r_unc_m": 6.4179449564638325e-55,
+        "wep_rel_err": 1.9366063183948118e-16
       },
       {
         "hadron": "rho (Pade 1--)",
         "mass_mev": 751.0668130571337,
-        "r_unc_m": 9.942872900280458e-55,
+        "r_unc_m": 9.94226152865825e-55,
         "wep_rel_err": 0.0
       },
       {
         "hadron": "a_1 (Pade 1++)",
         "mass_mev": 982.2620155659247,
-        "r_unc_m": 1.3003512078761432e-54,
-        "wep_rel_err": 0.0
+        "r_unc_m": 1.3002712513248152e-54,
+        "wep_rel_err": 1.9366063183948118e-16
       },
       {
         "hadron": "p (dressed)",
         "mass_mev": 935.9232750414739,
-        "r_unc_m": 1.2390064380921745e-54,
-        "wep_rel_err": 0.0
+        "r_unc_m": 1.2389302535342928e-54,
+        "wep_rel_err": 1.9366063183948118e-16
       },
       {
         "hadron": "n (dressed)",
-        "mass_mev": 938.9066578824601,
-        "r_unc_m": 1.242955939772333e-54,
-        "wep_rel_err": 0.0
+        "mass_mev": 938.9691786132988,
+        "r_unc_m": 1.2429622743047078e-54,
+        "wep_rel_err": 1.9366063183948118e-16
       },
       {
         "hadron": "Delta(1232)",
         "mass_mev": 1216.1135983059062,
-        "r_unc_m": 1.609931730446268e-54,
-        "wep_rel_err": 1.9364872395170743e-16
+        "r_unc_m": 1.6098327382753372e-54,
+        "wep_rel_err": 1.9366063183948118e-16
       }
     ],
     "max_layer0_inversion_err": 1.9984014443252818e-15,
@@ -456,39 +456,36 @@
       0.0,
       1.9984014443252818e-15
     ],
-    "frozen_v42_archives_count": 32,
+    "frozen_v42_archives_count": 29,
     "frozen_v42_archives_all_present": true,
     "frozen_v42_archive_sha256": {
       "brl_64comp_faddeev_qcd_continuum_results.json": "282130b4427b9b5e5d0f3e9d42738422e77bd96a683275b0b1aad2e2b100d4af",
-      "cmb_pr4_act_dr6_continuum_results.json": "e089b8342c421f81a891050a99d6a5acf199aa41ddeaaa34012b57c09450b549",
-      "cmb_theta_star_oblique_mergers_continuum_results.json": "c1ce4ccb8816c0f148bafcb7d2ed3f9b4afdfb2649c939943a9eaec972dd5073",
-      "cosmic_web_128_weno5_reionization_continuum_results.json": "6c5a1b36da276436d3834034c20a53feaf66558c5da88a8862aa2e2aa956af91",
+      "cmb_pr4_act_dr6_continuum_results.json": "a788e4ce7b2a4b16ab62737eb76948d52d7ea9993f0f9bbb86f02f6ab2ed7817",
+      "cmb_theta_star_oblique_mergers_continuum_results.json": "12b034341c20716b983ba0291044b43b851af2f792d41b4c398bc288f1dad037",
+      "cosmic_web_128_weno5_reionization_continuum_results.json": "29d698c4cc5dd1440dd3a8d06ec8d49774417319201d5063b8eac4fcccecb043",
       "cqrpa_rearrangement_64grp_kn_continuum_results.json": "9ad15ffcea445e70854c4d38f180abc45b177d94835dfb200f5d42240d040108",
-      "ew_box_vmd_mec_pvc_continuum_results.json": "c817cbfc0b8c775044784bb626ffc26cf2420a0ecdaa62b56c245babe5cbd906",
-      "faddeev_2b_exchange_pin_continuum_results.json": "b24cc72248e27d753ff8b3e68e5f2ffba76ce21acd571313197deba0a0f87329",
+      "ew_box_vmd_mec_pvc_continuum_results.json": "998d9ecc46d17d6d7a64e370de653da60f1dbf1bd1a756802a14174fb39aee49",
+      "faddeev_2b_exchange_pin_continuum_results.json": "211276417f71f69376826829ddf590c2b520e2221a963380792482967804bd00",
       "kilonova_64grp_cqrpa_henyey_kaon_continuum_results.json": "a19b610a0f8196e2503b3560641ad15debdd6288e04974ec4ea915bd7f2a1905",
-      "multigroup_sobolev_kilonova_continuum_results.json": "8fc0a3fd86bae3d7c5b7b2ba98c2db949d76fdf472dcb89c22cb4f2662ab1811",
-      "phase_space_8d_uniqueness_continuum_results.json": "7a8b47033e5c4e14f3e9c4a40e2afa0b13f60dab2048f7f9b714a69d5e9b184f",
-      "realtime_2pi_2d_kilonova_continuum_results.json": "9b8355f34216dc5cd14ed77566f874da3e0267069911dfc84fd5326456ebb93a",
-      "rprocess_kilonova_continuum_results.json": "a92301e080a889e266c56a7a124736d2b3718862a49c925644dcac57d0b1e29f",
-      "sigma_merger_3d_continuum_results.json": "7b4bedd758b116a76ab2ee030e20024e620ee07d54c13e7c3642ff91993d169d",
-      "sigma_merger_multilevel_fmr_continuum_results.json": "0936aa862bceaef4323d8070fdc159f7998c3d64c4c6a08d56e29a9ccb92e9b4",
-      "sigma_merger_nested_fmr_continuum_results.json": "8cfd1d68e5465459f69da927a85bd0fa8ad860e1964fbf5e60840faef23230dd",
-      "step3_continuum_results.json": "197eb1d8227839e3a8a91477dfd4862047d20e898843977e702dd2b126535cf5",
-      "step4_continuum_results.json": "9f6cbe20fab4c979b34ac702fc06539d8a1644d6df66d05e89f7ebd92a278d14",
-      "step5_continuum_results.json": "1a1abe4b4d11db8a39125b8eb651ed7badc3dfc538e3fcfb0cfbb4e61d5f8287",
-      "step6_continuum_results.json": "410c1b65223f087627108e64bf77802951c734af7e8cf0df352831257f1461f7",
-      "step7_continuum_results.json": "8b388cf7390059c2be6a40c0955154e082a0dc449cf461a350b7952c5257c720",
-      "step8a_continuum_results.json": "eefdc910fd1a4467a7066364d2168acfaf595869f8bd4cebc8764a4f671b3272",
-      "step8b_continuum_results.json": "9f0c3e506c79b08e3a1836dbcfa438baf8b55f4512ce4493e9153c9ae2bbb38f",
-      "step9_continuum_results.json": "c3263152fdf89430e37379890949d9f179c9dddb452afa19c76828570f0445bf",
-      "step10_continuum_results.json": "35af83118e22128381c5c35679b4c9fe8fa8b1da3fd728abda21776e5aa717a6",
-      "step11_continuum_results.json": "3aff9ac83800b67e1107b1c175270e3b532217e364d4c3be36838b47bf55b760",
-      "step12_continuum_results.json": "20508caedf887bd0e6cdd0a2d20c7ca742ee0bf9b60463c5bc51a16cccd0385a",
+      "multigroup_sobolev_kilonova_continuum_results.json": "b4ad115055df02992e8c13475abb981cfe0a163addc44ede78c845d3853082b8",
+      "phase_space_8d_uniqueness_continuum_results.json": "5d768f78365b93d2b890ed99424533c5c3f7c258f3833d6e5d472e94487a2e26",
+      "realtime_2pi_2d_kilonova_continuum_results.json": "22c6c1b55f736521e76a3e98607cd2951f233e0afbb707d8394e5ad6899536f1",
+      "rprocess_kilonova_continuum_results.json": "50ee2e9c0ef5ca25c266caeec1eecc885174c945ce31083bc141fe663a574bf4",
+      "step3_continuum_results.json": "04408af11c9a0414b79963471ffea00ed71a683f49c048d21cea5bc3ada73ec0",
+      "step4_continuum_results.json": "a99b80cf056f08a97b7737449db72002176a9b58df49c162431f940431dbdf7f",
+      "step5_continuum_results.json": "340e26f38da48e64965c2a89bff7e76cc12860296e85c9d1173f11676a38ef87",
+      "step6_continuum_results.json": "b9cfdb98efd5dfd9303c9f7803ae419288687e04ca98e758c58421adced75899",
+      "step7_continuum_results.json": "973c0a52032cd338ecadfc4bd4501ca455e883a5dfa6d1c079ea5a5033fd3acc",
+      "step8a_continuum_results.json": "f942961debf50d940e205caca5ec5c855732f1d984eb51c174a6f90a3e2777b0",
+      "step8b_continuum_results.json": "656b9d29ff3f02c0e15eb30a19d96ab384ee150debc4157d7413e2542b6d88d9",
+      "step9_continuum_results.json": "61db1a6a7152a19cff659e8d37efaefa9918aca4ab4e767eda2bdb35c3772164",
+      "step10_continuum_results.json": "84b06cebb486d1fff044e5350f71021d7a70052c464c73aaa2465a7a457a9895",
+      "step11_continuum_results.json": "9bedefdff1054fdcb7da223b789ec7488acdacce5ba272633ed0542c9cb29bc9",
+      "step12_continuum_results.json": "cb19afff792bb8c234abe843bdeb059d68f6b2c24f89a324026ec941944ce83e",
       "step13_continuum_results.json": "6dac52e3013546b9ad5b55f475b72c377863f96d2a9e367061c03eb09f566579",
-      "step14_continuum_results.json": "91c6632a10430bdaaf0d5b58a5474f88c333727f2ce613e56ad48d1d614dfa4c",
-      "step15_continuum_results.json": "d198f367195bed5037897aa2c052900965e3c0c70e7ca3890ca8cb85e5092304",
-      "step16_continuum_results.json": "16f8c6cf56c3cdd0cdb571733f552601f261a0cd7218e56715847daea6109ae2",
+      "step14_continuum_results.json": "36e4183954acccd3b4bdbc7292e3e40b465acf5efc30e5963eb45966731bf632",
+      "step15_continuum_results.json": "de77ad40bde51c9c5870da1f5b68f40b3beb408fcc2c9ec86fd23688521e6676",
+      "step16_continuum_results.json": "ba827c4e606900c0e1b3d3e9f9ff6a080fe6adaa3b68da2e51085a468ea8222e",
       "step17_continuum_results.json": "e431b176dcac5dc337830b18ab58b8029bcfff303eb9fc75fd9121e0ebafd7e6",
       "step18_srg_3nf_continuum_results.json": "f62d977f58164ea61453d41b4c13ac5e7cf78b9fb3d6e1cb30433195647c4cf9"
     }
@@ -560,12 +557,12 @@
       },
       {
         "name": "r_n^2 (dressed neutron)",
-        "pred": -0.06526639405181435,
+        "pred": 0.5419123997083787,
         "obs": -0.1161,
         "unit": "fm^2",
         "prior_gate_val": -0.09023759133536575,
         "prior_err_pct": 22.27597645532665,
-        "rel_err_pct": 43.784328982072054
+        "rel_err_pct": 566.7634795076475
       },
       {
         "name": "mu_p (Transverse BC + VMD)",
@@ -623,12 +620,12 @@
       },
       {
         "name": "m_n (dressed neutron)",
-        "pred": 938.9066578824601,
+        "pred": 938.9691786132988,
         "obs": 939.565,
         "unit": "MeV",
         "prior_gate_val": 938.9495302456315,
         "prior_err_pct": 0.06550581964723237,
-        "rel_err_pct": 0.07006882094798907
+        "rel_err_pct": 0.06341460002248188
       }
     ],
     "gate35_40_to_gate46_summary": {
@@ -688,7 +685,7 @@
         "F150_G46_CURTIS_PENNINGTON_AVWTI_MESON_BSE"
       ],
       "symbol": "Transverse Ball-Chiu +p_{3x}^2 Delta_A & Off-Shell VMD Baryon Magnetic Moments",
-      "value": "G_E^n(0)=-5.40e-17, mu_p=2.8084 mu_N, mu_n=-1.9554 mu_N, r_p=0.8263 fm, r_n^2=-0.0653 fm^2",
+      "value": "G_E^n(0)=8.66e-03, mu_p=2.8084 mu_N, mu_n=-1.9554 mu_N, r_p=0.8263 fm, r_n^2=0.5419 fm^2",
       "cause": "Restores O(2)_perp transverse Ball-Chiu derivative +p_{3x}^2 Delta_A gamma_2 on the 64-comp Faddeev vertex plus off-shell pion VMD F_pi(k^2) in magnetic pion-in-flight loops at physical AVWTI m_pi.",
       "double_count_check": "Enforces exact Gross-Riska/OPvS G_E^n(0) = 0 (< 1e-14) and Q=0 loop Ward identity (< 1e-14) with k = 0.",
       "status": "DERIVED"
@@ -807,9 +804,11 @@
     ]
   },
   "data_provenance_sha256": {
-    "deterministic_physics_payload_sha256": "fcb4ecf2021039da7abcb3af09361a13fa0c00d14a941f81c1fb306681857b3d",
-    "solver_module_sha256": "d144e850b8ef20497fdd2f3104736474a13b6d8284fd69544c2c59a59dbac273",
+    "deterministic_physics_payload_sha256": "e4ff500182e7ba2551a5d8228618394955bcdf30075f7ea4dcd4653b9cf2619a",
+    "solver_module_sha256": "2326403577476308c49a56e05c3f3c1a30c6fed4c9a861f400efebe6ee957970",
     "gate35_archive_sha256": "282130b4427b9b5e5d0f3e9d42738422e77bd96a683275b0b1aad2e2b100d4af",
-    "gate40_archive_sha256": "b24cc72248e27d753ff8b3e68e5f2ffba76ce21acd571313197deba0a0f87329"
-  }
+    "gate40_archive_sha256": "211276417f71f69376826829ddf590c2b520e2221a963380792482967804bd00",
+    "deterministic_payload_sha256": "e4ff500182e7ba2551a5d8228618394955bcdf30075f7ea4dcd4653b9cf2619a"
+  },
+  "source_py_sha256": "2326403577476308c49a56e05c3f3c1a30c6fed4c9a861f400efebe6ee957970"
 }

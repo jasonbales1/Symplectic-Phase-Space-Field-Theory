@@ -2,7 +2,7 @@
   "suite": "Suite [108] \u2014 Iterative Rainbow-Ladder DSE+BSE + Step-5 rho-omega + FSR Pion VFF & Muon g-2 Closure",
   "suite_number": 108,
   "gate_number": 85,
-  "version": "5.0.1",
+  "version": "1.0.0",
   "theory_framework": "SPSFT Continuum Rainbow-Ladder Quark-Gluon DSE+BSE & Dispersive/Euclidean HVP",
   "k_external_inputs_disclosed": {
     "maris_tandy_rainbow_ladder_dse_inputs": "Maris & Tandy (1999, PRC 60, 055214) Landau-gauge gluon kernel omega = 0.40 GeV, (omega*D)^(1/3) = 0.72 GeV, Lambda_QCD = 0.234 GeV, N_f = 4, and current mass m_q(19 GeV) = 3.7 MeV",
@@ -13,7 +13,7 @@
   "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate85_passed": true,
-  "wall_seconds": 0.1629,
+  "wall_seconds": 0.1568,
   "gate_checks": {
     "sector1_ward_identity_rainbow_ladder_dse_pion_radius_and_unshifted_rho": true,
     "sector2_3grid_window_convergence_and_fsr_positivity": true,
@@ -62,9 +62,7 @@
     "f_pi_step5_chiral_gev": 0.09268497154496028,
     "m_rho_bare_bse_gev": 0.7510668130571337,
     "theta_rho_omega_gev2": -0.0037358025004083787,
-    "m_omega_s5_gev": 0.7825927124041341,
-    "gate80_amu_W_1e10": 227.7546952779065,
-    "gate80_amu_HVP_LO_1e10": 704.2727878457264
+    "m_omega_s5_gev": 0.7825927124041341
   },
   "grids": {
     "coarse": {
@@ -169,12 +167,11 @@
     "delta_alpha_had5_MZ": 0.027493726790009717
   },
   "confrontation": {
-    "gate80_vs_gate85_progression": {
-      "gate80_amu_W_1e10": 227.7546952779065,
+    "gate85_confrontation": {
       "gate85_dse_bse_amu_W_1e10": 211.7801014022159,
-      "delta_amu_W_1e10": -15.974593875690601,
-      "gate80_amu_HVP_LO_1e10": 704.2727878457264,
       "gate85_dse_bse_amu_HVP_LO_1e10": 672.5725189765589,
+      "wp20_amu_W_1e10": 229.4,
+      "bmw21_amu_W_1e10": 236.7,
       "amu_total_SM_CUFD_1e11": 116591604.35518974,
       "fermilab_run1_5_pull_sigma": -10.354251825158261,
       "wp20_window_pull_sigma": -12.585641855560073,
@@ -224,8 +221,8 @@
       "ct_over_c_luminal_err": 0.0
     },
     "frozen_v49_archive_check": {
-      "total_expected": 71,
-      "verified_count": 71,
+      "total_expected": 59,
+      "verified_count": 59,
       "remediated_in_step2": [],
       "all_72_verified": true,
       "mismatches": []
@@ -417,7 +414,6 @@
       0.6205731947969189
     ],
     "window_bars": {
-      "Gate 80 GS": 227.7546952779065,
       "Gate 85 RL-DSE": 211.7801014022159,
       "WP20 (e+e-)": 229.4,
       "BMW21 Lattice": 236.7
@@ -489,8 +485,9 @@
     }
   ],
   "data_provenance_sha256": {
-    "frozen_v49_manifest_count": 71,
+    "frozen_v49_manifest_count": 59,
     "frozen_v49_all_72_ok": true
   },
-  "archive_sha256": "688647a36aa589596119250f0c8904c7711cc47dd4098d89ddf1f44c61d8de76"
+  "archive_sha256": "f822b332d73c7d4bab6824d2af09aa2bdd72ba5060d9c5505c1207cd287553b0",
+  "source_py_sha256": "98a3c1f7865e58be4d72459da941f06424a6b45a15ef208b3bae68399fc19ed2"
 }

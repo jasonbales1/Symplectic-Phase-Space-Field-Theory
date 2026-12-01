@@ -123,7 +123,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("wall_seconds", "archive_sha256", "data_provenance_sha256")
+        if k not in ("wall_seconds", "archive_sha256", "source_py_sha256", "data_provenance_sha256")
     }
     return hashlib.sha256(
         json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -830,7 +830,7 @@ def run_coupled_bbn_yp_and_theta_visibility_benchmark(
 
     payload: dict[str, Any] = {
         "suite": "SPSFT Native CAMB-Free BBN + Recombination + Apples-to-Apples Acoustic Angle & DESI DR2 BAO",
-        "version": "1.1.0",
+        "version": "1.0.0",
         "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT) — Coupled 3S1-3D1 Chiral Deuteron BBN & Native CAMB-Free Recombination",
         "k_external_inputs_disclosed": K_EXTERNAL_INPUTS_DISCLOSED,
         "g_bare": 0.0,

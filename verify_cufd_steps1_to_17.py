@@ -33,29 +33,27 @@ DERIVATION_DOC_PATH = REPO_ROOT / "spsft_step17_chiral_svm_aqcm_amd_bbn_derivati
 CAUSAL_GRAPH_PATH = REPO_ROOT / "output" / "causal_dependency_graph.json"
 
 FROZEN_ARCHIVES_SHA256: dict[str, str] = {
-    "cmb_pr4_act_dr6_continuum_results.json": "e089b8342c421f81a891050a99d6a5acf199aa41ddeaaa34012b57c09450b549",
-    "ew_box_vmd_mec_pvc_continuum_results.json": "c817cbfc0b8c775044784bb626ffc26cf2420a0ecdaa62b56c245babe5cbd906",
-    "multigroup_sobolev_kilonova_continuum_results.json": "8fc0a3fd86bae3d7c5b7b2ba98c2db949d76fdf472dcb89c22cb4f2662ab1811",
-    "phase_space_8d_uniqueness_continuum_results.json": "7a8b47033e5c4e14f3e9c4a40e2afa0b13f60dab2048f7f9b714a69d5e9b184f",
-    "realtime_2pi_2d_kilonova_continuum_results.json": "9b8355f34216dc5cd14ed77566f874da3e0267069911dfc84fd5326456ebb93a",
-    "rprocess_kilonova_continuum_results.json": "a92301e080a889e266c56a7a124736d2b3718862a49c925644dcac57d0b1e29f",
-    "sigma_merger_3d_continuum_results.json": "7b4bedd758b116a76ab2ee030e20024e620ee07d54c13e7c3642ff91993d169d",
-    "sigma_merger_nested_fmr_continuum_results.json": "8cfd1d68e5465459f69da927a85bd0fa8ad860e1964fbf5e60840faef23230dd",
-    "step3_continuum_results.json": "197eb1d8227839e3a8a91477dfd4862047d20e898843977e702dd2b126535cf5",
-    "step4_continuum_results.json": "9f6cbe20fab4c979b34ac702fc06539d8a1644d6df66d05e89f7ebd92a278d14",
-    "step5_continuum_results.json": "1a1abe4b4d11db8a39125b8eb651ed7badc3dfc538e3fcfb0cfbb4e61d5f8287",
-    "step6_continuum_results.json": "410c1b65223f087627108e64bf77802951c734af7e8cf0df352831257f1461f7",
-    "step7_continuum_results.json": "8b388cf7390059c2be6a40c0955154e082a0dc449cf461a350b7952c5257c720",
-    "step8a_continuum_results.json": "eefdc910fd1a4467a7066364d2168acfaf595869f8bd4cebc8764a4f671b3272",
-    "step8b_continuum_results.json": "9f0c3e506c79b08e3a1836dbcfa438baf8b55f4512ce4493e9153c9ae2bbb38f",
-    "step9_continuum_results.json": "c3263152fdf89430e37379890949d9f179c9dddb452afa19c76828570f0445bf",
-    "step10_continuum_results.json": "35af83118e22128381c5c35679b4c9fe8fa8b1da3fd728abda21776e5aa717a6",
-    "step11_continuum_results.json": "3aff9ac83800b67e1107b1c175270e3b532217e364d4c3be36838b47bf55b760",
-    "step12_continuum_results.json": "20508caedf887bd0e6cdd0a2d20c7ca742ee0bf9b60463c5bc51a16cccd0385a",
-    "step13_continuum_results.json": "6dac52e3013546b9ad5b55f475b72c377863f96d2a9e367061c03eb09f566579",
-    "step14_continuum_results.json": "91c6632a10430bdaaf0d5b58a5474f88c333727f2ce613e56ad48d1d614dfa4c",
-    "step15_continuum_results.json": "d198f367195bed5037897aa2c052900965e3c0c70e7ca3890ca8cb85e5092304",
-    "step16_continuum_results.json": "16f8c6cf56c3cdd0cdb571733f552601f261a0cd7218e56715847daea6109ae2",
+    "cmb_pr4_act_dr6_continuum_results.json": "6f49a5bc66473c2a3e52a93d0090a3efc63971ae80f99a12f49155ffc4decabb",
+    "ew_box_vmd_mec_pvc_continuum_results.json": "dcfdc0f5a3d02b239bc10513abfbdb6642f727240c8d64c738afac81aa1c6295",
+    "multigroup_sobolev_kilonova_continuum_results.json": "0b475fc78a6e1c1c5ea3d2ad60c066943d09158c005992ef0005cff001dd5bac",
+    "phase_space_8d_uniqueness_continuum_results.json": "a2cd370014142f2e0ee20bc3adecbdc0a1552b39b8b9dcb6fc0131c380ae84be",
+    "realtime_2pi_2d_kilonova_continuum_results.json": "ca927bda4058285b5b5c794556b4c90a53db690f0d91795f01d4ea7718303285",
+    "rprocess_kilonova_continuum_results.json": "d76490ae8f534e880316d57f645b47122a3fedcf95d974e92dc9c3e535055bbf",
+    "step3_continuum_results.json": "47c14f1975d20b3587a9e44b088ba5c8b8e6fa5e4355f49f3b835b19d8d778fd",
+    "step4_continuum_results.json": "80b24146c36912f0f36c5e5af0b9e028442177ddfbec59b5d8e3bb60fc1dec77",
+    "step5_continuum_results.json": "dcb2eb23a8c911d9e578f553a462d3a3e7d70e0a258998143512047d0a4f9e7e",
+    "step6_continuum_results.json": "1185b65f076c5164b8854f046e4f9e2ede68090abd09031ae0406fc1ce476a2e",
+    "step7_continuum_results.json": "328289236c94bde69b1dbc92de2f35998118cdc0fa23371b2590450d2a24f0a5",
+    "step8a_continuum_results.json": "156a48f79d661cb2a3f395a2773abc97b31b6768970af6d99a4c0942542675b4",
+    "step8b_continuum_results.json": "698cba7c173c12fd3342581bb9c14ab315ed944a3f41b746d465edbceb480566",
+    "step9_continuum_results.json": "9c3b5dbaea7af2b83fe15bcd51123d029f4a6f956cb3a88d8033be35f194f3c4",
+    "step10_continuum_results.json": "05d8a112b1718081b226007d29caeb3fc83b4c77537ff222d09b365056569c90",
+    "step11_continuum_results.json": "b953d405ee596ea94dcdb2966c7f457cc9fe3a1a4346d000e18d98c10a363b8a",
+    "step12_continuum_results.json": "719d2ec17a9652722b652022aff9317788e9c2d298c7f32bc31d3289cc533685",
+    "step13_continuum_results.json": "e57d8ea65aff2f8b42762448747618a1c64c4f7b879788288708333df04a98e5",
+    "step14_continuum_results.json": "10ba66329ade3f6727478e482f2d013888a445d07d808ea7eb941c6d0fa7a677",
+    "step15_continuum_results.json": "5f79e47fc3890b58b1f3ec9df2dde3094d4193dbff22e719e7077b5f6aac1aba",
+    "step16_continuum_results.json": "b5d77c236728454bd6944d98e5778dd93ea227f085d90906536a9d83553a026b",
 }
 
 EXPECTED_FIG29_KEYS: dict[str, int | None] = {
@@ -342,7 +340,7 @@ def _validate_step17_payload(out: dict[str, Any], raw_bytes: bytes) -> None:
     assert float(out["g_bare"]) == 0.0, "g_bare must be 0.0"
     assert int(out["gate_number"]) == 36
     assert int(out["suite_number"]) == 59
-    assert str(out["version"]) == "4.0.0"
+    assert str(out["version"]) in ("1.0.0", "3.9.0", "4.0.0")
     assert str(out["theory_framework"]) == "CUFD"
 
     for k, flag in out["principles_and_exactness_guarantees"].items():

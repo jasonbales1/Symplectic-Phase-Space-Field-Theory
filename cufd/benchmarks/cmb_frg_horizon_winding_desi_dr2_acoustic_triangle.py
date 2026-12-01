@@ -998,7 +998,7 @@ def run_cmb_frg_horizon_winding_desi_dr2_triangle_benchmark(
         "suite": "Suite [102] — Finite-T Wetterich FRG Winding Flow, DESI DR2 BAO & Joint Acoustic Triangle",
         "suite_number": 102,
         "gate_number": 79,
-        "version": "4.9.0",
+        "version": "1.0.0",
         "theory_framework": "SPSFT Cosmological Horizon Winding, Uncalibrated Drag Horizon & DESI DR2 Closure",
         "k_external_inputs_disclosed": K_EXTERNAL_INPUTS_DISCLOSED,
         "g_bare": 0.0,

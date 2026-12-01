@@ -1,6 +1,6 @@
 {
   "suite": "Suite [57] / Referee Gate 34: 1-Loop Electroweak gamma-W Box, Covariant VMD MEC-E2 Deuteron & Self-Consistent PVC Neutron-Skin Closure",
-  "version": "3.9.0",
+  "version": "1.0.0",
   "theory_framework": "CUFD",
   "elapsed_runtime_s": 82.6015127999708,
   "k_free_parameters": 0,
@@ -18,13 +18,13 @@
     "zero_g_wep_verified_across_all_sectors": true
   },
   "data_provenance_sha256": {
-    "step5_continuum_results.json": "1a1abe4b4d11db8a39125b8eb651ed7badc3dfc538e3fcfb0cfbb4e61d5f8287",
-    "step6_continuum_results.json": "410c1b65223f087627108e64bf77802951c734af7e8cf0df352831257f1461f7",
-    "step12_continuum_results.json": "20508caedf887bd0e6cdd0a2d20c7ca742ee0bf9b60463c5bc51a16cccd0385a",
-    "step13_continuum_results.json": "6dac52e3013546b9ad5b55f475b72c377863f96d2a9e367061c03eb09f566579",
-    "step14_continuum_results.json": "91c6632a10430bdaaf0d5b58a5474f88c333727f2ce613e56ad48d1d614dfa4c",
-    "step15_continuum_results.json": "d198f367195bed5037897aa2c052900965e3c0c70e7ca3890ca8cb85e5092304",
-    "deterministic_solver_sha256": "a60816a9481ded439882279d9afb228df3bb90b6c873edc4b45b95cafcab8262"
+    "step5_continuum_results.json": "dcb2eb23a8c911d9e578f553a462d3a3e7d70e0a258998143512047d0a4f9e7e",
+    "step6_continuum_results.json": "1185b65f076c5164b8854f046e4f9e2ede68090abd09031ae0406fc1ce476a2e",
+    "step12_continuum_results.json": "719d2ec17a9652722b652022aff9317788e9c2d298c7f32bc31d3289cc533685",
+    "step13_continuum_results.json": "e57d8ea65aff2f8b42762448747618a1c64c4f7b879788288708333df04a98e5",
+    "step14_continuum_results.json": "10ba66329ade3f6727478e482f2d013888a445d07d808ea7eb941c6d0fa7a677",
+    "step15_continuum_results.json": "5f79e47fc3890b58b1f3ec9df2dde3094d4193dbff22e719e7077b5f6aac1aba",
+    "deterministic_solver_sha256": "aba9ce644fc7cd367f5a3b6b25873a3e3d7dd8949e22c1ca1f61dfeb8d32ddc4"
   },
   "causal_ledger_entries": [
     {
@@ -1606,5 +1606,6 @@
       }
     }
   },
-  "all_gate34_passed": true
+  "all_gate34_passed": true,
+  "source_py_sha256": "7ef105af427c3c6dfc8dea97e2ff42764bb4442841c4cbce7a4916212d6c05e1"
 }

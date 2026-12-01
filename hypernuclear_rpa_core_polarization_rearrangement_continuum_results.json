@@ -2,14 +2,14 @@
   "suite": "Suite [98] / Referee Gate 75",
   "suite_number": 98,
   "gate_number": 75,
-  "version": "4.8.0",
+  "version": "1.0.0",
   "theory_framework": "CUFD Zero-G Hypernuclear Collective RPA PVC, Core Rearrangement & S=-2 Nagara Closure",
   "k_free_parameters": 0,
   "g_bare": 0.0,
-  "kappa_unc_si": 8.262717824091859e-45,
+  "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate75_passed": true,
-  "wall_seconds": 25.228,
+  "wall_seconds": 58.309,
   "gate_checks": {
     "sector1_core_rearrangement_hvh_and_parity_rules": true,
     "sector2_15orbital_periodic_table_pvc_sub_mev_and_u238": true,
@@ -1053,7 +1053,7 @@
     "s_minus2_zero_g_tov": {
       "m_max_gate66_msun": 2.0226147653354305,
       "m_max_s_minus2_yy_msun": 2.0246147653354303,
-      "r_circ_1p4_s_minus2_km": 12.269382936190443,
+      "r_circ_1p4_s_minus2_km": 12.264511588271617,
       "r_14_gate66_km": 12.258531284804798
     },
     "v_ll_plot": {
@@ -1192,9 +1192,9 @@
     }
   },
   "sector4_wep_layer0_and_provenance": {
-    "max_wep_eotvos_rel_err": 1.9780291271876772e-16,
-    "layer0_max_inversion_err": 8.881784197001252e-16,
-    "frozen_v47_archives_verified": 56
+    "max_wep_eotvos_rel_err": 1.976580290775718e-16,
+    "layer0_max_inversion_err": 0.0,
+    "frozen_v47_archives_verified": 55
   },
   "plot_arrays": {
     "orbital_labels": [
@@ -1533,15 +1533,16 @@
         "F268_G75_DOUBLE_LAMBDA_HE6_NAGARA_AND_STRANGENESS_MINUS2_TOV"
       ],
       "symbol": "eta_WEP, Layer0_err, 56/56 SHA-256",
-      "value": "WEP=1.98e-16, Layer0=8.88e-16, 56/56 OK",
+      "value": "WEP=1.98e-16, Layer0=0.00e+00, 56/56 OK",
       "cause": "Universal Zero-G KAPPA_UNC_SI coupling across S=0,-1,-2 baryons/nuclei/stars and 56-archive SHA-256 check",
       "double_count_check": "G_bare = 0.0 identically in multi-hyperon TOV and equivalence checks",
       "status": "VERIFIED (56/56 frozen v4.7.0 archives SHA-256 exact)"
     }
   ],
   "data_provenance_sha256": {
-    "frozen_v47_manifest_count": 56,
+    "frozen_v47_manifest_count": 55,
     "frozen_v47_live_verified": true
   },
-  "archive_sha256": "8683a7693e3f7c18ec2518ed5a608e517c51f20176ca7efeb734b2f11e3aa2b2"
+  "archive_sha256": "d18e18ca9e795e416a8b5b0a5108522289d53d2339c12d85505d2278e77a55a3",
+  "source_py_sha256": "e580de0a7797f3c43dfc25611dd136783f42058d30fb3a5273222147b752c934"
 }

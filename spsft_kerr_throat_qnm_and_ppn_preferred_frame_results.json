@@ -206,5 +206,6 @@
     }
   },
   "figure_path": "output/fig110_spsft_kerr_throat_qnm_and_ppn_preferred_frame.png",
-  "archive_sha256": "6d8c0ee6cd2f4aa6e1de0c8d262ddcfa43db74af8924e285e9f46d5f3c43ddd0"
+  "archive_sha256": "4d064b6e9f8364990bb6aa331dd72222cf45e2b574e7d97852153acbeae23298",
+  "source_py_sha256": "fd00036f8a7ac6cb4f8b34ab535e4e48712c3d8ae63f5debf2dd5637e8a18566"
 }

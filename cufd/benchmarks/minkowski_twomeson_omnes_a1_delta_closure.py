@@ -145,7 +145,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("wall_seconds", "archive_sha256", "data_provenance_sha256", "live_cache_check_s")
+        if k not in ("wall_seconds", "archive_sha256", "source_py_sha256", "data_provenance_sha256", "live_cache_check_s")
     }
     return hashlib.sha256(
         json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -872,7 +872,7 @@ def run_minkowski_twomeson_omnes_a1_delta_benchmark(force_recompute: bool = Fals
         "suite": "Suite [73] / Referee Gate 50 - Minkowskian Two-Meson Dispersive Cuts: Omnes/Frazer-Fulco EM Radii, rho-pi a_1(1260) & Coupled piN/piDelta g_A/Gamma_Delta",
         "suite_number": 73,
         "gate_number": 50,
-        "version": "4.4.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "k_free_parameters": 0,
         "g_bare": 0.0,

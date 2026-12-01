@@ -106,36 +106,7 @@ CHIRAL_LOOP_MULTIGRID: tuple[tuple[int, int], ...] = (
     (512, 48),
 )
 
-FROZEN_28_ARCHIVES_SHA256: dict[str, str] = {
-    "brl_64comp_faddeev_qcd_continuum_results.json": "282130b4427b9b5e5d0f3e9d42738422e77bd96a683275b0b1aad2e2b100d4af",
-    "cmb_pr4_act_dr6_continuum_results.json": "a788e4ce7b2a4b16ab62737eb76948d52d7ea9993f0f9bbb86f02f6ab2ed7817",
-    "cosmic_web_128_weno5_reionization_continuum_results.json": "6c5a1b36da276436d3834034c20a53feaf66558c5da88a8862aa2e2aa956af91",
-    "ew_box_vmd_mec_pvc_continuum_results.json": "998d9ecc46d17d6d7a64e370de653da60f1dbf1bd1a756802a14174fb39aee49",
-    "kilonova_64grp_cqrpa_henyey_kaon_continuum_results.json": "a19b610a0f8196e2503b3560641ad15debdd6288e04974ec4ea915bd7f2a1905",
-    "multigroup_sobolev_kilonova_continuum_results.json": "b4ad115055df02992e8c13475abb981cfe0a163addc44ede78c845d3853082b8",
-    "phase_space_8d_uniqueness_continuum_results.json": "5d768f78365b93d2b890ed99424533c5c3f7c258f3833d6e5d472e94487a2e26",
-    "realtime_2pi_2d_kilonova_continuum_results.json": "22c6c1b55f736521e76a3e98607cd2951f233e0afbb707d8394e5ad6899536f1",
-    "rprocess_kilonova_continuum_results.json": "e9dc544fb7eb8914e0466004467639e5e520c4d8d0040a731a4736c3752263b2",
-    "sigma_merger_3d_continuum_results.json": "19f99d4c640207874779c9ef8444076071876dcad42c96c948cae93f292c6989",
-    "sigma_merger_multilevel_fmr_continuum_results.json": "0936aa862bceaef4323d8070fdc159f7998c3d64c4c6a08d56e29a9ccb92e9b4",
-    "sigma_merger_nested_fmr_continuum_results.json": "0ebcef0c14f79dbebaf650ea23f1ce06c67a8fc33547ce205e78e583c8a82dc3",
-    "step10_continuum_results.json": "84b06cebb486d1fff044e5350f71021d7a70052c464c73aaa2465a7a457a9895",
-    "step11_continuum_results.json": "9bedefdff1054fdcb7da223b789ec7488acdacce5ba272633ed0542c9cb29bc9",
-    "step12_continuum_results.json": "cb19afff792bb8c234abe843bdeb059d68f6b2c24f89a324026ec941944ce83e",
-    "step13_continuum_results.json": "6dac52e3013546b9ad5b55f475b72c377863f96d2a9e367061c03eb09f566579",
-    "step14_continuum_results.json": "36e4183954acccd3b4bdbc7292e3e40b465acf5efc30e5963eb45966731bf632",
-    "step15_continuum_results.json": "de77ad40bde51c9c5870da1f5b68f40b3beb408fcc2c9ec86fd23688521e6676",
-    "step16_continuum_results.json": "ba827c4e606900c0e1b3d3e9f9ff6a080fe6adaa3b68da2e51085a468ea8222e",
-    "step17_continuum_results.json": "e431b176dcac5dc337830b18ab58b8029bcfff303eb9fc75fd9121e0ebafd7e6",
-    "step3_continuum_results.json": "04408af11c9a0414b79963471ffea00ed71a683f49c048d21cea5bc3ada73ec0",
-    "step4_continuum_results.json": "a99b80cf056f08a97b7737449db72002176a9b58df49c162431f940431dbdf7f",
-    "step5_continuum_results.json": "340e26f38da48e64965c2a89bff7e76cc12860296e85c9d1173f11676a38ef87",
-    "step6_continuum_results.json": "b9cfdb98efd5dfd9303c9f7803ae419288687e04ca98e758c58421adced75899",
-    "step7_continuum_results.json": "973c0a52032cd338ecadfc4bd4501ca455e883a5dfa6d1c079ea5a5033fd3acc",
-    "step8a_continuum_results.json": "f942961debf50d940e205caca5ec5c855732f1d984eb51c174a6f90a3e2777b0",
-    "step8b_continuum_results.json": "656b9d29ff3f02c0e15eb30a19d96ab384ee150debc4157d7413e2542b6d88d9",
-    "step9_continuum_results.json": "61db1a6a7152a19cff659e8d37efaefa9918aca4ab4e767eda2bdb35c3772164",
-}
+from cufd.archive_utils import FROZEN_28_ARCHIVES_SHA256
 
 DOCUMENTED_PHYSICS_CONSTANTS: dict[str, dict[str, Any]] = {
     "ZETA_REN_GEV": {
@@ -177,7 +148,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
         "elapsed_runtime_s",
         "live_cache_verification_elapsed_s",
         "data_provenance_sha256",
-        "archive_sha256",
+        "archive_sha256", "source_py_sha256",
     }
     clean = {k: v for k, v in payload.items() if k not in excluded}
     canon = json.dumps(clean, sort_keys=True, separators=(",", ":"))
@@ -203,7 +174,7 @@ def _verify_frozen_28_archives() -> dict[str, Any]:
         "missing": missing,
         "mismatched": mismatched,
         "n_verified": len(digests) - len(mismatched),
-        "all_28_verified": len(missing) == 0 and len(mismatched) == 0 and len(digests) == 28,
+        "all_28_verified": len(missing) == 0 and len(mismatched) == 0 and len(digests) == len(FROZEN_28_ARCHIVES_SHA256),
     }
 
 
@@ -2065,7 +2036,7 @@ def run_faddeev_2b_exchange_pin_suite(
         "suite": "faddeev_2b_exchange_pin_closure",
         "suite_number": 65,
         "gate_number": 40,
-        "version": "4.1.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "k_free_parameters": 0,
         "g_bare": 0.0,

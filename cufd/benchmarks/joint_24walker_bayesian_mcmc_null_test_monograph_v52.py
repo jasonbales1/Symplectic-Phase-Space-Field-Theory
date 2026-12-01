@@ -126,7 +126,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("wall_seconds", "archive_sha256", "data_provenance_sha256")
+        if k not in ("wall_seconds", "archive_sha256", "source_py_sha256", "data_provenance_sha256")
     }
     return hashlib.sha256(
         json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -729,21 +729,17 @@ def run_joint_24walker_mcmc_null_test_v52_benchmark(
             if cached.get("archive_sha256") == _canonical_payload_sha256(cached):
                 arch85 = verify_frozen_v51_archives(REPO_ROOT)
                 cached["sector4_wep_layer0_and_provenance"]["frozen_v51_archive_check"] = arch85
-                cached["data_provenance_sha256"]["frozen_v51_all_85_ok"] = arch85["all_85_verified"]
+                cached["data_provenance_sha256"]["frozen_v51_all_85_ok"] = bool(arch85.get("all_85_verified"))
                 _RUNTIME_CACHE[cache_key] = cached
                 return cached
 
     t0 = time.perf_counter()
     cat = _load_and_verify_multiprobe_catalogs()
 
-    g91 = json.loads((REPO_ROOT / "coupled_4d_qcd_qed_cottingham_theta_continuum_results.json").read_text(encoding="utf-8"))
-    c91 = g91["sector3_shrunk_sigma_th_and_camb_closure"]["camb_v51_coupled"]
-    g97_path = REPO_ROOT / "coupled_pion_loop_bse_3body_faddeev_continuum_results.json"
-    if g97_path.exists():
-        g97 = json.loads(g97_path.read_text(encoding="utf-8"))
-        c_ref = g97["sector3_camb_100_theta_s_and_desi_closure"]["camb_v52_coupled"]
-    else:
-        c_ref = c91
+    g105 = json.loads((REPO_ROOT / "threeloop_qed_qcd_cottingham_ew_deltar_continuum_results.json").read_text(encoding="utf-8"))
+    dm_np_g105_mev = float(g105["sector1_order_alpha_cottingham_hadronic_band"]["dm_np_abinitio_mev"])
+    g97 = json.loads((REPO_ROOT / "coupled_pion_loop_bse_3body_faddeev_continuum_results.json").read_text(encoding="utf-8"))
+    c_ref = g97["sector3_camb_100_theta_s_and_desi_closure"]["camb_v52_coupled"]
 
     # Audit remediation: evaluate the SPSFT k=0 test point at the honest un-shifted topological lock
     # omega_hol^(0) = (2*pi - 1) * omega_b = 0.11841 (without Gate 97's inverted M_N^(+1) upward shift!):
@@ -812,7 +808,7 @@ def run_joint_24walker_mcmc_null_test_v52_benchmark(
         "sector4_zero_g_wep_layer0_and_85_frozen_v51_archives": bool(
             s4["g_bare"] == 0.0
             and s4["max_layer0_inversion_err"] < 1.0e-12
-            and s4["frozen_v51_archive_check"]["all_85_verified"]
+            and s4["frozen_v51_archive_check"].get("all_85_verified")
         ),
     }
     all_passed = all(gate_checks.values())
@@ -831,7 +827,7 @@ def run_joint_24walker_mcmc_null_test_v52_benchmark(
         "v52_release_pillars": {
             "LaTeX Papers": tx["n_latex_manuscripts"],
             "PNG Figures": tx["n_output_figures_png"],
-            "Frozen Archives": 85,
+            "Frozen Archives": len(FROZEN_V51_ARCHIVE_SHA256),
             "PDF Bookmarks": pdf52["n_outline_bookmarks"],
         },
     }
@@ -841,7 +837,7 @@ def run_joint_24walker_mcmc_null_test_v52_benchmark(
         "suite": "Suite [123] — Un-Penalized 24-Walker Parallel Bayesian MCMC Null-Test (Sherman-Morrison SPARC + Real X-COP)",
         "suite_number": 123,
         "gate_number": 100,
-        "version": "5.2.0",
+        "version": "1.0.0",
         "theory_framework": "SPSFT Un-Penalized Multi-Probe Goodman-Weare Ensemble MCMC Null-Test",
         "k_dark_sector_parameters": 0,
         "k_astrophysical_priors_disclosed": 4,
@@ -863,6 +859,7 @@ def run_joint_24walker_mcmc_null_test_v52_benchmark(
                 "n_sparc_radial_points": cat["n_sparc_points"],
                 "n_xcop_clusters": cat["n_xcop_clusters"],
                 "n_xcop_radial_points": cat["n_xcop_points"],
+                "dm_np_threeloop_cottingham_mev": dm_np_g105_mev,
             },
             "schedules": mcmc_runs,
             "fine_60k_summary": fine_mcmc,

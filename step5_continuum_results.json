@@ -775,5 +775,6 @@
       "max_bvp_residual_all_states": 3.877067683507975e-06,
       "max_dyson_fixed_point_err_mev": 3.0879618861945346e-09
     }
-  ]
+  ],
+  "source_py_sha256": "282a1c3cb67253f59c1eeeaa59354f1f24afcfd3264e92eb8e8dd2d47909de30"
 }

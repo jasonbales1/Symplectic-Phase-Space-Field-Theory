@@ -286,12 +286,13 @@
     }
   },
   "figure_path": "output/fig115_spsft_papers1to3_boltzmann_mcmc_and_unified_rar_xcop.png",
-  "archive_sha256": "8f41429a290b47f98118a170f1104c1bbc7f0a0097d12cfe542da4f88cfcf740",
+  "archive_sha256": "5b328dfea9f672ee0d5cc698ef5e467a2ca9fe63cc7c60269a7bf97c9386cbff",
   "k_astrophysical_priors_disclosed": 4,
   "astrophysical_priors_disclosure": {
     "sparc_ups_disk_3p6_msun_lsun": 0.5,
     "sparc_ups_bulge_3p6_msun_lsun": 0.7,
     "sparc_per_galaxy_coherent_ml_scatter_ln_g": 0.18,
     "xcop_nonthermal_hydrostatic_scatter_frac": 0.16
-  }
+  },
+  "source_py_sha256": "c6195db5932919190c7e5c6958b750e89c06b011a31c24de892a438186e0f043"
 }

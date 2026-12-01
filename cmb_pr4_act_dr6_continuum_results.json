@@ -16501,5 +16501,6 @@
     "w_s1_holonomy_inverted": 6.283185307179586
   },
   "suite": "Suite [48] / Referee Gate 25: Official Planck PR4 + ACT DR6 High-ell Covariance Confrontation & Pre-Recombination Wavefront-Holonomy Perturbation ODE",
-  "version": "3.4.0"
+  "version": "1.0.0",
+  "source_py_sha256": "bbd4ae6ff7ce243734b6977f6639e3b64d3dad6b2ced8403fa6d53e096f79d59"
 }

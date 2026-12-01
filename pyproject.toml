@@ -8,7 +8,7 @@ version = "1.0.0"
 description = "Symplectic Phase-Space Field Theory (SPSFT): Unimodular Metric Emergence, Horizon Bose-Einstein Dynamics, and Clifford-Hosotani Phase-Space Boundary Conditions"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = { text = "MIT AND CC-BY-4.0" }
 authors = [
   { name = "Jason Bales", affiliation = "Independent Researcher" }
 ]
@@ -42,7 +42,9 @@ dependencies = [
   "pypdf>=4.0.0",
   "reportlab>=4.0.0",
   "Pillow>=10.0.0",
-  "mpmath>=1.3.0"
+  "mpmath>=1.3.0",
+  "sympy>=1.12.0",
+  "PyYAML>=6.0.1"
 ]
 
 [project.optional-dependencies]
@@ -58,14 +60,18 @@ Homepage = "https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory"
 Repository = "https://github.com/jasonbales1/Symplectic-Phase-Space-Field-Theory"
 
 [project.scripts]
-spsft-run-all = "run_all_tests:main"
+spsft-run-all = "spsft.selftest:main"
 
 [tool.setuptools]
 py-modules = ["run_all_tests"]
+include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["spsft*", "cufd*"]
+
+[tool.setuptools.package-data]
+cufd = ["data/**/*", "data/*"]
 
 [tool.pytest.ini_options]
 minversion = "7.0"

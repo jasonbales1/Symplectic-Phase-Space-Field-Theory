@@ -655,5 +655,6 @@
       "o16_td_intrinsic_q2_unc_over_mass_fm2": 4.210939680805425e-14,
       "o16_4p4h_prolate_q2_unc_over_mass_fm2": 1.6936266586060658
     }
-  ]
+  ],
+  "source_py_sha256": "282a1c3cb67253f59c1eeeaa59354f1f24afcfd3264e92eb8e8dd2d47909de30"
 }

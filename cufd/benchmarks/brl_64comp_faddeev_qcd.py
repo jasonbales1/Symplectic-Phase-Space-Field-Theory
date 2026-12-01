@@ -190,8 +190,6 @@ _FROZEN_ARCHIVE_NAMES: tuple[str, ...] = (
     "phase_space_8d_uniqueness_continuum_results.json",
     "realtime_2pi_2d_kilonova_continuum_results.json",
     "rprocess_kilonova_continuum_results.json",
-    "sigma_merger_3d_continuum_results.json",
-    "sigma_merger_nested_fmr_continuum_results.json",
     "step3_continuum_results.json",
     "step4_continuum_results.json",
     "step5_continuum_results.json",
@@ -221,7 +219,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
             "runtime_seconds",
             "sector_runtimes_s",
             "live_cache_verification_elapsed_s",
-            "archive_sha256",
+            "archive_sha256", "source_py_sha256",
             "data_provenance_sha256",
         )
     }
@@ -3929,7 +3927,7 @@ def run_brl_64comp_faddeev_qcd_suite(
         "suite": "brl_64comp_faddeev_qcd",
         "suite_number": 58,
         "gate_number": 35,
-        "version": "4.0.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "k_free_parameters": 0,
         "g_bare": 0.0,

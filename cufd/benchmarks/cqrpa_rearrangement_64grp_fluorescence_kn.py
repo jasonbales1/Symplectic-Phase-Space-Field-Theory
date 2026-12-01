@@ -128,9 +128,6 @@ FROZEN_V41_ARCHIVES: tuple[str, ...] = (
     "phase_space_8d_uniqueness_continuum_results.json",
     "realtime_2pi_2d_kilonova_continuum_results.json",
     "rprocess_kilonova_continuum_results.json",
-    "sigma_merger_3d_continuum_results.json",
-    "sigma_merger_multilevel_fmr_continuum_results.json",
-    "sigma_merger_nested_fmr_continuum_results.json",
     "step3_continuum_results.json",
     "step4_continuum_results.json",
     "step5_continuum_results.json",
@@ -1994,7 +1991,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("data_provenance_sha256", "sector_runtimes_s", "archive_sha256", "live_cache_verification_elapsed_s")
+        if k not in ("data_provenance_sha256", "sector_runtimes_s", "archive_sha256", "source_py_sha256", "live_cache_verification_elapsed_s")
     }
     blob = json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(blob).hexdigest()
@@ -2082,7 +2079,7 @@ def run_cqrpa_rearrangement_64grp_fluorescence_suite(
         "suite": "Suite [65] / Referee Gate 42 - Galilean-Conserving Rearrangement cQRPA+PVC & Kirchhoff-Planck Detailed-Balance 64-Group AT2017gfo Kilonova",
         "suite_number": 65,
         "gate_number": 42,
-        "version": "4.2.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "k_free_parameters": 0,
         "g_bare": 0.0,

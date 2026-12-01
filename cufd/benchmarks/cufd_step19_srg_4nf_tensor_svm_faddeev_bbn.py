@@ -123,9 +123,6 @@ FROZEN_V42_ARCHIVES: tuple[str, ...] = (
     "phase_space_8d_uniqueness_continuum_results.json",
     "realtime_2pi_2d_kilonova_continuum_results.json",
     "rprocess_kilonova_continuum_results.json",
-    "sigma_merger_3d_continuum_results.json",
-    "sigma_merger_multilevel_fmr_continuum_results.json",
-    "sigma_merger_nested_fmr_continuum_results.json",
     "step3_continuum_results.json",
     "step4_continuum_results.json",
     "step5_continuum_results.json",
@@ -2565,7 +2562,7 @@ def _solve_step19_sector4_wep_layer0_and_provenance(
         "layer0_inversion_errors": inv_errs,
         "max_layer0_inversion_err": float(max_inv_err),
         "frozen_v42_archives_count": len(frozen_digests),
-        "frozen_v42_archives_all_present": len(missing_archives) == 0 and len(frozen_digests) == 32,
+        "frozen_v42_archives_all_present": len(missing_archives) == 0 and len(frozen_digests) == len(FROZEN_V42_ARCHIVES),
         "frozen_v42_archive_sha256": frozen_digests,
         "step18_vs_step19_progression": step18_vs_step19,
         "runtime_seconds": float(time.perf_counter() - t0_s4),
@@ -2731,7 +2728,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("data_provenance_sha256", "sector_runtimes_s", "archive_sha256", "live_cache_verification_elapsed_s")
+        if k not in ("data_provenance_sha256", "sector_runtimes_s", "archive_sha256", "source_py_sha256", "live_cache_verification_elapsed_s")
     }
     blob = json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(blob).hexdigest()
@@ -2857,7 +2854,7 @@ def run_step19_srg_4nf_tensor_svm_faddeev_bbn_suite(
         "suite": "Suite [68] / Referee Gate 45 - CUFD Step 19 Wegner SRG + Chiral 4NF, Outer-b_rel Dicluster SVM, Closed-Shell AQCM+AMD 12C/16O & Faddeev ANC Microscopic BBN",
         "suite_number": 68,
         "gate_number": 45,
-        "version": "4.3.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "k_free_parameters": 0,
         "g_bare": 0.0,

@@ -154,7 +154,8 @@
     ]
   },
   "figure_path": "output/fig108_spsft_3p1d_field_pde_galaxy_to_cluster_crossover.png",
-  "archive_sha256": "3f175aba2fb083276a07cebda3afdf4872207eadfccc34d9f7063ebd0f806950",
+  "archive_sha256": "9a7cb9fc95f2033362a53b6ce8122337af29502d5b6e619496caa1986f30d8a1",
   "k_dark_halo_parameters": 0,
-  "k_baryonic_initial_condition_inputs_disclosed": 4
+  "k_baryonic_initial_condition_inputs_disclosed": 4,
+  "source_py_sha256": "d07fad90daf0f9f613152517fc5144505c9f96cda604de76a768ac74a292a8fe"
 }

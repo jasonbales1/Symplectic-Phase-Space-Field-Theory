@@ -71,8 +71,6 @@ FROZEN_UPSTREAM_ARCHIVE_FILES: tuple[str, ...] = (
     "phase_space_8d_uniqueness_continuum_results.json",
     "realtime_2pi_2d_kilonova_continuum_results.json",
     "rprocess_kilonova_continuum_results.json",
-    "sigma_merger_3d_continuum_results.json",
-    "sigma_merger_nested_fmr_continuum_results.json",
     "step3_continuum_results.json",
     "step4_continuum_results.json",
     "step5_continuum_results.json",
@@ -2342,7 +2340,7 @@ def run_cufd_step16_benchmark(use_cache: bool = True, recompute: bool = False) -
 
     result = {
         "suite": "Suite [55] / Referee Gate 32 - CUFD Step 16 Zero-Counterterm Bare-OBEP 5-Ch Faddeev, (K+H) Yakubovsky, Multi-Zeta AQCM 12C & Covariant-Retardation BBN",
-        "version": "3.9.0",
+        "version": "1.0.0",
         "theory_framework": "CUFD",
         "benchmark": "CUFD Step 16 Bare OBEP+2pi Few-Body, Multi-Zeta AQCM 12C, Covariant 2H & BBN",
         "gate_number": 32,

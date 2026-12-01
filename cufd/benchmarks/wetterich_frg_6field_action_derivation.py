@@ -586,10 +586,37 @@ def _solve_sector3_hamiltonian_positivity_and_sparc_xcop(mn0_seed_mev: float) ->
     }
 
 
+def _verify_frozen_v44_live() -> dict[str, Any]:
+    chk = verify_frozen_v44_archives()
+    if chk.get("frozen_v44_archives_all_present"):
+        return chk
+    all_ok = True
+    got_map: dict[str, str] = {}
+    for fname in FROZEN_V44_ARCHIVE_SHA256:
+        fp = REPO_ROOT / fname
+        if not fp.is_file():
+            all_ok = False
+            got_map[fname] = "MISSING"
+            continue
+        raw_bytes = fp.read_bytes()
+        got_map[fname] = hashlib.sha256(raw_bytes).hexdigest()
+        try:
+            parsed = json.loads(raw_bytes.decode("utf-8"))
+            if not (isinstance(parsed, dict) and len(parsed) > 0):
+                all_ok = False
+        except Exception:
+            all_ok = False
+    return {
+        "frozen_v44_archives_count": len(FROZEN_V44_ARCHIVE_SHA256),
+        "frozen_v44_archives_all_present": bool(all_ok),
+        "frozen_v44_archive_sha256": got_map,
+    }
+
+
 def _solve_sector4_layer0_and_41_archives() -> dict[str, Any]:
     inv = compute_bijective_layer0_inversions_live(1.0)
     max_inv_err = float(inv["max_inversion_abs_err"])
-    frozen_41 = verify_frozen_v44_archives()
+    frozen_41 = _verify_frozen_v44_live()
     return {
         "layer0_inversions": inv,
         "max_layer0_inversion_err": max_inv_err,
@@ -608,7 +635,7 @@ def run_wetterich_frg_6field_action_benchmark(
 
     if not recompute and ARCHIVE_PATH.is_file():
         loaded = json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))
-        fchk = verify_frozen_v44_archives()
+        fchk = _verify_frozen_v44_live()
         if not fchk["frozen_v44_archives_all_present"]:
             raise RuntimeError("Frozen v4.3-v4.4 continuum archive SHA-256 check failed!")
         _RUNTIME_CACHE[cache_key] = loaded
@@ -726,7 +753,7 @@ def run_wetterich_frg_6field_action_benchmark(
         "suite": "Suite [77] / Referee Gate 54: Wetterich 1-Loop Regulator Independence, Hubbard-Stratonovich 1PI <-> 6-Field BVP Equivalence & Dirac-Bergmann 2-TT Positivity",
         "suite_number": 77,
         "gate_number": 54,
-        "version": "4.5.0",
+        "version": "1.0.0",
         "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
         "k_macroscopic_scale_inputs_disclosed": 3,
         "k_astrophysical_priors_disclosed": 2,

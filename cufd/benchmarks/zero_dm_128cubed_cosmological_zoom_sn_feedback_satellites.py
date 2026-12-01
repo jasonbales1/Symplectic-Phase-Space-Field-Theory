@@ -106,7 +106,7 @@ def _canonical_payload_sha256(payload: dict[str, Any]) -> str:
     clean = {
         k: v
         for k, v in payload.items()
-        if k not in ("wall_seconds", "archive_sha256", "data_provenance_sha256")
+        if k not in ("wall_seconds", "archive_sha256", "source_py_sha256", "data_provenance_sha256")
     }
     return hashlib.sha256(
         json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -733,7 +733,7 @@ def run_zero_dm_128cubed_zoom_sn_satellites_benchmark(
         "suite": "Suite [121] — Genuine KDK Leapfrog 128^3 Zero-DM Disk Collapse, SN Feedback & Isotropic-vs-Filamentary Satellites",
         "suite_number": 121,
         "gate_number": 98,
-        "version": "5.2.0",
+        "version": "1.0.0",
         "theory_framework": "SPSFT Genuine Symplectic Leapfrog 128^3 6-Field QUMOND Hydrodynamics",
         "k_dark_halo_parameters": 0,
         "k_subgrid_feedback_priors_disclosed": 3,

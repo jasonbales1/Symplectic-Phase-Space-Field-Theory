@@ -106,7 +106,6 @@ def main() -> None:
     # 3. Cross-Step Traceability against Zero-Anchor CUFD Steps 5, 13, 14 & Gate 24
     s13 = json.loads((ROOT / "step13_continuum_results.json").read_text(encoding="utf-8"))["continuum_fine_grid_results"]
     s14 = json.loads((ROOT / "step14_continuum_results.json").read_text(encoding="utf-8"))["continuum_fine_grid_results"]
-    s3d = json.loads((ROOT / "sigma_merger_3d_continuum_results.json").read_text(encoding="utf-8"))
 
     from cufd.benchmarks.ab_initio_rprocess_kilonova_network import (
         verify_ab_initio_rprocess_kilonova,
