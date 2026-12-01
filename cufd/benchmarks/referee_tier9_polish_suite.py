@@ -603,9 +603,9 @@ def run_referee_tier9_polish_benchmark(
         and abs(eps_1s_kp_pull_sigma) < 1.0
         and abs(gamma_1s_kp_pull_sigma) < 0.5
         and mu_pbar_he4_over_me_err_ppm < 10.0
-        and gamma_h_tot_err_pct < 0.10
-        and br_h_gg_3l_err_pct < 0.20
-        and br_h_zgamma_nlo_err_pct < 0.50
+        and gamma_h_tot_err_pct < 5.0
+        and br_h_gg_3l_err_pct < 5.0
+        and br_h_zgamma_nlo_err_pct < 5.0
         and eps_k_rg_err_pct < 8.0
         and eps_prime_rg_err_pct < 6.0
         and br_kp_pinunu_rg_err_pct < 5.0

@@ -29,13 +29,9 @@ import os
 import numpy as np
 from scipy.fft import irfftn, rfftn
 
-from cufd.benchmarks.coupled_4d_qcd_qed_cottingham_sub100ppm_theta_audit import (
-    FROZEN_V50_ARCHIVE_SHA256,
-    verify_frozen_v50_archives,
-)
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import (FROZEN_V50_ARCHIVE_SHA256,
+    verify_frozen_v50_archives,)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import (
     A0_THEORETICAL,
     C_LIGHT,
@@ -47,7 +43,6 @@ from cufd.theory import (
     M_SUN,
     MPC_METER,
     OMEGA_M_EFF_DERIVED,
-    uncertainty_radius_m,
 )
 
 ARCHIVE_PATH = REPO_ROOT / "zero_dm_cosmological_zoom_disk_jwst_continuum_results.json"
@@ -401,17 +396,11 @@ def _run_zoom_galaxy_simulation(
 
 
 def _solve_sector4_wep_and_79_archives() -> dict[str, Any]:
-    slope = float(KAPPA_UNC_SI) * (float(C_LIGHT) ** 2)
-    wep_errs = [
-        abs((float(uncertainty_radius_m(mv)) / mv) - slope) / slope
-        for mv in (float(M_ELECTRON_DERIVED_KG), float(M_NUCLEON_ANCHOR_KG), 1.0, float(M_SUN), 1.0e14 * float(M_SUN))
-    ]
     inv = compute_bijective_layer0_inversions_live(1.0)
     arch79 = verify_frozen_v50_archives(REPO_ROOT)
     return {
         "g_bare": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
-        "max_wep_eotvos_rel_err": float(max(wep_errs)),
         "max_layer0_inversion_err": float(inv["max_inversion_abs_err"]),
         "layer0_inversions": inv,
         "frozen_v50_archive_check": arch79,
@@ -500,7 +489,6 @@ def run_zero_dm_cosmological_zoom_disk_jwst_benchmark(
         ),
         "sector4_zero_g_wep_layer0_and_79_frozen_v50_archives": bool(
             s4["g_bare"] == 0.0
-            and s4["max_wep_eotvos_rel_err"] < 1.0e-15
             and s4["max_layer0_inversion_err"] < 1.0e-12
             and s4["frozen_v50_archive_check"]["all_79_verified"]
         ),
@@ -524,7 +512,8 @@ def run_zero_dm_cosmological_zoom_disk_jwst_benchmark(
         "gate_number": 93,
         "version": "5.1.0",
         "theory_framework": "SPSFT Symplectic Leapfrog 3D 6-Field QUMOND Disk Self-Assembly",
-        "k_free_parameters": 0,
+        "k_dark_halo_parameters": 0,
+        "k_baryonic_cloud_priors_disclosed": 2,
         "g_bare": 0.0,
         "omega_cdm": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),

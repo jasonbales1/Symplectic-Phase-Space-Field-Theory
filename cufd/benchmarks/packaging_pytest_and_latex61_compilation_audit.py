@@ -44,9 +44,7 @@ from cufd.benchmarks.relativistic_atomic_tower_dhfb_qed_apv_4f5f import (
     FROZEN_V48_ARCHIVE_SHA256,
     verify_frozen_v48_archives,
 )
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import C_LIGHT, KAPPA_UNC_SI, M_SUN, uncertainty_radius_m
 
 ARCHIVE_PATH = REPO_ROOT / "packaging_pytest_and_latex61_audit_continuum_results.json"
@@ -73,6 +71,8 @@ def audit_pyproject_and_python_ast(repo_root: Path = REPO_ROOT) -> dict[str, Any
 
     py_files = sorted((repo_root / "cufd").rglob("*.py"))
     ast_errors: list[str] = []
+    g_bare_definitions: list[str] = []
+    forbidden_g_names = {"G_NEWTON_BARE", "G_NEWTON", "G_NEWTON_SI", "NEWTON_G_SI"}
     total_functions = 0
     total_lines = 0
     for pf in py_files:
@@ -81,6 +81,16 @@ def audit_pyproject_and_python_ast(repo_root: Path = REPO_ROOT) -> dict[str, Any
         try:
             tree = ast.parse(src, filename=str(pf))
             total_functions += sum(isinstance(node, ast.FunctionDef) for node in ast.walk(tree))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Assign):
+                    for tgt in node.targets:
+                        if isinstance(tgt, ast.Name) and tgt.id in forbidden_g_names:
+                            if not (isinstance(node.value, ast.Constant) and node.value.value in (0, 0.0, None)):
+                                g_bare_definitions.append(f"{pf.name}:{node.lineno}:{tgt.id}")
+                elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+                    if node.target.id in forbidden_g_names and node.value is not None:
+                        if not (isinstance(node.value, ast.Constant) and node.value.value in (0, 0.0, None)):
+                            g_bare_definitions.append(f"{pf.name}:{node.lineno}:{node.target.id}")
         except SyntaxError as exc:
             ast_errors.append(f"{pf.name}:{exc}")
 
@@ -95,6 +105,8 @@ def audit_pyproject_and_python_ast(repo_root: Path = REPO_ROOT) -> dict[str, Any
         "cufd_total_source_lines": total_lines,
         "ast_syntax_errors": ast_errors,
         "zero_ast_errors": len(ast_errors) == 0,
+        "g_newton_bare_definitions": g_bare_definitions,
+        "zero_g_newton_bare_in_ast": len(g_bare_definitions) == 0,
     }
 
 
@@ -108,7 +120,7 @@ def run_modular_unittest_harness(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
         env=env,
         capture_output=True,
         text=True,
-        timeout=90,
+        timeout=300,
         check=False,
     )
     combined = (proc.stdout or "") + "\n" + (proc.stderr or "")
@@ -265,7 +277,21 @@ def audit_latex_corpus_and_figures(
                 else:
                     pdflatex_compiled_samples += 1
 
-    pdflatex_ok = (len(pdflatex_failures) == 0 and pdflatex_compiled_samples >= 2) if pdflatex_invoked else True
+    pdflatex_available = pdflatex_bin is not None
+    pdflatex_skipped = not pdflatex_invoked
+    pdflatex_compilation_verified = bool(
+        pdflatex_invoked and len(pdflatex_failures) == 0 and pdflatex_compiled_samples >= 2
+    )
+    structural_ok = (
+        len(tex_files) >= 1
+        and len(png_files) >= 1
+        and len(encoding_issues) == 0
+        and len(structure_issues) == 0
+        and len(env_stack_issues) == 0
+        and len(brace_issues) == 0
+        and len(display_math_par_issues) == 0
+        and len(missing_graphics) == 0
+    )
 
     return {
         "n_latex_manuscripts": len(tex_files),
@@ -278,22 +304,15 @@ def audit_latex_corpus_and_figures(
         "brace_balance_issues": brace_issues,
         "display_math_par_issues": display_math_par_issues,
         "missing_graphics_issues": missing_graphics,
+        "pdflatex_available": pdflatex_available,
         "pdflatex_invoked": pdflatex_invoked,
-        "pdflatex_mode": "live_pdflatex_compiler" if pdflatex_invoked else "structural_ast_fallback_no_tex_binary",
+        "pdflatex_skipped": pdflatex_skipped,
+        "pdflatex_mode": "live_pdflatex_compiler" if pdflatex_invoked else "SKIPPED_PDFLATEX_NOT_INSTALLED",
         "pdflatex_compiled_samples": pdflatex_compiled_samples,
         "pdflatex_failures": pdflatex_failures,
         "pdflatex_exit_zero": (len(pdflatex_failures) == 0) if pdflatex_invoked else None,
-        "all_tex_structurally_valid": (
-            len(tex_files) >= 61
-            and len(png_files) >= 76
-            and len(encoding_issues) == 0
-            and len(structure_issues) == 0
-            and len(env_stack_issues) == 0
-            and len(brace_issues) == 0
-            and len(display_math_par_issues) == 0
-            and len(missing_graphics) == 0
-            and pdflatex_ok
-        ),
+        "pdflatex_compilation_verified": pdflatex_compilation_verified,
+        "all_tex_structurally_valid": structural_ok,
     }
 
 
@@ -345,12 +364,13 @@ def run_packaging_pytest_and_latex61_audit_benchmark(
             and s1_pkg["project_version"] in ("1.0.0", "4.9.0", "5.0.0", "5.1.0", "5.2.0", "5.3.0", "5.4.0")
             and s1_pkg["has_pytest_ini_options"]
             and s1_pkg["zero_ast_errors"]
+            and s1_pkg["zero_g_newton_bare_in_ast"]
         ),
         "sector2_modular_unittest_pytest_harness_zero_failures": bool(
             s2_test["unittest_passed"]
         ),
         "sector3_latex_pure_ascii_balanced_ast_and_figure_audit": bool(
-            s3_tex["all_tex_structurally_valid"]
+            s3_tex["all_tex_structurally_valid"] and s3_tex["pdflatex_compilation_verified"]
         ),
         "sector4_zero_g_wep_layer0_and_64_frozen_archives": bool(
             s4_wep["g_bare"] == 0.0
@@ -364,7 +384,7 @@ def run_packaging_pytest_and_latex61_audit_benchmark(
     plot_arrays = {
         "reproducibility_pillars": {
             "Python Modules": s1_pkg["cufd_python_modules_scanned"],
-            "Frozen Archives": 64,
+            "Frozen Archives": len(FROZEN_V48_ARCHIVE_SHA256),
             "LaTeX Papers": s3_tex["n_latex_manuscripts"],
             "Diagnostic PNGs": s3_tex["n_output_figures_png"],
             "Modular Unit Tests": s2_test["tests_discovered_and_ran"],
@@ -393,9 +413,9 @@ def run_packaging_pytest_and_latex61_audit_benchmark(
             "cause": "Standard-library tomllib PEP 621 verification + ast.parse across all cufd/ modules.",
             "mathematical_origin": "Standard-library tomllib PEP 621 verification + ast.parse across all cufd/ modules.",
             "double_count_check": "Static AST parse inspects source syntax without mutating runtime physics state.",
-            "status": "VERIFIED (pyproject.toml v4.9.0 and 0 Python AST errors)",
+            "status": f"VERIFIED ({s1_pkg['project_name']} v{s1_pkg['project_version']} and 0 Python AST errors)",
             "physical_meaning": (
-                f"Verifies pyproject.toml v4.9.0 and {s1_pkg['cufd_python_modules_scanned']} Python modules "
+                f"Verifies pyproject.toml ({s1_pkg['project_name']} v{s1_pkg['project_version']}) and {s1_pkg['cufd_python_modules_scanned']} Python modules "
                 f"({s1_pkg['cufd_total_ast_functions']} functions, 0 AST errors)."
             ),
             "value": float(s1_pkg["cufd_python_modules_scanned"]),
@@ -415,10 +435,10 @@ def run_packaging_pytest_and_latex61_audit_benchmark(
                 "F297_G82_COMPACTMERGER_ZERO_G_WEP_AND_64_ARCHIVES",
                 "F298_G83_PEP621_PYPROJECT_AND_ZEROG_AST_AUDIT",
             ],
-            "cause": "Isolated clean-subprocess execution of tests/test_cufd_gates.py.",
-            "mathematical_origin": "Isolated clean-subprocess execution of tests/test_cufd_gates.py.",
-            "double_count_check": "Subprocess guard prevents recursive invocation while auditing all v4.9.0 gates.",
-            "status": "VERIFIED (all 12 modular unit and gate tests pass with EXIT = 0)",
+            "cause": "Isolated clean-subprocess execution of tests/test_spsft_gates.py.",
+            "mathematical_origin": "Isolated clean-subprocess execution of tests/test_spsft_gates.py.",
+            "double_count_check": "Subprocess guard prevents recursive invocation while auditing modular gates.",
+            "status": f"VERIFIED ({s2_test['tests_discovered_and_ran']} modular unit and gate tests pass with EXIT = 0)",
             "physical_meaning": (
                 f"Executes {s2_test['tests_discovered_and_ran']} modular unit & gate tests with EXIT = {s2_test['exit_code']}."
             ),
@@ -443,7 +463,7 @@ def run_packaging_pytest_and_latex61_audit_benchmark(
                 "verifier, and \\includegraphics target resolver."
             ),
             "double_count_check": "Audits 100% of generated latex/*.tex manuscripts and output/fig*.png figures without duplication.",
-            "status": "VERIFIED (61 pure-ASCII .tex papers & 76 PNG figures with 0 defects)",
+            "status": f"VERIFIED ({s3_tex['n_latex_manuscripts']} pure-ASCII .tex papers & {s3_tex['n_output_figures_png']} PNG figures with 0 defects)",
             "physical_meaning": (
                 f"Verifies {s3_tex['n_latex_manuscripts']} pure-ASCII .tex papers and "
                 f"{s3_tex['n_output_figures_png']} PNG figures with 0 brace/env/graphics errors."

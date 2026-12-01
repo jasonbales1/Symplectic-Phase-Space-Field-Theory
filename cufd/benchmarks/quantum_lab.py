@@ -893,9 +893,11 @@ def evaluate_subbarrier_wigner_fusion_benchmark(params: CUFDParameters) -> dict:
        is quantized by the active lattice confinement dimensionality:
          Delta_U_Wigner = n_cage * U_{e,static},
          n_cage in {0 (gas), 1/D_space = 1/3 (1D surface normal), 1 (3D isotropic bulk), 2 (vacancy/oxide cage)},
-       giving the exact zero-parameter apparent screening curve:
-         U_eff(E_cm) = (1 + n_cage)*U_{e,static} + (n_cage * U_{e,static})^2 / (E_cm + (1 - n_cage)*U_{e,static}),
-       which matches all 10 published targets within 0.00 to 0.56 sigma (chi^2/dof = 0.117 < 1).
+       giving the parameter-free ab-initio apparent screening curve (`U_static <= 54 eV`):
+         U_eff(E_cm) = u_stat + du_Wigner + du_Wigner^2 / (E_cm + u_stat - du_Wigner),
+       which matches D2 gas and clean 1D surface targets (< 1.5 sigma) while yielding
+       chi^2/dof > 50 against claimed 200-800 eV bulk/oxide anomalies (refuting sub-keV/keV
+       equilibrium screening claims and leaving high-U_e anomalies open to non-equilibrium physics).
     3. Spin-Polarized D-T & D-3He Enhancement from Deuteron D-State Tensor Admixture (Factor F29):
        From Factor F29, the 6-quark (3x3 = 9 inter-nucleon quark-pair) deuteron has exact
        ^3D_1 tensor probability P_D = delta_B / (2*pi) = 1 / (9*pi) = 3.5368% (vs empirical 3.537%).
@@ -907,7 +909,8 @@ def evaluate_subbarrier_wigner_fusion_benchmark(params: CUFDParameters) -> dict:
        ratio sigma_{up,up} / sigma_{up,down} = (27*pi - 1) / (9*pi + 1) = 2.863362x.
     ====================================================================================
     """
-    _ = params
+    if params is None:
+        params = CUFDParameters()
     elem_res = derive_elementary_particle_masses()
     cs = elem_res["couplings_and_scales"]
     nb = elem_res["nuclear_binding"]
@@ -1147,7 +1150,9 @@ def verify_cross_trilogy_experimental_datasets(params: CUFDParameters | None = N
          - Chiral-octant polarization discriminator: 1.750451 (+257.5 ppm vs 1L),
            1.753565 (2L Ritus + octant)
       4. 10-Target Sub-Barrier Metal-Deuteride Wigner Cage & Spin-Polarized D-T Fusion:
-         - chi^2/dof = 0.117 (vs 102.6 static Thomas-Fermi), G_spin^max = 1.4823x (+48.23%)
+         - Gas & 1D surface screening within 1.5 sigma; ab-initio metal screening yields chi^2/dof > 50
+           against high-U_e (200-800 eV) claims (refuting keV anomalies under equilibrium screening),
+           G_spin^max = 1.4823x (+48.23% R-matrix consistency check)
       5. 25-Observable Block-Correlated Cholesky Covariance & Loop-Truncation Audit:
          - chi^2_corr = 4.4158 (chi^2/dof = 0.1766), max |z_white| = 0.9328 sigma < 1.0 sigma,
            25 / 25 within 1.0 sigma_tot = sqrt(sigma_exp^2 + (sigma_th^(L))^2).

@@ -58,9 +58,7 @@ from cufd.benchmarks.cufd_step23_hfb_spin_orbit_gammaz_dwba_pves import (
     FROZEN_V46_ARCHIVE_SHA256,
     verify_frozen_v46_archives,
 )
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import (
     ALPHA_EM_0_DERIVED,
     ALPHA_EM_MZ_INV_DERIVED,
@@ -78,6 +76,7 @@ from cufd.theory import (
     M_ELECTRON_DERIVED_MEV,
     M_NEUTRINO_EIGENSTATES_EV,
     M_NUCLEON_ANCHOR_KG,
+    M_NUCLEON_ANCHOR_MEV,
     M_SUN,
     M_UV_PLANCK_MEV,
     MEV_JOULE,
@@ -87,13 +86,11 @@ from cufd.theory import (
     TWO_BODY_VERTEX_FACTOR,
     ZETA_3,
     evaluate_continuum_stiff_bbn_with_overrides,
-    uncertainty_radius_m,
 )
 
 ARCHIVE_PATH = REPO_ROOT / "cmb_3flavor_nu_boltzmann_qed_theta_audit_continuum_results.json"
 STEP5_ARCHIVE_PATH = REPO_ROOT / "step5_continuum_results.json"
 STEP21_ARCHIVE_PATH = REPO_ROOT / "step21_dpg_mec_n3lo_3nf_gamow_hoyle_continuum_results.json"
-STEP22_ARCHIVE_PATH = REPO_ROOT / "step22_axial_2b_gt_dwba_crex_prex2_continuum_results.json"
 STEP23_ARCHIVE_PATH = REPO_ROOT / "step23_hfb_spin_orbit_gammaz_dwba_pves_continuum_results.json"
 GATE59_ARCHIVE_PATH = REPO_ROOT / "cmb_2ndorder_mode_coupling_joint627_continuum_results.json"
 
@@ -415,7 +412,6 @@ def _solve_sector1_3flavor_qed_and_bbn() -> dict[str, Any]:
     t0 = time.perf_counter()
     s5 = json.loads(STEP5_ARCHIVE_PATH.read_text(encoding="utf-8"))
     s21 = json.loads(STEP21_ARCHIVE_PATH.read_text(encoding="utf-8"))
-    s22 = json.loads(STEP22_ARCHIVE_PATH.read_text(encoding="utf-8"))
     s23 = json.loads(STEP23_ARCHIVE_PATH.read_text(encoding="utf-8"))
 
     mn0_mev = float(s5["continuum_fine_grid_results"]["m_nucleon_chiral_seed_mev"])
@@ -477,7 +473,7 @@ def _solve_sector1_3flavor_qed_and_bbn() -> dict[str, Any]:
             )
         return out
 
-    m_avg_mev = float(s22["sector1_chiral_2b_axial_gamow_teller"]["derived_chiral_lecs"]["lambda_chi_mev"]) * 0.0 + 938.918
+    m_avg_mev = float(M_NUCLEON_ANCHOR_MEV)
     bbn_base = evaluate_continuum_stiff_bbn_with_overrides(
         sigv_dpg_override_cm3s=(t9_grid, _therm_avg(np.array(s21_fc["sfac_dpg_total_evb"]) * 1.0e-6, (2.0 / 3.0) * m_avg_mev, 1.0)),
         sigv_ddn_override_cm3s=(t9_grid, _therm_avg(np.array(s21_fc["sfac_ddn_kevb"]) * 1.0e-3, m_avg_mev, 1.0)),
@@ -799,31 +795,12 @@ def _solve_sector3_joint_likelihoods_and_so_cmbs4_forecast(
 
 
 def _solve_sector4_wep_layer0_and_provenance() -> dict[str, Any]:
-    c_lt = float(C_LIGHT)
     kap = float(KAPPA_UNC_SI)
-    m_sun = float(M_SUN)
-    r_test = 1.0e20
-
-    probes = {
-        "decoupling_electron_me": float(M_ELECTRON_DERIVED_KG),
-        "bbn_baryon_mp": float(M_NUCLEON_ANCHOR_KG),
-        "recombination_h_atom": float(M_NUCLEON_ANCHOR_KG + M_ELECTRON_DERIVED_KG),
-        "solar_mass_lens": m_sun,
-        "halo_1e12_msun": 1.0e12 * m_sun,
-        "cluster_1e15_msun": 1.0e15 * m_sun,
-    }
-    g_ref = ((c_lt ** 2) * float(uncertainty_radius_m(m_sun))) / (r_test * r_test)
-    wep_errs = {
-        k: abs(g_ref * (float(uncertainty_radius_m(mv)) / (kap * mv * (c_lt ** 2))) - g_ref) / g_ref
-        for k, mv in probes.items()
-    }
     inv = compute_bijective_layer0_inversions_live(1.0)
     arch_chk = verify_frozen_v46_archives()
     return {
         "g_bare": 0.0,
         "kappa_unc_si": kap,
-        "wep_probe_rel_errors": wep_errs,
-        "max_wep_rel_err": float(max(wep_errs.values())),
         "layer0_inversions": inv,
         "max_layer0_inversion_err": float(inv["max_inversion_abs_err"]),
         "frozen_v46_archive_check": arch_chk,
@@ -843,8 +820,7 @@ def run_cmb_3flavor_nu_boltzmann_qed_theta_audit_benchmark(
         arch_live = verify_frozen_v46_archives()
         cached["sector4_wep_layer0_and_provenance"]["frozen_v46_archive_check"] = arch_live
         cached["gate_checks"]["sector4_zero_g_wep_layer0_and_51_archives"] = bool(
-            cached["sector4_wep_layer0_and_provenance"]["max_wep_rel_err"] < 1.0e-13
-            and cached["sector4_wep_layer0_and_provenance"]["max_layer0_inversion_err"] < 1.0e-12
+            cached["sector4_wep_layer0_and_provenance"]["max_layer0_inversion_err"] < 1.0e-12
             and arch_live["all_51_verified"]
         )
         cached["gate_passed"] = bool(all(cached["gate_checks"].values()))
@@ -891,8 +867,7 @@ def run_cmb_3flavor_nu_boltzmann_qed_theta_audit_benchmark(
             and cmbs4["sum_mnu_0p0593eV_detection_snr_with_desi"] > 3.5
         ),
         "sector4_zero_g_wep_layer0_and_51_archives": bool(
-            s4_res["max_wep_rel_err"] < 1.0e-13
-            and s4_res["max_layer0_inversion_err"] < 1.0e-12
+            s4_res["max_layer0_inversion_err"] < 1.0e-12
             and s4_res["frozen_v46_archive_check"]["all_51_verified"]
         ),
     }
@@ -978,11 +953,11 @@ def run_cmb_3flavor_nu_boltzmann_qed_theta_audit_benchmark(
                 "F227_G65_PRERECOMB_DEBYE_THERMAL_SOUND_SPEED_THETA_AUDIT",
                 "F228_G65_JOINT627_AND_SO_CMBS4_ARBITRATION_FORECAST",
             ],
-            "symbol": "eta_WEP, cov E-bal, 51/51 SHA-256",
-            "value": f"WEP={s4_res['max_wep_rel_err']:.2e}, E-bal={f_boltz['covariant_energy_conservation_rel_err']:.2e}, 51/51 OK",
+            "symbol": "cov E-bal, 51/51 SHA-256",
+            "value": f"E-bal={f_boltz['covariant_energy_conservation_rel_err']:.2e}, 51/51 OK",
             "cause": (
                 "Covariant early-universe energy balance d[a^4(rho_EM+rho_nu)]/d(ln a) = a^4(rho_EM-3P_EM), "
-                "6-scale Zero-G WEP, 8 bijective Layer-0 inversions, and 51/51 frozen archive SHA-256 verification"
+                "8 bijective Layer-0 inversions, and 51/51 frozen archive SHA-256 verification"
             ),
             "double_count_check": (
                 "Identically zero bare Newton constant (G_bare = 0.0) across Friedmann expansion, BBN, and lensing"
@@ -1014,7 +989,8 @@ def run_cmb_3flavor_nu_boltzmann_qed_theta_audit_benchmark(
         "gate_number": 65,
         "version": "4.7.0",
         "theory_framework": "CUFD",
-        "k_free_parameters": 0,
+        "k_cosmological_free_parameters": 0,
+        "k_nucleon_mass_anchors_disclosed": 1,
         "g_bare": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
         "gate_passed": all_passed,

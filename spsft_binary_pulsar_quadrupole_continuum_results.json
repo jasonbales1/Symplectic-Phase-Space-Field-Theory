@@ -1,24 +1,28 @@
 {
-  "benchmark": "SPSFT Variational & Symplectic-Constraint Derivation of Binary-Pulsar Quadrupole Radiation",
-  "version": "1.0.0",
+  "benchmark": "SPSFT Variational & Symplectic-Constraint Verification of Binary-Pulsar Quadrupole Radiation",
+  "version": "1.1.0",
   "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
-  "k_free_parameters": 0,
+  "methodological_scope": "Sector 1 starts from the standard linearized GR Fierz-Pauli spin-2 TT action (induced via Paper I's 4D Lovelock uniqueness + local Darboux C = +2 symplectic gluing) to verify Euler-Lagrange/Noether normalization, unimodular scalar-radiation cancellation at null infinity, and the 1/5 STF orbital quadrupole flux across eccentric binary pulsars.",
+  "k_external_inputs_disclosed": {
+    "induced_action_input": "Standard linearized Fierz-Pauli spin-2 TT kinetic normalization 1/(64*pi*kappa_unc) induced from Paper I Lovelock + local Darboux C = +2 gluing",
+    "pulsar_timing_inputs": "Measured binary masses (m_1, m_2), orbital periods P_b, eccentricities e, and post-solve intrinsic dP_b/dt references for PSR B1913+16, PSR J0737-3039A/B, and PSR J1141-6545"
+  },
   "g_bare": 0.0,
   "kappa_unc_si": 8.262209762563706e-45,
   "benchmark_passed": true,
   "gate_passed": true,
-  "wall_seconds": 0.6124,
+  "wall_seconds": 0.657,
   "checks": {
     "sector1_variational_16pi_and_crad_one_fifth_derived": true,
     "sector2_symplectic_divergence_cancels_scalar_quadrupole_radiation": true,
     "sector3_burke_thorne_matches_b1913_j0737_and_j1141": true,
-    "sector4_zero_bare_g_and_exact_wep": true
+    "sector4_near_far_energy_balance_and_ns_wd_gauss_bvp": true
   },
   "gate_checks": {
     "sector1_variational_16pi_and_crad_one_fifth_derived": true,
     "sector2_symplectic_divergence_cancels_scalar_quadrupole_radiation": true,
     "sector3_burke_thorne_matches_b1913_j0737_and_j1141": true,
-    "sector4_zero_bare_g_and_exact_wep": true
+    "sector4_near_far_energy_balance_and_ns_wd_gauss_bvp": true
   },
   "sector1_variational_tt_normalization": {
     "grids": {
@@ -77,7 +81,7 @@
       "coarse": {
         "eccentricity_tested": 0.6171334,
         "p_tt_dimless_orbit_avg": 75.88335248601993,
-        "symplectic_non_tt_power_fraction": 1.0859188065887089e-17,
+        "symplectic_non_tt_power_fraction": 2.2132459599867486e-16,
         "unconstrained_scalar_wave_excess_fraction": 0.16830183018946168,
         "unconstrained_scalar_pdot_ratio": 1.1683018301894617,
         "unconstrained_ablation_b1913_sigma": 106.25114386841355,
@@ -85,18 +89,18 @@
       },
       "medium": {
         "eccentricity_tested": 0.6171334,
-        "p_tt_dimless_orbit_avg": 75.8833524860187,
-        "symplectic_non_tt_power_fraction": 1.4617232491148118e-17,
-        "unconstrained_scalar_wave_excess_fraction": 0.16830183018946235,
+        "p_tt_dimless_orbit_avg": 75.88335248601871,
+        "symplectic_non_tt_power_fraction": 2.380619052310014e-16,
+        "unconstrained_scalar_wave_excess_fraction": 0.16830183018946232,
         "unconstrained_scalar_pdot_ratio": 1.1683018301894623,
         "unconstrained_ablation_b1913_sigma": 106.25114386841396,
         "unconstrained_ablation_j0737_sigma": 2672.0449236422583
       },
       "fine": {
         "eccentricity_tested": 0.6171334,
-        "p_tt_dimless_orbit_avg": 75.88335248602019,
-        "symplectic_non_tt_power_fraction": 1.2552405605244653e-17,
-        "unconstrained_scalar_wave_excess_fraction": 0.16830183018945913,
+        "p_tt_dimless_orbit_avg": 75.88335248602017,
+        "symplectic_non_tt_power_fraction": 2.3186678606738895e-16,
+        "unconstrained_scalar_wave_excess_fraction": 0.16830183018945916,
         "unconstrained_scalar_pdot_ratio": 1.1683018301894592,
         "unconstrained_ablation_b1913_sigma": 106.25114386841203,
         "unconstrained_ablation_j0737_sigma": 2672.044923642209
@@ -104,9 +108,9 @@
     },
     "fine_summary": {
       "eccentricity_tested": 0.6171334,
-      "p_tt_dimless_orbit_avg": 75.88335248602019,
-      "symplectic_non_tt_power_fraction": 1.2552405605244653e-17,
-      "unconstrained_scalar_wave_excess_fraction": 0.16830183018945913,
+      "p_tt_dimless_orbit_avg": 75.88335248602017,
+      "symplectic_non_tt_power_fraction": 2.3186678606738895e-16,
+      "unconstrained_scalar_wave_excess_fraction": 0.16830183018945916,
       "unconstrained_scalar_pdot_ratio": 1.1683018301894592,
       "unconstrained_ablation_b1913_sigma": 106.25114386841203,
       "unconstrained_ablation_j0737_sigma": 2672.044923642209
@@ -120,6 +124,7 @@
           "m2_msun": 1.3886,
           "pb_days": 0.322997448918,
           "ecc": 0.6171334,
+          "dimless_burke_thorne_power": 75.88335248599904,
           "pdot_spsft_burke_thorne": -2.4024351906192776e-12,
           "pdot_gr_ref": -2.4025602348838773e-12,
           "ratio_spsft_over_gr": 0.9999479537441833,
@@ -133,6 +138,7 @@
           "m2_msun": 1.248868,
           "pb_days": 0.1022515592973,
           "ecc": 0.087777023,
+          "dimless_burke_thorne_power": 6.729875519475858,
           "pdot_spsft_burke_thorne": -1.2477454345979531e-12,
           "pdot_gr_ref": -1.247810378456156e-12,
           "ratio_spsft_over_gr": 0.9999479537441552,
@@ -146,6 +152,7 @@
           "m2_msun": 1.02,
           "pb_days": 0.1976509593,
           "ecc": 0.171884,
+          "dimless_burke_thorne_power": 7.749447646314485,
           "pdot_spsft_burke_thorne": -3.8669557931354376e-13,
           "pdot_gr_ref": -3.867157064181374e-13,
           "ratio_spsft_over_gr": 0.9999479537441598,
@@ -161,6 +168,7 @@
           "m2_msun": 1.3886,
           "pb_days": 0.322997448918,
           "ecc": 0.6171334,
+          "dimless_burke_thorne_power": 75.8833524859968,
           "pdot_spsft_burke_thorne": -2.4024351906192065e-12,
           "pdot_gr_ref": -2.4025602348838773e-12,
           "ratio_spsft_over_gr": 0.9999479537441538,
@@ -174,6 +182,7 @@
           "m2_msun": 1.248868,
           "pb_days": 0.1022515592973,
           "ecc": 0.087777023,
+          "dimless_burke_thorne_power": 6.729875519475838,
           "pdot_spsft_burke_thorne": -1.2477454345979495e-12,
           "pdot_gr_ref": -1.247810378456156e-12,
           "ratio_spsft_over_gr": 0.9999479537441524,
@@ -187,6 +196,7 @@
           "m2_msun": 1.02,
           "pb_days": 0.1976509593,
           "ecc": 0.171884,
+          "dimless_burke_thorne_power": 7.749447646314427,
           "pdot_spsft_burke_thorne": -3.8669557931354094e-13,
           "pdot_gr_ref": -3.867157064181374e-13,
           "ratio_spsft_over_gr": 0.9999479537441525,
@@ -202,6 +212,7 @@
           "m2_msun": 1.3886,
           "pb_days": 0.322997448918,
           "ecc": 0.6171334,
+          "dimless_burke_thorne_power": 75.88335248599797,
           "pdot_spsft_burke_thorne": -2.402435190619244e-12,
           "pdot_gr_ref": -2.4025602348838773e-12,
           "ratio_spsft_over_gr": 0.9999479537441693,
@@ -215,6 +226,7 @@
           "m2_msun": 1.248868,
           "pb_days": 0.1022515592973,
           "ecc": 0.087777023,
+          "dimless_burke_thorne_power": 6.729875519475847,
           "pdot_spsft_burke_thorne": -1.2477454345979511e-12,
           "pdot_gr_ref": -1.247810378456156e-12,
           "ratio_spsft_over_gr": 0.9999479537441537,
@@ -228,6 +240,7 @@
           "m2_msun": 1.02,
           "pb_days": 0.1976509593,
           "ecc": 0.171884,
+          "dimless_burke_thorne_power": 7.74944764631446,
           "pdot_spsft_burke_thorne": -3.866955793135425e-13,
           "pdot_gr_ref": -3.867157064181374e-13,
           "ratio_spsft_over_gr": 0.9999479537441566,
@@ -244,6 +257,7 @@
         "m2_msun": 1.3886,
         "pb_days": 0.322997448918,
         "ecc": 0.6171334,
+        "dimless_burke_thorne_power": 75.88335248599797,
         "pdot_spsft_burke_thorne": -2.402435190619244e-12,
         "pdot_gr_ref": -2.4025602348838773e-12,
         "ratio_spsft_over_gr": 0.9999479537441693,
@@ -257,6 +271,7 @@
         "m2_msun": 1.248868,
         "pb_days": 0.1022515592973,
         "ecc": 0.087777023,
+        "dimless_burke_thorne_power": 6.729875519475847,
         "pdot_spsft_burke_thorne": -1.2477454345979511e-12,
         "pdot_gr_ref": -1.247810378456156e-12,
         "ratio_spsft_over_gr": 0.9999479537441537,
@@ -270,6 +285,7 @@
         "m2_msun": 1.02,
         "pb_days": 0.1976509593,
         "ecc": 0.171884,
+        "dimless_burke_thorne_power": 7.74944764631446,
         "pdot_spsft_burke_thorne": -3.866955793135425e-13,
         "pdot_gr_ref": -3.867157064181374e-13,
         "ratio_spsft_over_gr": 0.9999479537441566,
@@ -280,6 +296,11 @@
       }
     }
   },
-  "max_wep_rel_err": 2.415477481687272e-16,
-  "archive_sha256": "5f5f3912673bafda187ae921315e7483e880efa66f97d440f6dff9270af45159"
+  "sector4_energy_balance_and_gauss_bvp": {
+    "wep_scope_disclosure": "Universal coupling to total T_munu and zero scalar sensitivity (s_A = 0) follow from the unimodular divergence constraint; numerical check verifies near-zone Burke-Thorne vs far-zone S^2 energy balance and NS vs WD radial Poisson BVP Gauss-flux conservation.",
+    "near_vs_far_zone_energy_balance_rel_err": 2.9251943065160306e-13,
+    "ns_wd_gauss_bvp_max_rel_err": 8.599761383056026e-06
+  },
+  "max_wep_rel_err": 8.599761383056026e-06,
+  "archive_sha256": "91d830d0d03434b2e4bb1355a17440f50a891080466e6890f4dd33476c7059cf"
 }

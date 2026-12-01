@@ -147,7 +147,7 @@ def solve_sector1_legacy_s0_cancellation_and_gw250114_nj() -> dict[str, Any]:
     """
     # 1. Static s=0 vs s=2 WKB1 and WKB3 comparison on ds^2 = -e^{-2u} dt^2 + e^{+2u}(dr^2 + r^2 dOmega^2):
     #    V_s(u) = e^{-4u} [ 6 u^2 + (1 - s^2)(2 u^3 - u^4) ]
-    _, _, mw_s0_wkb1_0, _ = _carter_prograde_qnm(0.0)
+    _, _, mw_s0_wkb1_0, _ = _carter_prograde_qnm(0.0, spin_weight_s=0)
 
     # Exact s=2 WKB1 static evaluation at peak of V_{s=2}(u) = (6 u^2 - 6 u^3 + 3 u^4) e^{-4u}:
     u0_s2 = float(brentq(lambda u: 2.0 - 7.0 * u + 6.0 * (u ** 2) - 2.0 * (u ** 3), 0.25, 0.65, xtol=1.0e-15))
@@ -191,9 +191,9 @@ def solve_sector1_legacy_s0_cancellation_and_gw250114_nj() -> dict[str, Any]:
     static_s0_over_s2_wkb3_boost_pct = (mw_s0_wkb3_0 / mw_s2_wkb3_0 - 1.0) * 100.0
 
     # Spin-boost deficit in legacy ZAMO/Carter formula vs Kerr at chi_f = 0.68 and chi_f = 0.7685:
-    _, _, mw_s0_wkb1_68, _ = _carter_prograde_qnm(0.68)
+    _, _, mw_s0_wkb1_68, _ = _carter_prograde_qnm(0.68, spin_weight_s=0)
     re_kerr_0, _ = _kerr_exact_220_qnm(0.0)
-    re_kerr_68, im_kerr_68 = _kerr_exact_220_qnm(0.68)
+    re_kerr_68, _ = _kerr_exact_220_qnm(0.68)
     legacy_spin_factor_68 = mw_s0_wkb1_68 / mw_s0_wkb1_0
     kerr_spin_factor_68 = re_kerr_68 / re_kerr_0
     spin_boost_deficit_68_pct = (legacy_spin_factor_68 / kerr_spin_factor_68 - 1.0) * 100.0
@@ -920,7 +920,7 @@ def solve_sector3_2d_spinning_pde_and_gw250114() -> dict[str, Any]:
         q_y22 = _eval_s2_qnm_on_2d_pde_solution(sol, a_v, "Y22")
         q_eq = _eval_s2_qnm_on_2d_pde_solution(sol, a_v, "equatorial")
         nj = _solve_carter_spinning_throat_qnm(a_v)
-        re_td_v, im_td_v = _run_td_on_sol(sol, a_v) if a_v in (0.0, 0.40, 0.68, 0.90) else (q_y22["Re_M_omega_220"], q_y22["Im_M_omega_220"])
+        re_td_v, im_td_v = _run_td_on_sol(sol, a_v)
 
         u_probe = 0.005
         c2_quad = float(sol.sol(u_probe)[2] / (u_probe ** 3))
@@ -1068,7 +1068,6 @@ def solve_sector4_local_darboux_covariant_gluing_closure(s3: dict[str, Any]) -> 
     dpsi0_du = 1.0 / (1.0 - 0.25 * (u_chk ** 2))
     ddelta_du = 0.5 * u_chk / (1.0 - 0.25 * (u_chk ** 2))
     h_u_c2 = -2.0 * exp_neg_delta_exact * (dpsi0_du ** 2) + c_lovelock * exp_neg_delta_exact * (ddelta_du ** 2)
-    r_areal_c2 = ((1.0 + 0.5 * u_chk) ** 2) / u_chk
 
     max_delta_identity_err = float(np.max(np.abs(exp_neg_delta_c2 - exp_neg_delta_exact)))
     max_hamiltonian_err = float(np.max(np.abs(h_u_c2 - (-2.0))))
@@ -1316,7 +1315,8 @@ def run_spsft_spinning_throat_2d_pde_and_gw250114_benchmark(
         "target_journal": "SPSFT Paper I — Relativistic Gravitation & Strong-Field Ringdown Spectroscopy",
         "g_bare": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
-        "k_free_parameters": 0,
+        "k_modified_gravity_free_parameters": 0,
+        "k_lvk_event_priors_disclosed": 2,
         "benchmark_passed": bool(all(checks.values())),
         "wall_seconds": round(dt, 3),
         "checks": checks,

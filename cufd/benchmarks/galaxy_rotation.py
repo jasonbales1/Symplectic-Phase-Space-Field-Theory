@@ -512,6 +512,8 @@ def evaluate_galaxy_rotation_curves(params: CUFDParameters, y_p_bbn: float | Non
             "n_galaxies_sparc": n_galaxies_sparc_total,
             "n_galaxies_quality_cut": n_galaxies_sparc_qual,
             "n_data_points_sparc": n_points_sparc_qual,
+            "ups_disk_3p6_prior_msun_lsun": ups_disk_sparc,
+            "ups_bulge_3p6_prior_msun_lsun": ups_bul_sparc,
             "n_bins": n_rar_bins,
             "bose_einstein_vs_mls_max_rel_diff": bose_einstein_vs_mls_max_rel_diff,
             "be_vs_mls_max_rel_diff": bose_einstein_vs_mls_max_rel_diff,

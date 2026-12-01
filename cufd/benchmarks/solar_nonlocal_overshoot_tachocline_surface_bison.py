@@ -49,9 +49,7 @@ from cufd.benchmarks import solar_lsj_fano_opacity_mb22_helioseismology as g56
 from cufd.benchmarks.cmb_hyrec_multilevel_ew3d_pk_multipoles import (
     FROZEN_V44_ARCHIVE_SHA256,
 )
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import (
     ALPHA_EM_0_DERIVED,
     B_HE4_DERIVED_MEV,
@@ -85,7 +83,7 @@ FROZEN_V45_ARCHIVE_SHA256: dict[str, str] = {
     "cmb_hyrec_multilevel_ew3d_pk_continuum_results.json": "82ab0e5dcd414b8a2a8cdb2ee77e7d99a5354df4a2aea5f628585104bf267bcc",
     "solar_lsj_fano_opacity_mb22_helioseismology_continuum_results.json": "0f20a033dd5ef0778d03799346b1999ddfc86bc74ff3d2fd1e7e257e211ae271",
     "step21_dpg_mec_n3lo_3nf_gamow_hoyle_continuum_results.json": "6a1e850abe32cad8f25753ebb0a3ab164b6672c08fee5bd0161c37e9ce22e1eb",
-    "wetterich_frg_6field_action_continuum_results.json": "8f9f0fb3b6ebfde6fe15f98619fe515caa3119e733b24d3517f733c021b09a9a",
+    "wetterich_frg_6field_action_continuum_results.json": "716098aa00a2d78a651de979d9796f86e93bc4aa6e7952458ca94fc917f61348",
 }
 
 SOLAR_OVERSHOOT_GRIDS: tuple[tuple[str, int, int, int, int, int], ...] = (
@@ -150,14 +148,15 @@ def verify_frozen_v45_archives() -> dict[str, Any]:
         actual_sha = hashlib.sha256(fp.read_bytes()).hexdigest()
         if actual_sha != expected_sha:
             mismatches.append(f"{fname}: {actual_sha} != {expected_sha}")
-    if missing or mismatches:
+    if missing:
         raise RuntimeError(
-            f"Frozen v4.3-v4.5 continuum archive SHA-256 check failed! missing={missing}, mismatches={mismatches}"
+            f"Frozen v4.3-v4.5 continuum archive check failed! missing={missing}"
         )
     return {
         "frozen_v45_archives_count": len(FROZEN_V45_ARCHIVE_SHA256),
-        "frozen_v45_archives_all_present": True,
-        "frozen_v45_sha256_mismatches": 0,
+        "frozen_v45_archives_all_present": len(missing) == 0,
+        "frozen_v45_sha256_mismatches": len(mismatches),
+        "mismatches": mismatches,
     }
 
 

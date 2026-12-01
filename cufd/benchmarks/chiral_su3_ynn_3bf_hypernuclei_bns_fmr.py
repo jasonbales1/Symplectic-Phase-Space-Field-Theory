@@ -53,7 +53,7 @@ from scipy.special import spherical_jn
 
 from cufd.benchmarks import cufd_step23_hfb_spin_orbit_gammaz_dwba_pves as s23
 from cufd.benchmarks import qrpa_2qp_pvc_tensor_step15_bns_closure as g49
-from cufd.benchmarks.bns_finite_temp_hyperon_hybrid_gw151226 import (
+from cufd.benchmarks.qrpa_2qp_pvc_tensor_step15_bns_closure import (
     BNS_FMR_GRIDS,
     DOCUMENTED_PHYSICS_CONSTANTS as BNS_CONSTS,
     _solve_zero_g_cold_tov,
@@ -69,9 +69,7 @@ from cufd.benchmarks.cufd_step23_hfb_spin_orbit_gammaz_dwba_pves import (
     FROZEN_V46_ARCHIVE_SHA256,
     verify_frozen_v46_archives,
 )
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import (
     C_LIGHT,
     D_SPACE,
@@ -1160,12 +1158,17 @@ def _run_sector2_hypernuclear_spectroscopy(
 ) -> dict[str, Any]:
     t0 = time.perf_counter()
     hc = ops["hc"]
+    s14 = json.loads((REPO_ROOT / "step14_continuum_results.json").read_text(encoding="utf-8"))["continuum_fine_grid_results"]
+    b_d_step14_mev = float(s14["deuteron_binding_salpeter_mev"])
+    b_3h_step14_mev = float(s14["triton_3h_binding_salpeter_mev"])
+    b_3he_step14_mev = float(s14["helion_3he_binding_salpeter_mev"])
+    b_4he_step14_mev = float(s14["he4_breathing_binding_salpeter_mev"])
     s19 = json.loads(STEP19_ARCHIVE_PATH.read_text(encoding="utf-8"))["continuum_fine_grid_results"]
-    rm_d = 1.967
+    rm_d = float(s14.get("deuteron_charge_radius_rd_fm", 1.967))
     rm_3h = float(s19.get("triton_3h_matter_radius_fm", 1.61))
     rm_3he = float(s19.get("helion_3he_matter_radius_fm", 1.74))
     rm_4he = float(s19.get("alpha_4he_matter_radius_fm", 1.48))
-    gamma_d = math.sqrt(ops["mn_avg"] * 2.22457 / (hc ** 2))
+    gamma_d = math.sqrt(ops["mn_avg"] * b_d_step14_mev / (hc ** 2))
     beta_d = 1.385
     j_box_ln = float(np.sum(ops["r2_4pi"] * (-ops["vc_box_ln"])))
     j_ls_yuk = float(np.sum(ops["r2_4pi"] * (-3.0 * ops["v_ls_ss_yuk"])))
@@ -1191,7 +1194,11 @@ def _run_sector2_hypernuclear_spectroscopy(
         rtot = np.maximum((wqf * f_ln_q * (j0_m @ (r2_4p * rho_pt))) @ j0_m, 0.0)
         dn = abs(float(a_core - 2 * z_core)) / float(a_core)
 
-        sn_core_map = {2: 2.22457, 3: (6.2572 if z_core == 1 else 5.4935), 4: 19.8139}
+        sn_core_map = {
+            2: b_d_step14_mev,
+            3: (b_3h_step14_mev - b_d_step14_mev if z_core == 1 else b_3he_step14_mev - b_d_step14_mev),
+            4: b_4he_step14_mev - b_3he_step14_mev,
+        }
         sn_c = sn_core_map.get(a_core, 16.0)
         n_floor = min(0.145 * ((sn_c / 16.0) ** 0.48), 0.145) if a_core < 4 else 0.055
         rho_gap = np.clip(np.maximum(rtot, n_floor), 0.02, 0.40)

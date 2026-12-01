@@ -103,7 +103,6 @@ from cufd.theory import (
     T_CMB_0_DERIVED_K,
     W_S1_HOLONOMY,
     Y_P_HE4_BBN_DERIVED,
-    uncertainty_radius_m,
 )
 
 DATA_DIR = REPO_ROOT / "cufd" / "data"
@@ -1582,7 +1581,8 @@ def run_spsft_native_boltzmann_l2500_benchmark(
         "target_journal": "SPSFT Paper II — Cosmology, Wavefront Holonomy & Bayesian Null-Test",
         "g_bare": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
-        "k_free_parameters": 0,
+        "k_dark_matter_parameters": 0,
+        "k_nucleon_mass_anchors_disclosed": 1,
         "camb_imported": False,
         "benchmark_passed": all_passed,
         "wall_seconds": round(time.perf_counter() - t0, 3),

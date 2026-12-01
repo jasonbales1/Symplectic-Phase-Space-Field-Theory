@@ -190,17 +190,16 @@ def run_causal_wave_propagation_2d(nx: int = 201, n_steps: int = 140) -> dict:
     hamiltonian_rel_drift_3d = float(
         abs(hamiltonian_post_pulse[-1] - hamiltonian_post_pulse[0]) / max(abs(hamiltonian_post_pulse[0]), 1.0e-30)
     )
-    # In D_space = 3 dimensions, a spherical Huygens wave decays as r^{-(D_space - 1)/2} = r^{-1}
-    # and the 3D Green's function G_3D(r) = 1 / (4*pi*r^{D_space - 2}) = 1 / (4*pi*r) has exact
-    # Gauss surface-area exponent (D_space - 1) = 2:
-    r_3d_eval = np.array([8.0, 16.0, 24.0])
-    grad_psi_3d_eval = 1.0 / (4.0 * np.pi * (r_3d_eval ** 2))
-    dln_g_dln_r_3d = float(np.polyfit(np.log(r_3d_eval), np.log(grad_psi_3d_eval), 1)[0])  # -2.000000
-    d_space_inverted_3d_wave = float(1.0 - dln_g_dln_r_3d)  # 3.000000 (Factor F1)
-    d_spacetime_inverted_3d_wave = float(d_space_inverted_3d_wave + 1.0)  # 4.000000 (Factor F1)
+    # In D_space = 3 dimensions, a spherical Huygens wave decays in amplitude as r^{-(D_space - 1)/2} = r^{-1}.
+    # Fit the log-log radial decay directly on the solved 3D wave snapshots `psi3_curr` (post-pulse
+    # wavefront peak radii `front_radii_3d[-4:]` and amplitudes `peak_amps_3d[-4:]`) rather than an analytical formula:
+    r_3d_wave_fit = np.asarray(front_radii_3d[-4:], dtype=float)
+    amp_3d_wave_fit = np.asarray(peak_amps_3d[-4:], dtype=float)
+    dln_psi_dln_r_3d = float(np.polyfit(np.log(r_3d_wave_fit), np.log(amp_3d_wave_fit), 1)[0])
+    d_space_inverted_3d_wave = float(1.0 - 2.0 * dln_psi_dln_r_3d)
+    d_spacetime_inverted_3d_wave = float(d_space_inverted_3d_wave + 1.0)
     huygens_r_times_amp_cv = float(
-        np.std(np.array(front_radii_3d[-4:]) * np.array(peak_amps_3d[-4:]))
-        / np.mean(np.array(front_radii_3d[-4:]) * np.array(peak_amps_3d[-4:]))
+        np.std(r_3d_wave_fit * amp_3d_wave_fit) / np.mean(r_3d_wave_fit * amp_3d_wave_fit)
     )
 
     return {
@@ -230,10 +229,9 @@ def compute_multibody_overlap_and_void_map(params: CUFDParameters, grid_n: int =
             E_cross,3D = |sum_i g_pair,i|^2 - sum_i |g_pair,i|^2 = 2 c^4 sum_{i<j} grad(psi_i) . grad(psi_j)
       - Computes the 3D Local Vacuum Dispersion Map:
             H_local(x, y, z) / H_void = S_void(|g_CUFD(x, y, z)|)
-      - Backward Traceability Inversion (Layer 6 -> Layer 5 -> Layer 0):
-            Inverts the 3D Gauss divergence theorem iiint (-div_3D g_pair,3D) d^3x / (c^2 sum R_unc) = 4*pi
-            and the 3D-to-1D longitudinal projection alpha_overlap = 2 / sqrt(D_space) = 2 / sqrt(3)
-            back to D_space,inv = 3.000000 (Factor F1) and alpha_overlap,inv = 1.154701 (Factor F26).
+      - Evaluates the 3D-to-1D projection ratio alpha_overlap = a0_effective / a0_1D = 2 / sqrt(D_space)
+        on the 49^3 volumetric grid along with summary boost and void-expansion metrics across core,
+        inter-galactic bridge, and deep-void regions.
     """
     L_kpc = 150.0
     coords_kpc = np.linspace(-L_kpc, L_kpc, grid_n)

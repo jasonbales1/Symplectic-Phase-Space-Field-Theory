@@ -320,20 +320,78 @@ def evaluate_ew_vev_gf_lifetimes_and_widths(elem_res: dict, sub_res: dict | None
     tau_mu_sync_pred_us = float(elem_res["sep_clock_fermi_hawking_suite"]["observables"][4]["pred"])
     if sub_res is not None:
         tau_mu_sub_us = float(sub_res["multi_particle_interactions"]["tau_mu_pred_s"] * 1.0e6)
+        tau_tau_sync_pred_s = float(sub_res["weak_decays"][1]["tau_pred_s"])
     else:
+        from scipy.special import zeta as _sp_zeta
+
         tau_mu_sub_us = tau_mu_sync_pred_us
+        _m_e = float(elem_res["leptons"][0]["pred_mev"])
+        _m_mu = float(elem_res["leptons"][1]["pred_mev"])
+        _m_tau = float(elem_res["leptons"][2]["pred_mev"])
+        _m_tau_2l = float(elem_res["leptons"][2].get("pred_2loop_mev", _m_tau))
+        _m_e_2l = float(elem_res["leptons"][0].get("pred_2loop_mev", _m_e))
+        _m_mu_2l = float(elem_res["leptons"][1].get("pred_2loop_mev", _m_mu))
+        _m_w = float(elem_res["bosons"][2]["pred_mev"])
+        _m_z = float(elem_res["bosons"][3]["pred_mev"])
+        _m_b = float(elem_res["down_quarks"][2]["pred_mev"])
+        _gf_mev_m2 = (gf_phys_pred_e5_gev2 * 1.0e-5) * 1.0e-6
+        _hbar_mev_s = float(HBAR / MEV_JOULE)
+        _c1_ks = 0.5 * (25.0 / 4.0 - (np.pi**2))
+        _c2_vrs = (1561.0 / 216.0) - (2.0 / 3.0) * float(_sp_zeta(3.0)) + ((np.pi**2) / 3.0) * np.log(2.0) - (5.0 * (np.pi**2)) / 18.0
+        _c2_vp = _c1_ks * (2.0 / 3.0) * (np.log(_m_mu_2l / _m_e_2l) - 5.0 / 6.0)
+        _rad_qed = 1.0 + _c1_ks * (alpha_em / np.pi) + (_c2_vrs + _c2_vp) * ((alpha_em / np.pi) ** 2)
+        _xe = (_m_e / _m_tau) ** 2
+        _xmu = (_m_mu / _m_tau) ** 2
+        _fps_e = 1.0 - 8.0 * _xe + 8.0 * (_xe**3) - (_xe**4) - 12.0 * (_xe**2) * np.log(_xe)
+        _fps_mu = 1.0 - 8.0 * _xmu + 8.0 * (_xmu**3) - (_xmu**4) - 12.0 * (_xmu**2) * np.log(_xmu)
+        _rec_w = 1.0 + 0.6 * ((_m_tau / _m_w) ** 2)
+        _ng = (n_c**2) - 1.0
+        _cf = _ng / (2.0 * n_c)
+        _as_mz = (n_c / (_ng * np.pi)) * (1.0 - delta_b / (2.0 * np.pi * n_c))
+
+        def _run_as3(a_in: float, q_in: float, q_out: float, nf_act: int) -> float:
+            b0 = ((11.0 / 3.0) * n_c - (2.0 / 3.0) * nf_act) / (4.0 * np.pi)
+            b1 = ((34.0 / 3.0) * (n_c**2) - (2.0 * _cf + (10.0 / 3.0) * n_c) * nf_act) / ((4.0 * np.pi) ** 2)
+            b2 = ((2857.0 / 2.0) - (5033.0 / 18.0) * nf_act + (325.0 / 54.0) * (nf_act**2)) / ((4.0 * np.pi) ** 3)
+            sol = solve_ivp(
+                lambda _t, y: [-2.0 * (b0 * (y[0] ** 2) + b1 * (y[0] ** 3) + b2 * (y[0] ** 4))],
+                (float(np.log(q_in)), float(np.log(q_out))),
+                [float(a_in)],
+                method="DOP853",
+                rtol=1.0e-13,
+                atol=1.0e-15,
+            )
+            return float(sol.y[0, -1])
+
+        _as_mb = _run_as3(_as_mz, _m_z, _m_b, 5)
+        _a_qcd = _run_as3(_as_mb, _m_b, _m_tau, 4) / np.pi
+        _z3, _z5 = float(_sp_zeta(3.0)), float(_sp_zeta(5.0))
+        _c2 = (365.0 / 24.0) - 11.0 * _z3 - 3.0 * ((11.0 / 12.0) - (2.0 / 3.0) * _z3)
+        _c3 = (
+            (87029.0 / 288.0) - (1103.0 / 4.0) * _z3 + (275.0 / 6.0) * _z5 - (121.0 / 48.0) * (np.pi**2)
+            - 3.0 * ((7847.0 / 216.0) - (262.0 / 9.0) * _z3 + (25.0 / 9.0) * _z5 - (11.0 / 36.0) * (np.pi**2))
+            + 9.0 * ((151.0 / 162.0) - (19.0 / 27.0) * _z3 - (1.0 / 108.0) * (np.pi**2))
+        )
+        _i1, _i2 = -19.0 / 12.0, (265.0 / 72.0) - (np.pi**2) / 3.0
+        _k2 = _c2 - 2.25 * _i1
+        _k3 = _c3 - (2.0 * _c2 * 2.25 + 4.0) * _i1 + (2.25**2) * _i2
+        _dpqcd = _a_qcd + _k2 * (_a_qcd**2) + _k3 * (_a_qcd**3)
+        _sew = 1.0 + (3.0 * alpha_em / np.pi) * np.log(_m_z / _m_tau)
+        _dewnl = (5.0 * alpha_em) / (12.0 * np.pi)
+        _dnp = (delta_b / (4.0 * np.pi)) * (1.0 - delta_b + (delta_b / 3.0) / np.pi)
+        _rtau = n_c * _sew * (1.0 + _dpqcd + _dewnl + _dnp) * _rec_w
+        _nch = (_fps_e + _fps_mu) * _rad_qed * _rec_w + _rtau
+        _gam_tau = (_gf_mev_m2**2) * (_m_tau_2l**5) * _nch / (192.0 * (np.pi**3))
+        tau_tau_sync_pred_s = float(_hbar_mev_s / _gam_tau)
+
     tau_mu_cross_suite_diff_us = float(abs(tau_mu_sync_pred_us - tau_mu_sub_us))
     tau_mu_mulan_obs_us = 2.1969803
     tau_mu_legacy_err_ppm = float(abs(tau_mu_legacy_us - tau_mu_mulan_obs_us) / tau_mu_mulan_obs_us * 1.0e6)
     tau_mu_sync_err_ppm = float(abs(tau_mu_sync_pred_us - tau_mu_mulan_obs_us) / tau_mu_mulan_obs_us * 1.0e6)
     tau_mu_improvement_factor = float(tau_mu_legacy_err_ppm / max(tau_mu_sync_err_ppm, 1.0e-6))
 
-    # Tau lifetime tau_tau (with Braaten-Narison-Pich 3-loop Adler contour + non-perturbative OPE recoil):
+    # Tau lifetime tau_tau:
     tau_tau_legacy_s = 2.8906e-13
-    if sub_res is not None:
-        tau_tau_sync_pred_s = float(sub_res["weak_decays"][1]["tau_pred_s"])
-    else:
-        tau_tau_sync_pred_s = 2.9029e-13
     tau_tau_obs_s = 2.9030e-13
     tau_tau_legacy_err_pct = float(abs(tau_tau_legacy_s - tau_tau_obs_s) / tau_tau_obs_s * 100.0)
     tau_tau_sync_err_pct = float(abs(tau_tau_sync_pred_s - tau_tau_obs_s) / tau_tau_obs_s * 100.0)

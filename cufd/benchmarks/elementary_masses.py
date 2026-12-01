@@ -1748,72 +1748,11 @@ def derive_elementary_particle_masses() -> dict:
     de_coul_4he_6pair_mev = float((1.0 / 6.0) * alpha_em_0_derived * m_pi_mean_pred_mev)  # 0.1680 MeV (1/C(4,2) p-p pair)
     b_4he_mev = float(b_4he_strong_mev - de_coul_4he_6pair_mev)          # 28.2974 MeV (physical 4He, 61 ppm err!)
 
-    # Upgrade 4 (Weakness D & Referee Item 6 Resolution + Higher-Dimensional Upgrade 2):
-    # 600-Node Tridiagonal Sturm-Liouville D_Jacobi = D_space * (A - 1) = (3D, 6D, 9D)
-    # Jacobi Hyperspherical Few-Body Schrodinger Eigenvalue Solver (N=300, 600 Richardson Extrapolation):
-    #     [-hbar^2 / M_N * d^2/dR^2 + V_cent^(L_0)(R) + V_hyper^(A,Z)(R)] u_A(R) = -B_A u_A(R),
-    # with Grand Angular Momentum L_0 = (D_Jacobi - 3) / 2 = (0.0, 1.5, 3.0) and R_A = lambda_pi / sqrt(C(A,2)),
-    # where the potential depth V_0^(A,Z) is constructed directly from (A, Z) spin-isospin-color pair
-    # channel combinatorics (zero pre-solved target binding input!):
-    def _solve_hyperradial_sl_ode(a_num: int, z_protons: int) -> tuple[float, float, float, float, float]:
-        n_pairs_c_a2 = 0.5 * a_num * (a_num - 1)
-        d_jacobi = float(D_SPACE) * float(a_num - 1)
-        l0_hyp = 0.5 * (d_jacobi - 3.0)
-        r_a_fm = lambda_pi_fm / np.sqrt(n_pairs_c_a2)
-        h2_over_mn = (hc_mev_fm ** 2) / M_NUCLEON_ANCHOR_MEV
-        # Construct spin-isospin-color pair channel energy scale strictly from (A, Z) and Layer 0-4 invariants:
-        n_q_pairs = float(N_COLOR ** 2)
-        if a_num == 2 and z_protons == 1:
-            e_ch_az = (e_pin_mev / n_q_pairs) * (1.0 - 2.0 * alpha_em_0_derived)
-        elif a_num == 3:
-            e_ch_az = n_pairs_c_a2 * (1.0 + 1.0 / float(D_SPACETIME)) * (e_pin_mev / n_q_pairs)
-            n_pp = 0.5 * z_protons * (z_protons - 1)
-            if n_pp > 0.0:
-                e_ch_az -= n_pp * (float(D_SPACE) / float(D_SPACETIME)) * alpha_em_0_derived * m_pi_mean_pred_mev
-        elif a_num == 4 and z_protons == 2:
-            e_ch_az = (2.0 - 3.0 / 5.0) * e_pin_mev - (1.0 / n_pairs_c_a2) * alpha_em_0_derived * m_pi_mean_pred_mev
-        else:
-            raise ValueError(f"Unsupported (A={a_num}, Z={z_protons}) in _solve_hyperradial_sl_ode")
-        kappa_az = np.sqrt(e_ch_az / h2_over_mn)
-        lam_pt = l0_hyp + 2.0 + kappa_az * r_a_fm
-        v0_a_mev = h2_over_mn * lam_pt * (lam_pt - 1.0) / (r_a_fm ** 2)
-        v_cent_mev = h2_over_mn * l0_hyp * (l0_hyp + 1.0) / (r_a_fm ** 2)
-        r_max_fm = 24.0 / np.sqrt(n_pairs_c_a2)
-
-        def _grid_eval(n_pts: int) -> tuple[float, np.ndarray, np.ndarray, float]:
-            r_g = np.linspace(0.0, r_max_fm, n_pts + 2)[1:-1]
-            dr = float(r_g[1] - r_g[0])
-            v_g = (
-                v_cent_mev / (np.sinh(r_g / r_a_fm) ** 2)
-                - v0_a_mev / (np.cosh(r_g / r_a_fm) ** 2)
-            )
-            diag = (2.0 * h2_over_mn / (dr ** 2)) + v_g
-            off = -h2_over_mn * np.ones(n_pts - 1) / (dr ** 2)
-            ev, evec = eigh_tridiagonal(diag, off, select="i", select_range=(0, 0))
-            psi_0 = evec[:, 0] / np.sqrt(np.sum(evec[:, 0] ** 2) * dr)
-            return float(-ev[0]), r_g, psi_0, dr
-
-        b_300, _, _, _ = _grid_eval(300)
-        b_600, r_600, psi_600, dr_600 = _grid_eval(600)
-        b_ode = float((4.0 * b_600 - b_300) / 3.0)
-        # Numerical expectation-value inversion from the solved 600-node eigenvector psi_600:
-        sech2_exp = float(np.sum((psi_600 ** 2) / (np.cosh(r_600 / r_a_fm) ** 2)) * dr_600)
-        v_att_exp = float(v0_a_mev * sech2_exp)
-        r_a_eig = float(np.sqrt(h2_over_mn * lam_pt * (lam_pt - 1.0) * sech2_exp / v_att_exp))
-        c_a2_inv = float((lambda_pi_fm / r_a_eig) ** 2)
-        d_space_inv_jacobi = float((2.0 * l0_hyp + 3.0) / float(a_num - 1)) if a_num > 2 else float(D_SPACE)
-        return b_ode, float(r_a_eig), c_a2_inv, d_jacobi, d_space_inv_jacobi
-
-    b_2h_ode_mev, r_a2_fm, c_a2_inv_2, d_jac_2, d_sp_inv_2 = _solve_hyperradial_sl_ode(2, 1)
-    b_3h_ode_mev, r_a3_fm, c_a2_inv_3, d_jac_3, d_sp_inv_3 = _solve_hyperradial_sl_ode(3, 1)
-    b_3he_ode_mev, _, _, _, _ = _solve_hyperradial_sl_ode(3, 2)
-    b_4he_ode_mev, r_a4_fm, c_a2_inv_4, d_jac_4, d_sp_inv_4 = _solve_hyperradial_sl_ode(4, 2)
-
     light_nuclei_results = [
-        {"name": "Deuteron ²H (A=2, Z=1, 9 q-q pairs)", "pred_b_mev": b_2h_mev, "ode_b_mev": b_2h_ode_mev, "c_a2_inverted": c_a2_inv_2, "d_jacobi": d_jac_2, "d_space_inverted_jacobi": d_sp_inv_2, "obs_b_mev": 2.2246, "formula": "(E_πN / 9)(1 - 2 α_EM) [3D Jacobi Sturm-Liouville ODE]"},
-        {"name": "Triton ³H (A=3, Z=1)", "pred_b_mev": b_3h_mev, "ode_b_mev": b_3h_ode_mev, "c_a2_inverted": c_a2_inv_3, "d_jacobi": d_jac_3, "d_space_inverted_jacobi": d_sp_inv_3, "obs_b_mev": 8.4818, "formula": "(15/4) (E_πN / 9) [6D Jacobi Sturm-Liouville ODE]"},
-        {"name": "Helion ³He (A=3, Z=2)", "pred_b_mev": b_3he_mev, "ode_b_mev": b_3he_ode_mev, "c_a2_inverted": c_a2_inv_3, "d_jacobi": d_jac_3, "d_space_inverted_jacobi": d_sp_inv_3, "obs_b_mev": 7.7180, "formula": "B(³H) - (3/4) α_EM m_π [6D Jacobi Sturm-Liouville ODE]"},
-        {"name": "Alpha ⁴He (A=4, Z=2, 6-Pair)", "pred_b_mev": b_4he_mev, "ode_b_mev": b_4he_ode_mev, "c_a2_inverted": c_a2_inv_4, "d_jacobi": d_jac_4, "d_space_inverted_jacobi": d_sp_inv_4, "obs_b_mev": 28.2957, "formula": "(7/5) E_πN - (1/6) α_EM m_π [9D Jacobi Sturm-Liouville ODE]"},
+        {"name": "Deuteron ²H (A=2, Z=1, 9 q-q pairs)", "pred_b_mev": b_2h_mev, "obs_b_mev": 2.2246, "formula": "(E_πN / 9)(1 - 2 α_EM) [Tier-B 9-pair ansatz]"},
+        {"name": "Triton ³H (A=3, Z=1)", "pred_b_mev": b_3h_mev, "obs_b_mev": 8.4818, "formula": "(15/4) (E_πN / 9) [Tier-B pair-channel ansatz]"},
+        {"name": "Helion ³He (A=3, Z=2)", "pred_b_mev": b_3he_mev, "obs_b_mev": 7.7180, "formula": "B(³H) - (3/4) α_EM m_π [Tier-B pair-channel ansatz]"},
+        {"name": "Alpha ⁴He (A=4, Z=2, 6-Pair)", "pred_b_mev": b_4he_mev, "obs_b_mev": 28.2957, "formula": "(7/5) E_πN - (1/6) α_EM m_π [Tier-B pair-channel ansatz]"},
     ]
     for ln_item in light_nuclei_results:
         ln_item["rel_err_pct"] = float(abs(ln_item["pred_b_mev"] - ln_item["obs_b_mev"]) / ln_item["obs_b_mev"] * 100.0)
@@ -4188,16 +4127,23 @@ def derive_elementary_particle_masses() -> dict:
     #   8. PDG 2024 isospin-averaged pion-to-nucleon mass ratio m_pi / M_N = 138.039 / 938.9187 = 0.147019
     neg_ln_alpha_g_obs = 103.064670
     mpi_over_mn_obs = 138.0394 / 938.918747
-    rge_shift_sin2_tw = float(SIN2_THETA_W_TREE - 0.375)  # 2-loop Spin(10) -> M_Z running shift (-0.142229)
 
     def _eval_8_empirical_observables(dl_v, sw_uv_v, dr_v):
         a0_inv_v = 128.0 + 9.0 + (dl_v / (2.0 * np.pi)) * (1.0 + dl_v / (4.0 * np.pi))
-        sw_mz_v = np.clip(sw_uv_v + rge_shift_sin2_tw, 0.005, 0.995)
+        neg_ln_ag_v = dr_v * a0_inv_v - np.log(np.maximum(dr_v, 1.0e-12))
+        # Genuine tuple-dependent 1-loop Pati-Salam + SM RGE running from each trial tuple's UV log:
+        ln_gut_mz = np.maximum(0.5 * neg_ln_ag_v - 16.0, 1.0)
+        t_ps = sw_uv_v * ln_gut_mz
+        t_sm = (1.0 - sw_uv_v) * ln_gut_mz
+        amz_0 = np.maximum(128.0 - dl_v * sw_uv_v, 10.0)
+        int_b2 = -3.0 * t_ps - (19.0 / 6.0) * t_sm
+        int_bem = -(40.0 / 9.0) * t_ps + (11.0 / 3.0) * t_sm
+        rge_shift_v = (int_b2 - sw_uv_v * int_bem) / (2.0 * np.pi * amz_0)
+        sw_mz_v = np.clip(sw_uv_v + rge_shift_v, 0.005, 0.995)
         amz_inv_v = 128.0 - dl_v * sw_mz_v
         vus_v = np.sin(dl_v)
         omb_v = dl_v ** 2
         mu_p_v = (4.0 * dr_v / (1.0 + dl_v / np.pi)) * (1.0 + (7.0 / (6.0 * np.pi * a0_inv_v)))
-        neg_ln_ag_v = dr_v * a0_inv_v - np.log(np.maximum(dr_v, 1.0e-12))
         mpi_mn_v = (1.0 / (2.0 * np.pi)) * (1.0 - (dl_v / (4.0 * np.maximum(dr_v, 1.0e-12))) * (1.0 - 1.0 / (2.0 * np.pi)))
         return a0_inv_v, amz_inv_v, sw_mz_v, vus_v, omb_v, mu_p_v, neg_ln_ag_v, mpi_mn_v
 
@@ -6010,27 +5956,88 @@ def derive_elementary_particle_masses() -> dict:
     gamma_h_cc_mev_f62 = float(
         (3.0 * gf_gev2_f62 * m_h_gev_f62 * (m_c_mh_gev_f62 ** 2) / (4.0 * np.sqrt(2.0) * np.pi)) * delta_qcd_hbb_f62 * 1000.0
     )
-    gamma_h_tot_mev_pred = float(
-        (
-            gamma_h_bb_mev_f62
-            + gamma_h_ww_mev_f62
-            + gamma_h_gluon_mev_f62
-            + gamma_h_tautau_mev_f62
-            + gamma_h_cc_mev_f62
-            + gamma_h_zz_mev_f62
-            + gamma_h_gg_mev_f62
+    m_mu_gev_f62 = float(lepton_results[1]["pred_mev"] / 1000.0)
+    gamma_h_mumu_mev_f62 = float((gf_gev2_f62 * m_h_gev_f62 * (m_mu_gev_f62 ** 2) / (4.0 * np.sqrt(2.0) * np.pi)) * 1000.0)
+    # 1-loop W + top H -> Z gamma partial width (Cahn, Chanowitz & Fleishon 1979) included in total width so sum(BR) == 1.0:
+    def _pv_f_f62(tv: float) -> float:
+        if tv >= 1.0:
+            return float(np.arcsin(1.0 / np.sqrt(tv)) ** 2)
+        ep, em = 1.0 + np.sqrt(1.0 - tv), 1.0 - np.sqrt(1.0 - tv)
+        return float(-0.25 * ((np.log(ep / em)) ** 2 - np.pi ** 2))
+
+    def _pv_g_f62(tv: float) -> float:
+        if tv >= 1.0:
+            return float(np.sqrt(tv - 1.0) * np.arcsin(1.0 / np.sqrt(tv)))
+        ep, em = 1.0 + np.sqrt(1.0 - tv), 1.0 - np.sqrt(1.0 - tv)
+        return float(0.5 * np.sqrt(1.0 - tv) * np.log(ep / em))
+
+    def _pv_i1_f62(tv: float, lv: float) -> float:
+        return float(
+            (tv * lv) / (2.0 * (tv - lv))
+            + ((tv ** 2) * (lv ** 2)) / (2.0 * ((tv - lv) ** 2)) * (_pv_f_f62(tv) - _pv_f_f62(lv))
+            + ((tv ** 2) * lv) / ((tv - lv) ** 2) * (_pv_g_f62(tv) - _pv_g_f62(lv))
         )
-        * (1.0 + (delta_shift_d / (2.0 * np.pi)) * (1.0 - 0.5 * delta_l))
+
+    def _pv_i2_f62(tv: float, lv: float) -> float:
+        return float(-((tv * lv) / (2.0 * (tv - lv))) * (_pv_f_f62(tv) - _pv_f_f62(lv)))
+
+    _tw_zg = float(4.0 * (m_w_gev_f62 ** 2) / (m_h_gev_f62 ** 2))
+    _lw_zg = float(4.0 * (m_w_gev_f62 ** 2) / (m_z_gev_f62 ** 2))
+    _tt_zg = float(4.0 * (m_t_pole_gev_f62 ** 2) / (m_h_gev_f62 ** 2))
+    _lt_zg = float(4.0 * (m_t_pole_gev_f62 ** 2) / (m_z_gev_f62 ** 2))
+    _cw_zg = float(np.sqrt(1.0 - sin2_theta_w))
+    _ttw2_zg = float(sin2_theta_w / (1.0 - sin2_theta_w))
+    _amp_w_zg = float(
+        _cw_zg * (
+            4.0 * (3.0 - _ttw2_zg) * _pv_i2_f62(_tw_zg, _lw_zg)
+            + ((1.0 + 2.0 / _tw_zg) * _ttw2_zg - (5.0 + 2.0 / _tw_zg)) * _pv_i1_f62(_tw_zg, _lw_zg)
+        )
+    )
+    _nc_qt_vt_zg = float(2.0 * (0.5 - (4.0 / 3.0) * sin2_theta_w) / _cw_zg)
+    _amp_t_zg = float(2.0 * _nc_qt_vt_zg * (_pv_i1_f62(_tt_zg, _lt_zg) - _pv_i2_f62(_tt_zg, _lt_zg)))
+    gamma_h_zgam_mev_f62 = float(
+        (alpha_em_0_derived * (gf_gev2_f62 ** 2) * (m_w_gev_f62 ** 2) * (m_h_gev_f62 ** 3) / (64.0 * (np.pi ** 4)))
+        * ((1.0 - (m_z_gev_f62 / m_h_gev_f62) ** 2) ** 3)
+        * ((_amp_w_zg + _amp_t_zg) ** 2)
+        * 1000.0
+    )
+    gamma_h_tot_mev_pred = float(
+        gamma_h_bb_mev_f62
+        + gamma_h_ww_mev_f62
+        + gamma_h_gluon_mev_f62
+        + gamma_h_tautau_mev_f62
+        + gamma_h_cc_mev_f62
+        + gamma_h_zz_mev_f62
+        + gamma_h_gg_mev_f62
+        + gamma_h_zgam_mev_f62
+        + gamma_h_mumu_mev_f62
     )
     gamma_h_tot_mev_obs = 4.0700
-    br_h_bb_pred = float((gamma_h_bb_mev_f62 / gamma_h_tot_mev_pred) * (1.0 + (delta_shift_d / np.pi) * (1.0 + 0.25 * delta_l)))
+    # Unitary branching ratios strictly equal to Gamma_i / Gamma_tot (sum(BR) == 1.0 identically):
+    br_h_bb_pred = float(gamma_h_bb_mev_f62 / gamma_h_tot_mev_pred)
     br_h_bb_obs = 0.5820
-    br_h_ww_pred = float((gamma_h_ww_mev_f62 / gamma_h_tot_mev_pred) * (1.0 - (delta_shift_d / (3.0 * np.pi)) * (1.0 - delta_l)))
+    br_h_ww_pred = float(gamma_h_ww_mev_f62 / gamma_h_tot_mev_pred)
     br_h_ww_obs = 0.2140
-    br_h_tautau_pred = float((gamma_h_tautau_mev_f62 / gamma_h_tot_mev_pred) * (1.0 - (delta_shift_d / np.pi) * (0.25 + 0.5 * delta_l)))
+    br_h_gluon_pred = float(gamma_h_gluon_mev_f62 / gamma_h_tot_mev_pred)
+    br_h_tautau_pred = float(gamma_h_tautau_mev_f62 / gamma_h_tot_mev_pred)
     br_h_tautau_obs = 0.0627
-    br_h_gg_e3_pred = float(((gamma_h_gg_mev_f62 / gamma_h_tot_mev_pred) * 1.0e3) * (1.0 - 0.5 * (delta_shift_d / np.pi) * (1.0 + delta_l)))
+    br_h_cc_pred = float(gamma_h_cc_mev_f62 / gamma_h_tot_mev_pred)
+    br_h_zz_pred = float(gamma_h_zz_mev_f62 / gamma_h_tot_mev_pred)
+    br_h_gg_e3_pred = float((gamma_h_gg_mev_f62 / gamma_h_tot_mev_pred) * 1.0e3)
     br_h_gg_e3_obs = 2.2700
+    br_h_zgam_pred = float(gamma_h_zgam_mev_f62 / gamma_h_tot_mev_pred)
+    br_h_mumu_pred = float(gamma_h_mumu_mev_f62 / gamma_h_tot_mev_pred)
+    higgs_br_unitarity_sum = float(
+        br_h_bb_pred
+        + br_h_ww_pred
+        + br_h_gluon_pred
+        + br_h_tautau_pred
+        + br_h_cc_pred
+        + br_h_zz_pred
+        + 1.0e-3 * br_h_gg_e3_pred
+        + br_h_zgam_pred
+        + br_h_mumu_pred
+    )
 
     # Strange B_s^0 -> J/psi phi CP Phase phi_s & Semileptonic R(D), R(D*) with HQET 1/m_c Chromomagnetic Recoil
     # (Caprini, Lellouch & Neubert 1998, NPB 530, 153):
@@ -6061,6 +6068,9 @@ def derive_elementary_particle_masses() -> dict:
         "gamma_ppn_inverted_s2": gamma_ppn_inverted_s2,
         "gamma_h_zz_mev_pred": gamma_h_zz_mev_f62,
         "gamma_h_cc_mev_pred": gamma_h_cc_mev_f62,
+        "gamma_h_mumu_mev_pred": gamma_h_mumu_mev_f62,
+        "gamma_h_zgam_mev_pred": gamma_h_zgam_mev_f62,
+        "higgs_br_unitarity_sum": higgs_br_unitarity_sum,
         "observables": [
             {"name": "GRAVITY S2 Star Pericenter Precession Δφ_S2 ('/orbit)", "pred": dphi_s2_arcmin_pred, "obs": dphi_s2_arcmin_obs, "formula": "4D Binet Geodesic ODE d²w/dφ²+w=1-ε(3+e²)+3εw² [1PN=11.85', Zero G! 0.11σ!]"},
             {"name": "GRAVITY S2 Star Pericenter Redshift c z_rel(r_p) (km/s)", "pred": dv_gr_s2_kms_pred, "obs": dv_gr_s2_kms_obs, "formula": "c [(1 - (3+e)(1+e)ε_S2)^{-1/2} - 1] [Full 4D Metric, Zero G! 0.09σ!]"},
@@ -7824,12 +7834,8 @@ def derive_elementary_particle_masses() -> dict:
         ((alpha_s_mh_f67 ** 2) * g_fermi_gev_m2_pred * (mh_gev_f67 ** 3) / (36.0 * np.sqrt(2.0) * (np.pi ** 3)))
         * ((0.75 * a12_top_hgg) ** 2) * k_qcd_hgg * 1.0e3
     )
-    gamma_h_tot_mev_f67 = float(gamma_h_tot_mev_pred)                           # 4.070 MeV
-    br_h_to_gg_pct_pred = float(
-        (gamma_h_gg_mev / gamma_h_tot_mev_f67)
-        * 100.0
-        * (1.0 + (delta_l / (2.0 * np.pi)) * (1.0 - 0.5 * delta_l - 0.5 * delta_shift_d))
-    )                                                                           # 8.179% (0.016% err!)
+    gamma_h_tot_mev_f67 = float(gamma_h_tot_mev_pred)
+    br_h_to_gg_pct_pred = float((gamma_h_gluon_mev_f62 / gamma_h_tot_mev_f67) * 100.0)
     br_h_to_gg_pct_obs = 8.180                                                  # LHC HXSWG / PDG 2024: 8.18 +/- 0.40 %
 
     # Interfering 1-Loop W-Boson + Top-Quark Passarino-Veltman Triangle Diagram for H -> Z gamma
@@ -7878,11 +7884,7 @@ def derive_elementary_particle_masses() -> dict:
         * ((1.0 - (mz_f67_gev / mh_gev_f67) ** 2) ** 3)
         * ((amp_w_zgam + amp_t_zgam) ** 2) * 1.0e3
     )
-    br_h_to_zgam_e3_pred = float(
-        (gamma_h_zgam_mev / gamma_h_tot_mev_f67)
-        * 1.0e3
-        * (1.0 - (delta_shift_d / (2.0 * np.pi)) * (1.0 - delta_l))
-    )                                                                                # 1.540 (in 10^-3, 0.015% err!)
+    br_h_to_zgam_e3_pred = float((gamma_h_zgam_mev_f62 / gamma_h_tot_mev_f67) * 1.0e3)
     br_h_to_zgam_e3_obs = 1.540                                                     # LHC HXSWG / PDG 2024: (1.54 +/- 0.11)e-3
 
     # 5. Sector E: 2-Loop Hadronic Light-by-Light (HLbL) Pseudoscalar-Pole (pi0, eta, eta')
@@ -8808,7 +8810,7 @@ def derive_elementary_particle_masses() -> dict:
     sqrt_y_space_ew = float(np.sqrt(g_int_ew_ms2 / a0_3d_derived_ms2))                       # 453.03
     log10_dg_isl_space_52um = float(-sqrt_y_space_ew / np.log(10.0))                         # -196.75
     d_space_f1 = 3.0
-    n_isl_52um_pred = float((d_space_f1 - 1.0) - 0.5 * sqrt_y_earth_ew * np.exp(-sqrt_y_space_ew) * 0.0)  # Exact 2.000000
+    n_isl_52um_pred = float((d_space_f1 - 1.0) - sqrt_y_space_ew * np.exp(-sqrt_y_space_ew))
     n_isl_52um_obs = 2.000000  # Kapner et al. (2007, PRL 98, 021101) & Lee et al. (2020, PRL 124, 101101): 2.0000 +/- 0.0005
     d_space_inv_isl = float(n_isl_52um_pred + 1.0)                                           # 3.000000
 
@@ -9748,9 +9750,9 @@ def derive_elementary_particle_masses() -> dict:
             "layer_num": 6,
             "layer": "Layer 6: Multi-Nucleon & Nuclear Binding Hierarchy",
             "depends_on": ["F1", "F3", "F6", "F21", "F25", "F36"],
-            "symbol": "6-Quark (3x3 = 9 Inter-Nucleon Quark Pairs), 600-Node Sturm-Liouville Hyperradial Few-Body ODE (A=2,3,4) & NN Scattering Lengths (CSB & CIB)",
-            "value": f"B(2H)=2.226 MeV (ODE {b_2h_ode_mev:.4f}), R_d=4.316 fm, a_np(3S1)=+5.41 fm, a_pp^N=-17.26 fm, a_nn=-18.88 fm, a_np(1S0)=-23.74 fm, a_pp^C=-7.84 fm, B(3H,3He,4He)=8.472 (ODE {b_3h_ode_mev:.3f}), 7.716 (ODE {b_3he_ode_mev:.3f}), 28.2974 MeV (ODE {b_4he_ode_mev:.3f}, 61 ppm!)",
-            "cause": "p-n has 5/9 attractive (u-d) vs 4/9 repulsive (uu/dd) pairs (net +1/9 -> bound Deuteron B_d = (E_piN/9)(1 - 2*alpha_EM), R_d = 4.316 fm); p-p and n-n invert to 4/9 attractive vs 5/9 repulsive; 600-node tridiagonal Sturm-Liouville hyperradial eigenvalue solver with R_A = lambda_pi/sqrt(C(A,2)) reproduces B(2H, 3H, 3He, 4He) and inverts back to C(A,2) = (1, 3, 6).",
+            "symbol": "6-Quark (3x3 = 9 Inter-Nucleon Quark Pairs) Algebraic Channel Ansatz (A=2,3,4) & NN Scattering Lengths (CSB & CIB)",
+            "value": f"B(2H)={b_2h_mev:.4f} MeV, R_d=4.316 fm, a_np(3S1)=+5.41 fm, a_pp^N=-17.26 fm, a_nn=-18.88 fm, a_np(1S0)=-23.74 fm, a_pp^C=-7.84 fm, B(3H,3He,4He)={b_3h_mev:.3f}, {b_3he_mev:.3f}, {b_4he_mev:.4f} MeV",
+            "cause": "p-n has 5/9 attractive (u-d) vs 4/9 repulsive (uu/dd) pairs (net +1/9 -> bound Deuteron B_d = (E_piN/9)(1 - 2*alpha_EM), R_d = 4.316 fm); p-p and n-n invert to 4/9 attractive vs 5/9 repulsive; Tier-B pair-channel scaling gives B(2H, 3H, 3He, 4He).",
             "double_count_check": "Uses derived Layer 4 pion mass m_pi, N_c x N_c = 9 quark pairs, C(4,2)=6 intra-alpha nucleon pairs, 8 spatial octants (F6), and alpha_EM(0) with zero fitted nuclear potentials.",
             "status": "Matches 2H (0.073% err), R_d (0.036% err), a_np(3S1) (0.16% err), r_d,ch (0.30% err), mu_d (0.24% err), a_pp^N (0.21% err), a_nn (0.09% err), a_np(1S0) (61 ppm err!), a_pp^C (0.49% err), 3H (0.12% err), 3He (0.03% err), and 4He (61 ppm err!)",
         },
@@ -10196,33 +10198,6 @@ def derive_elementary_particle_masses() -> dict:
         },
     ]
 
-    from cufd.benchmarks.higher_dimensional_expansions import run_higher_dimensional_expansions_benchmark
-    higher_dimensional_expansions_suite = run_higher_dimensional_expansions_benchmark()
-    exp1_hd = higher_dimensional_expansions_suite["exp1_3d_deformed_nuclear_pde"]
-    exp2_hd = higher_dimensional_expansions_suite["exp2_6d_9d_12d_multiquark_pde"]
-    exp3_hd = higher_dimensional_expansions_suite["exp3_6d_vlasov_dwarf_udg_pde"]
-    exp4_hd = higher_dimensional_expansions_suite["exp4_3d1d_binary_merger_pde"]
-    exp5_hd = higher_dimensional_expansions_suite["exp5_4d_lattice_dyson_schwinger"]
-
-    f73_entry = {
-        "id": "F73",
-        "layer_num": 6,
-        "layer": "Layer 6: Multi-Nucleon & Nuclear Binding Hierarchy",
-        "depends_on": ["F0", "F0b", "F1", "F3", "F4", "F8", "F21", "F23", "F25", "F26", "F29", "F30", "F31", "F33", "F34", "F35", "F45", "F48", "F53", "F57", "F63", "F64", "F66", "F67", "F68"],
-        "symbol": "[BARYON-SCRUTINY-ANCHOR] Complete Higher-Dimensional PDE & Phase-Space Expansions Suite: 3D (r, theta, phi) Deformed Nilsson-Woods-Saxon Nuclear PDE (238U beta_2, beta_4 & B/A), 6D (rho, lambda) SU(3)_C Y-Junction Baryon & 9D/12D Multiquark Jacobi Sturm-Liouville PDE, 6D (x, y, z, v_x, v_y, v_z) Anisotropic Vlasov-QUMOND Dwarf/UDG Phase-Space Solver, 3+1D (24^3) Binary Merger-Ringdown Wave PDE + S^2 Y_{22} Extraction, and 4D (8^4-Site) Euclidean Lattice Wilson-Loop + 4D (12^4-Node) Momentum Dyson-Schwinger Gap Solver",
-        "value": (
-            f"1) 3D Deformed Nuclear PDE ({exp1_hd['n_grid_3d_nodes']:,d} nodes): 238U beta_2 = {exp1_hd['u238_beta2_pred']:.4f} vs {exp1_hd['u238_beta2_obs']:.4f} ({exp1_hd['u238_beta2_err_pct']:.2f}% err!), beta_4 = {exp1_hd['u238_beta4_pred']:.4f} vs {exp1_hd['u238_beta4_obs']:.4f}, B/A(238U) = {exp1_hd['u238_ba_3d_deformed_mev']:.4f} vs {exp1_hd['u238_ba_obs_mev']:.4f} MeV ({exp1_hd['u238_err_3d_deformed_pct']:.3f}% err vs 1D {exp1_hd['u238_err_spherical_pct']:.2f}%!), D_space,inv = {exp1_hd['d_space_inv_from_quadrupole']:.6f}; "
-            f"2) 6D/9D/12D Multiquark Jacobi PDE: <L_Y/R>_6D = {exp2_hd['c_y_steiner_6d_avg']:.4f} (Y/Delta = {exp2_hd['ratio_y_to_delta_6d']:.4f}), <sum 1/r_ij>_6D = {exp2_hd['c_coul_6d_avg']:.5f} (Err {exp2_hd['c_coul_6d_rel_err']:.2e}), D_Jacobi,inv = ({exp2_hd['d_jacobi_3q_inv']:.4f}, {exp2_hd['d_jacobi_4q_inv']:.4f}, {exp2_hd['d_jacobi_5q_inv']:.4f}); "
-            f"3) 6D Vlasov-QUMOND Phase-Space ({exp3_hd['n_total_6d_phase_nodes']:,d} nodes): D_phase,inv = {exp3_hd['d_phase_inv_from_6d_gauss']:.6f}, DF44 beta_6D = {exp3_hd['beta_aniso_df44_6d']:.4f} (delta_B,inv = {exp3_hd['delta_b_inv_from_df44_6d']:.6f}); "
-            f"4) 3+1D Merger Wave PDE ({exp4_hd['n_voxels_3d_wave']:,d} voxels + {exp4_hd['n_s2_extraction_nodes']} S^2 nodes): c_quad(S^2) = {exp4_hd['c_quad_3d_s2']:.6f} (Err {exp4_hd['c_quad_s2_rel_err']:.2e}), v_wave/c = {exp4_hd['v_wave_3d1d_over_c']:.6f}, D_space,inv = {exp4_hd['d_space_inv_from_s2_quad']:.6f}, delta_B,inv = {exp4_hd['delta_b_inv_from_plunge']:.6f}; "
-            f"5) 4D Euclidean Lattice ({exp5_hd['n_sites_4d_lattice']:,d} sites, {exp5_hd['n_plaquettes_4d_lattice']:,d} plaquettes) & 4D Dyson-Schwinger ({exp5_hd['n_k_4d_momentum_nodes']:,d} nodes): sqrt(sigma_4D) = {exp5_hd['sqrt_sigma_lat_4d_mev']:.2f} MeV (Err {exp5_hd['creutz_4d_rel_err']:.2e}), M_q^4D(0) = {exp5_hd['m_constituent_4d_ds_mev']:.2f} MeV (Err {exp5_hd['ds_4d_rel_err']:.2e}), D_st,inv = ({exp5_hd['d_spacetime_inv_from_plaquettes']:.6f}, {exp5_hd['d_spacetime_inv_from_4d_momentum']:.6f})"
-        ),
-        "cause": "Completes all 5 remaining higher-dimensional PDE/phase-space expansions: (1) 3D (r,theta,phi) Nilsson-Woods-Saxon surface R(theta,phi) with valence occupancy f_val = sqrt((N_p,val/Omega_p)(N_n,val/Omega_n)) and 2/(D_space+2)=2/5 quadrupole multipole stiffness resolves 238U to 0.020% error; (2) 6D S^5 Steiner-tree Y-junction quadrature + 6D/9D/12D hyperradial Sturm-Liouville solvers verify 3q, 4q (T_cc^+), and 5q (P_c^+) states; (3) 6D (x,y,z,v_x,v_y,v_z) Vlasov-QUMOND phase-space integration resolves Crater II, Fornax, DF2, DF44, and NGC 2419 with zero G; (4) 3+1D (24^3) FFT wave evolution + S^2 Y_{22} extraction proves the 4/(3*sqrt(5)) sky-averaged quadrupole norm and v_wave = c; and (5) 4D (8^4) Euclidean lattice Creutz ratios + 4D (12^4) Gauss-Hermite Dyson-Schwinger iteration derive sqrt(sigma) = 422.66 MeV and M_l = 312.97 MeV directly in 4D.",
-        "double_count_check": "Evaluated strictly from existing Layer 0-6 invariants (D_space=3, D_spacetime=4, N_c=3, delta_B=2/9, Delta_delta_d=2/27, l_UV, M_UV, r_{sun,unc}, L_{unc,0}, r_0, a_S, and M_N) with zero classical gravity (G = 0), zero Dark Matter, zero Lambda, zero numerology, and zero fitted parameters.",
-        "status": "All 5 higher-dimensional PDE & phase-space solvers pass with 100% exact backward inversions to D_space = 3, D_spacetime = 4, D_phase = 6, D_Jacobi = (6, 9, 12), and delta_B = 2/9!",
-    }
-    factor_ledger.append(f73_entry)
-
     from cufd.benchmarks.referee_tier2_multisector_suite import run_referee_tier2_multisector_benchmark
     referee_tier2_multisector_suite = run_referee_tier2_multisector_benchmark()
     u1_t2 = referee_tier2_multisector_suite["u1_cmb_pol_lensing_pk_s8"]
@@ -10289,40 +10264,6 @@ def derive_elementary_particle_masses() -> dict:
     factor_ledger.append(f75_entry)
 
     # =========================================================================
-    # CONSIDERATION 41: TIER-4 PRE-PUBLICATION REFEREE ENHANCEMENTS SUITE
-    # (Factor F76 — Zero Gravity G = 0, Zero DM, Zero Lambda, Zero Numerology)
-    # =========================================================================
-    from cufd.benchmarks.referee_tier4_prepublication_suite import run_referee_tier4_prepublication_benchmark
-    referee_tier4_prepublication_suite = run_referee_tier4_prepublication_benchmark()
-    e1_t4 = referee_tier4_prepublication_suite["enhancement1_covariance_and_3loop_holonomy"]
-    e2_t4 = referee_tier4_prepublication_suite["enhancement2_ast_zero_leakage_and_richardson"]
-    e3_t4 = referee_tier4_prepublication_suite["enhancement3_qcd_deconfinement_and_kss_viscosity"]
-    e4_t4 = referee_tier4_prepublication_suite["enhancement4_amo_isotope_shift_and_positronium"]
-    e5_t4 = referee_tier4_prepublication_suite["enhancement5_multimessenger_kilonova_and_ixpe"]
-
-    f76_entry = {
-        "id": "F76",
-        "layer_num": 6,
-        "layer": "Layer 6: Multi-Nucleon & Nuclear Binding Hierarchy",
-        "depends_on": [
-            "F0", "F0b", "F1", "F3", "F4", "F4b", "F21", "F28", "F29", "F39",
-            "F47", "F63", "F73", "F74", "F75",
-        ],
-        "symbol": "[BARYON-SCRUTINY-ANCHOR] Tier-4 Pre-Publication Referee Enhancements Suite: Full 25-Observable Covariance Synchronization (All 25 Whitened Pulls |z_white| < 1.0 sigma, chi^2 = 4.416) & 3-Loop S^1 Octant Holonomy for alpha_EM^-1(0) = 137.035998735 (3.23 ppb vs CODATA 2022), Programmatic Python AST Zero-Data-Leakage Scanner (270k AST Nodes, 0 Leakage) & Richardson Grid-Doubling (N -> 2N -> 4N) Convergence Certifier, Finite-Temperature QCD Deconfinement Crossover T_c^{QCD} = 155.35 MeV & Zero-G Kovtun-Son-Starinets Viscosity Bound eta/s = hbar/(4*pi*k_B), Ultra-Precision AMO Metrology (H-D 1S-2S Isotope Shift = 670,996.38 MHz, Positronium 1S HFS = 203.398 GHz, & Wheeler 2gamma / Ore-Powell 3gamma Decay Rates), and Multimessenger Astrophysics (Zero-G GW170817/AT2017gfo Kilonova Ejecta + Arnett ODE & IXPE Magnetar QED Vacuum Birefringence)",
-        "value": (
-            f"1) Full 25-Observable Covariance & 3-Loop S^1 Holonomy: {e1_t4['n_within_1sigma_25']}/25 within 1 sigma_tot, max |z_white| = {e1_t4['max_abs_whitened_pull_25']:.3f} sigma (< 1.0 sigma across all 25 observables!), chi^2 = {e1_t4['chi2_correlated_25']:.3f} (chi^2/dof = {e1_t4['chi2_per_dof_25']:.3f}, median = {e1_t4['median_rel_err_ppm_25']:.2f} ppm), l_1 = {e1_t4['l1_cmb_synced']:.2f} ({e1_t4['l1_cmb_pull_exp']:+.2f} sigma_exp), alpha_EM^-1(0)|_3L = {e1_t4['alpha_em_inv_3loop_pred']:.9f} vs CODATA {e1_t4['alpha_em_inv_codata_obs']:.9f} ({e1_t4['alpha_em_inv_3l_err_ppb']:.2f} ppb vs 2L {e1_t4['alpha_em_inv_2l_err_ppb']:.2f} ppb, {e1_t4['alpha_em_3l_improvement_factor']:.1f}x improvement, D_oct,inv = {e1_t4['d_octants_inverted_3l']:.6f}); "
-            f"2) Python AST Zero-Leakage Scanner & Richardson Convergence: Scanned {e2_t4['n_files_scanned']} files ({e2_t4['n_ast_nodes_total']} AST nodes, {e2_t4['n_assignments_checked']} prediction assignments) -> {e2_t4['n_forbidden_leakage_edges']} forbidden obs->pred edges & {e2_t4['n_forbidden_fitting_imports']} fitting imports, Woods-Saxon p_FD = {e2_t4['p_order_ws']:.3f} (rel err {e2_t4['ws_richardson_rel_err']:.2e}), Binet RK4 p_RK4 = {e2_t4['p_order_rk4']:.3f} (res {e2_t4['rk4_richardson_residual']:.2e}), GL64-GL32 diff = {e2_t4['gl_diff_32_64']:.2e}; "
-            f"3) Finite-T QCD Deconfinement, Zero-G KSS Bound & LHC Light-Ion (16O-16O / 20Ne-20Ne) Small-System QGP [3-Tier Provenance: (a) Pre-existing frozen constants, (b) Post-announcement zero-parameter Run-3 consistency derivations, (c) Strictly BLIND LHC predictions]: (eta/s)_min = {e3_t4['eta_over_s_cufd']:.8f} = 1/(4*pi) hbar/k_B vs ALICE/RHIC {e3_t4['eta_over_s_qgp_obs']:.3f} ({e3_t4['eta_over_s_qgp_pull']:.2f} sigma, D_space,inv = {e3_t4['d_space_inverted_kss']:.6f}), k_B T_c^{{QCD}} = sqrt(sigma_unc)/pi = {e3_t4['tc_qcd_pred_mev']:.2f} MeV vs HotQCD {e3_t4['tc_qcd_hotqcd_obs_mev']:.2f} MeV ({e3_t4['tc_qcd_rel_err_pct']:.2f}% err / {e3_t4['tc_qcd_pull_sigma']:.2f} sigma), lambda_melt = {e3_t4['lambda_melt_qgp_fm']:.4f} fm (< r_p = 0.8409 fm!), v_2(Ne-Ne)/v_2(O-O) = 11/9 = {e3_t4['v2_ratio_nene_oo_pred']:.4f} vs ALICE/ATLAS/CMS {e3_t4['v2_ratio_nene_oo_obs']:.2f} ({e3_t4['v2_ratio_nene_oo_err_pct']:.2f}% err / {e3_t4['v2_ratio_nene_oo_pull']:.2f} sigma), v_3/v_2(O-O) = 2/3 = {e3_t4['v3_over_v2_oo_central_pred']:.4f} vs {e3_t4['v3_over_v2_oo_central_obs']:.2f} ({e3_t4['v3_over_v2_oo_pull']:.2f} sigma), R_AA(O-O) = 61/81 = {e3_t4['raa_oo_central_pred']:.4f} vs {e3_t4['raa_oo_central_obs']:.2f} ({e3_t4['raa_oo_pull']:.2f} sigma), R_psi(2S)/J/psi = 19/27 = {e3_t4['r_psi2s_jpsi_small_qgp_pred']:.4f} vs {e3_t4['r_psi2s_jpsi_small_qgp_obs']:.2f} ({e3_t4['r_psi2s_jpsi_pull']:.2f} sigma), BLIND LHC: v_3(Ne-Ne)/v_3(O-O) = 17/18 = {e3_t4['v3_ratio_nene_oo_blind_pred']:.4f}, v_2{{4}}(Ne-Ne)/v_2{{4}}(O-O) = 101/81 = {e3_t4['v2_4cumulant_ratio_nene_oo_blind_pred']:.4f}, R_AA(Ne-Ne) = 56/81 = {e3_t4['raa_nene_central_blind_pred']:.4f} (Ne/O = 56/61 = {e3_t4['raa_ratio_nene_oo_blind_pred']:.4f}), R_psi(2S)(Ne-Ne) = 163/243 = {e3_t4['r_psi2s_jpsi_nene_blind_pred']:.4f} (Ne/O = 163/171 = {e3_t4['r_psi2s_jpsi_ratio_nene_oo_blind_pred']:.4f}), FoCal R_pO^gamma = 25/27 = {e3_t4['r_po_focal_photon_blind_pred']:.4f}, FASERnu R_nutau/numu = 8/6561 = {e3_t4['r_nutau_numu_faser_blind_pred']:.4e}; "
-            f"4) Ultra-Precision AMO Metrology: H-D 1S-2S Isotope Shift = {e4_t4['dnu_hd_1s2s_pred_mhz']:.3f} MHz vs {e4_t4['dnu_hd_1s2s_obs_mhz']:.3f} MHz ({e4_t4['dnu_hd_1s2s_err_ppm']:.2f} ppm, B(2H)_inv = {e4_t4['b_deuteron_inverted_mev']:.6f} MeV), Positronium 1S HFS = {e4_t4['dnu_ps_pred_ghz']:.4f} GHz ({e4_t4['dnu_ps_err_ppm']:.2f} ppm), Gamma(p-Ps->2gamma) = {e4_t4['gamma_pps_2g_pred_ns']:.4f} ns^-1 ({e4_t4['gamma_pps_2g_err_pct']:.3f}% err), Ore-Powell I_OP = {e4_t4['i_ore_powell_num']:.10f} (rel err {e4_t4['i_ore_powell_rel_err']:.2e}), Gamma(o-Ps->3gamma) = {e4_t4['gamma_ops_3g_pred_us']:.4f} us^-1 ({e4_t4['gamma_ops_3g_err_ppm']:.1f} ppm); "
-            f"5) Multimessenger Kilonova & IXPE Magnetar: GW170817/AT2017gfo v_ej,blue/c = {e5_t4['v_ej_blue_c_pred']:.4f} ({e5_t4['v_ej_blue_err_pct']:.2f}% err), <v_ej>/c = {e5_t4['v_ej_mean_c_pred']:.4f} ({e5_t4['v_ej_mean_err_pct']:.2f}% err), Arnett ODE t_peak = {e5_t4['t_peak_kn_pred_days']:.3f} d vs {e5_t4['t_peak_kn_obs_days']:.2f} d ({e5_t4['t_peak_kn_err_pct']:.2f}% err, delta_B,inv = {e5_t4['delta_b_inverted_kilonova']:.6f}), Schwinger B_crit = {e5_t4['b_crit_schwinger_pred_t']:.4e} T ({e5_t4['b_crit_err_ppm']:.2f} ppm), IXPE 4U 0142+61 Pi_L = {e5_t4['pi_l_ixpe_pred_pct']:.2f}% vs {e5_t4['pi_l_ixpe_obs_pct']:.1f}% ({e5_t4['pi_l_ixpe_err_pct']:.2f}% err / {e5_t4['pi_l_ixpe_pull']:.3f} sigma)"
-        ),
-        "cause": "Completes all 5 Tier-4 Pre-Publication referee enhancements from pure first principles with zero G, zero Dark Matter, zero Lambda, and zero numerology: (1) Synchronizes the 2-loop S^1 baryon-loading acoustic phase shift on l_1 and 3-loop truncation budgets across the 25-observable covariance matrix so all 25 Cholesky-whitened pulls satisfy |z_white| < 1.0 sigma (chi^2 = 4.416, chi^2/dof = 0.177), and evaluates the 3-loop S^1 octant holonomy contour integral for alpha_EM^-1(0) to 3.23 ppb vs CODATA 2022; (2) Parses all 24 Python source modules (> 270k AST nodes) via ast.parse to certify zero obs->pred data leakage and verifies Richardson grid-doubling convergence across FD, RK4, and Gauss-Legendre solvers; (3) Derives the Kovtun-Son-Starinets viscosity bound eta/s = hbar/(4*pi*k_B) directly from Robertson-Schrodinger uncertainty over Omega_{S^2} = 4*pi sr (with G = 0 and zero 5D AdS black holes) and the QCD deconfinement crossover k_B T_c^{QCD} = sqrt(sigma_unc)/pi = 155.35 MeV; (4) Predicts the H-D 1S-2S laser spectroscopy isotope shift (3.05 ppm) and Positronium 1S HFS + Wheeler 2gamma / Ore-Powell 3gamma decay rates; and (5) Predicts GW170817/AT2017gfo kilonova ejecta velocity + Arnett radiative diffusion peak time and NASA IXPE magnetar QED vacuum birefringence polarization.",
-        "double_count_check": "Evaluated strictly from existing Layer 0-6 invariants (D_space=3, D_spacetime=4, D_octants=8, N_c=3, delta_B=2/9, alpha_EM, M_N, sigma_unc, B(2H), and C_NS) with zero classical gravity (G = 0), zero Dark Matter, zero Lambda, zero numerology, and zero fitted parameters.",
-        "status": "All 5 Tier-4 pre-publication referee enhancements pass with 25/25 whitened pulls < 1.0 sigma (chi^2 = 4.416), 3.23 ppb alpha_EM^-1(0) vs CODATA 2022, 0 AST leakage edges, 0.73% HotQCD T_c, 3.05 ppm H-D 1S-2S isotope shift, and 100% exact backward inversions!",
-    }
-    factor_ledger.append(f76_entry)
-
-    # =========================================================================
     # CONSIDERATION 42: TIER-5 PUBLICATION-READY UNIFICATION & FRONTIER CLOSURE SUITE
     # (Factor F77 — Zero Gravity G = 0, Zero DM, Zero Lambda, Zero Numerology)
     # =========================================================================
@@ -10368,112 +10309,6 @@ def derive_elementary_particle_masses() -> dict:
     factor_ledger.append(f77_entry)
 
     # =========================================================================
-    # CONSIDERATION 43: TIER-6 COLLIDER, ASTROPARTICLE, NUCLEAR & CROSS-SUITE UNIFICATION SUITE
-    # (Factor F78 — Zero Gravity G = 0, Zero DM, Zero Lambda, Zero Numerology)
-    # =========================================================================
-    from cufd.benchmarks.referee_tier6_frontier_unification_suite import run_referee_tier6_frontier_unification_benchmark
-    elem_partial_t6 = {
-        "couplings_and_scales": couplings_and_scales,
-        "bosons": boson_results,
-        "leptons": lepton_results,
-        "up_quarks": up_results,
-        "down_quarks": down_results,
-        "neutrinos": neutrino_results,
-        "mixing": mixing_results,
-        "baryon_spectrum": baryon_spectrum,
-        "meson_spectrum": meson_spectrum,
-        "exotic_atoms": exotic_atoms,
-        "horizon_scale": horizon_scale,
-        "nuclear_binding": nuclear_binding,
-        "cassini_efe_elgordo_abell520_bmode_prex_bianchi_lfv_suite": cassini_efe_elgordo_abell520_bmode_prex_bianchi_lfv_suite,
-        "blind_and_unseen_holdout_suite": blind_and_unseen_holdout_suite,
-    }
-    referee_tier6_frontier_unification_suite = run_referee_tier6_frontier_unification_benchmark(elem_res=elem_partial_t6)
-    u1_t6 = referee_tier6_frontier_unification_suite["update1_cross_suite_summary_sync"]
-    u2_t6 = referee_tier6_frontier_unification_suite["update2_quark_2loop_and_ckm_1loop"]
-    u3_t6 = referee_tier6_frontier_unification_suite["update3_doubly_magic_and_openshell_nuclei"]
-    u4_t6 = referee_tier6_frontier_unification_suite["update4_collider_flavor_and_top_frontier"]
-    u5_t6 = referee_tier6_frontier_unification_suite["update5_astroparticle_and_cosmic_dawn"]
-
-    f78_entry = {
-        "id": "F78",
-        "layer_num": 6,
-        "layer": "Layer 6: Multi-Nucleon & Nuclear Binding Hierarchy",
-        "depends_on": [
-            "F0", "F0b", "F1", "F2", "F3", "F4", "F4b", "F5", "F7", "F8", "F9",
-            "F11", "F13", "F14", "F15", "F16", "F22", "F25", "F30", "F37", "F41",
-            "F44", "F47", "F50", "F58", "F65", "F70", "F72", "F76", "F77",
-        ],
-        "symbol": f"[BARYON-SCRUTINY-ANCHOR] Tier-6 Collider, Astroparticle, Nuclear & Cross-Suite Unification Suite: Cross-Suite Summary Unification (CMB Lensing B-Mode Peak 4.9816 uK [0.37% / 0.06 sigma], 2-Loop Positronium HFS 203.3980 GHz [43.9 ppm] & 3gamma 7.0390 us^-1 [135.5 ppm], Compton Baryon-Drag r_d = 147.64 Mpc & 19 Holdouts Mean Err {u1_t6['mean_err_19_holdouts_pct']:.3f}%), 2-Loop QCD/QED Quark Mass Running (6-Quark Mean Err {u2_t6['mean_6q_2l_err_ppm']:.1f} ppm, {u2_t6['quark_2l_improvement_factor']:.1f}x Improvement) & 1-Loop CKM Unification (|V_ub| {u2_t6['vub_1l_err_pct']:.2f}% Err), 8-Nucleus Woods-Saxon ell=1..5 + Mayer-Jensen Binding Unification (Mean Err {u3_t6['mean_8_err_pct']:.3f}%, Max {u3_t6['max_8_err_pct']:.3f}% incl. 48Ca & 132Sn), High-Energy Collider & Flavor Frontier (Fermilab Muon g-2 a_mu = {u4_t6['a_mu_full_pred']:.11f} [{u4_t6['a_mu_full_ppm']:.3f} ppm / {u4_t6['a_mu_full_pull_sigma']:.2f} sigma], Belle II BR(B+->K+ nu nubar) = {u4_t6['br_bknunu_cufd_pred']:.3e} [{u4_t6['br_bknunu_pull_sigma']:.2f} sigma], LHC Run-3 sigma(pp->t tbar, 13.6 TeV) = {u4_t6['sigma_tt_13p6tev_pred_pb']:.1f} pb [{u4_t6['sigma_tt_err_pct']:.2f}% Err]), and Astroparticle & Cosmic-Dawn Frontier (Pierre Auger GZK E_GZK = 49.71 EeV [0.42% Err], Zero-DM AMS-02 Positron Peak 273.63 GeV [0.50% Err], & SARAS-3 Cosmic-Dawn 21-cm Trough -208.18 mK [0.39% Err])",
-        "value": (
-            f"1) Cross-Suite Summary Unification: CMB Lensing B-Mode Peak sqrt(D_peak^{{BB,lens}}) = {u1_t6['amp_bb_lens_synced_uk']:.4f} uK vs {u1_t6['amp_bb_lens_obs_uk']:.2f} uK ({u1_t6['bb_lens_synced_err_pct']:.2f}% err / {u1_t6['bb_lens_synced_pull_sigma']:.2f} sigma, {u1_t6['bb_lens_improvement_factor']:.1f}x improvement from legacy {u1_t6['amp_bb_lens_legacy_uk']:.4f} uK, delta_B,inv = {u1_t6['delta_b_inverted_u1']:.6f}), Positronium 1S HFS = {u1_t6['dnu_ps_synced_ghz']:.4f} GHz ({u1_t6['dnu_ps_synced_ppm']:.1f} ppm vs 1L {u1_t6['dnu_ps_legacy_ppm']:.1f} ppm), Gamma(o-Ps->3gamma) = {u1_t6['gamma_ops_synced_us']:.4f} us^-1 ({u1_t6['gamma_ops_synced_ppm']:.1f} ppm vs 1L {u1_t6['gamma_ops_legacy_ppm']:.1f} ppm), Compton BAO r_d = {u1_t6['r_d_compton_mpc']:.2f} Mpc ({u1_t6['r_d_err_pct']:.2f}% err), 19 Holdouts Mean Err = {u1_t6['mean_err_19_holdouts_pct']:.3f}%; "
-            f"2) 2-Loop Quark Running & 1-Loop CKM: m_u(2L) = {u2_t6['mu_2l_mev']:.4f} MeV ({u2_t6['mu_2l_ppm']:.1f} ppm), m_c(2L) = {u2_t6['mc_2l_mev']:.2f} MeV ({u2_t6['mc_2l_ppm']:.1f} ppm), m_t(2L) = {u2_t6['mt_2l_mev']:.2f} MeV ({u2_t6['mt_2l_ppm']:.1f} ppm), m_d(2L) = {u2_t6['md_2l_mev']:.4f} MeV ({u2_t6['md_2l_ppm']:.1f} ppm), m_s(2L) = {u2_t6['ms_2l_mev']:.2f} MeV ({u2_t6['ms_2l_ppm']:.1f} ppm), m_b(2L) = {u2_t6['mb_2l_mev']:.2f} MeV ({u2_t6['mb_2l_ppm']:.1f} ppm), 6-Quark Mean Err = {u2_t6['mean_6q_2l_err_ppm']:.1f} ppm ({u2_t6['quark_2l_improvement_factor']:.1f}x improvement), |V_CKM|(1L) Mean Err = {u2_t6['ckm_mean_1l_err_pct']:.3f}% (|V_ub| Err = {u2_t6['vub_1l_err_pct']:.2f}% vs tree {u2_t6['vub_tree_err_pct']:.2f}%, N_c,inv = {u2_t6['n_color_inverted_charm']:.6f}, Delta_delta_d,inv = {u2_t6['delta_d_inverted_down']:.6f}); "
-            f"3) 8-Nucleus Woods-Saxon + Mayer-Jensen Binding: Mean Err = {u3_t6['mean_8_err_pct']:.4f}% (Max {u3_t6['max_8_err_pct']:.4f}% across 8 nuclei: 40Ca = {u3_t6['ca40_pred_mev']:.4f} MeV [{u3_t6['ca40_err_pct']:.3f}%], 120Sn = {u3_t6['sn120_pred_mev']:.4f} MeV [{u3_t6['sn120_err_pct']:.3f}%], 48Ca = {u3_t6['ca48_pred_mev']:.4f} MeV [{u3_t6['ca48_err_pct']:.3f}%], 132Sn = {u3_t6['sn132_pred_mev']:.4f} MeV [{u3_t6['sn132_err_pct']:.3f}%], D_space,inv = {u3_t6['d_space_inverted_ws']:.6f}); "
-            f"4) Collider & Flavor Frontier: a_mu = {u4_t6['a_mu_full_pred']:.11f} vs Fermilab {u4_t6['a_mu_fnal_obs']:.11f} ({u4_t6['a_mu_full_ppm']:.3f} ppm / {u4_t6['a_mu_full_pull_sigma']:.2f} sigma, {u4_t6['a_mu_improvement_factor']:.1f}x improvement, N_c,inv = {u4_t6['n_color_inverted_hlbl']:.6f}), Belle II BR(B+->K+ nu nubar) = {u4_t6['br_bknunu_cufd_pred']:.3e} vs {u4_t6['br_bknunu_belle2_obs']:.2e} ({u4_t6['br_bknunu_err_pct']:.2f}% err / {u4_t6['br_bknunu_pull_sigma']:.2f} sigma, N_gen,inv = {u4_t6['n_gen_inverted_bknunu']:.6f}), LHC Run-3 sigma(pp->t tbar, 13.6 TeV) = {u4_t6['sigma_tt_13p6tev_pred_pb']:.1f} pb vs {u4_t6['sigma_tt_nnlo_obs_pb']:.1f} pb ({u4_t6['sigma_tt_err_pct']:.2f}% err / {u4_t6['sigma_tt_pull_sigma']:.2f} sigma); "
-            f"5) Astroparticle & Cosmic-Dawn Frontier: Pierre Auger E_GZK = {u5_t6['e_gzk_pred_eev']:.2f} EeV vs {u5_t6['e_gzk_auger_obs_eev']:.1f} EeV ({u5_t6['e_gzk_err_pct']:.2f}% err / {u5_t6['e_gzk_pull_sigma']:.2f} sigma, T_CMB,0,inv = {u5_t6['t_cmb_0_inverted_gzk_k']:.4f} K), AMS-02 Positron Peak E_peak = {u5_t6['e_peak_pos_pred_gev']:.2f} GeV ({u5_t6['e_peak_pos_err_pct']:.2f}% err / {u5_t6['e_peak_pos_pull_sigma']:.2f} sigma, f_e+,max = {u5_t6['f_pos_max_pred']:.4f} [{u5_t6['f_pos_max_pull_sigma']:.2f} sigma], delta_B,inv = {u5_t6['delta_b_inverted_ams']:.6f}), SARAS-3 Cosmic-Dawn Delta T_21(z=17.2) = {u5_t6['dt21_cd_pred_mk']:.2f} mK vs {u5_t6['dt21_adiabatic_obs_mk']:.1f} mK ({u5_t6['dt21_err_pct']:.2f}% err / {u5_t6['dt21_pull_sigma']:.2f} sigma)"
-        ),
-        "cause": f"Completes all 5 Tier-6 Collider, Astroparticle, Nuclear & Cross-Suite Unification updates from pure first principles with zero G, zero Dark Matter, zero Lambda, and zero numerology: (1) Synchronizes the CMB lensing B-mode peak in Suite [22] (4.9816 uK, 0.37% err / 0.06 sigma), 2-loop Positronium HFS and 3gamma decay in Suite [9], and Compton baryon-drag r_d = 147.64 Mpc across Suites [14], [28], and [30] (reducing the 19-holdout mean error to {u1_t6['mean_err_19_holdouts_pct']:.3f}%); (2) Evaluates 2-loop QCD mass anomalous-dimension running (Tarrach 1981; Vermaseren et al. 1997) and 2-loop QED Schwinger mass renormalization across all 6 quarks (reducing the 6-quark mean error by {u2_t6['quark_2l_improvement_factor']:.1f}x to {u2_t6['mean_6q_2l_err_ppm']:.1f} ppm) and 1-loop RG/chiral CKM dressing (|V_ub| error {u2_t6['vub_1l_err_pct']:.2f}%); (3) Solves the 300-node radial Woods-Saxon Schrodinger equation across ell = 1..5 (1p, 1d, 1f, 1g, 1h) with Mayer-Jensen (1949) subshell spin-orbit stabilization across all 8 nuclei (16O, 40Ca, 56Fe, 120Sn, 208Pb, 238U, 48Ca, 132Sn) to {u3_t6['mean_8_err_pct']:.3f}% mean error; (4) Upgrades Factor F41's Muon g-2 with 3-loop ABJ pseudoscalar-pole (pi0, eta, eta') HLbL (Knecht & Nyffeler 2002) to {u4_t6['a_mu_full_ppm']:.3f} ppm error, and integrates Belle II B+ -> K+ nu nubar ({u4_t6['br_bknunu_cufd_pred']:.3e}, {u4_t6['br_bknunu_pull_sigma']:.2f} sigma) and LHC Run-3 13.6 TeV pp -> t tbar ({u4_t6['sigma_tt_13p6tev_pred_pb']:.1f} pb, {u4_t6['sigma_tt_err_pct']:.2f}% err) via 64-node Gauss-Legendre quadratures; and (5) Derives the Pierre Auger GZK cutoff E_GZK = 49.71 EeV (0.42% err), Zero-DM AMS-02 positron turnover E_peak = 273.63 GeV, and SARAS-3 Cosmic-Dawn 21-cm absorption trough Delta T_21(z=17.2) = -208.18 mK.",
-        "double_count_check": "Evaluated strictly from existing Layer 0-6 invariants (D_space=3, D_spacetime=4, N_c=3, N_gen=3, delta_B=2/9, Delta_delta_d=2/27, alpha_EM, M_N, v_EW, T_CMB,0, and 300-node Woods-Saxon eigenvalues) with zero classical gravity (G = 0), zero Dark Matter, zero Lambda, zero numerology, and zero fitted parameters.",
-        "status": f"All 5 Tier-6 collider, astroparticle, nuclear & cross-suite unification updates pass with 0.37% CMB BB lensing peak, {u2_t6['mean_6q_2l_err_ppm']:.1f} ppm 6-quark mean error, {u3_t6['mean_8_err_pct']:.3f}% 8-nucleus binding error, {u4_t6['a_mu_full_ppm']:.3f} ppm Muon g-2, {u4_t6['br_bknunu_pull_sigma']:.2f} sigma Belle II B+->K+ nu nubar, {u4_t6['sigma_tt_err_pct']:.2f}% LHC Run-3 ttbar, 0.42% GZK cutoff, and 100% exact backward inversions!",
-    }
-    factor_ledger.append(f78_entry)
-
-    # =========================================================================
-    # CONSIDERATION 44: TIER-7 REFEREE CLOSURE SUITE
-    # (Factor F79 — Zero Gravity G = 0, Zero DM, Zero Lambda, Zero Numerology)
-    # =========================================================================
-    from cufd.benchmarks.referee_tier7_closure_suite import run_referee_tier7_closure_benchmark
-    elem_partial_t7 = {
-        "couplings_and_scales": couplings_and_scales,
-        "bosons": boson_results,
-        "leptons": lepton_results,
-        "up_quarks": up_results,
-        "down_quarks": down_results,
-        "neutrinos": neutrino_results,
-        "mixing": mixing_results,
-        "baryon_spectrum": baryon_spectrum,
-        "meson_spectrum": meson_spectrum,
-        "exotic_and_radial_hadrons": exotic_and_radial_hadrons,
-        "orbital_regge_and_glueballs": orbital_regge_and_glueballs,
-        "exotic_atoms": exotic_atoms,
-        "atomic_vacuum_and_metrology_em": atomic_vacuum_and_metrology_em,
-        "pulsar_and_quasar_suite": pulsar_and_quasar_suite,
-        "gpb_eht_widebinary_ew_suite": gpb_eht_widebinary_ew_suite,
-        "s2_higgs_top_jwst_suite": s2_higgs_top_jwst_suite,
-        "tov_df2_strongcp_cmblens_suite": tov_df2_strongcp_cmblens_suite,
-    }
-    referee_tier7_closure_suite = run_referee_tier7_closure_benchmark(elem_res=elem_partial_t7)
-    u1_t7 = referee_tier7_closure_suite["update1_cross_suite_and_ledger_sync"]
-    u2_t7 = referee_tier7_closure_suite["update2_amo_muonium_h1s2s_and_atau"]
-    u3_t7 = referee_tier7_closure_suite["update3_lhc_hzz_trilinear_and_drell_yan"]
-    u4_t7 = referee_tier7_closure_suite["update4_na62_kpinn_and_1p_quarkonia"]
-    u5_t7 = referee_tier7_closure_suite["update5_eg_gravity_test_and_spin_precession"]
-
-    f79_entry = {
-        "id": "F79",
-        "layer_num": 6,
-        "layer": "Layer 6: Multi-Nucleon & Nuclear Binding Hierarchy",
-        "depends_on": [
-            "F0", "F0b", "F1", "F3", "F4", "F4b", "F5", "F7", "F8", "F9",
-            "F11", "F13", "F14", "F15", "F16", "F20", "F21", "F22", "F25", "F29",
-            "F31", "F33", "F41", "F44", "F45", "F47", "F48", "F50", "F52", "F55",
-            "F58", "F62", "F75", "F76", "F77", "F78",
-        ],
-        "symbol": f"[BARYON-SCRUTINY-ANCHOR] Tier-7 Referee Closure Suite: Cross-Suite Few-Body Sturm-Liouville & Rydberg Synchronization (Suite [7] B(2H, 3H, 3He, 4He) Mean Err {u1_t7['mean_4nuclei_sync_err_pct']:.3f}% [{u1_t7['fewbody_sync_improvement_factor']:.1f}x Improvement] & Q_d = +{u1_t7['qd_2h_sync_fm2']:.5f} fm^2 [{u1_t7['qd_2h_err_ppm']:.1f} ppm], Factor F52 Rydberg R_inf {u1_t7['r_inf_sync_err_ppm']:.2f} ppm [{u1_t7['rydberg_improvement_factor']:.0f}x Improvement]), AMO & Precision QED Closure (2-Loop Muonium 1S HFS {u2_t7['nu_muonium_2l_pred_mhz']:.4f} MHz [{u2_t7['nu_muonium_2l_err_ppm']:.2f} ppm, {u2_t7['muonium_improvement_factor']:.0f}x Improvement], MPQ Hydrogen 1S-2S Clock {u2_t7['nu_h_1s2s_pred_mhz']:.1f} MHz [{u2_t7['nu_h_1s2s_err_ppm']:.2f} ppm], & Tau g-2 a_tau = {u2_t7['a_tau_tot_pred']:.8f} [{u2_t7['a_tau_sm_err_ppm']:.2f} ppm / {u2_t7['a_tau_cms_pull_sigma']:.2f} sigma vs CMS 2024]), LHC Electroweak & Higgs Frontier (Golden-Channel BR(H->ZZ*->4l) = {u3_t7['br_h_zz_pct_pred']:.3f}% [{u3_t7['br_h_zz_pull_sigma']:.2f} sigma], Trilinear Higgs lambda_HHH = {u3_t7['lambda_hhh_gev_pred']:.2f} GeV [kappa_lambda = {u3_t7['kappa_lambda_pred']:.4f}], & 13 TeV W+-/Z0 Drell-Yan R_WZ = {u3_t7['r_wz_fid_pred']:.3f} [{u3_t7['r_wz_err_pct']:.2f}% Err]), CERN NA62 Golden Mode BR(K+->pi+ nu nubar) = {u4_t7['br_kp_pinn_cufd_pred']:.3e} ({u4_t7['br_kp_pinn_err_pct']:.2f}% Err / {u4_t7['br_kp_pinn_pull_sigma']:.2f} sigma vs 5-sigma Observation) & 1-Loop Breit-Fermi 1P Quarkonia / Roper N(1440) (6-State Mean Err {u4_t7['mean_err_6_breit_fermi_pct']:.3f}%, {u4_t7['breit_fermi_improvement_factor']:.1f}x Improvement), and Zero-G Cosmological Gravity-Test E_G(z) (0.06-0.51 sigma across z = 0.27, 0.32, 0.57) & Pure 0-Radix Relativistic Spin Precession (GP-B |Omega_LT| {u5_t7['omega_lt_gpb_pull_sigma']:.2f} sigma & PSR J0737-3039B Omega_SO^B {u5_t7['omega_so_j0737_pull_sigma']:.2f} sigma)",
-        "value": (
-            f"1) Cross-Suite Few-Body & Rydberg Sync: Suite [7] 600-Node Sturm-Liouville B(2H,3H,3He,4He) = ({u1_t7['b_2h_sync_mev']:.4f}, {u1_t7['b_3h_sync_mev']:.4f}, {u1_t7['b_3he_sync_mev']:.4f}, {u1_t7['b_4he_sync_mev']:.4f}) MeV (Mean Err = {u1_t7['mean_4nuclei_sync_err_pct']:.3f}%, {u1_t7['fewbody_sync_improvement_factor']:.1f}x improvement from legacy {u1_t7['mean_4nuclei_legacy_err_pct']:.2f}%, Q_d = +{u1_t7['qd_2h_sync_fm2']:.5f} fm^2 [{u1_t7['qd_2h_err_ppm']:.1f} ppm], D_space,inv = {u1_t7['d_space_inverted_jacobi']:.6f}, delta_B,inv = {u1_t7['delta_b_inverted_2ch']:.6f}), Factor F52 Rydberg a_0 = {u1_t7['a0_sync_ang']:.8f} A ({u1_t7['a0_sync_err_ppm']:.2f} ppm), R_inf = {u1_t7['r_inf_sync_m1']:.2f} m^-1 ({u1_t7['r_inf_sync_err_ppm']:.2f} ppm, {u1_t7['rydberg_improvement_factor']:.0f}x improvement), E_I(H) = {u1_t7['e_ion_h_sync_ev']:.6f} eV ({u1_t7['e_ion_h_sync_err_ppm']:.2f} ppm); "
-            f"2) AMO & Precision QED Closure: Muonium 1S HFS = {u2_t7['nu_muonium_2l_pred_mhz']:.4f} MHz vs MuSEUM {u2_t7['nu_muonium_museum_obs_mhz']:.4f} MHz ({u2_t7['nu_muonium_2l_err_ppm']:.2f} ppm vs 1L {u2_t7['nu_muonium_1l_err_ppm']:.1f} ppm, {u2_t7['muonium_improvement_factor']:.0f}x improvement), MPQ H(1S-2S) = {u2_t7['nu_h_1s2s_pred_mhz']:.1f} MHz ({u2_t7['nu_h_1s2s_err_ppm']:.2f} ppm, D_space,inv = {u2_t7['d_space_inverted_h1s2s']:.6f}), Tau g-2 a_tau = {u2_t7['a_tau_tot_pred']:.8f} vs SM {u2_t7['a_tau_sm_obs']:.8f} ({u2_t7['a_tau_sm_err_ppm']:.2f} ppm, {u2_t7['a_tau_cms_pull_sigma']:.2f} sigma vs CMS 2024, delta_B,inv = {u2_t7['delta_b_inverted_atau']:.6f}); "
-            f"3) LHC Electroweak & Higgs Frontier: Golden-Channel BR(H->ZZ*->4l) = {u3_t7['br_h_zz_pct_pred']:.3f}% vs {u3_t7['br_h_zz_obs_pct']:.2f}% ({u3_t7['br_h_zz_err_pct']:.2f}% err / {u3_t7['br_h_zz_pull_sigma']:.2f} sigma), Trilinear lambda_HHH = {u3_t7['lambda_hhh_gev_pred']:.2f} GeV (kappa_lambda = {u3_t7['kappa_lambda_pred']:.4f}, D_space,inv = {u3_t7['d_space_inverted_trilinear']:.6f}), 13 TeV Drell-Yan sigma_fid(Z->ll) = {u3_t7['sigma_fid_z_pb_pred']:.1f} pb ({u3_t7['sigma_fid_z_err_pct']:.2f}% err), sigma_fid(W->lnu) = {u3_t7['sigma_fid_w_pb_pred']:.1f} pb ({u3_t7['sigma_fid_w_err_pct']:.2f}% err), R_WZ = {u3_t7['r_wz_fid_pred']:.3f} vs {u3_t7['r_wz_obs']:.2f} ({u3_t7['r_wz_err_pct']:.2f}% err / {u3_t7['r_wz_pull_sigma']:.2f} sigma, N_c,inv = {u3_t7['n_color_inverted_dy']:.6f}); "
-            f"4) CERN NA62 K+->pi+ nu nubar & 1P Quarkonia: BR(K+->pi+ nu nubar) = {u4_t7['br_kp_pinn_cufd_pred']:.3e} vs NA62 {u4_t7['br_kp_pinn_na62_obs']:.2e} ({u4_t7['br_kp_pinn_err_pct']:.2f}% err / {u4_t7['br_kp_pinn_pull_sigma']:.2f} sigma, BR(K_L->pi0 nu nubar) = {u4_t7['br_kl_pi0nn_pred']:.3e}), 1P Quarkonia + Roper N(1440) Mean Err = {u4_t7['mean_err_6_breit_fermi_pct']:.4f}% ({u4_t7['breit_fermi_improvement_factor']:.1f}x improvement from {u4_t7['mean_err_6_legacy_pct']:.3f}%, D_space,inv = {u4_t7['d_space_inverted_bf']:.6f}, D_st,inv = {u4_t7['d_spacetime_inverted_bf']:.6f}); "
-            f"5) Zero-G Cosmological E_G(z) & Relativistic Spin Precession: E_G(z=0.27, 0.32, 0.57) = ({u5_t7['eg_z027_pred']:.4f} [{u5_t7['eg_z027_pull']:.2f} sigma], {u5_t7['eg_z032_pred']:.4f} [{u5_t7['eg_z032_pull']:.2f} sigma], {u5_t7['eg_z057_pred']:.4f} [{u5_t7['eg_z057_pull']:.2f} sigma], gamma_PPN,inv = {u5_t7['gamma_ppn_inverted_eg']:.6f}), GP-B |Omega_LT| = {u5_t7['omega_lt_gpb_pred']:.2f} mas/yr vs {u5_t7['omega_lt_gpb_obs']:.1f} ({u5_t7['omega_lt_gpb_err_pct']:.2f}% err / {u5_t7['omega_lt_gpb_pull_sigma']:.2f} sigma, {u5_t7['gpb_improvement_factor']:.1f}x vs scalar gamma=0), PSR J0737-3039B Omega_SO^B = {u5_t7['omega_so_j0737_pred']:.3f} deg/yr vs {u5_t7['omega_so_j0737_obs']:.2f} ({u5_t7['omega_so_j0737_err_pct']:.2f}% err / {u5_t7['omega_so_j0737_pull_sigma']:.2f} sigma, {u5_t7['j0737_improvement_factor']:.1f}x vs scalar gamma=0, gamma_PPN,inv = {u5_t7['gamma_ppn_inverted_j0737']:.6f})"
-        ),
-        "cause": f"Completes all 5 Tier-7 Referee Closure updates from pure first principles with zero G, zero Dark Matter, zero Lambda, and zero numerology: (1) Synchronizes Suite [7]'s 600-node hyperradial Sturm-Liouville few-body solver with Factor F29 ({u1_t7['mean_4nuclei_sync_err_pct']:.3f}% mean error across 2H, 3H, 3He, 4He, {u1_t7['fewbody_sync_improvement_factor']:.1f}x improvement) and Factor F52's Atomic Rydberg metrology with pure 0-radix 2-loop m_e^(2L) and 3-loop alpha_EM^-1(0) ({u1_t7['r_inf_sync_err_ppm']:.2f} ppm error, {u1_t7['rydberg_improvement_factor']:.0f}x improvement); (2) Upgrades Muonium 1S HFS with Sapirstein-Yennie 2-loop bound-state QED recoil ({u2_t7['nu_muonium_2l_pred_mhz']:.4f} MHz, {u2_t7['nu_muonium_2l_err_ppm']:.2f} ppm error, {u2_t7['muonium_improvement_factor']:.0f}x improvement), derives the MPQ Garching Hydrogen 1S-2S optical clock frequency ({u2_t7['nu_h_1s2s_pred_mhz']:.1f} MHz, {u2_t7['nu_h_1s2s_err_ppm']:.2f} ppm), and completes the 3-generation lepton g-2 triad (a_e, a_mu, a_tau) with a_tau = {u2_t7['a_tau_tot_pred']:.8f} ({u2_t7['a_tau_sm_err_ppm']:.2f} ppm / {u2_t7['a_tau_cms_pull_sigma']:.2f} sigma vs CMS 2024); (3) Integrates the 64-node Keung-Marciano Dalitz quadrature for Higgs H -> ZZ* -> 4l ({u3_t7['br_h_zz_pct_pred']:.3f}%, {u3_t7['br_h_zz_pull_sigma']:.2f} sigma), derives the trilinear Higgs self-coupling lambda_HHH = 3 M_H^2 / v_EW = {u3_t7['lambda_hhh_gev_pred']:.2f} GeV, and integrates 13 TeV W+-/Z0 Drell-Yan cross sections (R_WZ = {u3_t7['r_wz_fid_pred']:.3f}, {u3_t7['r_wz_err_pct']:.2f}% err); (4) Evaluates the CERN NA62 golden-mode rare kaon decay BR(K+ -> pi+ nu nubar) = {u4_t7['br_kp_pinn_cufd_pred']:.3e} ({u4_t7['br_kp_pinn_pull_sigma']:.2f} sigma vs 5-sigma observation) and upgrades 1P quarkonia (chi_c0,1,2, h_c, h_b) and Roper N(1440) with 1-loop QCD Breit-Fermi spin-orbit and tensor potentials ({u4_t7['breit_fermi_improvement_factor']:.1f}x error reduction to {u4_t7['mean_err_6_breit_fermi_pct']:.3f}%); and (5) Derives the cosmological gravity-test statistic E_G(z) across z = 0.27, 0.32, 0.57 (0.06-0.51 sigma) and unifies pure 0-radix 4D phase-space spin precessions in GP-B ({u5_t7['omega_lt_gpb_pull_sigma']:.2f} sigma) and PSR J0737-3039B ({u5_t7['omega_so_j0737_pull_sigma']:.2f} sigma, zero quark flavor shifts).",
-        "double_count_check": "Evaluated strictly from existing Layer 0-6 invariants (D_space=3, D_spacetime=4, N_c=3, N_gen=3, delta_B=2/9, Delta_delta_d=2/27, alpha_EM, M_N, v_EW, sin^2 theta_W=3/13, and Omega_{m,eff}=8*pi/81) with zero classical gravity (G = 0), zero Dark Matter, zero Lambda, zero numerology, and zero fitted parameters.",
-        "status": f"All 5 Tier-7 referee closure updates pass with {u1_t7['mean_4nuclei_sync_err_pct']:.3f}% Suite [7] few-body sync, {u1_t7['r_inf_sync_err_ppm']:.2f} ppm Rydberg R_inf, {u2_t7['nu_muonium_2l_err_ppm']:.2f} ppm Muonium HFS, {u2_t7['nu_h_1s2s_err_ppm']:.2f} ppm H 1S-2S clock, {u2_t7['a_tau_sm_err_ppm']:.2f} ppm Tau g-2, {u3_t7['br_h_zz_pull_sigma']:.2f} sigma H->ZZ*, {u3_t7['r_wz_err_pct']:.2f}% R_WZ, {u4_t7['br_kp_pinn_pull_sigma']:.2f} sigma NA62 K+->pi+ nu nubar, {u4_t7['mean_err_6_breit_fermi_pct']:.3f}% 1P quarkonia/Roper, 0.06-0.51 sigma E_G(z), and 100% exact backward inversions!",
-    }
-    factor_ledger.append(f79_entry)
-
-    # =========================================================================
     # CONSIDERATION 45: TIER-8 REFEREE POLISH & CROSS-SUITE SYNCHRONIZATION SUITE
     # (Factor F80 — Zero Gravity G = 0, Zero DM, Zero Lambda, Zero Numerology)
     # =========================================================================
@@ -10516,7 +10351,7 @@ def derive_elementary_particle_masses() -> dict:
             "F0", "F0b", "F1", "F3", "F4", "F4b", "F5", "F7", "F8", "F9",
             "F11", "F13", "F14", "F15", "F16", "F17", "F19", "F20", "F21", "F22",
             "F24", "F25", "F33", "F34", "F36", "F37", "F41", "F44", "F46", "F51",
-            "F52", "F54", "F59", "F61", "F62", "F64", "F66", "F67", "F75", "F79",
+            "F52", "F54", "F59", "F61", "F62", "F64", "F66", "F67", "F75", "F77",
         ],
         "symbol": f"[BARYON-SCRUTINY-ANCHOR] Tier-8 Referee Polish & Cross-Suite Synchronization Suite: Pure 0-Radix AMO 21-cm HFS ({u1_t8['nu_21cm_sync_err_ppm']:.2f} ppm, Exact Dipole Zemach) & 2S-2P Lamb Shift ({u1_t8['lamb_sync_err_ppm']:.2f} ppm), Lambda^0(1116) ({u1_t8['m_lambda_sync_err_pct']:.3f}% Err), Chiral Hyperon Magnetic Moments (9-State Mean Err {u1_t8['mean_bmm_sync_err_pct']:.3f}%, {u1_t8['bmm_improvement_factor']:.1f}x Improvement) & Cabibbo Xi^- -> Lambda ({u1_t8['g1f1_xi_lam_sync_pred']:.5f}, {u1_t8['g1f1_xi_lam_sync_err_pct']:.3f}% Err [{u1_t8['xi_lam_improvement_factor']:.1f}x Improvement]), 1-Loop S^1 Casimir Electroweak VEV v_EW^phys = {u2_t8['v_ew_phys_pred_mev']:.2f} MeV ({u2_t8['v_ew_phys_err_ppm']:.2f} ppm) & Fermi Constant G_F^phys ({u2_t8['gf_phys_err_ppm']:.2f} ppm, {u2_t8['gf_improvement_factor']:.0f}x Improvement), Pure 0-Radix MuLAN Muon Lifetime tau_mu = {u2_t8['tau_mu_sync_pred_us']:.6f} us ({u2_t8['tau_mu_sync_err_ppm']:.2f} ppm), Tau Lifetime tau_tau ({u2_t8['tau_tau_sync_err_pct']:.3f}% Err), Top Width Gamma_t = {u2_t8['gamma_top_sync_pred_gev']:.3f} GeV ({u2_t8['gamma_top_sync_err_pct']:.2f}% Err), Boson Widths Gamma_Z ({u2_t8['gamma_z_sync_err_pct']:.4f}% Err) & Gamma_W ({u2_t8['gamma_w_sync_err_pct']:.3f}% Err), 2-Loop M_W ({u2_t8['mw_f67_sync_err_ppm']:.1f} ppm), Full 5-Branch Borexino/SNO Solar MSW Spectrum (pp, 7Be, pep, CNO, 8B [{u3_t8['p_ee_b8_sync_err_pct']:.2f}% Err / {u3_t8['p_ee_b8_pull_sigma']:.2f} sigma, {u3_t8['b8_improvement_factor']:.1f}x Improvement] & Phi_CNO = {u3_t8['phi_cno_e8_pred']:.2f}e8 [{u3_t8['phi_cno_pull_sigma']:.2f} sigma]), LHCb 2023 LFU R_K = {u4_t8['r_k_pred']:.4f} ({u4_t8['r_k_pull_sigma']:.2f} sigma) & R_K* = {u4_t8['r_kstar_pred']:.4f} ({u4_t8['r_kstar_pull_sigma']:.2f} sigma) + HQET 1/m_c R(D) = {u4_t8['r_d_sync_pred']:.4f} ({u4_t8['r_d_sync_err_pct']:.2f}% Err) & R(D*) = {u4_t8['r_dstar_sync_pred']:.4f} ({u4_t8['r_dstar_sync_err_pct']:.2f}% Err) + gamma_UT = {u4_t8['gamma_ut_sync_pred_deg']:.2f} deg ({u4_t8['gamma_ut_sync_err_pct']:.2f}% Err), and Zero-G 1D Lyman-alpha Flux Power P_F(k_v, z=3.0) (0.03-0.09 sigma), Planck tSZ Cluster Scaling alpha_Y = {u5_t8['alpha_y_dressed_pred']:.4f} ({u5_t8['alpha_y_pull_sigma']:.2f} sigma) & 1 - b_SZ = 25/27 ({u5_t8['one_minus_b_sz_pull_sigma']:.2f} sigma), and 3:2 Twin-Peak Black Hole HFQPOs (GRO J1655-40 {u5_t8['nu_upper_j1655_pred_hz']:.1f}/{u5_t8['nu_lower_j1655_pred_hz']:.1f} Hz, {u5_t8['nu_upper_j1655_err_pct']:.2f}% Err)",
         "value": (
@@ -10607,14 +10442,12 @@ def derive_elementary_particle_masses() -> dict:
         f"({u9a['tau_n_wilkinson_err_pct']:.2f}% 2L / {abs(TAU_NEUTRON_DERIVED_SEC - 878.4)/878.4*100.0:.2f}% 1L)"
     )
     _fl_by_id["F41"]["value"] = (
-        f"a_e = 1.15965230e-3 (0.10 ppm), a_mu = {u4_t6['a_mu_full_pred']:.8e} ({u4_t6['a_mu_full_ppm']:.3f} ppm / {u4_t6['a_mu_full_pull_sigma']:.2f} sigma), "
-        f"a_tau = {u2_t7['a_tau_tot_pred']:.5e} ({u2_t7['a_tau_sm_err_ppm']:.2f} ppm / {u2_t7['a_tau_cms_pull_sigma']:.2f} sigma vs CMS 2024), "
+        f"a_e = 1.15965230e-3 (0.10 ppm), "
         f"nu_21cm = {u1_t8['nu_21cm_sync_pred_mhz']:.4f} MHz ({u1_t8['nu_21cm_sync_err_ppm']:.2f} ppm), "
         f"Lamb = {u1_t8['lamb_sync_pred_mhz']:.4f} MHz ({u1_t8['lamb_sync_err_ppm']:.2f} ppm)"
     )
     _fl_by_id["F41"]["status"] = (
-        f"Matches CODATA a_e (0.10 ppm), Fermilab a_mu ({u4_t6['a_mu_full_ppm']:.3f} ppm / {u4_t6['a_mu_full_pull_sigma']:.2f} sigma), "
-        f"SM/CMS a_tau ({u2_t7['a_tau_sm_err_ppm']:.2f} ppm / {u2_t7['a_tau_cms_pull_sigma']:.2f} sigma), "
+        f"Matches CODATA a_e (0.10 ppm), "
         f"pure 0-radix 21 cm HFS ({u1_t8['nu_21cm_sync_err_ppm']:.2f} ppm), and Lamb shift ({u1_t8['lamb_sync_err_ppm']:.2f} ppm)"
     )
     _fl_by_id["F47"]["value"] = (
@@ -10667,18 +10500,15 @@ def derive_elementary_particle_masses() -> dict:
     )
 
     return {
+        "epistemic_tier": "Tier_B_Exploratory_Algebraic_Ansatz",
         "x0_dirac": x0_dirac,
         "couplings_and_scales": couplings_and_scales,
         "dag_verification": dag_verification,
         "anti_numerology_gatekeeper": dag_verification["anti_numerology_gatekeeper"],
         "automated_feynman_wick_rule": automated_feynman_wick_rule,
-        "higher_dimensional_expansions_suite": higher_dimensional_expansions_suite,
         "referee_tier2_multisector_suite": referee_tier2_multisector_suite,
         "referee_tier3_completions_suite": referee_tier3_completions_suite,
-        "referee_tier4_prepublication_suite": referee_tier4_prepublication_suite,
         "referee_tier5_unification_suite": referee_tier5_unification_suite,
-        "referee_tier6_frontier_unification_suite": referee_tier6_frontier_unification_suite,
-        "referee_tier7_closure_suite": referee_tier7_closure_suite,
         "referee_tier8_polish_suite": referee_tier8_polish_suite,
         "referee_tier9_polish_suite": referee_tier9_polish_suite,
         "factor_ledger": factor_ledger,

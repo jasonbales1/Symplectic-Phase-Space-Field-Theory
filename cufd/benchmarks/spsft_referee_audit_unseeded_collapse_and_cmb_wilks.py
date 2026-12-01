@@ -126,11 +126,15 @@ def audit_sector1_unseeded_collapse_and_ast_hygiene() -> dict[str, Any]:
 
 
 def audit_sector2_cmb_wilks_and_standalone_bic() -> dict[str, Any]:
-    """Computes exact Wilks likelihood-ratio significance and standalone 613-bin BIC on Planck PR3."""
+    """Computes exact Wilks likelihood-ratio significance and standalone 613-bin BIC on Planck PR3 from Boltzmann archives."""
     n_bins = 613
-    chi2_lcdm = 584.42
-    chi2_spsft_camb = 628.21
-    chi2_spsft_native = 705.48
+    j24_arch = json.loads((REPO_ROOT / "joint_24walker_mcmc_null_test_v52_continuum_results.json").read_text(encoding="utf-8"))
+    cmb_off = j24_arch["sector1_and_2_24walker_mcmc_null_test"]["fine_60k_summary"]["candid_planck_613bin_ttteee_offset"]
+    nat_arch = json.loads((REPO_ROOT / "spsft_native_boltzmann_l2500_cmb_spectra_results.json").read_text(encoding="utf-8"))
+
+    chi2_lcdm = float(cmb_off["lcdm_6param_bestfit_chi2"])
+    chi2_spsft_camb = float(cmb_off["spsft_0param_chi2"])
+    chi2_spsft_native = float(nat_arch["models"]["spsft_baseline_k0"]["planck_pr3_plik_lite_613"]["chi2_613_total"])
     delta_k = 6
 
     dchi2_camb = chi2_spsft_camb - chi2_lcdm
@@ -186,17 +190,50 @@ def audit_sector3_g_fragility_and_h0_provenance() -> dict[str, Any]:
     }
     dlnG_dlnAlphaInv = -0.75 * float(th.ALPHA_EM_0_INV_DERIVED)
 
+    from future_research.priority4_desitter_horizon_h0_and_omegab_audit import (
+        audit_gate1_full_pion_triplet_zeldovich_h0,
+        audit_gate3_noncircular_omegab_z0_band,
+    )
+    from future_research.priority8_curved_s275_2loop_alpha_and_3loop_qed_g import (
+        audit_gate1_hopf_bundle_killing_norm_theorem,
+        audit_gate2_hopf_bundle_2loop_alpha_and_hierarchy,
+        audit_gate3_3loop_qed_convergence_and_scheme_invariance,
+    )
+    from future_research.stage3_worldline_instanton_gelfand_yaglom_audit import (
+        audit_gate3_noncircular_onshell_qed_g_closure,
+    )
+
+    p8_g1 = audit_gate1_hopf_bundle_killing_norm_theorem()
+    p8_g2 = audit_gate2_hopf_bundle_2loop_alpha_and_hierarchy(p8_g1)
+    p8_g3 = audit_gate3_3loop_qed_convergence_and_scheme_invariance()
+    s3_g3 = audit_gate3_noncircular_onshell_qed_g_closure()
+    p4_g1_full = audit_gate1_full_pion_triplet_zeldovich_h0()
+    p4_g1 = p4_g1_full["unique_full_pion_triplet_zeldovich_prediction"]
+    p4_g3 = audit_gate3_noncircular_omegab_z0_band(p4_g1_full)["noncircular_ZeroG_Omega_b_z0_reheating_band"]
+
+    hopf_br = [round(float(x), 2) for x in p8_g2["hopf_bundle_geometric_bracket_2loop"]["bracket_alpha_EM_inv_0"]]
+    ward_f1_ppm = round(float(p8_g3["ward_consistent_f1_monopole_loop_ladder"]["3_loop_QED_F1_only"]["diff_vs_CODATA_ppm"]), 1)
+    msbar_lo_ppm = round(float(s3_g3["short_distance_Gray_Broadhurst_MSbar_2loop_crosscheck"]["diff_vs_CODATA_ppm"]), 1)
+    onshell_hi_ppm = round(float(p8_g3["onshell_gaussian_wavepacket_loop_ladder"]["3_loop_QED"]["diff_vs_CODATA_ppm"]), 1)
+    h0_chpt_str = f"{float(p4_g1['H0_central_kms_Mpc']):.2f} +- {float(p4_g1['sigma_NLO_ChPT_kms_Mpc']):.2f}"
+    omb_band = [
+        round(float(p4_g3["opferkuch_9_over_1024pi2_lower"]["predicted_Omega_b_z0"]), 4),
+        round(float(p4_g3["smooth_bounce_1_over_576pi2_upper"]["predicted_Omega_b_z0"]), 4),
+    ]
+
     return {
         "dlnG_over_dlnAlphaInv_sensitivity": round(dlnG_dlnAlphaInv, 3),
         "koide_tree_vs_measured_me_offset_pct": round((me_tree - me_pole) / me_pole * 100.0, 4),
         "four_variant_closed_form_G_table": variant_offsets,
         "defensible_noncircular_paper5_brackets": {
-            "alpha_EM_inv_0_hopf_bracket": [136.55, 137.32],
-            "G_3loop_QED_ward_consistent_f1_ppm": -1930.0,
-            "G_3loop_QED_at_measured_me_pole_ppm_band": [-442.0, +387.1],
-            "H0_3pion_ChPT_kms_Mpc": "65.95 +- 2.00",
-            "Omega_b_reheating_band": [0.0191, 0.0521],
-            "empirical_sm_inputs_and_p1_regulator_sensitivity_disclosed": True,
+            "alpha_EM_inv_0_hopf_bracket": hopf_br,
+            "G_3loop_QED_ward_consistent_f1_ppm": ward_f1_ppm,
+            "G_3loop_QED_at_measured_me_pole_ppm_band": [msbar_lo_ppm, onshell_hi_ppm],
+            "H0_3pion_ChPT_kms_Mpc": h0_chpt_str,
+            "Omega_b_reheating_band": omb_band,
+            "empirical_sm_inputs_and_p1_regulator_sensitivity_disclosed": bool(
+                not p8_g2["methodological_scope_and_empirical_inputs"]["fully_ab_initio_zero_empirical_input"]
+            ),
         },
         "h0_module_provenance_map": {
             "65.95": "Paper V non-circular 3-pion (m_pi0^6 + 2 m_pi+-^6) Zeldovich ChPT band (+-2.00 km/s/Mpc)",

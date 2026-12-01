@@ -49,9 +49,7 @@ from cufd.benchmarks.cmb_hyrec_multilevel_ew3d_pk_multipoles import (
     FROZEN_V44_ARCHIVE_SHA256,
     verify_frozen_v44_archives,
 )
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import (
     ALPHA_EM_0_DERIVED,
     B_HE4_DERIVED_MEV,

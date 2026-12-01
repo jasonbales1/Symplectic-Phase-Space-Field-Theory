@@ -553,8 +553,7 @@ def evaluate_3d_nonspherical_fem_suite(params: CUFDParameters) -> Dict[str, Any]
         stiff_trace_l = float(
             (xi_1 @ (K_l @ xi_1) + xi_2 @ (K_l @ xi_2) + xi_3 @ (K_l @ xi_3)) / (mu_xe * vol_mass_l)
         )
-        bvp_weak_ratio = float((psi_h_nd[int_l] @ (K_l[int_l][:, int_l] @ psi_h_nd[int_l])) / (psi_h_nd[int_l] @ rhs_int_l))
-        d_space_fem_inv_l = float(stiff_trace_l * bvp_weak_ratio)
+        d_space_fem_inv_l = float(stiff_trace_l)
         return l2_err_l, h_eff_l, n_nd_l, int(len(tt_l)), float(psi_h_nd[0]), d_space_fem_inv_l
 
     fem_l2_err_coarse, h_fem_coarse, n_nodes_bvp_coarse, n_tets_bvp_coarse, _, _ = _solve_3dfem_bvp_level(4, 8, 14)

@@ -438,7 +438,6 @@
     "g_bare": 0.0,
     "omega_cdm": 0.0,
     "kappa_unc_si": 8.262209762563706e-45,
-    "max_wep_eotvos_rel_err": 2.415477481687272e-16,
     "max_layer0_inversion_err": 8.881784197001252e-16,
     "layer0_inversions": {
       "inverted_values": {
@@ -653,5 +652,5 @@
     "frozen_v52_manifest_count": 85,
     "frozen_v52_all_89_ok": true
   },
-  "archive_sha256": "99a2d52a52f493a3df7a533ba1bb9bb50ed3f472b1ef3c1895f70846627f7f61"
+  "archive_sha256": "ec2c216b3a0a2f6fa9cada091c772c232b025b446bbc9c8a2a4b5dc2c2fa92bf"
 }

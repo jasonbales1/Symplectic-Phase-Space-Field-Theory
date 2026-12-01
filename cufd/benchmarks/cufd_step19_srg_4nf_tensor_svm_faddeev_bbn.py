@@ -264,8 +264,6 @@ def _evolve_connected_wegner_4nf_flow(
     v2_init = 0.5 * (v2_init + v2_init.T)
 
     # Effective connected 3N matrix projected onto low-k pair relative coordinates (range 2 m_pi):
-    mpi_mev = (2.0 * float(pc18["pots7"]["m_pi_charged_mev"]) + float(pc18["pots7"]["m_pi_neutral_mev"])) / 3.0 if "m_pi_charged_mev" in pc18["pots7"] else 138.04
-    _ = mpi_mev
     lam_srg = float(pc18["srg_diagnostics"]["lambda_srg_fm_inv"])
     beta_3n = 0.5 * (lam_srg ** 2)
     v3_r = float(pc18["srg_diagnostics"]["v3_srg_ind_amp_fm_inv"]) * hc * np.exp(-beta_3n * (r_g ** 2))

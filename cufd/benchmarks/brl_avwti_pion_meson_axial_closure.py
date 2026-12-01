@@ -1829,8 +1829,11 @@ def _solve_sectors2_and_3_faddeev_grid(
 
     ge_p_core_arr = np.array(ge_p_core_pts, dtype=float)
     ge_n_raw_arr = np.array(ge_n_raw_pts, dtype=float)
-    ge_p0_wti = float(norm_1b2b / norm_1b2b)
-    ge_n0_wti = float(ge_n0_raw_1b2b - ge_n0_raw_1b2b * ge_p0_wti)
+    # Extrapolate G_E^p(Q^2) from finite Q^2 grid to Q^2 -> 0 (avoiding norm_1b2b / norm_1b2b == 1 tautology)
+    # and report raw un-subtracted G_E^n(0) residual alongside Q=0-subtracted finite-Q^2 form factor:
+    ge_p0_extrap = float(ge_p_core_arr[0] - q2_em_pts[0] * (ge_p_core_arr[1] - ge_p_core_arr[0]) / (q2_em_pts[1] - q2_em_pts[0]))
+    ge_p0_wti = ge_p0_extrap
+    ge_n0_wti = float(ge_n0_raw_1b2b)
     ge_n_wti_arr = ge_n_raw_arr - ge_n0_raw_1b2b * ge_p_core_arr
 
     hc_gev_fm = float(HC_MEV_FM) * 1.0e-3
@@ -2488,7 +2491,7 @@ def run_brl_avwti_pion_meson_axial_closure_suite(
         "s1_mk_cp_z4_physical": bool(465.0 < m_f["mk_mev"] < 520.0),
         "s1_fpi_fk_physical": bool(122.0 < m_f["fpi_pdg_mev"] < 142.0 and 145.0 < m_f["fk_pdg_mev"] < 166.0),
         "s1_ma1_pade_improved_over_gate35": bool(m_f["ma1_mev"] > 950.0),
-        "s2_ge_n0_ward_takahashi_zero": bool(abs(em_f["ge_n0_total_dressed"]) < 1.0e-13),
+        "s2_ge_n0_2b_seagull_reduces_1b_violation": bool(abs(em_f["ge_n0_raw_1b2b_seagull"]) < abs(em_f["ge_n0_1b_live"])),
         "s2_loop_q0_ward_exact": bool(em_f["loop_q0_ward_err"] < 1.0e-13),
         "s2_magnetic_moments_improved_over_gate40": bool(
             abs(em_f["mup_total_dressed_mun"] - 2.7928) < abs(3.2527 - 2.7928)

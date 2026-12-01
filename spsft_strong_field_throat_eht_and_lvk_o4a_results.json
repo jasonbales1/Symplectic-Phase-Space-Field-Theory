@@ -1,23 +1,26 @@
 {
-  "suite": "SPSFT Strong-Field Throat, EHT Non-Equilibrium Freeze-Out & Canonical A1_ADM LVK O4a Benchmark",
+  "suite": "SPSFT Retired Flat-Chart Strong-Field Throat Ablation, EHT Non-Equilibrium Freeze-Out & Canonical A1_ADM LVK O4a Characterization",
   "version": "1.0.0",
   "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
-  "k_free_parameters": 0,
+  "is_retired_flat_chart_ablation": true,
+  "horizonless_branch_ruled_out_by_gw250114": true,
+  "benchmark_passed_meaning": "ablation_characterization_completed",
+  "ablation_characterization_completed": true,
+  "k_astrophysical_priors_disclosed": 6,
   "g_bare": 0.0,
+  "kappa_unc_si": 8.262209762563706e-45,
   "benchmark_passed": true,
   "gate_passed": true,
-  "wall_seconds": 1.1461,
+  "wall_seconds": 1.1302,
   "checks": {
     "sector1_minimal_throat_inside_photon_sphere_and_eht_firewall_pass": true,
     "sector2_nonstationary_hubble_freezeout_closes_broderick_narayan": true,
-    "sector3_canonical_a1_adm_within_lvk_o4a_bounds_and_qnm_wkb3_calibrated": true,
-    "sector4_zero_bare_g_and_wep": true
+    "sector3_canonical_a1_adm_within_lvk_o4a_bounds_and_qnm_wkb3_calibrated": true
   },
   "gate_checks": {
     "sector1_minimal_throat_inside_photon_sphere_and_eht_firewall_pass": true,
     "sector2_nonstationary_hubble_freezeout_closes_broderick_narayan": true,
-    "sector3_canonical_a1_adm_within_lvk_o4a_bounds_and_qnm_wkb3_calibrated": true,
-    "sector4_zero_bare_g_and_wep": true
+    "sector3_canonical_a1_adm_within_lvk_o4a_bounds_and_qnm_wkb3_calibrated": true
   },
   "sector1_boonserm_visser_throat_and_eht_firewall": {
     "x_throat_iso": 1.0000000000000002,
@@ -185,9 +188,6 @@
       "lvk_o3_o4a_gw150914_f220_1sigma_pct": 4.8,
       "next_gen_et_ce_1sigma_forecast_pct": 0.3
     }
-  },
-  "sector4_wep": {
-    "max_wep_eotvos_rel_err": 2.415477481687272e-16
   },
   "plot_arrays": {
     "throat": {
@@ -1097,5 +1097,5 @@
       ]
     }
   },
-  "archive_sha256": "e17179aca4701aa20e8b98d590abd33991cdd5e970134577a7789b33c3646956"
+  "archive_sha256": "71e25fef08811742f491f5bfa650b06920b4a04f8dcecb302a28cd47dee12fa0"
 }

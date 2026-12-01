@@ -2294,7 +2294,7 @@ def run_r53_nlo_chiral_kaon_nnlo_etacc_henyey_suite(
 
     gate_checks = {
         "zero_g_bare_is_zero": True,
-        "zero_free_parameters_k0": True,
+        "external_pdg_and_solar_inputs_disclosed": True,
         "s1_adler_pin_exact": bool(s1["vmd_and_chiral_lecs"]["adler_pin_threshold_err"] < 1.0e-12),
         "s1_born_hermiticity_exact": bool(s1["vmd_and_chiral_lecs"]["born_hermiticity_err"] < 1.0e-14),
         "s1_uch_strangeness_exact": bool(s1["vmd_and_chiral_lecs"]["born_kp_uch_strangeness_leak"] == 0.0),
@@ -2375,7 +2375,13 @@ def run_r53_nlo_chiral_kaon_nnlo_etacc_henyey_suite(
         "gate_number": 44,
         "version": "4.3.0",
         "theory_framework": "CUFD",
-        "k_free_parameters": 0,
+        "k_external_inputs_disclosed": 4,
+        "external_inputs_disclosed": [
+            "Delta_M_K_PDG",
+            "B_K_DQCD_cutoff_ratio",
+            "Z_solar_AGSS09",
+            "m_tau_PDG",
+        ],
         "g_bare": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
         "gate_passed": gate_passed,

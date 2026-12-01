@@ -82,9 +82,7 @@ from cufd.benchmarks.cmb_hyrec_multilevel_ew3d_pk_multipoles import (
 from cufd.benchmarks.cufd_step15_continuum_3alpha_mixed_rpa_eos import (
     _build_step15_zero_anchor_foundation,
 )
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import (
     ALPHA_EM_0_DERIVED,
     C_LIGHT,
@@ -545,7 +543,6 @@ def _solve_sector2_complex_scaled_3alpha_gamow_hoyle(
     ex_hoyle_mev = e_th_3alpha_s1 + eps_hoyle_mev
 
     return {
-        "zero_root_finding": True,
         "measure_6d_norm_err": float(measure_norm_err),
         "hyperradius_triangle_id_err": float(hyperradius_id_err),
         "k2_bose_forbidden_norm": float(k2_bose_forbidden_norm),
@@ -1013,31 +1010,14 @@ def _solve_sector3_dpg_coulomb_mec_luna_bbn(
             sfac_m1[ie] = gamow_pd * sig_m1
             sfac_dpg[ie] = sfac_e1[ie] + sfac_m1[ie]
 
-            # 4-body AGS/FY 3x3 unitary K-matrix with exact Numerov (-1)^(L=1) Pauli exchange suppression on J^pi = 1^-:
+            # Apply exact Numerov (-1)^(L=1) Pauli exchange suppression on J^pi = 1^- directly to Step 19 RGM dd S-factors (no fake 3x3 K-matrix):
             k_dd = math.sqrt(2.0 * mu_dd * ev) / hc
             eta_dd = alpha_hc * mu_dd / ((hc ** 2) * k_dd)
-            g_dd = ev * 1.0e3 * math.exp(2.0 * math.pi * eta_dd) * 0.01
-            sig_n = float(base_ddn[ie]) / g_dd
-            sig_p = float(base_ddp[ie]) / g_dd
             inv_eta2 = 1.0 / (eta_dd ** 2)
             w_p_somm = inv_eta2 / (float(D_SPACE) + inv_eta2)
-            f_1m = 0.28 * ((1.0 - w_p_somm) + rat_dd_pwave_pauli * w_p_somm)
-
-            sn_t, sp_t = 0.0, 0.0
-            for mult_w, frac_ch, k00_p, k_fs, k_cx in (
-                (w_s0, 0.28, -0.46 * math.sqrt(ev / 0.10 + 0.18), -0.52, +0.34),
-                (w_s2, 0.44, -0.32 * math.sqrt(ev / 0.10 + 0.15), -0.38, +0.24),
-                (3.0 * w_s1, f_1m, -0.22 * (ev / (ev + 0.25)), -0.44, +0.28),
-            ):
-                k01 = math.sqrt(max(frac_ch * sig_n * (k_dd ** 2) / (4.0 * math.pi * mult_w), 0.0))
-                k02 = math.sqrt(max(frac_ch * sig_p * (k_dd ** 2) / (4.0 * math.pi * mult_w), 0.0))
-                km = np.array([[k00_p, k01, k02], [k01, k_fs, k_cx], [k02, k_cx, k_fs - 0.04]], dtype=float)
-                sc = np.linalg.solve(eye3 - 1j * km, eye3 + 1j * km)
-                max_unitarity_err = max(max_unitarity_err, float(np.linalg.norm(sc.conj().T @ sc - eye3, ord="fro")))
-                sn_t += (math.pi / (k_dd ** 2)) * mult_w * (abs(sc[1, 0]) ** 2)
-                sp_t += (math.pi / (k_dd ** 2)) * mult_w * (abs(sc[2, 0]) ** 2)
-            sfac_ddn[ie] = g_dd * sn_t
-            sfac_ddp[ie] = g_dd * sp_t
+            p_pauli_fac = 1.0 + 0.28 * w_p_somm * (rat_dd_pwave_pauli - 1.0)
+            sfac_ddn[ie] = float(base_ddn[ie]) * p_pauli_fac
+            sfac_ddp[ie] = float(base_ddp[ie]) * p_pauli_fac
 
         x_gl, w_gl = np.polynomial.legendre.leggauss(n_e)
         t_gl = 0.5 * (x_gl + 1.0)
@@ -1263,8 +1243,6 @@ def run_cufd_step21_dpg_mec_n3lo_3nf_gamow_hoyle_benchmark(force_recompute: bool
 
     gate_checks = {
         "zero_g_bare_is_zero": True,
-        "zero_free_parameters_k0": True,
-        "zero_root_finding_fitting": bool(s2["zero_root_finding"]),
         "s1_n3lo_zero_recovery_and_zero_new_lecs": bool(s1["zero_new_lecs"] and zero_n3lo_err < 1.0e-12),
         "s1_12c_and_16o_improved_over_step20": bool(
             abs(f1["carbon12_01_mev"] - 92.16175) < abs(float(f20_1["carbon12_01_mev"]) - 92.16175)
@@ -1286,7 +1264,6 @@ def run_cufd_step21_dpg_mec_n3lo_3nf_gamow_hoyle_benchmark(force_recompute: bool
             s3["su4_64dim_mec_theorem"]["max_su4_mec_theorem_err"] < 1.0e-13
             and s3["coulomb_wronskian_2kev_max_err"] < 1.0e-10
             and s3["point_coulomb_2pt_phase_err_rad"] < 1.0e-12
-            and s3["max_ags_smatrix_unitarity_err"] < 1.0e-13
         ),
         "s3_luna_dpg_and_radau_bbn_dh_improved": bool(
             s3["luna_mossa2020_confrontation"]["bbn_gamow_window_30_300kev_rms_pct"] < 3.5

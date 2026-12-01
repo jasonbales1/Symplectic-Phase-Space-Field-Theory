@@ -61,9 +61,12 @@ theorem cp137_vs_separable_product_real_rank :
 def ValidSpinZ3Below10 (D : ℕ) : Prop :=
   2 ≤ D ∧ D < 10 ∧ cpnProjectiveN D % 2 = 1 ∧ cpnFiberDim D % 3 = 0
 
-/-- **Priority #9 Uniqueness Theorem:** Across all spacetime dimensions `2 ≤ D < 10`,
-`(D, N) = (4, 137)` is the unique solution admitting both a genuine `Spin` structure on `CP^N`
-and balanced three-generation `Z_3` divisibility. -/
+/-- **Priority #9 Uniqueness Theorem (Subject to Explicit `D < 10` Bound):** Across low spacetime
+dimensions `2 ≤ D < 10`, `(D, N) = (4, 137)` is the unique solution of the postulated state-space
+formula `F(D) = 2^(2D-1) + (D-1)^2 + 1` admitting both odd `N` (`Spin` on `CP^N`) and `3 ∣ F(D)`.
+*(Epistemic scope note: `D = 4` is the minimal `m = 0` member of the infinite congruence family
+`D = 6m + 4` proven below; `D = 10` (`m = 1`, `N = 524,369`) and all higher `6m + 4` also satisfy
+both modular conditions, so `(4, 137)` uniqueness holds strictly because of the `D < 10` bound.)* -/
 theorem unique_spin_z3_spacetime_below_10 (D : ℕ) :
     ValidSpinZ3Below10 D ↔ D = 4 := by
   constructor
@@ -73,6 +76,12 @@ theorem unique_spin_z3_spacetime_below_10 (D : ℕ) :
       revert hodd hdiv3 <;> decide
   · rintro rfl
     exact ⟨by decide, by decide, by decide, by decide⟩
+
+/-- **Explicit `D = 10` Next-Family Witness (`m = 1`):** Confirms directly in the Lean kernel that
+removing `D < 10` admits `D = 10` (`N = 524,369`), which likewise satisfies odd `N` and `3 ∣ F(10)`. -/
+theorem ten_also_satisfies_spin_and_z3 :
+    cpnProjectiveN 10 = 524369 ∧ cpnProjectiveN 10 % 2 = 1 ∧ cpnFiberDim 10 % 3 = 0 := by
+  decide
 
 lemma pow_two_12m_plus_7_mod_six (m : ℕ) : (2 ^ (12 * m + 7)) % 6 = 2 := by
   induction m with

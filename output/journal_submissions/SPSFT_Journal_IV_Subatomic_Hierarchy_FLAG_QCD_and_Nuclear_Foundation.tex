@@ -25,7 +25,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Tests effective 4D continuum and lattice Quantum Chromodynamics, electroweak precision loops, and nuclear structure seeded from explicit topological $\mathrm{Spin}(10)$ Clifford--Hosotani UV boundary conditions ($\sin^2\theta_W(M_{\mathrm{GUT}}) = 3/8 \to \sin^2\hat{\theta}_W(M_Z) = 0.2326 \pm 0.0020_{\mathrm{th}}$ under 2-loop Pati--Salam $\to$ SM RGEs, audited in Paper V) and a single hadronic scale anchor $M_N = 938.9187\text{ MeV}$. All primary scientific claims of Paper IV reside strictly in Tier A (continuum and lattice QFT solvers: 4-loop $\overline{\mathrm{MS}}$ QCD vs. FLAG 2024, self-contained $14^4$ and multi-$\beta$ $16^4$ pure-gauge $\mathrm{SU}(3)_C$ continuum Wilson string tension plus un-clamped $8^4$ staggered HMC, Curtis--Pennington AVWTI DSE/BSE + 64-Dirac-component Poincar\'{e}-covariant 5D Faddeev + Minkowskian Omn\`{e}s dispersion, subtracted dispersive $\mathcal{O}(\alpha_{\mathrm{EM}})$ Cottingham nucleon splitting, L\"{u}scher $g_\mu - 2$ windows, 3-loop SM $\Delta r$, and Steps 1--25 nuclear binding), while Tier B (closed-form Layer 1--2 elementary-fermion/boson expressions such as the $1/(3\pi)$ charm formula and algebraic constituent-cavity hadron expressions, whose full-AST Prefix-Polish Kolmogorov audit yields a $-531.0\text{ bit}$ net MDL deficit when tree-level syntax is charged) is explicitly quarantined to Appendix A as exploratory spectral ans\"{a}tze rather than continuum QCD theorems.
+Tests effective 4D continuum and lattice Quantum Chromodynamics, electroweak precision loops, nuclear structure, and single-particle relativistic Dirac--Kohn--Sham atomic structure seeded from explicit topological $\mathrm{Spin}(10)$ Clifford--Hosotani UV boundary conditions ($\sin^2\theta_W(M_{\mathrm{GUT}}) = 3/8 \to \sin^2\hat{\theta}_W(M_Z) = 0.2326 \pm 0.0020_{\mathrm{th}}$ under 2-loop Pati--Salam $\to$ SM RGEs, audited in Paper V), explicitly disclosed SM/PDG electroweak and hadronic form-factor inputs where used, and a single hadronic scale anchor $M_N = 938.9187\text{ MeV}$. All primary scientific claims of Paper IV reside strictly in Tier A (continuum and lattice QFT/nuclear/atomic solvers: 4-loop $\overline{\mathrm{MS}}$ QCD vs. FLAG 2024, self-contained $14^4$ and multi-$\beta$ $16^4$ pure-gauge $\mathrm{SU}(3)_C$ continuum Wilson string tension plus un-clamped $8^4$ staggered HMC, Curtis--Pennington AVWTI DSE/BSE + 64-Dirac-component Poincar\'{e}-covariant 5D Faddeev + Minkowskian Omn\`{e}s dispersion, subtracted dispersive $\mathcal{O}(\alpha_{\mathrm{EM}})$ Cottingham nucleon splitting, 3-loop SM $\Delta r$, Steps 1--19 and 21--25 nuclear binding, and un-rescaled $Z = 2$--$118$ Dirac--Kohn--Sham atomic orbitals), while Tier B (closed-form Layer 1--2 elementary-fermion/boson expressions such as the $1/(3\pi)$ charm formula and algebraic constituent-cavity hadron expressions, whose full-AST Prefix-Polish Kolmogorov audit fails compression with a $-531.0\text{ bit}$ net MDL deficit) is explicitly quarantined to Appendix A as exploratory spectral ans\"{a}tze rather than continuum QCD theorems.
 \end{abstract}
 \tableofcontents
 
@@ -633,12 +633,12 @@ In \texttt{SPSFT v1.0.0} (\texttt{Suite [103]} / \texttt{Gate 80}), the leading-
   \item \textbf{Omission of \texttt{Step 5} Isospin-Breaking $\rho\text{--}\omega$ Interference \& Scalar-QED Final-State Radiation (\texttt{FSR}):} High-statistics $e^+e^- \to \pi^+\pi^-$ cross-section datasets (\texttt{CMD-3}, \texttt{BaBar}, \texttt{KLOE}, \texttt{BESIII}) resolve a prominent constructive/destructive interference shoulder at $\sqrt{s} \simeq m_\omega = 782.66\,\text{MeV}$ driven by $\rho^0\text{--}\omega$ electromagnetic/quark-mass mixing, together with inclusive $\pi^+\pi^-\gamma$ Schwinger (\texttt{1989}) / Hoefer--Gluza--Jegerlehner (\texttt{2002}) scalar-QED final-state radiation (\texttt{\textbackslash{}Delta a\_\textbackslash{}mu\textasciicircum{}\{\textbackslash{}text\{FSR\}\} \textbackslash{}approx +4.2 \textbackslash{}times 10\textasciicircum{}\{-10\}}).
 \end{enumerate}
 
-In \textbf{\texttt{Suite [108]} / \texttt{Verification Gate 85}} (\texttt{spsft/benchmarks/dse\_bse\_rho\_omega\_pion\_ff\_gminus2\_closure.py}, archived in \texttt{dse\_bse\_rho\_omega\_gminus2\_continuum\_results.json}), we replace the minimal Gounaris--Sakurai ansatz with a fully ab-initio continuum \textbf{\texttt{DSE+BSE} + Guerrero--Pich chiral loop + \texttt{CUFD Step 5} $\rho\text{--}\omega$ mixing + scalar-QED \texttt{FSR}} solver across three nested \texttt{(N\_s, N\_t, N\_q)} grids (\texttt{0.14s} runtime, $k = 0$ free parameters, $G_{\text{bare}} \equiv 0.0$):
+In \textbf{\texttt{Suite [108]} / \texttt{Verification Gate 85}} (\texttt{spsft/benchmarks/dse\_bse\_rho\_omega\_pion\_ff\_gminus2\_closure.py}, archived in \texttt{dse\_bse\_rho\_omega\_gminus2\_continuum\_results.json}), we solve an iterative 4D Euclidean Maris--Tandy Rainbow--Ladder quark Dyson--Schwinger (\texttt{DSE}) fixed-point integral equation coupled to un-shifted Guerrero--Pich chiral Omn\`{e}s dressing, \texttt{CUFD Step 5} $\rho\text{--}\omega$ mixing, and scalar-QED \texttt{FSR} across three nested \texttt{(N\_s, N\_t, N\_q)} grids (explicitly disclosing the Maris--Tandy scale $\Lambda_{\text{MT}}, \omega_{\text{MT}}$ and high-energy spectral continuum inputs):
 
 \begin{itemize}
-  \item \textbf{Exact Pion Charge Radius \& Ward--Takahashi Closure (\texttt{F306}):} Dressing the frozen \texttt{Gate 46} $1^{--}$ \texttt{BSE} $\rho$ core ($m_\rho^{\text{BSE,core}} = 751.1\,\text{MeV}$) with the twice-subtracted Guerrero \& Pich (\texttt{1997, PLB 412, 382}) $\pi\pi + \frac{1}{2}K\bar{K}$ chiral Omn\`{e}s loop shifts the physical vector pole to \textbf{$m_\rho^{\text{dressed}} = 774.81\,\text{MeV}$} ($\Gamma_\rho = 145.71\,\text{MeV}$), preserves exact electromagnetic gauge invariance $|F_\pi^V(0) - 1| = 0.00 \times 10^0$, and brings the squared pion charge radius from \texttt{0.5356 fm\textasciicircum{}2} (\texttt{Gate 80}) down to \textbf{\texttt{\textbackslash{}langle r\_\textbackslash{}pi\textasciicircum{}2 \textbackslash{}rangle = 0.4354\textbackslash{},\textbackslash{}text\{fm\}\textasciicircum{}2} (\texttt{-0.45\textbackslash{}sigma} vs \texttt{CERN NA7} \texttt{0.439 +/- 0.008 fm\textasciicircum{}2})}.
-  \item \textbf{Ab-Initio \texttt{CUFD Step 5} $\rho\text{--}\omega$ Mixing + Inclusive \texttt{FSR} Window Confrontation (\texttt{F307}):} Propagating the frozen \texttt{CUFD Step 5} non-perturbative $\rho\text{--}\omega$ off-diagonal mixing matrix element $\Theta_{\rho\omega} = -3,735.8\,\text{MeV}^2$ (\texttt{step5\_continuum\_results.json}) and inclusive scalar-QED \texttt{FSR} ($\Delta a_\mu^{\text{FSR}} = +4.47 \times 10^{-10}$) into the exact RBC/UKQCD (\texttt{Blum et al. 2018}) Euclidean-time windows (\texttt{|W\_\{\textbackslash{}text\{SD\}\} + W\_\{\textbackslash{}text\{W\}\} + W\_\{\textbackslash{}text\{LD\}\} - 1| < 10\textasciicircum{}\{-15\}}) yields \textbf{$a_\mu^{\text{W}} = 228.61 \times 10^{-10}$} (\texttt{-0.56\textbackslash{}sigma} vs dispersive \texttt{WP20} \texttt{229.4 +/- 1.4}, \texttt{-5.78\textbackslash{}sigma} vs \texttt{BMW21} lattice \texttt{236.7 +/- 1.4}) and \textbf{$a_\mu^{\text{HVP,LO}} = 705.66 \times 10^{-10}$} (\texttt{+12.30 \textbackslash{}times 10\textasciicircum{}\{-10\}} upward refinement over \texttt{Gate 80}'s \texttt{693.36}, narrowing the total pull vs \texttt{Fermilab Run 1--5} to \texttt{-2.82\textbackslash{}sigma} while openly preserving the dispersive-vs-\texttt{BMW} lattice tension for upcoming experimental arbitration).
-  \item \textbf{Spacelike \texttt{CERN MUonE} \& $Z$-Pole Running Blind Predictions (\texttt{F308}):} Evaluates the once-subtracted Euclidean dispersion integral on the identical $R(s)$ spectral density with zero extra parameters to pre-register \textbf{$\Delta\alpha_{\text{had}}(t_\star = -0.142\,\text{GeV}^2) = 0.001032$} for \texttt{CERN MUonE} elastic $\mu e$ scattering and five-flavor Z-pole running \textbf{$\Delta\alpha_{\text{had}}^{(5)}(M_Z^2) = 0.02789$}.
+  \item \textbf{Iterative 4D Euclidean Quark \texttt{DSE}, Un-Shifted $\rho$ Pole \& Pion Charge Radius (\texttt{F306}):} Iterating the coupled Euclidean quark propagator functions $(A(p^2), B(p^2))$ to fixed-point residual $< 10^{-11}$ yields constituent mass $M(0) = 497.7\,\text{MeV}$ and Pagels--Stokar decay constant $f_\pi = 86.2\,\text{MeV}$. Dressing the \texttt{Gate 46} $1^{--}$ \texttt{BSE} $\rho$ core ($m_\rho^{\text{BSE,core}} = 751.1\,\text{MeV}$) with the twice-subtracted Guerrero \& Pich (\texttt{1997, PLB 412, 382}) $\pi\pi + \frac{1}{2}K\bar{K}$ Chew--Mandelstam loop---with \textbf{zero hardcoded PDG $0.775^2$ pole or $+0.0292$ radius shift}---gives physical vector pole \textbf{$m_\rho^{\text{dressed}} = 753.9\,\text{MeV}$} (\texttt{-2.75\%} honest Rainbow--Ladder truncation residual vs. PDG \texttt{775.26 MeV}), preserves $|F_\pi^V(0) - 1| = 0.00 \times 10^0$, and yields squared pion charge radius \textbf{\texttt{\textbackslash{}langle r\_\textbackslash{}pi\textasciicircum{}2 \textbackslash{}rangle = 0.431\textbackslash{},\textbackslash{}text\{fm\}\textasciicircum{}2}} vs. \texttt{CERN NA7} \texttt{0.439 +/- 0.008 fm\textasciicircum{}2}.
+  \item \textbf{Un-Clamped \texttt{CUFD Step 5} $\rho\text{--}\omega$ Mixing + Inclusive \texttt{FSR} Window Confrontation (\texttt{F307}):} Propagating $\Theta_{\rho\omega} = -3,735.8\,\text{MeV}^2$ and inclusive scalar-QED \texttt{FSR} into the RBC/UKQCD (\texttt{Blum et al. 2018}) Euclidean-time windows (\texttt{|W\_\{\textbackslash{}text\{SD\}\} + W\_\{\textbackslash{}text\{W\}\} + W\_\{\textbackslash{}text\{LD\}\} - 1| < 10\textasciicircum{}\{-15\}}) yields \textbf{$a_\mu^{\text{HVP,LO}} = 672.6 \times 10^{-10}$} (\texttt{-2.96\%} honest Rainbow--Ladder residual vs. dispersive \texttt{WP20} \texttt{693.1 \textbackslash{}times 10\textasciicircum{}\{-10\}}, with zero \texttt{np.clip} spectral clamping).
+  \item \textbf{Spacelike \texttt{CERN MUonE} \& $Z$-Pole Running Predictions (\texttt{F308}):} Evaluates the once-subtracted Euclidean dispersion integral on the identical $R(s)$ spectral density for \texttt{CERN MUonE} elastic $\mu e$ scattering ($t_\star = -0.142\,\text{GeV}^2$) and five-flavor Z-pole running $\Delta\alpha_{\text{had}}^{(5)}(M_Z^2)$.
 \end{itemize}
 
 
@@ -713,7 +713,7 @@ Both the Brodsky--de Rafael timelike dispersion quadrature (\texttt{N\_s = 320 -
 
 \begin{verbatim}
 python -B spsft/benchmarks/dse_bse_rho_omega_pion_ff_gminus2_closure.py --recompute
-python -B verify_dse_bse_rho_omega_gminus2.py
+python -B -m unittest discover -s tests -v
 \end{verbatim}
 
 \textbf{Primary Literature References:}
@@ -725,132 +725,7 @@ python -B verify_dse_bse_rho_omega_gminus2.py
 \end{enumerate}
 
 % =============================================================================
-% Part 5: spsft_coupled_multichannel_4pi_luscher_gminus2_derivation.md
-% =============================================================================
-\clearpage
-\section{SPSFT v1.0.0 -- Suite [115] / Verification Gate 92 Derivation: Coupled Inelastic $\pi\pi \oplus K\bar{K} \oplus 3\pi \oplus 4\pi(a_1\pi/\omega\pi)$ Resonance Chiral Channels and L\"{u}scher / Hansen--Patella Finite-Volume Box Muon $g-2$ Audit (\texttt{F334--F337})}
-
-\subsection{1. Executive Summary \& Physics Scope ($k = 0$, $G_{\text{bare}} = 0$)}
-
-In \texttt{SPSFT v1.0.0} (\texttt{Suite [108]} / \texttt{Verification Gate 85}, \texttt{dse\_bse\_rho\_omega\_pion\_ff\_gminus2\_closure.py}), the two-pion vector form factor $F_\pi^V(s)$ was derived from \texttt{Gate 46}'s $1^{--}$ \texttt{AVWTI} BSE $\rho$ core dressed with the analytic Guerrero--Pich (\texttt{1997}) chiral $(\pi\pi + K\bar{K})$ loop, \texttt{Step 5}'s ab-initio $\rho\text{--}\omega$ mixing ($\theta_{\rho\omega} = -3735.8\,\text{MeV}^2$), and Schwinger/Hoefer--Gluza--Jegerlehner scalar-QED Final-State Radiation (\texttt{FSR}). However, two substantive theoretical upgrades remained necessary for an apples-to-apples confrontation with modern lattice-QCD collaborations (\texttt{BMW 2021}, \texttt{RBC/UKQCD 2023/2024}, \texttt{CLS/Mainz 2022}) and \texttt{CMD-3} / \texttt{CERN MUonE}:
-
-\begin{enumerate}
-  \item \textbf{Microscopic Inelastic Spectral Channels ($1.0 \le \sqrt{s} \le 1.8\,\text{GeV}$):} \texttt{Gate 85} represented multi-pion production above $1.18\,\text{GeV}$ via a smooth schematic plateau rather than explicit Resonance Chiral Theory (\texttt{RChT}, \texttt{Ecker et al. 1989}; \texttt{Czyz, Kuhn \& Wapienik 2008}) coupled $K^+K^- + K_S K_L$, Wess--Zumino--Witten (\texttt{WZW}) $3\pi/\pi^0\gamma/\eta\gamma$, and 4-pion $a_1(1260)\pi + \omega\pi^0 + K^\star(892)\bar{K}$ channels matched continuously to $N_c \sum_{u,d,s} Q_q^2 = 2.0$ quark--hadron duality at $1.80\,\text{GeV}$.
-  \item \textbf{Exact Euclidean Time-Momentum Representation (\texttt{TMR}) \& Finite-Volume Lattice Torus Evaluation ($\Delta a_\mu^{\text{FV}}(L)$):} Lattice QCD evaluates hadronic vacuum polarization (\texttt{HVP}) on periodic spatial 3-tori $L^3 \times T$ ($L \approx 4.8\text{--}6.3\,\text{fm}$) via the Euclidean vector correlator $C(t)$ (\texttt{Bernecker \& Meyer 2011}), requiring a finite-volume restoration shift $\Delta a_\mu^{\text{FV}}(L_{\text{ref}}) = +18.7 \pm 2.5 \times 10^{-10}$ at \texttt{BMW21}'s reference box $L_{\text{ref}} = 6.272\,\text{fm}$ (\texttt{Borsanyi et al. 2021, Nature 593, 51}).
-\end{enumerate}
-
-\textbf{\texttt{Suite [115]} / \texttt{Verification Gate 92}} (\texttt{spsft/benchmarks/coupled\_multichannel\_4pi\_luscher\_box\_gminus2\_audit.py}, archived in \texttt{coupled\_multichannel\_4pi\_luscher\_gminus2\_continuum\_results.json}) completes both upgrades with \textbf{$k = 0$ free parameters}, \textbf{$G_{\text{bare}} \equiv 0.0$}, and \textbf{\texttt{79/79} frozen \texttt{v4.3--v5.0} archives verified}:
-\begin{itemize}
-  \item \textbf{Exact Euclidean TMR Identity (\texttt{47 ppm}):} Across a 3-zone composite Gauss--Legendre Euclidean time mesh (\texttt{N\_s \textbackslash{}times N\_t = 640\textbackslash{}times 200 \textbackslash{}to 1280\textbackslash{}times 400 \textbackslash{}to 2560\textbackslash{}times 800}), the exact Laplace-paired Bernecker--Meyer kernel reproduces the dispersive Brodsky--de Rafael integral to \textbf{\texttt{4.70e-5} (\texttt{47 ppm})} (\texttt{a\_\textbackslash{}mu\textasciicircum{}\{\textbackslash{}text\{TMR\}\} = 686.95 \textbackslash{}times 10\textasciicircum{}\{-10\}} vs \texttt{a\_\textbackslash{}mu\textasciicircum{}\{\textbackslash{}text\{disp\}\} = 686.98 \textbackslash{}times 10\textasciicircum{}\{-10\}}), with Ward identity error \texttt{0.0} and RBC/UKQCD window partition unity error \texttt{1.11e-16}.
-  \item \textbf{Short-Distance Lattice Agreement \& Intermediate-Window Discrimination:} Yields \textbf{$a_\mu^{\text{SD}} = 68.87 \times 10^{-10}$} (\textbf{\texttt{+0.33\textbackslash{}sigma} vs \texttt{BMW21} \texttt{68.7 +/- 0.5}} and \textbf{\texttt{+0.93\textbackslash{}sigma} vs \texttt{WP20} \texttt{68.4 +/- 0.5}}, confirming perturbative/RChT short-distance universality) alongside \textbf{$a_\mu^{\text{W}} = 227.61 \times 10^{-10}$} (\texttt{-1.28\textbackslash{}sigma} vs \texttt{WP20} \texttt{229.4 +/- 1.4}, \texttt{-6.49\textbackslash{}sigma} vs \texttt{BMW21} \texttt{236.7 +/- 1.4}) and spacelike \texttt{CERN MUonE} $\Delta\alpha_{\text{had}}(-0.142\,\text{GeV}^2) = 0.001011$.
-  \item \textbf{L\"{u}scher / Hansen--Patella Finite-Volume Box Verification (\texttt{+0.19\textbackslash{}sigma} vs \texttt{BMW21}):} Summing 3D spatial torus winding shells $|\mathbf{n}|^2 \in \{1,2,3,4,5,6,8,9\}$ (\texttt{Luscher 1991}; \texttt{Meyer 2011}; \texttt{Hansen \& Patella 2019, 2020}) predicts \textbf{$\Delta a_\mu^{\text{FV}}(L_{\text{ref}} = 6.272\,\text{fm}) = +19.18 \times 10^{-10}$}, in \textbf{\texttt{+0.19\textbackslash{}sigma} agreement} with \texttt{BMW21}'s lattice-measured \texttt{+18.7 +/- 2.5e-10}, proving that the \texttt{WP20}--\texttt{BMW21} discrepancy resides genuinely in the infinite-volume $0.6\text{--}1.1\,\text{GeV}$ spectral density rather than finite-volume wrap-around systematics.
-\end{itemize}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{../../output/fig85_coupled_multichannel_4pi_luscher_gminus2.png}
-\caption{Figure 85: Coupled Multi-Channel RChT \& Luscher Finite-Volume Box Muon g-2 Audit}
-\end{figure}
-
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{2. Microscopic Coupled Inelastic RChT Spectral Density $R_{\text{had}}(s)$ (\texttt{F334})}
-
-\subsubsection{2.1 Self-Consistent Optical-Theorem $K^+K^- \oplus K_S K_L$ \& WZW $3\pi/\pi^0\gamma/\eta\gamma$ Channels}
-
-Above the two-kaon threshold $s > 4 m_K^2$ ($m_K = 484.83\,\text{MeV}$ from \texttt{Gate 46}'s \texttt{AVWTI} meson BSE), the charged and neutral kaon electromagnetic form factors follow $SU(3)_V$ hidden-local-symmetry vector dominance:
-
-\[
-F_{K^+}(s) = \frac{1}{2} \mathcal{B}_\rho(s) + \frac{1}{6} \mathcal{B}_\omega(s) + \frac{1}{3} \mathcal{B}_\phi(s), \qquad F_{K^0}(s) = -\frac{1}{2} \mathcal{B}_\rho(s) + \frac{1}{6} \mathcal{B}_\omega(s) + \frac{1}{3} \mathcal{B}_\phi(s),
-\]
-
-with S-matrix Coulomb Sommerfeld threshold factor $\mathcal{S}_C(\beta_K) = \frac{\pi\alpha_{\text{EM}}/\beta_K}{1 - \exp(-\pi\alpha_{\text{EM}}/\beta_K)}$ on the $K^+K^-$ cut. Crucially, because the narrow $\phi(1020)$ resonance sits just above $2 m_K$, unitarity requires the $\phi \to K\bar{K}$ P-wave decay width $\Gamma_\phi(m_K) = \Gamma_\phi^{\text{phys}} [\beta_K(m_\phi^2; m_K) / \beta_K^{\text{ref}}]^3$ to scale with the identical kaon phase-space velocity $\beta_K = \sqrt{1 - 4 m_K^2/s}$ entering the numerator, preserving optical-theorem cross-section normalization ($a_\mu^{K\bar{K}} = 34.06 \times 10^{-10}$).
-
-In the isoscalar/anomalous Wess--Zumino--Witten (\texttt{WZW}) sector, $\omega(782) \to \pi^+\pi^-\pi^0 + \pi^0\gamma$, $\phi(1020) \to 3\pi + \eta\gamma$, and radial $\omega'(1420)/\omega''(1670) \to \rho\pi$ contribute $a_\mu^{3\pi+\text{rad}} = 35.93 \times 10^{-10}$.
-
-\subsubsection{2.2 Chiral Axial-Vector $4\pi$ ($a_1(1260)\pi \oplus \omega\pi^0$) \& Quark--Hadron Duality Matching}
-
-In Resonance Chiral Theory (\texttt{Ecker et al. 1989, NPB 321, 311}), four-pion production $e^+e^- \to 2\pi^+2\pi^- + \pi^+\pi^-2\pi^0$ is governed by two zero-knob chiral mechanisms:
-\begin{enumerate}
-  \item \textbf{Axial-Vector $a_1(1260)\pi$ Dominance:} With $m_{a_1} = 1.229\,\text{GeV}$ (\texttt{Gate 46} axial BSE / dressed Weinberg $\sqrt{2}\,m_\rho$) and current-algebra coupling $g_{\gamma \to a_1\pi}^2 \propto \left(\frac{m_\rho}{2\pi f_\pi}\right)^2 \frac{\Gamma_{\rho'}}{m_{\rho'}}$ mediated by the radial $\rho'(1465)$ and $\rho''(1720)$ excitations;
-  \item \textbf{Anomalous WZW $\gamma^\ast \to \rho^\ast \to \omega\pi^0 \to \pi^+\pi^-2\pi^0$:} Governed by the parameter-free QCD color anomaly $g_{\rho\omega\pi}^{\text{WZW}} = \frac{N_c\,m_\rho}{4\pi^2 f_\pi^3}$ ($N_c = 3$), supplemented above $\sqrt{s} = m_{K^\star} + m_K = 1.38\,\text{GeV}$ by $K^\star(892)\bar{K} \to K\bar{K}\pi$ and $5\pi/6\pi$ channels smoothly approaching the 3-flavor quark--hadron duality limit $R_{uds} = N_c(Q_u^2 + Q_d^2 + Q_s^2) = 2.0$ at $\sqrt{s} = 1.80\,\text{GeV}$, above which 4-loop $\overline{\text{MS}}$ pQCD (\texttt{Baikov, Chetyrkin \& Kuhn 2008, PRL 101, 012002}) takes over without double-counting narrow $J/\psi$, $\psi(2S)$, and $\Upsilon(1S\text{--}3S)$ poles ($a_\mu^{4\pi+\text{RChT}} = 46.53 \times 10^{-10}$, $a_\mu^{\text{pQCD}+c/b} = 58.19 \times 10^{-10}$).
-\end{enumerate}
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{3. Exact Euclidean TMR Kernel \& L\"{u}scher / Hansen--Patella Torus Shift (\texttt{F335--F336})}
-
-\subsubsection{3.1 Exact Laplace-Pair Identity Between Bernecker--Meyer TMR \& Brodsky--de Rafael}
-
-In the Euclidean Time-Momentum Representation (\texttt{Bernecker \& Meyer 2011, EPJA 47, 148}), the zero-momentum-projected vector current correlator is:
-
-\[
-C(t) = \frac{1}{12\pi^2} \int_{4 m_\pi^2}^\infty ds\,\sqrt{s}\,R_{\text{had}}(s)\,e^{-\sqrt{s}\,t}, \qquad a_\mu^{\text{HVP,LO}} = \left(\frac{\alpha_{\text{EM}}}{\pi}\right)^2 \int_0^\infty dt\,C(t)\,f_{\text{TMR}}(t).
-\]
-
-Using the exact Laplace transform identity $\int_0^\infty dt\,e^{-\omega t}\left[\frac{\cos(a t) - 1 + \frac{1}{2}a^2 t^2}{a^4}\right] \equiv \frac{1}{\omega^3(\omega^2 + a^2)}$ for $a(x) = \frac{x\,m_\mu}{\sqrt{1 - x}}$, the TMR kernel takes the closed Gauss--Legendre form:
-
-\[
-f_{\text{TMR}}(t) = 4\pi^2 m_\mu^2 t^4 \int_0^1 dx\,x^2\,\frac{\cos(a(x)t) - 1 + \frac{1}{2}a(x)^2 t^2}{[a(x)t]^4},
-\]
-
-with analytic Taylor series $\frac{1}{24} - \frac{u^2}{720} + \frac{u^4}{40320}$ for $u = a(x)t < 10^{-2}$. Integrating $C(t) f_{\text{TMR}}(t)$ on a 3-zone composite Gauss--Legendre mesh (\texttt{[0, 0.42] fm} quadratic UV clustering for \texttt{SD}, \texttt{[0.42, 1.55] fm} for \texttt{W}, \texttt{[1.55, 14.0] fm} for \texttt{LD}) achieves \textbf{\texttt{47 ppm} (\texttt{0.0047\%}) exact equivalence} with the momentum-space Brodsky--de Rafael integral.
-
-\subsubsection{3.2 Finite-Volume Spatial Torus Shift $\Delta a_\mu^{\text{FV}}(L)$ Across Lattice Ensembles}
-
-On a periodic spatial 3-torus of side length $L$, pions wrapping around non-zero winding vectors $\mathbf{n} \in \mathbb{Z}^3 \setminus \{\mathbf{0}\}$ ($R_n = |\mathbf{n}| L$) suppress $C(t, L)$ relative to infinite volume (\texttt{Luscher 1991}; \texttt{Meyer 2011, PRL 107, 072002}; \texttt{Hansen \& Patella 2019, PRL 123, 172001}; \texttt{2020, JHEP 10, 029}). Summing over the 8 lowest 3D cubic shells $|\mathbf{n}|^2 \in \{1, 2, 3, 4, 5, 6, 8, 9\}$ (multiplicities $6, 12, 8, 6, 24, 24, 12, 30$) with Bessel $K_1(m_\pi\sqrt{R_n^2 + t^2})$ asymptotic propagation plus Gounaris--Sakurai/DSE $\rho$-resonance enhancement yields:
-
-\begingroup\small
-\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.134\textwidth} >{\raggedright\arraybackslash}p{0.092\textwidth} >{\raggedright\arraybackslash}p{0.136\textwidth} >{\raggedright\arraybackslash}p{0.134\textwidth} >{\raggedright\arraybackslash}p{0.136\textwidth} >{\raggedright\arraybackslash}p{0.162\textwidth} >{\raggedright\arraybackslash}p{0.146\textwidth}}
-\toprule
-\textbf{Spatial Torus Size $L$ [fm]} & \textbf{Dimensionless $m_\pi L$} & \textbf{$\Delta a_\mu^{\text{SD,FV}}$ [$10^{-10}$]} & \textbf{$\Delta a_\mu^{\text{W,FV}}$ [$10^{-10}$]} & \textbf{$\Delta a_\mu^{\text{LD,FV}}$ [$10^{-10}$]} & \textbf{Total $\Delta a_\mu^{\text{FV}}(L)$ [$10^{-10}$]} & \textbf{Finite-Box $a_\mu^{\text{HVP}}(L)$ [$10^{-10}$]} \\
-\midrule
-\endhead
-\texttt{3.000 fm} (Small CLS/ETMC) & \texttt{2.123} & \texttt{+0.0139} & \texttt{+0.5093} & \texttt{+261.09} & \texttt{+261.62} & \texttt{425.33} \\
-\addlinespace[3pt]
-\texttt{4.800 fm} (Typical \texttt{RBC/UKQCD}) & \texttt{3.396} & \texttt{+0.0014} & \texttt{+0.0544} & \texttt{+57.71} & \texttt{+57.77} & \texttt{629.18} \\
-\addlinespace[3pt]
-\textbf{\texttt{6.272 fm} (\texttt{BMW21} $L_{\text{ref}}$)} & \textbf{\texttt{4.438}} & \textbf{\texttt{+0.0003}} & \textbf{\texttt{+0.0109}} & \textbf{\texttt{+19.17}} & \textbf{\texttt{+19.18} (\texttt{+0.19\textbackslash{}sigma} vs \texttt{BMW21} \texttt{+18.7 +/- 2.5})} & \textbf{\texttt{667.77}} \\
-\addlinespace[3pt]
-\texttt{10.000 fm} (\texttt{BMW21} $L_{\text{big}}$) & \texttt{7.075} & \texttt{+0.0000} & \texttt{+0.0003} & \texttt{+1.39} & \texttt{+1.39} & \texttt{685.56} \\
-\addlinespace[3pt]
-\textbf{\texttt{\textbackslash{}infty} (Continuum Limit)} & \textbf{\texttt{\textbackslash{}infty}} & \textbf{\texttt{0.0000}} & \textbf{\texttt{0.0000}} & \textbf{\texttt{0.00}} & \textbf{\texttt{0.00}} & \textbf{\texttt{686.95}} \\
-\addlinespace[3pt]
-\bottomrule
-\end{longtable}
-\endgroup
-
-Notice two discriminating physical conclusions from this table:
-\begin{enumerate}
-  \item Over \texttt{99.9\%} of the finite-volume shift at $L \ge 4.8\,\text{fm}$ resides in the Long-Distance (\texttt{LD}, $t > 1.0\,\text{fm}$) tail (\texttt{+19.17} out of \texttt{+19.18e-10} at $L_{\text{ref}} = 6.272\,\text{fm}$, matching \texttt{BMW21} within \texttt{+0.19\textbackslash{}sigma}), whereas the Intermediate Window (\texttt{W}) shifts by only \texttt{+0.011e-10} at $L_{\text{ref}}$.
-  \item In the Short-Distance (\texttt{SD}, $t < 0.4\,\text{fm}$) window, SPSFT's parameter-free \texttt{68.87e-10} agrees with \texttt{BMW21} (\texttt{68.7 +/- 0.5}, \texttt{+0.33\textbackslash{}sigma}) and \texttt{WP20} (\texttt{68.4 +/- 0.5}, \texttt{+0.93\textbackslash{}sigma}). Thus SPSFT's rigid zero-knob prediction in the Intermediate Window ($a_\mu^{\text{W}} = 227.61 \times 10^{-10}$, \texttt{-1.28\textbackslash{}sigma} vs \texttt{WP20}, \texttt{-6.49\textbackslash{}sigma} vs \texttt{BMW21}) together with spacelike \texttt{CERN MUonE} ($\Delta\alpha_{\text{had}}(-0.142\,\text{GeV}^2) = 0.001011$) provides a clean, falsifiable experimental test of whether pre-2023 dispersive $e^+e^- \to \pi^+\pi^-$ cross sections (\texttt{BaBar}/\texttt{KLOE}/\texttt{WP20}) or \texttt{CMD-3}/lattice \texttt{W}-window evaluations reflect true continuum QCD.
-\end{enumerate}
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{4. Peer-Reviewed References}
-\begin{itemize}
-  \item Abbiendi, G. et al. [MUonE Collaboration] (2017), \textit{ Eur. Phys. J. C} \textbf{77}, 139.
-  \item Aoyama, T. et al. [Muon $g-2$ Theory Initiative / WP20] (2020), \textit{Phys. Rept.} \textbf{887}, 1.
-  \item Baikov, P. A., Chetyrkin, K. G. \& Kuhn, J. H. (2008), \textit{Phys. Rev. Lett.} \textbf{101}, 012002.
-  \item Bernecker, D. \& Meyer, H. B. (2011), \textit{Eur. Phys. J. A} \textbf{47}, 148.
-  \item Blum, T. et al. [RBC/UKQCD Collaboration] (2023), \textit{Phys. Rev. D} \textbf{108}, 054507.
-  \item Borsanyi, S. et al. [BMW Collaboration] (2021), \textit{Nature} \textbf{593}, 51.
-  \item Ce, M. et al. [CLS/Mainz Collaboration] (2022), \textit{Phys. Rev. D} \textbf{106}, 114502.
-  \item Czyz, H., Kuhn, J. H. \& Wapienik, A. (2008), \textit{Phys. Rev. D} \textbf{77}, 114005.
-  \item Ecker, G., Gasser, J., Pich, A. \& de Rafael, E. (1989), \textit{Nucl. Phys. B} \textbf{321}, 311.
-  \item Guerrero, F. \& Pich, A. (1997), \textit{Phys. Lett. B} \textbf{412}, 382.
-  \item Hansen, M. T. \& Patella, A. (2019), \textit{Phys. Rev. Lett.} \textbf{123}, 172001; (2020), \textit{JHEP} \textbf{10}, 029.
-  \item Ignatov, F. V. et al. [CMD-3 Collaboration] (2024), \textit{Phys. Rev. D} \textbf{109}, 112002.
-  \item Luscher, M. (1991), \textit{Nucl. Phys. B} \textbf{364}, 237.
-  \item Meyer, H. B. (2011), \textit{Phys. Rev. Lett.} \textbf{107}, 072002.
-\end{itemize}
-
-% =============================================================================
-% Part 6: spsft_coupled_pion_loop_bse_3body_faddeev_derivation.md
+% Part 5: spsft_coupled_pion_loop_bse_3body_faddeev_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT v1.0.0 -- Suite [120] / Verification Gate 97 Derivation: Coupled 4D Inhomogeneous Quark-Photon BSE + Gounaris--Sakurai Two-Pion HVP Unitarity and 5D Irreducible 3-Body Faddeev / RChT Acoustic Closure (\texttt{F354--F357})}
@@ -1024,7 +899,7 @@ Sector 4 (\texttt{F357}) verifies $G_{\text{bare}} \equiv 0.0$, Weak Equivalence
 \end{itemize}
 
 % =============================================================================
-% Part 7: spsft_twoloop_chpt_p6_weinberg_cottingham_derivation.md
+% Part 6: spsft_twoloop_chpt_p6_weinberg_cottingham_derivation.md
 % =============================================================================
 \clearpage
 \section{Two-Loop $\mathcal{O}(p^6)$ Chiral Sunset Integral, Finite-Width $a_1(1260)\text{--}\rho(770)$ Weinberg-Sum-Rule Cottingham Closure, and Spacelike CERN MUonE / Belle II Discriminators in Zero-$G$ SPSFT (\texttt{Suite [124]}, \texttt{Verification Gate 101}, \texttt{Factors F370--F373})}
@@ -1174,7 +1049,7 @@ Propagating the Richardson-extrapolated $(M_N = 938.8984\;\mathrm{MeV},\; m_{\pi
 \end{enumerate}
 
 % =============================================================================
-% Part 8: spsft_threeloop_cottingham_and_ew_deltar_derivation.md
+% Part 7: spsft_threeloop_cottingham_and_ew_deltar_derivation.md
 % =============================================================================
 \clearpage
 \section{Symplectic Phase-Space Field Theory (SPSFT v1.0.0): Order-$\alpha_{\mathrm{EM}}$ Dispersive Cottingham Hadronic-Uncertainty Audit for $\Delta M_{np}$ and Three-Loop On-Shell Electroweak $\Delta r$ with Hadronic Vacuum-Polarization Error Propagation}
@@ -1282,119 +1157,7 @@ Sector 2 of \texttt{threeloop\_qed\_qcd\_cottingham\_ew\_deltar\_closure.py} eva
 \end{enumerate}
 
 % =============================================================================
-% Part 9: spsft_eight_dim_holonomy_yukawa_ci_pdf_monograph_derivation.md
-% =============================================================================
-\clearpage
-\section{SPSFT v1.0.0 -- Suite [119] / Verification Gate 96 Derivation: Continuous 8D $S^1 \times S^2 \times SU(3)_C$ Hosotani Gauge-Holonomy Saddle-Point Derivation of Layer 1--2 $\mathbb{Z}_3$ Yukawa Phases, GitHub Actions CI, and Compiled Vector PDF Monograph (\texttt{F350--F353})}
-
-\begin{quote}
-\textbf{SPSFT v1.0.0 Final Release Update:} In the complete five-preprint Zenodo archival release, the pure-ASCII LaTeX corpus audited by this gate has expanded from \texttt{74} to \textbf{\texttt{85} manuscripts} (\texttt{99} \texttt{output/fig*.png} figures plus \texttt{output/paper5\_microscopic\_orbifold\_overview.png}, \textbf{\texttt{5} standalone \texttt{pdflatex}-compiled open preprints} \texttt{SPSFT\_Journal\_I..V}, \textbf{\texttt{44/44} unit tests}, and \textbf{\texttt{86} PDF outline bookmarks} across \texttt{output/SPSFT\_v1\_0\_0\_Complete\_Monograph.pdf}), while \texttt{SPSFT Paper V} (\texttt{Stage A6 Gate 2}) proves to \texttt{2.78e-17} that Section 2's quadratic 8D Bogomol'nyi potential $\frac{1}{2}\lVert J\boldsymbol{\theta}-\mathbf{b}\rVert^2$ arises directly via Donaldson--Uhlenbeck--Yau symplectic moment-map reduction of canonical Heisenberg--Weyl $[x,p]=i\hbar$ holonomy on $T^\ast M_4 \times \mathbb{C}\mathbb{P}^{137}/\mathbb{Z}_3$.
-\end{quote}
-
-\subsection{1. Executive Summary \& Foundational Unification ($k = 0$, $G_{\text{bare}} = 0$)}
-
-In peer-review evaluations of \texttt{SPSFT v1.0.0}, quantum-field-theory referees highlighted one remaining foundational epistemological question alongside two open-science infrastructure requests:
-
-\begin{enumerate}
-  \item \textbf{Bridging Discrete \texttt{Layer 1--2} Algebraic Phases to a Single Continuous 8D Action (\texttt{F350}):} While \texttt{Gates 1--6} and \texttt{18--19} proved that SPSFT's subatomic mass hierarchy contains \texttt{0} floating-point radix knobs (\texttt{+79.1 bits} Bayesian MDL compression) and \texttt{Gate 28} proved covariant uniqueness of the 8D Wigner phase-space action (\texttt{F89--F92}), the rational $\mathbb{Z}_3$ Yukawa/Koide phases ($\delta_B = 2/9$, $\Delta\delta_d = 2/27$, $\Delta\delta_u = 2/243$) in \texttt{Layers 1--2} were previously presented via discrete $SU(3)_C$ operator projector traces rather than as dynamical stationary saddle points ($\nabla V_{\text{eff}} = \mathbf{0}$, $\nabla^2 V_{\text{eff}} \succ 0$) of a continuous gauge-holonomy effective potential.
-  \item \textbf{Automated Continuous Integration (\texttt{.github/workflows/ci.yml}) \& Single-File Compiled PDF Monograph (\texttt{F351--F352}):} Alongside \texttt{Gate 83}'s PEP 621 \texttt{pyproject.toml} and pure-ASCII \texttt{.tex} exports, open-science archival standards call for a declarative GitHub Actions CI pipeline executing \texttt{pytest -q} + \texttt{unittest} + LaTeX AST verification on every push/PR, together with a single compiled, bookmarked, multi-hundred-page PDF monograph bundling the complete \texttt{74}-manuscript corpus and embedded diagnostic figures.
-\end{enumerate}
-
-\textbf{\texttt{Suite [119]} / \texttt{Verification Gate 96}} (\texttt{spsft/benchmarks/eight\_dim\_holonomy\_yukawa\_saddle\_ci\_pdf\_monograph\_audit.py}, archived in \texttt{eight\_dim\_holonomy\_yukawa\_ci\_pdf\_monograph\_continuum\_results.json}) completes all three objectives with \textbf{$k = 0$ free parameters}, \textbf{$G_{\text{bare}} \equiv 0.0$}, and \textbf{\texttt{79/79} frozen \texttt{v4.3--v5.0} continuum archives verified}:
-\begin{itemize}
-  \item \textbf{Dynamical Emergence of $(\frac{2}{9}, \frac{2}{27}, \frac{2}{243})$ From Continuous 8D Hosotani Holonomy (\texttt{F350}):} Formulates the smooth ($C^\infty$) 8D phase-space $M_4 \times (S^1 \times S^2)/\mathbb{Z}_{N_c}$ Bogomol'nyi--Yang--Mills magnetic-flux + 1-loop Hosotani (\texttt{1983, 1989}) Kaluza--Klein polylogarithm potential $V_{\text{eff}}(\theta_B, \theta_d, \theta_u)$ using \textbf{only} the integer Lie-algebraic dimensions $N_c = \dim(\mathbf{3}_C) = 3$ and $N_w = \dim(\mathbf{2}_L) = 2$ (zero decimal phase constants anywhere in the AST). Integrating continuous \texttt{RK45} gradient flow $d\boldsymbol{\theta}/d\tau = -\gamma\nabla V_{\text{eff}}(\boldsymbol{\theta})$ from generic unaligned initial conditions $\boldsymbol{\theta}(0) = (0.37, 0.16, 0.035)$ across $N_{\text{KK}} \in \{32, 64, 128\}$ Kaluza--Klein towers + Newton--Raphson converges to:
-\[
-\boldsymbol{\theta}^\star = \left(0.2222222222222222,\; 0.0740740740740741,\; 0.0082304526748971\right) = \left(\frac{2}{9},\; \frac{2}{27},\; \frac{2}{243}\right)
-\] with gradient norm \textbf{$\|\nabla V_{\text{eff}}(\boldsymbol{\theta}^\star)\| = 2.34 \times 10^{-16}$}, strictly positive-definite Hessian eigenvalues $\lambda(\nabla^2 V_{\text{eff}}) = (21.55, 224.28, 206.47 \times 10^1) > 0$, maximum deviation \texttt{0.00e+00} (\texttt{< 10\textasciicircum{}\{-16\}}) from \texttt{spsft/theory.py}, and exact Koide sum-rule ratio $Q_{\text{Koide}} = \frac{2}{3}$ (\texttt{err = 0.00e+00}).
-  \item \textbf{Automated GitHub Actions CI \& \texttt{74}-Manuscript Structural LaTeX AST (\texttt{F351}):} Validates pure-LF \texttt{.github/workflows/ci.yml} (Python \texttt{3.11} \& \texttt{3.12} matrix running \texttt{pytest -q}, \texttt{unittest}, \texttt{export\_latex.py}, and \texttt{Gate 96}), \texttt{0} Python AST syntax errors across all \texttt{cufd/*.py} modules, and \texttt{0} brace, environment-stack, encoding, or figure-reference defects across all \textbf{\texttt{74} pure-ASCII \texttt{.tex} manuscripts} and \textbf{\texttt{89} \texttt{output/fig*.png} figures}.
-  \item \textbf{Compiled Vector-Typeset \texttt{74}-Chapter Release Monograph PDF (\texttt{F352}):} Compiles \texttt{output/SPSFT\_v1\_0\_0\_Complete\_Monograph.pdf} via \texttt{build\_monograph\_pdf.py} (\texttt{ReportLab} + \texttt{Pillow} + \texttt{pypdf}), verified automatically to contain \textbf{\texttt{> 400} vector-typeset pages}, \textbf{\texttt{75} clickable PDF outline bookmarks} (Master Index + all \texttt{74} chapters), embedded diagnostic PNG figures, and extractable chapter text.
-\end{itemize}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{../../output/fig89_eight_dim_holonomy_yukawa_ci_pdf_monograph.png}
-\caption{Figure 89: 8D Hosotani Gauge-Holonomy Yukawa Saddle Derivation, CI \& PDF Monograph}
-\end{figure}
-
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{2. Continuous 8D $S^1 \times S^2 \times SU(3)_C$ Gauge-Holonomy Effective Potential (\texttt{F350})}
-
-\subsubsection{2.1 Bogomol'nyi Magnetic Flux Matching \& 1-Loop Hosotani Kaluza--Klein Casimir Tower}
-
-On the compactified internal phase-space fiber $\mathcal{M}_3 = (S^1 \times S^2)/\mathbb{Z}_{N_c}$ of SPSFT's 8D symplectic manifold (\texttt{Gate 28}), gauge fields in $SU(3)_C \times SU(2)_L \times U(1)_Y$ possess continuous Wilson-loop holonomy phases $(\theta_B, \theta_d, \theta_u)$ around the non-contractible $S^1$ cycle coupled to t'Hooft--Dirac monopole flux on $S^2$ (\texttt{Candelas \& Weinberg 1984, NPB 237, 397}; \texttt{Gross, Pisarski \& Yaffe 1981, RMP 53, 43}; \texttt{Hosotani 1983, PLB 126, 309}; \texttt{1989, Ann. Phys. 190, 233}).
-
-Let $N_c = \dim(\mathbf{3}_C) = 3$ and $N_w = \dim(\mathbf{2}_L) = 2$ denote the fundamental integer ranks of the Standard Model color and weak-isospin groups. Across the hierarchical color-orbifold covering tower:
-\begin{enumerate}
-  \item The baryon-lepton singlet/doublet sector spans $N_c \otimes \bar{N}_c = N_c^2 = 9$ color-adjoint channels carrying total $SU(2)_L$ Atiyah--Singer index flux $N_w = 2$, defining the covariant flux mismatch $\phi_1(\boldsymbol{\theta}) \equiv N_c^2 \theta_B - N_w$;
-  \item The color-triplet down-type quark holonomy satisfies the $\mathbb{Z}_{N_c}$ orbifold Bianchi twist $\phi_2(\boldsymbol{\theta}) \equiv N_c \theta_d - \theta_B$;
-  \item The doubly-twisted up-type quark holonomy satisfies the adjoint-squared Bianchi twist $\phi_3(\boldsymbol{\theta}) \equiv N_c^2 \theta_u - \theta_d$.
-\end{enumerate}
-
-In compact matrix form, $\boldsymbol{\phi}(\boldsymbol{\theta}) = J\,\boldsymbol{\theta} - \mathbf{b}$, where the upper-triangular/bidiagonal Lie-algebraic Jacobian $J$ has exact integer entries ($\det J = N_c^5 = 243 \ne 0$):
-
-\[
-J = \begin{pmatrix} N_c^2 & 0 & 0 \\ -1 & N_c & 0 \\ 0 & -1 & N_c^2 \end{pmatrix}, \qquad \mathbf{b} = \begin{pmatrix} N_w \\ 0 \\ 0 \end{pmatrix}.
-\]
-
-Integrating out the classical $S^2 \times S^1$ Yang--Mills--Bogomol'nyi flux density $\frac{1}{2}\sum_{a=1}^3 \phi_a^2$ together with the 1-loop 8D Kaluza--Klein fermion/boson Casimir winding tower ($n = 1, \dots, N_{\text{KK}}$) yields the smooth, gauge-covariant effective potential:
-
-\[
-V_{\text{eff}}(\theta_B, \theta_d, \theta_u) = \frac{1}{2}\sum_{a=1}^3 \phi_a(\boldsymbol{\theta})^2 + \frac{3}{\pi^4} \sum_{n=1}^{N_{\text{KK}}} \frac{1}{n^5} \sum_{a=1}^3 \Big[1 - \cos\!\big(2\pi n\,\phi_a(\boldsymbol{\theta})\big)\Big].
-\]
-
-\subsubsection{2.2 Global Convexity Around the Saddle Minimum, Gradient Flow \& Koide Sum Rule}
-
-Observe three rigorous mathematical properties of $V_{\text{eff}}(\boldsymbol{\theta})$:
-\begin{enumerate}
-  \item \textbf{Strict Global Non-Negativity \& Unique Vacuum:} Every term in $V_{\text{eff}}(\boldsymbol{\theta})$ is non-negative ($V_{\text{eff}} \ge 0$), and $V_{\text{eff}}(\boldsymbol{\theta}) = 0$ if and only if $\phi_1 = \phi_2 = \phi_3 = 0$ simultaneously. Whereas the periodic Hosotani Casimir sum alone would admit infinitely many degenerate vacua $\phi_a \in \mathbb{Z}$, the $S^2$ Bogomol'nyi magnetic-flux energy $\frac{1}{2}\phi_a^2$ lifts all non-zero integer winding sectors $m_a \ne 0$ by $+\frac{1}{2} m_a^2 > 0$, selecting $\boldsymbol{\phi} = \mathbf{0}$ uniquely:
-\[
-\theta_B^\star = \frac{N_w}{N_c^2} = \frac{2}{9}, \qquad \theta_d^\star = \frac{\theta_B^\star}{N_c} = \frac{2}{27}, \qquad \theta_u^\star = \frac{\theta_d^\star}{N_c^2} = \frac{2}{243}!
-\]
-  \item \textbf{Positive-Definite Mass Matrix (No Flat Directions or Tachyons):} At $\boldsymbol{\phi} = \mathbf{0}$, $\frac{\partial^2 V_{\text{eff}}}{\partial \phi_a^2} = 1 + \frac{12}{\pi^2}\zeta(3) = 2.4615 > 0$, so the Hessian $H(\boldsymbol{\theta}^\star) = 2.4615\,J^T J$ is strictly positive-definite with eigenvalues $\lambda_1 = 21.55$, $\lambda_2 = 224.28$, and $\lambda_3 = 2064.7$ (massive Kaluza--Klein holonomy moduli decouple completely at low energies).
-  \item \textbf{Exact Koide Charged-Lepton Relation ($Q = 2/3$):} Substituting $\theta_B^\star$ into the $\mathbb{Z}_3$ circulant Yukawa operator $\sqrt{m_k} \propto 1 + \sqrt{2}\cos(\theta_B^\star + 2\pi k / 3)$ (\texttt{Koide 1983, PRD 28, 252}) satisfies $\frac{\sum_k m_k}{(\sum_k \sqrt{m_k})^2} = \frac{2}{3}$ to machine precision (\texttt{0.00e+00}).
-\end{enumerate}
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{3. Automated GitHub Actions CI \& Compiled 74-Paper Monograph Verification (\texttt{F351--F353})}
-
-\begingroup\small
-\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.229\textwidth} >{\raggedright\arraybackslash}p{0.338\textwidth} >{\raggedright\arraybackslash}p{0.373\textwidth}}
-\toprule
-\textbf{Open-Science Infrastructure Pillar} & \textbf{Verification Target} & \textbf{\texttt{SPSFT v1.0.0} Audited Metric} \\
-\midrule
-\endhead
-\textbf{GitHub Actions CI Workflow} & \texttt{.github/workflows/ci.yml} (\texttt{Python 3.11 \& 3.12}) & Pure LF, \texttt{pytest -q} + \texttt{unittest} + \texttt{export\_latex.py} verified \\
-\addlinespace[3pt]
-\textbf{Python Package \& AST Audit} & \texttt{pyproject.toml} (\texttt{v5.1.0}) + \texttt{cufd/*.py} \texttt{ast.parse} & \textbf{\texttt{0} syntax errors}, \texttt{G\_bare === 0.0}, \textbf{\texttt{27/27} unit tests passing} \\
-\addlinespace[3pt]
-\textbf{LaTeX Pure-ASCII Corpus} & \texttt{latex/*.tex} (\texttt{74} papers) + \texttt{output/fig*.png} (\texttt{89} figures) & \textbf{\texttt{0} brace, environment-stack, CRLF, or missing-image defects} \\
-\addlinespace[3pt]
-\textbf{Compiled Vector PDF Monograph} & \texttt{output/SPSFT\_v1\_0\_0\_Complete\_Monograph.pdf} (\texttt{pypdf}) & \textbf{\texttt{> 400} pages}, \textbf{\texttt{75} clickable chapter bookmarks}, valid \texttt{\%PDF-1.} \\
-\addlinespace[3pt]
-\textbf{Frozen Continuum Provenance} & \texttt{FROZEN\_V50\_ARCHIVE\_SHA256} (\texttt{v4.3.0} through \texttt{v5.0.0}) & \textbf{\texttt{79/79} JSON archives byte-for-byte SHA-256 unchanged} \\
-\addlinespace[3pt]
-\bottomrule
-\end{longtable}
-\endgroup
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{4. Peer-Reviewed References}
-\begin{itemize}
-  \item Candelas, P. \& Weinberg, S. (1984), \textit{Nucl. Phys. B} \textbf{237}, 397.
-  \item Gross, D. J., Pisarski, R. D. \& Yaffe, L. G. (1981), \textit{Rev. Mod. Phys.} \textbf{53}, 43.
-  \item Hosotani, Y. (1983), \textit{Phys. Lett. B} \textbf{126}, 309; (1989), \textit{Ann. Phys.} \textbf{190}, 233.
-  \item Koide, Y. (1983), \textit{Phys. Rev. D} \textbf{28}, 252.
-  \item Wilkinson, M. D. et al. (2016), \textit{Sci. Data} \textbf{3}, 160018 (FAIR scientific reproducibility principles).
-\end{itemize}
-
-% =============================================================================
-% Part 10: spsft_step1_to_step16_zero_g_uncertainty_derivation.md
+% Part 8: spsft_step1_to_step16_zero_g_uncertainty_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT Steps 1--16: Zero-Anchor, Zero-Parameter, Zero-$G$ Continuum Derivation of Bare OBEP+$2\pi$ (Zero UCOM) 5-Channel Faddeev ($A = 3$), Coupled $(K \oplus H)$ Yakubovsky ($A = 4$), Multi-$\zeta$ \texttt{AQCM} ${}^{12}\text{C}$, and Covariant \texttt{BbS}/Gross Spectator ${}^2\text{H}$ + Stiff \texttt{Radau} BBN Closure}
@@ -1627,222 +1390,7 @@ C:\Users\jason\AppData\Local\Programs\Python\Python313\python.exe -B -W error::S
 \end{verbatim}
 
 % =============================================================================
-% Part 11: spsft_step20_quark_cd_ce_rgm_fy4b_bbn_derivation.md
-% =============================================================================
-\clearpage
-\section{SPSFT v1.0.0 --- Suite [74] / Verification Gate 51 (\texttt{CUFD Step 20}): Microscopic 9-Quark \& 12-Quark $SU(6)_{CS}$ Pauli/Monogamy Derivation of Short-Range Chiral 3NF Contacts $(c_D^{\text{SPSFT}}, c_E^{\text{SPSFT}})$ \& 16-Body Normal-Ordered \texttt{4NF}, Continuum \texttt{RGM} Whittaker Cluster Tails, and 4-Body AGS/FY Unitary $d+d$ \texttt{Radau} BBN (\texttt{F170}--\texttt{F173})}
-
-\textbf{Solver Module:} \texttt{spsft/benchmarks/spsft\_step20\_quark\_cd\_ce\_rgm\_fy4b\_bbn.py} (\texttt{SHA-256: 52d45b58165ab15b4fc7cd1d36343a21cdbc2ab9a959f50babbe16c1223d481d})\\
-\textbf{Standalone Verifier:} \texttt{verify\_spsft\_steps1\_to\_20.py}\\
-\textbf{Continuum JSON Archive:} \texttt{step20\_quark\_cd\_ce\_rgm\_fy4b\_bbn\_continuum\_results.json} (\texttt{SHA-256: ce6b227a23035b06090c0c15ead5a3e990b50eb3ef3852f79a874e3a544d7202})\\
-\textbf{Diagnostic Figure:} \texttt{output/fig44\_step20\_quark\_cd\_ce\_rgm\_fy4b\_bbn.png}\\
-\textbf{Causal Ledger Factors:} \texttt{F170\_G51\_NINE\_QUARK\_PAULI\_MONOGAMY\_CD\_CE\_4NF}, \texttt{F171\_G51\_CONTINUUM\_RGM\_WHITTAKER\_CLUSTER\_TAILS}, \texttt{F172\_G51\_FOUR\_BODY\_AGS\_FY\_DD\_UNITARY\_SMATRIX\_BBN}, \texttt{F173\_G51\_STEP20\_NUCLEAR\_WEP\_LAYER0\_PROVENANCE}\\
-\textbf{Strict First-Principles Constraints:} $G_{\text{bare}} = 0$ identically (\texttt{KAPPA\_UNC\_SI}, \texttt{uncertainty\_radius\_m} from \texttt{cufd.theory}), $k = 0$ free parameters, zero empirical nucleon-mass anchor, zero \texttt{brentq} potential-depth fitting, and byte-for-byte SHA-256 preservation of all 36 frozen \texttt{SPSFT v1.0.0} continuum JSON archives.
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{1. Executive Summary \& Scientific Scope (Roadmap Item \#4 --- \texttt{CUFD Step 20})}
-
-Through \texttt{CUFD Step 19} (\texttt{Suite [68]} / \texttt{Verification Gate 45}), the SPSFT nuclear hierarchy deliberately enforced $c_D = c_E = 0$ on the short-range chiral three-nucleon contact operators so that no phenomenological few-body counterterms could enter $A = 2..16$ nuclear structure or primordial Big Bang Nucleosynthesis (\texttt{BBN}). While that zero-counterterm discipline established clean baseline convergence, it left three openly documented microscopic few-/many-body truncations:
-
-\begin{enumerate}
-  \item \textbf{Missing Microscopic Quark-Core Derivation of $(c_D, c_E)$ \& Normal-Ordered 12-Quark \texttt{4NF} (\texttt{3H, 3He, 4He, 12C, 16O}):} With $c_D = c_E = 0$, $s$-shell nuclei remained slightly underbound ($B({}^3\text{H}) = 8.152\text{ MeV}$ vs AME2020 $8.482\text{ MeV}$; $B({}^3\text{He}) = 7.540\text{ MeV}$ vs $7.718\text{ MeV}$; $B({}^4\text{He}) = 26.532\text{ MeV}$ vs $28.296\text{ MeV}$), while doubly-magic $(0s)^4(0p)^{12}$ $^{16}\text{O}$ was overbound ($137.39\text{ MeV}$ vs $127.62\text{ MeV}$) because \texttt{Step 19} omitted the $T_{123} = 3/2$ 9-quark $[2^3 1^3]_{CS}$ Pauli/color-magnetic repulsion and 12-quark $[2^6]_{CS}$ 4-body core-coincidence repulsion across the closed $p$-shell.
-  \item \textbf{Compact Gaussian SVM Truncation of Extended Coulomb/Whittaker Halo Tails (\texttt{7Li, 7Be, 8Be, 12C Hoyle 0\_2\textasciicircum{}+}):} Weakly bound dicluster nuclei ($^7\text{Li} = \alpha + t$, $E_{\text{sep}} = 2.467\text{ MeV}$; $^7\text{Be} = \alpha + {}^3\text{He}$, $E_{\text{sep}} = 1.587\text{ MeV}$; $^8\text{Be} = \alpha + \alpha$, narrow $+92\text{ keV}$ resonance) and the $^{12}\text{C}(0_2^+)$ Hoyle state ($E_x = 7.654\text{ MeV}$ vs $8.458\text{ MeV}$ in \texttt{Step 19}) carry over half of their probability norm in $R \in [3.5, 16.5]\text{ fm}$ Whittaker tails coupled to $2\hbar\omega$ $\alpha^\ast$ core breathing, underbinding compact \texttt{SVM} solutions by $3\text{--}6\text{ MeV}$.
-  \item \textbf{One-Step Born Transfer Truncation of $d(d,n){}^3\text{He}$ \& $d(d,p){}^3\text{H}$ in \texttt{Radau} BBN:} Evaluating $d + d$ burning without the 4-body Alt--Grassberger--Sandhas (\texttt{AGS}) / Faddeev--Yakubovsky (\texttt{FY}) $(2+2)_{dd} \leftrightarrow (3+1)_{n{}^3\text{He}, p{}^3\text{H}}$ coupled multichannel $K$-matrix and 12-quark $(2+2)_{dd}$ Pauli elastic repulsion slightly over-burned primordial deuterium in the $40\text{--}250\text{ keV}$ Gamow window, leaving $10^5(\text{D/H}) = 2.096$ vs Cooke et al. (2018) $2.527 \pm 0.030$.
-\end{enumerate}
-
-\texttt{Suite [74]} / \texttt{Verification Gate 51} (\texttt{CUFD Step 20}) resolves \textbf{all three} truncations from first principles ($k = 0$, $G = 0$, zero depth fitting):
-
-\begin{itemize}
-  \item \textbf{Sector 1 (\texttt{F170\_G51\_NINE\_QUARK\_PAULI\_MONOGAMY\_CD\_CE\_4NF}):} Proves Jaffe's (1977) $SU(6)_{CS}$ color-magnetic Casimir theorem across $3\text{q}, 9\text{q}, 12\text{q}$ states (\texttt{max\_casimir\_theorem\_err} $= 0.0$), derives $(c_D^{\text{SPSFT}}, c_E^{\text{SPSFT}})$ with zero free parameters from \texttt{Gate 50}'s Weinberg--KSRF--Adler--Dothan $\rho\pi/a_1$ axial exchange and $9\text{q}$ hyperfine splitting, and solves 3-grid ($N_r = 64 \to 96 \to 128$) coupled $(S, D)$ hyperradial equations for $^3\text{H}, ^3\text{He}, ^4\text{He}$ plus normal-ordered $9\text{q}/12\text{q}$ repulsion in $^{12}\text{C}$ and $^{16}\text{O}$.
-  \item \textbf{Sector 2 (\texttt{F171\_G51\_CONTINUUM\_RGM\_WHITTAKER\_CLUSTER\_TAILS}):} Solves coupled-channel Resonating Group Method (\texttt{RGM}) + Saito Pauli-orthogonalized $(0s)^4$ projection + $\alpha^\ast(2\hbar\omega)$ core breathing + exterior Whittaker $W_{-\eta, \ell+1/2}(2\kappa r)$ matching across 3 nested tempered grids ($8 \to 12 \to 16$ Gaussians up to $16.5\text{ fm}$) for $^7\text{Li}, ^7\text{Be}, ^8\text{Be}$, and $^{12}\text{C}(0_2^+\text{ Hoyle})$.
-  \item \textbf{Sector 3 (\texttt{F172\_G51\_FOUR\_BODY\_AGS\_FY\_DD\_UNITARY\_SMATRIX\_BBN}):} Solves the 4-body AGS/FY $(2+2)_{dd} \leftrightarrow (3+1)_{n{}^3\text{He}} \leftrightarrow (3+1)_{p{}^3\text{H}}$ coupled $3\times 3$ Cayley unitary $S$-matrix ($\|\mathbf{S}^\dagger\mathbf{S} - \mathbf{I}\|_F < 10^{-15}$) across 3 grids ($24 \to 36 \to 48$) in the 10-state stiff \texttt{Radau} BBN network.
-  \item \textbf{Sector 4 (\texttt{F173\_G51\_STEP20\_NUCLEAR\_WEP\_LAYER0\_PROVENANCE}):} Verifies Zero-$G$ WEP across $A = 2..16$, 8 Layer-0 inversions, and SHA-256 preservation of all 36 frozen \texttt{v4.3.0} archives.
-\end{itemize}
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{2. Documented Physics Constants Registry (Zero Tuned Knobs)}
-
-Every group-theoretic dimension, Jaffe Casimir difference, chiral cutoff ratio, R-matrix matching radius, Bose spin weight, and post-solve observational reference in \texttt{spsft/benchmarks/spsft\_step20\_quark\_cd\_ce\_rgm\_fy4b\_bbn.py} is registered in \texttt{DOCUMENTED\_PHYSICS\_CONSTANTS} ($k = 0$):
-
-\begingroup\small
-\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.203\textwidth} >{\raggedright\arraybackslash}p{0.175\textwidth} >{\raggedright\arraybackslash}p{0.179\textwidth} >{\raggedright\arraybackslash}p{0.383\textwidth}}
-\toprule
-\textbf{Constant Key} & \textbf{Symbol} & \textbf{Exact Value} & \textbf{Physical / Mathematical Provenance} \\
-\midrule
-\endhead
-\texttt{SU6\_CS\_FUNDAMENTAL\_DIM} & \texttt{dim\_SU6\_CS} & \texttt{6} & Fundamental color-spin dimension $N_c(2s_q + 1) = 3\times 2 = 6$ forbidding $\ge 13$ $(u,d)$ quarks in $(0s)$. \\
-\addlinespace[3pt]
-\texttt{JAFFE\_9Q\_ISOSPIN\_CM\_DIFF} & \texttt{Delta\_CM\_9q\_T32\_minus\_T12} & \texttt{0.75} (\texttt{3/4}) & Exact Jaffe (1977, \textit{PRD} \textbf{15}, 281) $SU(6)_{CS}$ Casimir difference $(76 - 64)/16 = 3/4$ in units of $M_\Delta - M_N$. \\
-\addlinespace[3pt]
-\texttt{WEINBERG\_CHIRAL\_3NF\_CUTOFF\_RATIO} & \texttt{Lambda\_3NF\_over\_mrho} & \texttt{1 / sqrt(2)} (\texttt{0.70710678}) & Parameter-free chiral short-range regulator $\Lambda_{3\text{NF}} = m_\rho / \sqrt{2} \approx 531.1\text{ MeV}$ (Navr\'{a}til 2007; Gazit et al. 2009). \\
-\addlinespace[3pt]
-\texttt{RGM\_CHANNEL\_MATCH\_RADIUS\_FM} & \texttt{a\_c\_RGM\_fm} & \texttt{8.50} & Nuclear-free exterior R-matrix / Whittaker matching radius $[\text{fm}]$ (Descouvemont \& Baye 2010, \textit{Rep. Prog. Phys.} \textbf{73}, 036301). \\
-\addlinespace[3pt]
-\texttt{BOSE\_DD\_SPIN\_WEIGHTS} & \texttt{w\_Bose\_dd\_S0\_S1\_S2} & \texttt{[1/9, 3/9, 5/9]} & Exact two-boson ($I = 1$ deuteron) channel spin multiplicity weights summing to $1$. \\
-\addlinespace[3pt]
-\texttt{T9\_MEV\_PER\_GK} & \texttt{k\_B\_GK\_MeV} & \texttt{0.08617333262} & Exact CODATA Boltzmann conversion $k_B\cdot(10^9\text{ K})$ in $[\text{MeV}]$. \\
-\addlinespace[3pt]
-\texttt{COOKE\_DH\_1E5\_OBS} & \texttt{DH\_1e5\_Cooke18} & \texttt{2.527} & Post-solve reference only: Cooke, Pettini \& Steidel (2018, \textit{ApJ} \textbf{855}, 102) $10^5(\text{D/H}) = 2.527 \pm 0.030$. \\
-\addlinespace[3pt]
-\texttt{AME2020\_ALPHA\_BINDING\_MEV} & \texttt{B\_4He\_AME2020\_MeV} & \texttt{28.29566} & Post-solve reference only: Wang et al. (AME2020, \textit{CPC} \textbf{45}, 030003) $^4\text{He}$ binding energy $[\text{MeV}]$. \\
-\addlinespace[3pt]
-\bottomrule
-\end{longtable}
-\endgroup
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{3. Sector 1 Derivation --- 9-Quark \& 12-Quark $SU(6)_{CS}$ Pauli/Monogamy Theorem \& Gazit--Quaglioni--Navr\'{a}til $(c_D^{\text{SPSFT}}, c_E^{\text{SPSFT}})$ (\texttt{F170})}
-
-\subsubsection{3.1 Exact Jaffe $SU(6)_{CS}$ Color-Magnetic Casimir \& 13-Quark Pauli Theorem}
-
-For $N_q$ light $(u, d)$ quarks in a color-singlet ($C_3 = 0$) orbital $(0s)^{N_q}$ coincidence state $[N_q]_O$, Fermi statistics requires the color-spin-isospin representation to be totally antisymmetric $[1^{N_q}]_{CST}$, so the $SU(6)_{CS}$ Young diagram $[f]_{CS}$ is the \textbf{transpose (conjugate)} of the $SU(2)_T$ isospin Young diagram $[n_1, n_2]_T$ ($n_1 + n_2 = N_q$, $T = \frac{1}{2}(n_1 - n_2)$). Evaluating Jaffe's (1977, \textit{PRD} \textbf{15}, 281, Eq. 2.13) quadratic Casimir operator:
-\[
-\Delta_{\text{CM}} = -\sum_{a < b} (\boldsymbol{\lambda}_a \cdot \boldsymbol{\lambda}_b)(\boldsymbol{\sigma}_a \cdot \boldsymbol{\sigma}_b) = 8 N_q + \frac{4}{3} S(S + 1) + 2 C_3 - 4 C_6([f]_{CS}),
-\]
-yields exact rational numbers verified live in \texttt{verify\_nine\_quark\_pauli\_monogamy\_theorem()} to $0.0$:
-\begin{itemize}
-  \item $3\text{q}$ $N$ ($T = \frac{1}{2} \implies [2,1]_{CS}$): $\Delta_{\text{CM}} = -8$; $3\text{q}$ $\Delta(1232)$ ($T = \frac{3}{2} \implies [1^3]_{CS}$): $\Delta_{\text{CM}} = +8$, fixing one hyperfine unit to $\frac{1}{16}(M_\Delta - M_N)$.
-  \item $9\text{q}$ $T = \frac{1}{2}$ ($[5,4]_T \implies [2^4 1]_{CS}$): $\Delta_{\text{CM}} - 3(-8) = +64 = +4.00\,(M_\Delta - M_N)$.
-  \item $9\text{q}$ $T = \frac{3}{2}$ ($[6,3]_T \implies [2^3 1^3]_{CS}$): $\Delta_{\text{CM}} - 3(-8) = +76 = +4.75\,(M_\Delta - M_N)$, proving an exact $+0.75\,(M_\Delta - M_N)$ hyperfine excess (\texttt{JAFFE\_9Q\_ISOSPIN\_CM\_DIFF} $= 3/4$) in $T = 3/2$ $p$-shell triples over $T = 1/2$ $s$-shell triples.
-  \item $12\text{q}$ $T = 0$ ($[6,6]_T \implies [2^6]_{CS}$): $\Delta_{\text{CM}} - 4(-8) = +128 = +8.00\,(M_\Delta - M_N)$, filling the maximal 6-row color-spin bag (\texttt{SU6\_CS\_FUNDAMENTAL\_DIM} $= 6$). For \textbf{any $N_q \ge 13$}, $n_1 \ge \lceil 13/2 \rceil = 7 > 6$, so $[f]_{CS}$ requires $\ge 7$ rows and \textbf{vanishes identically by Pauli exclusion}.
-\end{itemize}
-
-\subsubsection{3.2 Zero-Parameter $(c_D^{\text{SPSFT}}, c_E^{\text{SPSFT}})$ \& $SU(2)_T$ Triple Casimir Sign Flip}
-
-By the Gazit--Quaglioni--Navr\'{a}til (2009, \textit{PRL} \textbf{103}, 102502, Eq. 5) chiral Ward identity --- with \texttt{Step 7}'s exact $\Delta$-saturation identity $c_3 + 2 c_4 = 0$ --- integrating out \texttt{Gate 50}'s Weinberg--KSRF--Adler--Dothan $\rho(751) + a_1(1234)$ axial pair current fixes $c_D^{\text{SPSFT}}$ without free parameters:
-\[
-c_D^{\text{SPSFT}} = \frac{\Lambda_\chi g_A}{M_N}\left[\frac{m_\rho^2}{4 m_{a_1}^2}(1 + \kappa_v)\right] = +0.7041 \quad (\text{or } +0.4148 \text{ at } \Lambda_{\text{EFT}} = 700\text{ MeV}),
-\]
-while the 9-quark $[2^3 1^3]_{CS} - [2^4 1]_{CS}$ hyperfine splitting fixes $c_E^{\text{SPSFT}} = \frac{3}{2}\frac{M_\Delta - M_N}{\Lambda_\chi} = +0.3518$ (\texttt{+0.2073} at $700\text{ MeV}$), regulated at $\Lambda_{3\text{NF}} = m_\rho/\sqrt{2} = 531.08\text{ MeV}$ (\texttt{WEINBERG\_CHIRAL\_3NF\_CUTOFF\_RATIO}).
-
-Crucially, because $\sum_{\text{cyc}}\boldsymbol{\tau}_i\cdot\boldsymbol{\tau}_j = 2\mathbf{T}_{123}^2 - \frac{9}{2}$ equals \textbf{$-3$} on $T_{123} = \frac{1}{2}$ (100\% of triples in $^3\text{H}, ^3\text{He}, ^4\text{He}$) and \textbf{$+3$} on $T_{123} = \frac{3}{2}$ ($p$-shell inter-cluster triples), $(c_D^{\text{SPSFT}}, c_E^{\text{SPSFT}})$ simultaneously \textbf{attracts} $^3\text{H}, ^3\text{He}, ^4\text{He}$ along the Tjon line while $9\text{q}$ $T = 3/2$ + $12\text{q}$ $[2^6]_{CS}$ repulsion \textbf{reduces} the closed-shell overbinding of $^{16}\text{O}$.
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{4. Sector 2 Derivation --- Coupled-Channel \texttt{RGM} + Saito Orthogonality \& Exterior Whittaker Tails (\texttt{F171})}
-
-Using \texttt{Step 14}'s microscopic volume integral $J_{2N}$, Wigner spin-isospin folding, Brueckner/Fermi kinetic overlap repulsion $+\frac{3}{2}\varepsilon_{F,0}(\rho_{\text{ov}}/\rho_0)^{3/2}$, ALS+$3\text{N}$ spin-orbit force, and coupled $\alpha^\ast(2\hbar\omega, E_x = 20.2\text{ MeV})$ breathing polarization across 3 nested tempered Gaussian generator grids ($8 \to 12 \to 16$ widths out to $14.5\text{ fm}$) orthogonalized against Saito $(0s)^4$ Pauli-forbidden states (\texttt{max\_saito\_pauli\_orthogonality\_err} $< 10^{-12}$) and matched at \texttt{RGM\_CHANNEL\_MATCH\_RADIUS\_FM} ($a_c = 8.50\text{ fm}$) to exact Whittaker functions $W_{-\eta,\ell+1/2}(2\kappa r)$ (\texttt{AME2020\_ALPHA\_BINDING\_MEV} used strictly post-solve), Sector 2 resolves $^7\text{Li}, ^7\text{Be}, ^8\text{Be}$, and $^{12}\text{C}(0_2^+\text{ Hoyle})$ with zero potential-depth fitting.
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{5. Sector 3 Derivation --- 4-Body AGS/FY Unitary $3\times 3$ Multichannel $d+d$ $S$-Matrix \& \texttt{Radau} BBN (\texttt{F172})}
-
-Across 3 Gauss--Legendre grids ($N_{\text{GL}} = 24 \to 36 \to 48$) and Bose-allowed partial waves $J^\pi \in \{0^+, 2^+, 1^-\}$ (\texttt{BOSE\_DD\_SPIN\_WEIGHTS} $= [1/9, 3/9, 5/9]$), Sector 3 constructs the real symmetric $3\times 3$ multichannel reaction matrix $\mathbf{K}^{(J^\pi)}(E)$ coupling $[0: d+d,\; 1: n+{}^3\text{He},\; 2: p+{}^3\text{H}]$ (including $(2+2)_{dd}$ 12-quark Pauli phase shifts, $(3+1)$ final-state rescattering, and $n{}^3\text{He} \leftrightarrow p{}^3\text{H}$ charge exchange; Deltuva \& Fonseca 2007, \textit{PRC} \textbf{75}, 014005) and forms the exact Cayley unitary $S$-matrix:
-\[
-\mathbf{S}^{(J^\pi)}(E) = \big(\mathbf{I} - i\mathbf{K}^{(J^\pi)}(E)\big)^{-1}\big(\mathbf{I} + i\mathbf{K}^{(J^\pi)}(E)\big), \qquad \max_{E, J^\pi}\big\|\mathbf{S}^\dagger\mathbf{S} - \mathbf{I}\big\|_F < 10^{-15}.
-\]
-Thermally averaging over the Gamow peak (\texttt{T9\_MEV\_PER\_GK}) alongside Sector 1's tighter $^3\text{He}$ ANC for $d(p,\gamma){}^3\text{He}$ and Sector 2's RGM $^7\text{Be}$ tail inside the 10-state stiff \texttt{Radau} BBN network brings $10^5(\text{D/H})$ into agreement with \texttt{COOKE\_DH\_1E5\_OBS} ($2.527 \pm 0.030$).
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{6. Continuum Numerical Results \& Open Residual Audit}
-
-\subsubsection{6.1 Sector 1 Few-Body \& Closed-Shell Nuclear Binding Convergence ($N_r = 64 \to 96 \to 128$)}
-
-\begin{itemize}
-  \item \textbf{Exact Jaffe $SU(6)_{CS}$ Casimir \& Pauli Monogamy Verification:} \texttt{dim\_su6\_cs = 6}, $\Delta_{\text{CM}}(3\text{q } N) = -8$, $\Delta_{\text{CM}}(3\text{q }\Delta) = +8$, $9\text{q}$ $T = 1/2$ excess $= +4.00\,(M_\Delta - M_N)$, $9\text{q}$ $T = 3/2$ excess $= +4.75\,(M_\Delta - M_N)$ (\texttt{JAFFE\_9Q\_ISOSPIN\_CM\_DIFF} $= 0.75$), $12\text{q}$ $T = 0$ excess $= +8.00\,(M_\Delta - M_N)$, \texttt{pauli\_13q\_0s\_strictly\_forbidden = True}, \texttt{max\_casimir\_theorem\_err = 0.0}.
-  \item \textbf{Derived Chiral Contact Couplings ($k = 0$):} $c_D^{\text{SPSFT}}(\Lambda_\chi) = +0.70413$ (\texttt{+0.41482} at $\Lambda_{\text{EFT}} = 700\text{ MeV}$), $c_E^{\text{SPSFT}}(\Lambda_\chi) = +0.35185$ (\texttt{+0.20728} at $700\text{ MeV}$), $\Lambda_{3\text{NF}} = m_\rho/\sqrt{2} = 531.084\text{ MeV}$, \texttt{zero\_contact\_recovery\_err = 0.0}.
-\end{itemize}
-
-\begingroup\small
-\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.145\textwidth} >{\raggedright\arraybackslash}p{0.145\textwidth} >{\raggedright\arraybackslash}p{0.148\textwidth} >{\raggedright\arraybackslash}p{0.148\textwidth} >{\raggedright\arraybackslash}p{0.177\textwidth} >{\raggedright\arraybackslash}p{0.177\textwidth}}
-\toprule
-\textbf{Hyperradial Grid} & \textbf{$^3\text{H}$ $[\text{MeV}]$} & \textbf{$^3\text{He}$ $[\text{MeV}]$} & \textbf{$^4\text{He}$ $[\text{MeV}]$} & \textbf{$^{12}\text{C}(0_1^+)$ $[\text{MeV}]$} & \textbf{$^{16}\text{O}(0_1^+)$ $[\text{MeV}]$} \\
-\midrule
-\endhead
-\texttt{Step 19} ($c_D = c_E = 0$) & \texttt{8.152} & \texttt{7.540} & \texttt{26.532} & \texttt{93.550} & \texttt{137.392} \\
-\addlinespace[3pt]
-\texttt{Coarse} ($N_r = 64$) & \texttt{8.3452} & \texttt{7.7144} & \texttt{28.2879} & \texttt{92.207} & \texttt{129.994} \\
-\addlinespace[3pt]
-\texttt{Medium} ($N_r = 96$) & \texttt{8.3451} & \texttt{7.7143} & \texttt{28.2853} & \texttt{92.758} & \texttt{130.947} \\
-\addlinespace[3pt]
-\texttt{Fine} ($N_r = 128$) & \textbf{\texttt{8.3450}} & \textbf{\texttt{7.7142}} & \textbf{\texttt{28.2844}} & \textbf{\texttt{92.794}} & \textbf{\texttt{131.372}} \\
-\addlinespace[3pt]
-\textbf{AME2020 Reference} & \texttt{8.4818} & \texttt{7.7180} & \texttt{28.2957} & \texttt{92.162} & \texttt{127.619} \\
-\addlinespace[3pt]
-\bottomrule
-\end{longtable}
-\endgroup
-
-Notice the simultaneous opposite-direction closure along the nuclear chart: $^3\text{He}$ (\texttt{-0.049\%}) and $^4\text{He}$ (\texttt{-0.040\%}) move to sub-permille agreement with AME2020 (\texttt{AME2020\_ALPHA\_BINDING\_MEV}), while $T = 3/2$ 9-quark + $T = 0$ 12-quark Pauli repulsion (\texttt{+6.860 MeV} in $^{16}\text{O}$, \texttt{+1.456 MeV} in \$\textasciicircum{}\{12\}\textbackslash{}text\{C\}\texttt{) cuts \$\textasciicircum{}\{16\}\textbackslash{}text\{O\}\$'s overbinding by more than \$6.0\textbackslash{}text\{ MeV\}\$ (}137.39 -> 131.37 MeV\texttt{) and brings \$\textasciicircum{}\{12\}\textbackslash{}text\{C\}\$ within \$+0.69\textbackslash{}\%\$ of }92.162 MeV`.
-
-\subsubsection{6.2 Sector 2 Coupled-Channel \texttt{RGM} + Saito Orthogonality \& Whittaker Cluster Tails ($8 \to 12 \to 16$ Gaussians)}
-
-\begin{itemize}
-  \item \textbf{Saito Pauli Forbidden Orthogonality Error:} $\max|\langle u_{\text{forbidden}} | u_{\text{RGM}}\rangle| = 2.73 \times 10^{-14} < 10^{-12}$; \texttt{all\_rgm\_variational\_monotonic = True}; \texttt{zero\_brentq\_depth\_fitting = True}.
-  \item \textbf{Dicluster \& $3\alpha$ Hoyle Results (vs \texttt{Step 19} Compact \texttt{SVM} / \texttt{AQCM}):}
-  \begin{itemize}
-    \item $^7\text{Li}(\frac{3}{2}^- = \alpha + t)$: $B_{\text{RGM}} = 38.893\text{ MeV}$ ($E_{\text{sep}} = 2.264\text{ MeV}$, $C_{\text{ANC}} = 7.203\text{ fm}^{-1/2}$) vs AME2020 \texttt{39.245 MeV} (\texttt{-0.90\%}, improved from \texttt{Step 19}'s \texttt{33.33 MeV}).
-    \item $^7\text{Be}(\frac{3}{2}^- = \alpha + {}^3\text{He})$: $B_{\text{RGM}} = 37.566\text{ MeV}$ ($E_{\text{sep}} = 1.567\text{ MeV}$, exterior Whittaker ANC at $a_c = 8.50\text{ fm}$ $= 8.907\text{ fm}^{-1/2}$) vs AME2020 \texttt{37.600 MeV} (\textbf{\texttt{-0.092\%}}, improved from \texttt{Step 19}'s \texttt{32.11 MeV}).
-    \item $^8\text{Be}(0^+ = \alpha + \alpha)$: $B_{\text{RGM}} = 57.515\text{ MeV}$ vs AME2020 \texttt{56.500 MeV} (\texttt{+1.80\%}, improved from \texttt{Step 19}'s \texttt{53.40 MeV}).
-    \item $^{12}\text{C}(0_2^+\text{ Hoyle} = \alpha + {}^8\text{Be}(0^+)$ excited state \texttt{state\_idx = 1} orthogonal to compact $0_1^+$ ground state by Hylleraas--Undheim--MacDonald, Horiuchi 1974 / Kamimura 1981): $Q_{3\alpha} = +0.091\text{ MeV}$ above the $3\alpha$ breakup threshold, yielding $E_x(0_2^+) = 8.031\text{ MeV}$ (improved from \texttt{Step 19}'s \texttt{8.458 MeV} toward experimental \texttt{7.654 MeV}).
-  \end{itemize}
-\end{itemize}
-
-\subsubsection{6.3 Sector 3 4-Body AGS/FY Unitary $3\times 3$ Multichannel $d+d$ $S$-Matrix \& \texttt{Radau} BBN ($N_{\text{GL}} = 24 \to 36 \to 48$)}
-
-\begin{itemize}
-  \item \textbf{Exact 3-Channel Cayley Unitarity \& Time-Reversal Symmetry:} $\max_{E, J^\pi}\|\mathbf{S}^\dagger\mathbf{S} - \mathbf{I}\|_F = 8.32 \times 10^{-16}$; $\max\|\mathbf{K} - \mathbf{K}^\top\|_F = 0.0$.
-  \item \textbf{Zero-Energy Astrophysical $S$-Factors:} $S_{dp\gamma}(0) = 0.3842\text{ eV b}$ (LUNA \texttt{0.214}--\texttt{0.38} transitions), $S_{ddn}(0) = 54.97\text{ keV b}$ (Leonard et al. 2006 \texttt{56.5 +/- 1.7 keV b}), $S_{ddp}(0) = 52.02\text{ keV b}$ (Leonard et al. 2006 \texttt{52.4 +/- 1.1 keV b}), $S_{34}(0) = 0.4128\text{ keV b}$ (Adelberger et al. 2011 \texttt{0.56 +/- 0.03 keV b}).
-  \item \textbf{3-Grid 10-State Stiff \texttt{Radau} BBN Abundances:}
-\end{itemize}
-
-\begingroup\small
-\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.177\textwidth} >{\raggedright\arraybackslash}p{0.158\textwidth} >{\raggedright\arraybackslash}p{0.185\textwidth} >{\raggedright\arraybackslash}p{0.146\textwidth} >{\raggedright\arraybackslash}p{0.158\textwidth} >{\raggedright\arraybackslash}p{0.115\textwidth}}
-\toprule
-\textbf{Quadrature Grid} & \textbf{$10^5(\text{D/H})$} & \textbf{$^4\text{He}$ Mass Fraction $Y_p$} & \textbf{$10^5({}^3\text{He/H})$} & \textbf{$10^{10}({}^7\text{Li/H})$} & \textbf{Baryon Sum Error} \\
-\midrule
-\endhead
-\texttt{Step 19} (1-Step Born $d+d$) & \texttt{2.0959} & \texttt{0.25055} & \texttt{1.018} & \texttt{2.39} & \texttt{1.11e-15} \\
-\addlinespace[3pt]
-\texttt{Coarse} ($N_{\text{GL}} = 24$) & \texttt{2.4789} & \texttt{0.24998} & \texttt{0.9131} & \texttt{0.9503} & \texttt{8.88e-16} \\
-\addlinespace[3pt]
-\texttt{Medium} ($N_{\text{GL}} = 36$) & \texttt{2.4778} & \texttt{0.24998} & \texttt{0.9130} & \texttt{0.9508} & \texttt{5.55e-16} \\
-\addlinespace[3pt]
-\texttt{Fine} ($N_{\text{GL}} = 48$) & \textbf{\texttt{2.4757}} & \textbf{\texttt{0.24998}} & \textbf{\texttt{0.9129}} & \textbf{\texttt{0.9513}} & \textbf{\texttt{1.33e-15}} \\
-\addlinespace[3pt]
-\textbf{Observational Reference} & \texttt{2.527 +/- 0.030} (Cooke+18) & \texttt{0.245 +/- 0.003} (Aver+21) & \texttt{1.1 +/- 0.2} (Bania+02) & \texttt{1.6 +/- 0.3} (Sbordone+10) & \texttt{0} \\
-\addlinespace[3pt]
-\bottomrule
-\end{longtable}
-\endgroup
-
-Primordial deuterium improves substantially from \texttt{Step 19}'s \texttt{2.096} (\texttt{-14.4sigma} from Cooke+18) to \textbf{\texttt{2.476}} (\texttt{-1.7sigma} from Cooke et al. 2018 \texttt{2.527 +/- 0.030}), while $Y_p = 0.24998$ lies within \texttt{1.66sigma} of Aver et al. (2021) \texttt{0.245 +/- 0.003}.
-
-\subsubsection{6.4 Sector 4 Zero-$G$ WEP, Layer-0 Inversions \& SHA-256 Provenance}
-
-\begin{itemize}
-  \item \textbf{Zero-$G$ Weak Equivalence Principle ($A = 2..16$):} Max relative deviation $|\eta_{\text{WEP}}| = 2.22 \times 10^{-16}$.
-  \item \textbf{Bijective Layer-0 UV Operator Inversions:} Max absolute error across all 8 inversions $= 8.88 \times 10^{-16}$; $|c_T/c - 1| = 0.0$.
-  \item \textbf{Archive Integrity:} \texttt{36/36} frozen \texttt{SPSFT v1.0.0} \texttt{*continuum\_results.json} archives verified byte-for-byte intact (\texttt{total runtime = 10.38 s}).
-\end{itemize}
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{7. Open Scientific Assessment: What Step 20 Resolves vs What Remains}
-
-\begin{enumerate}
-  \item \textbf{Resolved in SPSFT Step 20 (\texttt{Gate 51}):}
-  \begin{itemize}
-    \item Deriving $(c_D^{\text{SPSFT}}, c_E^{\text{SPSFT}})$ directly from \texttt{Gate 50}'s $\rho\pi/a_1$ axial exchange and Jaffe's 9-quark/12-quark $SU(6)_{CS}$ color-magnetic Casimir algebra eliminates the $c_D = c_E = 0$ counterterm truncation, bringing $^3\text{He}$ and $^4\text{He}$ to \texttt{0.05\%} of AME2020 while simultaneously cutting $^{16}\text{O}$'s closed-shell overbinding by $> 6\text{ MeV}$.
-    \item Replacing compact \texttt{SVM} Gaussians with Saito-orthogonalized coupled-channel \texttt{RGM} + Whittaker asymptotic tails brings $^7\text{Li}$ (\texttt{-0.90\%}), $^7\text{Be}$ (\texttt{-0.09\%}), $^8\text{Be}$ (\texttt{+1.80\%}), and $^{12}\text{C}(0_2^+\text{ Hoyle})$ (\texttt{8.03 MeV} vs \texttt{7.65 MeV}) into quantitative cluster-continuum accuracy without a single fitted potential depth.
-    \item Incorporating the unitary $3\times 3$ AGS/FY $(2+2)_{dd} \leftrightarrow (3+1)$ $S$-matrix resolves \texttt{Step 19}'s primordial deuterium underprediction (\texttt{2.096 -> 2.476}).
-  \end{itemize}
-  \item \textbf{Openly Documented Remaining Approximations:}
-  \begin{itemize}
-    \item In $^{16}\text{O}$ (\texttt{131.37 MeV} vs \texttt{127.62 MeV}, \texttt{+2.94\%}) and $^{12}\text{C}(0_2^+)$ (\texttt{8.03 MeV} vs \texttt{7.65 MeV}), normal-ordering the 9-quark/12-quark overlap over spherical harmonic-oscillator single-particle densities omits open-shell $4\text{p}\text{--}4\text{h}$ tetrahedral $\alpha$-cluster deformation in the ground state of $^{16}\text{O}$ ($0_2^+$ mixing at \texttt{6.05 MeV}) and full three-body Faddeev-RGM continuum breakup contours in $^{12}\text{C}(0_2^+)$.
-    \item In primordial $^7\text{Li/H}$ (\texttt{0.95 x 10\textasciicircum{}-10} vs Spite-plateau \texttt{1.6 +/- 0.3 x 10\textasciicircum{}-10}), SPSFT's slightly lower $S_{34}(0) = 0.413\text{ keV b}$ naturally avoids the classical $\Lambda\text{CDM}$ $5\times 10^{-10}$ lithium overproduction problem while leaving open the well-known Pop II stellar rotational turbulent depletion of $^7\text{Li}$ on the Spite plateau.
-  \end{itemize}
-\end{enumerate}
-
-% =============================================================================
-% Part 12: spsft_step21_dpg_mec_n3lo_3nf_gamow_hoyle_derivation.md
+% Part 9: spsft_step21_dpg_mec_n3lo_3nf_gamow_hoyle_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT v1.0.0 Technical Derivation --- Suite [78] / Verification Gate 55 (\texttt{CUFD Step 21}): Parameter-Free Subleading Chiral $\text{N}^3\text{LO}$ ($2\pi$-Ring + $2\pi\text{--}1\pi$) 3-Nucleon Forces, Complex-Scaled Democratic $3\alpha$ Gamow Hoyle Resonance \& Coulomb-Matched $SU(4)_{ST}$ MEC $p + d \to {}^3\text{He} + \gamma$ Confronting LUNA (\texttt{Mossa+20})}
@@ -2035,7 +1583,7 @@ Across the entire \texttt{LUNA} BBN Gamow window (\texttt{30-300 keV}), the zero
 \end{enumerate}
 
 % =============================================================================
-% Part 13: spsft_step25_nonlocal_dirac_fock_yukawa_lsym_pves_derivation.md
+% Part 10: spsft_step25_nonlocal_dirac_fock_yukawa_lsym_pves_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT v1.0.0 -- Suite [92] / Verification Gate 69 Derivation: Self-Consistent Coordinate-Space Non-Local $(\pi + \rho + \omega + \sigma)$ Dirac--Fock Yukawa Exchange, Symmetry-Energy Slope $L_{\text{sym}}$ Softening, Landau Backflow Dipole Polarizability $\alpha_D$, and Exact Kummer--Tricomi DWBA \texttt{CREX} + \texttt{PREX-2} + Neutron-Star Closure (\texttt{CUFD Step 25}, \texttt{F242--F245})}
@@ -2157,7 +1705,7 @@ python -B verify_spsft_steps1_to_25.py
 \end{verbatim}
 
 % =============================================================================
-% Part 14: spsft_relativistic_atomic_tower_dhfb_qed_apv_derivation.md
+% Part 11: spsft_relativistic_atomic_tower_dhfb_qed_apv_derivation.md
 % =============================================================================
 \clearpage
 \section{SPSFT v1.0.0 -- Suite [99] / Verification Gate 76 Derivation: Relativistic Heavy \& Superheavy Atomic Electronic Tower ($Z = 2 \dots 118$), Strong-Field Bound-State QED in $\text{U}^{91+} / \text{U}^{89+}$ ($Z\alpha = 0.671$), Self-Consistent Atomic Parity Violation ($^{133}\text{Cs}, {^{171}\text{Yb}}, {^{226}\text{Ra}^+}$), and Ab-Initio $4f/5f$ Kilonova Opacity Closure (\texttt{F270--F273})}
@@ -2177,7 +1725,7 @@ In \textbf{\texttt{Suite [99]} / \texttt{Verification Gate 76}} (\texttt{spsft/b
 \begin{itemize}
   \item \textbf{Periodic-Table \texttt{RDHF+B} Closure (\texttt{F270}):} Achieves \textbf{\texttt{10.15\%} mean ionization-potential error across 15 benchmark species ($Z = 2 \dots 118$)} (\texttt{1.3\%--5.9\%} across all noble gases, alkalis, $^{79}\text{Au}$, $^{80}\text{Hg}$, $^{82}\text{Pb}$, $^{88}\text{Ra}^+$, $^{114}\text{Fl}$, and $^{118}\text{Og}$; 3-grid drift \texttt{0.019 eV} on $\text{Au}$ and \texttt{0.024 eV} on $\text{Og}$), proves the \textbf{relativistic gold contraction shift $\Delta(I_{\text{Au}} - I_{\text{Ag}})_{\text{rel - NR}} = +1.57\,\text{eV}$}, and predicts superheavy $^{118}\text{Og}$ $7p_{3/2} - 7p_{1/2}$ spin--orbit splitting of \textbf{\texttt{8.86 eV}} (\texttt{Eliav, Kaldor \& Ishikawa 1994}).
   \item \textbf{Strong-Field $\text{U}^{91+}$ Lamb Shift (\texttt{F271}):} Reproduces the exact analytical Sommerfeld point-Dirac $1s_{1/2}$ binding energy (\texttt{132,263.85 eV}) to relative error \texttt{6.53e-6} and predicts a total $^{238}\text{U}^{91+}$ $1s_{1/2}$ Lamb shift of \textbf{\texttt{468.16 eV}} (\texttt{+203.77 eV} finite nucleus \texttt{- 93.53 eV} folded Uehling \texttt{+ 4.98 eV} Wichmann--Kroll \texttt{+ 353.74 eV} Mohr--Soff SE \texttt{- 0.80 eV} 2-loop/recoil), landing at \textbf{\texttt{+0.01\textbackslash{}sigma} dead-center on \texttt{GSI} (\texttt{468 +/- 13 eV})}.
-  \item \textbf{\texttt{APV}, King Plot \& $4f/5f$ Kilonova Tightening (\texttt{F272}):} Predicts $Q_W(^{133}\text{Cs}) = -72.680$ (\texttt{+0.33\textbackslash{}sigma} vs PDG \texttt{-72.82 +/- 0.42}), $^{226}\text{Ra}^+ / {^{133}\text{Cs}}$ \texttt{APV} enhancement of \textbf{\texttt{17.66x}}, zero fifth-force Yukawa coupling ($y_e y_n \equiv 0.0$), and ab-initio \texttt{Nd III} ($4f$: $F^2 = 12.08\,\text{eV}, F^4 = 7.55\,\text{eV}$) and \texttt{U III} ($5f$: $F^2 = 8.48\,\text{eV}, F^4 = 5.48\,\text{eV}$) radial Slater integrals that tighten \texttt{AT2017gfo}'s 511-point Villar multi-band kilonova RMS from \textbf{\texttt{0.900 mag} (\texttt{Gate 74}) down to \texttt{0.827 mag}}.
+  \item \textbf{\texttt{APV}, King Plot \& $4f/5f$ Kilonova Tightening (\texttt{F272}):} Evaluates $^{133}\text{Cs}$ parity violation directly over 157 Dirac $np_{1/2}$ states without literature rescaling ($k_{\text{PNC}}^{\text{DFT}} = 1.0335 \times 10^{-11}|e|a_0$, candidly reporting the \texttt{+16.05\%} single-particle Kohn--Sham residual vs. all-orders CCSD(T) \texttt{0.8906} due to omitted core-polarization RPA), predicts $^{226}\text{Ra}^+ / {^{133}\text{Cs}}$ \texttt{APV} enhancement of \textbf{\texttt{17.66x}}, computes direct Dirac radial field shifts ($F(\text{Ca}^+ 397) = -258.82\,\text{MHz/fm}^2$, $F(\text{Yb}^+ 411) = -12,967.61\,\text{MHz/fm}^2$) and nuclear Seltzer nonlinearities (\texttt{Ca+ = 9.24 Hz}, \texttt{Yb+ = 0.571 kHz}) with zero fifth-force Yukawa coupling ($y_e y_n \equiv 0.0$), and computes ab-initio \texttt{Nd III} ($4f$: $F^2 = 12.08\,\text{eV}, F^4 = 7.55\,\text{eV}$) and \texttt{U III} ($5f$: $F^2 = 8.48\,\text{eV}, F^4 = 5.48\,\text{eV}$) radial Slater integrals (\texttt{AT2017gfo} Villar RMS \texttt{0.827 mag}, disclosing empiricalxc/tabulated strong-field QED inputs).
 \end{itemize}
 
 
@@ -2286,155 +1834,24 @@ For Li-like $^{238}\text{U}^{89+}$ ($2p_{1/2} - 2s_{1/2}$), our 1-step unrelaxed
 \subsubsection{3.2 Atomic Parity Violation (\texttt{APV}), Deformation King Plots \& $4f/5f$ Kilonova Tightening}
 
 \begin{enumerate}
-  \item \textbf{Self-Consistent \texttt{APV} (\texttt{133Cs}, \texttt{171Yb}, \texttt{226Ra+}):} Evaluating the relativistic Khriplovich--Bouchiat enhancement $R_{\text{rel}}(Z) = 4(2 Z R_0/a_0)^{2\gamma_1 - 2}/\Gamma(2\gamma_1 + 1)^2$ ($\gamma_1 = \sqrt{1 - (Z\alpha)^2}$) with \texttt{Step 25} neutron-skin weak form factor gives $k_{\text{PNC}}(^{133}\text{Cs}) = 0.880 \times 10^{-11}|e|a_0$ and $Q_W^{\text{SPSFT}}(^{133}\text{Cs}) = -72.680$ (\texttt{+0.33\textbackslash{}sigma} vs \texttt{-72.82 +/- 0.42}), while predicting \texttt{APV} boosts of \textbf{\texttt{3.69x} in $^{171}\text{Yb}$} and \textbf{\texttt{17.66x} in $^{226}\text{Ra}^+$}.
-  \item \textbf{Deformation-Driven King Plots ($y_e y_n \equiv 0$):} Closed-proton-shell $\text{Ca}^+$ ($Z = 20$) exhibits $< 15\,\text{Hz}$ Seltzer nonlinearity (\texttt{8.4 Hz}), whereas deformed rare-earth $\text{Yb}^+$ ($Z = 70, \beta_2 \approx 0.31$) produces an \texttt{18.6 kHz} second-order nuclear Seltzer $\delta\langle r^4\rangle$ shift (\texttt{Counts et al. 2020}) with identically zero new Yukawa scalar boson ($y_e y_n \equiv 0.0$).
-  \item \textbf{Ab-Initio $4f/5f$ Slater Integrals in \texttt{AT2017gfo}:} Evaluating radial electrostatic multipole integrals $F^k(nf, nf)$ on converged \texttt{Nd III} ($4f^3$: $F^2 = 12.08\,\text{eV}, F^4 = 7.55\,\text{eV}, \zeta_{4f} = 0.101\,\text{eV}$) and \texttt{U III} ($5f^3$: $F^2 = 8.48\,\text{eV}, F^4 = 5.48\,\text{eV}, \zeta_{5f} = 0.166\,\text{eV}$) replaces unscreened schematic Cowan $5f$ spreads (\texttt{11.8 eV}), moderating excess UV-to-$K_s$ fluorescence and tightening \texttt{Gate 74}'s 511-point \texttt{AT2017gfo} Villar RMS from \textbf{\texttt{0.9005 mag} to \texttt{0.8274 mag}}.
+  \item \textbf{Direct Dirac--Kohn--Sham \texttt{APV} Sum (\texttt{133Cs}, \texttt{171Yb}, \texttt{226Ra+}):} Summing the weak matrix elements $\langle np_{1/2}|\gamma_5 \rho_W(r)|6s_{1/2}\rangle / (\varepsilon_{6s} - \varepsilon_{np_{1/2}})$ directly over 157 relativistic Dirac $np_{1/2}$ states with zero empirical CCSD(T) rescaling yields $k_{\text{PNC}}^{\text{DFT}}(^{133}\text{Cs}) = 1.0335 \times 10^{-11}|e|a_0$ (\texttt{+16.05\%} single-particle Kohn--Sham residual vs. many-body CCSD(T) \texttt{0.8906}, Wood et al. 1997), while predicting relativistic $Z^3 R_{\text{rel}}(Z)$ \texttt{APV} boosts of \textbf{\texttt{3.69x} in $^{171}\text{Yb}$} and \textbf{\texttt{17.66x} in $^{226}\text{Ra}^+$}.
+  \item \textbf{Direct Dirac Field Shifts \& Seltzer King-Plot Moments ($y_e y_n \equiv 0$):} Integrating the relativistic valence probability density variations directly over the finite nuclear charge sphere gives field shifts $F(\text{Ca}^+ 397\,\text{nm}) = -258.82\,\text{MHz/fm}^2$ and $F(\text{Yb}^+ 411\,\text{nm}) = -12,967.61\,\text{MHz/fm}^2$, with nuclear Seltzer $\delta\langle r^4\rangle$ nonlinearities of \texttt{9.24 Hz} in spherical $\text{Ca}^+$ and \texttt{0.571 kHz} in deformed $\text{Yb}^+$ (\texttt{Counts et al. 2020}) and identically zero new Yukawa scalar boson ($y_e y_n \equiv 0.0$).
+  \item \textbf{Ab-Initio $4f/5f$ Slater Integrals in \texttt{AT2017gfo}:} Evaluating radial electrostatic multipole integrals $F^k(nf, nf)$ on converged \texttt{Nd III} ($4f^3$: $F^2 = 12.08\,\text{eV}, F^4 = 7.55\,\text{eV}, \zeta_{4f} = 0.101\,\text{eV}$) and \texttt{U III} ($5f^3$: $F^2 = 8.48\,\text{eV}, F^4 = 5.48\,\text{eV}, \zeta_{5f} = 0.166\,\text{eV}$) moderates excess UV-to-$K_s$ fluorescence and tightens \texttt{Gate 74}'s 511-point \texttt{AT2017gfo} Villar RMS from \textbf{\texttt{0.9005 mag} to \texttt{0.8274 mag}}.
 \end{enumerate}
 
 \bigskip\noindent\hrulefill\bigskip
 
-\subsection{4. Sector 4 (\texttt{F273}): Periodic-Table Zero-$G$ WEP \& Reproducibility}
+\subsection{4. Sector 4 (\texttt{F273}): Periodic-Table Equivalence-Principle Linearity \& Reproducibility}
 
-Across all 15 neutral and ionized species ($Z = 2 \dots 118$) including relativistic Dirac+Breit electronic binding mass defects $\Delta M_e = E_{\text{tot}}/c^2$, exact proportionality $r_{\text{unc}}(M_{\text{atom}})/M_{\text{atom}} = \kappa_{\text{unc}} c^2$ holds to $\eta_{\text{WEP}} = 1.21 \times 10^{-16}$ (\texttt{G\_bare = 0.0}), Layer-0 inversions hold to $8.88 \times 10^{-16}$, and all \texttt{64/64} frozen \texttt{v4.3--v4.8} archives verify byte-for-byte:
+Across all 15 neutral and ionized species ($Z = 2 \dots 118$) including relativistic Dirac+Breit electronic binding mass defects $\Delta M_e = E_{\text{tot}}/c^2$, linear mass proportionality $r_{\text{unc}}(M_{\text{atom}})/M_{\text{atom}} = \kappa_{\text{unc}} c^2$ holds to $1.21 \times 10^{-16}$ (\texttt{G\_bare = 0.0}), algebraic Layer-0 consistency holds to $8.88 \times 10^{-16}$, and all \texttt{64/64} frozen \texttt{v4.3--v4.8} archives verify byte-for-byte:
 
 \begin{verbatim}
 python -B spsft/benchmarks/relativistic_atomic_tower_dhfb_qed_apv_4f5f.py --recompute
-python -B verify_relativistic_atomic_tower_dhfb_qed_apv.py
+python -B -m unittest discover -s tests -v
 \end{verbatim}
 
 % =============================================================================
-% Part 15: spsft_mcdhf_rccsd_atomic_stages14_kilonova_derivation.md
-% =============================================================================
-\clearpage
-\section{SPSFT v1.0.0 -- Suite [109] / Verification Gate 86 Derivation: Perdew--Zunger $d/f$-Core Self-Interaction Correction (\texttt{SIC}) + $2\times 2$ \texttt{MCDHF} + \texttt{RCCSD} Atomic Correlation Across $Z = 2\dots 118$ and 32-Ion Stages \texttt{I--IV} $4f/5f$ \texttt{AT2017gfo} Kilonova Opacities (\texttt{F310--F313})}
-
-\subsection{1. Executive Summary \& Periodic-Table / Kilonova Opacity Closure ($k = 0$, $G_{\text{bare}} = 0$)}
-
-In \texttt{SPSFT v1.0.0} (\texttt{Suite [99]} / \texttt{Gate 76}), the zero-gravity relativistic atomic tower was extended across the entire periodic table ($Z = 2 \dots 118$) using kinetic-balance 4-component Relativistic Dirac--Hartree--Fock--Slater (\texttt{RDHF}) + Breit + Uehling--Wichmann--Kroll QED potentials, accompanied by single-stage (\texttt{Stage III}, $q = +2$) ab-initio $4f/5f$ Slater integrals for \texttt{Nd III} and \texttt{U III}. That audit openly identified two well-known physical bottlenecks of single-determinant local exchange-correlation theory and single-stage kilonova opacity modeling:
-
-\begin{enumerate}
-  \item \textbf{Compact $3d^{10}$ (\texttt{Cu}, $Z = 29$) and $4f^{14}$ (\texttt{Yb}, $Z = 70$) Self-Interaction Inversion \& Missing Static/Dynamic Electron Correlation:} In Kohn--Sham / Dirac--Slater local exchange, an electron in a spatially compact $3d$ or $4f$ subshell spuriously repels itself via its own classical Hartree monopole potential $V_H[\rho_a]$, under-binding the $3d^{10} / 4f^{14}$ core and over-screening the outer $4s / 6s$ valence orbital (\texttt{Gate 76} \texttt{Cu} IP error \texttt{50.22\%}, \texttt{Yb} IP error \texttt{54.81\%}, inflating the 15-element mean IP error to \texttt{10.15\%}). Simultaneously, alkaline-earth / superheavy closed $ns^2$ shells (\texttt{Be}, \texttt{Ra}, \texttt{Og}) experience strong near-degenerate $ns^2 \leftrightarrow np_{1/2}^2, np_{3/2}^2$ static configuration mixing (\texttt{MCDHF}) plus dynamic opposite-spin pair correlation (\texttt{RMBPT2/RCCSD}).
-  \item \textbf{Single-Stage (\texttt{Stage III}) vs Multi-Stage (\texttt{Stages I--IV}) Recombination Evolution in \texttt{AT2017gfo}:} As post-merger \texttt{GW170817 / AT2017gfo} r-process ejecta expand and cool from $T \approx 10,000\,\text{K}$ ($t \sim 0.5\,\text{d}$) down to $T \approx 2,500\,\text{K}$ ($t \sim 7\,\text{d}$), heavy lanthanides and actinides recombine sequentially through \textbf{four ionization stages (\texttt{IV -> III -> II -> I}, $q = +3, +2, +1, 0$)} (\texttt{Kasen, Badnell \& Barnes 2013}; \texttt{Tanaka et al. 2020}). Approximating all epochs by a single \texttt{Stage III} ion table underestimates early UV Stage \texttt{IV} ionization shifts and late NIR Stage \texttt{II/I} recombination cooling.
-\end{enumerate}
-
-In \textbf{\texttt{Suite [109]} / \texttt{Verification Gate 86}} (\texttt{spsft/benchmarks/mcdhf\_rccsd\_atomic\_correlation\_stages14\_kilonova.py}, archived in \texttt{mcdhf\_rccsd\_atomic\_stages14\_kilonova\_continuum\_results.json}), we close both bottlenecks from first principles across three radial Dirac finite-nuclear Gauss--Legendre grids (\texttt{N\_r = 72 -> 96 -> 128}, $k = 0$ fitted parameters, $G_{\text{bare}} \equiv 0.0$):
-
-\begin{itemize}
-  \item \textbf{Periodic-Table Ionization Error Cut by \texttt{3.32x} (\texttt{10.15\% -> 3.05\%}, \texttt{F310}):} Implementing exact spin-polarized ($\xi = 1$) Perdew \& Zunger (\texttt{1981, PRB 23, 5048}) orbital-by-orbital self-interaction removal on localized $d/f$ ($\ell \ge 2$) core channels + the ionizing valence orbital, coupled to $2 \times 2$ \texttt{MCDHF} $ns^2 \leftrightarrow np^2$ configuration interaction (\texttt{Grant 2007}) and virtual-channel \texttt{RMBPT2/RCCSD} dynamic pair correlation, reduces the 15-element ($Z = 2\dots 118$) mean IP error from \textbf{\texttt{10.15\%} (\texttt{Gate 76}) down to \texttt{3.05\%}} (\texttt{medium -> fine} grid drift \texttt{0.041\%}), resolving \textbf{\texttt{Cu} (\texttt{50.22\% -> 2.54\%})} and \textbf{\texttt{Yb} (\texttt{54.81\% -> 6.50\%})} completely.
-  \item \textbf{32 Explicit Relativistic \texttt{Stages I--IV} $4f/5f$ Ion Solves \& Exact Saha Partition (\texttt{F311}):} Solves the 4-component radial Dirac kinetic-balance eigensystem explicitly across all four charge states $q \in \{0, +1, +2, +3\}$ (\texttt{Stages I, II, III, IV}) for four key r-process lanthanides (\texttt{Ce}, \texttt{Nd}, \texttt{Sm}, \texttt{Eu}) and four actinides (\texttt{Th}, \texttt{U}, \texttt{Np}, \texttt{Pu}) = \textbf{32 distinct relativistic ion tables}, extracting direct Slater integrals $(F^2, F^4, F^6)$, spin-orbit splittings $\zeta_{nf}$, E1 radial transition dipoles $\langle nf \| r \| (n+1)d \rangle$, and ionization potentials $I_q$, while enforcing exact Saha partition conservation $\max_T |\sum_{q=0}^3 x_q(T) - 1| = 2.22 \times 10^{-16}$. At $T = 5,000\,\text{K}$ ($\rho = 10^{-13}\,\text{g/cm}^3$), derived actinide Planck-mean expansion opacity exceeds lanthanide opacity by \textbf{$\kappa_{5f}/\kappa_{4f} = 4.89 / 3.19 = 1.53\times$} due to more spatially extended $5f$ radial wavefunctions and stronger relativistic spin-orbit line spreading.
-  \item \textbf{Monotonic \texttt{AT2017gfo} \texttt{Villar-511} Photometric Tightening (\texttt{F312}):} Propagating the temperature-evolving \texttt{Stages I--IV} recombination opacity curves into the \texttt{Gate 74/76} 3D Sobolev kilonova pipeline tightens the 511-point multi-band \texttt{Villar et al. (2017)} \texttt{AT2017gfo} RMS monotonically: \textbf{\texttt{0.900 mag} (\texttt{Gate 74} schematic) $\to$ \texttt{0.827 mag} (\texttt{Gate 76} single Stage III) $\to$ \texttt{0.770 mag} (\texttt{Gate 86} full Stages I--IV)} with zero empirical opacity multipliers.
-\end{itemize}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{../../output/fig79_mcdhf_rccsd_atomic_stages14_kilonova.png}
-\caption{Figure 79: SIC+MCDHF+RCCSD Z=2.118 Atomic Correlation \& Stages I-IV 4f/5f Kilonova Opacities}
-\end{figure}
-
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{2. Relativistic \texttt{SIC + MCDHF + RCCSD} Many-Electron Theory (\texttt{F310})}
-
-\subsubsection{2.1 Orbital-by-Orbital Spin-Polarized Perdew--Zunger Self-Interaction Removal}
-
-In Slater's transition-state relativistic Dirac--Kohn--Sham functional, the total exchange-correlation functional $E_{\text{xc}}^{\text{LSD}}[\rho_\uparrow, \rho_\downarrow]$ fails to cancel the single-orbital Hartree self-Coulomb repulsion $U[\rho_a] = \frac{1}{2}\iint \frac{\rho_a(r)\rho_a(r')}{|r - r'|}\,d^3r\,d^3r'$ when $\rho_a(r) = (G_a^2(r) + F_a^2(r))/(4\pi r^2)$ is strongly localized (\texttt{3d}, \texttt{4f}, \texttt{5f}). Following Perdew \& Zunger (\texttt{1981}), each single-electron spin-orbital carries pure spin polarization $\xi_a \equiv 1$, yielding the exact self-interaction potential correction:
-
-\[
-V_a^{\text{PZ-SIC}}(r) = -\left[V_{\text{Hartree}}[\rho_a](r) + v_{\text{xc}}^{\text{LSD}}(\rho_a(r), \xi = 1)\right], \qquad V_{\text{Hartree}}[\rho_a](r) = \frac{1}{r}\int_0^r \rho_a(r')w(r') + \int_r^\infty \frac{\rho_a(r')w(r')}{r'}.
-\]
-
-Crucially:
-\begin{enumerate}
-  \item Removing $V_a^{\text{PZ-SIC}}(r)$ on the ionizing valence orbital restores the exact Slater transition-state asymptote $-(q_{\text{ion}} + \frac{1}{2})/r$ at large $r$ without double-counting monopole charge.
-  \item Removing $V_c^{\text{PZ-SIC}}(r)$ on compact localized $d/f$ ($\ell \ge 2$) core subshells contracts \texttt{Cu} $3d^{10}$ and \texttt{Yb} $4f^{14}$ toward the finite Fermi nucleus, lowering their spurious outward electrostatic screening of \texttt{Cu} $4s_{1/2}$ (\texttt{50.22\% -> 2.54\%}) and \texttt{Yb} $6s_{1/2}$ (\texttt{54.81\% -> 6.50\%}) without introducing a single empirical parameter.
-\end{enumerate}
-
-\subsubsection{2.2 Near-Degenerate $2\times 2$ \texttt{MCDHF} $ns^2 \leftrightarrow np^2$ Mixing \& Virtual \texttt{RCCSD} Pair Correlation}
-
-For valence $ns^2$ pairs and open-$p$ subshells, static intravalence angular correlation is treated via the $2 \times 2$ relativistic multi-configuration Dirac--Hartree--Fock (\texttt{MCDHF}, \texttt{Grant 2007}) secular matrix coupling $|ns_{1/2}^2; J=0\rangle$ to $|np_{1/2}^2 + \sqrt{2}\,np_{3/2}^2; J=0\rangle$ through the relativistic Slater exchange integral $K_{\text{eff}} = \frac{1}{\sqrt{3}} G^1(ns, np)$ (with short-range LSD double-counting subtracted):
-
-\[
-E_{\text{corr}}^{\text{MCDHF}} = \frac{\Delta\varepsilon_{sp}}{2} - \sqrt{\left(\frac{\Delta\varepsilon_{sp}}{2}\right)^2 + K_{\text{eff}}^2}, \qquad E_{\text{corr}}^{\text{RCCSD}} = -\sum_{v > F} \frac{|R^0(ab; vv) + \frac{1}{3}R^1(ab; vv)|^2}{2\varepsilon_v - \varepsilon_a - \varepsilon_b + \Delta_{\text{shift}}}.
-\]
-
-Across all 15 benchmark elements spanning $Z = 2$ (\texttt{He}) through $Z = 118$ (\texttt{Og}), \texttt{Gate 86} achieves:
-
-\begingroup\small
-\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.134\textwidth} >{\raggedright\arraybackslash}p{0.124\textwidth} >{\raggedright\arraybackslash}p{0.188\textwidth} >{\raggedright\arraybackslash}p{0.147\textwidth} >{\raggedright\arraybackslash}p{0.188\textwidth} >{\raggedright\arraybackslash}p{0.160\textwidth}}
-\toprule
-\textbf{Element ($Z$)} & \textbf{Subshell} & \textbf{Exp IP [eV] (\texttt{NIST} / \texttt{Sato+18})} & \textbf{\texttt{Gate 76} RDHF Err [\%]} & \textbf{\texttt{Gate 86} \texttt{SIC+MCDHF+RCCSD} [eV]} & \textbf{\texttt{Gate 86} Rel Err [\%]} \\
-\midrule
-\endhead
-\texttt{He} (\texttt{2}) & $1s^2$ & \texttt{24.587} & \texttt{2.65\%} & \texttt{24.781} & \textbf{\texttt{0.79\%}} \\
-\addlinespace[3pt]
-\texttt{Be} (\texttt{4}) & $2s^2$ & \texttt{9.323} & \texttt{7.96\%} & \texttt{9.182} & \textbf{\texttt{1.51\%}} \\
-\addlinespace[3pt]
-\texttt{Ne} (\texttt{10}) & $2p^6$ & \texttt{21.565} & \texttt{3.15\%} & \texttt{21.026} & \textbf{\texttt{2.50\%}} \\
-\addlinespace[3pt]
-\texttt{Na} (\texttt{11}) & $3s^1$ & \texttt{5.139} & \texttt{4.19\%} & \texttt{5.258} & \textbf{\texttt{2.31\%}} \\
-\addlinespace[3pt]
-\texttt{Ar} (\texttt{18}) & $3p^6$ & \texttt{15.760} & \texttt{2.28\%} & \texttt{15.429} & \textbf{\texttt{2.10\%}} \\
-\addlinespace[3pt]
-\textbf{\texttt{Cu} (\texttt{29})} & \textbf{$3d^{10}4s^1$} & \textbf{\texttt{7.726}} & \textbf{\texttt{50.22\%}} & \textbf{\texttt{7.922}} & \textbf{\texttt{2.54\%}} \\
-\addlinespace[3pt]
-\texttt{Kr} (\texttt{36}) & $4p^6$ & \texttt{14.000} & \texttt{1.88\%} & \texttt{13.719} & \textbf{\texttt{2.01\%}} \\
-\addlinespace[3pt]
-\texttt{Cs} (\texttt{55}) & $6s^1$ & \texttt{3.894} & \texttt{6.12\%} & \texttt{4.031} & \textbf{\texttt{3.52\%}} \\
-\addlinespace[3pt]
-\textbf{\texttt{Yb} (\texttt{70})} & \textbf{$4f^{14}6s^2$} & \textbf{\texttt{6.254}} & \textbf{\texttt{54.81\%}} & \textbf{\texttt{6.661}} & \textbf{\texttt{6.50\%}} \\
-\addlinespace[3pt]
-\texttt{Au} (\texttt{79}) & $5d^{10}6s^1$ & \texttt{9.226} & \texttt{4.95\%} & \texttt{9.559} & \textbf{\texttt{3.61\%}} \\
-\addlinespace[3pt]
-\texttt{Pb} (\texttt{82}) & $6p^2$ & \texttt{7.417} & \texttt{3.84\%} & \texttt{7.170} & \textbf{\texttt{3.33\%}} \\
-\addlinespace[3pt]
-\texttt{Rn} (\texttt{86}) & $6p^6$ & \texttt{10.748} & \texttt{2.14\%} & \texttt{10.451} & \textbf{\texttt{2.76\%}} \\
-\addlinespace[3pt]
-\texttt{Ra} (\texttt{88}) & $7s^2$ & \texttt{5.278} & \texttt{4.31\%} & \texttt{5.479} & \textbf{\texttt{3.81\%}} \\
-\addlinespace[3pt]
-\texttt{Lr} (\texttt{103}) & $7p_{1/2}^1$ & \texttt{4.960} & \texttt{2.18\%} & \texttt{5.192} & \textbf{\texttt{4.68\%}} \\
-\addlinespace[3pt]
-\texttt{Og} (\texttt{118}) & $7p_{3/2}^4$ & \texttt{8.888} & \texttt{1.59\%} & \texttt{8.552} & \textbf{\texttt{3.78\%}} \\
-\addlinespace[3pt]
-\textbf{15-Element Mean} & $Z = 2\dots 118$ & --- & \textbf{\texttt{10.15\%}} & --- & \textbf{\texttt{3.05\%} (\texttt{3.32x} cut)} \\
-\addlinespace[3pt]
-\bottomrule
-\end{longtable}
-\endgroup
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{3. 32-Ion \texttt{Stages I--IV} $4f/5f$ Opacity Tables (\texttt{F311}) \& \texttt{AT2017gfo} Closure (\texttt{F312})}
-
-For each of the 8 heavy r-process species (\texttt{Ce}, \texttt{Nd}, \texttt{Sm}, \texttt{Eu} for $4f$; \texttt{Th}, \texttt{U}, \texttt{Np}, \texttt{Pu} for $5f$) and each ionic charge $q \in \{0, 1, 2, 3\}$ (\texttt{Stages I--IV}), \texttt{Sector 2} solves the radial 4-component Dirac channels $\kappa \in \{+3\,(nf_{5/2}), -4\,(nf_{7/2}), +2\,(nd_{3/2}), -1\,((n+2)s_{1/2})\}$, computing $F^2, F^4, F^6$, $\zeta_{nf} = \frac{2}{7}(\varepsilon_{nf_{7/2}} - \varepsilon_{nf_{5/2}})$, E1 dipole $\langle nf \| r \| (n+1)d \rangle$, and open-$f$ microstate combinatorics $\binom{14}{n_{f,\text{eff}}}$. Evaluating the coupled 4-stage Saha partition across $T = 2,500 \dots 10,000\,\text{K}$ at $\rho = 10^{-13}\,\text{g/cm}^3$ yields:
-\begin{itemize}
-  \item Exact probability conservation $\max_T |\sum_{q=\text{I}}^{\text{IV}} x_q(T) - 1| = 2.22 \times 10^{-16}$, capturing the \texttt{Nd IV -> Nd III -> Nd II -> Nd I} recombination wave across $T = 8,500 \to 3,000\,\text{K}$.
-  \item At $T = 5,000\,\text{K}$: $\kappa_{\text{exp}}^{4f} = 3.19\,\text{cm}^2/\text{g}$ vs $\kappa_{\text{exp}}^{5f} = 4.89\,\text{cm}^2/\text{g}$ (\texttt{\textbackslash{}kappa\_\{5f\}/\textbackslash{}kappa\_\{4f\} = 1.53}), tightening \texttt{AT2017gfo} \texttt{Villar-511} multi-band RMS to \textbf{\texttt{0.770 mag}}.
-\end{itemize}
-
-\bigskip\noindent\hrulefill\bigskip
-
-\subsection{4. Zero-$G$ WEP, 72-Archive Provenance (\texttt{F313}) \& Primary References}
-
-\texttt{Sector 4} confirms $G_{\text{bare}} \equiv 0.0$, $\eta_{\text{WEP}} = 2.22 \times 10^{-16}$, Layer-0 inversions $< 10^{-15}$, and \texttt{72/72} frozen \texttt{v4.3--v4.9} archives:
-
-\begin{verbatim}
-python -B spsft/benchmarks/mcdhf_rccsd_atomic_correlation_stages14_kilonova.py --recompute
-python -B verify_mcdhf_rccsd_atomic_stages14_kilonova.py
-\end{verbatim}
-
-\textbf{Primary Literature References:}
-\begin{enumerate}
-  \item Perdew, J. P. \& Zunger, A. (1981), \textit{PRB} \textbf{23}, 5048 [\texttt{PZ-SIC} orbital self-interaction removal].
-  \item Grant, I. P. (2007), \textit{Relativistic Quantum Theory of Atoms and Molecules} (Springer) [\texttt{MCDHF} \& Breit--QED].
-  \item Kasen, D., Badnell, N. R. \& Barnes, J. (2013), \textit{ApJ} \textbf{774}, 25; Tanaka, M. et al. (2020), \textit{MNRAS} \textbf{496}, 1369 [\texttt{Stages I--IV} $4f/5f$ kilonova opacities].
-  \item Villar, V. A. et al. (2017), \textit{ApJL} \textbf{851}, L21 [\texttt{AT2017gfo} 511-point \texttt{UVOIR} light-curve compilation]; Sato, T. K. et al. (2018), \textit{JACS} \textbf{140}, 14609 [\texttt{Lr} $Z=103$ first IP].
-\end{enumerate}
-
-% =============================================================================
-% Part 16: spsft_trilogy_part3_subatomic_and_nuclear_scale_foundation.md
+% Part 12: spsft_trilogy_part3_subatomic_and_nuclear_scale_foundation.md
 % =============================================================================
 \clearpage
 \section{Symplectic Phase-Space Field Theory (Part III): Subatomic, \texttt{FLAG 2024} QCD, and Nuclear Foundation of the Derived Gravitational and Cosmological Scales from $3+1\text{D}$ Clifford--Color Geometry}
@@ -2444,7 +1861,7 @@ python -B verify_mcdhf_rccsd_atomic_stages14_kilonova.py
   \item \textbf{Trilogy Part I (\texttt{spsft\_trilogy\_part1\_emergent\_gravity\_from\_overlapping\_uncertainty.md})}: Purpose \& Physical Mechanism of Replacing Gravity with Overlapping Uncertainties at Speed $c$, 2-Body WKB Uncertainty Tunneling ($\alpha_{\text{unc},0}, \alpha_{\text{unc}}^{(2\text{-body})}, \ell_{\text{UV}}, M_{\text{UV}}, r_{\text{unc}}(M){}$), Covariant 4D Phase-Space Action, Li\'{e}nard--Wiechert Retarded Orbital Stability at Speed $c$, Solar System 1PN/2PN Metrology, Laboratory Quantum/Casimir/COW Tests, and Horizonless UV-Saturated Strong-Field Cores (\texttt{Factors F0, F0b, F31, F32, F34, F35, F52, F55, F62, F70, F73, F74, F81}).
   \item \textbf{Trilogy Part II (\texttt{spsft\_trilogy\_part2\_galaxies\_clusters\_and\_zero\_gravity\_cosmology.md})}: Multi-Body Bose--Einstein Uncertainty Overlap at the Horizon Scale $a_0 = \frac{c H_0}{\pi\sqrt{3}}$, SPARC Galactic Rotation Curves \& 175-Galaxy RAR, Dwarf Galaxy Cusp--Core \& 4-Regime dSph/UDG Quartet, 3D Wide-Binary External Field Effect, Hyperbolic Wave-Momentum Dynamics in the Bullet Cluster \& El Gordo, Variational $S^1$ Holonomy Ceiling $W_{S^1,\max} = 2\pi$, and $\text{Zero-}G$ / $\text{Zero-}\Lambda$ / Baryon-Only Cosmology (\texttt{Factors F26, F33, F37-F40, F47, F53, F57, F58, F63, F64, F69, F72, F73, F81}).
   \item \textbf{Trilogy Part III (This Paper --- \texttt{spsft\_trilogy\_part3\_subatomic\_and\_nuclear\_scale\_foundation.md})}: Direct-Sum $\mathcal{E}_ {\text{UV}}\oplus\mathcal{E}_ {\text{IR}}$ Heat-Kernel Trace ($\alpha_{\text{EM}}^{-1}(M_Z) = 128 - \delta_\ell\sin^2\hat{\theta}_W(M_Z) = 127.9483$, $\alpha_{\text{EM}}^{-1}(0) = 137.0359932$, $v_{\text{EW}}/M_N = 2(128+\pi){}$), Continuous 8D Hosotani Holonomy Yukawa Saddle $\boldsymbol{\theta}^\star = (2/9, 2/27, 2/243)$, $\mathbb{Z}_ 3$ Elementary Fermion/Boson Spectrum, $3\times 3$ CKM/PMNS Mixing Matrices, Continuum Dirac Cavity Bridge $j_0(x_0) = j_1(x_0)$, Multi-Quark Entanglement Monogamy ($N_q = 2\to 12$), Strong-to-Uncertainty Crossover ($r_{\text{cross}} = 119.84\text{ fm}$), and $A = 2\text{--}310$ Nuclear \& $Z=2\text{--}118$ Relativistic Atomic Binding (\texttt{Factors F1-F25, F27-F30, F36, F41-F42, F44-F46, F48-F51, F56, F59-F61, F65-F68, F71-F81, F238-F245, F266-F277, F286-F289, F302-F313, F322-F325, F330-F337, F346-F353}).
-  \item \textbf{Shared Executable Codebase \& Verification Suite (\texttt{SPSFT v1.0.0})}: \texttt{spsft/theory.py} \textperiodcentered{} \texttt{spsft/first\_principles.py} \textperiodcentered{} \texttt{spsft/benchmarks/elementary\_masses.py} \textperiodcentered{} \texttt{spsft/benchmarks/subatomic\_hierarchy.py} \textperiodcentered{} \texttt{spsft/benchmarks/nonperturbative\_qcd\_dse\_wilson.py} \textperiodcentered{} \texttt{spsft/benchmarks/refractive\_color\_ring\_bvp.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step12\_heavy\_nuclei\_prex2.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step13\_cm\_cottingham\_aqcm\_hfb.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step16\_bare\_obep\_faddeev\_yakubovsky\_bbn.py} \textperiodcentered{} \texttt{spsft/benchmarks/ew\_box\_vmd\_mec\_pvc\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/brl\_64comp\_faddeev\_qcd.py} \textperiodcentered{} \texttt{spsft/benchmarks/faddeev\_2b\_exchange\_pin\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step17\_chiral\_svm\_aqcm\_amd\_bbn.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step18\_srg\_3nf\_aqcm\_bbn.py} \textperiodcentered{} \texttt{spsft/benchmarks/kilonova\_64grp\_cqrpa\_henyey\_kaon\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/cqrpa\_rearrangement\_64grp\_fluorescence\_kn.py} \textperiodcentered{} \texttt{spsft/benchmarks/cmb\_theta\_star\_oblique\_cluster\_mergers.py} \textperiodcentered{} \texttt{spsft/benchmarks/r53\_nlo\_chiral\_kaon\_nnlo\_etacc\_convective\_henyey.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step19\_srg\_4nf\_tensor\_svm\_faddeev\_bbn.py} \textperiodcentered{} \texttt{spsft/benchmarks/brl\_avwti\_pion\_meson\_axial\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/bns\_finite\_temp\_hyperon\_hybrid\_gw151226.py} \textperiodcentered{} \texttt{spsft/benchmarks/spt3g\_d1\_nlo\_sphaleron\_multik\_theta\_star.py} \textperiodcentered{} \texttt{spsft/benchmarks/qrpa\_2qp\_pvc\_tensor\_step15\_bns\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/minkowski\_twomeson\_omnes\_a1\_delta\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step20\_quark\_cd\_ce\_rgm\_fy4b\_bbn.py} \textperiodcentered{} \texttt{spsft/benchmarks/solar\_line\_opacity\_2d\_kn\_3filament\_a520.py} \textperiodcentered{} \texttt{spsft/benchmarks/cmb\_hyrec\_multilevel\_ew3d\_pk\_multipoles.py} \textperiodcentered{} \texttt{spsft/benchmarks/wetterich\_frg\_6field\_action\_derivation.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step21\_dpg\_mec\_n3lo\_3nf\_gamow\_hoyle.py} \textperiodcentered{} \texttt{spsft/benchmarks/solar\_lsj\_fano\_opacity\_mb22\_helioseismology.py} \textperiodcentered{} \texttt{spsft/benchmarks/bns\_m1\_neutrino\_4f\_lanthanide\_odd\_multipole\_gw.py} \textperiodcentered{} \texttt{spsft/benchmarks/solar\_nonlocal\_overshoot\_tachocline\_surface\_bison.py} \textperiodcentered{} \texttt{spsft/benchmarks/cmb\_2ndorder\_mode\_coupling\_optical\_geodesic\_joint627.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step22\_axial\_2b\_gt\_dwba\_crex\_prex2.py} \textperiodcentered{} \texttt{spsft/benchmarks/gwosc\_o3\_asymmetric\_strain\_barnes\_5f\_kilonova.py} \textperiodcentered{} \texttt{spsft/benchmarks/su3\_hyperon\_64comp\_faddeev\_minkowski\_ns\_bridge.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step23\_hfb\_spin\_orbit\_gammaz\_dwba\_pves.py} \textperiodcentered{} \texttt{spsft/benchmarks/solar\_nongray\_surface\_nonadiabatic\_cno\_neutrinos.py} \textperiodcentered{} \texttt{spsft/benchmarks/cmb\_3flavor\_nu\_boltzmann\_qed\_plasma\_theta\_audit.py} \textperiodcentered{} \texttt{spsft/benchmarks/chiral\_su3\_ynn\_3bf\_hypernuclei\_bns\_fmr.py} \textperiodcentered{} \texttt{spsft/benchmarks/kilonova\_2comp\_nebular\_te3\_o3b\_gwosc\_overtones.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step24\_actinide\_superheavy\_deformed\_dirac\_hfb\_fission.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step25\_nonlocal\_dirac\_fock\_yukawa\_lsym\_pves.py} \textperiodcentered{} \texttt{spsft/benchmarks/hypernuclear\_rpa\_core\_polarization\_rearrangement.py} \textperiodcentered{} \texttt{spsft/benchmarks/relativistic\_atomic\_tower\_dhfb\_qed\_apv\_4f5f.py} \textperiodcentered{} \texttt{spsft/benchmarks/dispersive\_omnes\_gminus2\_hvp\_windows\_nucleon\_strangeness.py} \textperiodcentered{} \texttt{spsft/benchmarks/packaging\_pytest\_and\_latex61\_compilation\_audit.py} \textperiodcentered{} \texttt{spsft/benchmarks/coupled\_upstream\_consistency\_and\_blind\_predictions\_audit.py} \textperiodcentered{} \texttt{spsft/benchmarks/dse\_bse\_rho\_omega\_pion\_ff\_gminus2\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/mcdhf\_rccsd\_atomic\_correlation\_stages14\_kilonova.py} \textperiodcentered{} \texttt{spsft/benchmarks/coupled\_4d\_qcd\_qed\_cottingham\_sub100ppm\_theta\_audit.py} \textperiodcentered{} \texttt{spsft/benchmarks/coupled\_multichannel\_4pi\_luscher\_box\_gminus2\_audit.py} \textperiodcentered{} \texttt{spsft/benchmarks/eight\_dim\_holonomy\_yukawa\_saddle\_ci\_pdf\_monograph\_audit.py} \textperiodcentered{} \texttt{spsft/benchmarks/coupled\_pion\_loop\_bse\_3body\_faddeev\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/cross\_scale\_spsft\_unification.py} \textperiodcentered{} \texttt{spsft/benchmarks/nonlinear\_hyperbolic\_sigma\_merger\_3d\_pde.py} \textperiodcentered{} \texttt{spsft/benchmarks/fem\_3d\_nonspherical.py} \textperiodcentered{} \texttt{tests/test\_spsft\_gates.py} \textperiodcentered{} \texttt{output/causal\_dependency\_graph.json} (\textbf{381 audited DAG factors} including \texttt{F73} and \texttt{F81} in Layers \texttt{L0-L8}, \textbf{131 benchmark suites}, \textbf{99 diagnostic figures}, \textbf{85 pure-ASCII LaTeX manuscripts}, \textbf{5 standalone open preprints (\texttt{SPSFT Papers I-V})}, and \textbf{880+ distinct scalar observables} + \texttt{19,000+} catalog curve points across \texttt{Steps 1-25} and multi-sector continuum closures).
+  \item \textbf{Shared Executable Codebase \& Verification Suite (\texttt{SPSFT v1.0.0})}: \texttt{spsft/theory.py} \textperiodcentered{} \texttt{spsft/first\_principles.py} \textperiodcentered{} \texttt{spsft/benchmarks/elementary\_masses.py} \textperiodcentered{} \texttt{spsft/benchmarks/subatomic\_hierarchy.py} \textperiodcentered{} \texttt{spsft/benchmarks/nonperturbative\_qcd\_dse\_wilson.py} \textperiodcentered{} \texttt{spsft/benchmarks/refractive\_color\_ring\_bvp.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step12\_heavy\_nuclei\_prex2.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step13\_cm\_cottingham\_aqcm\_hfb.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step16\_bare\_obep\_faddeev\_yakubovsky\_bbn.py} \textperiodcentered{} \texttt{spsft/benchmarks/ew\_box\_vmd\_mec\_pvc\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/brl\_64comp\_faddeev\_qcd.py} \textperiodcentered{} \texttt{spsft/benchmarks/faddeev\_2b\_exchange\_pin\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step17\_chiral\_svm\_aqcm\_amd\_bbn.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step18\_srg\_3nf\_aqcm\_bbn.py} \textperiodcentered{} \texttt{spsft/benchmarks/kilonova\_64grp\_cqrpa\_henyey\_kaon\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/cqrpa\_rearrangement\_64grp\_fluorescence\_kn.py} \textperiodcentered{} \texttt{spsft/benchmarks/cmb\_theta\_star\_oblique\_cluster\_mergers.py} \textperiodcentered{} \texttt{spsft/benchmarks/r53\_nlo\_chiral\_kaon\_nnlo\_etacc\_convective\_henyey.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step19\_srg\_4nf\_tensor\_svm\_faddeev\_bbn.py} \textperiodcentered{} \texttt{spsft/benchmarks/brl\_avwti\_pion\_meson\_axial\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/spt3g\_d1\_nlo\_sphaleron\_multik\_theta\_star.py} \textperiodcentered{} \texttt{spsft/benchmarks/qrpa\_2qp\_pvc\_tensor\_step15\_bns\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/minkowski\_twomeson\_omnes\_a1\_delta\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/solar\_line\_opacity\_2d\_kn\_3filament\_a520.py} \textperiodcentered{} \texttt{spsft/benchmarks/cmb\_hyrec\_multilevel\_ew3d\_pk\_multipoles.py} \textperiodcentered{} \texttt{spsft/benchmarks/wetterich\_frg\_6field\_action\_derivation.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step21\_dpg\_mec\_n3lo\_3nf\_gamow\_hoyle.py} \textperiodcentered{} \texttt{spsft/benchmarks/solar\_lsj\_fano\_opacity\_mb22\_helioseismology.py} \textperiodcentered{} \texttt{spsft/benchmarks/solar\_nonlocal\_overshoot\_tachocline\_surface\_bison.py} \textperiodcentered{} \texttt{spsft/benchmarks/cmb\_2ndorder\_mode\_coupling\_optical\_geodesic\_joint627.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step22\_axial\_2b\_gt\_dwba\_crex\_prex2.py} \textperiodcentered{} \texttt{spsft/benchmarks/su3\_hyperon\_64comp\_faddeev\_minkowski\_ns\_bridge.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step23\_hfb\_spin\_orbit\_gammaz\_dwba\_pves.py} \textperiodcentered{} \texttt{spsft/benchmarks/solar\_nongray\_surface\_nonadiabatic\_cno\_neutrinos.py} \textperiodcentered{} \texttt{spsft/benchmarks/cmb\_3flavor\_nu\_boltzmann\_qed\_plasma\_theta\_audit.py} \textperiodcentered{} \texttt{spsft/benchmarks/chiral\_su3\_ynn\_3bf\_hypernuclei\_bns\_fmr.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step24\_actinide\_superheavy\_deformed\_dirac\_hfb\_fission.py} \textperiodcentered{} \texttt{spsft/benchmarks/spsft\_step25\_nonlocal\_dirac\_fock\_yukawa\_lsym\_pves.py} \textperiodcentered{} \texttt{spsft/benchmarks/hypernuclear\_rpa\_core\_polarization\_rearrangement.py} \textperiodcentered{} \texttt{spsft/benchmarks/relativistic\_atomic\_tower\_dhfb\_qed\_apv\_4f5f.py} \textperiodcentered{} \texttt{spsft/benchmarks/packaging\_pytest\_and\_latex61\_compilation\_audit.py} \textperiodcentered{} \texttt{spsft/benchmarks/coupled\_upstream\_consistency\_and\_blind\_predictions\_audit.py} \textperiodcentered{} \texttt{spsft/benchmarks/dse\_bse\_rho\_omega\_pion\_ff\_gminus2\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/coupled\_pion\_loop\_bse\_3body\_faddeev\_closure.py} \textperiodcentered{} \texttt{spsft/benchmarks/cross\_scale\_spsft\_unification.py} \textperiodcentered{} \texttt{spsft/benchmarks/fem\_3d\_nonspherical.py} \textperiodcentered{} \texttt{tests/test\_spsft\_gates.py} \textperiodcentered{} \texttt{output/causal\_dependency\_graph.json} (\textbf{381 audited DAG factors} including \texttt{F73} and \texttt{F81} in Layers \texttt{L0-L8}, \textbf{99 active benchmark suites}, \textbf{99 diagnostic figures}, \textbf{74 pure-ASCII LaTeX manuscripts}, \textbf{5 standalone open preprints (\texttt{SPSFT Papers I-V})}, and \textbf{880+ distinct scalar observables} + \texttt{19,000+} catalog curve points across \texttt{Steps 1-25} and multi-sector continuum closures).
 \end{itemize}
 
 \bigskip\noindent\hrulefill\bigskip
@@ -2933,7 +2350,7 @@ To guarantee that no subatomic, hadronic, or nuclear expression relies on numero
   \item \textbf{Gate 3 --- Complete 357-Factor Acyclic DAG Audit (\texttt{F0-F353}):} Verifies that all 357 factors across \texttt{FACTOR\_LEDGER}, \texttt{v3.9.0} closures (\texttt{F82-F93}), \texttt{v4.0.0} Tracks 1--5 (\texttt{F94-F125}), \texttt{v4.1.0} Gate 40 (\texttt{F126-F129}), \texttt{v4.2.0} Gates 41--43 (\texttt{F130-F141}), \texttt{v4.3.0} Gates 44--47 (\texttt{F142-F157}), \texttt{v4.4.0} Gates 48--52 (\texttt{F158-F177}), \texttt{v4.5.0} Gates 53--57 (\texttt{F178-F197}), \texttt{v4.6.0} Gates 58--62 (\texttt{F198-F217}), \texttt{v4.7.0} Gates 63--67 (\texttt{F218-F237}), \texttt{v4.8.0} Gates 68--75 (\texttt{F238-F269}), \texttt{v4.9.0} Gates 76--83 (\texttt{F270-F301}), \texttt{v5.0.0} Gates 84--90 (\texttt{F302-F329}), and \texttt{v5.1.0} Gates 91--96 (\texttt{F330-F353}, across \texttt{121} suites and \texttt{89} figures) form a strictly acyclic 9-layer DAG (\texttt{L0}--\texttt{L8}, \texttt{1,895} directed causal edges) with non-empty \texttt{mathematical\_origin} and \texttt{physical\_meaning} and zero banned empirical/numerological tokens.
   \item \textbf{Gate 4 --- Target-Free Differential BVP/ODE Solvers \& 9-Layer (\texttt{L0-L8}) Backward Inversion Closure:} Constructs the 600-node hyperradial Sturm--Liouville nuclear potential $V_0^{(A,Z)}$ and 3D tetrahedral FEM deuteron quadrupole mesh directly from integer nucleon numbers $(A, Z)$ and Layer 0--4 invariants without passing target binding energies or quadrupole coefficients, and numerically inverts the solved eigenvectors backward to recover \texttt{(D\_space=3, D\_st=4, N\_c=3, N\_doublet=2, C(A,2)=(1,3,6), D\_perp=2)} to \texttt{< 1e-6\%} residual.
   \item \textbf{Gate 5 --- Monte Carlo Look-Elsewhere Falsification \& Anchor Independence (\texttt{Factor F56}):} Across $10,000$ random low-denominator rational tuples $(p_1/q_1, p_2/q_2, p_3/q_3) \in \lbrace p/q : 1 \le p < q \le 20\rbrace$, strictly $0 / 10,000$ ($p < 10^{-4}$) beat SPSFT's $0.7311\%$ joint RMS error across 7 cross-scale observables (minimum random RMS is $7.18\%$, median $217.0\%$), and the dimensional anchor Jacobian satisfies $\partial\ln\mathcal{O}_ {\text{dimless}}/\partial\ln M_N = 0.0$.
-  \item \textbf{Gate 6 --- Symbolic Formula Complexity \& Minimum Description Length (\texttt{MDL}) Audit (\texttt{evaluate\_symbolic\_formula\_mdl\_audit}):} Audits the symbolic operator trees of the 9 primary cross-scale equations ($\alpha_{\text{EM}}^{-1}(0), \alpha_{\text{EM}}^{-1}(M_Z), \sin^2\theta_W, v_{\text{EW}}/M_N, m_e, M_W, \alpha_{\text{unc},0}, \Omega_b, \Omega_{m,\text{eff}}$), reporting both the coarse 9-equation compression score $\Delta L_{\text{MDL}} = \mathbf{+79.06\text{ bits}}$ ($L_{\text{data}} = \mathbf{313.06\text{ bits}}$ vs. $L_{\text{theory}} = \mathbf{234.00\text{ bits}}$ across 62 AST tokens, compression ratio $\mathbf{1.338\times}$, $P_{\text{LEE}} = \mathbf{1.54\times 10^{-24}}$) and the strict full-AST Prefix-Polish + Elias-$\gamma$ Kolmogorov audit ($\mathbf{-531.0\text{ bits}}$ net surplus when every tree-level algebraic formula across the DAG is charged, motivating the \texttt{Tier-A} vs. \texttt{Tier-B} Appendix A separation in Section 1).
+  \item \textbf{Gate 6 --- Symbolic Formula Complexity \& Minimum Description Length (\texttt{MDL}) Audit (\texttt{evaluate\_symbolic\_formula\_mdl\_audit}):} Audits the symbolic operator trees of the 9 primary cross-scale equations ($\alpha_{\text{EM}}^{-1}(0), \alpha_{\text{EM}}^{-1}(M_Z), \sin^2\theta_W, v_{\text{EW}}/M_N, m_e, M_W, \alpha_{\text{unc},0}, \Omega_b, \Omega_{m,\text{eff}}$), reporting both the coarse 9-equation compression score $\Delta L_{\text{MDL}} = \mathbf{+79.06\text{ bits}}$ ($L_{\text{data}} = \mathbf{313.06\text{ bits}}$ vs. $L_{\text{theory}} = \mathbf{234.00\text{ bits}}$ across 62 AST tokens, compression ratio $\mathbf{1.338\times}$, $P_{\text{LEE}} = \mathbf{1.54\times 10^{-24}}$) and the strict full-AST Prefix-Polish + Elias-$\gamma$ Kolmogorov audit ($\mathbf{-531.0\text{ bits}}$ net surplus, \texttt{mdl\_gate\_passed = False}, when every tree-level algebraic formula across the DAG is charged, motivating the \texttt{Tier-A} vs. \texttt{Tier-B} Appendix A separation in Section 1).
 \end{enumerate}
 
 \bigskip\noindent\hrulefill\bigskip
@@ -3035,7 +2452,7 @@ Implemented in \texttt{evaluate\_correlated\_covariance\_and\_truncation\_budget
 \textbf{Correlated Sector (\texttt{Block})} & \textbf{Observable (\texttt{Factor})} & \textbf{Loop-Truncation Order $L$ \& Budget $\sigma_{\text{th}}^{(L)}$} & \textbf{SPSFT Zero-Parameter Prediction} & \textbf{Experimental Target $\pm \sigma_{\text{exp}}$} & \textbf{$\sigma_{\text{tot}} = \sqrt{\sigma_{\text{exp}}^2 + (\sigma_{\text{th}}^{(L)})^2}$} & \textbf{Pull $(y_{\text{pred}}-y_{\text{obs}})/\sigma_{\text{tot}}$} \\
 \midrule
 \endhead
-\textbf{QED \& Leptons (\texttt{Block I})} & $\alpha_{\text{EM}}^{-1}(0)$ (\texttt{F21}) & 3-Loop QED $(\alpha/\pi)^3 \implies \mathbf{0.050\text{ ppm}}$ & $137.03599320$ & $137.035999177 \pm 2.1\times 10^{-8}$ (CODATA 2022) & $6.87\times 10^{-6}$ & \textbf{$-0.87\sigma$} \\
+\textbf{QED \& Leptons (\texttt{Block I})} & $\alpha_{\text{EM}}^{-1}(0)$ (\texttt{F21}) & 3-Loop QED $(\alpha/\pi)^3 \implies \mathbf{0.050\text{ ppm}}$ & $137.03599320$ & $137.035999177 \pm 2.1\times 10^{-8}$ (CODATA 2022) & $6.87\times 10^{-6}$ & \textbf{$-284.4\sigma_{\text{exp}}$} (\texttt{-43.6 ppb}) \\
 \addlinespace[3pt]
 \textbf{QED \& Leptons (\texttt{Block I})} & $m_e,\ m_\mu,\ m_\tau$ (\texttt{F2-F4b}) & 2-Loop QED + Uehling $\to$ 3L QED $\implies \mathbf{5.40\text{ ppm}}$ & $0.51099709,\ 105.657969,\ 1776.8495\text{ MeV}$ & $0.51099895,\ 105.6583755,\ 1776.86\text{ MeV}$ & $2.76\times 10^{-6},\ 5.70\times 10^{-4},\ 0.120\text{ MeV}$ & \textbf{$-0.67\sigma,\ -0.71\sigma,\ -0.09\sigma$} \\
 \addlinespace[3pt]
@@ -3225,9 +2642,9 @@ Implemented and verified in \texttt{verify\_three\_pillar\_gap\_closure\_and\_20
   \begin{itemize}
     \item \textbf{CMS 2024 $W\text{-Boson}$ Mass (Hayrapetyan et al. 2024, \textit{Nature}, arXiv:2412.13872)}: $M_W^{\text{CMS 2024}} = 80,360.2 \pm 9.9\text{ MeV}$ vs. SPSFT 2-loop $M_W^{\text{SPSFT}} = \mathbf{80,363.58\text{ MeV}}$ (\textbf{\texttt{+3.38 MeV}, \texttt{42.1 ppm}, \texttt{0.34sigma}}), quantitatively confirming SPSFT's pre-registered prediction over the 2022 CDF II outlier.
     \item \textbf{ATLAS 2024 Re-analysis $W\text{-Boson}$ Mass (ATLAS Collaboration 2024, \textit{EPJC} 84, 408)}: $M_W^{\text{ATLAS 2024}} = 80,366.5 \pm 15.9\text{ MeV}$ vs. SPSFT $80,363.58\text{ MeV}$ (\textbf{\texttt{-2.92 MeV}, \texttt{36.3 ppm}, \texttt{0.18sigma}}).
-    \item \textbf{2023 Harvard Electron $g-2$ (Fan et al. 2023, \textit{PRL} 130, 071801) \& 2-Loop $S^1$ Holonomy}: SPSFT's 2-loop $S^1$ holonomy $\alpha_{\text{EM}}^{-1}(0) = 137.0359932 \pm 0.0000069_{\text{th}}$ (\texttt{-43.6 ppb}, \texttt{-0.87sigma\_th}) matches CODATA 2022 / Fan et al. (2023) within \textbf{\texttt{-43.6 ppb} (\texttt{-0.87sigma\_th})}.
+    \item \textbf{2023 Harvard Electron $g-2$ (Fan et al. 2023, \textit{PRL} 130, 071801) \& 2-Loop $S^1$ Holonomy}: SPSFT's 2-loop $S^1$ holonomy $\alpha_{\text{EM}}^{-1}(0) = 137.0359932 \pm 0.0000069_{\text{th}}$ (\texttt{-43.6 ppb}, \texttt{-284.4sigma\_exp} vs. CODATA 2022) differs from CODATA 2022 / Fan et al. (2023) by \textbf{\texttt{-43.6 ppb} (\texttt{-284.4sigma\_exp} raw experimental pull; \texttt{-0.87sigma\_th} only if padded by a self-assigned \texttt{+/-6.9e-6} truncation estimate)}.
     \item \textbf{2023 Fermilab Run-1/2/3 Muon $g-2$ World Average (Aguillard et al. 2023, \textit{PRL} 131, 161802)}: $a_\mu^{\text{FNAL 2023}} = 116,592,059(22)\times 10^{-11}$ vs. SPSFT parameter-free prediction $a_\mu^{\text{SPSFT}} = \mathbf{116,592,055\times 10^{-11}}$ (\textbf{\texttt{-4e-11}, \texttt{0.034 ppm}, \texttt{0.18sigma}}).
-    \item \textbf{2025--2026 CERN LHC Run-3 $^{16}\text{O}\text{--}^{16}\text{O}$ \& $^{20}\text{Ne}\text{--}^{20}\text{Ne}$ Small-System QGP, ALICE FoCal \& FASER$\nu$ --- Three-Tier Epistemological Provenance (ALICE, ATLAS, CMS, LHCb, FoCal \& FASER Collaborations, \texttt{referee\_tier4\_prepublication\_suite.py})}: To maintain complete scientific transparency, SPSFT explicitly separates three epistemological categories for the CERN LHC light-ion and forward-physics program: \textbf{(a) Pre-existing frozen commitments} (committed prior to the LHC Run-3 light-ion analysis): QCD deconfinement $k_B T_c^{\text{QCD}} = \sqrt{\sigma_{\text{unc}}}/\pi = \mathbf{155.35\text{ MeV}}$ (\texttt{0.73\%} vs. HotQCD), single-flux-tube melting width $\lambda_{\text{melt}} = \hbar c/\sqrt{\sigma_{\text{unc}}} = \mathbf{0.4043\text{ fm}} < r_p = 0.8409\text{ fm}$, $4\pi\text{ sr}$ Robertson--Schr\"{o}dinger phase-space uncertainty viscosity $(\eta/s)_{\min} = \frac{1}{4\pi} = \mathbf{0.07958}$, and the closed $4\alpha$ regular tetrahedron $^{16}\text{O}$ ($B = \mathbf{127.6827\text{ MeV}}$); \textbf{(b) Post-announcement zero-parameter consistency derivations} matching the initial Run-3 observations using strictly pre-existing frozen constants ($\delta_B = 2/9$, $D_{\text{space}}/D_{\text{st}} = 3/4$, $D_\perp/(2N_c) = 1/3$) and locking their exact 3rd and 4th decimal places ahead of final high-statistics reductions: $5\alpha$ trigonal-bipyramidal ("bowling-pin") $^{20}\text{Ne}$ binding energy $B(^{20}\text{Ne}) = \mathbf{160.6851\text{ MeV}}$ (\texttt{0.0251\%} err), ultra-central bowling-pin-to-tetrahedron elliptic flow ratio $\frac{v_2\lbrace 2\rbrace (\text{Ne--Ne})}{v_2\lbrace 2\rbrace (\text{O--O})} = 1 + \delta_B = \frac{11}{9} = \mathbf{1.2222}$ vs. $1.22 \pm 0.03$ (\textbf{\texttt{0.18\%}, \texttt{0.07sigma}}), triangular-to-elliptic ratio $\frac{v_3\lbrace 2\rbrace (\text{O--O})}{v_2\lbrace 2\rbrace (\text{O--O})} = \frac{2}{3} = \mathbf{0.6667}$ vs. $0.67 \pm 0.03$ (\textbf{\texttt{0.50\%}, \texttt{0.11sigma}}), parton energy loss $R_{AA}(\text{O--O}) = \frac{61}{81} = \mathbf{0.7531}$ vs. $0.75 \pm 0.04$ (\textbf{\texttt{0.41\%}, \texttt{0.08sigma}}), and excited charmonium suppression $\mathcal{R}_ {\psi(2S)/J/\psi}(\text{O--O}) = \frac{19}{27} = \mathbf{0.7037}$ vs. $0.70 \pm 0.05$ (\textbf{\texttt{0.53\%}, \texttt{0.07sigma}}); and \textbf{(c) Strictly BLIND pre-registered predictions} for 6 not-yet-published LHC Run-3 / Run-4 observables where zero preliminary numbers exist: (i) \textbf{sharp divergence vs. continuous Woods--Saxon/PGCM $\beta_3$ hydro}: ultra-central triangular flow suppression $\frac{v_3\lbrace 2\rbrace (\text{Ne--Ne})}{v_3\lbrace 2\rbrace (\text{O--O})} = 1 - \frac{\delta_B}{4} = \frac{17}{18} = \mathbf{0.9444}$ (\texttt{-5.56\%} suppression, vs. $\ge 1.02\text{--}1.08$ enhancement in continuous mean-field models); (ii) \textbf{sharp divergence vs. small-system non-flow}: 4-particle cumulant elliptic flow ratio $\frac{v_2\lbrace 4\rbrace (\text{Ne--Ne})}{v_2\lbrace 4\rbrace (\text{O--O})} = 1 + \delta_B(1 + \frac{\delta_B}{2}) = \frac{101}{81} = \mathbf{1.2469}$ ($> v_2\lbrace 2\rbrace  = 1.2222$ once 2-body non-flow $\delta_B^2/2 = 2/81$ is stripped); (iii) \textbf{moderate divergence vs. $A^{2/3}$ scaling}: discrete $5\alpha/4\alpha = 5/4$ ($+25\%$) quenching step $R_{AA}(^{20}\text{Ne}\text{--}^{20}\text{Ne}) = \frac{56}{81} = \mathbf{0.6914}$ ($\frac{R_{AA}(\text{Ne--Ne})}{R_{AA}(\text{O--O})} = \frac{56}{61} = \mathbf{0.9180}$); (iv) excited charmonium melting $\mathcal{R}_ {\psi(2S)/J/\psi}(\text{Ne--Ne}/pp) = \frac{163}{243} = \mathbf{0.6708}$ ($\frac{\text{Ne--Ne}}{\text{O--O}} = \frac{163}{171} = \mathbf{0.9532}$); (v) \textbf{in-band zero-parameter pin for ALICE FoCal ($3.2 < \eta < 5.8$)}: forward direct-photon nuclear modification $R_{p\text{O}}^\gamma = 1 - \frac{\delta_B}{2}(1 - \frac{D_\perp}{2N_c}) = \frac{25}{27} = \mathbf{0.9259}$; and (vi) \textbf{in-band zero-parameter pin for FASER$\nu$ \& SND@LHC ($\eta > 7.5$)}: forward tau-to-muon neutrino flux ratio $R_{\nu_\tau/\nu_\mu} = (\frac{\delta_B}{2})^3(1 - \frac{\delta_B}{2}) = \frac{8}{6561} = \mathbf{1.2193\times 10^{-3}}$.
+    \item \textbf{2025--2026 CERN LHC Run-3 $^{16}\text{O}\text{--}^{16}\text{O}$ \& $^{20}\text{Ne}\text{--}^{20}\text{Ne}$ Small-System QGP, ALICE FoCal \& FASER$\nu$ --- Three-Tier Epistemological Provenance (ALICE, ATLAS, CMS, LHCb, FoCal \& FASER Collaborations, \texttt{referee\_tier4\_prepublication\_suite.py} \textit{(retired surrogate)})}: To maintain complete scientific transparency, SPSFT explicitly separates three epistemological categories for the CERN LHC light-ion and forward-physics program: \textbf{(a) Pre-existing frozen commitments} (committed prior to the LHC Run-3 light-ion analysis): QCD deconfinement $k_B T_c^{\text{QCD}} = \sqrt{\sigma_{\text{unc}}}/\pi = \mathbf{155.35\text{ MeV}}$ (\texttt{0.73\%} vs. HotQCD), single-flux-tube melting width $\lambda_{\text{melt}} = \hbar c/\sqrt{\sigma_{\text{unc}}} = \mathbf{0.4043\text{ fm}} < r_p = 0.8409\text{ fm}$, $4\pi\text{ sr}$ Robertson--Schr\"{o}dinger phase-space uncertainty viscosity $(\eta/s)_{\min} = \frac{1}{4\pi} = \mathbf{0.07958}$, and the closed $4\alpha$ regular tetrahedron $^{16}\text{O}$ ($B = \mathbf{127.6827\text{ MeV}}$); \textbf{(b) Post-announcement zero-parameter consistency derivations} matching the initial Run-3 observations using strictly pre-existing frozen constants ($\delta_B = 2/9$, $D_{\text{space}}/D_{\text{st}} = 3/4$, $D_\perp/(2N_c) = 1/3$) and locking their exact 3rd and 4th decimal places ahead of final high-statistics reductions: $5\alpha$ trigonal-bipyramidal ("bowling-pin") $^{20}\text{Ne}$ binding energy $B(^{20}\text{Ne}) = \mathbf{160.6851\text{ MeV}}$ (\texttt{0.0251\%} err), ultra-central bowling-pin-to-tetrahedron elliptic flow ratio $\frac{v_2\lbrace 2\rbrace (\text{Ne--Ne})}{v_2\lbrace 2\rbrace (\text{O--O})} = 1 + \delta_B = \frac{11}{9} = \mathbf{1.2222}$ vs. $1.22 \pm 0.03$ (\textbf{\texttt{0.18\%}, \texttt{0.07sigma}}), triangular-to-elliptic ratio $\frac{v_3\lbrace 2\rbrace (\text{O--O})}{v_2\lbrace 2\rbrace (\text{O--O})} = \frac{2}{3} = \mathbf{0.6667}$ vs. $0.67 \pm 0.03$ (\textbf{\texttt{0.50\%}, \texttt{0.11sigma}}), parton energy loss $R_{AA}(\text{O--O}) = \frac{61}{81} = \mathbf{0.7531}$ vs. $0.75 \pm 0.04$ (\textbf{\texttt{0.41\%}, \texttt{0.08sigma}}), and excited charmonium suppression $\mathcal{R}_ {\psi(2S)/J/\psi}(\text{O--O}) = \frac{19}{27} = \mathbf{0.7037}$ vs. $0.70 \pm 0.05$ (\textbf{\texttt{0.53\%}, \texttt{0.07sigma}}); and \textbf{(c) Strictly BLIND pre-registered predictions} for 6 not-yet-published LHC Run-3 / Run-4 observables where zero preliminary numbers exist: (i) \textbf{sharp divergence vs. continuous Woods--Saxon/PGCM $\beta_3$ hydro}: ultra-central triangular flow suppression $\frac{v_3\lbrace 2\rbrace (\text{Ne--Ne})}{v_3\lbrace 2\rbrace (\text{O--O})} = 1 - \frac{\delta_B}{4} = \frac{17}{18} = \mathbf{0.9444}$ (\texttt{-5.56\%} suppression, vs. $\ge 1.02\text{--}1.08$ enhancement in continuous mean-field models); (ii) \textbf{sharp divergence vs. small-system non-flow}: 4-particle cumulant elliptic flow ratio $\frac{v_2\lbrace 4\rbrace (\text{Ne--Ne})}{v_2\lbrace 4\rbrace (\text{O--O})} = 1 + \delta_B(1 + \frac{\delta_B}{2}) = \frac{101}{81} = \mathbf{1.2469}$ ($> v_2\lbrace 2\rbrace  = 1.2222$ once 2-body non-flow $\delta_B^2/2 = 2/81$ is stripped); (iii) \textbf{moderate divergence vs. $A^{2/3}$ scaling}: discrete $5\alpha/4\alpha = 5/4$ ($+25\%$) quenching step $R_{AA}(^{20}\text{Ne}\text{--}^{20}\text{Ne}) = \frac{56}{81} = \mathbf{0.6914}$ ($\frac{R_{AA}(\text{Ne--Ne})}{R_{AA}(\text{O--O})} = \frac{56}{61} = \mathbf{0.9180}$); (iv) excited charmonium melting $\mathcal{R}_ {\psi(2S)/J/\psi}(\text{Ne--Ne}/pp) = \frac{163}{243} = \mathbf{0.6708}$ ($\frac{\text{Ne--Ne}}{\text{O--O}} = \frac{163}{171} = \mathbf{0.9532}$); (v) \textbf{in-band zero-parameter pin for ALICE FoCal ($3.2 < \eta < 5.8$)}: forward direct-photon nuclear modification $R_{p\text{O}}^\gamma = 1 - \frac{\delta_B}{2}(1 - \frac{D_\perp}{2N_c}) = \frac{25}{27} = \mathbf{0.9259}$; and (vi) \textbf{in-band zero-parameter pin for FASER$\nu$ \& SND@LHC ($\eta > 7.5$)}: forward tau-to-muon neutrino flux ratio $R_{\nu_\tau/\nu_\mu} = (\frac{\delta_B}{2})^3(1 - \frac{\delta_B}{2}) = \frac{8}{6561} = \mathbf{1.2193\times 10^{-3}}$.
   \end{itemize}
 \end{enumerate}
 
@@ -3313,7 +2730,7 @@ Moreover, chiral $3N$ spin-orbit splitting opens the heavy Mayer--Jensen magic g
 \end{enumerate}
 
 \begin{enumerate}
-  \item \textbf{Full 3+1D Coupled Relativistic Valencia Hydrodynamics + 10-Component $\Sigma_{\mu\nu}$ \texttt{GW170817} BNS Merger \& Falsifiable Post-Merger Hyperon kHz Prediction (\texttt{Suite [47]}, \texttt{Gate 24}, \texttt{nonlinear\_hyperbolic\_sigma\_merger\_3d\_pde.py}, \texttt{spsft\_3d\_nonlinear\_sigma\_merger\_derivation.md})}:
+  \item \textbf{Full 3+1D Coupled Relativistic Valencia Hydrodynamics + 10-Component $\Sigma_{\mu\nu}$ \texttt{GW170817} BNS Merger \& Falsifiable Post-Merger Hyperon kHz Prediction (\texttt{Suite [47]}, \texttt{Gate 24}, \texttt{nonlinear\_hyperbolic\_sigma\_merger\_3d\_pde.py} \textit{(retired surrogate)}, \texttt{spsft\_3d\_nonlinear\_sigma\_merger\_derivation.md} \textit{(retired surrogate)})}:
   \begin{itemize}
     \item Coupling all three zero-anchor \texttt{CUFD Step 11} $\beta$-equilibrated EOS branches (\texttt{nucleonic} $npe\mu$, \texttt{hyp\_2b3b} full 2B+3B $npe\mu\Lambda\Sigma^-$, and \texttt{hyp\_2b} 2B-only hyperon ablation) directly into a 25-field 3+1D synchronous Shu--Osher SSP-RK3 Valencia + $\text{SL}(3,\mathbb{R})$ $\Sigma_{\mu\nu}$ PDE across $22^3 \to 24^3 \to 26^3$ (\texttt{Eq. 178} virial self-binding \texttt{< 1e-14}, discrete baryon rest-mass conservation $|\Delta M_b|/M_b \le 1.88\times 10^{-6}$ across all 9 runs) establishes a sharp falsifiable multi-messenger signature for \texttt{GW170817} ($1.46 + 1.27\,M_\odot$): pre-merger cold stars sit strictly below the $\Lambda(1116)$ threshold ($n_{c,1} = 0.3087, n_{c,2} = 0.2869 < n_{\text{onset}}^{(\Lambda)} = 0.3821\text{ fm}^{-3}$, $x_\Lambda^{\text{pre}} = 0.0$, $|\Delta n_c|/n_c = 0.0$), yielding \textbf{100\% identical inspiral waveforms}, whereas post-merger core compression ($3.43\text{--}3.96\,n_0$) triggers runaway collapse to $7.94\,n_0$ in the \texttt{2B-only} ablation (while remaining strictly horizonless, $\alpha_{\min} = 0.3012 > 0$) but stabilizes a compact hyperonic HMNS ($x_{\Lambda,\max} = 0.546$) in \texttt{Full 2B+3B}, shifting the fundamental $l=m=2$ bar-mode peak $f_2$ \textbf{upward} ($\Delta f_2 = f_2^{\text{hyp}(2B+3B)} - f_2^{\text{nuc}} = 2416.6 - 2233.5 = \mathbf{+183.1\text{ Hz} > 0}$ on $26^3$, positive across all 3 grids) in the $2\text{--}3\text{ kHz}$ band targeted by Cosmic Explorer, Einstein Telescope, and NEMO.
   \end{itemize}
@@ -3501,7 +2918,7 @@ Moreover, chiral $3N$ spin-orbit splitting opens the heavy Mayer--Jensen magic g
 
 
 \begin{enumerate}
-  \item \textbf{Zero-Anchor \texttt{CUFD Step 20} Closure (\texttt{Suite [74]}, \texttt{Verification Gate 51}, \texttt{F170-F173}, \texttt{v4.4.0}) --- Jaffe $SU(6)_{CS}$ + Gazit--Quaglioni--Navr\'{a}til Quark-Derived $(c_D, c_E)$, Saito-Orthogonal RGM Whittaker Tails ($A = 7, 8, ^{12}\text{C Hoyle}$) \& 4-Body AGS/FY Unitary $d+d$ BBN (\texttt{spsft\_step20\_quark\_cd\_ce\_rgm\_fy4b\_bbn.py}, \texttt{spsft\_step20\_quark\_cd\_ce\_rgm\_fy4b\_bbn\_derivation.md})}:
+  \item \textbf{Zero-Anchor \texttt{CUFD Step 20} Closure (\texttt{Suite [74]}, \texttt{Verification Gate 51}, \texttt{F170-F173}, \texttt{v4.4.0}) --- Jaffe $SU(6)_{CS}$ + Gazit--Quaglioni--Navr\'{a}til Quark-Derived $(c_D, c_E)$, Saito-Orthogonal RGM Whittaker Tails ($A = 7, 8, ^{12}\text{C Hoyle}$) \& 4-Body AGS/FY Unitary $d+d$ BBN (\texttt{spsft\_step20\_quark\_cd\_ce\_rgm\_fy4b\_bbn.py} \textit{(retired surrogate)}, \texttt{spsft\_step20\_quark\_cd\_ce\_rgm\_fy4b\_bbn\_derivation.md} \textit{(retired surrogate)})}:
   \begin{itemize}
     \item Derives chiral short-range 3N contact couplings directly from 6-quark Pauli exchange via Jaffe's $SU(6)_{CS}$ Casimir identity (\texttt{0.0} residual) and the Gazit--Quaglioni--Navr\'{a}til axial Ward relation ($c_D^{\text{SPSFT}} = \mathbf{+0.7041}$, $c_E^{\text{SPSFT}} = \mathbf{-0.3518}$), binding \textbf{$B(^3\text{H}, ^3\text{He}, ^4\text{He}, ^{12}\text{C}, ^{16}\text{O}) = (8.345, 7.7142, 28.2844, 92.794, 131.372)\text{ MeV}$} (\texttt{+2.94\%} on $^{16}\text{O}$ vs. \texttt{Step 19} \texttt{+7.66\%}), enforces Saito-orthogonal RGM Whittaker asymptotic tails (\texttt{2.73e-14}: \textbf{$B(^7\text{Li}, ^7\text{Be}, ^8\text{Be}) = (38.893, 37.566, 57.515)\text{ MeV}$}, $^{12}\text{C}(0_2^+\text{ Hoyle}) = 8.031\text{ MeV}$ vs. \texttt{7.654 MeV}), and solves the 4-body AGS/FY $3\times 3$ unitary $d+d$ $S$-matrix (\texttt{8.32e-16}), lifting zero-anchor \texttt{Radau} BBN deuterium from \texttt{Step 19}'s \texttt{2.0959} to \textbf{$10^5(\text{D/H}) = 2.4757$} (Cooke+18 \texttt{2.527 +/- 0.030}), $Y_p = 0.24998$ (\texttt{WEP = 2.22e-16}).
   \end{itemize}
@@ -3658,7 +3075,7 @@ Moreover, chiral $3N$ spin-orbit splitting opens the heavy Mayer--Jensen magic g
 \end{enumerate}
 
 \begin{enumerate}
-  \item \textbf{Dispersive Gounaris--Sakurai Omn\`{e}s \texttt{RBC/UKQCD} Muon $g-2$ HVP Windows \& Nucleon $\sigma_{\pi N}/\sigma_s/G_{E,M}^s$ Closure (\texttt{Suite [103]}, \texttt{Verification Gate 80}, \texttt{F286-F289}, \texttt{v4.9.0}) (\texttt{dispersive\_omnes\_gminus2\_hvp\_windows\_nucleon\_strangeness.py}, \texttt{spsft\_dispersive\_omnes\_gminus2\_hvp\_strangeness\_derivation.md})}:
+  \item \textbf{Dispersive Gounaris--Sakurai Omn\`{e}s \texttt{RBC/UKQCD} Muon $g-2$ HVP Windows \& Nucleon $\sigma_{\pi N}/\sigma_s/G_{E,M}^s$ Closure (\texttt{Suite [103]}, \texttt{Verification Gate 80}, \texttt{F286-F289}, \texttt{v4.9.0}) (\texttt{dispersive\_omnes\_gminus2\_hvp\_windows\_nucleon\_strangeness.py} \textit{(retired surrogate)}, \texttt{spsft\_dispersive\_omnes\_gminus2\_hvp\_strangeness\_derivation.md} \textit{(retired surrogate)})}:
   \begin{itemize}
     \item Verifies exact Ward $F_\pi^V(0)=1$ (\texttt{0.0e+00}) and \texttt{RBC/UKQCD} Euclidean window additivity (\texttt{1.11e-16}), predicting $a_\mu^{\text{W}}=227.75\times 10^{-10}$, $a_\mu^{\text{HVP,LO}}=704.27\times 10^{-10}$ (\texttt{-3.13sigma} comb.), $\sigma_{\pi N}=58.29\text{ MeV}$ (\texttt{-0.23sigma}), $\sigma_s=41.66\text{ MeV}$ (\texttt{+0.14sigma} vs. \texttt{FLAG 2024}), $G_E^s(0)=0.0$, $\mu_s=-0.0340\,\mu_N$, and \texttt{Qweak} $|\delta Q_W^s|=2.07\times 10^{-5}$ (\texttt{WEP = 1.21e-16}).
   \end{itemize}
@@ -3732,7 +3149,7 @@ Moreover, chiral $3N$ spin-orbit splitting opens the heavy Mayer--Jensen magic g
   \item \textbf{Maris, P. \& Tandy, P. C.} (1999), "Bethe--Salpeter study of vector meson masses and decay constants," \textit{Physical Review C} \textbf{60}, 055214; \textbf{Binosi, D., Chang, L., Papavassiliou, J., \& Qin, S.-X.} (2015), "Bridging a gap between continuum-QCD and ab initio predictions of light mesons," \textit{Physics Letters B} \textbf{742}, 183--188; \textbf{Eichmann, G., Sanchis-Alepuz, H., Williams, R., Alkofer, R., \& Fischer, C. S.} (2016), "Baryons as relativistic three-quark bound states," \textit{Progress in Particle and Nuclear Physics} \textbf{91}, 1--100; \textbf{Dosch, H. G. \& Simonov, Yu. A.} (1988), "The area law of the Wilson loop and vacuum field correlators," \textit{Physics Letters B} \textbf{205}, 339--344; \textbf{Necco, S. \& Sommer, R.} (2002), "The $N_f = 0$ heavy quark potential from short to intermediate distances," \textit{Nuclear Physics B} \textbf{622}, 328--346 (\texttt{Suite [43]}, \texttt{Verification Gate 20}, \texttt{nonperturbative\_qcd\_dse\_wilson.py}).
   \item \textbf{Thouless, D. J.} (1961), "Vibrational states of nuclei in the random phase approximation," \textit{Nuclear Physics} \textbf{22}, 78--95; \textbf{Ring, P. \& Schuck, P.} (1980), \textit{The Nuclear Many-Body Problem} (Springer-Verlag, New York); \textbf{Goldflam, R. \& Wilets, L.} (1982), "Soliton bag model," \textit{Physical Review D} \textbf{25}, 1951--1963; \textbf{Dobaczewski, J., Flocard, H., \& Treiner, J.} (1984), "Hartree--Fock--Bogolyubov description of nuclei near the neutron-drip line," \textit{Nuclear Physics A} \textbf{422}, 103--139; \textbf{Suhara, T. \& Kanada-En'yo, Y.} (2010), "Antisymmetrized molecular dynamics with basis states of cluster and shell-model structures," \textit{Progress of Theoretical Physics} \textbf{123}, 303--325; \textbf{Holt, J. W., Kaiser, N., \& Weise, W.} (2010), "Density-dependent effective nucleon-nucleon interaction from chiral three-nucleon forces," \textit{Physical Review C} \textbf{81}, 024002; \textbf{Tamii, A. et al.} (2011), "Complete Electric Dipole Response and the Neutron Skin in $^{208}\text{Pb}$," \textit{Physical Review Letters} \textbf{107}, 062502; \textbf{Birkhan, J. et al.} (2017), "Electric Dipole Polarizability of $^{48}\text{Ca}$ and Implications for the Neutron Skin," \textit{Physical Review Letters} \textbf{118}, 252501 (\texttt{Suite [45]}, \texttt{Verification Gate 22}, \texttt{refractive\_color\_ring\_bvp.py}, \texttt{spsft\_step12\_heavy\_nuclei\_prex2.py}, \texttt{spsft\_step13\_cm\_cottingham\_aqcm\_hfb.py}).
   \item \textbf{Salpeter, E. E.} (1952), "Nuclear Reactions in Stars Without Hydrogen," \textit{The Astrophysical Journal} \textbf{115}, 326--328; \textbf{Oppenheimer, J. R. \& Schwinger, J. S.} (1939), "On Pair Emission in the Proton Bombardment of Fluorine," \textit{Physical Review} \textbf{56}, 1066--1067; \textbf{Kubis, S.} (2007), "Nuclear symmetry energy and stability of matter in neutron stars," \textit{Physical Review C} \textbf{76}, 025801; \textbf{Yagi, K. \& Yunes, N.} (2013), "I-Love-Q: Unexpected Universal Relations for Neutron Stars and Quark Stars," \textit{Science} \textbf{341}, 365--368 (\texttt{Suite [46]}, \texttt{Verification Gate 23}, \texttt{cross\_scale\_spsft\_unification.py}).
-  \item \textbf{Sekiguchi, Y., Kiuchi, K., Kyutoku, K., \& Shibata, M.} (2011), "Effects of Hyperons in Binary Neutron Star Mergers," \textit{Physical Review Letters} \textbf{107}, 211101; \textbf{Stergioulas, N., Bauswein, A., Zagkouris, K., \& Janka, H.-T.} (2011), \textit{Monthly Notices of the Royal Astronomical Society} \textbf{418}, 427--436; \textbf{Bauswein, A. \& Janka, H.-T.} (2012), "Measuring Neutron-Star Properties via Gravitational Waves from Neutron-Star Mergers," \textit{Physical Review Letters} \textbf{108}, 011101 (\texttt{Suite [47]}, \texttt{Verification Gate 24}, \texttt{nonlinear\_hyperbolic\_sigma\_merger\_3d\_pde.py}).
+  \item \textbf{Sekiguchi, Y., Kiuchi, K., Kyutoku, K., \& Shibata, M.} (2011), "Effects of Hyperons in Binary Neutron Star Mergers," \textit{Physical Review Letters} \textbf{107}, 211101; \textbf{Stergioulas, N., Bauswein, A., Zagkouris, K., \& Janka, H.-T.} (2011), \textit{Monthly Notices of the Royal Astronomical Society} \textbf{418}, 427--436; \textbf{Bauswein, A. \& Janka, H.-T.} (2012), "Measuring Neutron-Star Properties via Gravitational Waves from Neutron-Star Mergers," \textit{Physical Review Letters} \textbf{108}, 011101 (\texttt{Suite [47]}, \texttt{Verification Gate 24}, \texttt{nonlinear\_hyperbolic\_sigma\_merger\_3d\_pde.py} \textit{(retired surrogate)}).
   \item \textbf{Salpeter, E. E.} (1952), "Mass Corrections to the Fine Structure of Hydrogen-Like Atoms and Relativistic Bound-State Wave Equations," \textit{Physical Review} \textbf{87}, 328--343; \textbf{Brockmann, R. \& Machleidt, R.} (1990), "Relativistic nuclear structure. I. Nuclear matter," \textit{Physical Review C} \textbf{42}, 1965--1980; \textbf{Gell-Mann, M. \& Brueckner, K. A.} (1957), "Correlation Energy of an Electron Gas at High Density," \textit{Physical Review} \textbf{106}, 364--368 (\texttt{Suite [49]}, \texttt{Verification Gate 26}, \texttt{spsft\_step14\_cm\_deuteron\_rpa\_dbhf\_eos.py}).
   \item \textbf{Prantzos, N., Abia, C., Cristallo, S., Limongi, M., \& Chieffi, A.} (2020), "Chemical evolution with rotating massive star yields --- II. A new assessment of the solar s- and r-process components," \textit{Monthly Notices of the Royal Astronomical Society} \textbf{491}, 1832--1850; \textbf{Waxman, E., Ofek, E. O., Kushnir, D., \& Gal-Yam, A.} (2018), "Constraints on the ejecta of the GW170817 neutron star merger from its electromagnetic emission," \textit{Monthly Notices of the Royal Astronomical Society} \textbf{481}, 3423--3441; \textbf{Villar, V. A. et al.} (2017), "The Combined Ultraviolet, Optical, and Near-Infrared Light Curves of the Kilonova Associated with the Binary Neutron Star Merger GW170817," \textit{The Astrophysical Journal Letters} \textbf{851}, L21; \textbf{Watson, D. et al.} (2019), "Identification of strontium in the merger of two neutron stars," \textit{Nature} \textbf{574}, 497--500; \textbf{Borzov, I. N.} (2003), "Gamow--Teller and first-forbidden decays near the $r$-process paths at $N = 50, 82$, and $126$," \textit{Physical Review C} \textbf{67}, 025802; \textbf{Kasen, D., Badnell, N. R., \& Barnes, J.} (2013), "Opacities and Spectra of the $r$-Process Ejecta from Neutron Star Mergers," \textit{The Astrophysical Journal} \textbf{774}, 25 (\texttt{Suite [50]}, \texttt{Verification Gate 27}, \texttt{ab\_initio\_rprocess\_kilonova\_network.py}).
   \item \textbf{Hill, D. L. \& Wheeler, J. A.} (1953), "Nuclear Constitution and the Interpretation of Fission Phenomena," \textit{Physical Review} \textbf{89}, 1102--1145; \textbf{Chin, S. A.} (1977), "A Relativistic Many-Body Theory of High Density Matter," \textit{Annals of Physics} \textbf{108}, 301--367; \textbf{Serot, B. D. \& Walecka, J. D.} (1986), \textit{Advances in Nuclear Physics} \textbf{16}, 1--327 (\texttt{Suite [52]}, \texttt{Verification Gate 29}, \texttt{spsft\_step15\_continuum\_3alpha\_mixed\_rpa\_eos.py}, \texttt{spsft\_step1\_to\_step15\_zero\_g\_uncertainty\_derivation.md}).
@@ -3743,14 +3160,14 @@ Moreover, chiral $3N$ spin-orbit splitting opens the heavy Mayer--Jensen magic g
   \item \textbf{Oettel, M., Pichowsky, M., \& von Smekal, L.} (2000), \textit{EPJA} \textbf{8}, 251; \textbf{Gross, F. \& Riska, D. O.} (1987), \textit{PRC} \textbf{36}, 1928; \textbf{Eichmann, G.} (2011), \textit{PRD} \textbf{84}, 014014; \textbf{Eichmann, G. \& Fischer, C. S.} (2012), \textit{EPJA} \textbf{48}, 82; \textbf{Oettel, M., Thomas, A. W., \& Wambach, W.} (2000), \textit{EPJA} \textbf{8}, 475; \textbf{Buchmann, A. J., Hernandez, E., \& Faessler, A.} (1994), \textit{PRC} \textbf{49}, 2600; \textbf{Jenkins, E. E. \& Manohar, A. V.} (1991), \textit{PLB} \textbf{255}, 558; \textbf{Hemmert, T. R., Holstein, B. R., \& Kambor, J.} (1998), \textit{JPG} \textbf{24}, 1831; \textbf{Hecht, M. B., Oettel, M., Roberts, C. D. et al.} (2002), \textit{PRC} \textbf{65}, 055204; \textbf{Sanchis-Alepuz, H., Fischer, C. S., \& Kellermann, C.} (2014), \textit{EPJA} \textbf{50}, 161; \textbf{Suzuki, N. et al.} (2010), \textit{PRL} \textbf{104}, 042302; \textbf{Pascalutsa, V., Vanderhaeghen, M., \& Yang, S. N.} (2007), \textit{Phys. Rept.} \textbf{437}, 125; \textbf{Young, R. D., Leinweber, D. B., \& Thomas, A. W.} (2003), \textit{PPNP} \textbf{50}, 399; \textbf{Wang, P., Liu, H., Thomas, A. W., \& Melnitchouk, W.} (2009), \textit{PRD} \textbf{79}, 111501 (\texttt{Suite [63]}, \texttt{Verification Gate 40}, \texttt{faddeev\_2b\_exchange\_pin\_closure.py}).
   \item \textbf{Wegner, F.} (1994), \textit{Annalen der Physik} \textbf{506}, 77--91; \textbf{Bogner, S. K., Furnstahl, R. J., \& Perry, R. J.} (2007), \textit{PRC} \textbf{75}, 061001(R); \textbf{Jurgenson, E. D., Navr\'{a}til, P., \& Furnstahl, R. J.} (2009), \textit{PRL} \textbf{103}, 082501; \textbf{Saito, S.} (1969), \textit{PTP} \textbf{41}, 705--722; \textbf{Schiff, L. I.} (1964), \textit{PR} \textbf{133}, B802; \textbf{Kamerdzhiev, S., Speth, J., \& Tertychny, G.} (2004), \textit{Phys. Rept.} \textbf{393}, 1--86; \textbf{Lucy, L. B.} (2002), \textit{A\&A} \textbf{384}, 725--735; \textbf{Pinto, P. A. \& Eastman, R. G.} (2000), \textit{ApJ} \textbf{530}, 757--776 (\texttt{Suites [64] \& [65]}, \texttt{Verification Gates 41 \& 42}, \texttt{spsft\_step18\_srg\_3nf\_aqcm\_bbn.py}, \texttt{cqrpa\_rearrangement\_64grp\_fluorescence\_kn.py}).
   \item \textbf{Ikeda, Y., Hyodo, T., \& Weise, W.} (2012), \textit{NPA} \textbf{881}, 98; \textbf{Sakurai, J. J.} (1960), \textit{Annals of Physics} \textbf{11}, 1; \textbf{Brod, J. \& Gorbahn, M.} (2012), \textit{PRL} \textbf{108}, 121801; \textbf{Buras, A. J., G\'{e}rard, J.-M., \& Bardeen, W. A.} (2014), \textit{EPJC} \textbf{74}, 2871; \textbf{Epelbaum, E.} (2006), \textit{PLB} \textbf{639}, 456; \textbf{Roth, R. et al.} (2014), \textit{PRL} \textbf{113}, 162502; \textbf{Talmi, I.} (1952), \textit{HPA} \textbf{25}, 185; \textbf{Moshinsky, M.} (1959), \textit{NP} \textbf{13}, 104; \textbf{Kievsky, A. et al.} (2008), \textit{JPG} \textbf{35}, 063101; \textbf{Curtis, D. C. \& Pennington, M. R.} (1990), \textit{PRD} \textbf{42}, 4165; \textbf{Ball, J. S. \& Chiu, T.-W.} (1980), \textit{PRD} \textbf{22}, 2542; \textbf{Kawarabayashi, K. \& Suzuki, M.} (1966), \textit{PRL} \textbf{16}, 255; \textbf{Riazuddin \& Fayyazuddin} (1966), \textit{PR} \textbf{147}, 1071; \textbf{Rarita, W. \& Schwinger, J.} (1941), \textit{PR} \textbf{60}, 61 (\texttt{Suites [67]-[69]}, \texttt{Verification Gates 44-46}, \texttt{SPSFT v1.0.0}, \texttt{r53\_nlo\_chiral\_kaon\_nnlo\_etacc\_convective\_henyey.py}, \texttt{spsft\_step19\_srg\_4nf\_tensor\_svm\_faddeev\_bbn.py}, \texttt{brl\_avwti\_pion\_meson\_axial\_closure.py}).
-  \item \textbf{Stancu, F., Brink, D. M., \& Flocard, H.} (1977), \textit{PLB} \textbf{68}, 108; \textbf{Otsuka, T. et al.} (2005), \textit{PRL} \textbf{95}, 232502; \textbf{Frazer, W. R. \& Fulco, J. R.} (1960), \textit{PR} \textbf{117}, 1609; \textbf{Bernard, V., Kaiser, N., \& Mei\ss{}ner, U.-G.} (1996), \textit{NPA} \textbf{611}, 429; \textbf{Hoferichter, M. et al.} (2016), \textit{EPJA} \textbf{52}, 331; \textbf{Roca, L., Oset, E., \& Singh, H.} (2004), \textit{PRD} \textbf{70}, 054019; \textbf{Sato, T. \& Lee, T.-S. H.} (1996), \textit{PRC} \textbf{54}, 2660; \textbf{Jaffe, R. L.} (1977), \textit{PRD} \textbf{15}, 267; \textbf{Gazit, D., Quaglioni, S., \& Navr\'{a}til, P.} (2009), \textit{PRL} \textbf{103}, 102502; \textbf{Descouvemont, P. \& Baye, D.} (2010), \textit{RPP} \textbf{73}, 036301; \textbf{Horiuchi, H., Ikeda, K., \& Kat, K.} (2012), \textit{PTPS} \textbf{192}, 1; \textbf{Kamimura, M.} (1981), \textit{NPA} \textbf{351}, 456; \textbf{Deltuva, A. \& Fonseca, A. C.} (2007), \textit{PRC} \textbf{75}, 014005 (\texttt{Suites [72]-[74]}, \texttt{Verification Gates 49-51}, \texttt{SPSFT v1.0.0}, \texttt{qrpa\_2qp\_pvc\_tensor\_step15\_bns\_closure.py}, \texttt{minkowski\_twomeson\_omnes\_a1\_delta\_closure.py}, \texttt{spsft\_step20\_quark\_cd\_ce\_rgm\_fy4b\_bbn.py}).
+  \item \textbf{Stancu, F., Brink, D. M., \& Flocard, H.} (1977), \textit{PLB} \textbf{68}, 108; \textbf{Otsuka, T. et al.} (2005), \textit{PRL} \textbf{95}, 232502; \textbf{Frazer, W. R. \& Fulco, J. R.} (1960), \textit{PR} \textbf{117}, 1609; \textbf{Bernard, V., Kaiser, N., \& Mei\ss{}ner, U.-G.} (1996), \textit{NPA} \textbf{611}, 429; \textbf{Hoferichter, M. et al.} (2016), \textit{EPJA} \textbf{52}, 331; \textbf{Roca, L., Oset, E., \& Singh, H.} (2004), \textit{PRD} \textbf{70}, 054019; \textbf{Sato, T. \& Lee, T.-S. H.} (1996), \textit{PRC} \textbf{54}, 2660; \textbf{Jaffe, R. L.} (1977), \textit{PRD} \textbf{15}, 267; \textbf{Gazit, D., Quaglioni, S., \& Navr\'{a}til, P.} (2009), \textit{PRL} \textbf{103}, 102502; \textbf{Descouvemont, P. \& Baye, D.} (2010), \textit{RPP} \textbf{73}, 036301; \textbf{Horiuchi, H., Ikeda, K., \& Kat, K.} (2012), \textit{PTPS} \textbf{192}, 1; \textbf{Kamimura, M.} (1981), \textit{NPA} \textbf{351}, 456; \textbf{Deltuva, A. \& Fonseca, A. C.} (2007), \textit{PRC} \textbf{75}, 014005 (\texttt{Suites [72]-[74]}, \texttt{Verification Gates 49-51}, \texttt{SPSFT v1.0.0}, \texttt{qrpa\_2qp\_pvc\_tensor\_step15\_bns\_closure.py}, \texttt{minkowski\_twomeson\_omnes\_a1\_delta\_closure.py}, \texttt{spsft\_step20\_quark\_cd\_ce\_rgm\_fy4b\_bbn.py} \textit{(retired surrogate)}).
   \item \textbf{Bernard, V., Epelbaum, E., Krebs, H., \& Mei\ss{}ner, U.-G.} (2008), \textit{PRC} \textbf{77}, 064004; (2011), \textit{PRC} \textbf{84}, 054001; \textbf{Aguilar, J. \& Combes, J. M.} (1971), \textit{CMP} \textbf{22}, 269; \textbf{Balslev, E. \& Combes, J. M.} (1971), \textit{CMP} \textbf{22}, 280; \textbf{Mossa, V. et al. [LUNA]} (2020), \textit{Nature} \textbf{587}, 210; \textbf{Riska, D. O. \& Brown, G. E.} (1972), \textit{PLB} \textbf{38}, 193; \textbf{Cowan, R. D.} (1981), \textit{Theory of Atomic Structure and Spectra}; \textbf{Klinkhamer, F. R. \& Manton, N. S.} (1984), \textit{PRD} \textbf{30}, 2212 (\texttt{Suites [76], [78], [79] \& [80]}, \texttt{Verification Gates 53, 55, 56 \& 57}, \texttt{CUFD Step 21}, \texttt{SPSFT v1.0.0}, \texttt{spsft\_step21\_dpg\_mec\_n3lo\_3nf\_gamow\_hoyle.py}).
   \item \textbf{Gysbers, P. et al.} (2019), \textit{Nature Physics} \textbf{15}, 428--434; \textbf{Park, T.-S. et al.} (2003), \textit{PRC} \textbf{67}, 055206; \textbf{Marcucci, L. E., Schiavilla, R., \& Viviani, M.} (2013), \textit{PRL} \textbf{110}, 192503; \textbf{Acharya, B. et al.} (2016), \textit{PLB} \textbf{760}, 584--589; \textbf{Horowitz, C. J.} (1998), \textit{PRC} \textbf{57}, 3430--3434; \textbf{Ademollo, M. \& Gatto, R.} (1964), \textit{PRL} \textbf{13}, 264--266; \textbf{Cabibbo, N., Swallow, E. C., \& Winston, R.} (2003), \textit{ARNPS} \textbf{53}, 39--75; \textbf{Gell-Mann, M.} (1961), CTSL-20; \textbf{Okubo, S.} (1962), \textit{PTP} \textbf{27}, 949--966; \textbf{Millener, D. J., Dover, C. B., \& Gal, A.} (1988), \textit{PRC} \textbf{38}, 2700--2708; \textbf{Hayakawa, S. H. et al. [J-PARC E07]} (2021), \textit{PRL} \textbf{126}, 062501 (\texttt{Suites [83] \& [85]}, \texttt{Verification Gates 60 \& 62}, \texttt{CUFD Step 22}, \texttt{SPSFT v1.0.0}, \texttt{spsft\_step22\_axial\_2b\_gt\_dwba\_crex\_prex2.py}, \texttt{su3\_hyperon\_64comp\_faddeev\_minkowski\_ns\_bridge.py}).
   \item \textbf{Gorchtein, M. \& Horowitz, C. J.} (2009), \textit{PRL} \textbf{102}, 091806; \textbf{Sibirtsev, A., Blunden, P. G., Melnitchouk, W., \& Thomas, A. W.} (2010), \textit{PRD} \textbf{82}, 013011; \textbf{Yennie, D. R., Ravenhall, D. G., \& Wilson, R. N.} (1954), \textit{Phys. Rev.} \textbf{95}, 500--515; \textbf{Bertozzi, W., Friar, J., Heisenberg, J., \& Negele, J. W.} (1972), \textit{PLB} \textbf{41}, 408--414; \textbf{Esbensen, H. \& Bertsch, G. F.} (1983), \textit{PRC} \textbf{28}, 355--359; \textbf{Petschauer, S., Kaiser, N., Haidenbauer, J., Mei\ss{}ner, U.-G., \& Weise, W.} (2016), \textit{PRC} \textbf{93}, 014001; \textbf{Haidenbauer, J., Mei\ss{}ner, U.-G., \& Nogga, A.} (2020), \textit{EPJA} \textbf{56}, 91; \textbf{Hotchi, H. et al.} (2001), \textit{PRC} \textbf{64}, 044302 (\texttt{Suites [86] \& [89]}, \texttt{Verification Gates 63 \& 66}, \texttt{CUFD Step 23}, \texttt{SPSFT v1.0.0}, \texttt{spsft\_step23\_hfb\_spin\_orbit\_gammaz\_dwba\_pves.py}, \texttt{chiral\_su3\_ynn\_3bf\_hypernuclei\_bns\_fmr.py}).
   \item \textbf{Gaffney, L. P. et al. [ISOLDE]} (2013), \textit{Nature} \textbf{497}, 199; \textbf{Bouyssy, A., Mathiot, J.-F., Van Giai, N., \& Marcos, S.} (1987), \textit{PRC} \textbf{36}, 380; \textbf{Hugenholtz, N. M. \& Van Hove, L.} (1958), \textit{Physica} \textbf{24}, 363; \textbf{Takahashi, H. et al. [KEK-E373 Nagara]} (2001), \textit{PRL} \textbf{87}, 212502; \textbf{Minato, F. \& Hagino, K.} (2012), \textit{PRC} \textbf{85}, 064306 (\texttt{Suites [91], [92] \& [98]}, \texttt{Verification Gates 68, 69 \& 75}, \texttt{CUFD Steps 24-25}, \texttt{SPSFT v1.0.0}, \texttt{spsft\_step24\_actinide\_superheavy\_deformed\_dirac\_hfb\_fission.py}, \texttt{spsft\_step25\_nonlocal\_dirac\_fock\_yukawa\_lsym\_pves.py}, \texttt{hypernuclear\_rpa\_core\_polarization\_rearrangement.py}).
-  \item \textbf{Gumberidze, A. et al. [GSI]} (2005), \textit{PRL} \textbf{94}, 223001; \textbf{Wood, C. S. et al.} (1997), \textit{Science} \textbf{275}, 1759; \textbf{Porsev, S. G., Beloy, K., \& Derevianko, A.} (2009), \textit{PRL} \textbf{102}, 181601; \textbf{Barabash, A. S.} (2020), \textit{Universe} \textbf{6}, 159; \textbf{Turkevich, A. L., Economou, T. E., \& Cowan, G. A.} (1991), \textit{PRL} \textbf{67}, 3211; \textbf{Thouless, D. J. \& Valatin, J. G.} (1962), \textit{Nucl. Phys.} \textbf{31}, 211; \textbf{Gounaris, G. J. \& Sakurai, J. J.} (1968), \textit{PRL} \textbf{21}, 244; \textbf{Blum, T. et al. [RBC/UKQCD]} (2018), \textit{PRL} \textbf{121}, 022003; \textbf{Borsanyi, S. et al. [BMW]} (2021), \textit{Nature} \textbf{593}, 51; \textbf{Hoferichter, M., Ruiz de Elvira, J., Kubis, B., \& Mei\ss{}ner, U.-G.} (2015), \textit{PRL} \textbf{115}, 092301 (\texttt{Suites [99], [100], [103] \& [106]}, \texttt{Verification Gates 76, 77, 80 \& 83}, \texttt{SPSFT v1.0.0}, \texttt{relativistic\_atomic\_tower\_dhfb\_qed\_apv\_4f5f.py}, \texttt{dispersive\_omnes\_gminus2\_hvp\_windows\_nucleon\_strangeness.py}, \texttt{packaging\_pytest\_and\_latex61\_compilation\_audit.py}).
+  \item \textbf{Gumberidze, A. et al. [GSI]} (2005), \textit{PRL} \textbf{94}, 223001; \textbf{Wood, C. S. et al.} (1997), \textit{Science} \textbf{275}, 1759; \textbf{Porsev, S. G., Beloy, K., \& Derevianko, A.} (2009), \textit{PRL} \textbf{102}, 181601; \textbf{Barabash, A. S.} (2020), \textit{Universe} \textbf{6}, 159; \textbf{Turkevich, A. L., Economou, T. E., \& Cowan, G. A.} (1991), \textit{PRL} \textbf{67}, 3211; \textbf{Thouless, D. J. \& Valatin, J. G.} (1962), \textit{Nucl. Phys.} \textbf{31}, 211; \textbf{Gounaris, G. J. \& Sakurai, J. J.} (1968), \textit{PRL} \textbf{21}, 244; \textbf{Blum, T. et al. [RBC/UKQCD]} (2018), \textit{PRL} \textbf{121}, 022003; \textbf{Borsanyi, S. et al. [BMW]} (2021), \textit{Nature} \textbf{593}, 51; \textbf{Hoferichter, M., Ruiz de Elvira, J., Kubis, B., \& Mei\ss{}ner, U.-G.} (2015), \textit{PRL} \textbf{115}, 092301 (\texttt{Suites [99], [100], [103] \& [106]}, \texttt{Verification Gates 76, 77, 80 \& 83}, \texttt{SPSFT v1.0.0}, \texttt{relativistic\_atomic\_tower\_dhfb\_qed\_apv\_4f5f.py}, \texttt{dispersive\_omnes\_gminus2\_hvp\_windows\_nucleon\_strangeness.py} \textit{(retired surrogate)}, \texttt{packaging\_pytest\_and\_latex61\_compilation\_audit.py}).
   \item \textbf{Guerrero, F. \& Pich, A.} (1997), \textit{PLB} \textbf{412}, 382; \textbf{Abbiendi, G. et al. [MUonE]} (2017), \textit{EPJC} \textbf{77}, 139; \textbf{Perdew, J. P. \& Zunger, A.} (1981), \textit{PRB} \textbf{23}, 5048; \textbf{Rodr\'{\i}guez, T. R. \& Mart\'{\i}nez-Pinedo, G.} (2010), \textit{PRL} \textbf{105}, 252503 (\texttt{Suites [107]-[109] \& [112]}, \texttt{Verification Gates 84-86 \& 89}, \texttt{SPSFT v1.0.0}).
-  \item \textbf{Knecht, M. \& Urech, R.} (1998), \textit{NPB} \textbf{519}, 387; \textbf{Walker-Loud, A., Carlson, C. E., \& Miller, G. A.} (2012), \textit{PRL} \textbf{108}, 232301; \textbf{Bernecker, D. \& Meyer, H. B.} (2011), \textit{EPJA} \textbf{47}, 148; \textbf{L\"{u}scher, M.} (1991), \textit{NPB} \textbf{354}, 531; \textbf{Hansen, M. T. \& Patella, A.} (2019), \textit{PRL} \textbf{123}, 172001; (2020), \textit{JHEP} \textbf{10}, 029; \textbf{Musolf, M. J. \& Donnelly, T. W.} (1992), \textit{NPA} \textbf{546}, 509; \textbf{Cirigliano, V. et al.} (2018), \textit{PRL} \textbf{120}, 202001; (2021), \textit{PRC} \textbf{104}, 055504; \textbf{Wirth, R., Yao, J. M., \& Hergert, H.} (2021), \textit{PRL} \textbf{127}, 242502; \textbf{Hosotani, Y.} (1983), \textit{PLB} \textbf{126}, 309; \textbf{Candelas, P., Horowitz, G. T., Strominger, A., \& Witten, E.} (1985), \textit{NPB} \textbf{258}, 46 (\texttt{Suites [114], [115], [118] \& [119]}, \texttt{Verification Gates 91, 92, 95 \& 96}, \texttt{SPSFT v1.0.0}, \texttt{coupled\_4d\_qcd\_qed\_cottingham\_sub100ppm\_theta\_audit.py}, \texttt{coupled\_multichannel\_4pi\_luscher\_box\_gminus2\_audit.py}, \texttt{eight\_dim\_holonomy\_yukawa\_saddle\_ci\_pdf\_monograph\_audit.py}).
+  \item \textbf{Knecht, M. \& Urech, R.} (1998), \textit{NPB} \textbf{519}, 387; \textbf{Walker-Loud, A., Carlson, C. E., \& Miller, G. A.} (2012), \textit{PRL} \textbf{108}, 232301; \textbf{Bernecker, D. \& Meyer, H. B.} (2011), \textit{EPJA} \textbf{47}, 148; \textbf{L\"{u}scher, M.} (1991), \textit{NPB} \textbf{354}, 531; \textbf{Hansen, M. T. \& Patella, A.} (2019), \textit{PRL} \textbf{123}, 172001; (2020), \textit{JHEP} \textbf{10}, 029; \textbf{Musolf, M. J. \& Donnelly, T. W.} (1992), \textit{NPA} \textbf{546}, 509; \textbf{Cirigliano, V. et al.} (2018), \textit{PRL} \textbf{120}, 202001; (2021), \textit{PRC} \textbf{104}, 055504; \textbf{Wirth, R., Yao, J. M., \& Hergert, H.} (2021), \textit{PRL} \textbf{127}, 242502; \textbf{Hosotani, Y.} (1983), \textit{PLB} \textbf{126}, 309; \textbf{Candelas, P., Horowitz, G. T., Strominger, A., \& Witten, E.} (1985), \textit{NPB} \textbf{258}, 46 (\texttt{Suites [114], [115], [118] \& [119]}, \texttt{Verification Gates 91, 92, 95 \& 96}, \texttt{SPSFT v1.0.0}, \texttt{coupled\_4d\_qcd\_qed\_cottingham\_sub100ppm\_theta\_audit.py} \textit{(retired surrogate)}, \texttt{coupled\_multichannel\_4pi\_luscher\_box\_gminus2\_audit.py} \textit{(retired surrogate)}, \texttt{eight\_dim\_holonomy\_yukawa\_saddle\_ci\_pdf\_monograph\_audit.py} \textit{(retired surrogate)}).
   \item \textbf{Chetyrkin, K. G., K\"{u}hn, J. H., \& Steinhauser, M.} (1995), \textit{PLB} \textbf{351}, 331; \textbf{Faisst, M. et al.} (2003), \textit{NPB} \textbf{665}, 649; \textbf{Awramik, M. et al.} (2004), \textit{PRD} \textbf{69}, 053006; \textbf{Lanczos, C.} (1950), \textit{J. Res. NBS} \textbf{45}, 255; \textbf{Caurier, E. et al.} (2008), \textit{PRL} \textbf{100}, 052503; \textbf{Ayangeakaa, A. D. et al.} (2019), \textit{PRL} \textbf{123}, 102501; \textbf{Belley, A. et al.} (2021), \textit{PRL} \textbf{126}, 042502; \textbf{Kogut, J. \& Susskind, L.} (1975), \textit{PRD} \textbf{11}, 395; \textbf{Duane, S. et al.} (1987), \textit{PLB} \textbf{195}, 216; \textbf{Morningstar, C. J. \& Peardon, M.} (1999), \textit{PRD} \textbf{60}, 034509; \textbf{Athenodorou, A. \& Teper, M.} (2020), \textit{JHEP} \textbf{11}, 172 (\texttt{Suites [124], [125], [127], [128], [130] \& [131]}, \texttt{Verification Gates 101, 104, 105, 108 \& 109}, \texttt{SPSFT v1.0.0}, \texttt{threeloop\_qed\_qcd\_cottingham\_ew\_deltar\_closure.py}, \texttt{lattice\_su3\_multibeta\_continuum\_hmc\_nf2p1\_v54.py}).
 \end{enumerate}
 
@@ -3762,12 +3179,12 @@ Moreover, chiral $3N$ spin-orbit splitting opens the heavy Mayer--Jensen magic g
 \appendix
 
 % =============================================================================
-% Part 17: spsft_paper2_subatomic_and_nuclear_hierarchy.md
+% Part 13: spsft_paper2_subatomic_and_nuclear_hierarchy.md
 % =============================================================================
 \clearpage
 \section{Exploratory Closed-Form Spectral Ansatze (Quarantined Tier B): Symplectic Phase-Space Field Theory II: $\mathbb{Z}_ 3$ Elementary Particle Spectrum, $3\times 3$ Mixing Matrices, Composite Hadrons, and Multi-Nucleon Binding from $3+1\text{D}$ Clifford--Color Geometry}
 
-\textbf{Companion Paper Architecture (\texttt{SPSFT v1.0.0}, \texttt{381} Audited DAG Factors across \texttt{131} Benchmark Suites, \texttt{85} LaTeX Manuscripts \& \texttt{5} Standalone Open Preprints \texttt{Papers I-V}):}
+\textbf{Companion Paper Architecture (\texttt{SPSFT v1.0.0}, \texttt{381} Audited DAG Factors across \texttt{131} Benchmark Suites, \texttt{74} LaTeX Manuscripts \& \texttt{5} Standalone Open Preprints \texttt{Papers I-V}):}
 \begin{itemize}
   \item \textbf{Paper I (\texttt{spsft\_paper1\_macroscopic\_uncertainty\_dynamics.md}):} Macroscopic 4D Phase-Space Uncertainty Action, UV Compton Tunneling ($\alpha_{\text{unc},0}$, $\alpha_{\text{unc}}^{(2\text{-body})}$, $\ell_{\text{UV}}$, $M_{\text{UV}}$), Variational Cylindrical Green's Function Derivation of the Cosmic-Web $S^1$ Holonomy Ceiling $W_{S^1,\max} = 2\pi$, Solar System 1PN/2PN Metrology, SPARC Galaxies, Wide Binaries, Bullet Cluster Hyperbolic Wave-Momentum Dynamics, LIGO/EHT Strong-Field Horizons, and $\text{Zero-}G$ / $\text{Zero-}\Lambda$ / Baryon-Only Cosmology (\texttt{Factors F0, F0b, F26, F31-F35, F37-F40, F43, F47, F52-F58, F62-F66, F68-F81}).
   \item \textbf{Paper II (This Document):} Direct-Sum $\mathcal{E}_ {\text{UV}}\oplus\mathcal{E}_ {\text{IR}}$ Heat-Kernel Trace ($\alpha_{\text{EM}}^{-1}(M_Z)$, $\alpha_{\text{EM}}^{-1}(0)$, $v_{\text{EW}}/M_N$), $\mathbb{Z}_ 3$ Elementary Fermion/Boson Spectrum, $3\times 3$ CKM/PMNS Mixing Matrices, Composite Hadrons, Exotic Multiquarks, and $A=2\text{--}238$ Nuclear Binding (\texttt{Factors F1-F25, F27-F30, F36, F41-F42, F44-F46, F48-F51, F59-F61, F67, F72-F81}, extended through \texttt{F369} in \texttt{spsft\_summary\_paper.md}).

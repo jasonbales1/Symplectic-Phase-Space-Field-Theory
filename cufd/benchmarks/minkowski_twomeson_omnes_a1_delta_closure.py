@@ -74,9 +74,7 @@ if str(REPO_ROOT) not in sys.path:
 
 import numpy as np
 
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.benchmarks.spt3g_d1_nlo_sphaleron_multik_theta_star import (
     verify_frozen_v43_archives,
 )

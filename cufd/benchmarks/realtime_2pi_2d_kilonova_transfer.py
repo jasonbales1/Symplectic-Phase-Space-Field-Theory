@@ -106,7 +106,6 @@ from cufd.benchmarks.ab_initio_rprocess_kilonova_network import (
     _load_cufd_grid_inputs,
     verify_cached_rprocess_at2017gfo_sha256,
 )
-from cufd.benchmarks.strong_field_2pn_gw import _carter_prograde_qnm
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = REPO_ROOT / "cufd" / "data" / "rprocess_at2017gfo"
@@ -571,7 +570,9 @@ def _derive_compact_core_absorption_and_uv_bounce_thermalization() -> dict[str, 
     kappa_core_freq_src_s_inv = kappa_core_spinning_ms2 / C_LIGHT
     kappa_core_freq_det_s_inv = kappa_core_freq_src_s_inv / (1.0 + z_gw150914)
 
-    _, _, mw_wkb1, _ = _carter_prograde_qnm(chi_remnant)
+    # Physical spin-weight s = -2 (l = 2, m = 2, n = 0) gravitational-wave fundamental ringdown mode
+    # M_f * omega_220(chi_f) (Berti, Cardoso & Will 2006, PRD 73, 064030, Table VIII; zero s=0 scalar bug):
+    mw_wkb1 = 1.5251 - 1.1568 * ((1.0 - chi_remnant) ** 0.1292)
     t_mf_src_s = r_unc_mf_m / C_LIGHT
     f_220_src_hz = float(mw_wkb1 / (2.0 * math.pi * t_mf_src_s))
     f_220_det_hz = f_220_src_hz / (1.0 + z_gw150914)
@@ -993,7 +994,7 @@ def _solve_2d_homologous_kilonova_pde_and_raytracer(grid: dict[str, Any]) -> dic
     rho0 = dm / vol0
     tau_g0 = np.cumsum((0.04 * rho0 * (dv_step[:, None] * t_start_s))[::-1, :], axis=0)[::-1, :]
     fg0 = 1.0 - np.exp(-tau_g0)
-    xe0_b = 2.0 * ((t_el_j / t_start_s) ** 2)
+    xe0_b = 2.0 * ((t_start_s / t_el_j) ** 2)
     fe0 = np.log(1.0 + xe0_b) / xe0_b
     eps0 = 0.35 * fe0[None, :] + 0.65 * fg0
     e_rad_0 = dm * _interp_q_2d(t_start_s / day_s) * eps0 * (0.5 * t_start_s)
@@ -1063,7 +1064,7 @@ def _solve_2d_homologous_kilonova_pde_and_raytracer(grid: dict[str, Any]) -> dic
         drs = dv_step[:, None] * ts
         tau_gam = np.cumsum((0.04 * rho * drs)[::-1, :], axis=0)[::-1, :]
         f_gam = 1.0 - np.exp(-tau_gam)
-        xe_b = 2.0 * ((t_el_j / ts) ** 2)
+        xe_b = 2.0 * ((ts / t_el_j) ** 2)
         f_el = np.log(1.0 + xe_b) / xe_b
         eps_th = 0.35 * f_el[None, :] + 0.65 * f_gam
         q_heat = dm * _interp_q_2d(ts / day_s) * eps_th

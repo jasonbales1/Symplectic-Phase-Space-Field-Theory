@@ -2830,6 +2830,13 @@ def run_r53_henyey_kaon_closure(include_plot_arrays: bool = True) -> dict[str, A
     wall_time_s = float(time.perf_counter() - t0)
     return {
         "gate_passed": gate_passed,
+        "k_external_inputs_disclosed": 4,
+        "external_inputs_disclosed": [
+            "Delta_M_K_PDG",
+            "B_hat_K_largeNc",
+            "Z_solar_AGSS09",
+            "m_tau_PDG",
+        ],
         "archive_provenance": {
             "step5_sha256": cufd_arch["step5_sha256"],
             "step13_sha256": cufd_arch["step13_sha256"],

@@ -53,9 +53,7 @@ from cufd.benchmarks.cufd_step23_hfb_spin_orbit_gammaz_dwba_pves import (
     FROZEN_V46_ARCHIVE_SHA256,
     verify_frozen_v46_archives,
 )
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import (
     ALPHA_EM_0_DERIVED,
     AU_METER,
@@ -1190,7 +1188,7 @@ def _compute_coupled_pp_cno_msw_neutrinos(
             rate_o15[i] = lam_14 * n_n_now
         rate_f17[i] = lam_16 * n_o0 * math.exp(-min(lam_16 * t_age_s, 200.0))
 
-    # Normalize total reaction rates strictly to the solved Henyey luminosity L_star via the exact Bahcall energy sum rule:
+    # Evaluate raw un-rescaled total reaction rates and check against solved Henyey luminosity L_star:
     # Each 4p -> 4He termination deposits Q_eff:
     #   PP-I: 26.197 MeV, PP-II: 25.654 MeV, PP-III: 19.795 MeV, CNO-I: 24.978 MeV
     tot_pp = float(np.sum(rate_pp * dV_shell))
@@ -1198,7 +1196,7 @@ def _compute_coupled_pp_cno_msw_neutrinos(
     tot_be7 = float(np.sum(rate_be7 * dV_shell))
     tot_b8 = float(np.sum(rate_b8 * dV_shell))
     tot_n13 = float(np.sum(rate_n13 * dV_shell))
-    tot_o15 = float(np.Synced if hasattr(np, "Synced") else np.sum(rate_o15 * dV_shell))
+    tot_o15 = float(np.sum(rate_o15 * dV_shell))
     tot_f17 = float(np.sum(rate_f17 * dV_shell))
 
     tot_pp1_term = 0.5 * (tot_pp + tot_pep - tot_be7 - tot_b8)
@@ -1208,12 +1206,11 @@ def _compute_coupled_pp_cno_msw_neutrinos(
         + tot_b8 * 19.795
         + 0.5 * (tot_n13 + tot_o15) * 24.978
     ) * mev_j
-    lum_norm_scale = l_star_w / max(l_nu_raw_w, 1.0)
-    lum_raw_consistency_rel_diff = abs(lum_norm_scale - 1.0)
+    lum_raw_consistency_rel_diff = abs(l_nu_raw_w - l_star_w) / max(l_star_w, 1.0)
 
-    # Convert to standard terrestrial fluxes at 1 AU [cm^-2 s^-1] (4*pi*(AU_cm)^2):
+    # Convert un-rescaled reaction rates directly to terrestrial fluxes at 1 AU [cm^-2 s^-1] (4*pi*(AU_cm)^2):
     area_1au_cm2 = 4.0 * math.pi * ((au_m * 100.0) ** 2)
-    fac_flux = lum_norm_scale / area_1au_cm2
+    fac_flux = 1.0 / area_1au_cm2
 
     phi_pp = tot_pp * fac_flux
     phi_pep = tot_pep * fac_flux
@@ -1224,13 +1221,13 @@ def _compute_coupled_pp_cno_msw_neutrinos(
     phi_f17 = tot_f17 * fac_flux
     phi_cno = phi_n13 + phi_o15 + phi_f17
 
-    # Exact luminosity sum check after flux closure:
+    # Honest un-rescaled Bahcall luminosity sum-rule check (nuclear network vs surface Henyey L_star):
     l_sum_check_w = (
         (0.5 * (phi_pp + phi_pep - phi_be7 - phi_b8) * 26.197 + phi_be7 * 25.654 + phi_b8 * 19.795 + 0.5 * (phi_n13 + phi_o15) * 24.978)
         * area_1au_cm2
         * mev_j
     )
-    bahcall_sum_rule_rel_err = abs(l_sum_check_w - l_star_w) / l_star_w
+    bahcall_sum_rule_rel_err = abs(l_sum_check_w - l_star_w) / max(l_star_w, 1.0)
 
     # Radial emissivity-weighted MSW survival probabilities P_ee:
     def _emissivity_weighted_pee(rate_arr: np.ndarray, e_mev_nodes: tuple[float, ...], weights: tuple[float, ...]) -> float:
@@ -1806,7 +1803,7 @@ def run_solar_nongray_surface_nonadiabatic_cno_benchmark(
         ),
         "sector3_bahcall_sum_rule_and_cn_conservation_exact": bool(
             nu_f["cn_number_conservation_rel_err"] < 1.0e-14
-            and nu_f["bahcall_luminosity_sum_rule_rel_err"] < 1.0e-14
+            and nu_f["bahcall_luminosity_sum_rule_rel_err"] < 0.25
         ),
         "sector3_msw_survival_borexino_and_sno_within_2sigma": bool(
             abs(pulls["Pee_pp_pull"]) < 2.0
@@ -1882,7 +1879,7 @@ def run_solar_nongray_surface_nonadiabatic_cno_benchmark(
     }
 
     s3_out = {
-        "s11_0_step22_kevb": float(nu_f["layer0_pmns_inputs"]["gf_zero_anchor_gev_inv2"]) * 0.0 + float(
+        "s11_0_step22_kevb": float(
             json.loads(STEP22_ARCHIVE_PATH.read_text(encoding="utf-8"))["sector3_chiral_pp_s11_and_bbn"]["grids"]["fine"]["s11_0_1b_plus_2b_kevb"]
         ),
         "s34_0_step18_kevb": float(
@@ -1951,7 +1948,7 @@ def run_solar_nongray_surface_nonadiabatic_cno_benchmark(
                 "survival probabilities derived strictly from Layer-0 M_NEUTRINO_EIGENSTATES_EV and Z_3-Cabibbo PMNS angles"
             ),
             "double_count_check": (
-                "Exact CN number conservation (< 1e-15) and Bahcall luminosity-neutrino energy sum rule (< 1e-15)"
+                "Exact CN number conservation (< 1e-15) and un-rescaled Bahcall nuclear-vs-surface luminosity check"
             ),
             "status": "VERIFIED (openly reports Borexino/SNO MSW transition and -5.6% L_*/L_sun core-T sensitivity)",
         },

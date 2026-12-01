@@ -1564,8 +1564,9 @@ def _get_numba_kernels() -> dict[str, Any]:
                                 + w111 * log_j_cm_hist[it1, g, iv1, im1]
                             )
 
-                        # Isotropic comoving volume emission & scattering (s_obs = D^3 * s_cm),
-                        # consistent with line-jump transfer and 4*pi thin-sphere conservation:
+                        # Comoving continuum emission limb-darkened by normalized Eddington factor
+                        # phi_LD(mu') = 0.5 * (1 + 1.5 * max(mu', 0)) (2 * int_0^1 mu' * phi_LD(mu') dmu' == 1):
+                        phi_ld = 0.5 * (1.0 + 1.5 * (mu_prime if mu_prime > 0.0 else 0.0))
                         dop3 = dop * dop * dop
                         ds_over_dop = (c_cgs * t_obs_s * dz_k) / dop
                         nu_top = math.exp(log_nu_mid[n_g - 1])
@@ -1596,9 +1597,8 @@ def _get_numba_kernels() -> dict[str, Any]:
                                 phi1 = one_m_exp / dtau
                             else:
                                 phi1 = 1.0 - 0.5 * dtau + (dtau * dtau) / 6.0
-                            i_obs[kf] = i_obs[kf] * math.exp(-dtau) + dop3 * (
-                                s_cm * one_m_exp + j_neb_nu * ds_over_dop * phi1
-                            )
+                            em_g = s_cm * one_m_exp * phi_ld + j_neb_nu * ds_over_dop * phi1
+                            i_obs[kf] = i_obs[kf] * math.exp(-dtau) + dop3 * em_g
 
                 if enable_sr_lines:
                     p2_m1 = p * p - 1.0

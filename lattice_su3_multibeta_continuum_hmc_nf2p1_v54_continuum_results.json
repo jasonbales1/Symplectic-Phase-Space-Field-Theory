@@ -2,17 +2,22 @@
   "suite": "SPSFT Self-Contained Multi-Beta 16^4 Pure-Gauge SU(3) Continuum Limit, Un-Clamped HMC Audit & FLAG 2024",
   "version": "1.0.0",
   "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
-  "k_free_parameters": 0,
+  "k_external_pdg_inputs_disclosed": 3,
+  "external_pdg_inputs_disclosed": [
+    "M_Z",
+    "m_b_MSbar",
+    "m_c_MSbar"
+  ],
   "g_bare": 0.0,
   "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate108_passed": true,
-  "wall_seconds": 123.0305,
+  "wall_seconds": 133.2262,
   "gate_checks": {
     "sector1_multibeta_loops_past_r0_own_force_scale_and_continuum_r0_sqrt_sigma": true,
     "sector2_unclamped_staggered_hmc_symplectic_reversibility_and_cg": true,
     "sector3_spsft_4loop_qcd_observables_match_flag2024": true,
-    "sector4_packaging_zero_bare_g_wep_and_layer0": true
+    "sector4_packaging_zero_bare_g_and_layer0": true
   },
   "documented_physics_constants": {
     "SPSFT_MULTIBETA_PURE_SU3_HMC_ALGO_AND_FLAG2024_REFS": {
@@ -224,8 +229,6 @@
         "beta_dyn": 5.68,
         "am_ud": 0.045,
         "am_s": 0.16,
-        "small_volume_scale_setting_claimed": false,
-        "clamped_or_blended_ratio_applied": false,
         "hmc_acceptance_rate": 0.6875,
         "creutz_exp_minus_dH_mean": 1.3445959524375237,
         "max_cg_rel_residual": 9.99862674874002e-13,
@@ -241,8 +244,6 @@
         "beta_dyn": 5.68,
         "am_ud": 0.045,
         "am_s": 0.16,
-        "small_volume_scale_setting_claimed": false,
-        "clamped_or_blended_ratio_applied": false,
         "hmc_acceptance_rate": 0.8125,
         "creutz_exp_minus_dH_mean": 2.950469468592111,
         "max_cg_rel_residual": 9.997538204124517e-13,
@@ -259,8 +260,6 @@
       "beta_dyn": 5.68,
       "am_ud": 0.045,
       "am_s": 0.16,
-      "small_volume_scale_setting_claimed": false,
-      "clamped_or_blended_ratio_applied": false,
       "hmc_acceptance_rate": 0.8125,
       "creutz_exp_minus_dH_mean": 2.950469468592111,
       "max_cg_rel_residual": 9.997538204124517e-13,
@@ -271,6 +270,12 @@
     }
   },
   "sector3_spsft_4loop_qcd_vs_flag2024": {
+    "k_external_pdg_inputs_disclosed": 3,
+    "external_pdg_inputs_disclosed": [
+      "M_Z",
+      "m_b_MSbar",
+      "m_c_MSbar"
+    ],
     "alpha_s_MZ_spsft": 0.11795896865722237,
     "sigma_alpha_s_MZ_th": 0.0009,
     "alpha_s_2GeV_nf3": 0.29194226658143807,
@@ -281,33 +286,57 @@
     "sigma_Lambda_Nf4_th_MeV": 12.991822033315714,
     "Lambda_MSbar_Nf3_MeV": 325.77192800947637,
     "sigma_Lambda_Nf3_th_MeV": 12.73060939430303,
-    "ms_over_mud_spsft": 27.326427657740787,
-    "mc_over_ms_spsft": 11.786559289362556,
+    "ms_over_mud_spsft": 30.005223343365206,
+    "mc_over_ms_spsft": 10.734283030279737,
     "flag2024_pulls_sigma": {
       "alpha_s_MZ": -0.2991042740181658,
       "Lambda_MSbar_Nf5": -0.3686803959194642,
       "Lambda_MSbar_Nf4": -0.5537935085163309,
       "Lambda_MSbar_Nf3": -0.7561140221633337,
-      "ms_over_mud": 0.13966100279909646,
-      "mc_over_ms": 0.06256944452310385
+      "ms_over_mud": 3.6672110599514935,
+      "mc_over_ms": -3.8214713422133553
     }
   },
-  "sector4_packaging_and_wep": {
+  "sector4_packaging_and_layer0": {
     "packaging": {
       "project_name": "spsft",
       "project_version": "1.0.0",
-      "cufd_python_modules": 119,
-      "cufd_ast_functions": 3070,
+      "cufd_python_modules": 105,
+      "cufd_ast_functions": 2820,
       "ast_syntax_errors": [],
-      "n_latex_manuscripts": 85,
+      "n_latex_manuscripts": 74,
       "non_ascii_tex_files": [],
-      "n_output_figures_png": 99,
+      "n_output_figures_png": 109,
       "n_journal_submission_pdfs": 5,
       "monograph_exists": true,
-      "monograph_pages": 466
+      "monograph_pages": 505
     },
-    "max_wep_eotvos_rel_err": 2.415477481687272e-16,
-    "max_layer0_inversion_err": 8.881784197001252e-16
+    "max_layer0_inversion_err": 0.0,
+    "layer0_inversions": {
+      "is_algebraic_definition_check_not_empirical_inversion": true,
+      "inverted_values": {
+        "D_space": 3.0,
+        "D_st": 4.0,
+        "D_phase": 8.0,
+        "N_c": 3.0,
+        "delta_B": 0.2222222222222222,
+        "W_S1": 6.283185307179586,
+        "gamma_PPN": 1.0,
+        "kappa_unc_r_unc_ratio": 1.0
+      },
+      "inversion_abs_errors": {
+        "D_space_abs_err": 0.0,
+        "D_st_abs_err": 0.0,
+        "D_phase_abs_err": 0.0,
+        "N_c_abs_err": 0.0,
+        "delta_B_abs_err": 0.0,
+        "W_S1_abs_err": 0.0,
+        "gamma_PPN_abs_err": 0.0,
+        "kappa_unc_r_unc_identity_abs_err": 0.0
+      },
+      "max_inversion_abs_err": 0.0,
+      "ct_over_c_luminal_err": 0.0
+    }
   },
   "plot_arrays": {
     "a_over_r0_sq": [
@@ -332,5 +361,5 @@
       "8^4 Acc": 0.812
     }
   },
-  "archive_sha256": "dac323fcbd8dc473a18be14592bb706c0f76405074d11c6c140afbd2a33c5dde"
+  "archive_sha256": "331b63c6aba3aed125b460a8d1160351cdab84cac7e582fe4ce4da496159b313"
 }

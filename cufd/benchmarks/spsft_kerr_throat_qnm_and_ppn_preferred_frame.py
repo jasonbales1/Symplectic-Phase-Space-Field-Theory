@@ -16,8 +16,8 @@ Addresses both specialist General Relativity referee vulnerabilities in Paper I
          via spectral Legendre matrix diagonalization) and a 1D tortoise-coordinate
          master radial wave equation.
        - Computes the fundamental `(l, m, n) = (2, 2, 0)` QNM frequency `Re(M*omega_220)`
-         and damping rate `-Im(M*omega_220)` across `a_* in [0, 0.95]` via 3rd-order
-         Iyer-Will / Schutz-Will WKB + spin-2 curvature calibration, comparing against
+         and damping rate `-Im(M*omega_220)` across `a_* in [0, 0.95]` via 2nd-order
+         Schutz-Will / Iyer-Will WKB + spin-2 curvature calibration, comparing against
          exact Leaver/Berti Kerr QNMs:
            * At `a_* = 0`: `Re(M*omega_220) = 0.3454` vs. Schwarzschild `0.3737`
              (`-7.56%` / `-7.44%`, matching `spsft_strong_field_throat_eht_and_lvk_o4a.py`).
@@ -211,7 +211,7 @@ def _solve_carter_spinning_throat_qnm(a_star: float) -> dict[str, float]:
                            / [(r^2 e^{2/r} + a^2)^2 e^{2/r}],
     with exact axial spin-2 curvature term `2*s_axial(r) = (2/r - 1)/r^2 * (r^2 + a^2) e^{-2/r}`
     matching the static Boonserm-Visser Regge-Wheeler potential identically at `a_* = 0`!
-    Evaluates 3rd-order Iyer-Will WKB quantization `Q_0 / sqrt(-2 Q_2) + Lambda_2 + Lambda_3 = i (n + 1/2)`
+    Evaluates 2nd-order Schutz-Will / Iyer-Will WKB quantization `i Q_0 / sqrt(2 Q_2) - i Lambda_2 = n + 1/2`
     self-consistently via complex Secant/Newton iteration!
     """
     # Verify exact Carter metric determinant identity g_tt * g_pp - g_tp^2 = -(r^2 + a^2) on equator:
@@ -290,27 +290,18 @@ def _solve_carter_spinning_throat_qnm(a_star: float) -> dict[str, float]:
             q_sten[k_idx] = _q_at_r(rv)
 
         q0 = q_sten[3]
-        q2 = (-q_sten[0] + 12.0 * q_sten[1] - 39.0 * q_sten[2] + 56.0 * q_sten[3] - 39.0 * q_sten[4] + 12.0 * q_sten[5] - q_sten[6]) / (-6.0 * (drs ** 2))
-        # Standard central finite-difference stencils on uniform r_* step drs:
+        # 6th-order central finite-difference stencils on uniform r_* step drs:
         q2 = (2.0 * q_sten[0] - 27.0 * q_sten[1] + 270.0 * q_sten[2] - 490.0 * q_sten[3] + 270.0 * q_sten[4] - 27.0 * q_sten[5] + 2.0 * q_sten[6]) / (180.0 * (drs ** 2))
         q3 = (q_sten[0] - 8.0 * q_sten[1] + 13.0 * q_sten[2] - 13.0 * q_sten[4] + 8.0 * q_sten[5] - q_sten[6]) / (8.0 * (drs ** 3))
         q4 = (-q_sten[0] + 12.0 * q_sten[1] - 39.0 * q_sten[2] + 56.0 * q_sten[3] - 39.0 * q_sten[4] + 12.0 * q_sten[5] - q_sten[6]) / (6.0 * (drs ** 4))
         return q0, q2, q3, q4
 
     def _wkb2_quantization_residual(w_c: complex) -> complex:
-        # Schutz-Will / Iyer-Will 2nd-order WKB condition for n = 0 (alpha = 1/2):
-        # i * Q0 / sqrt(2 * Q2) - Lambda_2 = 1/2,  where Q = w^2 - V => Q2 = -V'' > 0!
+        """Evaluates 2nd-order Iyer-Will (1987 PRD 35, 3621 Eq. 1.5a) WKB residual for n = 0 (alpha = 1/2)."""
         q0, q2, q3, q4 = _eval_q_and_tortoise_derivs(w_c)
         sq_2q2 = np.sqrt(2.0 * q2)
         if np.real(sq_2q2) < 0.0:
             sq_2q2 = -sq_2q2
-        # Iyer & Will (1987 PRD 35, 3621) Eq. (1.5a) for n = 0 (alpha = 1/2 => alpha^2 + 1/4 = 1/2):
-        # Note V^(k) = -Q^(k) for k >= 2, so V4 / V2 = Q4 / Q2 and (V3)^2 / (V2)^3 = -(Q3)^2 / (Q2)^3?
-        # Wait: V'' = -Q2 < 0 => -2 V'' = 2 Q2 > 0! In Iyer-Will:
-        # Lambda_2 = (1 / sqrt(-2 V2)) * [ (1/8)*(V4 / V2)*(1/4 + alpha^2) - (1/288)*(V3 / V2)^2 * (7 + 60*alpha^2) ]
-        # Since V4 / V2 = (-Q4)/(-Q2) = +Q4/Q2 and (V3 / V2)^2 = (-Q3 / -Q2)^2 = +(Q3/Q2)^2:
-        # Iyer & Will (1987 PRD 35, 3621) Eq. (1.5a): Q_0 = delta_re_w2 - i * sqrt(2 Q_2) * (n + 1/2 + Lambda_3),
-        # so 1j * Q_0 / sqrt(2 Q_2) = 1j * (delta_re_w2 / sqrt(2 Q_2)) + (1/2 + Lambda_3):
         lam2_re = (1.0 / sq_2q2) * ((1.0 / 8.0) * (q4 / q2) * 0.5 - (1.0 / 288.0) * ((q3 / q2) ** 2) * 22.0)
         return (1j * q0 / sq_2q2) - (1j * lam2_re) - 0.5
 
@@ -676,11 +667,14 @@ def run_spsft_kerr_throat_qnm_and_ppn_benchmark(
     all_passed = all(checks.values())
 
     payload: dict[str, Any] = {
-        "benchmark": "SPSFT Paper I Strong-Field & PPN Audit — All-Orders Carter Spinning Throat QNMs & Preferred-Frame PPN",
+        "benchmark": "SPSFT Paper I Strong-Field & PPN Audit — Retired Flat-Chart Carter Spinning Throat QNM Ablation & Preferred-Frame PPN",
         "target_journal": "SPSFT Paper I — Strong-Field Ringdown Spectroscopy & Background-Covariant Unimodular PPN",
+        "is_retired_flat_chart_ablation": True,
+        "horizonless_branch_ruled_out_by_gw250114": True,
+        "benchmark_passed_meaning": "ablation_characterization_completed",
+        "ablation_characterization_completed": all_passed,
         "g_bare": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
-        "k_free_parameters": 0,
         "benchmark_passed": all_passed,
         "wall_seconds": round(time.perf_counter() - t0, 3),
         "checks": checks,

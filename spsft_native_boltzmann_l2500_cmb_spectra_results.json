@@ -3,7 +3,6 @@
   "target_journal": "SPSFT Paper II \u2014 Cosmology, Wavefront Holonomy & Bayesian Null-Test",
   "g_bare": 0.0,
   "kappa_unc_si": 8.262209762563706e-45,
-  "k_free_parameters": 0,
   "camb_imported": false,
   "benchmark_passed": true,
   "wall_seconds": 34.887,
@@ -244,5 +243,7 @@
     }
   },
   "figure_path": "output/fig106_spsft_native_boltzmann_l2500_cmb_spectra.png",
-  "archive_sha256": "8ed01dae5d366d0abacca560a17bccc760571142456ad595344b12aff76c2cb8"
+  "archive_sha256": "c0688f258f42cbbce4ffdb9aa601aff6fad1518bf44720e0e1749ccee33d2a06",
+  "k_dark_matter_parameters": 0,
+  "k_nucleon_mass_anchors_disclosed": 1
 }

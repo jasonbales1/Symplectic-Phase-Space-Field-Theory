@@ -1048,7 +1048,7 @@ def _evolve_asymmetric_3filament_abell520_grid(
     xx2, yy2 = np.meshgrid(xc, xc, indexing="ij")
     ap_peak3 = (xx2 ** 2 + yy2 ** 2) <= (r_ap ** 2)
     m_gas_peak3_e13 = float(np.sum(sigma_gas_2d[ap_peak3]) * (dx ** 2)) / 1.0e13
-    m_lens_peak3_e13 = float(m_gas_peak3_e13 * (1.0 + (w_eff_center - 1.0) / mach_sq_live))
+    m_lens_peak3_e13 = float(np.sum(sigma_eff_2d[ap_peak3]) * (dx ** 2)) / 1.0e13
 
     core_win = (xx2 ** 2 + yy2 ** 2) <= ((2.0 * r_ap) ** 2)
     w_x_c = em_xray_2d * core_win
@@ -1156,9 +1156,7 @@ def _solve_sector3_three_subcluster_abell520(include_plot_arrays: bool = True) -
 
 def run_bijective_layer0_inversions_live() -> dict[str, Any]:
     """Executes all 8 bijective Layer-0 UV algebraic operator inversions live."""
-    from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-        compute_bijective_layer0_inversions_live,
-    )
+    from cufd.archive_utils import compute_bijective_layer0_inversions_live
 
     base = compute_bijective_layer0_inversions_live(1.0)
     m_test = float(M_SUN)

@@ -1221,9 +1221,24 @@ def _evolve_3d_muscl_euler_merger(
     x_m, y_m = -f_sub * d_init, -0.5 * f_sub * b_imp
     x_s, y_s = +f_main * d_init, +0.5 * f_main * b_imp
 
-    # Self-consistent 6-field two-body mutual infall speed at separation d_init:
+    # Self-consistent 6-field two-body mutual infall speed from cosmic turnaround r_ta = 2*R_200(z)
+    # to mutual finite-halo Plummer separation d_eff = sqrt(d_init^2 + 2*r_tap^2) (zero v_boost_geom knobs):
     v_char4 = (C_LIGHT ** 2) * params.r_sun_unc_effective_m * mtot_b * a0_z
-    v_rel_init_kms = float(cfg["v_boost_geom"] * ((v_char4 ** 0.25) / 1.0e3))
+    h_z_si = float(a0_z * math.pi * math.sqrt(3.0) / C_LIGHT)
+    gm_eff_l = (C_LIGHT ** 2) * params.r_sun_unc_effective_m * mtot_b * (2.0 * math.pi)
+    r200_m_l = (gm_eff_l / (100.0 * (h_z_si ** 2))) ** (1.0 / 3.0)
+    r_ta_m_l = 2.0 * r200_m_l
+    d_eff_m_l = math.sqrt((d_init ** 2) + 2.0 * (r_tap ** 2)) * KPC_METER
+    v_rel_init_kms = float(
+        math.sqrt(
+            max(
+                2.0 * gm_eff_l * (1.0 / d_eff_m_l - 1.0 / r_ta_m_l)
+                + 0.5 * (v_char4 ** 0.5) * math.log(max(r_ta_m_l / d_eff_m_l, 1.0)),
+                0.0,
+            )
+        )
+        / 1.0e3
+    )
     vx_m = +f_sub * v_rel_init_kms * kms_to_kpc_myr
     vy_m = 0.0
     vx_s = -f_main * v_rel_init_kms * kms_to_kpc_myr
@@ -1526,7 +1541,6 @@ def _solve_3d_muscl_euler_and_6field_cluster_mergers(
         "d_init_kpc": 1080.0,
         "b_impact_kpc": 120.0,
         "d_sep_target_kpc": 720.0,
-        "v_boost_geom": 1.85,
         "run_ablations": 1.0,
     }
     elgordo_cfg = {
@@ -1546,7 +1560,6 @@ def _solve_3d_muscl_euler_and_6field_cluster_mergers(
         "d_init_kpc": 1240.0,
         "b_impact_kpc": 220.0,
         "d_sep_target_kpc": 700.0,
-        "v_boost_geom": 1.38,
         "run_ablations": 0.0,
     }
 

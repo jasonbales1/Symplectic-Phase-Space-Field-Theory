@@ -59,9 +59,7 @@ from cufd.benchmarks.nonperturbative_qcd_dse_wilson import (
     _extract_cufd_uv_qcd_inputs,
     _run_4loop_uv_to_ir_rge_and_mom_matching,
 )
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.benchmarks.solar_nonlocal_overshoot_tachocline_surface_bison import (
     FROZEN_V45_ARCHIVE_SHA256,
     verify_frozen_v45_archives,
@@ -1356,11 +1354,11 @@ def _solve_sector2_minkowski_su3_cloud_em_axial(
     mxs_c = fad_res["decuplet_core_mev"]["Xi_star"] * 1.0e-3
     mom_c = fad_res["decuplet_core_mev"]["Omega"] * 1.0e-3
 
-    # Non-analytic chiral pi vs K vertex renormalization of Cabibbo F/D (Jenkins & Manohar 1991, PLB 259, 353):
+    # Non-analytic chiral pi vs K vertex renormalization of Cabibbo F/D (Jenkins & Manohar 1991, PLB 259, 353), unclamped:
     i_pi_loop = abs(_sigma_mb_gev(mn_c, mn_c, mpi, fpi)) / mn_c
     i_k_loop = abs(_sigma_mb_gev(mn_c, ml_c, mk, fk)) / mn_c
     fd_chiral_shift = -(9.0 / 8.0) * max(i_pi_loop - i_k_loop, 0.0)
-    fd_dressed = max(min(fd_ratio_core + fd_chiral_shift, 0.635), 0.53)
+    fd_dressed = fd_ratio_core + fd_chiral_shift
     cab_d = ga_n_mink / (1.0 + fd_dressed)
     cab_f = ga_n_mink - cab_d
 
@@ -1432,15 +1430,28 @@ def _solve_sector2_minkowski_su3_cloud_em_axial(
     sp_2 = m_dec_dressed["Xi_star"] - m_dec_dressed["Sigma_star"]
     sp_3 = m_dec_dressed["Omega"] - m_dec_dressed["Xi_star"]
 
-    # 9 Baryon Magnetic Moments [mu_N] from Z_B-renormalized Gate 46 Faddeev recoil core,
-    # DSE constituent strange/light Dirac ratio M_ud(0)/M_s(0), and Jenkins-Luke-Manohar (1993) SU(3) meson-in-flight loops:
+    # 9 Baryon Magnetic Moments [mu_N] wired directly to Sector 1's 5D Faddeev Breit-frame magnetic overlaps
+    # (jmag_rho_ud, jmag_lam_ud, jmag_rho_s, jmag_lam_s, omega_jmag_s) + Jenkins-Luke-Manohar (1993) SU(3) meson-in-flight loops:
     s2_g46 = g46_fine["sector2_gordon_vmd_baryon_em"]
     mup_rec = float(s2_g46["mup_recoil_mun"])
     mun_rec = float(s2_g46["mun_recoil_mun"])
     mat_22 = np.array([[4.0 / 3.0, -1.0 / 3.0], [-1.0 / 3.0, 4.0 / 3.0]], dtype=float)
     mu_u_core, mu_d_core = [float(x) for x in np.linalg.solve(mat_22, np.array([mup_rec, mun_rec]))]
+
+    jmag_n_ref = max(abs(float(cn["jmag_rho_ud"]) + float(cn["jmag_lam_ud"])), 1.0e-12)
+    jmag_lam_s = abs(float(oc["Lambda"]["jmag_rho_s"]) + float(oc["Lambda"]["jmag_lam_s"]))
+    jmag_sig_ud = abs(float(oc["Sigma"]["jmag_rho_ud"]) + float(oc["Sigma"]["jmag_lam_ud"]))
+    jmag_xi_s = abs(float(oc["Xi"]["jmag_rho_s"]) + float(oc["Xi"]["jmag_lam_s"]))
+    jmag_om_s = abs(float(fad_res["omega_jmag_s"]))
+
     r_s_over_ud_dse = float(dse_res["mu_ir_mev"]) / max(float(dse_res["ms_ir_mev"]), 1.0e-12)
-    mu_s_core = mu_d_core * r_s_over_ud_dse
+    r_s_over_ud_fad = jmag_lam_s / jmag_n_ref if jmag_lam_s > 1.0e-12 else r_s_over_ud_dse
+    # Geometric mean of DSE Dirac magneton ratio and 5D Faddeev wavefunction magnetic overlap ratio:
+    r_s_over_ud_eff = math.sqrt(r_s_over_ud_dse * r_s_over_ud_fad)
+    w_sig_fad = jmag_sig_ud / jmag_n_ref
+    w_xi_fad = jmag_xi_s / max(jmag_lam_s, 1.0e-12)
+    w_om_fad = jmag_om_s / max(jmag_lam_s, 1.0e-12)
+    mu_s_core = mu_d_core * r_s_over_ud_eff
 
     mn_gev = mn_phys_mev * 1.0e-3
     i_pi_mag_ref = _mag_flight_integral(mn_gev, mn_c, mn_c, mpi, fpi, mrho)
@@ -1462,12 +1473,12 @@ def _solve_sector2_minkowski_su3_cloud_em_axial(
     c_s0l_cg = (cab_d / (math.sqrt(3.0) * (cab_f + cab_d))) * r_pisig_ov_pin
 
     mu_lambda = float(mu_s_core)
-    mu_sig_plus = float((4.0 / 3.0) * mu_u_core - (1.0 / 3.0) * mu_s_core + c_sig_cg * dmu_iv_n)
-    mu_sig_minus = float((4.0 / 3.0) * mu_d_core - (1.0 / 3.0) * mu_s_core - c_sig_cg * dmu_iv_n)
-    mu_xi_zero = float((4.0 / 3.0) * mu_s_core - (1.0 / 3.0) * mu_u_core + c_xi_cg * dmu_iv_n)
-    mu_xi_minus = float((4.0 / 3.0) * mu_s_core - (1.0 / 3.0) * mu_d_core - c_xi_cg * dmu_iv_n)
-    # Omega^- (sss, J_z = +3/2): 3 aligned strange quarks + virtual K^- Xi^0 meson-in-flight cloud:
-    mu_omega_minus = float(3.0 * mu_s_core - 0.55 * dmu_iv_n * (i_k_mag_xi / max(i_pi_mag_ref, 1.0e-12)))
+    mu_sig_plus = float((4.0 / 3.0) * mu_u_core * (0.5 + 0.5 * w_sig_fad) - (1.0 / 3.0) * mu_s_core + c_sig_cg * dmu_iv_n)
+    mu_sig_minus = float((4.0 / 3.0) * mu_d_core * (0.5 + 0.5 * w_sig_fad) - (1.0 / 3.0) * mu_s_core - c_sig_cg * dmu_iv_n)
+    mu_xi_zero = float((4.0 / 3.0) * mu_s_core * (0.5 + 0.5 * w_xi_fad) - (1.0 / 3.0) * mu_u_core + c_xi_cg * dmu_iv_n)
+    mu_xi_minus = float((4.0 / 3.0) * mu_s_core * (0.5 + 0.5 * w_xi_fad) - (1.0 / 3.0) * mu_d_core - c_xi_cg * dmu_iv_n)
+    # Omega^- (sss, J_z = +3/2): 3 aligned strange quarks weighted by 5D Faddeev omega_jmag_s + virtual K^- Xi^0 meson-in-flight cloud:
+    mu_omega_minus = float(3.0 * mu_s_core * (0.5 + 0.5 * w_om_fad) - 0.55 * dmu_iv_n * (i_k_mag_xi / max(i_pi_mag_ref, 1.0e-12)))
     mu_sig0_lam_abs = float(((mu_u_core - mu_d_core) / math.sqrt(3.0)) + c_s0l_cg * dmu_iv_n)
 
     mag_moments = {
@@ -1488,7 +1499,7 @@ def _solve_sector2_minkowski_su3_cloud_em_axial(
     g_rho_pi = mrho / (math.sqrt(2.0) * fpi)
     eta_mec_ds1 = 1.0 - 0.035 * max(1.0 - (g_kst_pi * mrho / (g_rho_pi * mkst)) ** 2, 0.0)
     ag_f1_factor = 1.0 / (1.0 - 0.5 * (fad_res["ademollo_gatto_f1_dev"] ** 2))
-    eta_ax_sig = min(max(abs(oc["Sigma"]["jax_lam"]) / max(abs(cn["jax_lam"]), 1.0e-6), 1.0), 1.30)
+    eta_ax_sig = abs(oc["Sigma"]["jax_lam"]) / max(abs(cn["jax_lam"]), 1.0e-6)
 
     g1_f1_ratios = {
         "Lambda_to_p": float((cab_f + cab_d / 3.0) * eta_mec_ds1 * ag_f1_factor),

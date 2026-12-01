@@ -66,9 +66,7 @@ from cufd.benchmarks.cufd_step24_actinide_superheavy_deformed_dirac_hfb_fission 
     FROZEN_V47_ARCHIVE_SHA256,
     verify_frozen_v47_archives,
 )
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import (
     ALPHA_EM_0_DERIVED,
     C_LIGHT,

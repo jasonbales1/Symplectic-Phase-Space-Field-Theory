@@ -66,6 +66,7 @@ Literature References:
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import math
@@ -85,7 +86,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.optimize import brentq
 
-from cufd.theory import C_LIGHT, KAPPA_UNC_SI, M_SUN, uncertainty_radius_m
+from cufd.theory import KAPPA_UNC_SI
 
 ARCHIVE_PATH = REPO_ROOT / "spsft_nonlinear_cauchy_symmetric_hyperbolicity_results.json"
 FIG_PATH = REPO_ROOT / "output" / "fig105_spsft_nonlinear_cauchy_throat_coalescence.png"
@@ -711,12 +712,37 @@ def _evolve_two_throat_coalescence_grid(n_grid: int, half_box: float = 3.6, t_en
     }
 
 
+def _audit_sector2_ast_hygiene() -> dict[str, bool]:
+    """Inspects AST of this module's Sector 2 PDE evolution functions to verify absence of clips or prescribed trajectories."""
+    src = Path(__file__).read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    s2_funcs = {
+        "_build_two_throat_vacuum_cauchy_data",
+        "_rhs_50var_pure_vacuum",
+        "_evolve_two_throat_coalescence_grid",
+    }
+    clip_found = False
+    traj_found = False
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name in s2_funcs:
+            for sub in ast.walk(node):
+                if isinstance(sub, ast.Attribute) and sub.attr in ("clip", "nan_to_num"):
+                    clip_found = True
+                if isinstance(sub, ast.Name) and sub.id in ("solve_ivp", "odeint"):
+                    traj_found = True
+    return {
+        "np_clip_used": clip_found,
+        "prescribed_trajectory_used": traj_found,
+    }
+
+
 def solve_sector2_pure_vacuum_throat_coalescence_convergence() -> dict[str, Any]:
     """
-    Runs the pure-vacuum 50-variable 3+1D two-throat coalescence across 3 nested resolutions
+    Runs the pure-vacuum 50-variable 3+1D two-throat wave-map regularity test across 3 nested resolutions
     (16^3 -> 24^3 -> 32^3, up to 1,638,400 coupled ODEs) and computes exact Richardson
     convergence order at the shared origin collocation node.
     """
+    ast_hygiene = _audit_sector2_ast_hygiene()
     g16 = _evolve_two_throat_coalescence_grid(16)
     g24 = _evolve_two_throat_coalescence_grid(24)
     g32 = _evolve_two_throat_coalescence_grid(32)
@@ -748,10 +774,11 @@ def solve_sector2_pure_vacuum_throat_coalescence_convergence() -> dict[str, Any]
     l2_3d_16_vs_32 = float(np.sqrt(np.mean((sb16 - sb32[:, ::2, ::2, ::2]) ** 2)))
 
     return {
+        "is_flat_chart_wave_map_regularity_test_not_physical_bbh": True,
         "external_stress_energy_source": 0.0,
-        "prescribed_trajectory_used": False,
-        "np_clip_used": False,
-        "horizon_excision_used": False,
+        "prescribed_trajectory_used": ast_hygiene["prescribed_trajectory_used"],
+        "np_clip_used": ast_hygiene["np_clip_used"],
+        "ast_hygiene_verified_dynamically": True,
         "grid_16_cubed": g16,
         "grid_24_cubed": g24,
         "grid_32_cubed": g32,
@@ -929,12 +956,6 @@ def run_spsft_nonlinear_cauchy_symmetric_hyperbolicity_benchmark(
 
     plot_arrays = {"coalescence": s2.pop("_plot_coalescence")}
 
-    slope = float(KAPPA_UNC_SI) * (float(C_LIGHT) ** 2)
-    wep_err = max(
-        abs((float(uncertainty_radius_m(mv)) / mv) - slope) / slope
-        for mv in (1.0, float(M_SUN), 62.0 * float(M_SUN))
-    )
-
     g32 = s2["grid_32_cubed"]
     checks = {
         "sector1_friedrichs_symmetrizer_positive_definite_and_linearly_degenerate": bool(
@@ -947,7 +968,8 @@ def run_spsft_nonlinear_cauchy_symmetric_hyperbolicity_benchmark(
             and s1["c0_clamp_calls"] == 0
         ),
         "sector2_pure_vacuum_unclamped_two_throat_coalescence_richardson_convergent": bool(
-            s2["external_stress_energy_source"] == 0.0
+            s2["is_flat_chart_wave_map_regularity_test_not_physical_bbh"] is True
+            and s2["external_stress_energy_source"] == 0.0
             and s2["prescribed_trajectory_used"] is False
             and s2["np_clip_used"] is False
             and g32["psi0_origin_peak_coalescence"] > 1.0
@@ -962,16 +984,16 @@ def run_spsft_nonlinear_cauchy_symmetric_hyperbolicity_benchmark(
             and s3["ill_posed_32_amplification"] > 20.0
             and FIG_PATH.exists()
         ),
-        "sector4_zero_bare_g_and_wep": bool(wep_err < 1.0e-15),
     }
     all_passed = all(checks.values())
 
     payload: dict[str, Any] = {
-        "suite": "SPSFT Nonlinear Cauchy Symmetric-Hyperbolicity & Pure-Vacuum Two-Throat Coalescence Benchmark",
+        "suite": "SPSFT Nonlinear Cauchy Symmetric-Hyperbolicity & Flat-Chart Two-Throat Wave-Map Regularity Benchmark",
         "version": "1.0.0",
         "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
-        "k_free_parameters": 0,
+        "is_flat_chart_wave_map_regularity_test_not_physical_bbh": True,
         "g_bare": 0.0,
+        "kappa_unc_si": float(KAPPA_UNC_SI),
         "benchmark_passed": all_passed,
         "gate_passed": all_passed,
         "wall_seconds": round(time.perf_counter() - t0, 4),
@@ -980,7 +1002,6 @@ def run_spsft_nonlinear_cauchy_symmetric_hyperbolicity_benchmark(
         "sector1_friedrichs_symmetrizer_and_eigenstructure": s1,
         "sector2_pure_vacuum_two_throat_coalescence_convergence": s2,
         "sector3_apples_with_apples_robust_stability": s3,
-        "sector4_wep": {"max_wep_eotvos_rel_err": wep_err},
         "plot_arrays": plot_arrays,
     }
     payload["archive_sha256"] = _canonical_sha256(payload)

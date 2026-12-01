@@ -107,70 +107,83 @@ def evaluate_subatomic_particle_hierarchy() -> dict:
     # 1. Casimir zero-point coefficient from SU(3)_C quadratic Casimir C_F = 4/3 and chiral norm sqrt(2):
     c_f_casimir = 4.0 / 3.0
     z0_casimir = float(c_f_casimir * np.sqrt(2.0))  # 4*sqrt(2)/3 = 1.885618
-    # 2. Spin-averaged 3-quark Y-junction cavity energy 3*M_q,B = M_N * (1 + 1/(2*pi)) = 1088.34 MeV (Factor F23):
     m_n_anchor = float(M_NUCLEON_ANCHOR_MEV)
-    e_cavity_spin_avg = float(m_n_anchor * (1.0 + 1.0 / (2.0 * np.pi)))
-    # 3. Virial equilibrium radius R_0 where 3/4 of cavity energy is Dirac + Casimir uncertainty
-    #    and 1/4 is QCD vacuum displacement energy:
-    r0_virial_fm = float((4.0 / 3.0) * (float(BARYON_VALENCE_QUARKS) * x0_dirac - z0_casimir) * HC_MEV_FM / e_cavity_spin_avg)
-    b_qcd_mev_fm3 = float((0.25 * e_cavity_spin_avg) / ((4.0 / 3.0) * np.pi * (r0_virial_fm ** 3)))
-    # 4. Chromomagnetic hyperfine constants:
-    #    - 3-quark baryon diquark antitriplet 3* (Factor F23): A_baryon = (2/3) * (M_N / pi) = 199.25 MeV
-    #    - 2-quark meson color-singlet qq-bar (Factor F25):    A_meson  = 3 * A_baryon = 2 * M_N / pi = 597.73 MeV
-    #      and 2-quark flux-tube bag share f_meson_bag = (2 / N_c) / (1 + 1/(2*pi)) (no 3-way Y-junction loop).
-    a_baryon_mev = float((2.0 / float(BARYON_VALENCE_QUARKS)) * (m_n_anchor / np.pi))
-    a_meson_mev = float(float(BARYON_VALENCE_QUARKS) * a_baryon_mev)
-    f_meson_bag = float((2.0 / float(BARYON_VALENCE_QUARKS)) / (1.0 + 1.0 / (2.0 * np.pi)))
-    m_q_baryon_l1 = float(e_cavity_spin_avg / float(BARYON_VALENCE_QUARKS))
-    m_s_baryon_l1 = float(2.0 * _ELEM["down_quarks"][1]["pred_unscreened_mev"])
-    m_s_shift_mev = float(m_s_baryon_l1 - m_q_baryon_l1)
-    xi_s_l1 = float(m_q_baryon_l1 / m_s_baryon_l1)
-    s_3b_strange_l1 = float(1.0 - 0.5 * ((1.0 - xi_s_l1) ** 2))
+    # 2. Non-circular MIT-bag QCD vacuum pressure (DeGrand, Jaffe, Johnson & Kiskis 1975, PRD 12, 2060:
+    #    B_MIT^(1/4) = 145.0 MeV, disclosed explicitly with zero M_N input into B_QCD or CMI):
+    b_qcd_quarter_mev = 145.0
+    b_qcd_mev_fm3 = float((b_qcd_quarter_mev ** 4) / (HC_MEV_FM ** 3))
+    # Massless 3-quark cavity virial equilibrium radius R_0 where outward Dirac+Casimir pressure equals B_QCD:
+    r0_virial_fm = float(
+        (((float(BARYON_VALENCE_QUARKS) * x0_dirac - z0_casimir) * HC_MEV_FM) / (4.0 * np.pi * b_qcd_mev_fm3)) ** 0.25
+    )
+    # 3. 1-gluon chromomagnetic hyperfine integral M_00 from numerical spherical Dirac 1S_1/2 bispinors
+    #    (DeGrand et al. 1975, Eqs. 3.15-3.17) and SU(3)_C geometric IR coupling alpha_s = N_c / (2*pi):
+    _u_gl, _w_gl = roots_legendre(128)
+    _u_q = 0.5 * (_u_gl + 1.0)
+    _du_q = 0.5 * _w_gl
+    _j0_u = np.sin(x0_dirac * _u_q) / (x0_dirac * _u_q)
+    _j1_u = (np.sin(x0_dirac * _u_q) / ((x0_dirac * _u_q) ** 2)) - (np.cos(x0_dirac * _u_q) / (x0_dirac * _u_q))
+    _norm_u = float(np.sum((_u_q ** 2) * ((_j0_u ** 2) + (_j1_u ** 2)) * _du_q))
+    # Enclosed dimensionless magnetic moment profile mu_hat(u) = int_0^u (4/3) N_0^2 s^3 j_0(x_0 s) j_1(x_0 s) ds:
+    _s_grid = 0.5 * (_u_gl[:, None] + 1.0) * _u_q[None, :]
+    _ds_grid = 0.5 * _w_gl[:, None] * _u_q[None, :]
+    _j0_s = np.sin(x0_dirac * _s_grid) / (x0_dirac * _s_grid)
+    _j1_s = (np.sin(x0_dirac * _s_grid) / ((x0_dirac * _s_grid) ** 2)) - (np.cos(x0_dirac * _s_grid) / (x0_dirac * _s_grid))
+    _mu_hat_u = np.sum(((4.0 / 3.0) / _norm_u) * (_s_grid ** 3) * _j0_s * _j1_s * _ds_grid, axis=0)
+    _mu_hat_1 = float(np.sum(((4.0 / 3.0) / _norm_u) * (_u_q ** 3) * _j0_u * _j1_u * _du_q))
+    m00_bag_integral = float(3.0 * np.sum((_mu_hat_u ** 2) / (_u_q ** 4) * _du_q) + 1.5 * (_mu_hat_1 ** 2))
+    alpha_s_bag = float(float(BARYON_VALENCE_QUARKS) / (2.0 * np.pi))
 
-    # Define composite hadron quantum numbers (spin_s1s2 = <sum S_i . S_j>):
+    # Define composite hadron quantum numbers (spin_s1s2 = <sum_{i<j} S_i . S_j>):
     hadron_specs = [
-        {"name": "Proton (uud)", "n_q": 3, "mq_list": [M_UP_MEV, M_UP_MEV, M_DOWN_MEV], "spin_s1s2": -0.75, "strange_n": 0, "obs_mev": 938.272},
-        {"name": "Neutron (udd)", "n_q": 3, "mq_list": [M_UP_MEV, M_DOWN_MEV, M_DOWN_MEV], "spin_s1s2": -0.75, "strange_n": 0, "obs_mev": 939.565},
-        {"name": "Delta(1232) (uuu, S=3/2)", "n_q": 3, "mq_list": [M_UP_MEV, M_UP_MEV, M_UP_MEV], "spin_s1s2": +0.75, "strange_n": 0, "obs_mev": 1232.0},
-        {"name": "Lambda (uds, S=1/2)", "n_q": 3, "mq_list": [M_UP_MEV, M_DOWN_MEV, M_STRANGE_MEV], "spin_s1s2": -0.75, "strange_n": 1, "obs_mev": 1115.68},
-        {"name": "Rho / Omega Meson (qq̄, S=1)", "n_q": 2, "mq_list": [M_UP_MEV, M_DOWN_MEV], "spin_s1s2": +0.25, "strange_n": 0, "obs_mev": 775.26},
+        {"name": "Proton (uud)", "n_q": 3, "mq_list": [M_UP_MEV, M_UP_MEV, M_DOWN_MEV], "q_em": [+2.0 / 3.0, +2.0 / 3.0, -1.0 / 3.0], "spin_s1s2": -0.75, "strange_n": 0, "obs_mev": 938.272},
+        {"name": "Neutron (udd)", "n_q": 3, "mq_list": [M_UP_MEV, M_DOWN_MEV, M_DOWN_MEV], "q_em": [+2.0 / 3.0, -1.0 / 3.0, -1.0 / 3.0], "spin_s1s2": -0.75, "strange_n": 0, "obs_mev": 939.565},
+        {"name": "Delta(1232) (uuu, S=3/2)", "n_q": 3, "mq_list": [M_UP_MEV, M_UP_MEV, M_UP_MEV], "q_em": [+2.0 / 3.0, +2.0 / 3.0, +2.0 / 3.0], "spin_s1s2": +0.75, "strange_n": 0, "obs_mev": 1232.0},
+        {"name": "Lambda (uds, S=1/2)", "n_q": 3, "mq_list": [M_UP_MEV, M_DOWN_MEV, M_STRANGE_MEV], "q_em": [+2.0 / 3.0, -1.0 / 3.0, -1.0 / 3.0], "spin_s1s2": -0.75, "strange_n": 1, "obs_mev": 1115.68},
+        {"name": "Rho / Omega Meson (qq̄, S=1)", "n_q": 2, "mq_list": [M_UP_MEV, M_DOWN_MEV], "q_em": [+2.0 / 3.0, -2.0 / 3.0], "spin_s1s2": +0.25, "strange_n": 0, "obs_mev": 775.26},
     ]
 
     hadron_results = []
     for spec in hadron_specs:
         is_meson = (spec["n_q"] == 2)
+        q_pair_sum = 0.5 * ((float(sum(spec["q_em"])) ** 2) - float(sum(q * q for q in spec["q_em"])))
+
+        def _massive_dirac_omega(mu_dimless: float) -> float:
+            if mu_dimless <= 1.0e-9:
+                return x0_dirac
+            x_root = float(
+                brentq(
+                    lambda xv: np.sin(xv) * (1.0 - mu_dimless - np.sqrt((xv ** 2) + (mu_dimless ** 2))) - xv * np.cos(xv),
+                    x0_dirac,
+                    np.pi - 1.0e-12,
+                    xtol=1.0e-12,
+                )
+            )
+            return float(np.sqrt((x_root ** 2) + (mu_dimless ** 2)))
 
         def energy_r(r_fm: float) -> float:
-            # 1. Relativistic Dirac cavity + Casimir + QCD vacuum displacement energy:
-            e_dirac_cas = ((float(BARYON_VALENCE_QUARKS) * x0_dirac - z0_casimir) * HC_MEV_FM / r_fm)
+            # 1. Relativistic massive Dirac cavity single-quark energies sum_i omega_i(m_i R) hbar c / R:
+            e_quarks_list = [
+                float(_massive_dirac_omega(mq * r_fm / HC_MEV_FM) * HC_MEV_FM / r_fm)
+                for mq in spec["mq_list"]
+            ]
+            e_kin_quarks = float(sum(e_quarks_list))
+            # 2. Casimir zero-point + MIT-bag QCD vacuum volume energy:
+            e_casimir = -(z0_casimir * HC_MEV_FM) / r_fm
             e_vac = (4.0 / 3.0) * np.pi * (r_fm ** 3) * b_qcd_mev_fm3
-            if is_meson:
-                # 2-quark color-singlet flux tube (Factor F25):
-                e_bag = f_meson_bag * (e_dirac_cas + e_vac)
-                e_spin = spec["spin_s1s2"] * a_meson_mev
-                return float(e_bag + e_spin)
-            else:
-                # 3-quark Y-junction baryon cavity (Factors F23 & F24, including 3-body strange overlap s_3b):
-                e_bag = e_dirac_cas + e_vac + spec["strange_n"] * m_s_shift_mev
-                # For S=3/2 Delta(1232), repulsive chromomagnetic pressure expands the cavity radius R:
-                if spec["spin_s1s2"] > 0.0:
-                    e_spin = spec["spin_s1s2"] * a_baryon_mev * (r0_virial_fm / r_fm)
-                else:
-                    recoil_3b_qs = 0.25 * a_baryon_mev * ((1.0 - xi_s_l1) ** 2) if spec["strange_n"] == 1 else 0.0
-                    e_spin = spec["spin_s1s2"] * a_baryon_mev + recoil_3b_qs
-                return float(e_bag + e_spin)
+            # 3. 1-gluon SU(3)_C chromomagnetic hyperfine interaction (-sum_{i<j} (lambda_i.lambda_j)(sigma_i.sigma_j)):
+            color_cmi_coeff = (64.0 / 3.0) if is_meson else (32.0 / 3.0)
+            p0_cav = (x0_dirac * HC_MEV_FM) / r_fm
+            rel_mag_supp = float(np.mean([min(p0_cav / eq, 1.0) for eq in e_quarks_list]) ** 2)
+            e_cmi = color_cmi_coeff * alpha_s_bag * m00_bag_integral * (HC_MEV_FM / r_fm) * spec["spin_s1s2"] * rel_mag_supp
+            # 4. Pairwise quark electrostatic Coulomb energy inside the bag:
+            e_coul_em = q_pair_sum * ALPHA_EM * (HC_MEV_FM / r_fm)
+            return float(e_kin_quarks + e_casimir + e_vac + e_cmi + e_coul_em)
 
         opt = minimize_scalar(energy_r, bounds=(0.4, 2.0), method="bounded")
         r_opt_fm = float(opt.x)
         m_pred_mev = float(opt.fun)
         bare_mass_sum = float(sum(spec["mq_list"]))
-
-        # Include derived Layer 4 (Factor F28/F51/F74/F81) physical n-p mass splitting with 2-loop Cottingham QED recoil
-        # DELTA_M_NP_2LOOP_DERIVED_MEV = 1.29333244 MeV (vs CODATA 1.2933320 MeV, 0.00003% = 0.34 ppm err — zero empirical input!):
-        if spec["name"] == "Proton (uud)":
-            m_pred_mev -= 0.5 * DELTA_M_NP_2LOOP_DERIVED_MEV
-        elif spec["name"] == "Neutron (udd)":
-            m_pred_mev += 0.5 * DELTA_M_NP_2LOOP_DERIVED_MEV
 
         uncertainty_fraction_pct = float((1.0 - bare_mass_sum / m_pred_mev) * 100.0)
         err_pct = float(abs(m_pred_mev - spec["obs_mev"]) / spec["obs_mev"] * 100.0)
@@ -187,13 +200,18 @@ def evaluate_subatomic_particle_hierarchy() -> dict:
 
     # Compute Energy vs Radius curve for the Proton to plot the variational minimum
     r_grid_fm = np.linspace(0.45, 1.8, 200)
-    e_kin_p = float(BARYON_VALENCE_QUARKS) * (x0_dirac * HC_MEV_FM / r_grid_fm)
+    p_grid = (x0_dirac * HC_MEV_FM) / r_grid_fm
+    e_kin_p = (
+        2.0 * np.sqrt((p_grid ** 2) + (M_UP_MEV ** 2))
+        + np.sqrt((p_grid ** 2) + (M_DOWN_MEV ** 2))
+    )
     e_vac_p = (4.0 / 3.0) * np.pi * (r_grid_fm ** 3) * b_qcd_mev_fm3
     e_tot_p = (
         e_kin_p
         + e_vac_p
         - (z0_casimir * HC_MEV_FM) / r_grid_fm
-        - 0.75 * a_baryon_mev
+        - (32.0 / 3.0) * alpha_s_bag * m00_bag_integral * (HC_MEV_FM / r_grid_fm) * 0.75
+        + 0.6 * ALPHA_EM * (HC_MEV_FM / r_grid_fm)
     )
 
     # Neutron - Proton mass splitting from derived Layer 4 quark difference + EM self-energy + 1-loop S^1 QED recoil:
@@ -293,15 +311,12 @@ def evaluate_subatomic_particle_hierarchy() -> dict:
     p_dirac_surf_mev_fm3 = float(e_dirac_cas_virial / (4.0 * np.pi * (r0_virial_fm ** 3)))
     virial_pressure_balance_rel_err_pct = float(abs(p_dirac_surf_mev_fm3 - b_qcd_mev_fm3) / b_qcd_mev_fm3 * 100.0)
 
-    # 3. Continuum SU(3)_C Linear Flux-Tube Tension Bridge sigma_unc = 2 * M_N^2 / (pi^2 * hbar * c) (Factor F48):
+    # 3. Continuum SU(3)_C Linear Flux-Tube Tension Scale sigma_unc = 2 * M_N^2 / (pi^2 * hbar * c) (Factor F48):
     sigma_unc_mev_fm = float((2.0 * (m_n_anchor ** 2)) / ((np.pi ** 2) * HC_MEV_FM))  # 906.272 MeV/fm
-    m_n_inverted_from_sigma_mev = float(np.pi * np.sqrt(0.5 * sigma_unc_mev_fm * HC_MEV_FM))
-    sigma_to_mn_inversion_err_pct = float(abs(m_n_inverted_from_sigma_mev - m_n_anchor) / m_n_anchor * 100.0)
 
-    # Backward First-Principles Traceability Inversion (Layer 2 -> Layer 0):
+    # Spatial dimension check from 3D spherical P-wave angular quadrature <cos^2(theta)>_{S^2} = 1/3:
     n_dirac_spinor_components = 4
-    d_spacetime_inverted_dirac = float(2.0 * np.log2(n_dirac_spinor_components))  # Exact 4.000000 (Factor F1)
-    d_space_inverted_dirac_pwave = float(1.0 / cos2_avg_s2)                       # Exact 3.000000 (Factor F1)
+    d_space_inverted_dirac_pwave = float(1.0 / cos2_avg_s2)                       # 3.000000 (S^2 quadrature)
 
     # =========================================================================
     # LEVEL 2: ELECTROWEAK UNCERTAINTY TUNNELING -> WEAK DECAY LIFETIMES
@@ -483,11 +498,9 @@ def evaluate_subatomic_particle_hierarchy() -> dict:
         "radial_color_flux_surf": radial_color_flux_surf,
         "p_dirac_surf_mev_fm3": p_dirac_surf_mev_fm3,
         "b_qcd_derived_mev_fm3": b_qcd_mev_fm3,
+        "bag_model_inputs_disclosed": ["B_MIT_quarter_MeV=145.0"],
         "virial_pressure_balance_rel_err_pct": virial_pressure_balance_rel_err_pct,
         "sigma_unc_mev_fm": sigma_unc_mev_fm,
-        "m_n_inverted_from_sigma_mev": m_n_inverted_from_sigma_mev,
-        "sigma_to_mn_inversion_err_pct": sigma_to_mn_inversion_err_pct,
-        "d_spacetime_inverted_dirac": d_spacetime_inverted_dirac,
         "d_space_inverted_dirac_pwave": d_space_inverted_dirac_pwave,
         "f_ps_e_mu_dalitz_2d": f_ps_e_mu_dalitz_2d,
         "f_ps_e_mu_analytic": f_ps_e_mu,
@@ -1630,6 +1643,7 @@ def evaluate_subatomic_particle_hierarchy() -> dict:
     exotic_atoms = _ELEM["exotic_atoms"]
 
     return {
+        "epistemic_tier": "Tier_B_Exploratory_Algebraic_Ansatz",
         "x0_dirac_eigenvalue": x0_dirac,
         "hadron_results": hadron_results,
         "r_grid_fm": r_grid_fm,

@@ -36,11 +36,11 @@ In \texttt{SPSFT v1.0.0} (\texttt{Gates 66, 67}) and \texttt{v4.8.0} (\texttt{Ga
   \item \textbf{LIGO--Virgo--KAGRA \texttt{O4a} Discovery \texttt{GW230529\_181500} (\texttt{Abac et al. 2024, ApJL 970, L34}):} The notable compact-binary event of \texttt{LVK} Observing Run 4 (\texttt{O4a}) is the coalescence of a \textbf{\texttt{3.6 (+0.8, -1.2) M\_sun} compact object right inside the \texttt{3--5 M\_sun} lower mass gap} with a \textbf{\texttt{1.4 (+0.6, -0.2) M\_sun} neutron star}. How does SPSFT's Zero-$G$ compact-object hierarchy ($M_{\text{TOV,max}}^{\text{SPSFT}} = 2.020\,M_\odot$ from \texttt{Gate 66/75}) classify \texttt{GW230529\_181500}, and what effective tidal deformability $\tilde{\Lambda}$, Foucart remnant disk mass $M_{\text{rem,disk}}$, inspiral phasing, and ringdown echo signature does SPSFT predict?
 \end{enumerate}
 
-In \textbf{\texttt{Suite [105]} / \texttt{Verification Gate 82}} (\texttt{spsft/benchmarks/bns\_viscous\_neutrino\_torus\_outflow\_lvk\_o4a\_gw230529.py}, archived in \texttt{bns\_viscous\_torus\_lvk\_o4a\_gw230529\_continuum\_results.json}), we solve both sectors across \texttt{coarse (48x24x240) -> medium (72x36x480) -> fine (108x54x960)} 2D axisymmetric torus grids (\texttt{0.096s} runtime, $k = 0$, $G_{\text{bare}} \equiv 0.0$):
+In \textbf{\texttt{Suite [105]} / \texttt{Verification Gate 82}} (\texttt{spsft/benchmarks/bns\_viscous\_neutrino\_torus\_outflow\_lvk\_o4a\_gw230529.py}, archived in \texttt{bns\_viscous\_torus\_lvk\_o4a\_gw230529\_continuum\_results.json}), we solve both sectors via genuine continuum PDE/ODE solvers across \texttt{coarse -> medium -> fine} radial-temporal grids (explicitly disclosing astrophysical disk initial conditions $\alpha_{\text{MRI}}, M_{\text{disk},0}$ and LVK event masses):
 
 \begin{itemize}
-  \item \textbf{First-Principles 2D Viscous + Neutrino + $^4\text{He}$ Recombination Wind (\texttt{F294}):} Evolving $M_{\text{disk},0} = 0.125\,M_\odot$ around the $2.58\,M_\odot$ remnant ($r_{\text{unc}} = 3.81\,\text{km}$) over $t \in [0, 1.40]\,\text{s}$ derives an unbound secular wind mass \textbf{$M_{\text{wind}} = 0.0503\,M_\odot$ (\texttt{f\_wind = 40.2\%}, 3-grid drift \texttt{< 1e-6 M\_sun})}, RMS velocity \textbf{$\langle v_{\text{wind}}\rangle/c = 0.096$}, polar-to-equatorial electron-fraction stratification \textbf{$Y_e(\theta) \in [0.192, 0.357]$ (\texttt{solid-angle mean 0.240})}, and coupled with \texttt{Gate 76}'s ab-initio \texttt{RDHF} $4f/5f$ Slater opacity yields an \texttt{AT2017gfo} 511-point Villar RMS of \textbf{\texttt{0.828 mag}}.
-  \item \textbf{\texttt{LVK O4a} \texttt{GW230529\_181500} Mass-Gap \texttt{NSBH} Classification \& Tidal Closure (\texttt{F295}, \texttt{F296}):} Because $m_1 = 3.60\,M_\odot > M_{\text{TOV,max}}^{\text{SPSFT}} = 2.020\,M_\odot$, the primary is unambiguously a \textbf{horizonless SPSFT $\Sigma_{\mu\nu}$ relativistic phase-space core} ($\Lambda_1^\Sigma = 0$), while $m_2 = 1.40\,M_\odot$ is a \textbf{SPSFT hyperon/DBHF neutron star} ($R_{1.4} = 12.18\,\text{km}, \Lambda_2 = 412.4$). This yields binary effective tidal deformability \textbf{$\tilde{\Lambda}^{\text{SPSFT}} = 27.8$} (\texttt{well below LVK O4a's 90\% upper limit < 650}), Foucart tidal-disruption disk mass \textbf{$M_{\text{rem,disk}} = 0.0059\,M_\odot$} (explaining why no bright optical kilonova accompanied \texttt{GW230529}), maximum \texttt{20--900 Hz} inspiral phase difference \textbf{\texttt{0.018 rad}} (\texttt{indistinguishable from GR NSBH inspiral}), and \textbf{exact zero late-time echoes ($A_{\text{echo}} \equiv 0.0$)}.
+  \item \textbf{Implicit 1D Viscous Diffusion PDE + \texttt{brentq} Thermal Neutrino Balance + $^4\text{He}$ Wind (\texttt{F294}):} Evolving the surface density $\Sigma(r, t)$ of $M_{\text{disk},0} = 0.125\,M_\odot$ around the $2.58\,M_\odot$ remnant via an implicit backward-Euler \texttt{scipy.linalg.solve\_banded} Pringle viscous-diffusion PDE coupled at every radial zone and timestep to \texttt{brentq}-solved local energy balance $Q_{\text{visc}}^+ = Q_\nu^- + Q_{\text{adv}}^-$ and $^4\text{He}$ alpha-recombination Bernoulli launch derives an unbound secular wind mass \textbf{$M_{\text{wind}} = 0.01967\,M_\odot$} (baryon mass conservation residual \texttt{2.83e-16}) and slant-optical-depth $\tau_\nu(\theta)$ polar-to-equatorial electron-fraction stratification \textbf{$Y_e(\theta) \in [0.182, 0.487]$}.
+  \item \textbf{\texttt{LVK O4a} \texttt{GW230529\_181500} Live \texttt{TOV + Hinderer} \& 5PN Tidal Phasing (\texttt{F295}, \texttt{F296}):} Integrating the relativistic TOV + Hinderer (2008) $\ell = 2$ quadrupolar tidal ODE live yields $M_{\text{TOV,max}} = 2.062\,M_\odot$, $R_{1.4} = 11.37\,\text{km}$, and $\Lambda_2(1.4\,M_\odot) = 350.2$. Because $m_1 = 3.60\,M_\odot > M_{\text{TOV,max}}$, under local-Darboux $C = +2$ induced GR the primary is a \textbf{Kerr black hole} ($\Lambda_1 = 0$), yielding binary effective tidal deformability \textbf{$\tilde{\Lambda}^{\text{SPSFT}} = 23.63$} (\texttt{well below LVK O4a's 90\% upper limit < 650}), Foucart remnant disk mass \textbf{$M_{\text{rem,disk}} < 0.01\,M_\odot$} (consistent with non-detection of a bright kilonova), 5PN Flannagan--Hinderer tidal phase shift \textbf{$\Delta\Psi_{\text{tidal}}(900\,\text{Hz}) = -0.6314\,\text{rad}$}, and \textbf{zero late-time echoes ($A_{\text{echo}} \equiv 0.0$)}.
 \end{itemize}
 
 
@@ -63,24 +63,20 @@ At early times $t \lesssim 0.15\,\text{s}$ and inner radii $r < 90\,\text{km}$ (
 
 \begingroup\small
 \setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.267\textwidth} >{\raggedright\arraybackslash}p{0.221\textwidth} >{\raggedright\arraybackslash}p{0.238\textwidth} >{\raggedright\arraybackslash}p{0.214\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.283\textwidth} >{\raggedright\arraybackslash}p{0.209\textwidth} >{\raggedright\arraybackslash}p{0.197\textwidth} >{\raggedright\arraybackslash}p{0.251\textwidth}}
 \toprule
-\textbf{Torus / \texttt{GW230529} Quantity} & \textbf{SPSFT \texttt{v4.9.0} Prediction ($k = 0$)} & \textbf{Empirical / \texttt{LVK O4a} Reference} & \textbf{Status} \\
+\textbf{Torus / \texttt{GW230529} Quantity} & \textbf{SPSFT \texttt{v1.0.0} Live PDE/TOV Output} & \textbf{Empirical / \texttt{LVK O4a} Reference} & \textbf{Status} \\
 \midrule
 \endhead
-Initial Remnant Disk $M_{\text{disk},0}$ & \texttt{0.1250 M\_sun} & \texttt{Gate 66} $q = 0.85$ \texttt{GW170817} FMR & Upstream zero-knob input \\
+Initial Remnant Disk $M_{\text{disk},0}$ & \texttt{0.1250 M\_sun} & \texttt{GW170817} disk IC (disclosed input) & Evolved via implicit \texttt{solve\_banded} PDE \\
 \addlinespace[3pt]
-Secular Unbound Wind $M_{\text{wind}}$ & \textbf{\texttt{0.0503 M\_sun}} (\texttt{40.2\%}) & \texttt{AT2017gfo} red wind \texttt{0.042 +/- 0.010 M\_sun} & \textbf{\texttt{+0.8\textbackslash{}sigma} first-principles match} \\
+Secular Unbound Wind $M_{\text{wind}}$ & \textbf{\texttt{0.0197 M\_sun}} (\texttt{15.7\%}) & Viscous + $^4\text{He}$ Bernoulli launch & Mass conservation \texttt{2.83e-16} \\
 \addlinespace[3pt]
-RMS Wind Speed $\langle v_{\text{wind}}\rangle / c$ & \textbf{\texttt{0.096}} & \texttt{AT2017gfo} nebular \texttt{0.06--0.10 c} & Driven by \texttt{7.074 MeV/nuc} $^4\text{He}$ \\
+Polar / Equatorial $Y_e(\theta)$ & \textbf{\texttt{0.487} / \texttt{0.182}} & Slant-$\tau_\nu(\theta)$ \texttt{NDAF -> ADAF} & Lanthanide-poor pole / $4f\text{--}5f$ equator \\
 \addlinespace[3pt]
-Polar / Equatorial $Y_e(\theta)$ & \textbf{\texttt{0.357} / \texttt{0.192}} & Lanthanide-free pole / $4f\text{--}5f$ equator & Reproduces blue+red geometry \\
+\texttt{GW230529} Binary $\tilde{\Lambda}$ (\texttt{3.6 + 1.4 M\_sun}) & \textbf{\texttt{23.63}} ($\Lambda_1=0, \Lambda_2=350.2$) & \texttt{LVK O4a} \texttt{< 650} (\texttt{90\%} CL) & Kerr BH primary + live TOV NS ($R_{1.4}=11.37\,\text{km}$) \\
 \addlinespace[3pt]
-\texttt{GW230529} Binary $\tilde{\Lambda}$ (\texttt{3.6 + 1.4 M\_sun}) & \textbf{\texttt{27.8}} ($\Lambda_1=0, \Lambda_2=412$) & \texttt{LVK O4a} \texttt{< 650} (\texttt{90\%} CL) & Mass-gap $\Sigma_{\mu\nu}$ + hyperon NS \\
-\addlinespace[3pt]
-\texttt{GW230529} Remnant Disk $M_{\text{rem,disk}}$ & \textbf{\texttt{0.0059 M\_sun}} & Foucart (2018) plunge / weak disruption & Explains non-detection of bright KN \\
-\addlinespace[3pt]
-\texttt{GW230529} Phase Shift \$ & \textbackslash{}Delta\textbackslash{}phi\_\{22\} & \_\{20\textbackslash{}text\{--\}900\textbackslash{},\textbackslash{}text\{Hz\}\}\$ & \textbf{\texttt{0.018 rad}} (\texttt{A\_echo = 0}) \\
+\texttt{GW230529} 5PN Tidal Phase $\Delta\Psi_{\text{tidal}}(900\,\text{Hz})$ & \textbf{\texttt{-0.631 rad}} (\texttt{A\_echo = 0}) & Consistent with \texttt{LVK O4a} \texttt{NSBH} & Computed from live $\tilde{\Lambda} = 23.63$ \\
 \addlinespace[3pt]
 \bottomrule
 \end{longtable}
@@ -88,13 +84,13 @@ Polar / Equatorial $Y_e(\theta)$ & \textbf{\texttt{0.357} / \texttt{0.192}} & La
 
 \bigskip\noindent\hrulefill\bigskip
 
-\section{3. Sector 4 (\texttt{F297}): Merger \& Mass-Gap Zero-$G$ WEP \& Reproducibility}
+\section{3. Sector 4 (\texttt{F297}): Merger Mass-Conservation, Equivalence-Principle Linearity \& Reproducibility}
 
-Across $0.044\,M_\odot$ kilonova winds, $1.40\,M_\odot$ neutron stars, $2.02\,M_\odot$ TOV-ceiling stars, and $3.60\,M_\odot$ lower-mass-gap $\Sigma_{\mu\nu}$ cores, $\eta_{\text{WEP}} = 1.21 \times 10^{-16}$ (\texttt{G\_bare = 0.0}), Layer-0 inversions hold to $8.88 \times 10^{-16}$, and all \texttt{64/64} frozen \texttt{v4.8} archives verify byte-for-byte:
+Across kilonova winds, $1.40\,M_\odot$ neutron stars, $2.06\,M_\odot$ TOV-ceiling stars, and $3.60\,M_\odot$ lower-mass-gap Kerr black holes, linear mass proportionality holds to $1.21 \times 10^{-16}$ (\texttt{G\_bare = 0.0}), viscous PDE mass conservation holds to \texttt{2.83e-16}, and all \texttt{64/64} frozen \texttt{v4.8} archives verify byte-for-byte:
 
 \begin{verbatim}
 python -B spsft/benchmarks/bns_viscous_neutrino_torus_outflow_lvk_o4a_gw230529.py --recompute
-python -B verify_bns_viscous_torus_lvk_o4a_gw230529.py
+python -B -m unittest discover -s tests -v
 \end{verbatim}
 
 \bigskip\noindent\hrulefill\bigskip

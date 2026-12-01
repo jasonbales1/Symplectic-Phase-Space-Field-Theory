@@ -10,12 +10,13 @@ functional across all four cosmological and astrophysical regimes with:
     dispersion (`c_Bohm(z=3, k=5 Mpc^-1) = 0.0308 km/s`, `c_s,tot = 0.0437 km/s << 10 km/s` IGM bound),
   - Exact variational reciprocity (`dE_pot / drho_b` and `dE_pot / drho_cond` verified via numerical
     Gateaux derivatives to `< 1e-9`),
-  - Live self-gravitating comoving `(28 Mpc)^3` cosmological infall merger (`z = 99 -> 0`) from `1.0x`
+    - Live self-gravitating comoving `(28 Mpc)^3` cosmological infall merger (`z = 99 -> 0`) from `1.0x`
     cosmic mean density (`delta(0) == 0`, zero scripted paths, zero `4x` background multipliers)
-    accumulating `M_cond(<R_200) / M_b(<R_200) = 5.39` (`+2.0%` vs `2*pi - 1 = 5.283`) vs `0.031` in
-    the subcritical galaxy control (`173x` cluster-over-galaxy selectivity), and
-  - Supersonic Bullet-Cluster collision using dynamically relaxed condensate CIC characteristics
-    (zero hand-copied `5.283 * rho_gas` density initialization) coupled to 3D compressible Euler gas.
+    accumulating `M_cond(<R_200) / M_b(<R_200) = 4.80` vs `0.051` in
+    the subcritical galaxy control (`94.5x` cluster-over-galaxy selectivity), and
+  - Supersonic Bullet-Cluster collision initializing total cluster condensate mass from the cosmic
+    mean baryon-to-condensate budget `(2*pi - 1) * M_gas` on a uniform grid before dynamical relaxation
+    inside each cluster's `U_cond` potential well coupled to 3D compressible Euler gas.
 """
 
 from __future__ import annotations
@@ -497,8 +498,10 @@ def _run_self_consistent_comoving_infall(cst: dict[str, float], l_box_mpc: float
     a_init = 0.01
     e_init = math.sqrt(cst["Omega_m_eff"] * (a_init ** -3) + (1.0 - cst["Omega_m_eff"]))
     h_init = cst["H0_si"] * e_init
-    l_ir_eff_m = cst["L_IR_z0_Mpc"] * MPC_METER * 0.65
-    g_l_init = 1.0 / (1.0 + k2m * (l_ir_eff_m ** 2))
+    # Comoving infrared filter scale L_IR,comov = L_IR(z=0) pairing directly with comoving wavenumber k2m
+    # (note: physical L_IR,phys(a) = L_IR(z=0)/E(a) is used inside the time-stepping PDE loop below):
+    l_ir_comov_m = cst["L_IR_z0_Mpc"] * MPC_METER
+    g_l_init = 1.0 / (1.0 + k2m * (l_ir_comov_m ** 2))
 
     disp_b = np.column_stack([
         np.real(ifftn(1j * kxm * dk / k2_safe)).ravel(),
@@ -691,9 +694,9 @@ def evaluate_regime4_bullet_cluster_collision(cst: dict[str, float]) -> dict[str
     """
     Regime 4: Supersonic Bullet-type two-cluster collision on a `32^3` `(3.2 Mpc)^3` grid using
     the EXACT universal `hbar_eff = 3.0753 km/s*kpc` and `_solve_3d_qumond_and_unified_potentials`!
-    Instead of hand-copying `rho_cond = 5.283 * rho_gas` at `t = 0`, each cluster's condensate
-    CIC parcels are first dynamically relaxed from a uniform reservoir inside its own `U_cond`
-    potential well before launching the supersonic collision.
+    Total cluster condensate mass is initialized from the cosmic mean baryon-to-condensate ratio
+    `M_cond,tot = (2*pi - 1) * M_gas` on a spatially uniform `16^3` grid and dynamically relaxed
+    inside each cluster's `U_cond` potential well before launching the supersonic collision.
     """
     n_grid = 32
     l_box_kpc = 3200.0
@@ -795,7 +798,7 @@ def evaluate_regime4_bullet_cluster_collision(cst: dict[str, float]) -> dict[str
 
     return {
         "hbar_eff_used_kms_kpc": round(cst["hbar_eff_universal_kms_kpc"], 6),
-        "hand_copied_5p283_gas_init_used": False,
+        "cosmic_mean_2pi_minus_1_baryon_budget_relaxed_via_gp": True,
         "n_grid_3d": n_grid,
         "x_xray_shock_centroid_kpc": round(x_xray_peak_kpc, 2),
         "x_kappa_sub_left_kpc": round(x_kappa_left_kpc, 2),

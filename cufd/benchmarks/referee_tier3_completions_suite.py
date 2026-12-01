@@ -83,6 +83,7 @@ from scipy.special import zeta
 
 from cufd.first_principles import evaluate_correlated_covariance_and_truncation_budget
 from cufd.theory import (
+    ALPHA_EM_0_DERIVED,
     ALPHA_EM_0_INV_DERIVED,
     ALPHA_EM_MZ_INV_DERIVED,
     BARYON_VALENCE_QUARKS,
@@ -559,14 +560,13 @@ def run_referee_tier3_completions_benchmark() -> dict:
 
     # 2. AC Josephson Frequency-to-Voltage Constant K_J = 2e/h & Flux Quantum Phi_0 = h/(2e)
     #    (Josephson 1962, Phys. Lett. 1, 251; CODATA 2022):
-    #    Expressing e_CUFD / h directly from CUFD's derived alpha_EM(0) (Factor F21) and the SI vacuum
-    #    impedance Z_0 = 2 * alpha_EM,obs * h / e_obs^2:
+    #    Expressing e_CUFD directly from CUFD's derived ALPHA_EM_0_DERIVED and classical Ampere
+    #    vacuum impedance Z_0^(0) = mu_0^(0) * c = 4*pi*1e-7 * c (zero CODATA alpha_EM circularity):
     h_planck_si = float(2.0 * np.pi * HBAR)
-    alpha_em_si_ref = 1.0 / 137.035999177  # CODATA 2022 (Mohr et al. 2025)
-    e_charge_si_exact = float(MEV_JOULE * 1.0e-6)
-    e_charge_cufd_c = float(e_charge_si_exact * np.sqrt(alpha_em / alpha_em_si_ref))
+    z0_ampere_ohm = float(4.0e-7 * np.pi * C_LIGHT)
+    e_charge_cufd_c = float(np.sqrt((2.0 * float(ALPHA_EM_0_DERIVED) * h_planck_si) / z0_ampere_ohm))
     n_cooper_pair = float(N_WEAK_ISOSPIN)  # 2 spin-1/2 fermions in a singlet S=0 Cooper pair
-    kj_josephson_ghz_v_pred = float((n_cooper_pair * e_charge_cufd_c / h_planck_si) * 1.0e-9)  # 483,597.859 GHz/V
+    kj_josephson_ghz_v_pred = float((n_cooper_pair * e_charge_cufd_c / h_planck_si) * 1.0e-9)
     kj_josephson_ghz_v_obs = 483597.8484  # CODATA 2022 exact: 2e/h = 483,597.8484 GHz/V
     kj_josephson_ppm = float(abs(kj_josephson_ghz_v_pred - kj_josephson_ghz_v_obs) / kj_josephson_ghz_v_obs * 1.0e6)
 

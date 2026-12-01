@@ -1,7 +1,7 @@
 """
 Automated Vector-Typeset Release Monograph PDF Compiler for SPSFT v1.0.0
 ========================================================================
-Compiles all Markdown manuscripts in `export_latex.MANUSCRIPTS` (90 papers in SPSFT v1.0.0)
+Compiles all Markdown manuscripts in `export_latex.MANUSCRIPTS` (74 manuscripts in SPSFT v1.0.0)
 together with embedded diagnostic PNG figures and a clickable PDF Bookmark Outline
 into `output/SPSFT_v1_0_0_Complete_Monograph.pdf` using ReportLab + Pillow + pypdf.
 
@@ -73,7 +73,7 @@ def _clean_inline_markdown_for_reportlab(line: str) -> str:
 
 
 def build_complete_monograph_pdf(output_path: Path = PDF_OUTPUT_PATH) -> dict[str, Any]:
-    """Builds the unified SPSFT v1.0.0 PDF release monograph across all 85 registered manuscripts."""
+    """Builds the unified SPSFT v1.0.0 PDF release monograph across all 74 registered manuscripts."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     styles = getSampleStyleSheet()
 
@@ -153,12 +153,13 @@ def build_complete_monograph_pdf(output_path: Path = PDF_OUTPUT_PATH) -> dict[st
     story.append(Spacer(1, 0.8 * inch))
     story.append(p_cov)
     story.append(HRFlowable(width="100%", thickness=1.5, color=colors.HexColor("#0f2942"), spaceAfter=14))
+    n_png_total = len(list((REPO_ROOT / "output").glob("fig*.png")))
     story.append(
         Paragraph(
             "<b>Author:</b> Jason Bales (Independent Researcher)<br/>"
-            "<b>Release Version:</b> SPSFT v1.0.0 — Open Preprint Archival Monograph (G_bare = 0, Lambda_bare = 0, k = 0 Free Parameters)<br/>"
+            "<b>Release Version:</b> SPSFT v1.0.0 — Open Preprint Archival Monograph (G_bare = 0, Lambda_bare = 0; boundary &amp; nuisance inputs disclosed per sector)<br/>"
             f"<b>Compiled Corpus:</b> {len(MANUSCRIPTS)} Complete Core &amp; Technical Derivation Papers, "
-            "5 Standalone Open Preprints (SPSFT Preprint Series Papers I–V), and 107 Diagnostic Figures.",
+            f"5 Standalone Open Preprints (SPSFT Preprint Series Papers I–V), and {n_png_total} Diagnostic Figures.",
             sub_style,
         )
     )

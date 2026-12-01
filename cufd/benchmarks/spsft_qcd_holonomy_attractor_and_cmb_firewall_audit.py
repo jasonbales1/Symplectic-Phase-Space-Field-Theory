@@ -309,36 +309,45 @@ def solve_sector2_cmb_firewall_and_h0_covariance(q_freeze_pin: float) -> dict[st
     p_qcd = _eval_planck_pr3_plik_lite_613(m_qcd["dl_tt_len"], m_qcd["dl_te_len"], m_qcd["dl_ee_len"])
     p_qcd.pop("_plot_tt_bins", None)
 
-    # 2. Scan H_0 across [65.95, 69.25] km/s/Mpc for BOTH:
+    # Load 6-parameter LCDM plik_lite reference chi^2 and Paper V 3-pion ChPT H_0 bracket dynamically from archives:
+    nat_arch_path = REPO_ROOT / "spsft_native_boltzmann_l2500_cmb_spectra_results.json"
+    chi2_lcdm_ref = float(
+        json.loads(nat_arch_path.read_text(encoding="utf-8"))["documented_physics_constants"]["NATIVE_BOLTZMANN_CMB_BENCHMARKS"]["value"]["lcdm_6param_plik_lite_613_chi2"]
+    )
+    p4_arch_path = REPO_ROOT / "future_research" / "priority4_desitter_h0_omegab_results.json"
+    if p4_arch_path.exists():
+        p4_h0_ref = json.loads(p4_arch_path.read_text(encoding="utf-8"))["gate1_full_pion_triplet_zeldovich_H0"]["unique_full_pion_triplet_zeldovich_prediction"]
+    else:
+        from future_research.priority4_desitter_horizon_h0_and_omegab_audit import audit_gate1_full_pion_triplet_zeldovich_h0
+        p4_h0_ref = audit_gate1_full_pion_triplet_zeldovich_h0()["unique_full_pion_triplet_zeldovich_prediction"]
+    h0_chpt_mu = round(float(p4_h0_ref["H0_central_kms_Mpc"]), 2)
+    h0_chpt_sig = round(float(p4_h0_ref["sigma_NLO_ChPT_kms_Mpc"]), 2)
+
+    # 2. Scan H_0 across [h0_chpt_mu, 69.00] km/s/Mpc for BOTH:
     #    (a) Paper II Standalone Firewall (Planck/BBN empirical Omega_b h^2 = 0.02237, Omega_hol = (2*pi-1)*Omega_b, 0 DM params!)
-    #    (b) Paper V Derived Omega_b = 4/81 with Gaussian ChPT theoretical prior H_0 = 65.95 +- 2.00 km/s/Mpc!
-    h0_scan = np.array([65.95, 66.80, 67.40, 67.90, 68.30, 68.65, 69.00], dtype=float)
+    #    (b) Paper V Derived Omega_b = 4/81 with Gaussian ChPT theoretical prior H_0 = h0_chpt_mu +- h0_chpt_sig km/s/Mpc!
+    h0_scan = np.array([h0_chpt_mu, 66.80, 67.40, 67.90, 68.30, 68.65, 69.00], dtype=float)
     fw_chi2_scan = []
     fw_theta_scan = []
     p5_chi2_data_scan = []
     p5_chi2_tot_scan = []
 
-    best_fw_idx = 0
-    best_fw_models = []
-    best_p5_models = []
     om_b_p5 = float(OMEGA_BARYON_DERIVED)  # 4/81
 
-    for i_h, h0_v in enumerate(h0_scan):
+    for h0_v in h0_scan:
         hv = float(h0_v) / 100.0
         omb_fw = 0.02237 / (hv * hv)
         m_fw = solve_native_spsft_cmb_model(float(h0_v), omb_fw, chi_s1 * omb_fw, 300, 2700)
         p_fw = _eval_planck_pr3_plik_lite_613(m_fw["dl_tt_len"], m_fw["dl_te_len"], m_fw["dl_ee_len"])
         fw_chi2_scan.append(float(p_fw["chi2_613_total"]))
         fw_theta_scan.append(float(m_fw["100_theta_s"]))
-        best_fw_models.append((float(h0_v), omb_fw))
 
         m_v = solve_native_spsft_cmb_model(float(h0_v), om_b_p5, chi_s1 * om_b_p5, 300, 2700)
         p_v = _eval_planck_pr3_plik_lite_613(m_v["dl_tt_len"], m_v["dl_te_len"], m_v["dl_ee_len"])
         c2_d = float(p_v["chi2_613_total"])
-        c2_prior = ((float(h0_v) - 65.95) / 2.00) ** 2
+        c2_prior = ((float(h0_v) - h0_chpt_mu) / h0_chpt_sig) ** 2
         p5_chi2_data_scan.append(c2_d)
         p5_chi2_tot_scan.append(c2_d + c2_prior)
-        best_p5_models.append(float(h0_v))
 
     # Refine optimal H_0 via quadratic parabolic interpolation around scan minimum, then evaluate on FINE (420, 3800) grid!
     idx_fw = int(np.argmin(fw_chi2_scan))
@@ -355,13 +364,13 @@ def solve_sector2_cmb_firewall_and_h0_covariance(q_freeze_pin: float) -> dict[st
     p_fw_fine.pop("_plot_tt_bins", None)
     l_fw_fine = _eval_planck_pr4_and_act_lensing(m_fw_fine["dl_tt_len"], m_fw_fine["cl_ee_len"], m_fw_fine["cl_pp"])
 
-    # AIC & BIC comparison: 5-parameter SPSFT Firewall (eliminating Omega_c h^2) vs 6-parameter LCDM (chi2 = 584.40, N = 613):
-    delta_chi2_fw_vs_lcdm = float(p_fw_fine["chi2_613_total"] - 584.40)
+    # AIC & BIC comparison: 5-parameter SPSFT Firewall (eliminating Omega_c h^2) vs 6-parameter LCDM (N = 613):
+    delta_chi2_fw_vs_lcdm = float(p_fw_fine["chi2_613_total"] - chi2_lcdm_ref)
     delta_k_params = -1  # 5 vs 6 parameters (zero dark-matter parameter!)
     delta_aic_fw = delta_chi2_fw_vs_lcdm + 2.0 * delta_k_params
     delta_bic_fw = delta_chi2_fw_vs_lcdm + float(delta_k_params) * math.log(613.0)
 
-    # Refine optimal H_0 for Paper V ChPT prior (H_0 = 65.95 +- 2.00 km/s/Mpc) on FINE (420, 3800) grid:
+    # Refine optimal H_0 for Paper V ChPT prior on FINE (420, 3800) grid:
     idx_p5 = int(np.argmin(p5_chi2_tot_scan))
     if 0 < idx_p5 < len(h0_scan) - 1:
         c_quad_p5 = np.polyfit(h0_scan[idx_p5 - 1 : idx_p5 + 2], p5_chi2_tot_scan[idx_p5 - 1 : idx_p5 + 2], 2)
@@ -369,7 +378,7 @@ def solve_sector2_cmb_firewall_and_h0_covariance(q_freeze_pin: float) -> dict[st
     else:
         h0_p5_opt = float(h0_scan[idx_p5])
 
-    m_p5_raw = solve_native_spsft_cmb_model(65.95, om_b_p5, chi_s1 * om_b_p5, 420, 3800)
+    m_p5_raw = solve_native_spsft_cmb_model(h0_chpt_mu, om_b_p5, chi_s1 * om_b_p5, 420, 3800)
     p_p5_raw = _eval_planck_pr3_plik_lite_613(m_p5_raw["dl_tt_len"], m_p5_raw["dl_te_len"], m_p5_raw["dl_ee_len"])
     p_p5_raw.pop("_plot_tt_bins", None)
 
@@ -378,16 +387,16 @@ def solve_sector2_cmb_firewall_and_h0_covariance(q_freeze_pin: float) -> dict[st
     p_p5_opt.pop("_plot_tt_bins", None)
     l_p5_opt = _eval_planck_pr4_and_act_lensing(m_p5_opt["dl_tt_len"], m_p5_opt["cl_ee_len"], m_p5_opt["cl_pp"])
 
-    chpt_h0_pull_sigma = abs(h0_p5_opt - 65.95) / 2.00
+    chpt_h0_pull_sigma = abs(h0_p5_opt - h0_chpt_mu) / h0_chpt_sig
     chi2_p5_profiled_tot = float(p_p5_opt["chi2_613_total"]) + (chpt_h0_pull_sigma ** 2)
 
-    # Also compute exact 613x613 Sherman-Morrison covariance C_tot = C_plik + sigma_H0^2 * j_H0 j_H0^T around H_0 = 67.4:
+    # Also compute exact 613x613 Sherman-Morrison covariance C_tot = C_plik + sigma_H0^2 * j_H0 j_H0^T:
     x_data, blmin, blmax, bin_w, cov613, cho613 = _load_plik_raw_arrays()
     xm_p = _bin_plik_vector(m_p5_opt, blmin, blmax, bin_w) / (float(p_p5_opt["a_planck_best"]) ** 2)
     xm_0 = _bin_plik_vector(m_p5_raw, blmin, blmax, bin_w) / (float(p_p5_opt["a_planck_best"]) ** 2)
-    j_h0 = (xm_p - xm_0) / max(h0_p5_opt - 65.95, 1.0e-6)
+    j_h0 = (xm_p - xm_0) / max(h0_p5_opt - h0_chpt_mu, 1.0e-6)
     r_0 = x_data - xm_0
-    sig2_h0 = 4.00  # (2.00 km/s/Mpc)^2
+    sig2_h0 = h0_chpt_sig ** 2
     cinv_r0 = cho_solve(cho613, r_0)
     cinv_j = cho_solve(cho613, j_h0)
     # Sherman-Morrison: (C + s^2 j j^T)^{-1} r = C^{-1} r - s^2 C^{-1} j (j^T C^{-1} r) / (1 + s^2 j^T C^{-1} j):
@@ -439,6 +448,9 @@ def solve_sector2_cmb_firewall_and_h0_covariance(q_freeze_pin: float) -> dict[st
             "fw_chi2_scan": fw_chi2_scan,
             "p5_chi2_data_scan": p5_chi2_data_scan,
             "p5_chi2_tot_scan": p5_chi2_tot_scan,
+            "chi2_lcdm_ref": chi2_lcdm_ref,
+            "h0_chpt_mu": h0_chpt_mu,
+            "h0_chpt_sig": h0_chpt_sig,
             "ells": np.arange(30, 2501, dtype=int).tolist(),
             "dl_tt_fw": m_fw_fine["dl_tt_len"][30:2501].tolist(),
             "dl_tt_base": m_base["dl_tt_len"][30:2501].tolist(),
@@ -472,8 +484,6 @@ def _render_figure(s1: dict[str, Any], s2: dict[str, Any]) -> None:
 
     # Panel B: Scattering Rate Ratio Gamma(T) / H(T) Showing Freeze-Out Before BBN
     ax = axes[0, 1]
-    t_fine = np.geomspace(0.02, 500.0, 200)
-    # Re-evaluate lightweight analytic curve for plotting:
     ax.axvline(156.5, color="#c62828", lw=1.2, ls="--", label="Quark-Hadron $T_c = 156.5\\;\\mathrm{MeV}$")
     ax.axvline(s1["strong_piN_decoupling_T_MeV"], color="#1565c0", lw=1.6, label=f"Strong $\\pi N$ Freeze-Out ({s1['strong_piN_decoupling_T_MeV']:.2f} MeV)")
     ax.axvline(0.80, color="#6a1b9a", lw=1.2, ls=":", label="Weak $n \\leftrightarrow p$ Freeze-Out (0.80 MeV)")
@@ -490,10 +500,13 @@ def _render_figure(s1: dict[str, Any], s2: dict[str, Any]) -> None:
     # Panel C: Native Boltzmann plik_lite_v22 chi^2_613 vs H_0 (Firewall & Paper V ChPT Band)
     ax = axes[1, 0]
     pc = s2["_plot_cmb"]
+    c2_ref = float(pc["chi2_lcdm_ref"])
+    h_mu = float(pc["h0_chpt_mu"])
+    h_sig = float(pc["h0_chpt_sig"])
     ax.plot(pc["h0_scan"], pc["fw_chi2_scan"], "o-", color="#1565c0", lw=2.1, label="5-Param SPSFT Firewall ($\\Omega_{\\mathrm{hol}}=(2\\pi-1)\\Omega_b$)")
-    ax.plot(pc["h0_scan"], pc["p5_chi2_tot_scan"], "s--", color="#00897b", lw=1.9, label="Paper V $\\Omega_b=4/81$ + ChPT $65.95\\pm 2.0$ Prior")
-    ax.axhline(584.40, color="#c62828", lw=1.4, ls=":", label="6-Param $\\Lambda$CDM Reference ($584.40$)")
-    ax.axvspan(65.95 - 2.00, 65.95 + 2.00, color="#80cbc4", alpha=0.22, label="Paper V $1\\sigma_{\\mathrm{ChPT}}$ Band ($[63.95, 67.95]$)")
+    ax.plot(pc["h0_scan"], pc["p5_chi2_tot_scan"], "s--", color="#00897b", lw=1.9, label=f"Paper V $\\Omega_b=4/81$ + ChPT ${h_mu:.2f}\\pm {h_sig:.1f}$ Prior")
+    ax.axhline(c2_ref, color="#c62828", lw=1.4, ls=":", label=f"6-Param $\\Lambda$CDM Reference (${c2_ref:.2f}$)")
+    ax.axvspan(h_mu - h_sig, h_mu + h_sig, color="#80cbc4", alpha=0.22, label=f"Paper V $1\\sigma_{{\\mathrm{{ChPT}}}}$ Band ($[{h_mu - h_sig:.2f}, {h_mu + h_sig:.2f}]$)")
     ax.set_xlabel("Hubble Constant $H_0$ [km/s/Mpc]")
     ax.set_ylabel("Planck PR3 613-Bin $\\chi^2_{613}$")
     ax.set_ylim(560, 1450)

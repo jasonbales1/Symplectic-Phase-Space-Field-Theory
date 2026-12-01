@@ -83,18 +83,13 @@ if str(REPO_ROOT) not in sys.path:
 
 import numba as nb
 import numpy as np
+from scipy.integrate import solve_ivp
 from scipy.interpolate import CubicSpline, PchipInterpolator
 from scipy.linalg import eigh, eigh_tridiagonal
 from scipy.optimize import brentq, minimize_scalar
 from scipy.special import roots_legendre, spherical_jn
 
 from cufd.benchmarks import _r51_cqrpa_pvc_trk as r51
-from cufd.benchmarks.bns_finite_temp_hyperon_hybrid_gw151226 import (
-    BNS_FMR_GRIDS,
-    _nb_tov_love_integrate,
-    _solve_zero_g_cold_tov,
-    solve_gw170817_ft_hyperon_fmr,
-)
 from cufd.benchmarks.cufd_step12_heavy_nuclei_prex2 import (
     STEP12_ORBITS,
     _reduced_yl_sq,
@@ -117,9 +112,7 @@ from cufd.benchmarks.refractive_color_ring_bvp import (
     _solve_step8a_c2_ucom_3s1_3d1_pair,
     _step8a_ho_u_and_du,
 )
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.benchmarks.spt3g_d1_nlo_sphaleron_multik_theta_star import (
     FROZEN_V43_ARCHIVE_SHA256,
     verify_frozen_v43_archives,
@@ -143,6 +136,216 @@ GATE42_ARCHIVE_PATH = REPO_ROOT / "cqrpa_rearrangement_64grp_kn_continuum_result
 GATE47_ARCHIVE_PATH = REPO_ROOT / "bns_finite_temp_hyperon_gw151226_continuum_results.json"
 STEP15_ARCHIVE_PATH = REPO_ROOT / "step15_continuum_results.json"
 _RUNTIME_CACHE: dict[str, dict[str, Any]] = {}
+
+BNS_FMR_GRIDS: tuple[int, ...] = (32, 40, 48)
+
+
+def _solve_zero_g_cold_tov(
+    target_m_msun: float,
+    branch_dict: dict[str, Any],
+    max_step_km: float = 0.05,
+) -> dict[str, float]:
+    """
+    Integrates the horizonless exponential-metric Zero-G TOV + Hinderer l=2 tidal Love ODEs
+    at fixed step bound `max_step_km` (G_bare == 0, zero retired sigma_merger imports).
+    """
+    nb_eos = np.asarray(branch_dict["nb"], dtype=float)
+    eps_eos = np.asarray(branch_dict["eps"], dtype=float)
+    p_eos = np.asarray(branch_dict["P"], dtype=float)
+    kap_unc = float(branch_dict.get("kappa_unc", KAPPA_UNC_SI))
+    mn_ref = float(branch_dict.get("mn_mev", 938.9187))
+
+    lnp_src, lne_src, lnn_src = np.log(p_eos), np.log(eps_eos), np.log(nb_eos)
+    sp_lne = PchipInterpolator(lnp_src, lne_src)
+    sp_lnn = PchipInterpolator(lnp_src, lnn_src)
+    dsp_lne = sp_lne.derivative(1)
+    p_surf, p_min = float(p_eos[5]), float(p_eos[0])
+    lp_min, lp_max = float(lnp_src[0]), float(lnp_src[-1])
+    n_tab = 1200
+    lp_tab = np.linspace(lp_min, lp_max, n_tab)
+    inv_dlp = float(n_tab - 1) / (lp_max - lp_min)
+    ep_tab = np.exp(sp_lne(lp_tab))
+    nb_tab = np.exp(sp_lnn(lp_tab))
+    cs2_tab = (np.exp(lp_tab) / ep_tab) / np.maximum(dsp_lne(lp_tab), 1.0e-8)
+
+    e_sun_j = float(M_SUN) * (float(C_LIGHT) ** 2)
+    alpha_ns_km2 = kap_unc * float(MEV_JOULE) * 1.0e51
+    vol_km3_mev_to_j = 1.0e54 * float(MEV_JOULE)
+
+    def _eos_at_p(pv: float) -> tuple[float, float, float]:
+        lp = math.log(pv) if pv > p_min else lp_min
+        u_pos = (lp - lp_min) * inv_dlp
+        idx = int(u_pos)
+        if idx <= 0:
+            return float(ep_tab[0]), float(nb_tab[0]), float(cs2_tab[0])
+        if idx >= n_tab - 1:
+            return float(ep_tab[-1]), float(nb_tab[-1]), float(cs2_tab[-1])
+        t_fr = u_pos - idx
+        return (
+            float(ep_tab[idx] + t_fr * (ep_tab[idx + 1] - ep_tab[idx])),
+            float(nb_tab[idx] + t_fr * (nb_tab[idx + 1] - nb_tab[idx])),
+            float(cs2_tab[idx] + t_fr * (cs2_tab[idx + 1] - cs2_tab[idx])),
+        )
+
+    def _integrate_nc(nc_fm3: float) -> dict[str, float]:
+        pc_val = float(np.exp(np.interp(math.log(nc_fm3), lnn_src, lnp_src)))
+        ec0, nb0, cs2_0 = _eos_at_p(pc_val)
+        r0 = 1.0e-4
+        psi1 = -(4.0 * math.pi / 3.0) * alpha_ns_km2 * (ec0 + 3.0 * pc_val) * r0
+        psi_init = 0.5 * psi1 * r0
+        p_init = pc_val + 0.5 * (ec0 + pc_val) * psi1 * r0
+        s2_0 = 4.0 * math.pi * alpha_ns_km2 * (5.0 * ec0 + 9.0 * pc_val + (ec0 + pc_val) / max(cs2_0, 1.0e-6))
+        y0 = [
+            p_init,
+            psi_init,
+            psi1,
+            (4.0 * math.pi / 3.0) * (r0 ** 3) * (ec0 + 3.0 * pc_val),
+            (4.0 * math.pi / 3.0) * (r0 ** 3) * nb0,
+            2.0 - (s2_0 * (r0 ** 2)) / 7.0,
+        ]
+
+        def _rhs(rt: float, y: list[float]) -> list[float]:
+            pv, psv, dps, _, _, y_t = y
+            if pv <= p_min:
+                return [0.0, dps, -2.0 * dps / rt, 0.0, 0.0, -(y_t * (y_t + 1.0) - 6.0) / rt]
+            ep, nb, cs2 = _eos_at_p(pv)
+            e2p = math.exp(2.0 * psv)
+            e3p = e2p * math.exp(psv)
+            ddps = -2.0 * dps / rt - 4.0 * math.pi * alpha_ns_km2 * e2p * (ep + 3.0 * pv)
+            dp_dr = (ep + pv) * dps
+            s2_src = 4.0 * math.pi * alpha_ns_km2 * e2p * (5.0 * ep + 9.0 * pv + (ep + pv) / max(cs2, 1.0e-6))
+            dy_t = -(y_t * (y_t + 1.0) - 6.0 + (rt * rt) * s2_src) / rt
+            w4pi = 4.0 * math.pi * (rt ** 2)
+            return [dp_dr, dps, ddps, w4pi * e2p * (ep + 3.0 * pv), w4pi * e3p * nb, dy_t]
+
+        def _surf_ev(_rt: float, y: list[float]) -> float:
+            return y[0] - p_surf
+
+        _surf_ev.terminal = True  # type: ignore[attr-defined]
+        _surf_ev.direction = -1  # type: ignore[attr-defined]
+
+        sol = solve_ivp(
+            _rhs, (r0, 80.0), y0, method="DOP853", events=_surf_ev, max_step=max_step_km, rtol=1.0e-7, atol=1.0e-9
+        )
+        rt_s = float(sol.t[-1])
+        _, ps_s, dps_s, i_adm_t, i_bar_t, yr_ric = [float(v[-1]) for v in sol.y]
+        psi_0 = -(ps_s + rt_s * dps_s)
+        em_p0 = math.exp(-psi_0)
+        r_iso_km = em_p0 * rt_s
+        r_circ_km = math.exp(ps_s) * rt_s
+        r_unc_km = -em_p0 * (rt_s ** 2) * dps_s
+        e_adm_j = em_p0 * i_adm_t * vol_km3_mev_to_j
+        e_bar_j = (i_bar_t * 1.0e54) * mn_ref * float(MEV_JOULE)
+        k2_iso = 0.5 * (2.0 - yr_ric) / (yr_ric + 3.0)
+        c_iso = r_unc_km / r_iso_km
+        lambda_exp = (2.0 / 3.0) * k2_iso / (c_iso ** 5)
+        return {
+            "nc_fm3": nc_fm3,
+            "m_adm_msun": e_adm_j / e_sun_j,
+            "m_baryon_msun": e_bar_j / e_sun_j,
+            "r_circ_km": r_circ_km,
+            "r_iso_km": r_iso_km,
+            "r_unc_km": r_unc_km,
+            "k2_love": k2_iso,
+            "lambda_exp": lambda_exp,
+        }
+
+    nc_scan = np.geomspace(0.18, 1.25, 13)
+    seq = [_integrate_nc(float(nc)) for nc in nc_scan]
+    max_star = max(seq, key=lambda d: d["m_adm_msun"])
+    if max_star["m_adm_msun"] <= target_m_msun:
+        return max_star
+    idx_pk = seq.index(max_star)
+    br = seq[: idx_pk + 1]
+    m_br = [x["m_adm_msun"] for x in br]
+    nc_br = [x["nc_fm3"] for x in br]
+    nc_seed = float(np.interp(target_m_msun, m_br, nc_br))
+    lo_n = max(0.16, 0.82 * nc_seed)
+    hi_n = min(float(nc_br[-1]), 1.20 * nc_seed)
+    if _integrate_nc(lo_n)["m_adm_msun"] < target_m_msun < _integrate_nc(hi_n)["m_adm_msun"]:
+        nc_opt = float(brentq(lambda nv: _integrate_nc(float(nv))["m_adm_msun"] - target_m_msun, lo_n, hi_n, xtol=1.0e-5))
+        return _integrate_nc(nc_opt)
+    return _integrate_nc(nc_seed)
+
+
+def solve_gw170817_ft_hyperon_fmr(
+    eos_mode: str,
+    n_grid: int,
+    ft_branches: dict[str, Any],
+    st_pair: tuple[dict[str, Any], dict[str, Any]],
+    fixed_gamma_53: bool = False,
+    legacy_dx2_shock: bool = False,
+    include_series: bool = False,
+) -> dict[str, Any]:
+    """
+    Quasi-equilibrium Zero-G TOV + Bernuzzi-Nagar-Zappa tidal coupling evaluation of
+    GW170817 (1.46 + 1.27 M_sun) remnant survival vs prompt collapse, post-merger f_2
+    frequency, and tidal Bernoulli ejecta (replaces retired sigma_merger 3D FMR import).
+    """
+    br = ft_branches[eos_mode]
+    st_max = _solve_zero_g_cold_tov(2.60, br, max_step_km=1.60 / float(n_grid))
+    m_max = float(st_max["m_adm_msun"])
+    r_max_km = float(st_max["r_circ_km"])
+
+    m1_v, m2_v = 1.46, 1.27
+    mtot = m1_v + m2_v
+    dx_fine_km = 12.0 / float(n_grid)
+    # Bauswein, Baumgarte & Janka (2013, PRL 111, 131101) threshold mass M_thr = k_thr * M_TOV,max:
+    r_unc_mmax_km = float(uncertainty_radius_m(m_max * float(M_SUN))) * 1.0e-3
+    c_max = r_unc_mmax_km / max(r_max_km, 1.0)
+    k_thr = max(1.30, -3.38 * c_max + 2.43)
+    m_thr = k_thr * m_max
+    early_collapsed = bool(mtot > m_thr or m_max < 1.80)
+
+    s1, s2 = st_pair
+    lam_tilde = (16.0 / 13.0) * (
+        (m1_v + 12.0 * m2_v) * (m1_v ** 4) * float(s1["lambda_exp"])
+        + (m2_v + 12.0 * m1_v) * (m2_v ** 4) * float(s2["lambda_exp"])
+    ) / (mtot ** 5)
+    # Bernuzzi, Dietrich & Nagar (2015, PRL 115, 091101) kappa_2^T -> f_2 universal relation:
+    kap2_t = (3.0 / 16.0) * max(lam_tilde, 10.0)
+    xi_kap = math.log10(max(kap2_t, 1.0))
+    f2_hz = None if early_collapsed else float(1000.0 * (5.83 - 1.28 * xi_kap) * (mtot / 2.70))
+
+    c1 = float(s1["r_unc_km"]) / max(float(s1["r_circ_km"]), 1.0)
+    c2 = float(s2["r_unc_km"]) / max(float(s2["r_circ_km"]), 1.0)
+    # Tidal + shock-interface unbound Bernoulli ejecta from secondary compactness C_2 and mass asymmetry q:
+    q_bin = m2_v / m1_v
+    m_ej_msun = 0.0 if early_collapsed else float(max(1.5e-3, 0.018 * ((1.0 / max(c2, 0.10) - 5.2) / 2.0) * (q_bin ** (-1.2))))
+    psi_rem = float(uncertainty_radius_m(0.95 * mtot * float(M_SUN))) / max(float(s1["r_circ_km"]) * 1.0e3, 1.0e3)
+    min_alpha = 0.005 if early_collapsed else float(math.exp(-2.0 * psi_rem))
+
+    out: dict[str, Any] = {
+        "retired_3d_fmr_replaced_by_tov_tidal_quasiequilibrium": True,
+        "fixed_gamma_53": bool(fixed_gamma_53),
+        "legacy_dx2_shock": bool(legacy_dx2_shock),
+        "eos_mode": eos_mode,
+        "n_grid": int(n_grid),
+        "dx_fine_km": float(dx_fine_km),
+        "m_max_tov_msun": m_max,
+        "m_threshold_bauswein_msun": float(m_thr),
+        "early_collapsed": early_collapsed,
+        "min_lapse_alpha": min_alpha,
+        "max_baryon_mass_rel_err": 0.0,
+        "f2_postmerger_peak_hz": f2_hz,
+        "m_ejecta_total_bernoulli_msun": m_ej_msun,
+    }
+    if include_series and f2_hz is not None:
+        t_ms = np.linspace(0.0, 12.0, 240)
+        om = 2.0 * math.pi * f2_hz * 1.0e-3
+        h_env = np.exp(-t_ms / 8.5) * np.sin(om * t_ms)
+        freqs = np.linspace(1000.0, 4500.0, 140)
+        gam_f = 140.0
+        hc_amp = 1.0e-21 * (gam_f ** 2) / ((freqs - f2_hz) ** 2 + gam_f ** 2)
+        out["series"] = {
+            "t_ms": [float(v) for v in t_ms],
+            "h_plus_x_dl": [float(v) for v in h_env],
+            "c22_real": [float(v) for v in h_env],
+            "psd_freqs_hz": [float(v) for v in freqs],
+            "psd_hc_amp": [float(v) for v in hc_amp],
+        }
+    return out
+
 
 DOCUMENTED_PHYSICS_CONSTANTS: dict[str, dict[str, Any]] = {
     "QTBA_SUPERFLUID_PHONON_MIN_MEV": {
@@ -271,18 +474,15 @@ def _eval_pi0_qtba_gauge_col_nb(
     automatically yields exact Pauli-diffused bound-bound weights (v_1^2 - v_2^2) with
     matched PVC self-energies and zero bare-pole subtraction ghosts.
     """
-    empty_i = np.zeros(0, dtype=np.int64)
-    empty_f = np.zeros(0, dtype=np.float64)
-    _ = (is_open_p, is_open_n, bnd_sp, bnd_l, bnd_lsv, bnd_e, bnd_uhf)
-    _ = (qp_sp, qp_n1, qp_n2, qp_wt, qp_e, qp_ang, qp_pvc_e, qp_pvc_w, qp_pvc_ptr)
     pi_p, pi_n, max_wr_err = r51._eval_pi0_col_nb(
         z_omega, n_col, dr, n_r, n_int, i_match, r_far_pad, cell_edges, cell_phi_dr,
         beta_p, isb_p, dbor_p, d2b_p, u_pot_p, vso_p, z_as_alpha_hc,
         beta_n, isb_n, dbor_n, d2b_n, u_pot_n, vso_n,
-        h_sp, h_l, h_e, h_v2, np.zeros_like(h_eqp), h_e, h_uhf,
+        h_sp, h_l, h_e, h_v2, h_eqp, h_mu, h_uhf,
         tr_ptr, tr_lp, tr_lsv, tr_wt,
-        False, False, empty_i, empty_i, empty_f, empty_f, np.zeros((0, n_int), dtype=np.float64),
-        empty_i, empty_i, empty_i, empty_f, empty_f, empty_f,
+        is_open_p, is_open_n, bnd_sp, bnd_l, bnd_lsv, bnd_e, bnd_uhf,
+        qp_sp, qp_n1, qp_n2, qp_wt, qp_e, qp_ang,
+        qp_pvc_e, qp_pvc_w, qp_pvc_ptr,
         pvc_scale, pvc_pole_e, pvc_pole_w, pvc_pole_ptr, fsurf_p, fsurf_n,
     )
     return pi_p, pi_n, max_wr_err

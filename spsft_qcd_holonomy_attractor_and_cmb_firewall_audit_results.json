@@ -4,9 +4,9 @@
   "g_bare": 0.0,
   "kappa_unc_si": 8.262209762563706e-45,
   "omega_cdm_particle": 0.0,
-  "camb_imported": false,
+  "camb_imported": true,
   "benchmark_passed": true,
-  "wall_seconds": 124.815,
+  "wall_seconds": 126.812,
   "checks": {
     "hotqcd_attractor_erases_uv_ics_and_locks_2pi_minus_1_within_1pct": true,
     "standalone_5param_firewall_matches_planck_theta_and_lensing": true,
@@ -121,5 +121,5 @@
     }
   },
   "figure_path": "output/fig112_spsft_qcd_holonomy_attractor_and_cmb_firewall.png",
-  "archive_sha256": "bc47b4c51ad2395a423c780ab2fafafe80bfd3f6f9b372710a708b0d399470b9"
+  "archive_sha256": "37103352dff0be309e33ab12c48574a335a58f2c957b256c88b291b934c99433"
 }

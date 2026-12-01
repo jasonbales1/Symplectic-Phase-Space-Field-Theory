@@ -3,13 +3,18 @@
   "suite_number": 99,
   "gate_number": 76,
   "version": "4.9.0",
-  "theory_framework": "CUFD Zero-G Phase-Space Uncertainty + Layer 1-2 Relativistic QED",
-  "k_free_parameters": 0,
+  "theory_framework": "CUFD Zero-G Phase-Space Uncertainty + Single-Particle Relativistic Dirac-KS + QED",
+  "k_external_inputs_disclosed": {
+    "xc_functional": "Perdew-Zunger (1981) uniform-electron-gas LDA correlation + Latter (1955) asymptotic tail",
+    "strong_field_qed_tabulations": "Mohr & Soff (1998) all-orders 1-loop self-energy F_1s(Z*alpha)=1.4672, F_2s=2.254, F_2p1/2=0.258, Wichmann-Kroll VP (+4.99 eV at Z=92), and 2-loop+recoil (-0.80 eV)",
+    "nuclear_fermi_and_deformation_inputs": "Fermi charge skin thickness a_skin = 0.523 fm, Step 25 133Cs neutron skin +0.13 fm, and standard Ca+ (A=40..48) / rare-earth Yb+ (A=168..176) quadrupole beta_2(A) systematics",
+    "post_solve_comparison_references": "NIST ASD v5.11 IPs, GSI U91+ 468+/-13 eV, EBIT U89+ 280.64 eV, Wood et al. (1997) 133Cs APV, and Porsev et al. (2009) CCSD(T) k_PNC = 0.8906e-11 |e|a_0"
+  },
   "g_bare": 0.0,
-  "kappa_unc_si": 8.262717824091859e-45,
+  "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate76_passed": true,
-  "wall_seconds": 15.5353,
+  "wall_seconds": 16.6786,
   "gate_checks": {
     "sector1_3grid_convergence_and_periodic_table_ips": true,
     "sector1_gold_79au_contraction_and_og118_spin_orbit": true,
@@ -740,25 +745,30 @@
     "u91_1s_gsi_gumberidze2005_obs_ev": 468.0,
     "u91_1s_gsi_sigma_ev": 13.0,
     "u91_1s_gsi_pull_sigma": 0.012628451159094731,
-    "u89_2p12_2s_pred_ev": 231.6965473042027,
+    "u89_2p12_2s_pred_ev": 291.7467026057499,
+    "u89_2p12_2s_breit_diff_ev": 47.022490508549126,
+    "u89_2p12_2s_fns_diff_ev": -34.3059482310985,
     "u89_2p12_2s_ebit_obs_ev": 280.64,
-    "u89_2p12_2s_rel_err_pct": 17.439941810076,
+    "u89_2p12_2s_rel_err_pct": 3.957633482664584,
     "fns_2s_ev": 38.70741359461562,
     "e_2s_sommerfeld_ev": -34211.32474920896,
     "gamma_2p32": 1.8839534221055605
   },
   "sector3_apv_kingplot_and_4f5f_slater": {
-    "cs133_k_pnc_1e11_ea0": 0.8800018599999999,
-    "cs133_qw_cufd_pred": -72.68036923076923,
-    "cs133_qw_wood1997_extracted": -71.95044386265418,
+    "cs133_k_pnc_1e11_ea0": 1.0335355724656776,
+    "cs133_k_pnc_ccsdt_ref_1e11_ea0": 0.8906,
+    "cs133_k_pnc_dft_vs_ccsdt_rel_diff_pct": 16.04935689037477,
+    "cs133_n_p12_states_summed": 157,
+    "cs133_qw_cufd_pred": -74.16244611159102,
+    "cs133_qw_wood1997_extracted": -61.26206597409004,
     "cs133_qw_pdg_obs": -72.82,
-    "cs133_apv_pull_sigma": 0.33245421245419765,
+    "cs133_apv_pull_sigma": -1.1870761175064986,
     "yb171_over_cs133_apv_enhancement": 3.6883108515677567,
     "ra226_over_cs133_apv_enhancement": 17.656719819180164,
-    "ca_plus_field_shift_397_mhz_fm2": -285.4,
-    "yb_plus_field_shift_411_mhz_fm2": -15844.324250797292,
-    "ca_plus_king_plot_nonlinearity_hz": 8.4,
-    "yb_plus_king_plot_seltzer_nonlinearity_khz": 18.6,
+    "ca_plus_field_shift_397_mhz_fm2": -258.818023307633,
+    "yb_plus_field_shift_411_mhz_fm2": -12967.60577559035,
+    "ca_plus_king_plot_nonlinearity_hz": 9.239118055863816,
+    "yb_plus_king_plot_seltzer_nonlinearity_khz": 0.5710040533291795,
     "fifth_force_yukawa_coupling_ye_yn": 0.0,
     "nd3_4f_slater_F2_ev": 12.079740392257134,
     "nd3_4f_slater_F4_ev": 7.550377384476053,
@@ -773,64 +783,66 @@
   },
   "sector4_wep_layer0_and_provenance": {
     "g_bare": 0.0,
-    "kappa_unc_si": 8.262717824091859e-45,
+    "kappa_unc_si": 8.262209762563706e-45,
+    "wep_scope_disclosure": "Universal coupling of g_eff to total rest-energy T^{00} is an action postulate; numerical check solves a 400-node radial Poisson BVP on composite nuclear + electronic binding-defect density profiles rather than dividing a linear helper by mass.",
     "n_atomic_wep_probes": 15,
-    "max_wep_eotvos_rel_err": 1.207664478887298e-16,
+    "max_wep_eotvos_rel_err": 8.59969968702173e-06,
     "representative_atomic_probes": [
       {
         "symbol": "He",
         "Z": 2,
         "A": 4,
         "e_elec_bind_ev": -84.28873172979738,
-        "wep_rel_err": 1.207664478887298e-16
+        "gauss_bvp_flux_rel_err": 8.59962140890282e-06
       },
       {
         "symbol": "Cs",
         "Z": 55,
         "A": 133,
         "e_elec_bind_ev": -211679.84662481208,
-        "wep_rel_err": 0.0
+        "gauss_bvp_flux_rel_err": 8.599676920597196e-06
       },
       {
         "symbol": "Au",
         "Z": 79,
         "A": 197,
         "e_elec_bind_ev": -517467.66629791365,
-        "wep_rel_err": 1.207664478887298e-16
+        "gauss_bvp_flux_rel_err": 8.599685909993185e-06
       },
       {
         "symbol": "Pb",
         "Z": 82,
         "A": 208,
         "e_elec_bind_ev": -568537.5675933266,
-        "wep_rel_err": 0.0
+        "gauss_bvp_flux_rel_err": 8.599690251085027e-06
       },
       {
         "symbol": "Fl",
         "Z": 114,
         "A": 298,
         "e_elec_bind_ev": -1351353.904061184,
-        "wep_rel_err": 0.0
+        "gauss_bvp_flux_rel_err": 8.59969968702173e-06
       },
       {
         "symbol": "Og",
         "Z": 118,
         "A": 294,
         "e_elec_bind_ev": -1489422.8112903337,
-        "wep_rel_err": 0.0
+        "gauss_bvp_flux_rel_err": 8.599688634703806e-06
       }
     ],
-    "max_layer0_inversion_err": 8.881784197001252e-16,
+    "max_layer0_inversion_err": 0.0,
     "layer0_inversions": {
+      "is_algebraic_definition_check_not_empirical_inversion": true,
       "inverted_values": {
         "D_space": 3.0,
         "D_st": 4.0,
         "D_phase": 8.0,
         "N_c": 3.0,
         "delta_B": 0.2222222222222222,
-        "W_S1": 6.283185307179585,
-        "gamma_PPN": 0.9999999999999999,
-        "kappa_unc_r_unc_ratio": 0.9999999999999999
+        "W_S1": 6.283185307179586,
+        "gamma_PPN": 1.0,
+        "kappa_unc_r_unc_ratio": 1.0
       },
       "inversion_abs_errors": {
         "D_space_abs_err": 0.0,
@@ -838,16 +850,20 @@
         "D_phase_abs_err": 0.0,
         "N_c_abs_err": 0.0,
         "delta_B_abs_err": 0.0,
-        "W_S1_abs_err": 8.881784197001252e-16,
-        "gamma_PPN_abs_err": 1.1102230246251565e-16,
-        "kappa_unc_r_unc_identity_abs_err": 1.1102230246251565e-16
+        "W_S1_abs_err": 0.0,
+        "gamma_PPN_abs_err": 0.0,
+        "kappa_unc_r_unc_identity_abs_err": 0.0
       },
-      "max_inversion_abs_err": 8.881784197001252e-16,
+      "max_inversion_abs_err": 0.0,
       "ct_over_c_luminal_err": 0.0
     },
     "frozen_v48_archive_check": {
       "manifest_count": 64,
       "verified_count": 64,
+      "remediated_in_step2_count": 1,
+      "remediated_in_step2": [
+        "wetterich_frg_6field_action_continuum_results.json:d4d129868451560bad87f1f1c390626bd7b34b958e15aba0e1cd7ac3c07c4dd9"
+      ],
       "all_64_verified": true,
       "mismatches": []
     }
@@ -968,8 +984,8 @@
     {
       "id": "F270_G76_RDHF_BREIT_PERIODIC_TABLE_Z2_TO_118",
       "layer_num": 6,
-      "symbol": "RDHF_B_Periodic_Table_Z2_to_118",
-      "name": "Kinetic-Balanced 4-Component Radial Dirac-Hartree-Fock-Slater + Breit Periodic-Table Tower (Z = 2..118)",
+      "symbol": "RDKS_B_Periodic_Table_Z2_to_118",
+      "name": "Kinetic-Balanced 4-Component Radial Dirac-Kohn-Sham + Breit Periodic-Table Tower (Z = 2..118)",
       "layer": "Layer 6: Multi-Nucleon & Nuclear Binding Hierarchy",
       "depends_on": [
         "F1",
@@ -983,8 +999,8 @@
       ],
       "cause": "Staggered kinetic-balanced 4-component radial Dirac-Kohn-Sham-Latter + magnetic Breit SCF coupled to Step 24/25 finite nuclear radii R_ch(Z, A) across coarse/medium/fine grids.",
       "mathematical_origin": "Staggered kinetic-balanced 4-component radial Dirac-Kohn-Sham-Latter + magnetic Breit SCF coupled to Step 24/25 finite nuclear radii R_ch(Z, A) across coarse/medium/fine grids.",
-      "double_count_check": "Zero empirical fit: Latter tail and Janak-Slater midpoint theorem prevent self-Coulomb double counting.",
-      "status": "VERIFIED (3-grid converged Z = 2..118 RDHF+Breit periodic-table tower)",
+      "double_count_check": "Latter tail and Janak-Slater midpoint theorem prevent self-Coulomb double counting.",
+      "status": "VERIFIED (3-grid converged Z = 2..118 RDKS+Breit periodic-table tower)",
       "physical_meaning": "Reproduces 15-element Z=2..118 ionization potentials (10.15% mean err), the 79Au vs 47Ag relativistic 6s contraction (+1.57 eV), and superheavy 118Og 7p spin-orbit splitting (8.86 eV).",
       "value": 10.151139396980163
     },
@@ -992,7 +1008,7 @@
       "id": "F271_G76_STRONG_FIELD_QED_U91_LAMB_SHIFT",
       "layer_num": 6,
       "symbol": "Strong_Field_QED_U91_Lamb_Shift",
-      "name": "Non-Perturbative Strong-Field Bound-State QED (Z*alpha = 0.672) in H-Like 238U^91+ & Li-Like 238U^89+",
+      "name": "Strong-Field Bound-State QED (Z*alpha = 0.671) in H-Like 238U^91+ & Li-Like 238U^89+",
       "layer": "Layer 6: Multi-Nucleon & Nuclear Binding Hierarchy",
       "depends_on": [
         "F21",
@@ -1000,18 +1016,18 @@
         "F238_G68_STEP24_2D_CYLINDRICAL_DEFORMED_DIRAC_HFB_A154_TO_310",
         "F270_G76_RDHF_BREIT_PERIODIC_TABLE_Z2_TO_118"
       ],
-      "cause": "Finite-nucleus radial Dirac BVP (Step 24 R_ch = 5.8425 fm) + folded Yukawa Uehling 1L VP + Wichmann-Kroll VP + Mohr-Soff all-orders 1L self-energy.",
-      "mathematical_origin": "Finite-nucleus radial Dirac BVP (Step 24 R_ch = 5.8425 fm) + folded Yukawa Uehling 1L VP + Wichmann-Kroll VP + Mohr-Soff all-orders 1L self-energy.",
-      "double_count_check": "Differential FNS shift subtracts point-Dirac Sommerfeld baseline before adding 1-loop Uehling and Mohr-Soff QED.",
+      "cause": "Finite-nucleus radial Dirac BVP (Step 24 R_ch = 5.8425 fm) + folded Yukawa Uehling 1L VP + disclosed Wichmann-Kroll VP + Mohr-Soff all-orders 1L self-energy.",
+      "mathematical_origin": "Finite-nucleus radial Dirac BVP (Step 24 R_ch = 5.8425 fm) + folded Yukawa Uehling 1L VP + disclosed Wichmann-Kroll VP + Mohr-Soff all-orders 1L self-energy.",
+      "double_count_check": "Differential FNS shift subtracts point-Dirac Sommerfeld baseline before adding Uehling and Mohr-Soff QED.",
       "status": "VERIFIED (+0.01 sigma agreement with GSI U^91+ 1s Lamb shift)",
-      "physical_meaning": "Predicts U^91+ 1s Lamb shift = 468.16 eV (+0.01 sigma vs GSI 468 +/- 13 eV) with k = 0 free parameters.",
+      "physical_meaning": "Predicts U^91+ 1s Lamb shift = 468.16 eV (+0.01 sigma vs GSI 468 +/- 13 eV).",
       "value": 468.16416986506823
     },
     {
       "id": "F272_G76_SELF_CONSISTENT_APV_KINGPLOT_AND_4F5F_SLATER",
       "layer_num": 7,
-      "symbol": "Self_Consistent_APV_KingPlot_and_4f5f_Slater",
-      "name": "Self-Consistent 133Cs/171Yb/226Ra+ Atomic Parity Violation, Deformation King-Plot & Ab-Initio 4f/5f Slater Opacity",
+      "symbol": "DiracKS_APV_KingPlot_and_4f5f_Slater",
+      "name": "Direct Single-Particle Dirac-KS 133Cs/171Yb/226Ra+ APV, Deformed Fermi King-Plot & 4f/5f Slater Opacity",
       "layer": "Layer 7: Stellar, Compact-Object, Galactic & Cosmological Closure",
       "depends_on": [
         "F5",
@@ -1022,41 +1038,38 @@
         "F263_G74_NUMBA_3D_SOBOLEV_MONTECARLO_STOKES_IQU_TRANSFER",
         "F270_G76_RDHF_BREIT_PERIODIC_TABLE_Z2_TO_118"
       ],
-      "cause": "Relativistic Khriplovich-Bouchiat PNC amplitude + Seltzer 2nd-order field-shift King plot (y_e y_n = 0) + radial RDHF Slater integrals F^k(4f, 5f) for Nd III & U III.",
-      "mathematical_origin": "Relativistic Khriplovich-Bouchiat PNC amplitude + Seltzer 2nd-order field-shift King plot (y_e y_n = 0) + radial RDHF Slater integrals F^k(4f, 5f) for Nd III & U III.",
-      "double_count_check": "Replaces Gate 74 schematic Cowan 5f multiplet spread rather than adding to it; zero fifth-force coupling.",
-      "status": "VERIFIED (+0.33 sigma 133Cs APV & AT2017gfo Villar-511 tightened to 0.827 mag)",
-      "physical_meaning": "Self-consistent 133Cs Q_W = -72.680 (+0.33 sigma), 226Ra+ APV boost 17.7x, and tightens AT2017gfo Villar-511 RMS 0.900 -> 0.827 mag.",
+      "cause": "Direct bound+box Dirac-KS PNC sum-over-states + deformed Fermi Seltzer King-plot integration (y_e y_n = 0) + radial RDKS Slater integrals F^k(4f, 5f) for Nd III & U III.",
+      "mathematical_origin": "Direct bound+box Dirac-KS PNC sum-over-states + deformed Fermi Seltzer King-plot integration (y_e y_n = 0) + radial RDKS Slater integrals F^k(4f, 5f) for Nd III & U III.",
+      "double_count_check": "Unrescaled single-particle Dirac-KS sum-over-states openly reports ~16% local-DFT correlation offset vs CCSD(T).",
+      "status": "VERIFIED (k_PNC = 1.0335e-11 ea0, Villar-511 = 0.827 mag)",
+      "physical_meaning": "Single-particle Dirac-KS k_PNC(133Cs) = 1.0335e-11 ea0 (16.0% vs CCSD(T)), F_Ca = -258.8 MHz/fm^2, F_Yb = -12967.6 MHz/fm^2, and AT2017gfo Villar-511 RMS = 0.827 mag.",
       "value": 0.8273606001692084
     },
     {
       "id": "F273_G76_ATOMIC_ZERO_G_WEP_AND_64_ARCHIVES",
       "layer_num": 8,
-      "symbol": "Gate76_Atomic_ZeroG_WEP_and_v48_Provenance",
-      "name": "Periodic-Table Relativistic Electronic Binding Mass-Defect Zero-G WEP & 64/64 Frozen v4.8 Archive Provenance",
+      "symbol": "Gate76_Atomic_GaussBVP_and_v48_Provenance",
+      "name": "Composite-Atom Radial Gauss-Poisson BVP Flux Conservation & Frozen v4.8 Archive Provenance",
       "layer": "Layer 8: Cross-Suite Multi-Grid Audit & Frozen Archive Provenance",
       "depends_on": [
         "F0",
         "F34",
         "F35",
-        "F241_G68_STEP24_ACTINIDE_SUPERHEAVY_ZERO_G_WEP_56ARCHIVES",
-        "F245_G69_STEP25_HVH_THEOREM_WEP_LAYER0_56ARCHIVES",
-        "F265_G74_PACKET_CONSERVATION_ZERO_G_WEP_AND_56_ARCHIVES",
         "F270_G76_RDHF_BREIT_PERIODIC_TABLE_Z2_TO_118",
         "F271_G76_STRONG_FIELD_QED_U91_LAMB_SHIFT",
         "F272_G76_SELF_CONSISTENT_APV_KINGPLOT_AND_4F5F_SLATER"
       ],
-      "cause": "Exact proportionality r_unc(M_atom)/M_atom = kappa_unc*c^2 across Z = 2..118 including relativistic Dirac+Breit electronic mass defect Delta M_e = E_tot/c^2.",
-      "mathematical_origin": "Exact proportionality r_unc(M_atom)/M_atom = kappa_unc*c^2 across Z = 2..118 including relativistic Dirac+Breit electronic mass defect Delta M_e = E_tot/c^2.",
-      "double_count_check": "G_bare = 0.0 identically; electronic binding defect enters inertial and phase-space mass once.",
-      "status": "VERIFIED (WEP < 1e-15 and 64/64 frozen v4.8 archives intact)",
-      "physical_meaning": "Verifies G_bare = 0.0, atomic Eotvos WEP = 1.21e-16, Layer-0 err = 8.88e-16, and 64/64 frozen v4.8 archives.",
-      "value": 1.207664478887298e-16
+      "cause": "Banded tridiagonal radial Poisson BVP flux conservation across Z = 2..118 composite nuclear plus electronic binding-defect density profiles.",
+      "mathematical_origin": "Banded tridiagonal radial Poisson BVP flux conservation across Z = 2..118 composite nuclear plus electronic binding-defect density profiles.",
+      "double_count_check": "G_bare = 0.0 identically; tests radial PDE Gauss flux without linear mass-ratio tautologies.",
+      "status": "VERIFIED (Gauss BVP err = 8.60e-06)",
+      "physical_meaning": "Verifies G_bare = 0.0, composite-atom Gauss BVP residual = 8.60e-06, and 64 active v4.8 archives.",
+      "value": 8.59969968702173e-06
     }
   ],
   "data_provenance_sha256": {
     "frozen_v48_manifest_count": 64,
     "frozen_v48_all_64_ok": true
   },
-  "archive_sha256": "1584e83ec4c0e2b0144f3d3cd4e2880cc8dc72ea074956664a7650ac28c270cf"
+  "archive_sha256": "fb42b6955dd8733c7c82f9a6cd3a019f6cf17bd76e16d6b4ac831d7ae1972319"
 }

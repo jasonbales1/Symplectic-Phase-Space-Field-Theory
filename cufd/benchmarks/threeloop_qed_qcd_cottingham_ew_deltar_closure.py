@@ -39,22 +39,15 @@ if str(REPO_ROOT) not in sys.path:
 import numba
 import numpy as np
 
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import (
     ALPHA_EM_0_DERIVED,
     ALPHA_EM_MZ_INV_DERIVED,
-    C_LIGHT,
     HC_MEV_FM,
     KAPPA_UNC_SI,
     M_DOWN_IR_DERIVED_MEV,
-    M_ELECTRON_DERIVED_KG,
     M_ELECTRON_DERIVED_MEV,
-    M_NUCLEON_ANCHOR_KG,
-    M_SUN,
     M_UP_IR_DERIVED_MEV,
-    uncertainty_radius_m,
 )
 
 ARCHIVE_PATH = REPO_ROOT / "threeloop_qed_qcd_cottingham_ew_deltar_continuum_results.json"
@@ -222,7 +215,7 @@ def _solve_sector1_dispersive_cottingham_band(n_q: int, n_tau: int, mn_mev: floa
     }
 
 
-def _solve_sector2_threeloop_electroweak_deltar(n_disp: int, elem_ew: dict[str, Any], as_mz: float, as_mt: float) -> dict[str, Any]:
+def _solve_sector2_threeloop_electroweak_deltar(n_disp: int, elem_ew: dict[str, Any], as_mt: float) -> dict[str, Any]:
     """
     Standard 3-loop on-shell Electroweak Delta r (Sirlin 1980; Chetyrkin-Kuhn-Steinhauser 1995;
     Faisst et al. 2003; Awramik et al. 2004) WITH explicit non-perturbative hadronic vacuum
@@ -334,7 +327,6 @@ def run_threeloop_cottingham_and_ew_deltar_benchmark(
     g101 = json.loads((REPO_ROOT / "twoloop_chpt_p6_weinberg_cottingham_continuum_results.json").read_text(encoding="utf-8"))
     mn_had = float(g101["sector1_and_2_twoloop_p6_and_wsr_cottingham"]["mn_5d_faddeev_v53_mev"])
 
-    as_mz = 0.11792
     as_2gev = 0.3012
     as_mt = 0.1079
     elem_ew = {
@@ -348,7 +340,7 @@ def run_threeloop_cottingham_and_ew_deltar_benchmark(
     s2_grids: dict[str, Any] = {}
     for lbl, nq, nt, nd in COTTINGHAM_GRIDS:
         s1_grids[lbl] = _solve_sector1_dispersive_cottingham_band(nq, nt, mn_had, as_2gev)
-        s2_grids[lbl] = _solve_sector2_threeloop_electroweak_deltar(nd, elem_ew, as_mz, as_mt)
+        s2_grids[lbl] = _solve_sector2_threeloop_electroweak_deltar(nd, elem_ew, as_mt)
 
     s1_fine = s1_grids["fine"]
     s2_fine = s2_grids["fine"]
@@ -366,11 +358,6 @@ def run_threeloop_cottingham_and_ew_deltar_benchmark(
     s2eff_obs, s2eff_s = refs["PDG2024_sin2_theta_eff_lept"]
     s2eff_pull = (s2_fine["sin2_theta_eff_lept_3loop"] - s2eff_obs) / math.hypot(s2eff_s, 0.00005)
 
-    slope = float(KAPPA_UNC_SI) * (float(C_LIGHT) ** 2)
-    wep_err = max(
-        abs((float(uncertainty_radius_m(mv)) / mv) - slope) / slope
-        for mv in (float(M_ELECTRON_DERIVED_KG), float(M_NUCLEON_ANCHOR_KG), 1.0, float(M_SUN))
-    )
     inv = compute_bijective_layer0_inversions_live(1.0)
 
     gate_checks = {
@@ -384,8 +371,8 @@ def run_threeloop_cottingham_and_ew_deltar_benchmark(
             and abs(mw_pdg_pull) < 1.5
             and abs(s2eff_pull) < 1.5
         ),
-        "sector3_zero_bare_g_wep_and_layer0_inversions": bool(
-            wep_err < 1.0e-14 and float(inv["max_inversion_abs_err"]) < 1.0e-12
+        "sector3_zero_bare_g_and_layer0_inversions": bool(
+            float(inv["max_inversion_abs_err"]) < 1.0e-12
         ),
     }
     all_passed = all(gate_checks.values())
@@ -394,7 +381,16 @@ def run_threeloop_cottingham_and_ew_deltar_benchmark(
         "suite": "SPSFT Order-alpha_EM Dispersive Cottingham Hadronic-Uncertainty Audit & 3-Loop SM Electroweak Delta r",
         "version": "1.0.0",
         "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
-        "k_free_parameters": 0,
+        "k_external_pdg_inputs_disclosed": 7,
+        "external_pdg_inputs_disclosed": [
+            "M_Z",
+            "m_t",
+            "M_H",
+            "G_F",
+            "mu_p",
+            "mu_n",
+            "m_mu_tau",
+        ],
         "g_bare": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
         "gate_passed": all_passed,
@@ -416,15 +412,15 @@ def run_threeloop_cottingham_and_ew_deltar_benchmark(
             "mw_pdg2024_tot_pull_sigma": mw_pdg_pull,
             "sin2_theta_eff_tot_pull_sigma": s2eff_pull,
         },
-        "sector3_wep_and_layer0": {
+        "sector3_layer0_consistency": {
             "g_bare": 0.0,
-            "max_wep_eotvos_rel_err": wep_err,
             "max_layer0_inversion_err": float(inv["max_inversion_abs_err"]),
+            "layer0_inversions": inv,
         },
     }
     payload["archive_sha256"] = _canonical_payload_sha256(payload)
     if write_archive:
-        ARCHIVE_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        ARCHIVE_PATH.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
     _RUNTIME_CACHE[cache_key] = payload
     return payload
 

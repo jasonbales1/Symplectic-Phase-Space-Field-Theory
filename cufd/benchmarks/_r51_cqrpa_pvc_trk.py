@@ -756,6 +756,9 @@ def _eval_pi0_col_nb(
     qp_wt: np.ndarray,
     qp_e: np.ndarray,
     qp_ang: np.ndarray,
+    qp_pvc_e: np.ndarray,
+    qp_pvc_w: np.ndarray,
+    qp_pvc_ptr: np.ndarray,
     # PVC optical potential shifts per (sp, hole_idx) with Tselyaev omega=0 subtraction:
     pvc_scale: float,
     pvc_pole_e: np.ndarray,
@@ -909,7 +912,18 @@ def _eval_pi0_col_nb(
             i2_q = qp_n2[iq]
             wt_qp = qp_wt[iq] * qp_ang[iq]
             eqp = qp_e[iq]
-            den_qp = wt_qp * (1.0 / (eqp - z_omega) + 1.0 / (eqp + z_omega))
+            sig_qp_f = 0.0 + 0.0j
+            sig_qp_b = 0.0 + 0.0j
+            if pvc_scale > 0.0 and len(qp_pvc_e) > 0 and iq + 1 < len(qp_pvc_ptr):
+                q0 = qp_pvc_ptr[iq]
+                q1 = qp_pvc_ptr[iq + 1]
+                pvc2_q = pvc_scale * pvc_scale
+                for ip_q in range(q0, q1):
+                    ed_q = qp_pvc_e[ip_q]
+                    wd_q = qp_pvc_w[ip_q]
+                    sig_qp_f += pvc2_q * wd_q * z_omega / (ed_q * (z_omega - ed_q))
+                    sig_qp_b += pvc2_q * wd_q * z_omega / (ed_q * (z_omega + ed_q))
+            den_qp = wt_qp * (1.0 / (eqp + sig_qp_f - z_omega) + 1.0 / (eqp + sig_qp_b + z_omega))
             u1 = bnd_uhf[i1_q]
             u2 = bnd_uhf[i2_q]
             for a in range(n_col):
@@ -1012,6 +1026,8 @@ def _solve_3ch_cqrpa_spectrum_nb(
     cm_err_0 = np.zeros(n_e, dtype=np.float64)
     n_2ph = len(two_ph_om)
 
+    empty_qp_pvc_f = np.zeros(0, dtype=np.float64)
+    empty_qp_pvc_i = np.zeros(len(qp_e) + 1, dtype=np.int64)
     for ie in nb.prange(n_e):
         zw = z_energies[ie]
         pi_p, pi_n, werr = _eval_pi0_col_nb(
@@ -1022,6 +1038,7 @@ def _solve_3ch_cqrpa_spectrum_nb(
             tr_ptr, tr_lp, tr_lsv, tr_wt,
             is_open_p, is_open_n, bnd_sp, bnd_l, bnd_lsv, bnd_e, bnd_uhf,
             qp_sp, qp_n1, qp_n2, qp_wt, qp_e, qp_ang,
+            empty_qp_pvc_f, empty_qp_pvc_f, empty_qp_pvc_i,
             pvc_scale, pvc_pole_e, pvc_pole_w, pvc_pole_ptr, fsurf_p, fsurf_n,
         )
         wr_errs[ie] = werr

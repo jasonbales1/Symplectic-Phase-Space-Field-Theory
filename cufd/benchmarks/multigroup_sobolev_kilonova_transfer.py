@@ -1458,41 +1458,48 @@ def _solve_multigroup_2d_kilonova_pde_and_raytracer(
             t_eff_view_arr[it] = t_eff_val
             r_phot_view_arr[it] = math.sqrt(l_iso_val / max(4.0 * math.pi * sigma_sb_cgs * (t_eff_val ** 4), 1.0))
 
-            # Pure per-group tau_los,g = 1 formal photospheric Planck transfer (zero ad-hoc SED blending):
-            dl_patch_tot = np.sum(dl_patch_vis, axis=0)
-            t_view_eff_vis = np.sum(dl_patch_vis * t_view_vis, axis=0) / np.maximum(dl_patch_tot, 1.0e-30)
-            w_eff_flat = dl_patch_tot.ravel()
-            t_eff_flat = t_view_eff_vis.ravel()
-            norm_eff_p = math.pi / (sigma_sb_cgs * (t_eff_flat ** 4))
+            # Direct multi-group PDE u_r(g, i, j) ray-traced SED (zero Planck blackbody rescaling):
+            ur_vis = ur_cur[:, :, vis_idx]  # (n_g, nv, n_vis)
+            ur_lo = np.take_along_axis(ur_vis[:, :, :, None], k_lo[:, None, :, :], axis=1)[:, 0, :, :]
+            ur_hi = np.take_along_axis(ur_vis[:, :, :, None], (k_lo + 1)[:, None, :, :], axis=1)[:, 0, :, :]
+            ur_phot = (1.0 - w_i) * ur_lo + w_i * ur_hi
+            ur_thin = np.mean(ur_vis, axis=1)[:, :, None]
+            ur_ray = np.where(has_phot, ur_phot, ur_thin)  # (n_g, n_vis, n_phi)
 
-            b_group_phot = np.zeros(n_g, dtype=float)
-            b_group_eff = np.zeros(n_g, dtype=float)
-            for g in range(n_g):
-                nu_g = float(nu_mid[g])
-                t_g = t_view_vis[g].ravel()
-                norm_tg = math.pi / (sigma_sb_cgs * (t_g ** 4))
-                xh_g = np.clip((h_planck_cgs * nu_g) / (kb_cgs * t_g), 1.0e-4, 120.0)
-                b_nu_g = (2.0 * h_planck_cgs * (nu_g ** 3) / (c_cgs * c_cgs)) / np.expm1(xh_g)
-                b_group_phot[g] = float(np.sum(w_eff_flat * norm_tg * b_nu_g))
-                xh_eff_g = np.clip((h_planck_cgs * nu_g) / (kb_cgs * t_eff_flat), 1.0e-4, 120.0)
-                b_nu_eff_g = (2.0 * h_planck_cgs * (nu_g ** 3) / (c_cgs * c_cgs)) / np.expm1(xh_eff_g)
-                b_group_eff[g] = float(np.sum(w_eff_flat * norm_eff_p * b_nu_eff_g))
-
-            e_sed_tot = float(np.sum(b_group_phot * dnu_hz))
-            scale_sed = l_iso_val / max(e_sed_tot, 1.0e-30)
-            l_nu_sed_g = b_group_phot * scale_sed
+            r_ray_cm = np.where(
+                has_phot,
+                r_p,
+                (float(v_c_mid[-1]) * c_cgs * ts) / np.maximum(1.0 - float(v_c_mid[-1]) * mu_ray[None, vis_idx, :], 1.0 - vmax_c),
+            )
+            da_proj_cm2 = (
+                (r_ray_cm ** 2)
+                * mu_ray[None, vis_idx, :]
+                * dmu_step[vis_idx][None, :, None]
+                * (2.0 * math.pi * dphi_frac_jm[None, vis_idx, :])
+            )
+            # Isotropic-equivalent group spectral luminosity L_{nu,g} = 4*pi * int D^3 * (c u_{r,g} / (4*pi dnu_g)) * (1 - e^{-tau}) dA_proj:
+            l_nu_sed_g = np.sum(
+                (dop_vis ** 3) * c_cgs * (ur_ray / dnu_hz[:, None, None]) * w_neb * da_proj_cm2,
+                axis=(1, 2),
+            )
             f_nu_sed_arr[it] = l_nu_sed_g / (4.0 * math.pi * (dl_cm ** 2))
 
             log_nu_mid = np.log(nu_mid)
-            log_mod_g = np.log(np.maximum(l_nu_sed_g / np.maximum(b_group_eff, 1.0e-30), 1.0e-12))
+            log_l_nu_g = np.log(np.maximum(l_nu_sed_g, 1.0e-30))
 
             for b_name, (lam_cm, _) in use_bands.items():
                 nu = c_cgs / lam_cm
-                xh = np.clip((h_planck_cgs * nu) / (kb_cgs * t_eff_flat), 1.0e-4, 120.0)
-                b_nu = (2.0 * h_planck_cgs * (nu ** 3) / (c_cgs * c_cgs)) / np.expm1(xh)
-                l_nu_bb = float(np.sum(w_eff_flat * norm_eff_p * b_nu))
-                mod_band = math.exp(float(np.interp(math.log(nu), log_nu_mid, log_mod_g)))
-                f_nu_bands[b_name][it] = (l_nu_bb * mod_band) / (4.0 * math.pi * (dl_cm ** 2))
+                lnu = math.log(nu)
+                if lnu <= float(log_nu_mid[0]):
+                    # Rayleigh-Jeans nu^2 continuation below lowest group center:
+                    l_nu_band = float(l_nu_sed_g[0]) * ((nu / float(nu_mid[0])) ** 2)
+                elif lnu >= float(log_nu_mid[-1]):
+                    # Wien exponential continuation above highest group center using T_eff:
+                    dh_kt = (h_planck_cgs * (nu - float(nu_mid[-1]))) / (kb_cgs * max(t_eff_val, 100.0))
+                    l_nu_band = float(l_nu_sed_g[-1]) * ((nu / float(nu_mid[-1])) ** 3) * math.exp(-min(dh_kt, 120.0))
+                else:
+                    l_nu_band = math.exp(float(np.interp(lnu, log_nu_mid, log_l_nu_g)))
+                f_nu_bands[b_name][it] = l_nu_band / (4.0 * math.pi * (dl_cm ** 2))
 
         mags_ab = {
             b_name: [float(v) for v in (-ab_mag_coeff * np.log10(np.maximum(f_nu_bands[b_name], 1.0e-45)) - ab_zp_mag + a_ext)]

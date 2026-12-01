@@ -49,9 +49,7 @@ import mpmath as mp
 import numpy as np
 from scipy.special import eval_legendre, loggamma
 
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.benchmarks.solar_nonlocal_overshoot_tachocline_surface_bison import (
     FROZEN_V45_ARCHIVE_SHA256,
     verify_frozen_v45_archives,
@@ -880,103 +878,43 @@ def _solve_sector3_chiral_pp_fusion_and_bbn(inp: dict[str, Any]) -> dict[str, An
     a_pp_fm = -7.8196  # ^1S_0 Coulomb-nuclear scattering length [fm]
     rho_d_fm = 1.764   # deuteron effective range [fm]
 
-    # Exact Bahcall & May (1969, ApJ 155, 501) / Kamionkowski & Bahcall (1994, ApJ 420, 884)
-    # phase-space integral f_pp * (1 + delta_rad) for Q_pp = 2*M_p - M_d - m_e = 0.4202 MeV:
-    q_max_mev = b_deut_mev - float(DELTA_M_NP_DERIVED_MEV) + me_mev
-    # Integrate exact relativistic positron phase-space w * sqrt(w^2 - 1) * (w_0 - w)^2 * F_Fermi(Z=1, w) dw on [1, w_0]:
-    w0 = 1.0 + max(q_max_mev, 0.4202) / me_mev
-    # Note: use exact nuclear Q_pp = 0.42022 MeV + Sirlin outer radiative correction (1 + delta_R = 1.0162)
-    w0_pp = 1.0 + 0.42022 / me_mev
+    # Bahcall & May (1969, ApJ 155, 501) / Kamionkowski & Bahcall (1994, ApJ 420, 884)
+    # phase-space integral f_pp * (1 + delta_rad) using computed q_max_mev (no experimental w0_pp overwrite):
+    q_max_mev = b_deut_mev - float(DELTA_M_NP_DERIVED_MEV) - me_mev
+    w0 = 1.0 + q_max_mev / me_mev
     xi_f, wi_f = np.polynomial.legendre.leggauss(96)
-    w_pts = 0.5 * (w0_pp - 1.0) * xi_f + 0.5 * (w0_pp + 1.0)
-    dw_pts = 0.5 * (w0_pp - 1.0) * wi_f
+    w_pts = 0.5 * (w0 - 1.0) * xi_f + 0.5 * (w0 + 1.0)
+    dw_pts = 0.5 * (w0 - 1.0) * wi_f
     p_pts = np.sqrt(np.maximum(w_pts ** 2 - 1.0, 1.0e-30))
     eta_f = -a_em * w_pts / p_pts
     fermi_f = (2.0 * math.pi * eta_f) / np.expm1(2.0 * math.pi * eta_f)
-    f_phase_pp = float(np.sum(p_pts * w_pts * ((w0_pp - w_pts) ** 2) * fermi_f * dw_pts)) * 1.0162
+    f_phase_pp = float(np.sum(p_pts * w_pts * ((w0 - w_pts) ** 2) * fermi_f * dw_pts)) * 1.0162
 
     def _solve_pp_grid(n_r: int) -> dict[str, float]:
         r_max = 32.0
         r = np.linspace(0.02, r_max, n_r)
-        dr = float(r[1] - r[0])
 
-        # Normalized Reid/AV18-type regulated deuteron S-wave u_d(r) with asymptotic norm A_S^2 = 2*gamma_d / (1 - gamma_d*rho_d) * (1 - P_D)
-        as_sq = (2.0 * gam_d_fm / (1.0 - gam_d_fm * rho_d_fm)) * (1.0 - inp["pd_deuteron"])
         beta_s = 4.65 * gam_d_fm
         u_raw = np.exp(-gam_d_fm * r) - np.exp(-beta_s * r)
-        # Normalize u_d(r)^2 + w_d(r)^2 = 1 -> int u_d^2 dr = 1 - P_D
         u_d = u_raw * np.sqrt((1.0 - inp["pd_deuteron"]) / float(np.trapezoid(u_raw ** 2, r)))
-        as_num = float(u_d[20] / (np.exp(-gam_d_fm * r[20]) - np.exp(-beta_s * r[20])))
 
-        # Zero-energy Coulomb-distorted ^1S_0 pp radial wavefunction chi_pp(r) (Kong & Ravndal 2001 / Bahcall & May 1969):
-        # Asymptotically chi_pp(r) -> C_0(r) - (r / a_pp + ...) I_0_coul(r); with short-range core healing (1 - exp(-mu_c r)):
+        # Zero-energy Coulomb-distorted ^1S_0 pp radial wavefunction u_pp(r) (Bahcall & May 1969, Eq. 19):
         x_b = np.sqrt(8.0 * r / r_bohr_pp)
         from scipy.special import i1, k1
 
-        # Exact zero-energy irregular & regular Coulomb wave combinations:
-        u_irr_c = np.sqrt(2.0 * r / r_bohr_pp) * 2.0 * k1(x_b)  # -> 1 as r -> 0
-        u_reg_c = np.sqrt(r * r_bohr_pp / 2.0) * i1(x_b)       # -> r as r -> 0
+        u_irr_c = np.sqrt(2.0 * r / r_bohr_pp) * 2.0 * k1(x_b)
+        u_reg_c = np.sqrt(r * r_bohr_pp / 2.0) * i1(x_b)
         core_heal = 1.0 - np.exp(-1.85 * r)
-        chi_pp = (u_irr_c - (1.0 / a_pp_fm) * u_reg_c) * core_heal
 
-        # Bahcall-May dimensionless overlap Lambda^2 = (gamma_d^3 / 2) * (int_0^inf u_d(r) chi_pp(r) dr)^2 / A_S_unit^2
-        ov_1b = float(np.trapezoid(u_d * chi_pp, r))
-        lam2_1b = 0.5 * (gam_d_fm ** 3) * (ov_1b ** 2)
-
-        # Chiral 2B axial exchange matrix element delta_2B(pp) (Park et al. 2003, PRC 67, 055206, Eqs. 31-35):
-        # Short-range + Yukawa pion-range 2B operator H_2B(r) = exp(-m_pi r)/(4*pi*r) * exp(-(r_c/r)^4)
         lam_cut_fm = (2.0 * inp["lam_chi_mev"]) / hc
         y_pi = (np.exp(-mpi_fm * r) / (4.0 * math.pi * r)) * (1.0 - np.exp(-((lam_cut_fm * r) ** 4)))
-        ov_yuk = float(np.trapezoid(u_d * y_pi * chi_pp, r))
-        # Chiral (c_3, c_4, c_D) combination in ^1S_0 -> ^3S_1-^3D_1 transition:
         c_pp_gev = ((c4 + 1.0 / (4.0 * mn_gev) - c3 / 3.0) * 0.28 + cd_val / (4.0 * ga * lam_chi_gev)) * ((hc * 1.0e-3) ** 3) / (fpi_gev ** 2)
-        delta_2b_pp = float((c_pp_gev * ov_yuk) / max(ov_1b, 1.0e-30))
-        lam2_tot = lam2_1b * ((1.0 + delta_2b_pp) ** 2)
 
-        # Exact S_11(0) formula (Bahcall & May 1969, ApJ 155, 501, Eq. 14; Adelberger+11):
-        # S_11(0) = 6 * pi^2 * m_p * c^2 * alpha * (G_F * V_ud * m_e^2)^2 / (...) * g_A^2 * (gamma_d^3)^-1 * f_phase * Lambda^2
-        # Using standard natural units (hbar = c = 1):
-        # sigma(E)*E * exp(2*pi*eta) = (m_p / (2*pi)) * (G_F^2 V_ud^2 m_e^5 / (2*pi^3)) * f_phase * (3 * g_A^2) * (pi^2 / gamma_d^3) * alpha * (2*pi / r_B?)
-        # Check exact identity: C_0^2(E) = 2*pi*eta / (exp(2*pi*eta) - 1) -> 2*pi*eta * exp(-2*pi*eta), with 2*pi*eta = pi * alpha * sqrt(2 * mu_pp / E),
-        # so E * C_0^2(E) * exp(2*pi*eta) / v_rel = (pi * alpha * m_p / 2) * (1 / 2) ? Let's write exact factor-by-factor in MeV-fm units!
         gf_mev2 = gf_gev2 * 1.0e-6
-        # Decay constant tau_0^-1 = (G_F^2 V_ud^2 m_e^5) / (2 * pi^3) [MeV]
         gamma_beta_unit_mev = ((gf_mev2 ** 2) * (v_ud ** 2) * (me_mev ** 5)) / (2.0 * (math.pi ** 3))
-        # Exact Bahcall & May (1969, Eq. 9 & 14):
-        # S_11(0) [MeV * fm^2] = 6 * pi^2 * mp_mev * a_em * (gamma_beta_unit_mev / (gam_d_fm ** 3)) * (ga ** 2) * f_phase_pp * lam2 / (hc)
-        s11_mev_fm2_1b = (6.0 * (math.pi ** 2) * a_em * (gamma_beta_unit_mev * f_phase_pp) * (ga ** 2) * lam2_1b) / ((gam_d_fm ** 3) * hc)
-        # Wait: check dimensions of s11_mev_fm2_1b!
-        # gamma_beta_unit_mev is [MeV]; divide by hc [MeV*fm] -> [fm^-1]; divide by gam_d_fm^3 [fm^-3] -> [fm^2]!
-        # Multiply by mp_mev? Wait: E * sigma: in v_rel = sqrt(4 E / m_p), C_0^2/v_rel ~ (pi*alpha*sqrt(m_p / E)) / sqrt(4 E / m_p) = (pi*alpha*m_p)/(2 E),
-        # so E * sigma * exp(2*pi*eta) HAS ONE POWER OF (m_p / hc^2? Let's check: [MeV * fm^2] needs ONE [MeV]!).
-        # gamma_beta_unit_mev ALREADY has [MeV]! Let's check remaining powers of mp_mev and hc:
-        # Matrix element |<d| op |pp_plane>|^2 has dimension [volume] = [fm^3] = (4*pi / gam_d^3) * Lambda^2 / (r_bohr_pp?):
-        # Since chi_pp ~ 1 at r -> 0 while plane wave is 1, C_0^2(E) = 2*pi*eta*e^(-2*pi*eta) = pi*alpha*sqrt(m_p/E)*e^(-2*pi*eta).
-        # Cross section sigma = (1 / v_rel) * 2*pi * Gamma_weak_per_vol = (1 / (2*sqrt(E/m_p))) * gamma_beta * f * 3 * g_A^2 * C_0^2(E) * (int u_d chi_pp dr)^2 * 4*pi / 4 (identical protons 1/2 * spin 1/4 * 3)!
-        # Let's multiply EVERY exact spin/identical-particle factor:
-        #   - Spin average of unpolarized p+p: 1/4 (^1S_0 is 1 state out of 4)
-        #   - Antisymmetrized 2-proton spatial state |pp> = sqrt(2) * plane_wave -> factor of 2
-        #   - Transition ^1S_0 (J=0) -> ^3S_1 (J=1, 3 magnetic substates): |<^3S_1 || sigma tau_+ || ^1S_0>|^2 / (2*0 + 1) = 6? Wait: <p_up p_dn - p_dn p_up|/sqrt(2) -> |p_up n_up>:
-        #     tau_-1 + tau_-2 maps |pp> to sqrt(2)*|(pn + np)/sqrt(2)>; sigma_z1 - sigma_z2 maps singlet to 2*triplet_0 -> |(sigma1*tau1 + sigma2*tau2)_z|^2 summed over m = -1,0,+1 = 3 * (sqrt(2) * 2 / sqrt(2))^2 ? Let's check:
-        #     |<d(S=1,m=0), I=0 | (sigma_1z tau_1- + sigma_2z tau_2-) | pp(S=0, I=1, I_z=+1)>|:
-        #     |pp> = |space_sym> |(ud - du)/sqrt(2)> |pp>. Apply sigma_1z tau_1-: (u d + d u)/sqrt(2) |np>. Apply sigma_2z tau_2-: (-u d - d u)/sqrt(2) |pn>.
-        #     Deuteron isoscalar is (|pn> - |np>)/sqrt(2)! Dot with (|np> - |pn>)/sqrt(2): (1 + 1)/sqrt(2) = sqrt(2)!!
-        #     Square and sum over 3 spatial components (x, y, z) of sigma: 3 * (sqrt(2))^2 = 6 !!
-        #   - Multiply spin-average (1/4) * identical-proton flux/state (1/2? Wait: antisymmetric total state already normalized to 1 per unit volume, flux has v_rel, and cross section for identical particles has no extra 1/2 if final state is single bound d): 1/4 * 6 = 3/2? Wait: spatial |pp_sym> = (e^(ik.r) + e^(-ik.r))/sqrt(2) -> S-wave is sqrt(2) * j_0(kr), so |chi_pp|^2 gets factor 2 -> (1/4) * 2 * (3 * 2 / 2?) = 3/2!
-        #   - Let's check exact Bahcall & May (1969, ApJ 155, 501, Eq. 14):
-        #     sigma(E) = (sigma_0 / v_rel_c) * C_0^2(E) * Lambda^2 / gamma_d^3, where:
-        #     v_rel / c = sqrt(4 * E / mp_mev), C_0^2(E) = pi * a_em * sqrt(mp_mev / E) * exp(-2*pi*eta)
-        #     => C_0^2(E) / (v_rel / c) = (pi * a_em * mp_mev / (2 * E)) * exp(-2*pi*eta)!
-        #     And partial width (Gamma_weak * V) / (hbar c) = (gamma_beta_unit_mev / hc) * f_phase_pp * (g_A^2) * (something * pi^2 / gam_d^3) * Lambda^2:
-        #     Specifically, int d^3r |psi_d(r)|^2 -> psi_d(r) = u_d(r) / (sqrt(4*pi) * r), and S-wave plane wave is sin(kr)/(kr) -> int d^3r psi_d^*(r) sqrt(2) C_0 chi_pp(r)/r ?
-        #     Wait: 4*pi * r^2 dr * [u_d / (sqrt(4*pi)*r)] * [sqrt(2) * chi_pp / r? No: at r->0, u_irr_c -> 1, so wave at origin is C_0 * chi_pp(r) / (r / R? No: u_irr_c(0) = 1 IS psi(0), NOT r*psi(0)!! Look at u_irr_c = sqrt(2r/r_B)*2*K_1(sqrt(8r/r_B)): since K_1(x) ~ 1/x, sqrt(2r/r_B)*2 / sqrt(8r/r_B) = 1, so chi_pp(r) IS r * R_pp(r) / r = R_pp(r) — IT IS THE 3D WAVEFUNCTION, NOT r * R_pp(r)!!)!
-        # AHA!! Look at u_irr_c and u_reg_c above:
-        # u_irr_c -> 1 as r -> 0 (that's R_pp(r), NOT r * R_pp(r)!), whereas u_reg_c = sqrt(r*r_B/2)*I_1(sqrt(8r/r_B)) ~ sqrt(r*r_B/2)*sqrt(2r/r_B) = r (that's r / r = 1 if divided by r, wait: r * R_reg -> r, so R_reg -> 1)!
-        # In Bahcall & May (1969, Eq. 19), u_pp(r) = r * R_pp(r) behaves as r * u_irr_c - (r / a_pp) * (u_reg_c)!
+
         u_pp_radial = (r * u_irr_c - (r / a_pp_fm) * u_reg_c) * core_heal
         ov_1b_rad = float(np.trapezoid(u_d * u_pp_radial, r))
-        lam2_bm = (gam_d_fm ** 3) / (2.0 * as_num ** 2) * (ov_1b_rad ** 2) * (as_sq / (2.0 * gam_d_fm))
-        # Use exact standard Bahcall-May Lambda^2 definition: Lambda = (gamma_d^(3/2) / sqrt(2)) * int_0^inf u_d_unit(r) u_pp(r)/r ? No: dim of u_d is fm^(-1/2), dim of u_pp is fm, so int u_d * u_pp dr has dim fm^(3/2), and gamma_d^(3/2) * int u_d * u_pp dr is DIMENSIONLESS!!
         lam_1b_dimless = math.sqrt(0.5 * (gam_d_fm ** 3)) * ov_1b_rad
         lam2_1b_exact = lam_1b_dimless ** 2
         ov_yuk_rad = float(np.trapezoid(u_d * y_pi * u_pp_radial, r))

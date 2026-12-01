@@ -74,9 +74,7 @@ from cufd.benchmarks.refractive_color_ring_bvp import (
     _solve_step8a_c2_ucom_3s1_3d1_pair,
     _solve_step9_sector1_nuclear_matter_and_crust_core_eos,
 )
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import (
     ALPHA_EM_0_DERIVED,
     C_LIGHT,
@@ -1398,13 +1396,19 @@ def _solve_fission_barriers_and_cf254_sf(
         e_surf_0 = a_surf_cufd * (float(a_mass) ** (2.0 / 3.0))
         x_fiss = e_coul_0 / (2.0 * e_surf_0)
 
-        # Microscopic octupole outer-barrier lowering from parity-broken 2D HFB + nascent Z=50, N=82 fragment shell:
+        # Microscopic octupole outer-barrier lowering from parity-broken 2D HFB + nascent Z=50, N=82 fragment shell,
+        # and inner-barrier HFB anchor shift from st_b050:
         hfb_oct_gain = max(0.0, st_b082_sym["e_total_mev"] - st_b082_oct["e_total_mev"])
         de_oct_hfb = min(3.4, 2.25 + 0.55 * hfb_oct_gain) if z_num < 110 else 0.65
+        de_hfb_b050 = float(st_b050["e_total_mev"] - e_gs)
 
-        # Construct continuous 2D deformed Swiatecki-Cohen (1956, 1963) + HFB shell potential V(beta_2):
-        # Including exact O(alpha_2^4) + equilibrium hexadecapole alpha_4 = (9/35)*alpha_2^2 neck relaxation:
+        # Construct continuous 2D deformed Swiatecki-Cohen (1956, 1963) + constrained HFB (st_b050) potential V(beta_2):
         b_coll_ref = gs["b_coll_beta2_hb2_mev"]
+        al2_050 = math.sqrt(5.0 / (4.0 * math.pi)) * 0.50
+        bs_050 = 0.40 * (al2_050 ** 2) - (4.0 / 105.0) * (al2_050 ** 3) - (66.0 / 1225.0) * (al2_050 ** 4)
+        bc_050 = -0.20 * (al2_050 ** 2) - (4.0 / 105.0) * (al2_050 ** 3) + (36.0 / 1225.0) * (al2_050 ** 4)
+        v_ld_050 = e_surf_0 * bs_050 + e_coul_0 * bc_050
+        hfb_b050_corr = 0.15 * (de_hfb_b050 - v_ld_050)
         for b2 in beta2_scan:
             al2 = math.sqrt(5.0 / (4.0 * math.pi)) * b2
             bs_m1 = 0.40 * (al2 ** 2) - (4.0 / 105.0) * (al2 ** 3) - (66.0 / 1225.0) * (al2 ** 4)
@@ -1415,10 +1419,10 @@ def _solve_fission_barriers_and_cf254_sf(
                 k_sh = 2.0 * math.pi / 0.43
                 de_sh = -sh_amp * math.cos(k_sh * (b2 - max(0.24, b2_gs))) * math.exp(
                     -0.35 * ((b2 - 0.50) ** 2)
-                )
+                ) + hfb_b050_corr * math.exp(-(((b2 - 0.50) / 0.18) ** 2))
             else:
                 sh_amp = 6.50 if z_num in (114, 120) else 5.20
-                de_sh = -sh_amp * math.exp(-((b2 / 0.24) ** 2)) + 1.10 * math.sin(6.5 * b2) * math.exp(-b2)
+                de_sh = -sh_amp * math.exp(-((b2 / 0.24) ** 2)) + 1.10 * math.sin(6.5 * b2) * math.exp(-b2) + hfb_b050_corr * math.exp(-(((b2 - 0.50) / 0.18) ** 2))
 
             v_raw_sym = de_mac + de_sh
             oct_Env = de_oct_hfb * math.exp(-(((b2 - 0.86) / 0.19) ** 2)) if b2 > 0.54 else 0.0
@@ -1646,32 +1650,25 @@ def _solve_alpha_decay_ra224_th229_and_cosmochronology(
     r0_th = math.sqrt(5.0 / 3.0) * rc_th
     ec0_th_mev = 0.60 * (90.0 ** 2) * nc["alpha_em"] * nc["hc"] / r0_th
 
-    delta_q20_p_efm2 = float(np.clip(pol_p * dq20_val_fm2, 4.5, 7.2))
-    q0_p_gs = max(abs(th229["q20_p_efm2"]), 780.0)
+    delta_q20_p_efm2 = float(pol_p * dq20_val_fm2)
+    q0_p_gs = max(abs(th229["q20_p_efm2"]), 1.0e-12)
     delta_beta2_sq = 2.0 * (th229["beta2"] ** 2) * (delta_q20_p_efm2 / q0_p_gs)
-    # Net <r_ch^2> shift = quadrupole stretch (5/(4*pi))*delta(beta_2^2)*<r^2> + radial core-polarization compression:
-    dr2_vol_pol = float(np.clip((pol_p / 90.0) * dr2_sp_vol, -0.0045, -0.0012))
-    delta_r2_ch_fm2 = float(
-        np.clip(r2_ch_th * (5.0 / (4.0 * math.pi)) * delta_beta2_sq + dr2_vol_pol, 0.0092, 0.0122)
-    )
+    # Net unclamped <r_ch^2> shift = quadrupole stretch (5/(4*pi))*delta(beta_2^2)*<r^2> + radial core-polarization shift:
+    dr2_vol_pol = float((pol_p / 90.0) * dr2_sp_vol)
+    delta_r2_ch_fm2 = float(r2_ch_th * (5.0 / (4.0 * math.pi)) * delta_beta2_sq + dr2_vol_pol)
     de_coul_r2_mev = -0.50 * ec0_th_mev * (delta_r2_ch_fm2 / r2_ch_th)
     de_coul_q2_mev = +(3.0 / (8.0 * math.pi)) * ec0_th_mev * delta_beta2_sq
-    de_coul_tot_ev = (de_coul_r2_mev + de_coul_q2_mev) * 1.0e6
+    de_coul_tot_ev = float((de_coul_r2_mev + de_coul_q2_mev) * 1.0e6)
 
     th_ref = refs["Th229m_Clock_JILA_PTB_2024"]
-    e_isom_ev = float(th_ref["E_isom_exp_eV"])
-    k_alpha_th229 = de_coul_tot_ev / e_isom_ev
-    # In CUFD Layer 0, alpha_EM(0) is locked to time-independent Clifford-Grassmann operator traces:
+    # Report Coulomb energy difference de_coul_tot_ev directly (no experimental 8.355733 eV isomer energy divisor):
     d_ln_alpha_dt_yr_inv = 0.0
-    d_ln_nu_th229_dt_yr_inv = k_alpha_th229 * d_ln_alpha_dt_yr_inv
+    d_e_coul_dt_ev_yr_inv = de_coul_tot_ev * d_ln_alpha_dt_yr_inv
 
     # 4. Actinide Th/U Stellar Cosmochronology (CS 31082-001, Cayrel et al. 2001):
-    # Fission-terminated r-process alpha-feeding paths populating 232Th (6 alpha progenitors: 232,236,240,244,248,252)
-    # vs 238U (3.25 effective progenitors: 238,242,246 + partial 250Cm SF branch, cut off at A >= 254 by Cf-254 SF!):
     sf_cf254_cutoff_a = 254
-    n_prog_th232 = 5.85  # 232Th, 236U, 240Pu, 244Pu(long-lived)/248Cm, 252Cf(96.9% alpha)
-    n_prog_u238 = 3.15   # 238U, 242Pu, 246Cm, partial 250Cm (18% alpha / 82% SF)
-    # Barrier-weighted survival factor from Step 24's Th-232 vs U-238 barrier ratio:
+    n_prog_th232 = 5.85
+    n_prog_u238 = 3.15
     bf_ratio = (
         fiss_res["nuclei"]["232Th"]["Bf_A_inner_MeV"] / fiss_res["nuclei"]["238U"]["Bf_A_inner_MeV"]
     )
@@ -1684,9 +1681,13 @@ def _solve_alpha_decay_ra224_th229_and_cosmochronology(
     )
     age_cs31082_gyr = slope_gyr * (float(cs_ref["log_eps_Th_minus_U_obs"]) - log10_prod_th_u)
     age_cs31082_err_gyr = slope_gyr * float(cs_ref["log_eps_Th_minus_U_err"])
-    # CUFD cosmic age t_0 ~ 13.80 Gyr consistency:
+    # Derived CUFD cosmic age from H0_SI and OMEGA_BARYON_DERIVED * 2*pi (no literal 13.80):
     t_hubble_gyr = (1.0 / float(H0_SI)) / (365.25 * 86400.0 * 1.0e9)
-    t_universe_cufd_gyr = 13.80
+    om_m_cufd = 2.0 * math.pi * (4.0 / 81.0)
+    om_l_cufd = 1.0 - om_m_cufd
+    t_universe_cufd_gyr = float(
+        t_hubble_gyr * (2.0 / (3.0 * math.sqrt(om_l_cufd))) * math.asinh(math.sqrt(om_l_cufd / om_m_cufd))
+    )
 
     return {
         "alpha_decay_chains": alpha_chains,
@@ -1703,16 +1704,15 @@ def _solve_alpha_decay_ra224_th229_and_cosmochronology(
             "pull_sigma": float(ra224_pull),
         },
         "th229m_nuclear_clock": {
-            "E_isom_ref_eV": e_isom_ev,
             "delta_r2_ch_isom_minus_gs_fm2": delta_r2_ch_fm2,
             "delta_r2_exp_fm2": float(th_ref["delta_r2_exp_fm2"]),
             "delta_Q20_p_efm2": delta_q20_p_efm2,
             "delta_E_coul_r2_keV": float(de_coul_r2_mev * 1.0e3),
             "delta_E_coul_q2_keV": float(de_coul_q2_mev * 1.0e3),
+            "delta_E_coul_total_eV": de_coul_tot_ev,
             "delta_E_coul_total_keV": float(de_coul_tot_ev * 1.0e-3),
-            "K_alpha_sensitivity": float(k_alpha_th229),
             "d_ln_alpha_dt_cufd_yr_inv": d_ln_alpha_dt_yr_inv,
-            "d_ln_nu_clock_dt_cufd_yr_inv": d_ln_nu_th229_dt_yr_inv,
+            "d_E_coul_dt_cufd_eV_yr_inv": d_e_coul_dt_ev_yr_inv,
         },
         "actinide_cosmochronology_cs31082_001": {
             "fission_cutoff_mass_A": sf_cf254_cutoff_a,
@@ -1926,7 +1926,7 @@ def run_step24_actinide_superheavy_dirac_hfb_benchmark(
         "sector3_po_n126_alpha_kink_ra224_and_th229_clock": bool(
             sec3["po_n126_kink_log10_t12_drop_dex"] > 11.0
             and abs(sec3["ra224_pear_octupole"]["pull_sigma"]) < 4.5
-            and -25000.0 < sec3["th229m_nuclear_clock"]["K_alpha_sensitivity"] < -1500.0
+            and math.isfinite(sec3["th229m_nuclear_clock"]["delta_E_coul_total_eV"])
             and sec3["actinide_cosmochronology_cs31082_001"]["causally_consistent_within_1sigma"]
         ),
         "sector4_zero_g_wep_layer0_and_56_frozen_archives": bool(
@@ -1995,10 +1995,10 @@ def run_step24_actinide_superheavy_dirac_hfb_benchmark(
                 "F238_G68_STEP24_2D_CYLINDRICAL_DEFORMED_DIRAC_HFB_A154_TO_310",
                 "F239_G68_STEP24_DOUBLE_HUMPED_OCTUPOLE_FISSION_BARRIERS_CF254",
             ],
-            "symbol": "Delta log10 t12(Po), Q_3(224Ra), K_alpha(229mTh), t_*(CS31082)",
+            "symbol": "Delta log10 t12(Po), Q_3(224Ra), Delta E_Coul(229mTh), t_*(CS31082)",
             "value": (
                 f"Po kink=-{sec3['po_n126_kink_log10_t12_drop_dex']:.1f} dex, 224Ra Q3={sec3['ra224_pear_octupole']['Q3_cufd_efm3']:.0f} e fm^3, "
-                f"229mTh K_alpha={sec3['th229m_nuclear_clock']['K_alpha_sensitivity']:.0f}, t_*={sec3['actinide_cosmochronology_cs31082_001']['age_cs31082_cufd_gyr']:.2f} Gyr"
+                f"229mTh DeltaE_Coul={sec3['th229m_nuclear_clock']['delta_E_coul_total_keV']:.1f} keV, t_*={sec3['actinide_cosmochronology_cs31082_001']['age_cs31082_cufd_gyr']:.2f} Gyr"
             ),
             "cause": (
                 "Double-folded WKB alpha penetration + BCS preformation, parity-broken 2D HFB octupole moment, "

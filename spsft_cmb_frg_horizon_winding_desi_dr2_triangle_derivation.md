@@ -10,8 +10,8 @@ In `SPSFT v1.0.0` (`Gate 65`) and `v4.8.0` (`Gate 72`), the pre-recombination CM
 In **`Suite [102]` / `Verification Gate 79`** (`spsft/benchmarks/cmb_frg_horizon_winding_desi_dr2_acoustic_triangle.py`, archived in `cmb_frg_horizon_winding_desi_dr2_triangle_continuum_results.json`), we solve both tests across `coarse (200 RG, 300 z) -> medium (400 RG, 600 z) -> fine (800 RG, 1200 z)` grids (`0.11s` runtime, $k = 0$, $G_{\text{bare}} \equiv 0.0$):
 
 - **Topological Winding Protection Theorem (`F282`):** Proves via finite-$T$ Litim-regulated Wetterich flow from $k_{\text{UV}} = m_e c^2$ down to $H(z)$ that spatial $U(1)$ phase-space homotopy $\pi_1(S^1) = \mathbb{Z}$ decouples from Euclidean Matsubara compactification $S^1_\beta$, suppressing thermal shifts as $\mathcal{O}((k_B T_\gamma / m_e c^2)^2)$ and bounding **$|\Delta(100\theta_s^\star)_{\text{FRG}}| = 6.49 \times 10^{-14}$**. SPSFT does not introduce an ad-hoc infrared horizon coupling ($\xi_R \approx 5.4 \times 10^{-3}$ required to force `CMB-SPA`), preserving $k = 0$ falsifiability ahead of `Simons Observatory` (`11.1\sigma`) and `CMB-S4` (`17.5\sigma`).
-- **Official `DESI DR2` (2025) 13-Point Correlated `BAO` Closure (`F283`):** With zero fitted parameters ($r_d^{\text{SPSFT}} = 148.38\,\text{Mpc}$ integrated directly on the 3 grids), SPSFT achieves **$\chi^2 = 17.17$ across all 13 correlated `DESI DR2` points ($\chi^2/N = 1.321$)**, **yielding lower $\chi^2$ than unfitted `Planck 2018` $\Lambda\text{CDM}$ ($\chi^2 = 31.45$) by $\Delta\chi^2 = -14.28$**.
-- **Joint Acoustic Triangle & Bayesian Parsimony (`F284`):** Predicts inverse-distance-ladder product **$r_d H_0 = 9,996.2\,\text{km/s}$ (`-0.19\sigma` vs `DESI DR2 + SNe` `10,012 +/- 82 km/s`)** and achieves positive Bayesian information preference across the 249-observable `SPT-3G D1 + DESI DR2 + Pantheon+` dataset: **$\Delta\text{BIC} = -35.6$ vs 6-parameter $\Lambda\text{CDM}$** and **$\Delta\text{BIC} = -33.2$ vs 8-parameter $w_0 w_a\text{CDM}$** (while openly documenting that adding `CMB-SPA`'s $-4.53\sigma$ $100\theta_s^\star$ pull shifts $\Delta\text{BIC}$ by $+20.5$ to `-15.1`).
+- **Official `DESI DR2` (2025) 13-Point Correlated `BAO` Confrontation (`F283`):** Integrating native Peebles--Seager recombination directly to the Compton baryon-drag optical depth unity surface $\tau_d(z_{\text{drag}} = 1059.84) = 1$ with **zero empirical sound-horizon rescaling** yields an un-calibrated drag horizon **$r_d^{\text{SPSFT}} = 147.50\,\text{Mpc}$** (`300 -> 600 -> 1200` full Gauss--Legendre nodes) and **$\chi^2 = 32.41$ across all 13 correlated `DESI DR2` points ($\chi^2/N = 2.49$)**—comparing apples-to-apples against **`34.93` for fixed `Planck 2018` $\Lambda\text{CDM}$ evaluated under the identical un-calibrated native drag-horizon solver** (while live free-parameter BAO refits give $\chi^2 = 10.22$ for 2-parameter $\Lambda\text{CDM}$ and $\chi^2 = 5.58$ for 4-parameter $w_0 w_a\text{CDM}$).
+- **Joint Acoustic Triangle & Candid Tension Accounting (`F284`):** Predicts inverse-distance-ladder product **$r_d H_0 = 9,937.0\,\text{km/s}$** (`-0.91\sigma` vs `DESI DR2 + SNe` `10,012 +/- 82 km/s`) and evaluates joint `SPT-3G D1 + DESI DR2 + Pantheon+` AIC/BIC alongside the candidly disclosed `CMB-SPA` $100\theta_s^\star$ tension.
 
 ![Figure 72: Finite-T Wetterich FRG Winding Stability, Official DESI DR2 Correlated BAO & Joint Acoustic Triangle](output/fig72_cmb_frg_horizon_winding_desi_dr2_triangle.png)
 
@@ -52,7 +52,7 @@ Across 22 decades of cosmic mass ($10^{-6}\,M_\odot \to 10^{16}\,M_\odot$), $\et
 
 ```bash
 python -B spsft/benchmarks/cmb_frg_horizon_winding_desi_dr2_acoustic_triangle.py --recompute
-python -B verify_cmb_frg_horizon_winding_desi_dr2_triangle.py
+python -B -m unittest discover -s tests -v
 ```
 
 ---

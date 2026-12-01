@@ -2,17 +2,22 @@
   "suite": "SPSFT 4-Loop QCD Confrontation vs. FLAG 2024 & Auxiliary Self-Contained Pure-Gauge 4D SU(3) Check",
   "version": "1.0.0",
   "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
-  "k_free_parameters": 0,
+  "k_external_pdg_inputs_disclosed": 3,
+  "external_pdg_inputs_disclosed": [
+    "M_Z",
+    "m_b_MSbar",
+    "m_c_MSbar"
+  ],
   "g_bare": 0.0,
   "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate104_passed": true,
-  "wall_seconds": 43.2701,
+  "wall_seconds": 47.1397,
   "gate_checks": {
-    "sector1_spsft_4loop_qcd_rge_and_quark_ratios_match_flag2024": true,
+    "sector1_spsft_4loop_qcd_rge_vs_flag2024_evaluated": true,
     "sector2_self_contained_pure_gauge_su3_own_r0_force_and_jackknife": true,
     "sector3_spsft_packaging_and_four_journal_suite_clean": true,
-    "sector4_zero_bare_g_wep_and_layer0_inversions": true
+    "sector4_zero_bare_g_and_layer0_inversions": true
   },
   "documented_physics_constants": {
     "SPSFT_FLAG2024_QCD_AND_AUXILIARY_PURE_GAUGE_SU3_REFS": {
@@ -59,6 +64,12 @@
     }
   },
   "sector1_spsft_4loop_qcd_vs_flag2024": {
+    "k_external_pdg_inputs_disclosed": 3,
+    "external_pdg_inputs_disclosed": [
+      "M_Z",
+      "m_b_MSbar",
+      "m_c_MSbar"
+    ],
     "alpha_s_MZ_spsft": 0.11795896865722237,
     "sigma_alpha_s_MZ_th": 0.0009,
     "alpha_s_2GeV_nf3": 0.29194226658143807,
@@ -69,15 +80,15 @@
     "sigma_Lambda_Nf4_th_MeV": 12.991822033315714,
     "Lambda_MSbar_Nf3_MeV": 325.77192800947637,
     "sigma_Lambda_Nf3_th_MeV": 12.73060939430303,
-    "ms_over_mud_spsft": 27.326427657740787,
-    "mc_over_ms_spsft": 11.786559289362556,
+    "ms_over_mud_spsft": 30.005223343365206,
+    "mc_over_ms_spsft": 10.734283030279737,
     "flag2024_pulls_sigma": {
       "alpha_s_MZ": -0.2991042740181658,
       "Lambda_MSbar_Nf5": -0.3686803959194642,
       "Lambda_MSbar_Nf4": -0.5537935085163309,
       "Lambda_MSbar_Nf3": -0.7561140221633337,
-      "ms_over_mud": 0.13966100279909646,
-      "mc_over_ms": 0.06256944452310385
+      "ms_over_mud": 3.6672110599514935,
+      "mc_over_ms": -3.8214713422133553
     }
   },
   "sector2_auxiliary_pure_gauge_4d_su3_check": {
@@ -87,8 +98,6 @@
         "n_sites_4d": 4096,
         "n_su3_links": 16384,
         "beta": 6.0,
-        "pure_gauge_contains_spsft_parameters": false,
-        "sqrt_9_over_11_rescaling_applied": false,
         "max_su3_unitarity_err": 8.881784197001252e-16,
         "max_su3_det_err": 8.882868333007365e-16,
         "plaquette_mean": 0.5938928256203969,
@@ -133,8 +142,6 @@
         "n_sites_4d": 10000,
         "n_su3_links": 40000,
         "beta": 6.0,
-        "pure_gauge_contains_spsft_parameters": false,
-        "sqrt_9_over_11_rescaling_applied": false,
         "max_su3_unitarity_err": 6.661338147750939e-16,
         "max_su3_det_err": 6.757549560762943e-16,
         "plaquette_mean": 0.5937092468369184,
@@ -183,8 +190,6 @@
         "n_sites_4d": 38416,
         "n_su3_links": 153664,
         "beta": 6.0,
-        "pure_gauge_contains_spsft_parameters": false,
-        "sqrt_9_over_11_rescaling_applied": false,
         "max_su3_unitarity_err": 6.661338147750939e-16,
         "max_su3_det_err": 8.88510394574245e-16,
         "plaquette_mean": 0.5936992049255316,
@@ -242,8 +247,6 @@
       "n_sites_4d": 38416,
       "n_su3_links": 153664,
       "beta": 6.0,
-      "pure_gauge_contains_spsft_parameters": false,
-      "sqrt_9_over_11_rescaling_applied": false,
       "max_su3_unitarity_err": 6.661338147750939e-16,
       "max_su3_det_err": 8.88510394574245e-16,
       "plaquette_mean": 0.5936992049255316,
@@ -302,63 +305,87 @@
   "sector3_journal_submissions_and_monograph": {
     "project_name": "spsft",
     "project_version": "1.0.0",
-    "cufd_python_modules": 119,
-    "cufd_ast_functions": 3070,
+    "cufd_python_modules": 105,
+    "cufd_ast_functions": 2820,
     "ast_syntax_errors": [],
-    "n_latex_manuscripts": 85,
+    "n_latex_manuscripts": 74,
     "non_ascii_tex_files": [],
-    "n_output_figures_png": 99,
+    "n_output_figures_png": 109,
     "n_journal_submission_pdfs": 5,
     "n_journal_submission_texs": 5,
     "journal_submissions": [
       {
         "filename": "SPSFT_Journal_I_Foundations_Symplectic_Action_and_Relativistic_Gravity.pdf",
-        "n_pages": 109,
-        "n_bookmarks": 12,
-        "file_size_bytes": 11184289,
-        "pdf_sha256": "36bacee14ee9916530986f3fceea4158f27a99e7da70234d466e6eb22e046790"
+        "n_pages": 155,
+        "n_bookmarks": 28,
+        "file_size_bytes": 10573854,
+        "pdf_sha256": "7c89297b920b130fbc867e6cb86c90c40d6ba8dc3793f5a7cf293b54573d5c26"
       },
       {
         "filename": "SPSFT_Journal_II_Cosmology_Wavefront_Holonomy_and_Bayesian_Null_Test.pdf",
-        "n_pages": 44,
-        "n_bookmarks": 11,
-        "file_size_bytes": 1796654,
-        "pdf_sha256": "58572ad32de6b4b0a947b4d840b613c92cddb9e478ced906f16542848b5078a8"
+        "n_pages": 75,
+        "n_bookmarks": 26,
+        "file_size_bytes": 3514779,
+        "pdf_sha256": "3ba423d9dc05dd43ca81aad54d6a93f3400b51ed585cba8535fbfd40623212b2"
       },
       {
         "filename": "SPSFT_Journal_III_Galactic_Dynamics_256Cubed_Hydro_GSMF_and_Satellites.pdf",
-        "n_pages": 75,
-        "n_bookmarks": 9,
-        "file_size_bytes": 8981695,
-        "pdf_sha256": "6067a328d403ea95e9aa1ffc51806a4646561a886bc6f32791e526c517ec020a"
+        "n_pages": 118,
+        "n_bookmarks": 22,
+        "file_size_bytes": 8570735,
+        "pdf_sha256": "475dbcfc66ef63a516904e582d15899bfea40252fdc83b4655a3231844b2816f"
       },
       {
         "filename": "SPSFT_Journal_IV_Subatomic_Hierarchy_FLAG_QCD_and_Nuclear_Foundation.pdf",
-        "n_pages": 149,
-        "n_bookmarks": 16,
-        "file_size_bytes": 14245603,
-        "pdf_sha256": "bd0a927fa5dcef322916447e643e75a63f0a9053d779e40c7f89015d4256ae02"
+        "n_pages": 204,
+        "n_bookmarks": 34,
+        "file_size_bytes": 12492151,
+        "pdf_sha256": "6adfbe66b23ffa31dafaf469f3c3f4d4e0948330833081ac35836f63ec053950"
       },
       {
         "filename": "SPSFT_Journal_V_Microscopic_Orbifold_Path_Integral_Program.pdf",
-        "n_pages": 19,
-        "n_bookmarks": 3,
-        "file_size_bytes": 1021585,
-        "pdf_sha256": "a8d9eb04382f0cdbcf14378622fdbf23dde29fd2c91d665ad5c98be38e4f16f7"
+        "n_pages": 27,
+        "n_bookmarks": 4,
+        "file_size_bytes": 1693640,
+        "pdf_sha256": "b71af871a98525888f0158de60157e0da4c62504edb8cb11237a58d340b576f9"
       }
     ],
     "spsft_compiled_pdf_monograph": {
       "exists": true,
-      "n_pages": 466,
-      "n_outline_bookmarks": 86,
-      "file_size_bytes": 12728777,
-      "pdf_sha256": "5b60d3e03bb72f5cccbc0f225ab3cfd41f91fddfdf61bba456fcdfd150daaae4"
+      "n_pages": 505,
+      "n_outline_bookmarks": 94,
+      "file_size_bytes": 15471555,
+      "pdf_sha256": "c607aece52cc49a95c51dfa59e40321022831e15ce452bc1004ec6dc7abded5b"
     }
   },
-  "sector4_wep_and_layer0": {
+  "sector4_layer0_consistency": {
     "g_bare": 0.0,
-    "max_wep_eotvos_rel_err": 2.415477481687272e-16,
-    "max_layer0_inversion_err": 8.881784197001252e-16
+    "max_layer0_inversion_err": 0.0,
+    "layer0_inversions": {
+      "is_algebraic_definition_check_not_empirical_inversion": true,
+      "inverted_values": {
+        "D_space": 3.0,
+        "D_st": 4.0,
+        "D_phase": 8.0,
+        "N_c": 3.0,
+        "delta_B": 0.2222222222222222,
+        "W_S1": 6.283185307179586,
+        "gamma_PPN": 1.0,
+        "kappa_unc_r_unc_ratio": 1.0
+      },
+      "inversion_abs_errors": {
+        "D_space_abs_err": 0.0,
+        "D_st_abs_err": 0.0,
+        "D_phase_abs_err": 0.0,
+        "N_c_abs_err": 0.0,
+        "delta_B_abs_err": 0.0,
+        "W_S1_abs_err": 0.0,
+        "gamma_PPN_abs_err": 0.0,
+        "kappa_unc_r_unc_identity_abs_err": 0.0
+      },
+      "max_inversion_abs_err": 0.0,
+      "ct_over_c_luminal_err": 0.0
+    }
   },
   "plot_arrays": {
     "plaq_therm_trace": [
@@ -405,5 +432,5 @@
       "FLAG24 Nf=5": 213.0
     }
   },
-  "archive_sha256": "1ff8f0665f90e1c7707a731097db44d00042a19c96131a37e7dfa47420b13a33"
+  "archive_sha256": "773a92cfbd584675b8c0bcbe4c5e3920073548c2632576ee9104fa2c46020e6f"
 }

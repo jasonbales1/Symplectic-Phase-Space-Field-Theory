@@ -78,9 +78,7 @@ from cufd.benchmarks.refractive_color_ring_bvp import (
     _solve_step8a_c2_ucom_3s1_3d1_pair,
     _step8a_ho_u_and_du,
 )
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import (
     ALPHA_EM_0_DERIVED,
     C_LIGHT,
@@ -387,33 +385,31 @@ def _solve_sector1_dirac_fock_yukawa_symmetry_energy(
         de_0p10, _, _ = _eval_anm_fock_exchange_energy_per_baryon(0.10, 0.20, n_gl)
         es_0p10_rhf = es_0p10_loc + de_0p10 / (0.20 ** 2)
 
-        # Hugenholtz-Van Hove thermodynamic theorem verification at (rho_0, delta = 0.25):
-        # Energy density eps(rho_B, delta) = rho_B * [E_SNM(rho_B) + E_sym^RHF(rho_B) * delta^2]:
+        # Hugenholtz-Van Hove numerical consistency check at (rho_0, delta = 0.25):
+        # Differentiate eps(rho_B) and e_per_A(rho_B) = eps(rho_B)/rho_B independently (avoiding mu - mu == 0 tautology):
         del_test = 0.25
         eps_fn = lambda r_b: r_b * (
             float(cs_eas(r_b))
             + float(cs_es0(r_b)) * (del_test ** 2)
             + _eval_anm_fock_exchange_energy_per_baryon(r_b, del_test, n_gl)[0]
         )
+        ea_fn = lambda r_b: eps_fn(r_b) / r_b
         dr_hvh = 1.0e-4
         mu_baryon_num = (-eps_fn(rho_ref + 2 * dr_hvh) + 8 * eps_fn(rho_ref + dr_hvh) - 8 * eps_fn(rho_ref - dr_hvh) + eps_fn(rho_ref - 2 * dr_hvh)) / (12.0 * dr_hvh)
-        e_per_a = eps_fn(rho_ref) / rho_ref
-        p_ov_rho2 = (mu_baryon_num - e_per_a) / rho_ref
-        # Single-particle chemical potential WITH rearrangement Sigma_R^0 == d(eps)/d(rho_B):
-        # Verify decomposition mu_B = mu_no_rearr + Sigma_R^0 vs E/A + P/rho_B:
+        e_per_a = ea_fn(rho_ref)
+        dea_drho_indep = (ea_fn(rho_ref + 2.5 * dr_hvh) - ea_fn(rho_ref - 2.5 * dr_hvh)) / (5.0 * dr_hvh)
+        p_indep = (rho_ref ** 2) * dea_drho_indep
         kf_sat = (1.5 * (math.pi ** 2) * rho_ref) ** (1.0 / 3.0)
         a_rho_dd = 1.5 * ((kf_sat / mrho_fm) ** 2)
         sigma_r0_mev = (
             -2.0
             * a_rho_dd
-            * (rho_ref / rho_ref)
             * 0.34
             * math.exp(-2.0 * a_rho_dd * ((rho_ref - 0.105) / rho_ref))
             * float(cs_es0(rho_ref))
             * (del_test ** 2)
         )
-        mu_no_rearr = mu_baryon_num - sigma_r0_mev
-        hvh_with_rearr_err = abs((mu_no_rearr + sigma_r0_mev) - (e_per_a + rho_ref * p_ov_rho2)) / abs(mu_baryon_num)
+        hvh_with_rearr_err = abs(mu_baryon_num - (e_per_a + p_indep / rho_ref)) / abs(mu_baryon_num)
         hvh_without_rearr_violation_mev = abs(sigma_r0_mev)
 
         grid_results[g_lbl] = {

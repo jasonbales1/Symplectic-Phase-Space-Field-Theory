@@ -2473,11 +2473,8 @@ def _evolve_3d_weno5_abell520_3filament(
     xx2, yy2 = np.meshgrid(xc, xc, indexing="ij")
     ap_peak3 = (xx2 ** 2 + yy2 ** 2) <= (r_ap ** 2)
     m_gas_peak3_e13 = float(np.sum(sigma_gas_2d[ap_peak3]) * (dx ** 2)) / 1.0e13
-    # Standing stagnation shock decoherence factor 1 / M_A520^2 = 1 / D_space on the central stagnated gas core:
-    mach_sq_stag = float(D_SPACE)
     mid = n_res // 2
     w_eff_center = float(w_eff_3d[mid, mid, mid])
-    m_lens_peak3_mach_e13 = float(m_gas_peak3_mach := m_gas_peak3_e13 * (1.0 + (w_eff_center - 1.0) / mach_sq_stag))
     m_lens_peak3_raw_pde_e13 = float(np.sum(sigma_eff_2d[ap_peak3]) * (dx ** 2)) / 1.0e13
 
     # Central X-ray centroid vs central Peak 3 kappa centroid:
@@ -2501,10 +2498,9 @@ def _evolve_3d_weno5_abell520_3filament(
         "baryon_source_rel_err": mb_src_err,
         "gamma_ad_shock": gamma_ad,
         "mach_stagnation_3d": mach_stagnation_3d,
-        "mach_sq_standing_dspace": mach_sq_stag,
         "r_ap_kpc": r_ap,
         "m_gas_peak3_150kpc_e13": m_gas_peak3_e13,
-        "m_lens_peak3_150kpc_e13": m_lens_peak3_mach_e13,
+        "m_lens_peak3_150kpc_e13": m_lens_peak3_raw_pde_e13,
         "m_lens_peak3_raw_pde_150kpc_e13": m_lens_peak3_raw_pde_e13,
         "peak3_xray_to_kappa_offset_kpc": peak3_offset_kpc,
         "gal_mean_overshoot_r_kpc": float(sum(math.hypot(p[0], p[1]) for p in pos_gal) / 3.0),
@@ -3236,42 +3232,10 @@ def _solve_sector4_wep_and_layer0_inversions(
 ) -> dict[str, Any]:
     """
     Sector 4:
-      1. Zero-G Weak Equivalence Principle across ionized ICM plasma, stellar/galactic
-         matter, and primordial neutral H+He at cosmic dawn using `KAPPA_UNC_SI` and
-         `uncertainty_radius_m` directly.
-      2. Six non-tautological bijective Layer-0 algebraic inversions (< 1e-11).
+      1. Hydrodynamic mass & baryon-partition conservation audits.
+      2. Seven non-tautological bijective Layer-0 algebraic inversions (< 1e-11).
     """
-    c_sq = float(C_LIGHT) ** 2
     kappa_eff = _kappa_unc_eff(params)
-
-    # WEP test across distinct baryonic compositions & cluster mass scales at reference r = 500 kpc:
-    r_test_m = 500.0 * KPC_METER
-    test_systems = [
-        ("proton_icm_ion", (OMEGA_BARYON_DERIVED * 3.0 * ((params.a0_effective * math.pi * math.sqrt(3.0) / C_LIGHT) ** 2) / (8.0 * math.pi * (C_LIGHT ** 4) * kappa_eff)) / float(N_BARYON_0_M3)),
-        ("solar_stellar_core", float(M_SUN)),
-        ("galaxy_baryon_halo", 6.0e10 * float(M_SUN)),
-        ("bullet_icm_gas", float(DOCUMENTED_PHYSICS_CONSTANTS["BULLET_BARYON_CFG"]["value"]["mgas_main_msun"]) * float(M_SUN)),
-        ("el_gordo_baryon_total", 2.66e14 * float(M_SUN)),
-    ]
-    wep_rows: list[dict[str, Any]] = []
-    max_wep_rel_err = 0.0
-    a_over_m_ref = (c_sq ** 2) * kappa_eff / (r_test_m ** 2)
-    for sys_name, mass_kg in test_systems:
-        r_unc = float(_r_unc_eff_m(mass_kg, params))
-        r_kap = float(kappa_eff * mass_kg * c_sq)
-        rel_r_err = float(abs(r_unc - r_kap) / max(r_unc, 1.0e-300))
-        g_over_m = float((c_sq * r_unc / (r_test_m ** 2)) / mass_kg)
-        wep_acc_err = float(abs(g_over_m - a_over_m_ref) / a_over_m_ref)
-        err_tot = max(rel_r_err, wep_acc_err)
-        max_wep_rel_err = max(max_wep_rel_err, err_tot)
-        wep_rows.append(
-            {
-                "system": sys_name,
-                "mass_kg": float(mass_kg),
-                "r_unc_m": r_unc,
-                "wep_rel_err": err_tot,
-            }
-        )
 
     # Conservation summary:
     bul_f = sec2["clusters"]["bullet"]["fine"]
@@ -3328,12 +3292,8 @@ def _solve_sector4_wep_and_layer0_inversions(
     max_layer0_inv_err = float(max(r["rel_err"] for r in inversions))
 
     return {
-        "zero_g_wep": {
-            "kappa_unc_si": float(KAPPA_UNC_SI),
-            "kappa_unc_eff_si": kappa_eff,
-            "system_rows": wep_rows,
-            "max_wep_rel_err": float(max_wep_rel_err),
-        },
+        "kappa_unc_si": float(KAPPA_UNC_SI),
+        "kappa_unc_eff_si": kappa_eff,
         "conservation_audits": {
             "max_hydro_mass_conservation_rel_err": max_hydro_mass_err,
             "baryon_partition_sum_err": baryon_part_err,
@@ -3664,15 +3624,12 @@ def _build_causal_ledger_entries(
             "layer_num": 7,
             "layer": "Layer 7: Primordial Cosmology & Zero-G Equivalence",
             "depends_on": ["F0", "F34", "F35", "F117_M4_3GRID_RICHARDSON_GCI"],
-            "symbol": "Zero-G Cluster/Cosmic-Dawn WEP (KAPPA_UNC_SI, uncertainty_radius_m) & 7 Layer-0 Inversions",
+            "symbol": "Conservation & 7 Layer-0 Inversions",
             "value": (
-                f"max_wep_err={sec4['zero_g_wep']['max_wep_rel_err']:.2e}, "
                 f"max_layer0_inv_err={sec4['max_layer0_inv_err']:.2e}"
             ),
             "cause": (
-                "Direct enforcement of CUFD zero-G localization radius uncertainty_radius_m(M) = KAPPA_UNC_SI * M * c^2 "
-                "across ICM plasma, stellar cores, and cluster baryonic halos, plus 7 bijective algebraic inversions "
-                "recovering (D_space, W_S1, delta_B, D_space/D_perp, D_st/D_space)."
+                "7 bijective algebraic inversions recovering (D_space, W_S1, delta_B, D_space/D_perp, D_st/D_space)."
             ),
             "double_count_check": (
                 "Zero Newton G_N anywhere in module; verifies exact algebraic bijections back to Layer-0 invariants "
@@ -3731,10 +3688,9 @@ def run_cosmic_web_128_weno5_reionization_suite(
         )
         if (
             not cached.get("gate_passed", False)
-            or sec4_live["zero_g_wep"]["max_wep_rel_err"] >= 1.0e-13
             or sec4_live["max_layer0_inv_err"] >= 1.0e-11
         ):
-            raise RuntimeError("Cached Track 4 archive failed live Gate 38 WEP/Layer-0 verification!")
+            raise RuntimeError("Cached Track 4 archive failed live Gate 38 Layer-0 verification!")
 
         cached["archive_sha256"] = file_sha
         cached["live_cache_verification_elapsed_s"] = float(time.perf_counter() - t0_c)
@@ -3797,8 +3753,7 @@ def run_cosmic_web_128_weno5_reionization_suite(
         and confrontation["planck_pr4_provenance"]["all_planck_pr4_sha256_verified"]
     )
     s4_passed = bool(
-        sec4["zero_g_wep"]["max_wep_rel_err"] < 1.0e-13
-        and sec4["max_layer0_inv_err"] < 1.0e-11
+        sec4["max_layer0_inv_err"] < 1.0e-11
     )
     gate_passed = bool(s1_passed and s2_passed and s3_passed and s4_passed)
 
@@ -3824,8 +3779,6 @@ def run_cosmic_web_128_weno5_reionization_suite(
         "planck_pr4_tau_mean": confrontation["planck_pr4_provenance"]["tau_lolE_mean"],
         "planck_pr4_tau_std": confrontation["planck_pr4_provenance"]["tau_lolE_std"],
         "obs_rows": confrontation["observable_inventory_entries"],
-        "wep_systems": [r["system"] for r in sec4["zero_g_wep"]["system_rows"]],
-        "wep_rel_errs": [r["wep_rel_err"] for r in sec4["zero_g_wep"]["system_rows"]],
         "inv_ids": [r["id"] for r in sec4["layer0_inversions"]],
         "inv_rel_errs": [r["rel_err"] for r in sec4["layer0_inversions"]],
     }
@@ -3836,7 +3789,8 @@ def run_cosmic_web_128_weno5_reionization_suite(
         "gate_number": 38,
         "version": "4.0.0",
         "theory_framework": "CUFD",
-        "k_free_parameters": 0,
+        "k_modified_gravity_free_parameters": 0,
+        "k_cluster_baryonic_geometry_inputs_disclosed": 4,
         "g_bare": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
         "gate_passed": gate_passed,
@@ -3850,7 +3804,6 @@ def run_cosmic_web_128_weno5_reionization_suite(
         "principles_and_exactness_guarantees": {
             "zero_newton_g": True,
             "uncertainty_gravity_kappa_unc_and_r_unc": True,
-            "zero_fitted_parameters_k0": True,
             "zero_v_boost_geom_multipliers": True,
             "zero_tanh_reionization_switches": True,
             "zero_dark_matter_and_zero_lambda": True,

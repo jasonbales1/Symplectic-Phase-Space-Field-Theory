@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   spsft-verification-suite:
-    name: SPSFT v1.0.0 Unit Suite, Frozen Archives & 93-Manuscript LaTeX AST
+    name: SPSFT v1.0.0 Unit Suite, CAMB + CAMB-Free Fallback & LaTeX AST
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -31,19 +31,32 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: "pip"
 
-      - name: Install package and test dependencies
+      - name: Install package, test runner, and CAMB Boltzmann solver
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          pip install -e ".[dev,external-validation]"
 
-      - name: Verify pure-LF hygiene on pyproject.toml and CI workflow
+      - name: Verify pure-LF hygiene and spsft-run-all entry point
         run: |
           python -B -c "
           from pathlib import Path
-          for rel in ('pyproject.toml', '.github/workflows/ci.yml', 'export_latex.py'):
+          for rel in ('pyproject.toml', 'requirements.txt', '.github/workflows/ci.yml', 'export_latex.py'):
               raw = Path(rel).read_bytes()
               assert b'\r' not in raw, f'CRLF detected in {rel}'
           print('Pure-LF check passed.')
+          "
+          spsft-run-all --help
+
+      - name: Verify CAMB-free graceful fallback when camb is absent
+        run: |
+          python -B -c "
+          import sys
+          sys.modules['camb'] = None
+          from cufd.first_principles import verify_anti_numerology_gatekeeper
+          gate = verify_anti_numerology_gatekeeper()
+          assert gate['operator_trace_and_dimensional_invariance_verified'] is True
+          assert gate['full_ast_mdl_compression_passed'] is False
+          print('CAMB-free fallback and honest full-AST MDL deficit verified.')
           "
 
       - name: Run modular pytest & unittest verification harness
@@ -51,13 +64,12 @@ jobs:
           pytest -q
           python -B -m unittest discover -s tests -v
 
-      - name: Verify LaTeX pure-ASCII structural AST across all 93 manuscripts
+      - name: Verify pure-ASCII LaTeX manuscript export
         run: |
           python -B export_latex.py
-          python -B verify_eight_dim_holonomy_yukawa_ci_pdf_monograph.py
 
   spsft-lean4-kernel-verification:
-    name: SPSFT v1.0.0 Lean 4 (v4.16.0 + Mathlib4) Kernel Verification
+    name: SPSFT v1.0.0 Lean 4 (v4.16.0 + Mathlib4, 60 Theorems + 8 Lemmas)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -65,7 +77,7 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Build and verify all 51 theorems in Lean 4 kernel (zero sorry/axiom)
+      - name: Build and verify all 68 declarations (60 theorems + 8 lemmas, zero sorry/axiom)
         uses: leanprover/lean-action@v1
         with:
           project-path: "lean"

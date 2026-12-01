@@ -1,23 +1,22 @@
 {
-  "suite": "SPSFT Nonlinear Cauchy Symmetric-Hyperbolicity & Pure-Vacuum Two-Throat Coalescence Benchmark",
+  "suite": "SPSFT Nonlinear Cauchy Symmetric-Hyperbolicity & Flat-Chart Two-Throat Wave-Map Regularity Benchmark",
   "version": "1.0.0",
   "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
-  "k_free_parameters": 0,
+  "is_flat_chart_wave_map_regularity_test_not_physical_bbh": true,
   "g_bare": 0.0,
+  "kappa_unc_si": 8.262209762563706e-45,
   "benchmark_passed": true,
   "gate_passed": true,
-  "wall_seconds": 233.8011,
+  "wall_seconds": 234.1658,
   "checks": {
     "sector1_friedrichs_symmetrizer_positive_definite_and_linearly_degenerate": true,
     "sector2_pure_vacuum_unclamped_two_throat_coalescence_richardson_convergent": true,
-    "sector3_apples_with_apples_high_k_robust_stability_verified": true,
-    "sector4_zero_bare_g_and_wep": true
+    "sector3_apples_with_apples_high_k_robust_stability_verified": true
   },
   "gate_checks": {
     "sector1_friedrichs_symmetrizer_positive_definite_and_linearly_degenerate": true,
     "sector2_pure_vacuum_unclamped_two_throat_coalescence_richardson_convergent": true,
-    "sector3_apples_with_apples_high_k_robust_stability_verified": true,
-    "sector4_zero_bare_g_and_wep": true
+    "sector3_apples_with_apples_high_k_robust_stability_verified": true
   },
   "sector1_friedrichs_symmetrizer_and_eigenstructure": {
     "n_strong_field_states_audited": 512,
@@ -38,10 +37,11 @@
     "c0_clamp_calls": 0
   },
   "sector2_pure_vacuum_two_throat_coalescence_convergence": {
+    "is_flat_chart_wave_map_regularity_test_not_physical_bbh": true,
     "external_stress_energy_source": 0.0,
     "prescribed_trajectory_used": false,
     "np_clip_used": false,
-    "horizon_excision_used": false,
+    "ast_hygiene_verified_dynamically": true,
     "grid_16_cubed": {
       "n_grid": 16,
       "n_total_evolved_ode_dof": 204800,
@@ -113,9 +113,6 @@
     },
     "max_symmetric_hyperbolic_energy_ratio": 0.921321477217271,
     "ill_posed_32_amplification": 165.6408299885387
-  },
-  "sector4_wep": {
-    "max_wep_eotvos_rel_err": 2.415477481687272e-16
   },
   "plot_arrays": {
     "coalescence": {
@@ -628,5 +625,5 @@
       ]
     }
   },
-  "archive_sha256": "b2e102ea67ff25f8333000c8461d65fd1bfea3ba1962b6051587c00012a7a3ff"
+  "archive_sha256": "98a4f93b18691cce3700da60ee0721f36633506db340ec1cb54d611c549add49"
 }

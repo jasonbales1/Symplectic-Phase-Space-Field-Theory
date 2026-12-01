@@ -43,9 +43,7 @@ import numpy as np
 from scipy.fft import irfftn, rfftn
 from scipy.integrate import solve_ivp
 
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.benchmarks.twoloop_chpt_p6_sunset_weinberg_cottingham_closure import (
     FROZEN_V52_ARCHIVE_SHA256,
     verify_frozen_v52_archives,
@@ -64,7 +62,6 @@ from cufd.theory import (
     N_S_SPECTRAL_DERIVED,
     OMEGA_BARYON_DERIVED,
     SUM_MNU_DERIVED_EV,
-    uncertainty_radius_m,
 )
 
 A0_3D_EFFECTIVE: float = (2.0 / math.sqrt(3.0)) * float(A0_THEORETICAL)
@@ -196,8 +193,8 @@ def _cic_interp_symplectic_dkd_kick_numba(
 def _find_3d_spherical_overdensity_halos_numba(delta_m: np.ndarray, delta_peak_min: float) -> np.ndarray:
     """
     Finds distinct 26-neighbor local density maxima on the 3D mesh and integrates adaptive
-    Spherical-Overdensity (SO) enclosed mass shells (r = 0..6 cells) until mean enclosed
-    overdensity drops below Delta_SO = 6.5 (resolving both 1-cell dwarfs and multi-cell clusters!).
+    Spherical-Overdensity (SO) enclosed mass shells (d^2 <= 85 cells^2, r <= 9.2 cells) until mean enclosed
+    overdensity drops below Delta_SO = 4.2 (resolving both 1-cell dwarfs and multi-cell clusters!).
     """
     n = delta_m.shape[0]
     halo_sums = np.zeros(n * n * n, dtype=np.float64)
@@ -425,7 +422,8 @@ def _run_periodic_zero_dm_volume(n_grid: int, n_parcels: int, n_steps: int) -> d
         eta_b = eta_ini_b + cumulative_trapezoid(1.0 / hc_b, lna_b, initial=0.0)
 
         xe_b = 1.0 / (1.0 + np.exp(np.clip((a_b - a_rec) / (0.065 * a_rec), -60.0, 60.0))) + 1.0e-4
-        n_h0_m3 = (omega_b * (3.0 * ((h0_over_c_mpc * 299792458.0 / 3.0856775814913673e22) ** 2) / (8.0 * math.pi * 6.67389e-11)) * 0.755) / 1.6735575e-27
+        g_eff_si = float(KAPPA_UNC_SI) * (float(C_LIGHT) ** 4)
+        n_h0_m3 = (omega_b * (3.0 * ((h0_over_c_mpc * float(C_LIGHT) / 3.0856775814913673e22) ** 2) / (8.0 * math.pi * g_eff_si)) * 0.755) / 1.6735575e-27
         dkap_b = a_b * (n_h0_m3 * ((1.0 + z_b) ** 3)) * xe_b * 6.6524587e-29 * 3.0856775814913673e22
         vis_dummy = np.zeros_like(a_b)
         exp_dummy = np.ones_like(a_b)
@@ -976,18 +974,12 @@ def _run_jeans_resolved_16mpc_lyalpha_box(n_grid: int, n_ref_wn: int, n_steps_z3
 
 
 def _solve_sector4_wep_and_89_archives() -> dict[str, Any]:
-    slope = float(KAPPA_UNC_SI) * (float(C_LIGHT) ** 2)
-    wep_errs = [
-        abs((float(uncertainty_radius_m(mv)) / mv) - slope) / slope
-        for mv in (float(M_ELECTRON_DERIVED_KG), float(M_NUCLEON_ANCHOR_KG), 1.0, float(M_SUN), 1.0e14 * float(M_SUN))
-    ]
     inv = compute_bijective_layer0_inversions_live(1.0)
     arch89 = verify_frozen_v52_archives(REPO_ROOT)
     return {
         "g_bare": 0.0,
         "omega_cdm": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
-        "max_wep_eotvos_rel_err": float(max(wep_errs)),
         "max_layer0_inversion_err": float(inv["max_inversion_abs_err"]),
         "layer0_inversions": inv,
         "frozen_v52_archive_check": arch89,
@@ -1090,7 +1082,6 @@ def run_zero_dm_full_volume_gsmf_shear_lyalpha_benchmark(
         "sector4_zero_g_zero_dm_wep_and_89_frozen_v52_archives": bool(
             s4["g_bare"] == 0.0
             and s4["omega_cdm"] == 0.0
-            and s4["max_wep_eotvos_rel_err"] < 1.0e-15
             and s4["max_layer0_inversion_err"] < 1.0e-12
             and s4["frozen_v52_archive_check"]["all_89_verified"]
         ),

@@ -1,11 +1,14 @@
 {
-  "benchmark": "SPSFT Paper I Strong-Field & PPN Audit \u2014 All-Orders Carter Spinning Throat QNMs & Preferred-Frame PPN",
+  "benchmark": "SPSFT Paper I Strong-Field & PPN Audit \u2014 Retired Flat-Chart Carter Spinning Throat QNM Ablation & Preferred-Frame PPN",
   "target_journal": "SPSFT Paper I \u2014 Strong-Field Ringdown Spectroscopy & Background-Covariant Unimodular PPN",
+  "is_retired_flat_chart_ablation": true,
+  "horizonless_branch_ruled_out_by_gw250114": true,
+  "benchmark_passed_meaning": "ablation_characterization_completed",
+  "ablation_characterization_completed": true,
   "g_bare": 0.0,
   "kappa_unc_si": 8.262209762563706e-45,
-  "k_free_parameters": 0,
   "benchmark_passed": true,
-  "wall_seconds": 0.975,
+  "wall_seconds": 0.655,
   "checks": {
     "exact_carter_wave_separation_and_static_wkb_limit_verified": true,
     "spinning_qnm_spectrum_gate37_reconciled_and_lvk_tension_reported_candidly": true,
@@ -203,5 +206,5 @@
     }
   },
   "figure_path": "output/fig110_spsft_kerr_throat_qnm_and_ppn_preferred_frame.png",
-  "archive_sha256": "d6a83f4072b76d22c40a357bbb4af2acdf3fd1768b3bb92c989340a3bfea0f65"
+  "archive_sha256": "6d8c0ee6cd2f4aa6e1de0c8d262ddcfa43db74af8924e285e9f46d5f3c43ddd0"
 }

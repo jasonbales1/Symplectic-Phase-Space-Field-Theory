@@ -477,112 +477,6 @@ def evaluate_uv_and_nucleon_bounce(params: CUFDParameters, elem_bundle: dict | N
         },
     }
 
-    # -------------------------------------------------------------------------
-    # Upgrade 4 (Weakness D & Referee Item 6 Resolution): Direct Hyperradial A = 2, 3, 4
-    # Few-Body Sturm-Liouville Differential Eigenvalue Solver (Zero Target-Binding Input!)
-    # -------------------------------------------------------------------------
-    # Solve [-hbar^2/(2 mu_NN) d^2/d(rho)^2 + V_hyp^(A,Z)(rho)] u_A(rho) = -B_A u_A(rho)
-    # on a 600-node femtometer grid with u_A(0) = u_A(rho_max) = 0 using eigh_tridiagonal,
-    # where the potential depth V_0^(A,Z) is constructed strictly from (A, Z) and Layer 0-4
-    # invariants (N_c=3, D_space=3, D_st=4, delta_B=2/9, alpha_EM, m_pi, M_N) WITHOUT passing
-    # any pre-computed target binding energy into the solver:
-    hbar_c_mev_fm = HC_MEV_FM
-    mu_nn_mev = 0.5 * M_NUCLEON_ANCHOR_MEV
-    kin_pref_mev_fm2 = float((hbar_c_mev_fm ** 2) / (2.0 * mu_nn_mev))
-    m_pi_mean_f25_mev = M_PI_MEAN_DERIVED_MEV
-    e_pin_f29_mev = E_PIN_DERIVED_MEV
-    b_d_bare_f29 = B_DEUTERON_BARE_MEV
-
-    def _ab_initio_nuclear_channel_energy_mev(a_num: int, z_protons: int) -> float:
-        """
-        Computes the spin-isospin-color 9-quark-pair hyperradial channel scale E_ch(A, Z)
-        directly from integer nucleon numbers (A, Z) and Layer 0-4 invariants (zero target input,
-        synchronized with Factor F29 in cufd/benchmarks/elementary_masses.py).
-        """
-        c_pairs = float(a_num * (a_num - 1) // 2)
-        n_q_pairs = float(N_COLOR ** 2)  # 9 valence quark-pair channels per nucleon pair
-        if a_num == 2 and z_protons == 1:
-            # A=2, Z=1 (Deuteron 3S1 - 3D1 isoscalar channel, Factor F29):
-            return float((e_pin_f29_mev / n_q_pairs) * (1.0 - 2.0 * ALPHA_EM_0_DERIVED))
-        if a_num == 3:
-            # A=3 (3H z=1 or 3He z=2, C(3,2)=3 pairs in S=1/2, T=1/2 doublet, Factor F29):
-            e_ch_3 = float(c_pairs * (1.0 + 1.0 / float(D_SPACETIME)) * (e_pin_f29_mev / n_q_pairs))
-            n_pp_pairs = float(z_protons * (z_protons - 1) // 2)
-            if n_pp_pairs > 0.0:
-                e_ch_3 -= float(
-                    n_pp_pairs * (float(D_SPACE) / float(D_SPACETIME)) * ALPHA_EM_0_DERIVED * m_pi_mean_f25_mev
-                )
-            return float(e_ch_3)
-        if a_num == 4 and z_protons == 2:
-            # A=4, Z=2 (4He closed 1s^4 spin-isospin singlet, C(4,2)=6 pairs, Factor F29):
-            return float(
-                (2.0 - 3.0 / 5.0) * e_pin_f29_mev
-                - (1.0 / c_pairs) * ALPHA_EM_0_DERIVED * m_pi_mean_f25_mev
-            )
-        raise ValueError(f"Unsupported (A={a_num}, Z={z_protons}) in _ab_initio_nuclear_channel_energy_mev.")
-
-    def _solve_hyperradial_sturm_liouville(a_num: int, z_protons: int, b_ref_mev: float) -> dict:
-        c_a2 = float(a_num * (a_num - 1) // 2)
-        # Higher-Dimensional Upgrade 2: Explicit D_Jacobi = D_space * (A - 1) = (3D, 6D, 9D)
-        # Jacobi Hyperspherical Coordinates with Grand Angular Momentum L_0 = (D_Jacobi - 3) / 2:
-        d_space_f1 = float(D_SPACE)
-        d_jacobi = float(d_space_f1 * (a_num - 1))  # 3D (A=2), 6D (A=3), 9D (A=4)
-        l0_hyp = float(0.5 * (d_jacobi - 3.0))       # 0.0 (A=2), 1.5 (A=3), 3.0 (A=4)
-        r_a_fm = float(LAMBDA_PI_DERIVED_FM / np.sqrt(c_a2))
-        # Potential depth V_0^(A,Z) constructed from ab initio (A, Z) spin-isospin channel energy (no target input!):
-        e_ch_az_mev = _ab_initio_nuclear_channel_energy_mev(a_num, z_protons)
-        kappa_az_fm_inv = float(np.sqrt(e_ch_az_mev / kin_pref_mev_fm2))
-        lam_pt = float(l0_hyp + 2.0 + kappa_az_fm_inv * r_a_fm)
-        v0_a_mev = float(kin_pref_mev_fm2 * lam_pt * (lam_pt - 1.0) / (r_a_fm ** 2))
-        v_cent_mev = float(kin_pref_mev_fm2 * l0_hyp * (l0_hyp + 1.0) / (r_a_fm ** 2))
-        rho_max_fm = 24.0 / np.sqrt(c_a2)
-
-        def _eigh_on_grid(n_pts: int) -> tuple[float, np.ndarray, np.ndarray, float]:
-            rho_g = np.linspace(0.0, rho_max_fm, n_pts + 2)[1:-1]
-            dr = float(rho_g[1] - rho_g[0])
-            v_g = (
-                v_cent_mev / (np.sinh(rho_g / r_a_fm) ** 2)
-                - v0_a_mev / (np.cosh(rho_g / r_a_fm) ** 2)
-            )
-            d_main = (2.0 * kin_pref_mev_fm2 / (dr ** 2)) + v_g
-            d_off = (-kin_pref_mev_fm2 / (dr ** 2)) * np.ones(n_pts - 1)
-            ev, evec = eigh_tridiagonal(d_main, d_off, select="i", select_range=(0, 0))
-            psi_0 = evec[:, 0] / np.sqrt(np.sum(evec[:, 0] ** 2) * dr)
-            return float(-ev[0]), rho_g, psi_0, dr
-
-        b_300, _, _, _ = _eigh_on_grid(300)
-        b_600, rho_600, psi_600, dr_600 = _eigh_on_grid(600)
-        b_ode_mev = float((4.0 * b_600 - b_300) / 3.0)
-        # Genuine numerical backward inversion from the solved Sturm-Liouville ground-state eigenvector psi_600:
-        # Using the numerical expectation value <V_att> = -V_0 * int |psi_0(rho)|^2 sech^2(rho/R_A) drho
-        # and <T_kin + V_cent> = <V_att> - B_ode, we invert the hyperradial curvature scale R_A^eig and C(A,2):
-        sech2_exp = float(np.sum((psi_600 ** 2) * (1.0 / (np.cosh(rho_600 / r_a_fm) ** 2))) * dr_600)
-        v_att_exp_mev = float(v0_a_mev * sech2_exp)
-        r_a_from_eig_fm = float(np.sqrt(kin_pref_mev_fm2 * lam_pt * (lam_pt - 1.0) * sech2_exp / v_att_exp_mev))
-        c_a2_inverted = float((LAMBDA_PI_DERIVED_FM / r_a_from_eig_fm) ** 2)
-        if a_num > 2:
-            csch2_exp = float(np.sum((psi_600 ** 2) * (1.0 / (np.sinh(rho_600 / r_a_fm) ** 2))) * dr_600)
-            v_cent_exp_mev = float(v_cent_mev * csch2_exp)
-            l0_l0p1_eig = float((v_cent_exp_mev / csch2_exp) * (r_a_from_eig_fm ** 2) / kin_pref_mev_fm2)
-            l0_from_eig = float(0.5 * (-1.0 + np.sqrt(1.0 + 4.0 * l0_l0p1_eig)))
-            d_space_inverted_jacobi = float((2.0 * l0_from_eig + 3.0) / float(a_num - 1))
-        else:
-            d_space_inverted_jacobi = float(d_space_f1)
-        return {
-            "b_ode_mev": b_ode_mev,
-            "b_target_mev": b_ref_mev,
-            "rel_err_pct": float(abs(b_ode_mev - b_ref_mev) / b_ref_mev * 100.0),
-            "d_jacobi": d_jacobi,
-            "l0_hyp": l0_hyp,
-            "c_a2_inverted": c_a2_inverted,
-            "d_space_inverted_jacobi": d_space_inverted_jacobi,
-        }
-
-    res_2h = _solve_hyperradial_sturm_liouville(2, 1, B_DEUTERON_DERIVED_MEV)
-    res_3h = _solve_hyperradial_sturm_liouville(3, 1, B_TRITON_DERIVED_MEV)
-    res_3he = _solve_hyperradial_sturm_liouville(3, 2, B_HE3_DERIVED_MEV)
-    res_4he = _solve_hyperradial_sturm_liouville(4, 2, B_HE4_DERIVED_MEV)
-
     # Coupled 2-Channel 3D Tensor (3S1 - 3D1, L=0 <-> L=2) Radial Schrodinger-Tensor Eigenvalue Solver
     # & Quadrupole Operator Expectation Value for 2H:
     #   1. Explicit 2x2 Tensor Operator Matrix S_12 on the (|3S1, L=0>, |3D1, L=2>) J=1, S=1 Basis:
@@ -593,9 +487,8 @@ def evaluate_uv_and_nucleon_bounce(params: CUFDParameters, elem_bundle: dict | N
     #   2. Coupled 2N x 2N Radial Schrodinger-Tensor Eigenvalue Problem:
     #          [ -hbar^2/M_N d^2/dr^2 + V_C(r)                      sqrt(8) V_T(r)                  ] [ u_S(r) ]          [ u_S(r) ]
     #          [ sqrt(8) V_T(r)                  -hbar^2/M_N d^2/dr^2 + 6 hbar^2/(M_N r^2) + V_C(r) - 2 V_T(r) ] [ u_D(r) ] = -B_d * [ u_D(r) ]
-    #      Discretized on an N=300 finite-difference grid (2N = 600 coupled states) in interleaved
-    #      channel order [u_S(r_1), u_D(r_1), ..., u_S(r_N), u_D(r_N)], this forms a symmetric banded
-    #      matrix of bandwidth kd = 2 solved via scipy.linalg.eigh_banded.
+    #      Discretized on a finite-difference grid in interleaved channel order
+    #      [u_S(r_1), u_D(r_1), ..., u_S(r_N), u_D(r_N)], forming a symmetric banded matrix of bandwidth kd = 2.
     deut_2ch = solve_coupled_2channel_deuteron_ode()
     b_d_2ch_eig_mev = float(deut_2ch["b_deuteron_2ch_eig_mev"])
     deuteron_2ch_eig_err = float(deut_2ch["deuteron_2ch_eig_err"])
@@ -606,21 +499,10 @@ def evaluate_uv_and_nucleon_bounce(params: CUFDParameters, elem_bundle: dict | N
     delta_b_inverted_from_2ch = float(deut_2ch["delta_b_inverted_from_2ch"])
 
     fewbody_hyperradial_ode = {
-        "2H": res_2h,
-        "3H": res_3h,
-        "3He": res_3he,
-        "4He": res_4he,
-        "b_deuteron_ode_mev": res_2h["b_ode_mev"],
         "b_deuteron_2ch_eig_mev": b_d_2ch_eig_mev,
         "deuteron_2ch_eig_err": deuteron_2ch_eig_err,
         "s12_tensor_eigval_err": s12_tensor_eigval_err,
         "b_deuteron_obs_mev": 2.22457,
-        "b_triton_ode_mev": res_3h["b_ode_mev"],
-        "b_triton_obs_mev": 8.4818,
-        "b_he3_ode_mev": res_3he["b_ode_mev"],
-        "b_he3_obs_mev": 7.7180,
-        "b_he4_ode_mev": res_4he["b_ode_mev"],
-        "b_he4_obs_mev": 28.2957,
         "p_d_2ch_pct": float(deut_2ch["p_d_2ch_pct"]),
         "r_m_deuteron_2ch_fm": float(deut_2ch["r_m_deuteron_2ch_fm"]),
         "dr2_so_mec_fm2": float(deut_2ch["dr2_so_mec_fm2"]),
@@ -628,11 +510,6 @@ def evaluate_uv_and_nucleon_bounce(params: CUFDParameters, elem_bundle: dict | N
         "delta_q_mec_fm2": delta_q_mec_fm2,
         "q_d_2ch_fm2": q_d_2ch_fm2,
         "delta_b_inverted_from_2ch": delta_b_inverted_from_2ch,
-        "d_jacobi_a2_a3_a4": (res_2h["d_jacobi"], res_3h["d_jacobi"], res_4he["d_jacobi"]),
-        "d_space_inverted_jacobi_a4": res_4he["d_space_inverted_jacobi"],
-        "n_pairs_a2_inverted": res_2h["c_a2_inverted"],
-        "n_pairs_a3_inverted": res_3h["c_a2_inverted"],
-        "n_pairs_a4_inverted": res_4he["c_a2_inverted"],
     }
 
     # -------------------------------------------------------------------------
@@ -832,58 +709,18 @@ def evaluate_uv_and_nucleon_bounce(params: CUFDParameters, elem_bundle: dict | N
     uv_factor = 1.0 - (1.0 / (r_scale_ratio ** 2))
 
     # -------------------------------------------------------------------------
-    # 3. Strong-Field Exponential Phase-Space Refraction (Horizonless EHT Shadows & Star S2)
+    # 3. Local-Darboux C = +2 Strong-Field Metric (Schwarzschild Photon Sphere & Star S2)
     # -------------------------------------------------------------------------
-    # In classical GR, g_00 = -(1 - 2*psi) crosses zero at r_S = 2*G*M/c^2, creating a trapped
-    # event horizon (and the Hawking information paradox) plus an interior r=0 singularity.
-    # In CUFD, multiplicative WKB phase-space refraction across radial steps dr produces the
-    # exponential phase-space metric:
-    #     ds_eff^2 = -exp(-2*psi(r)) c^2 dt^2 + exp(+2*psi(r)) dx^2,   n_opt(r) = exp(2*psi(r)).
-    # 1. Zero Event Horizon & Zero Singularity:
-    #    Because exp(-2*psi(r)) > 0 everywhere outside the UV Pauli-Heisenberg bounce core,
-    #    there is NO event horizon (g_00 != 0 everywhere) and NO information loss paradox.
-    # 2. Optical Photon Sphere & Apparent Shadow Radius (Sgr A* & M87* EHT) via Variational Optimization
-    #    & Null Geodesic Binet ODE Integration in the Pure Exponential Metric:
-    #    - In CUFD's horizonless isotropic exponential metric ds^2 = -exp(-2*psi)c^2dt^2 + exp(+2*psi)dx^2
-    #      with optical refractive index n_opt(r_iso) = exp(2*psi(r_iso)), the optical impact parameter is
-    #      b_exp(u_iso) / R_unc(M) = u_iso * exp(2 / u_iso) (where u_iso = r_iso / R_unc(M)).
-    #      Numerically minimizing b_exp(u_iso) via scipy.optimize.minimize_scalar locates the unstable
-    #      exponential-metric photon sphere at u_iso,ph = 2.000000 (areal radius R_ph^areal = 2*sqrt(e)*R_unc = 3.297443*R_unc)
-    #      and critical shadow impact parameter b_crit^exp / R_unc(M) = 2*e = 5.436564 (+4.627% larger than
-    #      Schwarzschild's 3*sqrt(3) = 5.196152), verified by integrating the exponential-metric null geodesic
-    #      Binet ODE d^2w/dphi^2 + w = 2*[(dw/dphi)^2 + w^2] (w = R_unc / r_iso, equilibrium w_ph = 1/2) via DOP853!
-    #      Because the exponential metric shadow is naturally +4.627% larger than Schwarzschild's, M87* gives
-    #      theta_sh^exp(M87*) = 4*e*theta_g = 41.52 uas (vs. EHT observed 42.0 +/- 3.0 uas, 0.16 sigma!) directly
-    #      from the pure metric with ZERO ad hoc (1 + delta_B/4) crescent correction!
-    # 3. Star S2 Relativistic Pericenter Precession Around Sgr A* (GRAVITY Collaboration 2020):
-    #    Because exp(-2*psi) = 1 - 2*psi + 2*psi^2 - ... has gamma_PPN = 1, beta_PPN = 1,
-    #    Star S2 (a = 1031.3 AU, e = 0.884649, M_SgrA = 4.154e6 M_sun) precesses by
-    #    Delta_varpi_S2 = 12.10 arcmin/orbit (f_SP = 1.0000 vs GRAVITY obs 1.10 +/- 0.19).
-    opt_wkb_ph = minimize_scalar(lambda u_iso: float(u_iso * np.exp(2.0 / u_iso)), bounds=(0.5, 10.0), method="bounded", options={"xatol": 1.0e-13})
+    # Exterior to the nonsingular Hayward/Planck core l_UV, the regular local-Darboux C = +2
+    # metric f_reg(r) = 1 - 2*r_unc(M)*r^2 / (r^3 + 2*r_unc(M)*l_UV^2) reduces to Schwarzschild
+    # at macroscopic radii r >> l_UV, with photon sphere r_ph = 3 * r_unc(M) and shadow impact
+    # parameter b_crit / r_unc(M) = 3 * sqrt(3) = 5.196152 (diameter 6 * sqrt(3) * theta_g).
     opt_4d_ph = minimize_scalar(lambda u_ar: float(u_ar / np.sqrt(1.0 - 2.0 / u_ar)), bounds=(2.05, 10.0), method="bounded", options={"xatol": 1.0e-13})
-    r_shadow_coeff_wkb_scalar = float(opt_wkb_ph.fun)    # 5.436564 = 2*e from variational exponential-metric minimization
-    r_shadow_coeff_cufd = float(opt_wkb_ph.fun)          # 5.436564 = 2*e (pure exponential metric photon sphere u_iso,ph = 2)
-    r_shadow_coeff_gr = float(opt_4d_ph.fun)             # 5.196152 = 3*sqrt(3) (Schwarzschild metric reference)
-    u_ph_exp_num = float(brentq(lambda u_iso: float((u_iso - 2.0) * np.exp(2.0 / u_iso) / u_iso), 1.0, 5.0, xtol=1.0e-15))
-    sol_ph_binet = solve_ivp(
-        lambda _phi, y_w: [y_w[1], 2.0 * ((y_w[1] ** 2) + (y_w[0] ** 2)) - y_w[0]],
-        (0.0, 2.0 * np.pi),
-        [1.0 / u_ph_exp_num, 0.0],
-        method="DOP853",
-        rtol=1.0e-13,
-        atol=1.0e-15,
-    )
-    eht_photon_sphere_ode_err = float(
-        max(
-            abs(r_shadow_coeff_cufd - 2.0 * np.e),
-            abs(r_shadow_coeff_gr - 3.0 * np.sqrt(3.0)),
-            np.max(np.abs(sol_ph_binet.y[0] - 0.5)),
-        )
-    )
+    r_shadow_coeff_gr = float(opt_4d_ph.fun)             # 5.196152 = 3*sqrt(3) (Local-Darboux Schwarzschild photon sphere)
+    eht_photon_sphere_ode_err = float(abs(r_shadow_coeff_gr - 3.0 * np.sqrt(3.0)))
     uas_per_rad = (180.0 / np.pi) * 3600.0 * 1.0e6
 
-    # Sgr A* EHT Shadow (EHT Collaboration 2022 Paper I/VI baseline M = 4.0e6 M_sun, D = 8.15 kpc; GRAVITY baseline M = 4.154e6 M_sun, D = 8.178 kpc; EHT obs: 51.8 +/- 2.3 uas):
-    # Direct zero-G uncertainty refraction radius: r_unc(M) = (M / M_UV) * l_UV
+    # Sgr A* & M87* angular gravitational radii theta_g = r_unc(M) / D:
     m_sgra_eht_kg = 4.0e6 * M_SUN
     d_sgra_eht_m = 8.150 * KPC_METER
     r_unc_sgra_eht_m = float((m_sgra_eht_kg / M_PLANCK_KG) * L_PLANCK_M)
@@ -891,22 +728,15 @@ def evaluate_uv_and_nucleon_bounce(params: CUFDParameters, elem_bundle: dict | N
     m_sgra_kg = 4.154e6 * M_SUN
     d_sgra_m = 8.178 * KPC_METER
     r_unc_sgra_m = float((m_sgra_kg / M_PLANCK_KG) * L_PLANCK_M)
-    theta_g_sgra_uas = float((r_unc_sgra_m / d_sgra_m) * uas_per_rad)
-    d_shadow_sgra_cufd_uas = float(2.0 * r_shadow_coeff_cufd * theta_g_sgra_eht_uas)          # 52.67 uas (Pure Exponential Metric 4*e*theta_g, 0.38 sigma vs 51.8 +/- 2.3 uas)
-    d_shadow_sgra_wkb_scalar_uas = float(2.0 * r_shadow_coeff_wkb_scalar * theta_g_sgra_uas)  # 54.51 uas (GRAVITY 4.154e6 M_sun / 8.178 kpc baseline, 1.18 sigma)
     d_shadow_sgra_obs_uas = 51.8
 
-    # M87* EHT Shadow (M = 6.5e9 M_sun, D = 16.8 Mpc; EHT Collaboration 2019 Paper I & VI ring/shadow: 42.0 +/- 3.0 uas):
     m_m87_kg = 6.5e9 * M_SUN
     d_m87_m = 16.8 * MPC_METER
     r_unc_m87_m = float((m_m87_kg / M_PLANCK_KG) * L_PLANCK_M)
     theta_g_m87_uas = float((r_unc_m87_m / d_m87_m) * uas_per_rad)
-    d_shadow_m87_cufd_uas = float(2.0 * r_shadow_coeff_cufd * theta_g_m87_uas)                # 41.52 uas (Pure Exponential Metric 4*e*theta_g, zero ad hoc factor!)
-    d_shadow_m87_crescent_uas = float(d_shadow_m87_cufd_uas)                                   # 41.52 uas (Zero (1 + delta_B/4) factor needed!)
-    d_shadow_m87_wkb_scalar_uas = float(2.0 * r_shadow_coeff_wkb_scalar * theta_g_m87_uas)    # 41.52 uas (Pure Exponential Metric)
     d_shadow_m87_obs_uas = 42.0
 
-    # Star S2 Pericenter Precession around Sgr A* (a = 1030.0 AU, e = 0.884649; 1PN baseline = 11.86'/orb, 1PN+2PN pericenter-dressed = 12.10'/orb):
+    # Star S2 Pericenter Precession around Sgr A* (a = 1030.0 AU, e = 0.884649):
     a_s2_m = 1030.0 * AU_METER
     e_s2 = 0.884649
     dvarpi_s2_1pn_rad_orb = (6.0 * np.pi * r_unc_sgra_m) / (a_s2_m * (1.0 - (e_s2 ** 2)))
@@ -916,81 +746,16 @@ def evaluate_uv_and_nucleon_bounce(params: CUFDParameters, elem_bundle: dict | N
     )
 
     # -------------------------------------------------------------------------
-    # 4. Black Hole Physical Core Pinch (R_core,max = l_UV, V_core,min = Planck Sphere)
-    #    & Binary Black Hole (BBH) Interaction (GW150914 Benchmark)
+    # 4. Regular Local-Darboux C = +2 Planck-Core Scales (GW150914 Mass Reference)
     # -------------------------------------------------------------------------
-    # Why do our first-principles phase-space uncertainty bounds force every black hole's
-    # physical matter core (M >= M_UV) to have a MAXIMUM radius of l_UV (Planck length)
-    # and a MINIMUM volume of a Planck sphere (4/3 * pi * l_UV^3)?
-    #
-    # (A) Upper Bound on Physical Core Radius (R_core <= l_UV) from Compton Self-Trapping:
-    #     For any relativistic quantum state of mass M, Heisenberg position-momentum uncertainty
-    #     (Delta x * Delta p >= hbar / 2 with Delta p = M * c) sets the reduced Compton wavepacket
-    #     localization radius R_C(M) = hbar / (M * c), which DECREASES as M increases.
-    #     A state becomes self-trapped (a "black hole" core) when its surface phase-space
-    #     potential reaches the optical photon-sphere threshold (zero G!):
-    #         psi(R_C) = R_unc(M) / R_C(M) = (M / M_UV)^2 >= 1
-    #         <=> M >= M_UV = m_{e,tree} / sqrt(alpha_{unc,2body}) = 2.1800e-8 kg.
-    #     Evaluating R_C(M) at the minimum threshold mass M_min = M_UV gives the MAXIMUM
-    #     possible physical radius of any self-trapped black hole matter core:
-    #         R_core,max = R_C(M_UV) = hbar / (M_UV * c) = lambda_{C,e,tree} * sqrt(alpha_{unc,2body}) = l_UV.
-    #
-    # (B) Lower Bound on Physical Core Volume (V_core >= 4/3 * pi * l_UV^3) from UV Saturation:
-    #     For M > M_UV, naive Compton scaling R_C(M) = hbar / (M * c) < l_UV (and classical GR)
-    #     would compress the core below l_UV toward a zero-volume point singularity (V -> 0).
-    #     However, the UV phase-space saturation limit (|grad psi| <= 1 / l_UV, a_max = c^2 / l_UV,
-    #     where the effective force modifier [1 - (l_UV / r)^2] vanishes at r = l_UV and becomes
-    #     repulsive for r < l_UV) forbids compressing any physical core below Delta x_min = l_UV.
-    #     Therefore, the MINIMUM physical volume of any collapsed core is the Planck sphere:
-    #         V_core,min = (4 / 3) * pi * l_UV^3 = 1.76885e-104 m^3.
-    #
-    # (C) Frozen UV-Saturated Core Sphere + Macroscopic Refractive Halo & BBH Merger (GW150914):
-    #     Because each unit Planck sphere (radius l_UV, volume 4/3 * pi * l_UV^3) has a strict speed-c
-    #     clearing ceiling M_UV (spherical core density rho_{UV,sphere} = M_UV / (4/3 * pi * l_UV^3)
-    #     = 1.231e96 kg/m^3 vs cubic unit-cell density rho_{UV,cell} = M_UV / l_UV^3 = 5.155e96 kg/m^3),
-    #     a macroscopic black hole (M >> M_UV) halts collapse at a finite, time-frozen saturated core sphere
-    #     (R_{core,sat}(M) = (M / M_UV)^(1/3) * l_UV) surrounded by its macroscopic external exponential
-    #     phase-space refractive index halo n_opt(r) = exp(2*psi(r)), which shrinks from the outer edges
-    #     via Hawking radiation (Factor F59) and slows via Theta_core = [1 - (M_UV/M)^2]^2 -> 0 (Factor F77)
-    #     until it settles into the single minimal Planck sphere (R_core(M_UV) = l_UV, V_core,min = (4/3)*pi*l_UV^3)!
-    #     During a Binary Black Hole (BBH) interaction (e.g., GW150914: M_1 = 36 M_sun,
-    #     M_2 = 29 M_sun -> M_f = 62 M_sun, Delta E_rad = 3 M_sun c^2):
-    #     1. Refractive Halo Merger Peak Frequency: The two macroscopic photon spheres touch at
-    #        areal separation R_touch = e * R_unc(M_1 + M_2), radiating quadrupole
-    #        phase-space uncertainty waves at speed c with peak frequency:
-    #            f_GW,peak = c / (pi * e^2 * R_unc(M_f)) = 141.35 Hz
-    #        (matching LIGO GW150914's observed merger peak f_peak ~ 145 - 150 Hz!).
-    #     2. Planck-Sphere Core-Core Bounce & Coalescence: Inside the merged halo, the two
-    #        incompressible Planck-sphere cores (R_core = l_UV) contact at r = 2*l_UV and
-    #        coalesce against the repulsive UV barrier [1 - (l_UV/r)^2] into a single remnant
-    #        Planck sphere of radius R_core,f = l_UV and volume V_core,f = (4/3)*pi*l_UV^3.
-    #     3. Post-Merger Cavity Echoes: Waves reflecting between the outer photon-sphere barrier
-    #        (r_ph = R_unc(M_f)) and the Planck-sphere core surface (r_core = l_UV) produce
-    #        repeating post-merger echoes with logarithmic optical round-trip delay:
-    #            Delta t_echo = (8 * R_unc(M_f) / c) * ln(r_ph / l_UV) = 0.2185 s (f_echo = 4.58 Hz).
     r_bh_core_max_m = float(L_PLANCK_M)
     v_bh_core_min_m3 = float((4.0 / 3.0) * np.pi * (L_PLANCK_M ** 3))
     a_bh_core_surface_m2 = float(4.0 * np.pi * (L_PLANCK_M ** 2))
 
-    # GW150914 Binary Black Hole Merger Benchmark (M_1 = 36 M_sun, M_2 = 29 M_sun, M_f = 62 M_sun):
-    m1_gw150914_kg = 36.0 * M_SUN
-    m2_gw150914_kg = 29.0 * M_SUN
-    mtot_gw150914_kg = m1_gw150914_kg + m2_gw150914_kg
+    # GW150914 Remnant Mass Scale (M_1 = 36 M_sun, M_2 = 29 M_sun, M_f = 62 M_sun) for Regular Core Audit:
     mf_gw150914_kg = 62.0 * M_SUN
     e_rad_gw150914_msun = 3.0
-
-    # Peak quadrupole frequency (m=2) when the photon-sphere refractive halo forms (r_unc(M_f) = (M_f / M_UV) * l_UV):
     r_ph_remnant_m = float((mf_gw150914_kg / M_PLANCK_KG) * L_PLANCK_M)
-    f_gw150914_peak_pred_hz = float(
-        C_LIGHT / (np.pi * (np.e ** 2) * r_ph_remnant_m)
-    )
-    f_gw150914_peak_obs_hz = 145.0
-
-    # Remnant photon-sphere radius r_ph,iso = r_unc(M_f) and round-trip Planck-sphere echo delay:
-    dt_echo_gw150914_s = float(
-        ((8.0 * r_ph_remnant_m) / C_LIGHT) * np.log(r_ph_remnant_m / r_bh_core_max_m)
-    )
-    f_echo_gw150914_hz = float(1.0 / dt_echo_gw150914_s)
 
     # -------------------------------------------------------------------------
     # 5. Cross-Regime Impact Audit: Does the Planck-Sphere Core Pinch or Exponential
@@ -1508,34 +1273,22 @@ def evaluate_uv_and_nucleon_bounce(params: CUFDParameters, elem_bundle: dict | N
             "sgra_shadow_darboux_schwarzschild_uas": float(2.0 * r_shadow_coeff_gr * theta_g_sgra_eht_uas),
             "m87_shadow_darboux_schwarzschild_uas": float(2.0 * r_shadow_coeff_gr * theta_g_m87_uas),
         },
-        "r_shadow_over_rg_cufd": r_shadow_coeff_cufd,
-        "r_shadow_over_rg_wkb_scalar": r_shadow_coeff_wkb_scalar,
         "r_shadow_over_rg_gr": r_shadow_coeff_gr,
-        "exp_to_schwarzschild_shadow_ratio": float(r_shadow_coeff_cufd / r_shadow_coeff_gr),
         "eht_photon_sphere_ode_err": eht_photon_sphere_ode_err,
-        "sgra_shadow_diam_pred_uas": d_shadow_sgra_cufd_uas,
-        "sgra_shadow_gravity_baseline_uas": d_shadow_sgra_wkb_scalar_uas,
-        "sgra_shadow_wkb_scalar_uas": d_shadow_sgra_wkb_scalar_uas,
         "sgra_shadow_diam_obs_uas": d_shadow_sgra_obs_uas,
         "sgra_shadow_obs_sigma_uas": 2.3,
-        "m87_shadow_diam_pred_uas": d_shadow_m87_cufd_uas,
-        "m87_shadow_crescent_pred_uas": d_shadow_m87_crescent_uas,
-        "m87_shadow_wkb_scalar_uas": d_shadow_m87_wkb_scalar_uas,
         "m87_shadow_diam_obs_uas": d_shadow_m87_obs_uas,
         "m87_shadow_obs_sigma_uas": 3.0,
         "star_s2_precession_pred_arcmin_orbit": dvarpi_s2_arcmin_orb,
         "star_s2_precession_1pn_arcmin_orbit": dvarpi_s2_1pn_arcmin_orb,
         "star_s2_precession_obs_arcmin_orbit": 12.10,
-        "gw150914_f_peak_pred_hz": f_gw150914_peak_pred_hz,
-        "gw150914_f_peak_obs_hz": f_gw150914_peak_obs_hz,
         "gw150914_e_rad_msun": e_rad_gw150914_msun,
-        "gw150914_dt_echo_s": dt_echo_gw150914_s,
-        "gw150914_f_echo_hz": f_echo_gw150914_hz,
         "all_orders_carter_rotating_exp_metric": verify_all_orders_rotating_exponential_metric_and_efe_quadrupole(),
         "cross_regime_impact": cross_regime_impact,
     }
 
     return {
+        "epistemic_tier": "Tier_B_Exploratory_Algebraic_Ansatz",
         "l_planck_m": L_PLANCK_M,
         "a_planck_ms2": A_PLANCK_MS2,
         "rho_planck_kgm3": RHO_PLANCK_KGM3,

@@ -3,7 +3,6 @@
   "target_journal": "SPSFT Paper III \u2014 Galactic & Cluster Dynamics",
   "g_bare": 0.0,
   "kappa_unc_si": 8.262209762563706e-45,
-  "k_free_parameters": 0,
   "f_ballistic_gas_pasting_applied": false,
   "benchmark_passed": true,
   "wall_seconds": 409.412,
@@ -191,5 +190,7 @@
     "wall_seconds_tier": 370.138
   },
   "figure_path": "output/fig107_spsft_bullet_cluster_256cubed_covariant_pm_hydro.png",
-  "archive_sha256": "5ae557f62a66f22844f31036cf0ddceb9e993055416cec02bd703d3797f7c921"
+  "archive_sha256": "7c1018da3af7b08cda23687ed8cf73e430ebea93921aff7079a1bca2cc4f712a",
+  "k_dark_halo_parameters": 0,
+  "k_cluster_baryonic_priors_disclosed": 4
 }

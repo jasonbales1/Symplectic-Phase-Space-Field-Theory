@@ -230,7 +230,6 @@ def _solve_static_deformed_220_wkb(c_m: float) -> tuple[float, float]:
         fac = 1.0 - c_m / rv
         psi_v = -math.log(fac) / c_m
         dpsi = -1.0 / ((rv ** 2) * fac)
-        d2psi = (2.0 * rv - c_m) / ((rv ** 4) * (fac ** 2)) - (c_m) / ((rv ** 4) * (fac ** 2))
         # Exact derivative of -(r^2 - c_M r)^{-1} = (2r - c_M) / (r^2 - c_M r)^2:
         d2psi = (2.0 * rv - c_m) / (((rv ** 2) - c_m * rv) ** 2)
         return psi_v, dpsi, d2psi
@@ -542,11 +541,15 @@ def run_spsft_nonlinear_throat_bvp_and_lvk_benchmark(
     }
 
     payload: dict[str, Any] = {
-        "benchmark": "SPSFT Paper I Nonlinear Static Throat BVP, No-Shear-Hair Theorem, LLR No-Escape & Hierarchical LVK Audit",
+        "benchmark": "SPSFT Paper I Retired Flat-Chart Nonlinear Static Throat BVP Ablation, No-Shear-Hair Theorem, LLR No-Escape & Hierarchical LVK Audit",
         "target_journal": "SPSFT Paper I — Exact Strong-Field Variational Closure & Multi-Event Ringdown Forecast",
+        "is_retired_flat_chart_ablation": True,
+        "horizonless_branch_ruled_out_by_gw250114": True,
+        "benchmark_passed_meaning": "ablation_characterization_completed",
+        "ablation_characterization_completed": all(checks.values()),
         "g_bare": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
-        "k_free_parameters": 0,
+        "k_empirical_population_priors_disclosed": 2,
         "benchmark_passed": all(checks.values()),
         "wall_seconds": round(time.perf_counter() - t0, 3),
         "checks": checks,

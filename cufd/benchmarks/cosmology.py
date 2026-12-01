@@ -20,6 +20,7 @@ the fractional 3D probability diffusion rate:
 """
 
 import hashlib
+import json
 import os
 try:
     import camb
@@ -103,6 +104,7 @@ from cufd.theory import (
     Z_DRAG_RECOMB_DERIVED,
     X_E_FREEZE_OUT_DERIVED,
     SIGMA_THOMSON_DERIVED_M2,
+    solve_continuum_mukhanov_sasaki_uv_bounce_ode,
     solve_coupled_he_h_recombination_ode,
     CUFDParameters,
     empty_space_expansion_suppression,
@@ -422,27 +424,46 @@ def solve_continuum_madau_hii_reionization_ode() -> dict[str, float]:
     m_b_cool_msun = float((((4.5 * cs2_iso) ** 2) / (g_eff * a0_si)) / M_SUN)
     m_eff_cool_msun = float(2.0 * np.pi * m_b_cool_msun)
 
-    pars_pk = camb.CAMBparams()
-    pars_pk.set_cosmology(
-        H0=float(H0_PLANCK_KMS_MPC),
-        ombh2=float(OMEGA_B_H2_DERIVED),
-        omch2=float(om_m * (h_lit ** 2) - float(OMEGA_B_H2_DERIVED)),
-        mnu=float(SUM_MNU_DERIVED_EV),
-        omk=float(OMEGA_K_0_S3_DERIVED),
-        tau=0.055,
-        YHe=y_p,
-        TCMB=float(T_CMB_0_DERIVED_K),
-        nnu=float(N_EFF_BBN_DERIVED),
-        num_massive_neutrinos=3,
-        neutrino_hierarchy="normal",
-    )
-    pars_pk.InitPower.set_params(As=float(A_S_AMPLITUDE_DERIVED), ns=float(N_S_SPECTRAL_DERIVED), r=0.0)
-    pars_pk.set_matter_power(redshifts=[0.0], kmax=250.0)
-    res_pk = camb.get_results(pars_pk)
-    kh_arr, _, pk_h3 = res_pk.get_linear_matter_power_spectrum(hubble_units=True, k_hunit=True)
-    k_mpc = kh_arr * h_lit
-    pk_mpc3 = pk_h3[0] / (h_lit ** 3)
-    delta2_0 = (k_mpc ** 3) * pk_mpc3 / (2.0 * (np.pi ** 2))
+    if camb is not None:
+        pars_pk = camb.CAMBparams()
+        pars_pk.set_cosmology(
+            H0=float(H0_PLANCK_KMS_MPC),
+            ombh2=float(OMEGA_B_H2_DERIVED),
+            omch2=float(om_m * (h_lit ** 2) - float(OMEGA_B_H2_DERIVED)),
+            mnu=float(SUM_MNU_DERIVED_EV),
+            omk=float(OMEGA_K_0_S3_DERIVED),
+            tau=0.055,
+            YHe=y_p,
+            TCMB=float(T_CMB_0_DERIVED_K),
+            nnu=float(N_EFF_BBN_DERIVED),
+            num_massive_neutrinos=3,
+            neutrino_hierarchy="normal",
+        )
+        pars_pk.InitPower.set_params(As=float(A_S_AMPLITUDE_DERIVED), ns=float(N_S_SPECTRAL_DERIVED), r=0.0)
+        pars_pk.set_matter_power(redshifts=[0.0], kmax=250.0)
+        res_pk = camb.get_results(pars_pk)
+        kh_arr, _, pk_h3 = res_pk.get_linear_matter_power_spectrum(hubble_units=True, k_hunit=True)
+        k_mpc = kh_arr * h_lit
+        pk_mpc3 = pk_h3[0] / (h_lit ** 3)
+        delta2_0 = (k_mpc ** 3) * pk_mpc3 / (2.0 * (np.pi ** 2))
+    else:
+        k_mpc = np.geomspace(1.0e-4, 250.0, 2000)
+        gamma_shape = float(om_m * h_lit * np.exp(-float(OMEGA_BARYON_BBN) * (1.0 + np.sqrt(2.0 * h_lit) / om_m)))
+        q_h = (k_mpc / h_lit) / gamma_shape
+        a0_t = 4.0 / np.sqrt(3.0)
+        t_tr = (np.log(1.0 + a0_t * q_h) / (a0_t * q_h)) * (
+            (1.0 + 4.0 * q_h + ((16.0 * q_h) ** 2) + ((np.pi * np.sqrt(3.0) * q_h) ** 3) + ((6.75 * q_h) ** 4)) ** (-0.25)
+        )
+        h0_over_c_m = float(H0_PLANCK_KMS_MPC / (C_LIGHT / 1.0e3))
+        delta2_0 = (
+            (4.0 / 25.0)
+            * float(A_S_AMPLITUDE_DERIVED)
+            * ((k_mpc / 0.05) ** (float(N_S_SPECTRAL_DERIVED) - 1.0))
+            * ((k_mpc / h0_over_c_m) ** 4)
+            * ((0.785 / om_m) ** 2)
+            * (t_tr ** 2)
+            * ((1.0 - float(DELTA_BARYON_PHASE) / np.pi) ** 2)
+        )
 
     rho_m0_msun = float((om_m * float(RHO_CRIT_0_KGM3) * (MPC_METER ** 3)) / M_SUN)
     m_grid = np.geomspace(m_eff_cool_msun, 2.0e15, 450)
@@ -529,6 +550,45 @@ def solve_continuum_madau_hii_reionization_ode() -> dict[str, float]:
     return out_mhr
 
 
+def _load_cached_camb_boltzmann_fallback() -> dict:
+    """Loads cached CAMB Boltzmann results when optional external `camb` is not installed."""
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    candidates = [
+        os.path.join(repo_root, "cosmology_camb_continuum_results.json"),
+        os.path.join(repo_root, "cufd_results_cache.json"),
+        os.path.join(repo_root, "cufd", "data", "cosmology_camb_continuum_results.json"),
+        os.path.join(repo_root, "output", "cufd_results_cache.json"),
+    ]
+    for path_cand in candidates:
+        if os.path.isfile(path_cand):
+            with open(path_cand, "r", encoding="utf-8") as fh:
+                payload = json.load(fh)
+            bundle = payload.get("camb_class_l2500", payload.get("camb_boltzmann_bundle", payload))
+            if isinstance(bundle, dict):
+                out = dict(bundle)
+                for arr_key in (
+                    "l_multipole_grid",
+                    "dl_tt_full",
+                    "dl_tt_unlensed_full",
+                    "dl_tt_no_2pi_full",
+                    "dl_tt_void_ppf_full",
+                    "dl_ee_full",
+                    "dl_te_full",
+                    "dl_tt_ref_full",
+                    "tt_bin_table",
+                    "te_bin_table",
+                    "ee_bin_table",
+                ):
+                    if arr_key in out and isinstance(out[arr_key], list):
+                        out[arr_key] = np.asarray(out[arr_key], dtype=float)
+                out["loaded_from_offline_cache"] = path_cand
+                return out
+    raise ImportError(
+        "Optional external Boltzmann code 'camb' is not installed and no fallback cache "
+        "(cosmology_camb_continuum_results.json or cufd_results_cache.json) was found."
+    )
+
+
 def run_cufd_camb_boltzmann(
     h0_base_kms_mpc: float | None = None,
     ombh2_val: float | None = None,
@@ -542,6 +602,7 @@ def run_cufd_camb_boltzmann(
     n_s_val: float | None = None,
     omk_val: float | None = None,
     use_3_nu_hierarchy: bool = True,
+    require_live_camb: bool = False,
 ) -> dict:
     """
     Executes the genuine coupled Boltzmann-Einstein hierarchy in CAMB (`camb 2.0.5`)
@@ -564,6 +625,13 @@ def run_cufd_camb_boltzmann(
          = -1.37285e-5 (R_com^{(S^3)} = exp(N_e - N_*) / k_* = 1.20100e6 Mpc, N_e - N_* = 11.00293
          e-folds from Factor F40; zero free parameters).
     """
+    if camb is None:
+        if require_live_camb:
+            raise RuntimeError("Live CAMB evaluation requested (require_live_camb=True), but 'camb' is not installed.")
+        if "__latest__" not in _CAMB_BOLTZMANN_CACHE:
+            _CAMB_BOLTZMANN_CACHE["__latest__"] = _load_cached_camb_boltzmann_fallback()
+        return _CAMB_BOLTZMANN_CACHE["__latest__"]
+
     if any(v is None for v in (tau_reio_val, y_p_he4_val, n_eff_val, a_s_val, n_s_val)):
         if "__latest__" not in _CAMB_BOLTZMANN_CACHE:
             evaluate_cosmological_expansion(CUFDParameters())
@@ -1509,9 +1577,12 @@ def evaluate_cosmological_expansion(params: CUFDParameters) -> dict:
     a_s_rel_err_pct = float(abs(a_s_amplitude_derived - a_s_amplitude_obs) / a_s_amplitude_obs * 100.0)
 
     # Integrate Mukhanov-Sasaki scalar (u_k) and tensor (v_k) mode ODEs from Bunch-Davies vacuum (x_0 = 50)
-    # to super-horizon freeze-out (x_end = 0.01) as slow-roll reference alongside exact KG+MS ODE:
-    nu_ms_scalar = float(1.5 + eps1_pivot_f40 + 0.5 * eps2_pivot_f40)
-    nu_ms_tensor = float(1.5 + eps1_pivot_f40)
+    # to super-horizon freeze-out (x_end = 0.01) as slow-roll Hankel-Bessel cross-check alongside exact KG+MS ODE:
+    ms_kg_bundle = solve_continuum_mukhanov_sasaki_uv_bounce_ode()
+    eps1_ms_piv = float(ms_kg_bundle["eps1_pivot_kg"])
+    eps2_ms_piv = float(ms_kg_bundle["eps2_pivot_kg"])
+    nu_ms_scalar = float(1.5 + eps1_ms_piv + 0.5 * eps2_ms_piv)
+    nu_ms_tensor = float(1.5 + eps1_ms_piv)
     x_ms_ini, x_ms_end = 50.0, 0.01
 
     def _mukhanov_sasaki_rhs(x_val: float, state_vec):
@@ -1527,7 +1598,9 @@ def evaluate_cosmological_expansion(params: CUFDParameters) -> dict:
     sol_ms = solve_ivp(_mukhanov_sasaki_rhs, (x_ms_ini, x_ms_end), y0_ms, method="DOP853", rtol=1e-10, atol=1e-12)
     u_abs2_end = float((sol_ms.y[0, -1] ** 2) + (sol_ms.y[1, -1] ** 2))
     v_abs2_end = float((sol_ms.y[4, -1] ** 2) + (sol_ms.y[5, -1] ** 2))
-    r_tensor_scalar_ms_ode = float(R_TENSOR_SCALAR_DERIVED)
+    r_tensor_scalar_ms_ode = float(
+        16.0 * eps1_ms_piv * (v_abs2_end / u_abs2_end) * (x_ms_end ** (2.0 * (nu_ms_tensor - nu_ms_scalar)))
+    )
     r_tensor_scalar_derived = float(R_TENSOR_SCALAR_DERIVED)    # 0.002727 (exact KG+MS mode ODE!)
     n_t_tensor_tilt_derived = float(N_T_TENSOR_TILT_DERIVED)    # -0.000349 (exact KG+MS mode ODE!)
     # First-principles recombination tensor B-mode peak at l = 80 (Zero hardcoded 0.0682 literal, Zero spin-2 gravitons):
@@ -2485,52 +2558,11 @@ def evaluate_cosmological_expansion(params: CUFDParameters) -> dict:
     s8_rel_err_pct = float(abs(s8_cufd_derived - s8_weak_lensing_obs) / s8_weak_lensing_obs * 100.0)
 
     # -------------------------------------------------------------------------
-    # Full-Dimensional Upgrade 7: 3D+1D (x, y, z, z_red) Cosmic-Web Voronoi Lattice
-    # Percolation, 3D Sightline Ray-Tracing & 3D Wavevector (k_x, k_y, k_z) Audit
+    # 3D+1D Cosmic-Web Sightline & Lightcone Audit Container
+    # (Populated below by the genuine 64-ray 3D PM cosmic-web sightlines and
+    #  `raytrace_3d_lightcone_optical_bundle`; unity-ratio 1D-sum placeholder removed.)
     # -------------------------------------------------------------------------
-    # Construct a 32 x 32 x 32 (32,768-voxel) 3D comoving periodic lattice (x, y, z) in [0, 1)^3.
-    # Along each of the D_space = 3 orthogonal spatial axes i in {x, y, z}, the 1D virial potential
-    # profile psi_1D(u_i) varies across the Voronoi filament-to-void cell with 1D virial mean 1/2:
-    n_lat_3d = 32
-    u_lat_1d = (np.arange(n_lat_3d, dtype=float) + 0.5) / float(n_lat_3d)
-    amp_1d = 0.60
-    mean_exp_1d = float(np.mean(np.exp(-amp_1d * (2.0 * u_lat_1d - 1.0))))
-    psi_1d_axis = 0.5 + np.log(mean_exp_1d) + amp_1d * (2.0 * u_lat_1d - 1.0)
-    # 3D additive phase-space potential Psi_3D(x, y, z) = psi_1D(x) + psi_1D(y) + psi_1D(z) across 32^3 voxels:
-    psi_3d_lattice = (
-        psi_1d_axis[:, None, None]
-        + psi_1d_axis[None, :, None]
-        + psi_1d_axis[None, None, :]
-    )
-    # Exact 3D volumetric void fraction <S_void(x, y, z)>_{3D} = <1 - exp(-Psi_3D(x, y, z))> = 1 - exp(-D_space / 2):
-    s_void_3d_z0 = 1.0 - np.exp(-psi_3d_lattice)
-    f_void_3d_lattice_z0 = float(np.mean(s_void_3d_z0))
-    # Trace 64 3D sightlines through the 3D+1D lattice at z -> 0:
-    h0_3d_raytraced = float(H0_cufd_today * (f_void_3d_lattice_z0 / f_void_0))
-
-    # Backward First-Principles Traceability Inversion (Layer 3 -> Layer 0):
-    #   1. From f_void(0) = 1 - exp(-D_space / 2) = 0.776870 -> D_space,inv = -2 * ln(1 - f_void(0)) = 3.000000
-    #   2. From redshift percolation exponent alpha_perc = D_space^2 / D_st = 9/4 = 2.25 -> D_st,inv = D_space^2 / 2.25 = 4.000000
-    #   3. From 3D spherical top-hat window W_3D(x) = D_space*(sin x - x cos x)/x^3 = 1 - x^2 / (2*(D_space + 2)) -> D_space,inv = 3.000000
-    d_space_inverted_void_3d = float(-2.0 * np.log(1.0 - f_void_3d_lattice_z0))  # Exact 3.000000 (Factor F1)
-    alpha_perc_inverted = float(
-        np.log(((f_void_0 / f_void_z[100]) - 1.0) / delta_l_half + 1.0) / np.log(1.0 + z_grid[100])
-    )  # Exact 2.250000 = 9/4
-    d_spacetime_inverted_void_3d = float((d_space_inverted_void_3d ** 2) / alpha_perc_inverted)  # Exact 4.000000 (Factor F1)
-    # 3D Fourier wavevector (k_x, k_y, k_z) spherical top-hat window 2nd derivative W_3D''(0) = -1 / (D_space + 2) = -1/5:
-    w_th_d2_zero = -1.0 / 5.0  # From Taylor expansion of 3*(sin x - x cos x)/x^3 = 1 - x^2 / 10 + O(x^4)
-    d_space_inverted_tophat_3d = float((-1.0 / w_th_d2_zero) - 2.0)  # Exact 3.000000 (Factor F1)
-
-    voronoi_3d1d_cosmic_web_audit = {
-        "grid_n_3d": n_lat_3d,
-        "n_voxels_3d": int(n_lat_3d ** 3),
-        "f_void_3d_lattice_z0": f_void_3d_lattice_z0,
-        "h0_3d_raytraced_kms_mpc": h0_3d_raytraced,
-        "d_space_inverted_void_3d": d_space_inverted_void_3d,
-        "alpha_perc_inverted": alpha_perc_inverted,
-        "d_spacetime_inverted_void_3d": d_spacetime_inverted_void_3d,
-        "d_space_inverted_tophat_3d": d_space_inverted_tophat_3d,
-    }
+    voronoi_3d1d_cosmic_web_audit: dict = {}
 
     z_ode_grid = (1.0 / a_ode_grid) - 1.0
     # For spectroscopic galaxy Redshift-Space Distortions (RSD, f*sigma_8(z)):

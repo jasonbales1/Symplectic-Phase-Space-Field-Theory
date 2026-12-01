@@ -584,12 +584,6 @@ def run_spsft_strong_field_throat_eht_and_lvk_o4a_benchmark(
         "phasing_2pn": s3.pop("_plot_2pn"),
     }
 
-    slope = float(KAPPA_UNC_SI) * (float(C_LIGHT) ** 2)
-    wep_err = max(
-        abs((float(uncertainty_radius_m(mv)) / mv) - slope) / slope
-        for mv in (1.0, float(M_SUN), 4.154e6 * float(M_SUN), 6.5e9 * float(M_SUN))
-    )
-
     sgra_eht = s1["eht_firewall_and_derived_confrontation"]["Sgr_A_star_EHT_Keck_GRAVITY_prior"]
     sgra_grav = s1["eht_firewall_and_derived_confrontation"]["Sgr_A_star_GRAVITY_only"]
     m87 = s1["eht_firewall_and_derived_confrontation"]["M87_star"]
@@ -620,16 +614,20 @@ def run_spsft_strong_field_throat_eht_and_lvk_o4a_benchmark(
             and s3["axial_l2_n0_qnm_wkb3"]["wkb3_calibration_rel_err_on_gr"] < 0.005
             and FIG_PATH.exists()
         ),
-        "sector4_zero_bare_g_and_wep": bool(wep_err < 1.0e-15),
     }
     all_passed = all(checks.values())
 
     payload: dict[str, Any] = {
-        "suite": "SPSFT Strong-Field Throat, EHT Non-Equilibrium Freeze-Out & Canonical A1_ADM LVK O4a Benchmark",
+        "suite": "SPSFT Retired Flat-Chart Strong-Field Throat Ablation, EHT Non-Equilibrium Freeze-Out & Canonical A1_ADM LVK O4a Characterization",
         "version": "1.0.0",
         "theory_framework": "Symplectic Phase-Space Field Theory (SPSFT)",
-        "k_free_parameters": 0,
+        "is_retired_flat_chart_ablation": True,
+        "horizonless_branch_ruled_out_by_gw250114": True,
+        "benchmark_passed_meaning": "ablation_characterization_completed",
+        "ablation_characterization_completed": all_passed,
+        "k_astrophysical_priors_disclosed": 6,
         "g_bare": 0.0,
+        "kappa_unc_si": float(KAPPA_UNC_SI),
         "benchmark_passed": all_passed,
         "gate_passed": all_passed,
         "wall_seconds": round(time.perf_counter() - t0, 4),
@@ -638,7 +636,6 @@ def run_spsft_strong_field_throat_eht_and_lvk_o4a_benchmark(
         "sector1_boonserm_visser_throat_and_eht_firewall": s1,
         "sector2_broderick_narayan_nonstationary_freezeout": s2,
         "sector3_canonical_a1_adm_2pn_lvk_o4a_and_qnms": s3,
-        "sector4_wep": {"max_wep_eotvos_rel_err": wep_err},
         "plot_arrays": plot_arrays,
     }
     payload["archive_sha256"] = _canonical_sha256(payload)

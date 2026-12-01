@@ -1935,8 +1935,6 @@ def _solve_step18_sector3_srg_ocm_bbn(
         rho_dd_ov = np.maximum(_inv_hankel0(rho_2h_q ** 2, r_g), 0.0)
         # S=0 even d+d can enter 4He (0s)^4 pocket but must be orthogonal to bound 4He (1 radial node in OCM!);
         # S=1 odd d+d and S=2 quintet d+d experience strong Pauli kinetic repulsion!
-        lam_ocm_ref = float(DOCUMENTED_PHYSICS_CONSTANTS["OCM_SAITO_PROJ_STRENGTH_MEV"]["value"])
-        _ = lam_ocm_ref
         v_dd_pauli_s0 = (12.0 / 5.0) * e_f0 * ((rho_dd_ov / max(rho_0_nm, 1.0e-6)) ** 1.5)
         v_dd_pauli_s2 = (16.0 / 5.0) * e_f0 * ((rho_dd_ov / max(rho_0_nm, 1.0e-6)) ** (4.0 / 3.0))
         rc_dd = math.sqrt(max((5.0 / 3.0) * (2.0 * (rc_2h ** 2)), 1.5))

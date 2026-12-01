@@ -1,11 +1,15 @@
 {
-  "benchmark": "SPSFT Paper I Nonlinear Static Throat BVP, No-Shear-Hair Theorem, LLR No-Escape & Hierarchical LVK Audit",
+  "benchmark": "SPSFT Paper I Retired Flat-Chart Nonlinear Static Throat BVP Ablation, No-Shear-Hair Theorem, LLR No-Escape & Hierarchical LVK Audit",
   "target_journal": "SPSFT Paper I \u2014 Exact Strong-Field Variational Closure & Multi-Event Ringdown Forecast",
+  "is_retired_flat_chart_ablation": true,
+  "horizonless_branch_ruled_out_by_gw250114": true,
+  "benchmark_passed_meaning": "ablation_characterization_completed",
+  "ablation_characterization_completed": true,
   "g_bare": 0.0,
   "kappa_unc_si": 8.262209762563706e-45,
-  "k_free_parameters": 0,
+  "k_empirical_population_priors_disclosed": 2,
   "benchmark_passed": true,
-  "wall_seconds": 0.794,
+  "wall_seconds": 0.74,
   "checks": {
     "exact_all_orders_nonlinear_bvp_and_zero_shear_hair_verified": true,
     "llr_beta_ppn_locks_qnm_shift_within_0p01pct_no_escape": true,
@@ -113,5 +117,5 @@
     "einstein_telescope_3g_falsification_sigma": 70.0
   },
   "figure_path": "output/fig111_spsft_nonlinear_throat_bvp_and_lvk_hierarchy.png",
-  "archive_sha256": "5011c5f42601b65c560f1c87582077e63570695b3ec505be38da50e265d7f672"
+  "archive_sha256": "0cd62e1fae281385fde0f020cf26ef18fb5ee9ccbd3469b3b6764a26f9a43c09"
 }

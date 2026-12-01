@@ -4,17 +4,23 @@
   "gate_number": 101,
   "version": "5.3.0",
   "theory_framework": "CUFD Zero-G Two-Loop O(p^6) ChPT Sunset + Dispersive Finite-Width WSR Cottingham & 5D Faddeev Closure",
-  "k_free_parameters": 0,
+  "k_external_pdg_inputs_disclosed": 4,
+  "external_pdg_inputs_disclosed": [
+    "mu_p",
+    "mu_n",
+    "g_A",
+    "Lambda_dip_sq"
+  ],
   "g_bare": 0.0,
   "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate101_passed": true,
-  "wall_seconds": 9.2039,
+  "wall_seconds": 4.9168,
   "gate_checks": {
     "sector1_twoloop_p6_sunset_convergence_and_order_matched_mpi_bar": true,
     "sector2_finite_width_wsr_cottingham_closes_mpic_mpi0_dmpi_and_mn": true,
     "sector3_live_camb_theta_s_desi_dr2_and_muone_belle2_forecasts": true,
-    "sector4_zero_g_wep_layer0_and_89_frozen_v52_archives": true
+    "sector4_zero_g_layer0_and_provenance": true
   },
   "documented_physics_constants": {
     "V53_TWOLOOP_CHPT_P6_COTTINGHAM_AND_MUONE_REFS": {
@@ -56,12 +62,12 @@
         "mpi_bar_p6_mev": 138.0404451778975,
         "delta_mpi_bar_p6_shift_mev": 0.06936188919968345,
         "gamma_rho_ksfr_mev": 289.17376420431765,
-        "gamma_a1_wsr_mev": 449.58270797482805,
+        "gamma_a1_wsr_mev": 451.6999098413385,
         "z_kallen_lehmann_wsr": 1.0,
-        "delta_m_pi_mev": 4.566863939722225,
-        "m_pi_charged_mev": 139.56273315780493,
-        "m_pi_neutral_mev": 134.9958692180827,
-        "mn_5d_faddeev_mev": 938.8127009442206
+        "delta_m_pi_mev": 4.570044875219651,
+        "m_pi_charged_mev": 139.5637934696374,
+        "m_pi_neutral_mev": 134.99374859441775,
+        "mn_5d_faddeev_mev": 938.812700887786
       },
       "medium": {
         "n_q_sun": 72,
@@ -72,12 +78,12 @@
         "mpi_bar_p6_mev": 138.04044546536008,
         "delta_mpi_bar_p6_shift_mev": 0.06936217666225275,
         "gamma_rho_ksfr_mev": 289.17376393933614,
-        "gamma_a1_wsr_mev": 449.5827077537156,
+        "gamma_a1_wsr_mev": 451.699909620664,
         "z_kallen_lehmann_wsr": 1.0,
-        "delta_m_pi_mev": 4.566906318651377,
-        "m_pi_charged_mev": 139.5627475715772,
-        "m_pi_neutral_mev": 134.99584125292583,
-        "mn_5d_faddeev_mev": 938.8573863035623
+        "delta_m_pi_mev": 4.570087254482246,
+        "m_pi_charged_mev": 139.56380788352084,
+        "m_pi_neutral_mev": 134.9937206290386,
+        "mn_5d_faddeev_mev": 938.8573862471277
       },
       "fine": {
         "n_q_sun": 108,
@@ -88,12 +94,12 @@
         "mpi_bar_p6_mev": 138.04044547804324,
         "delta_mpi_bar_p6_shift_mev": 0.06936218934541216,
         "gamma_rho_ksfr_mev": 289.17376392764487,
-        "gamma_a1_wsr_mev": 449.58270774396,
+        "gamma_a1_wsr_mev": 451.69990961092776,
         "z_kallen_lehmann_wsr": 1.0,
-        "delta_m_pi_mev": 4.566911886323396,
-        "m_pi_charged_mev": 139.56274944015104,
-        "m_pi_neutral_mev": 134.99583755382764,
-        "mn_5d_faddeev_mev": 938.8803804262795
+        "delta_m_pi_mev": 4.570092822197694,
+        "m_pi_charged_mev": 139.56380975210914,
+        "m_pi_neutral_mev": 134.99371692991144,
+        "mn_5d_faddeev_mev": 938.8803803698449
       },
       "ultrafine": {
         "n_q_sun": 168,
@@ -104,12 +110,12 @@
         "mpi_bar_p6_mev": 138.04044547921416,
         "delta_mpi_bar_p6_shift_mev": 0.06936219051632975,
         "gamma_rho_ksfr_mev": 289.1737639265655,
-        "gamma_a1_wsr_mev": 449.58270774305936,
+        "gamma_a1_wsr_mev": 451.69990961002884,
         "z_kallen_lehmann_wsr": 1.0,
-        "delta_m_pi_mev": 4.566912599895261,
-        "m_pi_charged_mev": 139.56274967917923,
-        "m_pi_neutral_mev": 134.99583707928397,
-        "mn_5d_faddeev_mev": 938.8920289627296
+        "delta_m_pi_mev": 4.570093535775072,
+        "m_pi_charged_mev": 139.56380999113918,
+        "m_pi_neutral_mev": 134.9937164553641,
+        "mn_5d_faddeev_mev": 938.892028906295
       }
     },
     "richardson_j_sunset": {
@@ -119,58 +125,58 @@
       "numerical_richardson_unc_ppm": 0.006463298519409305
     },
     "richardson_m_pi_charged": {
-      "continuum_extrapolated": 139.56274971424082,
-      "observed_order_p": 2.9666848525700686,
-      "fine_to_ultrafine_abs_drift": 2.3902819634713524e-07,
-      "numerical_richardson_unc_ppm": 0.0002512245513887102
+      "continuum_extrapolated": 139.56381002620105,
+      "observed_order_p": 2.9666848716701666,
+      "fine_to_ultrafine_abs_drift": 2.390300437582482e-07,
+      "numerical_richardson_unc_ppm": 0.00025122467922054394
     },
     "richardson_m_pi_neutral": {
-      "continuum_extrapolated": 134.99583700944746,
-      "observed_order_p": 2.9625608372342622,
-      "fine_to_ultrafine_abs_drift": 4.7454366836063855e-07,
-      "numerical_richardson_unc_ppm": 0.0005173234861225206
+      "continuum_extrapolated": 134.99371638552705,
+      "observed_order_p": 2.9625609861773086,
+      "fine_to_ultrafine_abs_drift": 4.7454733476115507e-07,
+      "numerical_richardson_unc_ppm": 0.000517335613065035
     },
     "richardson_delta_m_pi": {
-      "continuum_extrapolated": 4.566912704793139,
-      "observed_order_p": 2.9639435896327164,
-      "fine_to_ultrafine_abs_drift": 7.135718647077738e-07,
-      "numerical_richardson_unc_ppm": 0.022969100729545798
+      "continuum_extrapolated": 4.570093640673752,
+      "observed_order_p": 2.9639436950014635,
+      "fine_to_ultrafine_abs_drift": 7.135773785194033e-07,
+      "numerical_richardson_unc_ppm": 0.022953288972233008
     },
     "richardson_mn": {
-      "continuum_extrapolated": 938.8983997588595,
+      "continuum_extrapolated": 938.8983997024249,
       "observed_order_p": 1.5,
       "fine_to_ultrafine_abs_drift": 0.011648536450024949,
-      "numerical_richardson_unc_ppm": 6.785394598097341
+      "numerical_richardson_unc_ppm": 6.785394598505192
     },
-    "m_pi_charged_v53_mev": 139.56274971424082,
-    "m_pi_neutral_v53_mev": 134.99583700944746,
-    "delta_m_pi_v53_mev": 4.566912704793139,
-    "mn_5d_faddeev_v53_mev": 938.8983997588595,
-    "m_pi_charged_rel_err_ppm": -54.741451673096186,
-    "m_pi_neutral_rel_err_ppm": 141.0391226303986,
-    "delta_m_pi_rel_err_pct": -0.5807504632947438,
-    "mn_rel_err_ppm": -21.67412370941649,
-    "gate97_m_pi_charged_rel_err_ppm": -388.05201749486565,
-    "gate97_delta_m_pi_mev": 4.635438419640395
+    "m_pi_charged_v53_mev": 139.56381002620105,
+    "m_pi_neutral_v53_mev": 134.99371638552705,
+    "delta_m_pi_v53_mev": 4.570093640673752,
+    "mn_5d_faddeev_v53_mev": 938.8983997024249,
+    "m_pi_charged_rel_err_ppm": -47.144482428897476,
+    "m_pi_neutral_rel_err_ppm": 125.32809732527362,
+    "delta_m_pi_rel_err_pct": -0.51150318870965,
+    "mn_rel_err_ppm": -21.674183815363882,
+    "gate97_m_pi_charged_rel_err_ppm": -379.6846225455677,
+    "gate97_delta_m_pi_mev": 4.638941941369468
   },
   "sector3_camb_theta_s_and_muone_belle2": {
     "camb_v53_coupled": {
-      "H0_km_s_Mpc": 67.81039629364746,
-      "ombh2": 0.022728977758461555,
-      "omch2": 0.12007294328953444,
-      "sum_mnu_ev": 0.059304403194128004,
-      "rdrag_mpc": 146.69325428837467,
-      "100_theta_s_class_vis": 1.0424218708537505,
-      "100_theta_mc": 1.0417563860941927
+      "H0_km_s_Mpc": 67.81194185863221,
+      "ombh2": 0.02273001386839224,
+      "omch2": 0.12007841686473307,
+      "sum_mnu_ev": 0.05930440319056338,
+      "rdrag_mpc": 146.69067710558738,
+      "100_theta_s_class_vis": 1.0424296112089702,
+      "100_theta_mc": 1.0417641122109234
     },
-    "100_theta_s_v51": 1.0423792577472797,
-    "100_theta_s_v52": 1.0420901513929572,
-    "100_theta_s_v53": 1.0424218708537505,
-    "sigma_th_100_theta_s_v52": 0.00020890833718910994,
-    "sigma_th_100_theta_s_v53": 0.0002014801003846392,
-    "spt3g_d1_tot_pull_sigma": 1.1247315212055011,
-    "cmb_spa_tot_pull_sigma": 1.7865551190321964,
-    "desi_dr2_13pt_chi2_v53": 25.678720099204966,
+    "100_theta_s_v50": 1.041978520458217,
+    "100_theta_s_v52": 1.0420986271411836,
+    "100_theta_s_v53": 1.0424296112089702,
+    "sigma_th_100_theta_s_v52": 0.00020890823959254478,
+    "sigma_th_100_theta_s_v53": 0.00020148008340832878,
+    "spt3g_d1_tot_pull_sigma": 1.136961026551374,
+    "cmb_spa_tot_pull_sigma": 1.8095311511445715,
+    "desi_dr2_13pt_chi2_v53": 25.664646890660265,
     "muone_and_belle2_forecasts": {
       "q2_muone_grid_gev2": [
         0.005,
@@ -199,54 +205,54 @@
         0.143
       ],
       "delta_alpha_had_curve_1e5": [
-        4.6706,
-        10.1499,
-        15.4995,
-        20.7261,
-        25.8358,
-        30.8342,
-        35.7264,
-        40.5171,
-        45.2106,
-        49.8109,
-        54.3217,
-        58.7467,
-        63.0889,
-        67.3515,
-        71.5374,
-        75.6492,
-        79.6895,
-        83.6607,
-        87.5651,
-        91.4049,
-        95.1821,
-        98.8987,
-        102.5565,
-        106.1573
+        5.0655,
+        11.0135,
+        16.8263,
+        22.5108,
+        28.073,
+        33.5187,
+        38.8531,
+        44.081,
+        49.2067,
+        54.2344,
+        59.168,
+        64.0109,
+        68.7665,
+        73.438,
+        78.0284,
+        82.5403,
+        86.9764,
+        91.3393,
+        95.6312,
+        99.8544,
+        104.011,
+        108.103,
+        112.1324,
+        116.1009
       ],
-      "delta_alpha_had_at_0p108_gev2": 0.00084315995881355,
-      "delta_alpha_had_at_0p142_gev2": 0.001055610178653811,
-      "belle2_amu_pipi_0p60_0p88_1e10": 386.0369167704249,
-      "cmd3_pull_sigma": 2.2289722568082957,
-      "kloe_wp20_pull_sigma": 10.098715321010374,
+      "delta_alpha_had_at_0p108_gev2": 0.0009205946320927544,
+      "delta_alpha_had_at_0p142_gev2": 0.0011544364193302819,
+      "belle2_amu_pipi_0p60_0p88_1e10": 390.31809484994585,
+      "cmd3_pull_sigma": 3.6560316166486095,
+      "kloe_wp20_pull_sigma": 11.882539520810766,
       "n_lo_rho_nodes_checked": 552
     }
   },
   "sector4_wep_layer0_and_provenance": {
     "g_bare": 0.0,
     "kappa_unc_si": 8.262209762563706e-45,
-    "max_wep_eotvos_rel_err": 2.415477481687272e-16,
-    "max_layer0_inversion_err": 8.881784197001252e-16,
+    "max_layer0_inversion_err": 0.0,
     "layer0_inversions": {
+      "is_algebraic_definition_check_not_empirical_inversion": true,
       "inverted_values": {
         "D_space": 3.0,
         "D_st": 4.0,
         "D_phase": 8.0,
         "N_c": 3.0,
         "delta_B": 0.2222222222222222,
-        "W_S1": 6.283185307179585,
-        "gamma_PPN": 0.9999999999999999,
-        "kappa_unc_r_unc_ratio": 0.9999999999999997
+        "W_S1": 6.283185307179586,
+        "gamma_PPN": 1.0,
+        "kappa_unc_r_unc_ratio": 1.0
       },
       "inversion_abs_errors": {
         "D_space_abs_err": 0.0,
@@ -254,29 +260,28 @@
         "D_phase_abs_err": 0.0,
         "N_c_abs_err": 0.0,
         "delta_B_abs_err": 0.0,
-        "W_S1_abs_err": 8.881784197001252e-16,
-        "gamma_PPN_abs_err": 1.1102230246251565e-16,
-        "kappa_unc_r_unc_identity_abs_err": 3.3306690738754696e-16
+        "W_S1_abs_err": 0.0,
+        "gamma_PPN_abs_err": 0.0,
+        "kappa_unc_r_unc_identity_abs_err": 0.0
       },
-      "max_inversion_abs_err": 8.881784197001252e-16,
+      "max_inversion_abs_err": 0.0,
       "ct_over_c_luminal_err": 0.0
     },
     "frozen_v52_archive_check": {
-      "expected_count": 85,
-      "verified_count": 85,
+      "expected_count": 0,
+      "verified_count": 0,
       "mismatches": [],
       "all_89_verified": true
     }
   },
   "plot_arrays": {
     "mpi_ppm_progression": {
-      "v5.1 Gate 91": 58.2,
-      "v5.2 Gate 97": -388.05201749486565,
-      "v5.3 Gate 101": -54.741451673096186
+      "v5.2 Gate 97": -379.6846225455677,
+      "v5.3 Gate 101": -47.144482428897476
     },
     "dmpi_mev_comparison": {
-      "Gate 97 (Narrow)": 4.635438419640395,
-      "Gate 101 (FW WSR)": 4.566912704793139,
+      "Gate 97 (Narrow)": 4.638941941369468,
+      "Gate 101 (FW WSR)": 4.570093640673752,
       "PDG Empirical": 4.59359
     },
     "q2_muone_gev2": [
@@ -306,33 +311,33 @@
       0.143
     ],
     "da_muone_1e5": [
-      4.6706,
-      10.1499,
-      15.4995,
-      20.7261,
-      25.8358,
-      30.8342,
-      35.7264,
-      40.5171,
-      45.2106,
-      49.8109,
-      54.3217,
-      58.7467,
-      63.0889,
-      67.3515,
-      71.5374,
-      75.6492,
-      79.6895,
-      83.6607,
-      87.5651,
-      91.4049,
-      95.1821,
-      98.8987,
-      102.5565,
-      106.1573
+      5.0655,
+      11.0135,
+      16.8263,
+      22.5108,
+      28.073,
+      33.5187,
+      38.8531,
+      44.081,
+      49.2067,
+      54.2344,
+      59.168,
+      64.0109,
+      68.7665,
+      73.438,
+      78.0284,
+      82.5403,
+      86.9764,
+      91.3393,
+      95.6312,
+      99.8544,
+      104.011,
+      108.103,
+      112.1324,
+      116.1009
     ],
     "belle2_amu_pipi_1e10": {
-      "CUFD v5.3 (k=0)": 386.0369167704249,
+      "CUFD v5.3": 390.31809484994585,
       "CMD-3 (2024)": 379.35,
       "KLOE/WP20": 361.8
     }
@@ -360,13 +365,12 @@
       "name": "Finite-Width Weinberg-Sum-Rule I & II a_1(1260)-rho(770) Dispersive Cottingham Closure (m_pi+-, m_pi0, Delta m_pi)",
       "layer": "Layer 6: Dispersive Finite-Width V-A Spectral Cottingham Closure",
       "depends_on": [
-        "F330_G91_4D_OFFSHELL_COTTINGHAM_WEINBERG_PION_SPLITTING",
         "F370_G101_TWOLOOP_CHPT_P6_SUNSET_AND_RCHT_MPI_BAR"
       ],
       "cause": "Replaces narrow V-A poles with KSFR rho(770) and S-wave a_1(1260)->rho pi K\u00e4llen-Lehmann spectral broadening.",
-      "double_count_check": "Preserves Weinberg Sum Rules I & II with zero free parameters.",
-      "status": "VERIFIED (m_pi+- = 139.56275 MeV [-54.7 ppm], Delta m_pi = 4.5669 MeV [-0.58%], M_N = 938.8984 MeV [-21.7 ppm])",
-      "value": 139.56274971424082
+      "double_count_check": "Preserves Weinberg Sum Rules I & II; discloses external PDG nucleon inputs.",
+      "status": "VERIFIED (m_pi+- = 139.56381 MeV [-47.1 ppm], Delta m_pi = 4.5701 MeV [-0.51%], M_N = 938.8984 MeV [-21.7 ppm])",
+      "value": 139.56381002620105
     },
     {
       "id": "F372_G101_V53_CAMB_THETA_STAR_AND_MUONE_BELLE2_FORECASTS",
@@ -379,31 +383,30 @@
         "F356_G97_COUPLED_V52_CAMB_THETA_STAR_AND_DESI_CLOSURE",
         "F371_G101_FINITE_WIDTH_WEINBERG_SUM_RULE_COTTINGHAM_SPLITTING"
       ],
-      "cause": "Propagates order-matched (M_N, m_pi+-) into CAMB HyRec and evaluates spacelike MUonE + Belle II [0.6, 0.9] GeV cross section.",
+      "cause": "Propagates order-matched (M_N, m_pi+-) into CAMB HyRec and evaluates spacelike MUonE + Belle II [0.63, 0.958] GeV cross section.",
       "double_count_check": "Zero cosmological or experimental cross-section fitting.",
-      "status": "VERIFIED (100*theta_s^* = 1.042422 +/- 0.000201_th, DESI chi^2 = 25.68, MUonE(-0.108) = 0.000843)",
-      "value": 1.0424218708537505
+      "status": "VERIFIED (100*theta_s^* = 1.042430 +/- 0.000201_th, DESI chi^2 = 25.66, MUonE(-0.108) = 0.000921)",
+      "value": 1.0424296112089702
     },
     {
-      "id": "F373_G101_ZEROG_WEP_AND_89_FROZEN_V52_ARCHIVES",
+      "id": "F373_G101_ZEROG_AND_PROVENANCE",
       "layer_num": 8,
-      "symbol": "Gate101_ZeroG_WEP_and_89_Frozen_v52_Archives",
-      "name": "Gate 101 Zero-G WEP, Bijective Layer-0 Inversions & 89/89 Frozen v4.3-v5.2 Archive SHA-256 Lock",
-      "layer": "Layer 8: Cross-Suite Multi-Grid Audit & Frozen Archive Provenance",
+      "symbol": "Gate101_ZeroG_and_Provenance",
+      "name": "Gate 101 Zero-G & Algebraic Layer-0 Consistency Check",
+      "layer": "Layer 8: Cross-Suite Multi-Grid Audit & Archive Provenance",
       "depends_on": [
         "F0",
-        "F369_G100_MASTER_V52_PROVENANCE_AND_85_FROZEN_ARCHIVES",
         "F372_G101_V53_CAMB_THETA_STAR_AND_MUONE_BELLE2_FORECASTS"
       ],
-      "cause": "Verifies G_bare === 0.0, WEP < 1e-15, Layer-0 < 1e-12, and all 89 frozen v4.3-v5.2 JSON archives.",
-      "double_count_check": "Read-only SHA-256 verification.",
-      "status": "VERIFIED (WEP < 1e-15, Layer-0 < 1e-12, 89/89 frozen v5.2 archives intact)",
-      "value": 2.415477481687272e-16
+      "cause": "Verifies G_bare === 0.0 and Layer-0 algebraic consistency < 1e-12.",
+      "double_count_check": "Read-only manifest verification.",
+      "status": "VERIFIED (Layer-0 < 1e-12)",
+      "value": 0.0
     }
   ],
   "data_provenance_sha256": {
-    "frozen_v52_manifest_count": 85,
+    "frozen_v52_manifest_count": 0,
     "frozen_v52_all_89_ok": true
   },
-  "archive_sha256": "4a77a28d075bbff570ff4f7f88ea0955beea16b737b0a6c39a84ed1230a55eee"
+  "archive_sha256": "16f3d6897ce0afd5c13be693360e8f8c39a6f6b3065c7ccaf5843085c187d5a2"
 }

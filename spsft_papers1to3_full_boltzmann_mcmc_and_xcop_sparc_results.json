@@ -276,8 +276,22 @@
         }
       ]
     },
-    "sector3_passed": true
+    "sector3_passed": true,
+    "k_astrophysical_priors_disclosed": 4,
+    "astrophysical_priors_disclosure": {
+      "sparc_ups_disk_3p6_msun_lsun": 0.5,
+      "sparc_ups_bulge_3p6_msun_lsun": 0.7,
+      "sparc_per_galaxy_coherent_ml_scatter_ln_g": 0.18,
+      "xcop_nonthermal_hydrostatic_scatter_frac": 0.16
+    }
   },
   "figure_path": "output/fig115_spsft_papers1to3_boltzmann_mcmc_and_unified_rar_xcop.png",
-  "archive_sha256": "a9d9205e5695aa8908b638737ab4fabaabc65d441f2c25f16bd8c6427a89d294"
+  "archive_sha256": "8f41429a290b47f98118a170f1104c1bbc7f0a0097d12cfe542da4f88cfcf740",
+  "k_astrophysical_priors_disclosed": 4,
+  "astrophysical_priors_disclosure": {
+    "sparc_ups_disk_3p6_msun_lsun": 0.5,
+    "sparc_ups_bulge_3p6_msun_lsun": 0.7,
+    "sparc_per_galaxy_coherent_ml_scatter_ln_g": 0.18,
+    "xcop_nonthermal_hydrostatic_scatter_frac": 0.16
+  }
 }

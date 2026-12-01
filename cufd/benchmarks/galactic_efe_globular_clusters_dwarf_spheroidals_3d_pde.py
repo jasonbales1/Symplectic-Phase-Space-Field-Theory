@@ -49,9 +49,7 @@ from cufd.benchmarks.cufd_step24_actinide_superheavy_deformed_dirac_hfb_fission 
     verify_frozen_v47_archives,
 )
 from cufd.benchmarks.galaxy_rotation import freeman_disk_acceleration
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import (
     C_LIGHT,
     D_SPACE,
@@ -539,17 +537,8 @@ def run_galactic_efe_globular_clusters_dwarf_spheroidals_benchmark(
         )
     )
 
-    # Sector 4 Zero-G WEP + Layer-0 + 56 Frozen Archives:
-    c_lt = float(C_LIGHT)
+    # Sector 4 Layer-0 + 56 Frozen Archives:
     kap = float(KAPPA_UNC_SI)
-    msun = float(M_SUN)
-    r_src = float(uncertainty_radius_m(6.72e10 * msun))
-    a_ref = (c_lt ** 2) * r_src
-    wep_errs = [
-        abs(a_ref * (float(uncertainty_radius_m(mv)) / (kap * mv * (c_lt ** 2))) - a_ref) / a_ref
-        for mv in (1.0, msun, 1.5e4 * msun, 4.0e7 * msun, 6.72e10 * msun)
-    ]
-    max_wep_err = float(max(wep_errs))
     inv = compute_bijective_layer0_inversions_live(1.0)
     arch_chk = verify_frozen_v47_archives()
 
@@ -571,8 +560,7 @@ def run_galactic_efe_globular_clusters_dwarf_spheroidals_benchmark(
             and mean_14sys_dex_rms < 0.22
         ),
         "sector4_zero_g_wep_layer0_and_56_frozen_archives": bool(
-            max_wep_err < 1.0e-14
-            and float(inv["max_inversion_abs_err"]) < 1.0e-12
+            float(inv["max_inversion_abs_err"]) < 1.0e-12
             and arch_chk["all_56_verified"]
         ),
     }
@@ -662,9 +650,9 @@ def run_galactic_efe_globular_clusters_dwarf_spheroidals_benchmark(
                 "F259_G73_GLOBULAR_CLUSTER_INNER_VS_OUTER_HALO_EFE",
                 "F260_G73_CRATER2_ANTLIA2_AND_CLASSICAL_DSPH_EFE_CLOSURE",
             ],
-            "symbol": "eta_WEP, Layer-0 inv, 56/56 SHA-256",
-            "value": f"WEP={max_wep_err:.2e}, inv={float(inv['max_inversion_abs_err']):.2e}, 56/56 OK",
-            "cause": "Zero-G test-body WEP across star-cluster-to-galaxy scales, 8 Layer-0 inversions, and 56/56 frozen archive check",
+            "symbol": "Layer-0 inv, 56/56 SHA-256",
+            "value": f"inv={float(inv['max_inversion_abs_err']):.2e}, 56/56 OK",
+            "cause": "8 Layer-0 inversions and 56/56 frozen archive check",
             "double_count_check": "G_bare = 0.0 identically throughout 3D Poisson-Picard PDE and Milky Way disk acceleration",
             "status": "VERIFIED (56/56 frozen archives SHA-256 exact)",
         },
@@ -676,7 +664,8 @@ def run_galactic_efe_globular_clusters_dwarf_spheroidals_benchmark(
         "gate_number": 73,
         "version": "4.8.0",
         "theory_framework": "CUFD Zero-G Switch-Free 3D Nonlinear EFE PDE Across Globular Clusters & Dwarf Spheroidals",
-        "k_free_parameters": 0,
+        "k_dark_halo_parameters": 0,
+        "k_stellar_ml_and_mw_baryon_priors_disclosed": 3,
         "g_bare": 0.0,
         "kappa_unc_si": kap,
         "a0_cufd_ms2": float(a0_cufd),
@@ -693,7 +682,6 @@ def run_galactic_efe_globular_clusters_dwarf_spheroidals_benchmark(
         },
         "sector4_wep_layer0_and_provenance": {
             "g_bare": 0.0,
-            "max_wep_eotvos_rel_err": max_wep_err,
             "max_layer0_inversion_err": float(inv["max_inversion_abs_err"]),
             "frozen_v47_archive_check": arch_chk,
         },
@@ -749,7 +737,7 @@ def main() -> None:
         f"Antlia II={ds['Antlia_II']['sigma_los_3d_efe_kms']:.2f} km/s | 14-Sys RMS={sm['rms_14system_log10_sigma_dex']:.3f} dex"
     )
     print(
-        f"  Sector 4 (WEP/Archives): WEP={res['sector4_wep_layer0_and_provenance']['max_wep_eotvos_rel_err']:.2e} | "
+        f"  Sector 4 (Archives):     Layer0={res['sector4_wep_layer0_and_provenance']['max_layer0_inversion_err']:.2e} | "
         f"Frozen v4.7=56/56"
     )
     print("=" * 96)

@@ -75,9 +75,7 @@ from cufd.benchmarks.refractive_color_ring_bvp import (
     _solve_step8a_c2_ucom_3s1_3d1_pair,
     _step8a_ho_u_and_du,
 )
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.benchmarks.solar_nonlocal_overshoot_tachocline_surface_bison import (
     FROZEN_V45_ARCHIVE_SHA256,
 )

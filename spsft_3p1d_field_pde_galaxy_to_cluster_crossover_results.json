@@ -5,7 +5,6 @@
   "kappa_unc_si": 8.262209762563706e-45,
   "n_particles_total": 0,
   "sector_mode_switches": 0,
-  "k_free_parameters": 0,
   "benchmark_passed": true,
   "wall_seconds": 163.285,
   "checks": {
@@ -155,5 +154,7 @@
     ]
   },
   "figure_path": "output/fig108_spsft_3p1d_field_pde_galaxy_to_cluster_crossover.png",
-  "archive_sha256": "a2bda3780af4cf64c96817efa9df47c0c3bbe312d6e3b51867d3218e2ddc84c6"
+  "archive_sha256": "3f175aba2fb083276a07cebda3afdf4872207eadfccc34d9f7063ebd0f806950",
+  "k_dark_halo_parameters": 0,
+  "k_baryonic_initial_condition_inputs_disclosed": 4
 }

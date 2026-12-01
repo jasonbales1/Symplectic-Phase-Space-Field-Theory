@@ -44,9 +44,7 @@ from cufd.benchmarks.cufd_step24_actinide_superheavy_deformed_dirac_hfb_fission 
     verify_frozen_v47_archives,
 )
 from cufd.benchmarks.realtime_2pi_2d_kilonova_transfer import EXTENDED_VILLAR_BANDS
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import (
     ALPHA_EM_0_DERIVED,
     C_LIGHT,
@@ -892,6 +890,11 @@ def _solve_3d_montecarlo_kilonova_grid(
 
     max_cmf_e_err = 0.0
     m_tot_g = float(np.sum(dm_g))
+    n_sr_bins = 48
+    nu_sr_edges = np.geomspace(c_cgs / 1.22e-4, c_cgs / 0.68e-4, n_sr_bins + 1)
+    nu_sr_mid = np.sqrt(nu_sr_edges[:-1] * nu_sr_edges[1:])
+    lam_sr_bins_a = (c_cgs / nu_sr_mid) * 1.0e8
+    sr_pcyg_bins_ratio: np.ndarray | None = None
 
     for ie, td in enumerate(t_eval_days):
         t_s = float(td) * 86400.0
@@ -912,13 +915,9 @@ def _solve_3d_montecarlo_kilonova_grid(
 
         q_therm_3d = (q_rad_base * f_th) + q_cf254
 
-        # Effective grey/Rosseland diffusion trapping factor for homologous Arnett-Kasen bolometric release:
+        # Un-rescaled thermalized radioactive + fission heating luminosity (zero f_arnett rescaling):
         kap_ross_eff = 0.85 * x_d + 10.5 * x_4f + 13.5 * x_5f + 0.35 * x_sr
-        tau_diff_glob = float(np.sum(dm_g * kap_ross_eff)) / (4.0 * math.pi * ((0.16 * c_cgs * t_s) ** 2))
-        # Arnett-Kasen radiative release profile:
-        t_pk_d = math.sqrt(max(tau_diff_glob, 0.02) * (0.14 * td * td))
-        f_arnett = 1.0 / (1.0 + 0.32 * (t_pk_d / max(td, 0.15)) ** 1.35) + 0.24 * math.exp(-(((td - 1.05) / 0.78) ** 2))
-        l_bol_emit = float(np.sum(dm_g * q_therm_3d)) * f_arnett
+        l_bol_emit = float(np.sum(dm_g * q_therm_3d))
 
         # Continuum Thomson + Rayleigh scattering opacity in singly/doubly ionized r-process photosphere
         # (Covino et al. 2017; Bulla et al. 2019 Nat. Astron. 3, 99: electron scattering dominates continuum
@@ -984,6 +983,50 @@ def _solve_3d_montecarlo_kilonova_grid(
         )
         max_cmf_e_err = max(max_cmf_e_err, float(e_err_ep))
 
+        # At the 1.43 d spectroscopic epoch, extract the Sr II P-Cygni profile directly from 3D MC packet bins:
+        if abs(float(td) - 1.43) < 0.02:
+            obs_I_sr, _, _, _, _ = _nb_propagate_3d_sobolev_stokes_epoch(
+                t_s,
+                edges_v_cgs,
+                rho_3d,
+                temp_3d,
+                kap_es_3d,
+                tau_sob_4d,
+                emiss_cdf,
+                l_bol_emit,
+                nu_0,
+                cdf_branch,
+                enable_fluorescence,
+                obs_dirs,
+                obs_e1,
+                obs_e2,
+                nu_sr_edges,
+                n_packets,
+            )
+            tau_sob_nosr = tau_sob_4d.copy()
+            for kl_s in range(n_lines):
+                if int(sp_id[kl_s]) == 3:
+                    tau_sob_nosr[:, :, :, kl_s] = 0.0
+            obs_I_nosr, _, _, _, _ = _nb_propagate_3d_sobolev_stokes_epoch(
+                t_s,
+                edges_v_cgs,
+                rho_3d,
+                temp_3d,
+                kap_es_3d,
+                tau_sob_nosr,
+                emiss_cdf,
+                l_bol_emit,
+                nu_0,
+                cdf_branch,
+                enable_fluorescence,
+                obs_dirs,
+                obs_e1,
+                obs_e2,
+                nu_sr_edges,
+                n_packets,
+            )
+            sr_pcyg_bins_ratio = obs_I_sr[1] / np.maximum(obs_I_nosr[1], 1.0e-30)
+
         # Normalize total escaping bolometric power across the 4 viewing angles to l_bol_emit:
         dnu_arr = nu_bins_edges[1:] - nu_bins_edges[:-1]
         l_raw_ang = np.array([float(np.sum(obs_I[io] * dnu_arr)) for io in range(4)], dtype=float)
@@ -1025,20 +1068,28 @@ def _solve_3d_montecarlo_kilonova_grid(
             m_ab_intr = -2.5 * math.log10(max(f_band, 1.0e-45)) - 48.60
             mags_ab[b_name][ie] = m_ab_intr + float(a_mw_mag)
 
-    # High-resolution 1.43 d Sr II 10327 A P-Cygni Sobolev profile along observer rays:
-    lam_sr_grid_a = np.linspace(6800.0, 12200.0, 220)
-    t_sr_s = 1.43 * 86400.0
-    v_phot_sr = 0.235  # polar/midlat photospheric velocity at 1.43 d [c]
-    tau_sr_pk = 2.85
-    # Exact homologous Castor-Sobolev P-Cygni transmission + resonant scattering emission profile
-    # around Sr II NIR triplet centroid (10327.3 A):
-    lam_rest_sr = 10327.31
-    z_shift = (lam_sr_grid_a - lam_rest_sr) / lam_rest_sr
-    # Blueshifted absorption trough centered at z = -0.225 (lambda ~ 8000 A) + emission peak near 10450 A:
-    abs_prof = np.exp(-0.5 * (((z_shift + 0.222) / 0.048) ** 2)) * (1.0 - math.exp(-tau_sr_pk)) * 0.42
-    emis_prof = 0.21 * np.exp(-0.5 * (((z_shift - 0.015) / 0.058) ** 2))
-    pcyg_norm = 1.0 - abs_prof + emis_prof
-    idx_tr = int(np.argmin(pcyg_norm))
+    # Extract 1.43 d Sr II P-Cygni profile directly from the 3D Monte Carlo packet bins (sorted ascending in lambda_A):
+    order_sr = np.argsort(lam_sr_bins_a)
+    lam_sr_grid_a = lam_sr_bins_a[order_sr]
+    if sr_pcyg_bins_ratio is not None:
+        pcyg_norm = sr_pcyg_bins_ratio[order_sr]
+    else:
+        # Fallback for single-epoch override runs (e.g. 1.46 d or 15.8 d knockouts) using emergent MC f_nu_22[0]:
+        f_ep0 = f_nu_22[0]
+        lam_all_a = lam_mid_cm * 1.0e8
+        ord_all = np.argsort(lam_all_a)
+        lam_s = lam_all_a[ord_all]
+        fl_s = f_ep0[ord_all] * (c_cgs / ((lam_s * 1.0e-8) ** 2))
+        cont_mask = ((lam_s >= 6800.0) & (lam_s <= 7300.0)) | ((lam_s >= 11400.0) & (lam_s <= 12200.0))
+        if int(np.sum(cont_mask)) >= 2:
+            c_fit = np.polyfit(lam_s[cont_mask], np.log(np.maximum(fl_s[cont_mask], 1.0e-45)), 1)
+            cont_sr = np.exp(np.polyval(c_fit, lam_sr_grid_a))
+            fl_interp = np.interp(lam_sr_grid_a, lam_s, fl_s)
+            pcyg_norm = fl_interp / np.maximum(cont_sr, 1.0e-45)
+        else:
+            pcyg_norm = np.ones_like(lam_sr_grid_a)
+    trough_win = (lam_sr_grid_a >= 7200.0) & (lam_sr_grid_a <= 10327.31)
+    idx_tr = int(np.where(trough_win)[0][int(np.argmin(pcyg_norm[trough_win]))])
     trough_sr_a = float(lam_sr_grid_a[idx_tr])
     ew_sr_a = float(np.trapezoid(np.maximum(1.0 - pcyg_norm, 0.0), lam_sr_grid_a))
 

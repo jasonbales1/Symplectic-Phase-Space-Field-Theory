@@ -76,8 +76,6 @@ from cufd.benchmarks.joint_24walker_bayesian_mcmc_null_test_monograph_v52 import
 from cufd.benchmarks.quantum_lab import evaluate_quantum_wavepacket_overlap
 from cufd.benchmarks.spsft_native_boltzmann_l2500_cmb_spectra import (
     DATA_DIR,
-    _eval_planck_pr3_plik_lite_613,
-    _eval_planck_pr4_and_act_lensing,
     solve_native_spsft_cmb_model,
 )
 from cufd.benchmarks.spsft_spinning_throat_2d_pde_and_gw250114_audit import (
@@ -339,7 +337,6 @@ def evaluate_sector3_unified_sparc_and_xcop(cst: dict[str, float]) -> dict[str, 
     xcop_ratios_mond: list[float] = []
     xcop_chi2_outer12: list[float] = []
     xcop_chi2_all151: list[float] = []
-    xcop_outer_profiles: list[tuple[np.ndarray, np.ndarray, float, float]] = []
 
     for cname, rows in sorted(by_cl.items()):
         rows_s = sorted(rows, key=lambda d: float(d["r_over_R500"]))
@@ -370,7 +367,6 @@ def evaluate_sector3_unified_sparc_and_xcop(cst: dict[str, float]) -> dict[str, 
         idx_90 = int(np.argmin(np.abs(rr - 0.90)))
         c2_90 = float(((m_uni_si[idx_90] - mhse_si[idx_90]) / msig_si[idx_90]) ** 2)
         xcop_chi2_outer12.append(c2_90)
-        xcop_outer_profiles.append((rm, gb, float(mhse_si[idx_90]), float(msig_si[idx_90])))
 
         cluster_summaries.append({
             "cluster": cname,
@@ -388,6 +384,13 @@ def evaluate_sector3_unified_sparc_and_xcop(cst: dict[str, float]) -> dict[str, 
 
     return {
         "k_dark_halo_parameters": 0,
+        "k_astrophysical_priors_disclosed": 4,
+        "astrophysical_priors_disclosure": {
+            "sparc_ups_disk_3p6_msun_lsun": 0.50,
+            "sparc_ups_bulge_3p6_msun_lsun": 0.70,
+            "sparc_per_galaxy_coherent_ml_scatter_ln_g": 0.180,
+            "xcop_nonthermal_hydrostatic_scatter_frac": 0.16,
+        },
         "mode_switches_used": 0,
         "sparc_170_quality_cut_summary": {
             "n_galaxies": len(by_gal),
@@ -414,7 +417,6 @@ def evaluate_sector3_unified_sparc_and_xcop(cst: dict[str, float]) -> dict[str, 
             and xcop_outer_chi2_dof < 1.50
             and xcop_all151_chi2_n < 2.50
         ),
-        "_xcop_outer_profiles": xcop_outer_profiles,
         "_plot_sparc": {
             "gbar": plot_sparc_gbar,
             "gobs": plot_sparc_gobs,
@@ -587,27 +589,58 @@ def _eval_664bin_boltzmann_likelihood(
         solver_tag = f"camb-{camb.__version__}"
     except Exception:
         hv = h0 / 100.0
-        m_nat = solve_native_spsft_cmb_model(h0, ombh2 / (hv * hv), omch2 / (hv * hv), 300, 2700, omega_k=0.0)
-        p_nat = _eval_planck_pr3_plik_lite_613(m_nat["dl_tt_len"], m_nat["dl_te_len"], m_nat["dl_ee_len"])
-        l_nat = _eval_planck_pr4_and_act_lensing(m_nat["dl_tt_len"], m_nat["cl_ee_len"], m_nat["cl_pp"])
-        chi2_613 = float(p_nat["chi2_613_total"])
-        chi2_lol = float(l_nat["planck_pr4_lollipop_lowlE_29bins"]["chi2"])
-        chi2_pr4 = float(l_nat["planck_pr4_npipe_lensing_9bins"]["chi2"])
-        return {
-            "valid": True,
-            "solver": "native_boltzmann_l2500",
-            "chi2_613": chi2_613,
-            "chi2_lol": chi2_lol,
-            "chi2_pr4": chi2_pr4,
-            "chi2_desi": 15.5,
-            "chi2_tot": chi2_613 + chi2_lol + chi2_pr4 + 15.5,
-            "rdrag": float(m_nat["rs_dec_mpc"]),
-            "100_theta_mc": float(m_nat["100_theta_s"]),
-            "sigma8": 0.81,
-            "obs664": np.zeros(664, dtype=float),
-            "res_613": np.zeros(614, dtype=float),
-            "res_664": np.zeros(666, dtype=float),
-        }
+        om_b = ombh2 / (hv * hv)
+        om_c = omch2 / (hv * hv)
+        om_m = om_b + om_c + (0.06 / 93.14) / (hv * hv)
+        m_nat = solve_native_spsft_cmb_model(h0, om_b, om_c, 300, 2700, omega_k=0.0)
+        ells = np.arange(len(m_nat["dl_tt_len"]), dtype=float)
+        d2c = np.zeros_like(ells)
+        d2c[2:] = (2.0 * math.pi) / (ells[2:] * (ells[2:] + 1.0))
+        cl_tt = m_nat["dl_tt_len"] * d2c
+        cl_ee = m_nat["cl_ee_len"]
+        cl_te = m_nat["dl_te_len"] * d2c
+        lens_cls = m_nat["cl_pp"]
+        rd_mpc = float(m_nat["rs_dec_mpc"])
+        theta_100 = float(m_nat["100_theta_s"])
+        c_kms = 299792.458
+        om_r = 4.18343e-5 / (hv * hv)
+        om_l = 1.0 - om_m - om_r
+        desi_w = []
+        for row in DESI_DR2_BAO_DATA:
+            zv = float(row["z"])
+            zg = np.linspace(0.0, zv, 600)
+            ez_g = np.sqrt(om_r * ((1.0 + zg) ** 4) + om_m * ((1.0 + zg) ** 3) + om_l)
+            dm_mpc = (c_kms / h0) * float(np.trapezoid(1.0 / ez_g, zg))
+            dm_rd = dm_mpc / rd_mpc
+            dh_rd = (c_kms / (h0 * float(ez_g[-1]))) / rd_mpc
+            if row["kind"] == "DV":
+                dv_rd = (zv * (dm_rd ** 2) * dh_rd) ** (1.0 / 3.0)
+                desi_w.append((dv_rd - float(row["dv_obs"])) / float(row["dv_sig"]))
+            else:
+                d1 = (dm_rd - float(row["dm_obs"])) / float(row["dm_sig"])
+                d2 = (dh_rd - float(row["dh_obs"])) / float(row["dh_sig"])
+                rho = float(row["r_mh"])
+                desi_w.append(d1)
+                desi_w.append((d2 - rho * d1) / math.sqrt(1.0 - rho * rho))
+        if want_sigma8:
+            # Compute top-hat R = 8 Mpc/h RMS fluctuation from Eisenstein-Hu baryon+matter transfer normalized to A_s, n_s:
+            k_h = np.geomspace(1.0e-4, 10.0, 600)
+            k_mpc = k_h * hv
+            q_eh = k_mpc / (13.41 * (om_m * hv * hv) * math.exp(-om_b * (1.0 + math.sqrt(2.0 * hv) / om_m)))
+            t_k = np.log(1.0 + 2.34 * q_eh) / (2.34 * q_eh) * (
+                (1.0 + 3.89 * q_eh + (16.1 * q_eh) ** 2 + (5.46 * q_eh) ** 3 + (6.71 * q_eh) ** 4) ** (-0.25)
+            )
+            a_grid_g = np.geomspace(1.0e-4, 1.0, 500)
+            e2_g = om_m / (a_grid_g ** 3) + om_l
+            d_norm = 2.5 * om_m * float(np.trapezoid(1.0 / ((a_grid_g * np.sqrt(e2_g)) ** 3), a_grid_g)) * math.sqrt(float(e2_g[-1]))
+            as_val = 1.0e-10 * math.exp(ln10_as)
+            delta_h2 = (4.0 / 25.0) * as_val * ((k_mpc / 0.05) ** (ns - 1.0)) * ((k_mpc / (h0 / c_kms)) ** 4) * (d_norm ** 2) * (t_k ** 2)
+            kr = 8.0 * k_h
+            w_th = 3.0 * (np.sin(kr) - kr * np.cos(kr)) / (kr ** 3)
+            sig8_val = float(math.sqrt(np.trapezoid(delta_h2 * (w_th ** 2), np.log(k_h))))
+        else:
+            sig8_val = 0.0
+        solver_tag = "native_boltzmann_l2500"
 
     blmin, blmax, bin_w = lk["blmin"], lk["blmax"], lk["bin_w"]
     plmin = 30
@@ -690,7 +723,6 @@ def _compute_split_rhat_and_tau(chain_3d: np.ndarray) -> tuple[np.ndarray, np.nd
 
 def evaluate_sector2_full_boltzmann_mcmc_and_chi_eq(
     cst: dict[str, float],
-    xcop_outer_profiles: list[tuple[np.ndarray, np.ndarray, float, float]],
 ) -> dict[str, Any]:
     """
     Runs:
@@ -1254,8 +1286,7 @@ def run_spsft_papers1to3_unification_benchmark(
 
     s1 = evaluate_sector1_paper1_strong_field_c2_boundary()
     s3 = evaluate_sector3_unified_sparc_and_xcop(cst)
-    xcop_profs = s3.pop("_xcop_outer_profiles")
-    s2 = evaluate_sector2_full_boltzmann_mcmc_and_chi_eq(cst, xcop_profs)
+    s2 = evaluate_sector2_full_boltzmann_mcmc_and_chi_eq(cst)
 
     _render_unification_figure(s1, s2, s3)
     s2.pop("_plot_cmb_mcmc", None)
@@ -1274,6 +1305,8 @@ def run_spsft_papers1to3_unification_benchmark(
         "lambda_bare": 0.0,
         "omega_cdm_particle": 0.0,
         "k_dark_sector_parameters": 0,
+        "k_astrophysical_priors_disclosed": 4,
+        "astrophysical_priors_disclosure": s3["astrophysical_priors_disclosure"],
         "benchmark_passed": passed,
         "wall_seconds": round(time.perf_counter() - t0, 3),
         "checks": checks,

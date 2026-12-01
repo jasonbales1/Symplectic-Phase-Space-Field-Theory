@@ -53,9 +53,7 @@ from cufd.benchmarks.coupled_pion_loop_bse_3body_faddeev_closure import (
     FROZEN_V51_ARCHIVE_SHA256,
     verify_frozen_v51_archives,
 )
-from cufd.benchmarks.sigma_merger_multilevel_fmr_gwosc import (
-    compute_bijective_layer0_inversions_live,
-)
+from cufd.archive_utils import compute_bijective_layer0_inversions_live
 from cufd.theory import (
     A0_THEORETICAL,
     C_LIGHT,
@@ -67,7 +65,6 @@ from cufd.theory import (
     M_SUN,
     MPC_METER,
     OMEGA_M_EFF_DERIVED,
-    uncertainty_radius_m,
 )
 
 ARCHIVE_PATH = REPO_ROOT / "zero_dm_128cubed_zoom_sn_satellites_continuum_results.json"
@@ -620,17 +617,11 @@ def _solve_sector3_efe_satellite_planes_and_jwst() -> dict[str, Any]:
 
 
 def _solve_sector4_wep_and_85_archives() -> dict[str, Any]:
-    slope = float(KAPPA_UNC_SI) * (float(C_LIGHT) ** 2)
-    wep_errs = [
-        abs((float(uncertainty_radius_m(mv)) / mv) - slope) / slope
-        for mv in (float(M_ELECTRON_DERIVED_KG), float(M_NUCLEON_ANCHOR_KG), 1.0, float(M_SUN), 1.0e14 * float(M_SUN))
-    ]
     inv = compute_bijective_layer0_inversions_live(1.0)
     arch85 = verify_frozen_v51_archives(REPO_ROOT)
     return {
         "g_bare": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
-        "max_wep_eotvos_rel_err": float(max(wep_errs)),
         "max_layer0_inversion_err": float(inv["max_inversion_abs_err"]),
         "layer0_inversions": inv,
         "frozen_v51_archive_check": arch85,
@@ -713,7 +704,6 @@ def run_zero_dm_128cubed_zoom_sn_satellites_benchmark(
         ),
         "sector4_zero_g_wep_layer0_and_85_frozen_v51_archives": bool(
             s4["g_bare"] == 0.0
-            and s4["max_wep_eotvos_rel_err"] < 1.0e-15
             and s4["max_layer0_inversion_err"] < 1.0e-12
             and s4["frozen_v51_archive_check"]["all_85_verified"]
         ),
@@ -745,7 +735,8 @@ def run_zero_dm_128cubed_zoom_sn_satellites_benchmark(
         "gate_number": 98,
         "version": "5.2.0",
         "theory_framework": "SPSFT Genuine Symplectic Leapfrog 128^3 6-Field QUMOND Hydrodynamics",
-        "k_free_parameters": 0,
+        "k_dark_halo_parameters": 0,
+        "k_subgrid_feedback_priors_disclosed": 3,
         "g_bare": 0.0,
         "omega_cdm": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),

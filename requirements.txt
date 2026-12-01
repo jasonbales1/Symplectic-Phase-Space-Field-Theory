@@ -1,7 +1,13 @@
-numpy>=2.0.0
-scipy>=1.13.0
+# Core runtime dependencies (synchronized with pyproject.toml [project.dependencies])
+numpy>=1.26.0
+scipy>=1.11.0
 matplotlib>=3.8.0
 astropy>=6.0.0
-camb>=1.5.0
 numba>=0.59.0
 pypdf>=4.0.0
+reportlab>=4.0.0
+Pillow>=10.0.0
+mpmath>=1.3.0
+
+# Optional external Einstein-Boltzmann cross-validation (install via: pip install -e ".[external-validation]")
+# camb>=1.5.0

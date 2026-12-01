@@ -130,7 +130,6 @@ from cufd.theory import (
     Y_P_HE4_BBN_DERIVED,
     YEAR_SEC,
     evaluate_unified_cufd_free_energy,
-    uncertainty_radius_m,
 )
 from cufd.benchmarks import cmb_pr4_act_dr6_wavefront_holonomy as cmb25
 from cufd.benchmarks import cosmic_web_128_weno5_reionization as cw38
@@ -2030,22 +2029,6 @@ def _solve_sector4_wep_layer0_and_provenance(
     sec3: dict[str, Any],
 ) -> dict[str, Any]:
     t0 = time.perf_counter()
-    target_k = float(KAPPA_UNC_SI)
-    wep_masses = [
-        ("Nucleon_anchor", float(M_NUCLEON_ANCHOR_KG)),
-        ("Bullet_Cluster_baryons", 1.055e14 * M_SUN),
-        ("MACS_J0025_baryons", 0.772e14 * M_SUN),
-        ("Abell_520_baryons", 1.080e14 * M_SUN),
-        ("El_Gordo_baryons", 2.660e14 * M_SUN),
-    ]
-    wep_rows = []
-    max_wep_err = 0.0
-    for lbl, m_kg in wep_masses:
-        r_u = float(uncertainty_radius_m(m_kg))
-        ratio = r_u / (m_kg * (C_LIGHT ** 2))
-        rel_err = abs(ratio - target_k) / target_k
-        max_wep_err = max(max_wep_err, rel_err)
-        wep_rows.append({"system": lbl, "mass_kg": m_kg, "r_unc_m": r_u, "wep_rel_err": rel_err})
 
     # 6 Bijective Layer-0 Operator Inversions:
     m_mn = sec2["models"]["cufd_mn_0param"]
@@ -2102,8 +2085,6 @@ def _solve_sector4_wep_layer0_and_provenance(
     return {
         "g_bare": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
-        "wep_rows": wep_rows,
-        "max_wep_rel_err": max_wep_err,
         "layer0_inversion_errors": inv_errs,
         "max_layer0_inversion_err": max_inv_err,
         "frozen_v41_archives_count": len(frozen_digests),
@@ -2327,11 +2308,10 @@ def _build_causal_ledger_entries_gate43(
             "layer_num": 6,
             "layer": "Layer 6: Large-Scale 3D 6-Field Continuum Hydrodynamics",
             "depends_on": ["F0", "F113_G38_WENO5_HLLC_4CLUSTERS", "F140_G43_OBLIQUE_ELGORDO_UNIMODAL_MACS_CLUSTERS"],
-            "symbol": "Live 3D Rankine-Hugoniot Bow/Stagnation Shock Mach^2 in Abell 520 & Zero-G WEP",
+            "symbol": "Live 3D Rankine-Hugoniot Bow/Stagnation Shock Mach^2 in Abell 520",
             "value": (
                 f"Abell520 M_3D={cl['abell_520']['fine']['mach_shock_live_3d']:.2f}, "
-                f"M_Peak3={cl['abell_520']['fine']['m_lens_peak3_150kpc_e13']:.2f}e13 M_sun, "
-                f"max_wep_err={sec4['max_wep_rel_err']:.2e}"
+                f"M_Peak3={cl['abell_520']['fine']['m_lens_peak3_150kpc_e13']:.2f}e13 M_sun"
             ),
             "cause": (
                 "Replaces Gate 38's hardcoded D_SPACE=3.0 shortcut with the live 3D WENO5-JS + HLLC "
@@ -2411,7 +2391,6 @@ def run_cmb_theta_star_oblique_cluster_mergers_suite(
         "sector3_hydro_mass_conservation_all12_lt_1e10": sec3["max_mass_conservation_rel_err_all12_runs"] < 1.0e-10,
         "sector3_macs_j0025_unimodal_offset_within_1p5sigma": abs(cl_f["macs_j0025"]["xray_to_kappa_offset_mean_kpc"] - 260.0) / 60.0 < 1.5,
         "sector3_abell520_live_mach_gt_1p6": cl_f["abell_520"]["mach_shock_live_3d"] > 1.60,
-        "sector4_wep_exact": sec4["max_wep_rel_err"] < 1.0e-14,
         "sector4_layer0_inversions_exact": sec4["max_layer0_inversion_err"] < 1.0e-11,
         "sector4_all_29_frozen_v41_archives_present": bool(sec4["frozen_v41_archives_all_present"]),
     }
@@ -2444,7 +2423,8 @@ def run_cmb_theta_star_oblique_cluster_mergers_suite(
         "gate_number": 43,
         "version": "4.2.0",
         "theory_framework": "CUFD",
-        "k_free_parameters": 0,
+        "k_modified_gravity_free_parameters": 0,
+        "k_cluster_baryonic_geometry_inputs_disclosed": 4,
         "g_bare": 0.0,
         "kappa_unc_si": float(KAPPA_UNC_SI),
         "gate_passed": bool(all_passed),
@@ -2467,8 +2447,7 @@ def run_cmb_theta_star_oblique_cluster_mergers_suite(
                 and gate_checks["sector3_abell520_live_mach_gt_1p6"]
             ),
             "sector4_wep_layer0_and_29_archives_passed": bool(
-                gate_checks["sector4_wep_exact"]
-                and gate_checks["sector4_layer0_inversions_exact"]
+                gate_checks["sector4_layer0_inversions_exact"]
                 and gate_checks["sector4_all_29_frozen_v41_archives_present"]
             ),
         },

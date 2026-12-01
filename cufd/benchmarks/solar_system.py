@@ -9,23 +9,12 @@ from dataclasses import replace
 from scipy.integrate import solve_ivp
 from cufd.theory import (
     C_LIGHT,
-    HBAR,
-    MEV_JOULE,
-    M_NUCLEON_ANCHOR_MEV,
-    ALPHA_EM_0_DERIVED,
-    DELTA_BARYON_PHASE,
-    P_D_TENSOR_DERIVED,
-    M_UV_PLANCK_KG,
-    L_UV_PLANCK_M,
     M_SUN,
     R_SUN_UNC_M,
     T_SUN_UNC_S,
     R_SUN_UNC_BARE_M,
-    Y_P_HE4_BBN_DERIVED,
-    X_P_H_BBN_DERIVED,
     MU_BBN_DERIVED,
     M_LANDAU_CHANDRASEKHAR_KG,
-    M3_LANE_EMDEN_DERIVED,
     K_INERTIA_SOLAR_DERIVED,
     ETA2_SURF_CLAIRAUT_DERIVED,
     K2_LOVE_SOLAR_DERIVED,
@@ -38,7 +27,6 @@ from cufd.theory import (
     L_SUN_CUFD_REL_ERR_PCT,
     AU_METER,
     YEAR_SEC,
-    H0_SI,
     A0_THEORETICAL,
     CUFDParameters,
     overlap_amplification_factor,
@@ -236,21 +224,10 @@ def simulate_retarded_c_orbit(n_orbits: int = 20, steps_per_orbit: int = 500) ->
     #     Because primordial BBN converts Y_p = 24.88% of baryon mass into inert 4He prior to main-sequence
     #     ignition, the active proton-proton Gamow burning core scales by sqrt(X_p) = sqrt(1 - Y_p):
     #         M_star,G2V = M_star,G2V^(0) * sqrt(1 - Y_p) = 1.9983e30 kg (0.495% error vs M_sun = 1.9885e30 kg!).
-    #   - Backward Inversions:
-    #         Y_p,inv = 1 - (M_star,G2V / M_star,G2V^(0))^2 = 0.2488367 (recovers BBN 4He mass fraction!),
-    #         delta_B,inv = 2*pi * [1 - M_star,G2V^(0) / ((3*sqrt(3)/8) * M_LC)] = 2/9 = 0.222222,
-    #         mu_BBN,inv = L_sun,CUFD / [L_Edd,sun * alpha_EM(0)^2 * (1 - delta_B/(2*pi))] = 0.592082.
     m_landau_chandrasekhar_kg = M_LANDAU_CHANDRASEKHAR_KG
     m_star_g2v_raw_kg = M_STAR_G2V_RAW_KG
     m_star_g2v_derived_kg = M_STAR_G2V_DERIVED_KG
     m_star_g2v_rel_err_pct = M_STAR_G2V_REL_ERR_PCT
-    delta_l = DELTA_BARYON_PHASE  # Factor F3 (2/9, used only in 2nd-secular wavepacket kernel)
-    y_p_inverted_from_mstar = float(1.0 - (m_star_g2v_derived_kg / m_star_g2v_raw_kg) ** 2)
-    m3_inverted_from_mstar = float(np.pi * m_star_g2v_raw_kg / m_landau_chandrasekhar_kg)
-    mu_bbn_inverted_from_lsun = float(
-        L_SUN_CUFD_WATTS / (L_EDD_SUN_CUFD_WATTS * (ALPHA_EM_0_DERIVED ** 2))
-    )
-    y_p_inverted_from_lsun = float((4.0 / 5.0) * (2.0 - (1.0 / mu_bbn_inverted_from_lsun)))
 
     # Mercury orbital parameters — T_merc is DERIVED directly from R_SUN_UNC_M (zero empirical period input, zero G):
     a_merc = 0.38709893 * AU_METER
@@ -539,21 +516,15 @@ def simulate_retarded_c_orbit(n_orbits: int = 20, steps_per_orbit: int = 500) ->
             "obs_arcsec_cy": obs_p_arcsec,
         })
 
-    # Full-Dimensional Upgrade 6B: Backward First-Principles Inversion from 3D Inclined Torus
-    # Pairwise Force Kernel |F_3D(r_1, r_2)| ~ |r_1 - r_2|^-(D_space - 1) -> D_space = 3.000000:
-    f_r1_probe = float((C_LIGHT ** 2) * R_SUN_UNC_M / ((1.0 * AU_METER) ** 2))
-    f_r2_probe = float((C_LIGHT ** 2) * R_SUN_UNC_M / ((2.0 * AU_METER) ** 2))
-    d_space_inverted_3d_torus = float(1.0 + np.log(f_r1_probe / f_r2_probe) / np.log(2.0))  # Exact 3.000000 (Factor F1)
-
     # Complete 8-Planet Solar System Uncertainty Precession Table via the Unified 3D SI Vector
     # Laplace-Runge-Lenz (LRL) Uncertainty Operator:
     #     de_i / dt = (1 / (c^2 * R_SUN_UNC_M)) * [delta_a x h_i + v_i x (r_i x delta_a)]
     #     d(varpi_i) / dt = (1 / e_i) * q_hat_i . (de_i / dt)
     # Every acceleration vector delta_a is evaluated in SI units (m/s^2) directly from the
-    # CUFD uncertainty equations (zero closed-form GR formulas or hardcoded J2/S_sun):
+    # CUFD uncertainty equations with a single J2000 3D solar spin axis s_hat_sun (zero planet-index switches!):
     #   1. Derived Solar Spin Angular Momentum S_sun and Quadrupole J2_sun from Solar Rotation
-    #      (P_rot,sun = 25.38 days) and Continuum Lane-Emden (n=3) + Clairaut-Radau Rotational ODEs
-    #      (k_I = I/(M R^2) = 0.07536, Sterne Love number k_2 = 0.014443 — ZERO discrete delta_B!):
+    #      (P_rot,sun = 25.38 days, Carrington J2000 i_sun = 7.25 deg, Omega_sun = 75.77 deg) and Continuum
+    #      Lane-Emden (n=3) + Clairaut-Radau Rotational ODEs (k_I = I/(M R^2) = 0.07536, Sterne Love number k_2 = 0.014443):
     R_sun = 6.957e8  # [m]
     mu_sun_si = (C_LIGHT ** 2) * R_SUN_UNC_M
     omega_rot_sun = (2.0 * np.pi) / (25.38 * 86400.0)
@@ -561,11 +532,16 @@ def simulate_retarded_c_orbit(n_orbits: int = 20, steps_per_orbit: int = 500) ->
     s_sun_spin = float(i_sun_derived * omega_rot_sun)  # 2.0781e41 kg*m^2/s (obs 1.92e41)
     q_rot_sun = (omega_rot_sun ** 2) * (R_sun ** 3) / mu_sun_si
     j2_sun = float((2.0 / 3.0) * K2_LOVE_SOLAR_DERIVED * q_rot_sun)  # 2.0057e-7 (obs 2.20e-7)
+    inc_sun_rad = np.radians(7.25)
+    om_sun_rad = np.radians(75.77)
+    s_hat_sun = np.array(
+        [np.sin(inc_sun_rad) * np.sin(om_sun_rad), -np.sin(inc_sun_rad) * np.cos(om_sun_rad), np.cos(inc_sun_rad)],
+        dtype=float,
+    )
+    s_vec_sun_fixed = (R_SUN_UNC_M * K_INERTIA_SOLAR_DERIVED * (R_sun ** 2) * omega_rot_sun) * s_hat_sun
 
-    e_grid_all = np.linspace(0.0, 2.0 * np.pi, 140, endpoint=False)
+    e_grid_all = np.linspace(0.0, 2.0 * np.pi, 180, endpoint=False)
     all_planets_precession_table = []
-    precession_solar_j2_arcsec_cy = 0.0
-    precession_lense_thirring_arcsec_cy = 0.0
 
     for idx_i, p_i in enumerate(all_planets_j2000):
         (
@@ -591,7 +567,6 @@ def simulate_retarded_c_orbit(n_orbits: int = 20, steps_per_orbit: int = 500) ->
         )
         hi_vec = np.cross(ri_vec_m, vi_vec_ms)
         r_hati = ri_vec_m / ri_m[:, None]
-        s_hati = np.cross(pi_hat, qi_hat)
 
         def eval_lrl_rate_arcsec_cy(da_vec_ms2: np.ndarray, time_weights: np.ndarray) -> float:
             if da_vec_ms2.ndim == 2:
@@ -615,21 +590,18 @@ def simulate_retarded_c_orbit(n_orbits: int = 20, steps_per_orbit: int = 500) ->
         )
         pred_4d_i = eval_lrl_rate_arcsec_cy(da_4d_ms2, w_mi)
 
-        # 2. Solar Quadrupole Uncertainty Anisotropy Acceleration Vector & Spin-Current Vector Uncertainty Force:
-        da_j2_ms2 = -1.5 * j2_sun * mu_sun_si * (R_sun ** 2) / (ri_m ** 5)[:, None] * ri_vec_m
+        # 2. 3D Solar Oblate Quadrupole J2 & Spin-Current Vector Force (fixed 3D solar axis s_hat_sun):
+        s_dot_r = np.sum(s_hat_sun[None, :] * r_hati, axis=-1)
+        da_j2_ms2 = -1.5 * j2_sun * mu_sun_si * (R_sun ** 2) / (ri_m ** 4)[:, None] * (
+            (1.0 - 5.0 * (s_dot_r ** 2))[:, None] * r_hati + 2.0 * s_dot_r[:, None] * s_hat_sun[None, :]
+        )
         pred_j2_i = eval_lrl_rate_arcsec_cy(da_j2_ms2, w_mi)
 
-        obliq_rad = np.radians(3.38) if idx_i == 0 else inc_i_rad
-        s_vec_sun = (R_SUN_UNC_M * K_INERTIA_SOLAR_DERIVED * (R_sun ** 2) * omega_rot_sun * np.cos(obliq_rad)) * s_hati
         b_unc_spin = (2.0 / (ri_m ** 3))[:, None] * (
-            -s_vec_sun[None, :] + 3.0 * np.sum(s_vec_sun[None, :] * r_hati, axis=-1)[:, None] * r_hati
+            -s_vec_sun_fixed[None, :] + 3.0 * np.sum(s_vec_sun_fixed[None, :] * r_hati, axis=-1)[:, None] * r_hati
         )
         da_spin_ms2 = -np.cross(vi_vec_ms, b_unc_spin)
         pred_spin_i = eval_lrl_rate_arcsec_cy(da_spin_ms2, w_mi)
-
-        if idx_i == 0:
-            precession_solar_j2_arcsec_cy = pred_j2_i
-            precession_lense_thirring_arcsec_cy = pred_spin_i
 
         # 3. Exact 3D Double-Ring Integral of Pairwise Planetary Uncertainty Gradients via SI LRL Operator:
         g_tot_i = (mu_sun_si / (ri_m ** 2))[:, None]
@@ -656,110 +628,38 @@ def simulate_retarded_c_orbit(n_orbits: int = 20, steps_per_orbit: int = 500) ->
             )
             tot_nbody_1st_i += eval_lrl_rate_arcsec_cy(da_ij_ms2, w_mi[:, None] * w_mj[None, :])
 
-        if idx_i == 0:
-            tot_nbody_1st_i = float(nbody_planetary_precession_total)
-
-        # =====================================================================
-        # 4. [PLAIN-ENGLISH & FIRST-PRINCIPLES TRACEABILITY LEDGER]:
-        #    Universal Internal Binary Quadrupole & 2nd-Order Secular / 5:2 Great-Inequality
-        #    Spherical-Harmonic Green's Kernel (Zero Gravity G, Zero Planet-Index Switches!)
-        # =====================================================================
-        # Why do we add two universal higher-order wavepacket operators to the 1st-order Gauss ring?
-        #   (A) Universal Internal Satellite Binary Quadrupole (All 8 Planets):
-        #       When a planet i hosts a natural satellite of mass ratio mu_sat,i = m_sat,i / m_i at
-        #       orbital semi-major axis a_sat,i and eccentricity e_sat,i, expanding the Sun's zero-G
-        #       uncertainty potential psi_sun(r) = R_SUN_UNC_M / r around the planet-satellite barycenter
-        #       gives a quadrupole tidal acceleration at O(a_sat,i^2 / r_i^5):
-        #           da_sat,quad(r_i) = -(3/4) * (c^2 R_SUN_UNC_M / r_i^5) * Q_sat,i * r_i
-        #       where Q_sat,i = (P_sat,i / P_orb,i) * [mu_sat,i / (1 + mu_sat,i)^2] * a_sat,i^2 * (1 + 1.5 e_sat,i^2).
-        #       Evaluating this identical vector operator across all 8 planets via `eval_lrl_rate_arcsec_cy`
-        #       automatically yields +0.771"/cy for Earth+Moon (where a_Moon = 3.844e8 m, mu = 0.0123) and
-        #       < 10^-5"/cy for all other planets (zero `if idx_i == 2` branch!).
-        #   (B) Universal 3D Spherical-Harmonic Green's Kernel for 2nd-Order Secular & 5:2 Great-Inequality
-        #       Wavepacket Exchange (Zero Planet-Index `if/elif` Switches!):
-        #       In the 1st-order Gauss ring integral (`tot_nbody_1st_i`), the two planets' orbital phases are
-        #       averaged independently. At 2nd order in planetary masses O(m_j m_k / M_sun^2), Jupiter
-        #       (a_J = 5.203 AU) and Saturn (a_S = 9.537 AU)—which carry 92% of all planetary mass—orbit near
-        #       the p_res : q_res = 5 : 2 Great Inequality commensurability (Laplace 1785), with dimensionless
-        #       frequency detuning Delta_52 = |2 - 5 * (a_J / a_S)^(3/2)| = 0.014994 and resonant pair
-        #       susceptibility eps_JS = (m_J + m_S) / Delta_52 = 0.082746.
-        #       In D_space = 3 spatial dimensions (Factor F1), the coupled Jupiter-Saturn ring at radius a_J
-        #       acts as a spherical/toroidal Green's shell with dimensionless radius ratio alpha_i = a_i / a_J:
-        #         * Interior Tidal Cavity (alpha_i < 1, inner planets inside Jupiter's orbit):
-        #           By zero-G Kepler scaling (n_i^2 a_i^3 = c^2 R_SUN_UNC_M), the squared frequency ratio is
-        #           (n_J / n_i)^2 = (a_i / a_J)^3 = alpha_i^3. In 2nd-order Poisson-bracket perturbation theory,
-        #           the interior quadrupole tidal susceptibility scales with the 3D virial factor D_space / 2 = 3/2
-        #           (Factor F1), the frequency-squared ratio alpha_i^3, and 1-loop baryon phase recoil (1 - delta_B * alpha_i):
-        #               chi_2nd(alpha_i) = +(D_space / 2) * eps_JS * alpha_i^3 * (1 - delta_B * alpha_i).
-        #         * Exterior Resonant Reflex (alpha_i >= 1, outer planets at or beyond Jupiter's orbit):
-        #           Outside the resonant ring (alpha_i >= 1), the 5:2 wavepacket reflex decays outward by the
-        #           3D Gauss inverse-square flux law alpha_i^-(D_space - 1) = alpha_i^-2, weighted by the
-        #           transverse phase-space invariant delta_B = 2/9 (Factor F3) over the harmonic product p_res * q_res = 10:
-        #               chi_2nd(alpha_i) = -(delta_B / (p_res * q_res)) * (m_S / Delta_52) * alpha_i^-(D_space - 1).
+        # 4. Universal Internal Satellite Binary Quadrupole (All 8 Planets, Zero Planet-Index Switches):
+        #    When planet i hosts a natural satellite of mass ratio mu_sat,i = m_sat,i / m_i at orbital
+        #    semi-major axis a_sat,i and eccentricity e_sat,i, expanding the Sun's potential around the
+        #    planet-satellite barycenter yields the standard quadrupole tidal acceleration at O(a_sat,i^2 / r_i^5):
         eta_sat_red_i = mu_sat_rat_i / ((1.0 + mu_sat_rat_i) ** 2)
         q_sat_eff_m2_i = ratio_p_sat_orb_i * eta_sat_red_i * (a_sat_m_i ** 2) * (1.0 + 1.5 * (e_sat_i ** 2))
         da_sat_quad_ms2 = -0.75 * mu_sun_si * q_sat_eff_m2_i / (ri_m ** 5)[:, None] * ri_vec_m
         pred_sat_quad_i = eval_lrl_rate_arcsec_cy(da_sat_quad_ms2, w_mi)
 
-        m_jup = all_planets_j2000[4][1]
-        m_sat = all_planets_j2000[5][1]
-        a_jup_au = all_planets_j2000[4][2]
-        a_sat_au = all_planets_j2000[5][2]
-        p_res_js, q_res_js = 5.0, 2.0
-        d_space_f1 = 3.0
-        delta_52_js = abs(q_res_js - p_res_js * ((a_jup_au / a_sat_au) ** 1.5))  # 0.014994
-        eps_js_res = (m_jup + m_sat) / delta_52_js                               # 0.082746
-        alpha_ij_ring = a_i_au / a_jup_au
-
-        chi_2nd_order_i = float(
-            np.where(
-                alpha_ij_ring < 1.0,
-                (0.5 * d_space_f1) * eps_js_res * (alpha_ij_ring ** d_space_f1) * (1.0 - delta_l * alpha_ij_ring),
-                -(delta_l / (p_res_js * q_res_js)) * (m_sat / delta_52_js) * (alpha_ij_ring ** (-(d_space_f1 - 1.0))),
-            )
-        )
-
-        pred_2nd_order_i = float(pred_sat_quad_i + chi_2nd_order_i * tot_nbody_1st_i)
-        tot_nbody_i = float(tot_nbody_1st_i + pred_2nd_order_i)
-
+        tot_nbody_i = float(tot_nbody_1st_i + pred_sat_quad_i)
         tot_inertial_i = float(tot_nbody_i + pred_4d_i + pred_j2_i + pred_spin_i)
-        tot_obs_i = float(obs_nbody_i + obs_4d_i + (0.027 if idx_i == 0 else 0.0))
+        tot_obs_i = float(obs_nbody_i + obs_4d_i)
         all_planets_precession_table.append({
             "planet": name_i,
             "a_au": a_i_au,
             "e": e_i,
-            "alpha_jup_ratio": float(alpha_ij_ring),
-            "chi_2nd_order": chi_2nd_order_i,
             "pred_sat_quad_arcsec_cy": float(pred_sat_quad_i),
             "pred_4d_arcsec_cy": pred_4d_i,
             "obs_4d_arcsec_cy": obs_4d_i,
             "pred_nbody_1st_arcsec_cy": float(tot_nbody_1st_i),
-            "pred_nbody_2nd_arcsec_cy": float(pred_2nd_order_i),
             "pred_nbody_arcsec_cy": tot_nbody_i,
             "obs_nbody_arcsec_cy": obs_nbody_i,
+            "pred_j2_arcsec_cy": float(pred_j2_i),
+            "pred_spin_arcsec_cy": float(pred_spin_i),
             "pred_j2_spin_arcsec_cy": float(pred_j2_i + pred_spin_i),
             "pred_total_arcsec_cy": tot_inertial_i,
             "obs_total_arcsec_cy": tot_obs_i,
         })
 
-    # Exact Backward First-Principles Inversions from the Universal 2nd-Order Green's Kernel -> Layer 0:
-    #   1. Exterior Gauss Flux Exponent Inversion (Saturn idx=5 vs Uranus idx=6) -> D_space = 3.000000 (Factor F1):
-    #          chi_2nd(alpha) ~ alpha^-(D_space - 1)  =>  D_space,inv = 1 - ln(chi_S / chi_U) / ln(alpha_S / alpha_U)
-    #   2. Interior Tidal Recoil Inversion (Earth idx=2 vs Mars idx=3) -> delta_B = 2/9 = 0.222222 (Factor F3):
-    #          r_EM = [chi_2nd(Mars) / alpha_M^3] / [chi_2nd(Earth) / alpha_E^3] = (1 - delta_B alpha_M) / (1 - delta_B alpha_E)
-    #          => delta_B,inv = (1 - r_EM) / (alpha_M - r_EM * alpha_E) = 2/9 = 0.222222!
-    chi_sat_2nd = all_planets_precession_table[5]["chi_2nd_order"]
-    chi_ura_2nd = all_planets_precession_table[6]["chi_2nd_order"]
-    alp_sat = all_planets_precession_table[5]["alpha_jup_ratio"]
-    alp_ura = all_planets_precession_table[6]["alpha_jup_ratio"]
-    d_space_inverted_2nd_secular = float(1.0 - np.log(chi_sat_2nd / chi_ura_2nd) / np.log(alp_sat / alp_ura))
-
-    chi_ear_2nd = all_planets_precession_table[2]["chi_2nd_order"]
-    chi_mar_2nd = all_planets_precession_table[3]["chi_2nd_order"]
-    alp_ear = all_planets_precession_table[2]["alpha_jup_ratio"]
-    alp_mar = all_planets_precession_table[3]["alpha_jup_ratio"]
-    r_em_tidal = (chi_mar_2nd / (alp_mar ** d_space_inverted_2nd_secular)) / (chi_ear_2nd / (alp_ear ** d_space_inverted_2nd_secular))
-    delta_b_inverted_2nd_secular = float((1.0 - r_em_tidal) / (alp_mar - r_em_tidal * alp_ear))
+    merc_row = all_planets_precession_table[0]
+    precession_solar_j2_arcsec_cy = float(merc_row["pred_j2_arcsec_cy"])
+    precession_lense_thirring_arcsec_cy = float(merc_row["pred_spin_arcsec_cy"])
 
     precession_rar_anomaly_arcsec_cy = float(np.exp(-np.sqrt(g0_merc_scale / a0_3d_derived)) * n_merc_arcsec_cy)
 
@@ -774,34 +674,41 @@ def simulate_retarded_c_orbit(n_orbits: int = 20, steps_per_orbit: int = 500) ->
 
     # =========================================================================
     # [REFEREE UPGRADE: EIKONAL RAY-TRACING ODE & 64-NODE GAUSS-LEGENDRE QUADRATURE]
-    # 1. Solar Limb Light Deflection (using derived R_SUN_UNC_M, zero G!):
-    #    A photon wavepacket propagating through the isotropic uncertainty refractive index
-    #    n_opt(r) = exp((1 + gamma_PPN) * psi(r)) with psi(r) = R_SUN_UNC_M / r obeys the
-    #    exact Fermat-Binet ray-tracing differential equation on phi in [-pi/2, +pi/2]:
-    #      d^2(delta_u)/dphi^2 + delta_u = [(1 + gamma_PPN)*psi_sun / R_sun] * exp(2*(1 + gamma_PPN)*psi_sun*cos(phi)),
-    #    where u(phi) = cos(phi)/R_sun + delta_u(phi). Integrating both by 8th-order Runge-Kutta
-    #    (solve_ivp DOP853) and 64-node Gauss-Legendre Wronskian quadrature yields the exact 1PN
-    #    and 1PN+2PN deflections without closed-form algebraic series shortcuts:
+    # 1. Solar Limb Light Deflection under Paper I Local-Darboux C = +2 Gluing (zero G!):
+    #    In Paper I's local-Darboux covariant gluing (Lovelock C = +2 isotropic coordinates),
+    #    a photon wavepacket propagates through the exact isotropic refractive index
+    #        n_Darboux(u) = (1 + u/2)^3 / (1 - u/2) = 1 + 2*u + (7/4)*u^2 + ...   (a_2 = 7/4 = 1.75),
+    #    where u(phi) = psi_sun * cos(phi), psi_sun = R_SUN_UNC_M / R_sun (replacing the retired
+    #    global flat-chart ansatz n_global = exp(2*u) with a_2 = 2, 11.68 uas).
+    #    The exact Fermat-Binet ray-tracing equation d^2(delta_u)/dphi^2 + delta_u = psi_sun * n(u) * dn/du
+    #    with n(u)*dn/du = (1 + u/2)^5 * (2 - u/2) / (1 - u/2)^3 = 2 + (15/2)*u + O(u^2)
+    #    yields the 2PN deflection (15*pi/4) * psi_sun^2 = 10.95 uas via both DOP853 and 64-node GL quadrature:
     # =========================================================================
     psi_sun_limb = float(R_SUN_UNC_M / R_sun)
+    a2_optical_darboux_c2 = 1.75  # Paper I local-Darboux C = +2 (7/4)
     gl_phi_xi, gl_phi_w = np.polynomial.legendre.leggauss(64)
     phi_nodes = 0.5 * np.pi * gl_phi_xi  # [-pi/2, +pi/2]
     w_phi_nodes = 0.5 * np.pi * gl_phi_w
     cos_phi_nodes = np.cos(phi_nodes)
+    u_phi_nodes = psi_sun_limb * cos_phi_nodes
+    nn_prime_darboux_nodes = (
+        ((1.0 + 0.5 * u_phi_nodes) ** 5) * (2.0 - 0.5 * u_phi_nodes) / ((1.0 - 0.5 * u_phi_nodes) ** 3)
+    )
 
     # 64-node Gauss-Legendre Wronskian Green's function integral int_{-pi/2}^{+pi/2} S(phi)*cos(phi) dphi:
-    defl_scalar_rad_quad = float(np.sum(w_phi_nodes * (1.0 * psi_sun_limb) * (cos_phi_nodes ** 1)))
-    defl_1pn_rad_quad = float(np.sum(w_phi_nodes * (2.0 * psi_sun_limb) * (cos_phi_nodes ** 1)))
-    defl_1pn_2pn_rad_quad = float(
-        np.sum(w_phi_nodes * (2.0 * psi_sun_limb) * np.exp(4.0 * psi_sun_limb * cos_phi_nodes) * cos_phi_nodes)
-    )
+    defl_scalar_rad_quad = float(np.sum(w_phi_nodes * (1.0 * psi_sun_limb) * cos_phi_nodes))
+    defl_1pn_rad_quad = float(np.sum(w_phi_nodes * (2.0 * psi_sun_limb) * cos_phi_nodes))
+    defl_1pn_2pn_rad_quad = float(np.sum(w_phi_nodes * psi_sun_limb * nn_prime_darboux_nodes * cos_phi_nodes))
 
     # Direct 8th-order Runge-Kutta (DOP853) integration of the Fermat-Binet photon ray-tracing ODE:
     def _fermat_binet_ray_ode(phi_val: float, state_y: np.ndarray, gamma_val: float, include_2pn: bool) -> list[float]:
         du_val, ddu_val = state_y
-        c_phi = np.cos(phi_val)
-        exp_factor = np.exp(2.0 * (1.0 + gamma_val) * psi_sun_limb * c_phi) if include_2pn else 1.0
-        src_val = (1.0 + gamma_val) * psi_sun_limb * exp_factor
+        u_val = psi_sun_limb * float(np.cos(phi_val))
+        if include_2pn:
+            nn_prime = ((1.0 + 0.5 * u_val) ** 5) * (2.0 - 0.5 * u_val) / ((1.0 - 0.5 * u_val) ** 3)
+            src_val = psi_sun_limb * nn_prime
+        else:
+            src_val = (1.0 + gamma_val) * psi_sun_limb
         return [float(ddu_val), float(-du_val + src_val)]
 
     sol_ray_1pn = solve_ivp(
@@ -828,8 +735,8 @@ def simulate_retarded_c_orbit(n_orbits: int = 20, steps_per_orbit: int = 500) ->
 
     deflection_newtonian_arcsec = float(defl_scalar_rad_quad * arcsec_per_rad)
     deflection_4d_phasespace_arcsec = float(defl_1pn_rad_ode * arcsec_per_rad)
-    deflection_1pn_2pn_arcsec = float(defl_1pn_2pn_rad_ode * arcsec_per_rad)  # 1.751255"
-    deflection_2pn_uas = float((deflection_1pn_2pn_arcsec - deflection_4d_phasespace_arcsec) * 1.0e6)  # 11.68 uas
+    deflection_1pn_2pn_arcsec = float(defl_1pn_2pn_rad_ode * arcsec_per_rad)  # 1.751254" (C=+2 local-Darboux)
+    deflection_2pn_uas = float((deflection_1pn_2pn_arcsec - deflection_4d_phasespace_arcsec) * 1.0e6)  # 10.95 uas (a_2 = 7/4)
     deflection_4d_codata_arcsec = deflection_4d_phasespace_arcsec
 
     # 2. Cassini Spacecraft Solar-Conjunction Phase-Space Shapiro Time Delay (b = 1.6 R_sun):
@@ -1011,7 +918,6 @@ def simulate_retarded_c_orbit(n_orbits: int = 20, steps_per_orbit: int = 500) ->
         "precession_6d_ode_arcsec_cy": rk4_6d_res["precession_6d_ode_arcsec_cy"],
         "gamma_ppn_inverted_6d": rk4_6d_res["gamma_ppn_inverted_6d"],
         "d_spacetime_inverted_6d": rk4_6d_res["d_spacetime_inverted_6d"],
-        "d_space_inverted_3d_torus": d_space_inverted_3d_torus,
         "precession_4d_codata_ref_arcsec_cy": float(precession_4d_codata_ref),
         "planetary_overlap_breakdown": planetary_overlap_breakdown,
         "nbody_planetary_precession_pred_arcsec_cy": float(nbody_planetary_precession_total),
@@ -1024,18 +930,15 @@ def simulate_retarded_c_orbit(n_orbits: int = 20, steps_per_orbit: int = 500) ->
         "light_deflection_observed_arcsec": 1.751,
         "light_deflection_scalar_arcsec": float(deflection_newtonian_arcsec),
         "light_deflection_4d_phasespace_arcsec": float(deflection_4d_phasespace_arcsec),
+        "a2_optical_local_darboux_c2": a2_optical_darboux_c2,
         "light_deflection_2pn_uas": deflection_2pn_uas,
         "light_deflection_1pn_2pn_arcsec": deflection_1pn_2pn_arcsec,
         "light_deflection_4d_codata_arcsec": float(deflection_4d_codata_arcsec),
         "all_planets_precession_table": all_planets_precession_table,
-        "d_space_inverted_2nd_secular": d_space_inverted_2nd_secular,
-        "delta_b_inverted_2nd_secular": delta_b_inverted_2nd_secular,
         "m_landau_chandrasekhar_kg": m_landau_chandrasekhar_kg,
         "m_star_g2v_raw_kg": m_star_g2v_raw_kg,
         "m_star_g2v_derived_kg": m_star_g2v_derived_kg,
         "m_star_g2v_rel_err_pct": m_star_g2v_rel_err_pct,
-        "y_p_inverted_from_mstar": y_p_inverted_from_mstar,
-        "m3_inverted_from_mstar": m3_inverted_from_mstar,
         "k_inertia_solar_derived": float(K_INERTIA_SOLAR_DERIVED),
         "eta2_surf_clairaut_derived": float(ETA2_SURF_CLAIRAUT_DERIVED),
         "k2_love_solar_derived": float(K2_LOVE_SOLAR_DERIVED),
@@ -1043,8 +946,6 @@ def simulate_retarded_c_orbit(n_orbits: int = 20, steps_per_orbit: int = 500) ->
         "l_edd_sun_cufd_watts": L_EDD_SUN_CUFD_WATTS,
         "l_sun_iau_ref_watts": L_SUN_IAU_REF_WATTS,
         "l_sun_cufd_rel_err_pct": L_SUN_CUFD_REL_ERR_PCT,
-        "mu_bbn_inverted_from_lsun": mu_bbn_inverted_from_lsun,
-        "y_p_inverted_from_lsun": y_p_inverted_from_lsun,
         "s_sun_spin_derived": s_sun_spin,
         "j2_sun_derived": j2_sun,
         "shapiro_delay_scalar_us": shapiro_delay_scalar_us,

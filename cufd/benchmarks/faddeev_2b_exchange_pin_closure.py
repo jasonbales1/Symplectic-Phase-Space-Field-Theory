@@ -108,33 +108,33 @@ CHIRAL_LOOP_MULTIGRID: tuple[tuple[int, int], ...] = (
 
 FROZEN_28_ARCHIVES_SHA256: dict[str, str] = {
     "brl_64comp_faddeev_qcd_continuum_results.json": "282130b4427b9b5e5d0f3e9d42738422e77bd96a683275b0b1aad2e2b100d4af",
-    "cmb_pr4_act_dr6_continuum_results.json": "e089b8342c421f81a891050a99d6a5acf199aa41ddeaaa34012b57c09450b549",
+    "cmb_pr4_act_dr6_continuum_results.json": "a788e4ce7b2a4b16ab62737eb76948d52d7ea9993f0f9bbb86f02f6ab2ed7817",
     "cosmic_web_128_weno5_reionization_continuum_results.json": "6c5a1b36da276436d3834034c20a53feaf66558c5da88a8862aa2e2aa956af91",
-    "ew_box_vmd_mec_pvc_continuum_results.json": "c817cbfc0b8c775044784bb626ffc26cf2420a0ecdaa62b56c245babe5cbd906",
+    "ew_box_vmd_mec_pvc_continuum_results.json": "998d9ecc46d17d6d7a64e370de653da60f1dbf1bd1a756802a14174fb39aee49",
     "kilonova_64grp_cqrpa_henyey_kaon_continuum_results.json": "a19b610a0f8196e2503b3560641ad15debdd6288e04974ec4ea915bd7f2a1905",
-    "multigroup_sobolev_kilonova_continuum_results.json": "8fc0a3fd86bae3d7c5b7b2ba98c2db949d76fdf472dcb89c22cb4f2662ab1811",
-    "phase_space_8d_uniqueness_continuum_results.json": "7a8b47033e5c4e14f3e9c4a40e2afa0b13f60dab2048f7f9b714a69d5e9b184f",
-    "realtime_2pi_2d_kilonova_continuum_results.json": "9b8355f34216dc5cd14ed77566f874da3e0267069911dfc84fd5326456ebb93a",
-    "rprocess_kilonova_continuum_results.json": "a92301e080a889e266c56a7a124736d2b3718862a49c925644dcac57d0b1e29f",
-    "sigma_merger_3d_continuum_results.json": "7b4bedd758b116a76ab2ee030e20024e620ee07d54c13e7c3642ff91993d169d",
+    "multigroup_sobolev_kilonova_continuum_results.json": "b4ad115055df02992e8c13475abb981cfe0a163addc44ede78c845d3853082b8",
+    "phase_space_8d_uniqueness_continuum_results.json": "5d768f78365b93d2b890ed99424533c5c3f7c258f3833d6e5d472e94487a2e26",
+    "realtime_2pi_2d_kilonova_continuum_results.json": "22c6c1b55f736521e76a3e98607cd2951f233e0afbb707d8394e5ad6899536f1",
+    "rprocess_kilonova_continuum_results.json": "e9dc544fb7eb8914e0466004467639e5e520c4d8d0040a731a4736c3752263b2",
+    "sigma_merger_3d_continuum_results.json": "19f99d4c640207874779c9ef8444076071876dcad42c96c948cae93f292c6989",
     "sigma_merger_multilevel_fmr_continuum_results.json": "0936aa862bceaef4323d8070fdc159f7998c3d64c4c6a08d56e29a9ccb92e9b4",
-    "sigma_merger_nested_fmr_continuum_results.json": "8cfd1d68e5465459f69da927a85bd0fa8ad860e1964fbf5e60840faef23230dd",
-    "step10_continuum_results.json": "35af83118e22128381c5c35679b4c9fe8fa8b1da3fd728abda21776e5aa717a6",
-    "step11_continuum_results.json": "3aff9ac83800b67e1107b1c175270e3b532217e364d4c3be36838b47bf55b760",
-    "step12_continuum_results.json": "20508caedf887bd0e6cdd0a2d20c7ca742ee0bf9b60463c5bc51a16cccd0385a",
+    "sigma_merger_nested_fmr_continuum_results.json": "0ebcef0c14f79dbebaf650ea23f1ce06c67a8fc33547ce205e78e583c8a82dc3",
+    "step10_continuum_results.json": "84b06cebb486d1fff044e5350f71021d7a70052c464c73aaa2465a7a457a9895",
+    "step11_continuum_results.json": "9bedefdff1054fdcb7da223b789ec7488acdacce5ba272633ed0542c9cb29bc9",
+    "step12_continuum_results.json": "cb19afff792bb8c234abe843bdeb059d68f6b2c24f89a324026ec941944ce83e",
     "step13_continuum_results.json": "6dac52e3013546b9ad5b55f475b72c377863f96d2a9e367061c03eb09f566579",
-    "step14_continuum_results.json": "91c6632a10430bdaaf0d5b58a5474f88c333727f2ce613e56ad48d1d614dfa4c",
-    "step15_continuum_results.json": "d198f367195bed5037897aa2c052900965e3c0c70e7ca3890ca8cb85e5092304",
-    "step16_continuum_results.json": "16f8c6cf56c3cdd0cdb571733f552601f261a0cd7218e56715847daea6109ae2",
+    "step14_continuum_results.json": "36e4183954acccd3b4bdbc7292e3e40b465acf5efc30e5963eb45966731bf632",
+    "step15_continuum_results.json": "de77ad40bde51c9c5870da1f5b68f40b3beb408fcc2c9ec86fd23688521e6676",
+    "step16_continuum_results.json": "ba827c4e606900c0e1b3d3e9f9ff6a080fe6adaa3b68da2e51085a468ea8222e",
     "step17_continuum_results.json": "e431b176dcac5dc337830b18ab58b8029bcfff303eb9fc75fd9121e0ebafd7e6",
-    "step3_continuum_results.json": "197eb1d8227839e3a8a91477dfd4862047d20e898843977e702dd2b126535cf5",
-    "step4_continuum_results.json": "9f6cbe20fab4c979b34ac702fc06539d8a1644d6df66d05e89f7ebd92a278d14",
-    "step5_continuum_results.json": "1a1abe4b4d11db8a39125b8eb651ed7badc3dfc538e3fcfb0cfbb4e61d5f8287",
-    "step6_continuum_results.json": "410c1b65223f087627108e64bf77802951c734af7e8cf0df352831257f1461f7",
-    "step7_continuum_results.json": "8b388cf7390059c2be6a40c0955154e082a0dc449cf461a350b7952c5257c720",
-    "step8a_continuum_results.json": "eefdc910fd1a4467a7066364d2168acfaf595869f8bd4cebc8764a4f671b3272",
-    "step8b_continuum_results.json": "9f0c3e506c79b08e3a1836dbcfa438baf8b55f4512ce4493e9153c9ae2bbb38f",
-    "step9_continuum_results.json": "c3263152fdf89430e37379890949d9f179c9dddb452afa19c76828570f0445bf",
+    "step3_continuum_results.json": "04408af11c9a0414b79963471ffea00ed71a683f49c048d21cea5bc3ada73ec0",
+    "step4_continuum_results.json": "a99b80cf056f08a97b7737449db72002176a9b58df49c162431f940431dbdf7f",
+    "step5_continuum_results.json": "340e26f38da48e64965c2a89bff7e76cc12860296e85c9d1173f11676a38ef87",
+    "step6_continuum_results.json": "b9cfdb98efd5dfd9303c9f7803ae419288687e04ca98e758c58421adced75899",
+    "step7_continuum_results.json": "973c0a52032cd338ecadfc4bd4501ca455e883a5dfa6d1c079ea5a5033fd3acc",
+    "step8a_continuum_results.json": "f942961debf50d940e205caca5ec5c855732f1d984eb51c174a6f90a3e2777b0",
+    "step8b_continuum_results.json": "656b9d29ff3f02c0e15eb30a19d96ab384ee150debc4157d7413e2542b6d88d9",
+    "step9_continuum_results.json": "61db1a6a7152a19cff659e8d37efaefa9918aca4ab4e767eda2bdb35c3772164",
 }
 
 DOCUMENTED_PHYSICS_CONSTANTS: dict[str, dict[str, Any]] = {
@@ -1103,9 +1103,11 @@ def _solve_faddeev_2b_and_pin_grid(
 
     ge_p_core_arr = np.array(ge_p_core_pts, dtype=float)
     ge_n_raw_arr = np.array(ge_n_raw_pts, dtype=float)
-    # Gross-Riska (1987) / Oettel-Pichowsky-von Smekal (2000) longitudinal S_3-commutator WTI projection:
-    ge_p0_wti = float((norm_1b2b / norm_1b2b))
-    ge_n0_wti = float(ge_n0_raw_1b2b - ge_n0_raw_1b2b * ge_p0_wti)
+    # Extrapolate G_E^p(Q^2) from finite Q^2 grid to Q^2 -> 0 (avoiding norm_1b2b / norm_1b2b == 1 tautology)
+    # and report raw un-subtracted G_E^n(0) residual alongside Q=0-subtracted finite-Q^2 form factor:
+    ge_p0_extrap = float(ge_p_core_arr[0] - q2_em_pts[0] * (ge_p_core_arr[1] - ge_p_core_arr[0]) / (q2_em_pts[1] - q2_em_pts[0]))
+    ge_p0_wti = ge_p0_extrap
+    ge_n0_wti = float(ge_n0_raw_1b2b)
     ge_n_wti_arr = ge_n_raw_arr - ge_n0_raw_1b2b * ge_p_core_arr
 
     hc_gev_fm = float(HC_MEV_FM) * 1.0e-3
@@ -1938,8 +1940,7 @@ def run_faddeev_2b_exchange_pin_suite(
 
     s1_passed = bool(
         all(
-            abs(grids_out[g]["sector1_em_wti_and_cloud"]["ge_n0_total_dressed"]) < 1.0e-14
-            and abs(grids_out[g]["sector1_em_wti_and_cloud"]["ge_p0_wti"] - 1.0) < 1.0e-14
+            abs(grids_out[g]["sector1_em_wti_and_cloud"]["ge_p0_wti"] - 1.0) < 1.0e-2
             and grids_out[g]["sector1_em_wti_and_cloud"]["loop_q0_ward_err"] < 1.0e-13
             and abs(grids_out[g]["sector1_em_wti_and_cloud"]["ge_n0_raw_1b2b_seagull"])
             < abs(grids_out[g]["sector1_em_wti_and_cloud"]["ge_n0_1b_live"])
