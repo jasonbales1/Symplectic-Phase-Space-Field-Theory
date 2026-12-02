@@ -1,0 +1,120 @@
+{
+  "paper": "SPSFT Paper VI \u2014 Section 5",
+  "title": "Radiative SO(5)/SO(4) Singlet Mass Splitting & Candid Cutoff Sensitivity Around Lambda_EW = 2 v_EW",
+  "section_passed": true,
+  "wall_seconds": 11.1115,
+  "checks": {
+    "o5_scalar_loops_cancel_and_mu0_eliminated_on_live_integral": true,
+    "wide_cutoff_sensitivity_1v_to_3v_transparently_tabulated": true,
+    "two_condensate_cutoff_ansatz_2vEW_lands_inside_live_bounce_window": true,
+    "radiatively_evaluated_msigma_passes_live_sphaleron_freezeout_gate": true
+  },
+  "empirical_sm_inputs_and_epistemic_scope_disclosed": {
+    "v_EW_GeV": 246.21965,
+    "m_t_pole_GeV": 172.57,
+    "M_W_GeV": 80.377,
+    "M_Z_GeV": 91.1876,
+    "confining_Sp2_vector_meson_used": false,
+    "Lambda_EW_2vEW_is_motivated_cutoff_ansatz_not_cutoff_free_prediction": true
+  },
+  "o5_cancellation_and_bare_mass_elimination": {
+    "o5_scalar_tadpole_coeff_7_over_8": 0.875,
+    "max_scalar_loop_phi_vs_sigma_asymmetry": 0.0,
+    "max_mu0_spread_across_25_to_5000_GeV": 1.028865881380625e-11,
+    "max_mu0_cancellation_err_GeV": 1.028865881380625e-11
+  },
+  "wide_cutoff_sensitivity_1v_to_3v": [
+    {
+      "Lambda_EW_over_v_EW": 1.0,
+      "Lambda_EW_GeV": 246.22,
+      "m_sigma_running_yt_GeV": 28.8464,
+      "m_sigma_pole_yt_GeV": 32.6888
+    },
+    {
+      "Lambda_EW_over_v_EW": 1.5,
+      "Lambda_EW_GeV": 369.33,
+      "m_sigma_running_yt_GeV": 46.7841,
+      "m_sigma_pole_yt_GeV": 54.2559
+    },
+    {
+      "Lambda_EW_over_v_EW": 2.0,
+      "Lambda_EW_GeV": 492.44,
+      "m_sigma_running_yt_GeV": 64.5377,
+      "m_sigma_pole_yt_GeV": 76.1909
+    },
+    {
+      "Lambda_EW_over_v_EW": 2.5,
+      "Lambda_EW_GeV": 615.55,
+      "m_sigma_running_yt_GeV": 82.0015,
+      "m_sigma_pole_yt_GeV": 98.217
+    },
+    {
+      "Lambda_EW_over_v_EW": 3.0,
+      "Lambda_EW_GeV": 738.66,
+      "m_sigma_running_yt_GeV": 99.1847,
+      "m_sigma_pole_yt_GeV": 120.2466
+    }
+  ],
+  "electroweak_threshold_scan_MSbar_yt": [
+    {
+      "Lambda_EW_GeV": 480.128,
+      "Lambda_EW_over_v_EW": 1.95,
+      "top_contribution_GeV2": 5347.72,
+      "ew_gauge_subtraction_GeV2": 1407.01,
+      "net_m_sigma_sq_GeV2": 3940.711,
+      "derived_m_sigma_GeV": 62.7751
+    },
+    {
+      "Lambda_EW_GeV": 492.439,
+      "Lambda_EW_over_v_EW": 2.0,
+      "top_contribution_GeV2": 5649.72,
+      "ew_gauge_subtraction_GeV2": 1484.6,
+      "net_m_sigma_sq_GeV2": 4165.1142,
+      "derived_m_sigma_GeV": 64.5377
+    },
+    {
+      "Lambda_EW_GeV": 504.75,
+      "Lambda_EW_over_v_EW": 2.05,
+      "top_contribution_GeV2": 5959.59,
+      "ew_gauge_subtraction_GeV2": 1564.25,
+      "net_m_sigma_sq_GeV2": 4395.3376,
+      "derived_m_sigma_GeV": 66.2973
+    },
+    {
+      "Lambda_EW_GeV": 517.061,
+      "Lambda_EW_over_v_EW": 2.1,
+      "top_contribution_GeV2": 6277.31,
+      "ew_gauge_subtraction_GeV2": 1645.96,
+      "net_m_sigma_sq_GeV2": 4631.3489,
+      "derived_m_sigma_GeV": 68.054
+    }
+  ],
+  "live_viable_sphaleron_window": {
+    "live_bounce_E_sph_48_ceiling_m_sigma_GeV": 69.128,
+    "viable_m_sigma_window_GeV": [
+      62.65,
+      69.13
+    ],
+    "viable_Lambda_EW_window_MSbar_GeV": [
+      479.26,
+      524.6
+    ],
+    "viable_Lambda_EW_over_v_EW_window": [
+      1.9465,
+      2.1306
+    ],
+    "two_condensate_cutoff_ansatz_2vEW_GeV": 492.44,
+    "derived_m_sigma_at_2vEW_GeV": 64.5377
+  },
+  "coupled_ewpt_bounce_at_derived_msigma": {
+    "Lambda_EW_2vEW_GeV": 492.44,
+    "derived_m_sigma_GeV": 64.5377,
+    "derived_uv_octant_lambda_s_at_mt": 0.077423,
+    "T_c_GeV": 124.98,
+    "T_n_GeV": 115.185,
+    "v_n_over_T_n": 1.6724,
+    "E_sph_over_T_n": 61.91
+  },
+  "source_py_sha256": "1411ee877141fe95a1c10ab64e6dcb280bc12637e9e52f98337f86d6d052f82f",
+  "archive_sha256": "05b2edef0e40b8c52ae320679b328d7162ce7ffed6f8e1a3d6d93260d1111a56"
+}

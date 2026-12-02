@@ -1,0 +1,117 @@
+{
+  "paper": "SPSFT Paper VI \u2014 Section 9",
+  "title": "Threshold-Consistent Pati-Salam Derivation of c_5(m_sigma) & 4-Vector ATLAS/MATHUSLA LLP Recast",
+  "section_passed": true,
+  "wall_seconds": 0.7481,
+  "checks": {
+    "zero_tree_level_portal_shift_and_full_4gamma_phi_anomalous_dimension_verified": true,
+    "published_ATLAS_Run2_and_Run3_2vtx_MS_limits_strictly_satisfied": true,
+    "hl_lhc_single_vertex_and_mathusla_achieve_clean_discovery_reach": true
+  },
+  "part_9A_patisalam_mediator_c5_derivation": {
+    "M_R_GeV": 62110000000.0,
+    "lambda_h_at_MR_minus_positive": 0.005207,
+    "lambda_h_at_MR_plus_matched": 0.192581,
+    "lambda_hs_at_MR": 0.187374,
+    "lambda_s_at_MR_octant_check": 0.125,
+    "delta_lambda_hs_at_MR_exact": 0.0,
+    "delta_lambda_s_at_MR_exact": 0.0,
+    "sin_2delta_B": 0.429956,
+    "c5_at_MR_derived": 0.322251,
+    "wavefunction_4gamma_Phi_rg_factor": 0.801374,
+    "quartic_1PI_rg_factor": 0.868227,
+    "full_anomalous_dimension_rg_factor": 0.695774,
+    "c5_at_EW_derived": 0.224214
+  },
+  "derived_sigma_decay_benchmarks": {
+    "radiative_2vEW_64p60GeV_derived_c5": {
+      "m_sigma_GeV": 64.5377,
+      "c5": 0.224214,
+      "sin_theta_hs": 4.676539185471974e-09,
+      "BR_sigma_to_bb": 0.8743,
+      "tau_sigma_sec": 2.007189991654181e-05,
+      "ctau_sigma_m": 6017.4
+    },
+    "upper_viable_bounce_68p00GeV_derived_c5": {
+      "m_sigma_GeV": 68.0,
+      "c5": 0.224214,
+      "sin_theta_hs": 4.87050880308145e-09,
+      "BR_sigma_to_bb": 0.8746,
+      "tau_sigma_sec": 1.7510929479154386e-05,
+      "ctau_sigma_m": 5249.64
+    },
+    "reference_64p60GeV_c5_eq_1": {
+      "m_sigma_GeV": 64.5377,
+      "c5": 1.0,
+      "sin_theta_hs": 2.0857480734797886e-08,
+      "BR_sigma_to_bb": 0.8743,
+      "tau_sigma_sec": 1.009052902613929e-06,
+      "ctau_sigma_m": 302.51
+    }
+  },
+  "part_9B_fiducial_4vector_collider_recast": {
+    "ATLAS_Run2_95CL_2vtx_MS_upper_bound_events": 3.0,
+    "derived_c5_64p60GeV_Run2_13TeV_139fb": {
+      "sqrts_TeV": 13.0,
+      "luminosity_fb_inv": 139.0,
+      "inclusive_offshell_xsec_fb": 141.96,
+      "fiducial_ATLAS_MS_2vtx_eff": 9.47887741622795e-09,
+      "fiducial_ATLAS_MS_1vtx_eff": 0.00017336982148473962,
+      "expected_ATLAS_MS_2vtx_postcut_events": 0.00019,
+      "expected_ATLAS_MS_1vtx_postcut_events": 3.42,
+      "expected_MATHUSLA_postcut_events": 9.34
+    },
+    "derived_c5_64p60GeV_Run3_13p6TeV_300fb": {
+      "sqrts_TeV": 13.6,
+      "luminosity_fb_inv": 300.0,
+      "inclusive_offshell_xsec_fb": 152.96,
+      "fiducial_ATLAS_MS_2vtx_eff": 9.477263723663805e-09,
+      "fiducial_ATLAS_MS_1vtx_eff": 0.0001733579221015082,
+      "expected_ATLAS_MS_2vtx_postcut_events": 0.00043,
+      "expected_ATLAS_MS_1vtx_postcut_events": 7.95,
+      "expected_MATHUSLA_postcut_events": 21.71
+    },
+    "derived_c5_64p60GeV_HLLHC_MATHUSLA_14TeV_3000fb": {
+      "sqrts_TeV": 14.0,
+      "luminosity_fb_inv": 3000.0,
+      "inclusive_offshell_xsec_fb": 160.47,
+      "fiducial_ATLAS_MS_2vtx_eff": 9.477656382147808e-09,
+      "fiducial_ATLAS_MS_1vtx_eff": 0.0001733569284871577,
+      "expected_ATLAS_MS_2vtx_postcut_events": 0.00456,
+      "expected_ATLAS_MS_1vtx_postcut_events": 83.45,
+      "expected_MATHUSLA_postcut_events": 227.8
+    },
+    "derived_c5_68p00GeV_Run2_13TeV_139fb": {
+      "sqrts_TeV": 13.0,
+      "luminosity_fb_inv": 139.0,
+      "inclusive_offshell_xsec_fb": 55.67,
+      "fiducial_ATLAS_MS_2vtx_eff": 1.7146821788423982e-08,
+      "fiducial_ATLAS_MS_1vtx_eff": 0.00024116054903973875,
+      "expected_ATLAS_MS_2vtx_postcut_events": 0.00013,
+      "expected_ATLAS_MS_1vtx_postcut_events": 1.87,
+      "expected_MATHUSLA_postcut_events": 3.69
+    },
+    "derived_c5_68p00GeV_HLLHC_MATHUSLA_14TeV_3000fb": {
+      "sqrts_TeV": 14.0,
+      "luminosity_fb_inv": 3000.0,
+      "inclusive_offshell_xsec_fb": 62.94,
+      "fiducial_ATLAS_MS_2vtx_eff": 1.714840279894536e-08,
+      "fiducial_ATLAS_MS_1vtx_eff": 0.00024114260608929392,
+      "expected_ATLAS_MS_2vtx_postcut_events": 0.00324,
+      "expected_ATLAS_MS_1vtx_postcut_events": 45.53,
+      "expected_MATHUSLA_postcut_events": 90.07
+    },
+    "benchmark_c5eq1_64p60GeV_Run2_13TeV_139fb": {
+      "sqrts_TeV": 13.0,
+      "luminosity_fb_inv": 139.0,
+      "inclusive_offshell_xsec_fb": 141.96,
+      "fiducial_ATLAS_MS_2vtx_eff": 3.516739339850084e-06,
+      "fiducial_ATLAS_MS_1vtx_eff": 0.0033370714868465596,
+      "expected_ATLAS_MS_2vtx_postcut_events": 0.06939,
+      "expected_ATLAS_MS_1vtx_postcut_events": 65.85,
+      "expected_MATHUSLA_postcut_events": 76.98
+    }
+  },
+  "source_py_sha256": "773d2fb54a4c97d91c90b164151f09c9355384a9171d3cd9f8fc7e9a7c0cfd1c",
+  "archive_sha256": "6b152b5ea8d43533693890a0aaf119d8e79ff21be25710b825a6344d4b0bf6c5"
+}

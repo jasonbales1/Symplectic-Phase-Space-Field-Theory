@@ -1,0 +1,136 @@
+{
+  "paper": "SPSFT Paper VI \u2014 Section 3",
+  "title": "Upgraded On-Shell CW + Exact Debye Bounce, Live Sphaleron Ceiling & 5-Species EWBG Audit",
+  "section_passed": true,
+  "wall_seconds": 11.4056,
+  "checks": {
+    "onshell_cw_and_exact_debye_potential_c1_smooth_across_spinodal": true,
+    "critical_temperature_sits_within_2pct_of_higgs_mass": true,
+    "o3_bounce_nucleation_locks_sphaleron_freezeout_above_48": true,
+    "standalone_wall_ewbg_candidly_reported_as_subleading_shift_with_zero_t0_edm": true
+  },
+  "potential_upgrades_verified": {
+    "t0_onshell_coleman_weinberg_included": true,
+    "exact_2x2_longitudinal_W3_B_debye_diagonalized": true,
+    "c1_derivative_jump_across_y2_eq_0": 0.00757327,
+    "derived_uv_octant_lambda_s_at_mt": 0.077423
+  },
+  "critical_temperature_summary": {
+    "m_sigma_GeV": 64.5377,
+    "T_c_GeV": 124.98,
+    "rel_diff_Tc_vs_MH_pct": -0.216,
+    "v_c_GeV": 173.89,
+    "sigma_c_GeV": 190.093,
+    "v_c_over_T_c": 1.3913,
+    "E_sph_over_T_c": 51.51,
+    "ir_octant_reference_ls_0p125_at_63GeV": {
+      "T_c_GeV": 133.05,
+      "v_c_over_T_c": 1.155
+    }
+  },
+  "derived_O3_euclidean_bounce_nucleation": {
+    "S3_over_Tn_target": 140.0,
+    "T_n_GeV": 115.185,
+    "v_n_GeV": 192.635,
+    "sigma_n_GeV": 193.115,
+    "v_n_over_T_n": 1.6724,
+    "E_sph_over_T_n": 61.91,
+    "live_viable_E_sph_48_ceiling_m_sigma_GeV": 69.128,
+    "viable_two_step_window_GeV": [
+      62.65,
+      69.13
+    ],
+    "derived_beta_over_H_star": 3774.43,
+    "derived_latent_heat_alpha_PT": 0.02502,
+    "derived_wall_thickness_Lw_times_Tn": 7.005,
+    "valley_exponent_gamma": 1.2008
+  },
+  "coupled_5species_baryogenesis_audit": {
+    "pure_sm_ckm_eta_B_failure": 3.0800000000000005e-20,
+    "t_zero_edm_de_dn": 0.0,
+    "spsft_target_Omega_b_4_over_81": 0.04938,
+    "standalone_wall_ewbg_is_subleading_shift_disclosed": true,
+    "natural_coset_scale_scans": {
+      "electroweak_threshold_2vEW_492p4GeV": [
+        {
+          "Lambda_CP_GeV": 492.4393,
+          "v_w": 0.05,
+          "eta_B_pred": 1.4626432661100744e-11,
+          "omega_b_h2_pred": 0.0005341573207833991,
+          "Omega_b_pred": 0.0011770357569554635,
+          "eft_expansion_sigma_n_over_Lambda_sq": 0.1538
+        },
+        {
+          "Lambda_CP_GeV": 492.4393,
+          "v_w": 0.15,
+          "eta_B_pred": 1.6416594967843902e-11,
+          "omega_b_h2_pred": 0.0005995340482256593,
+          "Omega_b_pred": 0.001321095836033693,
+          "eft_expansion_sigma_n_over_Lambda_sq": 0.1538
+        },
+        {
+          "Lambda_CP_GeV": 492.4393,
+          "v_w": 0.3,
+          "eta_B_pred": 1.790897624557768e-11,
+          "omega_b_h2_pred": 0.0006540358124884969,
+          "Omega_b_pred": 0.0014411925245157186,
+          "eft_expansion_sigma_n_over_Lambda_sq": 0.1538
+        }
+      ],
+      "coset_scale_vEW_246p2GeV": [
+        {
+          "Lambda_CP_GeV": 246.21965,
+          "v_w": 0.05,
+          "eta_B_pred": 5.850573064440298e-11,
+          "omega_b_h2_pred": 0.0021366292831335966,
+          "Omega_b_pred": 0.004708143027821854,
+          "eft_expansion_sigma_n_over_Lambda_sq": 0.6152
+        },
+        {
+          "Lambda_CP_GeV": 246.21965,
+          "v_w": 0.15,
+          "eta_B_pred": 6.566637987137561e-11,
+          "omega_b_h2_pred": 0.0023981361929026374,
+          "Omega_b_pred": 0.005284383344134772,
+          "eft_expansion_sigma_n_over_Lambda_sq": 0.6152
+        },
+        {
+          "Lambda_CP_GeV": 246.21965,
+          "v_w": 0.3,
+          "eta_B_pred": 7.163590498231072e-11,
+          "omega_b_h2_pred": 0.0026161432499539877,
+          "Omega_b_pred": 0.0057647700980628745,
+          "eft_expansion_sigma_n_over_Lambda_sq": 0.6152
+        }
+      ],
+      "chiral_scale_147GeV": [
+        {
+          "Lambda_CP_GeV": 147.0,
+          "v_w": 0.05,
+          "eta_B_pred": 1.641380074945177e-10,
+          "omega_b_h2_pred": 0.005994320033699787,
+          "Omega_b_pred": 0.013208709763542013,
+          "eft_expansion_sigma_n_over_Lambda_sq": 1.7258
+        },
+        {
+          "Lambda_CP_GeV": 147.0,
+          "v_w": 0.15,
+          "eta_B_pred": 1.842272309524422e-10,
+          "omega_b_h2_pred": 0.00672797847438319,
+          "Omega_b_pred": 0.014825353745524843,
+          "eft_expansion_sigma_n_over_Lambda_sq": 1.7258
+        },
+        {
+          "Lambda_CP_GeV": 147.0,
+          "v_w": 0.3,
+          "eta_B_pred": 2.0097475203464169e-10,
+          "omega_b_h2_pred": 0.007339597944305115,
+          "Omega_b_pred": 0.016173080263046768,
+          "eft_expansion_sigma_n_over_Lambda_sq": 1.7258
+        }
+      ]
+    }
+  },
+  "source_py_sha256": "bddc404c2e3e0cb86d941fdae2854868f2e660ef9c51e761631c8f4a439e9ef8",
+  "archive_sha256": "b3a6fe50665f0028be138a678c16123986dd6ce7423d893d2c286af33fe0f642"
+}

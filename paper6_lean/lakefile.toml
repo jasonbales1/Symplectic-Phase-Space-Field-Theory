@@ -1,0 +1,6 @@
+name = "Paper6HiggsTheorems"
+version = "1.0.0"
+defaultTargets = ["Paper6HiggsTheorems"]
+
+[[lean_lib]]
+name = "Paper6HiggsTheorems"

@@ -83,3 +83,10 @@ jobs:
           project-path: "lean"
           test: false
           lint: false
+
+      - name: Build and verify Paper VI Lean 4 formalization (paper6_lean, 10 theorems, zero sorry/axiom)
+        uses: leanprover/lean-action@v1
+        with:
+          project-path: "paper6_lean"
+          test: false
+          lint: false

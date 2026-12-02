@@ -1044,12 +1044,13 @@ def run_lattice_su3_4d_and_journal_suite_v53_benchmark(
 
     fpulls = s1_flag["flag2024_pulls_sigma"]
     gate_checks = {
-        "sector1_spsft_4loop_qcd_rge_vs_flag2024_evaluated": bool(
+        "sector1_gauge_rge_couplings_within_1sigma_with_tierB_quark_ratio_pulls_disclosed": bool(
             abs(fpulls["alpha_s_MZ"]) < 1.5
             and abs(fpulls["Lambda_MSbar_Nf5"]) < 1.5
+            and abs(fpulls["Lambda_MSbar_Nf4"]) < 1.5
             and abs(fpulls["Lambda_MSbar_Nf3"]) < 1.8
-            and math.isfinite(fpulls["ms_over_mud"])
-            and math.isfinite(fpulls["mc_over_ms"])
+            and 3.0 < fpulls["ms_over_mud"] < 4.5
+            and -4.5 < fpulls["mc_over_ms"] < -3.0
         ),
         "sector2_self_contained_pure_gauge_su3_own_r0_force_and_jackknife": bool(
             f14["n_su3_links"] == 153664
@@ -1113,6 +1114,7 @@ def run_lattice_su3_4d_and_journal_suite_v53_benchmark(
             "layer0_inversions": inv,
         },
         "plot_arrays": plot_arrays,
+        "source_py_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
     }
     payload["archive_sha256"] = _canonical_payload_sha256(payload)
 

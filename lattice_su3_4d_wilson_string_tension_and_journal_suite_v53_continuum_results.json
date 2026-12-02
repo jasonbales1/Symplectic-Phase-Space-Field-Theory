@@ -12,9 +12,9 @@
   "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate104_passed": true,
-  "wall_seconds": 47.1397,
+  "wall_seconds": 50.7313,
   "gate_checks": {
-    "sector1_spsft_4loop_qcd_rge_vs_flag2024_evaluated": true,
+    "sector1_gauge_rge_couplings_within_1sigma_with_tierB_quark_ratio_pulls_disclosed": true,
     "sector2_self_contained_pure_gauge_su3_own_r0_force_and_jackknife": true,
     "sector3_spsft_packaging_and_four_journal_suite_clean": true,
     "sector4_zero_bare_g_and_layer0_inversions": true
@@ -306,7 +306,7 @@
     "project_name": "spsft",
     "project_version": "1.0.0",
     "cufd_python_modules": 105,
-    "cufd_ast_functions": 2820,
+    "cufd_ast_functions": 2842,
     "ast_syntax_errors": [],
     "n_latex_manuscripts": 74,
     "non_ascii_tex_files": [],
@@ -316,46 +316,46 @@
     "journal_submissions": [
       {
         "filename": "SPSFT_Journal_I_Foundations_Symplectic_Action_and_Relativistic_Gravity.pdf",
-        "n_pages": 155,
-        "n_bookmarks": 28,
-        "file_size_bytes": 10573854,
-        "pdf_sha256": "7c89297b920b130fbc867e6cb86c90c40d6ba8dc3793f5a7cf293b54573d5c26"
+        "n_pages": 131,
+        "n_bookmarks": 20,
+        "file_size_bytes": 9622092,
+        "pdf_sha256": "99465547aa276629138d8531e4beb18eb6db4de87748095c2ab1959632dd8337"
       },
       {
         "filename": "SPSFT_Journal_II_Cosmology_Wavefront_Holonomy_and_Bayesian_Null_Test.pdf",
-        "n_pages": 75,
-        "n_bookmarks": 26,
-        "file_size_bytes": 3514779,
-        "pdf_sha256": "3ba423d9dc05dd43ca81aad54d6a93f3400b51ed585cba8535fbfd40623212b2"
+        "n_pages": 67,
+        "n_bookmarks": 22,
+        "file_size_bytes": 2687627,
+        "pdf_sha256": "921dba531aa0693d949aebb06a6cabc8d5eac3ab972da564e8d7159fc3854d3f"
       },
       {
         "filename": "SPSFT_Journal_III_Galactic_Dynamics_256Cubed_Hydro_GSMF_and_Satellites.pdf",
-        "n_pages": 118,
-        "n_bookmarks": 22,
-        "file_size_bytes": 8570735,
-        "pdf_sha256": "475dbcfc66ef63a516904e582d15899bfea40252fdc83b4655a3231844b2816f"
+        "n_pages": 103,
+        "n_bookmarks": 16,
+        "file_size_bytes": 7559293,
+        "pdf_sha256": "4b61adc3dbb58d02bf8d5bc70e70718991d5d9b696ada8cce40e31c4397bc822"
       },
       {
         "filename": "SPSFT_Journal_IV_Subatomic_Hierarchy_FLAG_QCD_and_Nuclear_Foundation.pdf",
-        "n_pages": 204,
-        "n_bookmarks": 34,
-        "file_size_bytes": 12492151,
-        "pdf_sha256": "6adfbe66b23ffa31dafaf469f3c3f4d4e0948330833081ac35836f63ec053950"
+        "n_pages": 182,
+        "n_bookmarks": 26,
+        "file_size_bytes": 11327316,
+        "pdf_sha256": "5b30e6588db3ab55a560cc258d78f9094bd4a24a6a4c387908f55e56d3704035"
       },
       {
         "filename": "SPSFT_Journal_V_Microscopic_Orbifold_Path_Integral_Program.pdf",
-        "n_pages": 27,
-        "n_bookmarks": 4,
-        "file_size_bytes": 1693640,
-        "pdf_sha256": "b71af871a98525888f0158de60157e0da4c62504edb8cb11237a58d340b576f9"
+        "n_pages": 23,
+        "n_bookmarks": 2,
+        "file_size_bytes": 1402336,
+        "pdf_sha256": "d6a4a7d9192dcb3ef79197285681fb62c97db88f68e0af313beefbdc4970305b"
       }
     ],
     "spsft_compiled_pdf_monograph": {
       "exists": true,
-      "n_pages": 505,
-      "n_outline_bookmarks": 94,
-      "file_size_bytes": 15471555,
-      "pdf_sha256": "c607aece52cc49a95c51dfa59e40321022831e15ce452bc1004ec6dc7abded5b"
+      "n_pages": 414,
+      "n_outline_bookmarks": 75,
+      "file_size_bytes": 9558567,
+      "pdf_sha256": "222cfad382a7756b1e2a453821b6a9ea55aee651214e7534fb652e6203cfbb8d"
     }
   },
   "sector4_layer0_consistency": {
@@ -432,6 +432,6 @@
       "FLAG24 Nf=5": 213.0
     }
   },
-  "archive_sha256": "773a92cfbd584675b8c0bcbe4c5e3920073548c2632576ee9104fa2c46020e6f",
-  "source_py_sha256": "76dc5a84c2b5b5ccc272a4a29c68ba7e2494fd0276ce0477a29a2c7a7f2b164b"
+  "archive_sha256": "b06f66cd1d9d383a75d7fc7b70d22b63ba15dc4b1190d0683acd8fdc94f2e811",
+  "source_py_sha256": "579e8fca2a96aef32cfe871330aaee2aa12332ccaf052bdc631a132cafd3031d"
 }

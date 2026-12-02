@@ -52,5 +52,5 @@ abstract: >-
   (psi_crit^EdS = 9 pi^2 alpha_EM^2 Omega_b^3 = 5.668e-7), non-circular (4+274)D Spin^c orbifold
   and Gross-Perry-Sorkin Hopf worldline path-integral audits (Paper V), 24 automated unittest
   checks, 68 Lean 4 declarations (60 theorems + 8 lemmas), 74 pure-ASCII LaTeX manuscripts, 5
-  standalone open preprints (SPSFT Preprint Series Papers I-V), and the compiled monograph
-  SPSFT_v1_0_0_Complete_Monograph.pdf.
+  standalone open preprints (SPSFT Preprint Series Papers I-V), standalone Paper VI (spsft/paper6/,
+  paper6_lean/, paper6_manuscript/), and the compiled monograph SPSFT_v1_0_0_Complete_Monograph.pdf.

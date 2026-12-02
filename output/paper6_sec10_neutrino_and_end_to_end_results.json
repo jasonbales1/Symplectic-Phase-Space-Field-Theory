@@ -1,0 +1,98 @@
+{
+  "paper": "SPSFT Paper VI \u2014 Section 10",
+  "title": "Minimal 6x6 Spin(10) Type-I Seesaw NuFIT Closure & End-to-End Cross-Section Audit",
+  "section_passed": true,
+  "wall_seconds": 37.4413,
+  "checks": {
+    "narrowed_neutrino_band_exceeds_nufit_floor_and_predicts_null_nEXO_LEGEND": true,
+    "zero_cross_section_scale_drift_and_zero_portal_destruction": true,
+    "end_to_end_derived_msigma_passes_bounce_sphaleron_and_pre_bbn_gates": true
+  },
+  "part_10A_patisalam_vd_and_nufit_oscillation_closure": {
+    "seesaw_model": "Minimal 6x6 Spin(10) Type-I Majorana Seesaw (`48` Weyl spinors, zero extra steriles)",
+    "M_R_GeV": 62110000000.0,
+    "M_GUT_GeV": 1.6019e+16,
+    "alpha_4_at_MR": 0.032795,
+    "alpha_2R_at_MR": 0.01888,
+    "uv_rms_sqrt3over4_M_N_GeV": 0.813127,
+    "sm_1loop_ynu_rg_down_MR_to_mt": 0.946147,
+    "c_SU4_leptoquark_1loop": 1.019573,
+    "c_SU2R_WR_Zprime_1loop": 1.009014,
+    "c_EW_gauge_mt_to_MW": 1.005046,
+    "NuFIT6_normal_ordering_floor_eV": 0.05878,
+    "DESI_Planck_upper_bound_eV": 0.072,
+    "seesaw_SU4_and_1loop_SM_RG": {
+      "v_D_GeV": 0.788355,
+      "light_eigenvalues_eV": [
+        0.000384,
+        0.008588,
+        0.050027
+      ],
+      "sum_m_nu_eV": 0.059,
+      "delta_m21_sq_eV2": 7.36016141232089e-05,
+      "delta_m31_sq_eV2": 0.002502589310934631,
+      "pull_dm21_sq_vs_NuFIT6_sigma": -0.683,
+      "pull_dm31_sq_vs_NuFIT6_sigma": -0.496,
+      "majorana_0vbb_envelope_meV": [
+        1.2178,
+        3.9391
+      ],
+      "strictly_below_nEXO_4p7meV": true,
+      "exceeds_normal_ordering_floor": true
+    },
+    "seesaw_full_SU4_x_SU2R_and_1loop_SM_RG": {
+      "v_D_GeV": 0.795462,
+      "light_eigenvalues_eV": [
+        0.000391,
+        0.008743,
+        0.050934
+      ],
+      "sum_m_nu_eV": 0.06007,
+      "delta_m21_sq_eV2": 7.629125522795226e-05,
+      "delta_m31_sq_eV2": 0.0025940822972526567,
+      "pull_dm21_sq_vs_NuFIT6_sigma": 0.732,
+      "pull_dm31_sq_vs_NuFIT6_sigma": 3.861,
+      "majorana_0vbb_envelope_meV": [
+        1.2398,
+        4.0104
+      ],
+      "strictly_below_nEXO_4p7meV": true,
+      "exceeds_normal_ordering_floor": true
+    },
+    "narrowed_sum_m_nu_band_eV": [
+      0.059,
+      0.06007
+    ],
+    "narrowed_sum_m_nu_exact_midpoint_eV": 0.05953,
+    "majorana_0vbb_band_across_thresholds_meV": [
+      1.2178,
+      4.0104
+    ],
+    "sec4_wide_sum_m_nu_bracket_eV": [
+      0.04707,
+      0.08369
+    ],
+    "span_reduction_factor_vs_sec4": 34.22
+  },
+  "part_10B_end_to_end_cross_section_consistency_gate": {
+    "derived_m_sigma_2vEW_GeV": 64.5377,
+    "max_cross_section_M_R_rel_drift": 0.0,
+    "lorentz_internal_commutator_norm": 0.0,
+    "min_lambda_h_continuous_and_matched": [
+      0.00066,
+      0.00522
+    ],
+    "delta_lambda_hs_at_MR": 0.0,
+    "end_to_end_E_sph_over_T_n": 61.91,
+    "end_to_end_baryon_survival_fraction": 0.9999995701563887,
+    "end_to_end_baryon_survival_unit_kappadet": 0.9999570165534521,
+    "sigma_lifetime_sec_pre_BBN": 2.007190004601845e-05,
+    "present_day_Omega_sigma_h2": 0.0,
+    "majorana_0vbb_band_meV": [
+      1.2178,
+      4.0104
+    ]
+  },
+  "source_py_sha256": "e73cc27058aba30a871779833467052015cebc5b208b2c84a7938a8fe329392b",
+  "archive_sha256": "29897f2ca02963dc69f106047778557cecb0218644bbf0e992959af3b64028b3"
+}

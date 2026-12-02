@@ -1,0 +1,67 @@
+{
+  "paper": "SPSFT Paper VI \u2014 Section 6",
+  "title": "Microscopic Lambda_CP Matching & Candid Two-Epoch (B - L) + EWBG Continuity",
+  "section_passed": true,
+  "wall_seconds": 0.0176,
+  "checks": {
+    "perturbative_1loop_box_nogo_proven_explicitly": true,
+    "so5_coset_tree_berry_phase_eliminates_loop_factor_with_zero_t0_edm": true,
+    "end_to_end_derived_msigma_passes_sphaleron_survival_even_at_unit_kappadet": true,
+    "coupled_bl_plus_ewbg_continuity_brackets_spsft_4_over_81": true
+  },
+  "upstream_paper5_inputs_disclosed": {
+    "paper5_stage_a5b_eta_B_band_used": [
+      2.27e-10,
+      6.2e-10
+    ],
+    "standalone_ewbg_does_not_explain_100pct_of_Omega_b_disclosed": true,
+    "out_of_eft_f_eq_msigma_64GeV_excluded_from_claims": 8.95
+  },
+  "perturbative_1loop_box_nogo": {
+    "M_partner_GeV": 492.44,
+    "I_box_GeV_minus2": 2.4683165401849576e-08,
+    "effective_Lambda_CP_1loop_GeV": 18162.97,
+    "resulting_eta_B_at_vw015": 1.206780517451243e-14,
+    "resulting_Omega_b_at_vw015": 9.71134830172891e-07
+  },
+  "tree_level_so5_coset_berry_operator": {
+    "matrix_verification": {
+      "coset_decay_constant_f_GeV": 246.21965,
+      "numerical_matrix_phase_at_eps_0p02": 8.59872105209157e-05,
+      "analytic_leading_coset_phase": 8.599127270567111e-05,
+      "sin2delta_over_2delta_factor": 0.967402,
+      "t0_phase_at_sigma_eq_0": 0.0,
+      "loop_suppression_factor_1_over_16pi2_absent": true
+    },
+    "standalone_ewbg_f_eq_vEW_246GeV": {
+      "eta_B": 6.352776596611426e-11,
+      "Omega_b": 0.00511,
+      "fraction_of_4_over_81_pct": 10.35
+    },
+    "standalone_ewbg_f_eq_147GeV": {
+      "eta_B": 1.782273430552291e-10,
+      "Omega_b": 0.01434,
+      "fraction_of_4_over_81_pct": 29.04
+    }
+  },
+  "two_epoch_bl_plus_ewbg_continuity": {
+    "derived_m_sigma_fed_end_to_end_GeV": 64.5377,
+    "T_n_GeV": 115.185,
+    "E_sph_over_T_n": 61.91,
+    "broken_phase_sphaleron_washout": {
+      "kappa_det_CLMW90": 0.01,
+      "Gamma_ws_broken_over_H_at_Tn": 2.6611623691546383e-05,
+      "integrated_washout_exponent": 4.2984370362698086e-07,
+      "baryon_survival_fraction": 0.9999995701563887,
+      "baryon_survival_fraction_unit_kappadet_bound": 0.9999570165534521
+    },
+    "harvey_turner_28_over_79_vs_crossover_12_over_37_boost": 1.09283,
+    "combined_Omega_b_band_across_reheating": [
+      0.02508,
+      0.06887
+    ],
+    "spsft_target_Omega_b_4_over_81": 0.04938
+  },
+  "source_py_sha256": "0454760c4bf3e9e7a2727bd8f14477ccd539249f87a73651665feba85e1ab6a8",
+  "archive_sha256": "bc15879b43c6aa9742a5c9c2876dd920be6b792f5b632a37da351789380abb03"
+}

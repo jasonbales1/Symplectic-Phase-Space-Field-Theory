@@ -234,6 +234,16 @@ def _find_stale_or_unbound_benchmark_caches(repo_root: Path = REPO_ROOT) -> list
         if jp.exists():
             pairs.append((py, jp))
 
+    p6_dir = repo_root / "spsft" / "paper6"
+    if p6_dir.is_dir():
+        for py in sorted(p6_dir.glob("sec*.py")):
+            ptxt = py.read_text(encoding="utf-8")
+            m_p6 = re.search(r"""ARCHIVE_PATH\s*=\s*[^\n]*['"]([A-Za-z0-9_]+_results\.json)['"]""", ptxt)
+            if m_p6:
+                jp = repo_root / "output" / m_p6.group(1)
+                if jp.exists():
+                    pairs.append((py, jp))
+
     issues: list[str] = []
     for py, jp in pairs:
         if py.stat().st_mtime > jp.stat().st_mtime + 1.0:

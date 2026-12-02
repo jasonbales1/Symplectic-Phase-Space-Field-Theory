@@ -1,0 +1,283 @@
+{
+  "paper": "SPSFT Paper VI \u2014 Section 4",
+  "title": "Minimal 48-Spinor Spin(10) Type-I Seesaw, Pre-BBN Decay (Zero DM Relic) & Collider/GW Predictions",
+  "section_passed": true,
+  "wall_seconds": 13.2359,
+  "checks": {
+    "minimal_spin10_6x6_type1_seesaw_brackets_nufit_and_predicts_null_nEXO_LEGEND": true,
+    "pati_salam_dim5_decays_sigma_well_before_bbn_eliminating_lz_and_edm_tension": true,
+    "falsifiable_fccee_zh_and_hllhc_offshell_signatures_established": true
+  },
+  "sector_4A_minimal_spin10_type1_seesaw": {
+    "primary_mechanism": "Minimal 6x6 Spin(10) Type-I Majorana Seesaw on exact 3 x 16 = 48 Weyl fermions",
+    "weyl_fermion_count_exact_Spin10": 48,
+    "extra_sterile_fermions_added": 0,
+    "ad_hoc_weak_scale_M_sterile_or_mu_S_used": false,
+    "M_R_PatiSalam_GeV": 62110000000.0,
+    "papers_1_to_4_reconciliation": "Papers I-IV evaluate the low-energy SM M_R -> infinity limit (m_betabeta -> 0); finite M_R = 6.211e10 GeV in Papers V-VI induces Normal-Ordering |m_betabeta| in [1.22, 3.93] meV (< nEXO 4.7 meV & LEGEND-1000 9.0 meV, preserving null 0vbb prediction and Delta N_eff = 0).",
+    "untuned_bracket_linear_3over4_hadronic_0p704GeV": {
+      "v_D_GeV": 0.704189,
+      "m_D_generations_GeV": [
+        0.137886,
+        0.652358,
+        1.574539
+      ],
+      "light_eigenvalues_eV": [
+        0.00030611040865413864,
+        0.006851900916116347,
+        0.03991585273002469
+      ],
+      "sum_m_nu_eV": 0.047073864054795175,
+      "delta_m21_sq_eV2": 4.685484258198963e-05,
+      "delta_m31_sq_eV2": 0.0015931815955827328,
+      "heavy_right_handed_NR_GeV": [
+        62110000000.0,
+        62110000000.0,
+        62110000000.0
+      ],
+      "active_heavy_mixing_U_sq": [
+        4.928508951248499e-24,
+        1.1031880399478902e-22,
+        6.426638582510648e-22
+      ],
+      "max_pmns_nonunitarity_eta": 3.213319291255324e-22,
+      "leptogenesis_washout_K_g": [
+        0.2834,
+        6.3444,
+        36.9591
+      ],
+      "majorana_0vbb_envelope": {
+        "m_betabeta_min_meV": 0.9716,
+        "m_betabeta_max_meV": 3.1429,
+        "nEXO_sensitivity_band_meV": [
+          4.7,
+          20.3
+        ],
+        "LEGEND1000_sensitivity_band_meV": [
+          9.0,
+          21.0
+        ],
+        "strictly_below_nEXO_and_LEGEND1000": true
+      }
+    },
+    "untuned_rms_sqrt3over4_hadronic_0p813GeV": {
+      "v_D_GeV": 0.813127,
+      "m_D_generations_GeV": [
+        0.159217,
+        0.753279,
+        1.818121
+      ],
+      "light_eigenvalues_eV": [
+        0.00040814911195558815,
+        0.009135891777152523,
+        0.05322073772211647
+      ],
+      "sum_m_nu_eV": 0.06276477861122458,
+      "delta_m21_sq_eV2": 8.329793286625295e-05,
+      "delta_m31_sq_eV2": 0.0028322803379887207,
+      "heavy_right_handed_NR_GeV": [
+        62110000000.0,
+        62110000000.0,
+        62110000000.0
+      ],
+      "active_heavy_mixing_U_sq": [
+        6.57134526833133e-24,
+        1.470917386597187e-22,
+        8.568851443347526e-22
+      ],
+      "max_pmns_nonunitarity_eta": 4.284425721673763e-22,
+      "leptogenesis_washout_K_g": [
+        0.3779,
+        8.4592,
+        49.2785
+      ],
+      "majorana_0vbb_envelope": {
+        "m_betabeta_min_meV": 1.2955,
+        "m_betabeta_max_meV": 4.1905,
+        "nEXO_sensitivity_band_meV": [
+          4.7,
+          20.3
+        ],
+        "LEGEND1000_sensitivity_band_meV": [
+          9.0,
+          21.0
+        ],
+        "strictly_below_nEXO_and_LEGEND1000": true
+      }
+    },
+    "untuned_bracket_full_hadronic_0p939GeV": {
+      "v_D_GeV": 0.938919,
+      "m_D_generations_GeV": [
+        0.183848,
+        0.869811,
+        2.099386
+      ],
+      "light_eigenvalues_eV": [
+        0.0005441887542993253,
+        0.01218115718420684,
+        0.0709616019250994
+      ],
+      "sum_m_nu_eV": 0.08368694786360556,
+      "delta_m21_sq_eV2": 0.00014808444894604808,
+      "delta_m31_sq_eV2": 0.005035252806375965,
+      "heavy_right_handed_NR_GeV": [
+        62110000000.0,
+        62110000000.0,
+        62110000000.0
+      ],
+      "active_heavy_mixing_U_sq": [
+        8.761793691108442e-24,
+        1.9612231821295827e-22,
+        1.1425135257796707e-21
+      ],
+      "max_pmns_nonunitarity_eta": 5.7125676288983535e-22,
+      "leptogenesis_washout_K_g": [
+        0.5039,
+        11.2788,
+        65.7052
+      ],
+      "majorana_0vbb_envelope": {
+        "m_betabeta_min_meV": 1.7274,
+        "m_betabeta_max_meV": 5.5873,
+        "nEXO_sensitivity_band_meV": [
+          4.7,
+          20.3
+        ],
+        "LEGEND1000_sensitivity_band_meV": [
+          9.0,
+          21.0
+        ],
+        "strictly_below_nEXO_and_LEGEND1000": false
+      }
+    },
+    "spsft_matched_point_0p790GeV": {
+      "v_D_GeV": 0.790401,
+      "m_D_generations_GeV": [
+        0.154767,
+        0.732225,
+        1.767306
+      ],
+      "light_eigenvalues_eV": [
+        0.0003856581518818787,
+        0.008632320693889603,
+        0.05028764686303117
+      ],
+      "sum_m_nu_eV": 0.059305625708802656,
+      "delta_m21_sq_eV2": 7.436822835204172e-05,
+      "delta_m31_sq_eV2": 0.002528698694810816,
+      "heavy_right_handed_NR_GeV": [
+        62110000000.0,
+        62110000000.0,
+        62110000000.0
+      ],
+      "active_heavy_mixing_U_sq": [
+        6.209148429133551e-24,
+        1.3898439371904045e-22,
+        8.096556839791577e-22
+      ],
+      "max_pmns_nonunitarity_eta": 4.0482784198957885e-22,
+      "leptogenesis_washout_K_g": [
+        0.3571,
+        7.9929,
+        46.5626
+      ],
+      "majorana_0vbb_envelope": {
+        "m_betabeta_min_meV": 1.2241,
+        "m_betabeta_max_meV": 3.9595,
+        "nEXO_sensitivity_band_meV": [
+          4.7,
+          20.3
+        ],
+        "LEGEND1000_sensitivity_band_meV": [
+          9.0,
+          21.0
+        ],
+        "strictly_below_nEXO_and_LEGEND1000": true
+      }
+    },
+    "untuned_sum_mnu_bracket_eV": [
+      0.04707,
+      0.08369
+    ],
+    "nufit6_normal_ordering_floor_eV": 0.05878,
+    "spsft_target_sum_mnu_eV": 0.05931,
+    "planck_upper_bound_sum_mnu_eV": 0.12,
+    "u1_B_minus_L_dirac_seesaw_comparison_branch": {
+      "mechanism": "Pati-Salam chi_R-doublet U(1)_{B-L} Type-I Dirac Seesaw + Dick-Lindner-Ratz-Wright Dirac Leptogenesis",
+      "weyl_fermion_count": 54,
+      "extra_singlet_weyl_fermions_beyond_Spin10_48": 6,
+      "requires_singlet_portal_coincidence_mD_prime_eq_mD": true,
+      "m_betabeta_exact_meV": 0.0,
+      "predicted_Delta_N_eff_from_nuR_freezein": 0.0984,
+      "reason_not_primary": "Requires +6 singlet Weyl fermions beyond Spin(10)'s 48 spinors, an unforced m'_D = m_D VEV coincidence, and shifts N_eff away from Gate 65's 3.0404."
+    }
+  },
+  "sector_4B_bbn_lz_edm_microscope": {
+    "heavy_NR_lifetimes_at_MR_sec": [
+      3.3705656670197923e-28,
+      1.5058108286451944e-29,
+      2.5848539978772005e-30
+    ],
+    "all_heavy_NR_decay_more_than_25_decades_before_BBN": true,
+    "delta_N_eff_active_plasma_shift": 0.0,
+    "exact_Z2_relic_audit_candid_exclusion": {
+      "thermally_averaged_sigma_v_cm3_s": 1.3740357221233012e-25,
+      "hypothetical_Omega_sigma_h2_if_stable": 0.02183,
+      "rescaled_SI_nucleon_xsec_cm2": 2.3359100634635537e-44,
+      "LZ_2024_bound_at_64GeV_cm2": 2e-47,
+      "exact_stable_Z2_excluded_by_LZ_and_SPSFT_zero_DM": true
+    },
+    "pati_salam_dim5_decay_before_BBN": {
+      "c5_wilson_coeff": 0.224214,
+      "M_R_suppression_scale_GeV": 62110000000.0,
+      "induced_vev_sigma_T0_GeV": -7.963520029157474e-07,
+      "mixing_angle_sin_theta_hs": 4.676539185471974e-09,
+      "sigma_lifetime_sec": 2.007190004601845e-05,
+      "sigma_proper_decay_length_ctau_m": 6017.4,
+      "present_day_Omega_sigma_h2": 0.0,
+      "induced_electron_EDM_e_cm": 5.870757322655593e-43,
+      "ACME_III_bound_e_cm": 4.1e-30
+    },
+    "microscope_fifth_force_audit": {
+      "sigma_compton_range_m": 3.0575459057264202e-18,
+      "yukawa_suppression_r_over_lambda": 2.315582567947713e+24,
+      "predicted_Eotvos_eta_Ti_Pt": 0.0,
+      "MICROSCOPE_2022_bound": 1.5e-15
+    }
+  },
+  "sector_4C_colliders_and_gravitational_waves": {
+    "fcc_ee_240GeV_and_trilinear": {
+      "delta_sigma_ZH_pct": -0.3562,
+      "fcc_ee_expected_1sigma_pct": 0.2,
+      "fcc_ee_significance_sigma": 1.78,
+      "kappa_lambda_1loop": 1.00371
+    },
+    "hl_lhc_14TeV_inclusive_offshell_production": {
+      "m_sigma_GeV": 64.5377,
+      "xsec_ggF_offshell_fb": 135.44,
+      "xsec_VBF_VH_offshell_fb": 25.03,
+      "xsec_total_offshell_fb": 160.47,
+      "fiducial_4vector_recast_module": "spsft.paper6.sec9_patisalam_c5_and_llp_recast"
+    },
+    "stochastic_gravitational_waves": {
+      "uv_patisalam_octant_decigo_band": {
+        "T_n_GeV": 115.185,
+        "alpha_PT": 0.02502,
+        "beta_over_H_star": 3774.43,
+        "upsilon_sound_wave_suppression": 0.01854,
+        "f_peak_Hz": 0.13918025672997839,
+        "Omega_GW_h2_peak": 4.83048869674602e-18
+      },
+      "gut_softened_supercooled_lisa_band_ls0p058": {
+        "T_n_GeV": 93.156,
+        "alpha_PT": 0.05351,
+        "beta_over_H_star": 1144.73,
+        "upsilon_sound_wave_suppression": 0.02914,
+        "f_peak_Hz": 0.03413845288443095,
+        "Omega_GW_h2_peak": 4.541470825914112e-16
+      }
+    }
+  },
+  "source_py_sha256": "aa4aad334f9fca87295dbb9a9b5fb825bf6d0117db299f02492cb2cbc5c6c0e7",
+  "archive_sha256": "676db6d8258c1e8dc907586f9aea79373f171011e05f757f18289fd0d594d4e9"
+}

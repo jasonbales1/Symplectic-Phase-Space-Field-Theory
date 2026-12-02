@@ -1,0 +1,56 @@
+{
+  "paper": "SPSFT Paper VI \u2014 Section 1",
+  "title": "Internal Custodial SO(5) subset SO(10) Fiber on 10_H, Lorentz Commutation & Octant Potential",
+  "section_passed": true,
+  "wall_seconds": 0.2958,
+  "checks": {
+    "dim_clifford_grassmann_128_and_137_preserved": true,
+    "internal_10H_fiber_commutes_identically_with_4d_lorentz": true,
+    "spin5_sp2_covering_invariants_and_1000_cubic_traces_exact": true,
+    "unconfined_ewsb_spectrum_custodial_rho_eq_1_and_octant_quartic": true
+  },
+  "empirical_inputs_disclosed": {
+    "v_EW_GeV_for_EWSB_spectrum_check": 246.21965,
+    "low_scale_confining_Sp2_fifth_force_used": false
+  },
+  "bundle_and_lorentz_invariance": {
+    "dim_Cl_1_3": 16,
+    "dim_Lambda_R3": 8,
+    "dim_Cl_x_Lambda_preserved": 128,
+    "dim_direct_sum_preserved": 137,
+    "internal_hosotani_fiber_dim_10H": 10,
+    "custodial_5_EW_block_dim": 5,
+    "n_so5_generators": 10,
+    "max_lorentz_internal_10H_commutator_norm": 0.0,
+    "retired_spacetime_cl13_commutator_norm_disclosed": 0.353553,
+    "spin10_48_fermions_preserved_zero_Z2_yukawa_obstruction": true
+  },
+  "casimir_and_anomaly_invariants": {
+    "T_4spinor": 0.5,
+    "C2_4spinor": 1.25,
+    "T_5vector": 1.0,
+    "C2_5vector": 2.0,
+    "C2_adjoint_Spin5": 3.0,
+    "max_clifford5_anticomm_err": 0.0,
+    "max_lie_closure_err": 2.7755575615628914e-17,
+    "c2_4_isotropy_err": 0.0,
+    "c2_adj_isotropy_err": 1.3322676295501878e-15,
+    "symplectic_J_skew_err": 0.0,
+    "symplectic_J2_plus_I_err": 0.0,
+    "sp2_pseudo_reality_err": 0.0,
+    "max_1000_perturbative_triangle_anomalies": 0.0
+  },
+  "so5_electroweak_and_octant_potential": {
+    "lambda_octant_1_over_8": 0.125,
+    "free_quartic_parameters": 0,
+    "sigma_ew_charge_norm": 0.0,
+    "q_em_vacuum_invariance_err": 0.0,
+    "eaten_goldstone_modes_Wpm_Z0": 3,
+    "massless_photon_modes": 1,
+    "custodial_rho_EW_tree": 1.0,
+    "surviving_neutral_CP_even_scalars": 2,
+    "max_so5_quartic_invariance_err": 1.7763568394002505e-15
+  },
+  "source_py_sha256": "9b0e2fa1e83311639d0f45d3bf2d9d5e6f9a641c9b8ecbf9a4e17e59b5e50727",
+  "archive_sha256": "b32905e4a75c6cc61fbaa69ff137b5e36657faaa836243ff5f3062d469ee0586"
+}

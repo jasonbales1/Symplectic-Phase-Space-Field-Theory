@@ -1,0 +1,117 @@
+{
+  "paper": "SPSFT Paper VI \u2014 Section 7",
+  "title": "Born-Reciprocal Worldline p = 1 Selection & Exact 3x3 Kahler Cofactor 16/41 Charm/Up Resolution",
+  "section_passed": true,
+  "wall_seconds": 0.6186,
+  "checks": {
+    "born_reciprocity_and_williamson_variance_uniquely_select_p_eq_1_without_false_uv_os_claim": true,
+    "exact_3x3_kahler_cofactor_16_over_41_matches_charm_within_2pct": true,
+    "up_quark_topology_bracket_restores_mu_lt_md_and_contains_FLAG2024": true
+  },
+  "empirical_sm_inputs_disclosed": {
+    "m_t_pole_GeV": 172.57,
+    "v_EW_GeV": 246.21965,
+    "charged_lepton_running_masses_at_mt_MeV": [
+      0.48657,
+      102.718,
+      1746.17
+    ],
+    "alpha_EM_MZ_inv": 127.951,
+    "sin2_theta_W_MZ": 0.23122,
+    "alpha_s_MZ": 0.1182,
+    "m_b_MSbar_decoupling_GeV": 4.195,
+    "unified_with_section2_MR_MGUT": true,
+    "kahler_16_over_41_is_structural_minor_resolution_not_blind_prediction": true
+  },
+  "part_7A_worldline_p1_born_reciprocity_theorem": {
+    "uv_kallen_lehmann_positivity_above_cutoff_claimed": false,
+    "uv_timelike_bessel_j1_oscillation_disclosed": [
+      0.49709,
+      -0.32758
+    ],
+    "p_scan_table": [
+      {
+        "p": 0.75,
+        "bernstein_d2_in_inverse_proper_time": 62.896947,
+        "min_sampled_gaussian_superposition_weight_rho": -1.194227,
+        "convex_gaussian_superposition_nonneg": false,
+        "laplace_moment_slope_at_u_1e_minus_8": 74.999925,
+        "max_small_u_moment_slope": 74.999925,
+        "finite_williamson_variance": false,
+        "born_reciprocity_rel_err": 0.949971
+      },
+      {
+        "p": 0.95,
+        "bernstein_d2_in_inverse_proper_time": 7.317557,
+        "min_sampled_gaussian_superposition_weight_rho": 0.000197,
+        "convex_gaussian_superposition_nonneg": true,
+        "laplace_moment_slope_at_u_1e_minus_8": 2.386292,
+        "max_small_u_moment_slope": 2.386292,
+        "finite_williamson_variance": false,
+        "born_reciprocity_rel_err": 0.511978
+      },
+      {
+        "p": 1.0,
+        "bernstein_d2_in_inverse_proper_time": 0.99005,
+        "min_sampled_gaussian_superposition_weight_rho": 0.0,
+        "convex_gaussian_superposition_nonneg": true,
+        "laplace_moment_slope_at_u_1e_minus_8": 1.0,
+        "max_small_u_moment_slope": 1.0,
+        "finite_williamson_variance": true,
+        "born_reciprocity_rel_err": 0.0
+      },
+      {
+        "p": 1.05,
+        "bernstein_d2_in_inverse_proper_time": -0.805305,
+        "min_sampled_gaussian_superposition_weight_rho": -2.2e-05,
+        "convex_gaussian_superposition_nonneg": false,
+        "laplace_moment_slope_at_u_1e_minus_8": 0.418013,
+        "max_small_u_moment_slope": 0.827446,
+        "finite_williamson_variance": true,
+        "born_reciprocity_rel_err": 0.546152
+      },
+      {
+        "p": 1.25,
+        "bernstein_d2_in_inverse_proper_time": -0.735491,
+        "min_sampled_gaussian_superposition_weight_rho": -0.0,
+        "convex_gaussian_superposition_nonneg": false,
+        "laplace_moment_slope_at_u_1e_minus_8": 0.0125,
+        "max_small_u_moment_slope": 0.394037,
+        "finite_williamson_variance": true,
+        "born_reciprocity_rel_err": 0.992146
+      },
+      {
+        "p": 2.0,
+        "bernstein_d2_in_inverse_proper_time": -1.323745,
+        "min_sampled_gaussian_superposition_weight_rho": -0.0,
+        "convex_gaussian_superposition_nonneg": false,
+        "laplace_moment_slope_at_u_1e_minus_8": 0.0,
+        "max_small_u_moment_slope": 0.019998,
+        "finite_williamson_variance": true,
+        "born_reciprocity_rel_err": 1.0
+      }
+    ],
+    "unique_born_reciprocal_finite_variance_exponent": [
+      1.0
+    ]
+  },
+  "part_7B_kahler_cofactor_charm_and_up_quark_resolution": {
+    "priority12_legacy_25_over_41_charm_GeV": 1.7988,
+    "priority12_legacy_up_MeV": 15.768,
+    "exact_3x3_kahler_cofactor_16_over_41_charm": {
+      "m_c_mc_pred_GeV": 1.2845,
+      "m_c_mc_FLAG2024_GeV": 1.273,
+      "m_c_rel_err_pct": 0.9
+    },
+    "up_quark_topology_bracket_2GeV": {
+      "lower_2meridian_path_S_eq_2Sinst_MeV": 0.2111,
+      "upper_Z3_triangle_S_eq_1p5Sinst_MeV": 3.7198,
+      "FLAG2024_m_u_2GeV_MeV": 2.14,
+      "FLAG2024_m_d_pred_RegimeIIA_MeV": 5.18,
+      "proton_stability_mu_lt_md_restored": true,
+      "brackets_FLAG2024_cleanly": true
+    }
+  },
+  "source_py_sha256": "874df3a567e05ae39ccb7debfcd6891d50fcdd6e09b08301837b2329abe7115d",
+  "archive_sha256": "bad2aff038706f7d60db4b08eb7878fdea52e44deb01f306e6c49c5cd4bb1e13"
+}

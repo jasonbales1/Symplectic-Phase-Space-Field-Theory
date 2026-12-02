@@ -12,11 +12,11 @@
   "kappa_unc_si": 8.262209762563706e-45,
   "gate_passed": true,
   "all_gate108_passed": true,
-  "wall_seconds": 133.2262,
+  "wall_seconds": 145.7528,
   "gate_checks": {
     "sector1_multibeta_loops_past_r0_own_force_scale_and_continuum_r0_sqrt_sigma": true,
     "sector2_unclamped_staggered_hmc_symplectic_reversibility_and_cg": true,
-    "sector3_spsft_4loop_qcd_observables_match_flag2024": true,
+    "sector3_gauge_rge_couplings_within_1sigma_with_tierB_quark_ratio_pulls_disclosed": true,
     "sector4_packaging_zero_bare_g_and_layer0": true
   },
   "documented_physics_constants": {
@@ -302,14 +302,14 @@
       "project_name": "spsft",
       "project_version": "1.0.0",
       "cufd_python_modules": 105,
-      "cufd_ast_functions": 2820,
+      "cufd_ast_functions": 2842,
       "ast_syntax_errors": [],
       "n_latex_manuscripts": 74,
       "non_ascii_tex_files": [],
       "n_output_figures_png": 109,
       "n_journal_submission_pdfs": 5,
       "monograph_exists": true,
-      "monograph_pages": 505
+      "monograph_pages": 414
     },
     "max_layer0_inversion_err": 0.0,
     "layer0_inversions": {
@@ -361,6 +361,6 @@
       "8^4 Acc": 0.812
     }
   },
-  "archive_sha256": "331b63c6aba3aed125b460a8d1160351cdab84cac7e582fe4ce4da496159b313",
-  "source_py_sha256": "1fd944c1108ab1a076692ba6dd67bad9d65ad941be760cafaaf659a68f4b42f3"
+  "archive_sha256": "6ea22db031e9531276b9a1c6e3b2a28ad554e1b23fdb61bfd5b5fdd64f59bebf",
+  "source_py_sha256": "75f90999fa8563d95837030d1428a51b9e6b8d7e011735b7b3776553292b0178"
 }

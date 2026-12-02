@@ -1,0 +1,92 @@
+{
+  "paper": "SPSFT Paper VI \u2014 Section 2",
+  "title": "Unified Spin(10) -> Pati-Salam 2-Loop Scale Chain & Near-Critical Planck Higgs Boundary Audit",
+  "section_passed": true,
+  "wall_seconds": 0.8251,
+  "checks": {
+    "unified_spin10_patisalam_chain_has_zero_hardcoded_tps_span": true,
+    "pure_sm_metastability_lifted_to_near_critical_positivity_at_central_mt_with_1sigma_band_disclosed": true,
+    "all_quartics_remain_perturbative_with_zero_landau_poles_to_M_UV": true,
+    "all_three_octant_scale_conventions_and_free_gX_scan_evaluated": true
+  },
+  "empirical_sm_boundary_inputs_disclosed": {
+    "v_EW_obs_GeV": 246.21965,
+    "M_H_pole_input_GeV": 125.25,
+    "m_t_pole_input_GeV": 172.57,
+    "m_t_pdg_1sigma_GeV": 0.29,
+    "alpha_EM_MZ_inv_input": 127.951,
+    "sin2_theta_W_MZ_input": 0.23122,
+    "alpha_s_MZ_input": 0.1182,
+    "M_H_is_empirical_boundary_input_not_prediction": true
+  },
+  "unified_spin10_patisalam_chain": {
+    "M_UV_zero_bare_G_GeV": 1.2209276516248445e+19,
+    "M_GUT_GeV": 1.6019e+16,
+    "M_R_GeV": 62110000000.0,
+    "derived_ln_MGUT_over_MR": 12.460379,
+    "alpha_GUT_inv": 45.696,
+    "predicted_sin2_theta_W_MZ": 0.23262,
+    "hardcoded_t_ps_span_used": false,
+    "empirical_gauge_anchors_disclosed": [
+      "alpha_EM(M_Z)^-1 = 127.951",
+      "alpha_s(M_Z) = 0.1182"
+    ]
+  },
+  "planck_scale_vacuum_stability": {
+    "m_sigma_GeV": 64.5377,
+    "pure_sm_min_lambda_h": -0.012413,
+    "pure_sm_instability_scale_GeV": 16819627605.33,
+    "uv_octant_boundary_ls_at_MR": 0.125,
+    "derived_ir_lambda_s_at_mt_from_uv_octant": 0.077423,
+    "so5_octant_lambda_hs_at_mt": 0.125,
+    "so5_octant_lambda_h_at_mt": 0.126689,
+    "scale_where_lambda_h_equals_exact_1_over_8_GeV": 187.96,
+    "uv_octant_continuous_min_lambda_h": 0.00066,
+    "uv_octant_MR_threshold_matched_min_lambda_h": 0.00522,
+    "uv_octant_MR_threshold_delta_lambda_hs": 0.0,
+    "uv_octant_MR_threshold_delta_lambda_s": 0.0,
+    "uv_octant_MR_threshold_gX_scan": [
+      {
+        "g_X": 0.0,
+        "delta_lambda_h_at_MR": 0.0,
+        "min_lambda_h_across_m_t_to_M_UV": 0.00066,
+        "lambda_h_at_M_UV": 0.005373
+      },
+      {
+        "g_X": 0.25,
+        "delta_lambda_h_at_MR": 0.03125,
+        "min_lambda_h_across_m_t_to_M_UV": 0.00522,
+        "lambda_h_at_M_UV": 0.037658
+      },
+      {
+        "g_X": 0.5,
+        "delta_lambda_h_at_MR": 0.125,
+        "min_lambda_h_across_m_t_to_M_UV": 0.00522,
+        "lambda_h_at_M_UV": 0.186672
+      }
+    ],
+    "uv_octant_matched_lambda_h_at_M_UV": 0.18667,
+    "uv_octant_matched_lambda_hs_at_M_UV": 0.3204,
+    "uv_octant_matched_lambda_s_at_M_UV": 0.254,
+    "ir_octant_reference_min_lambda_h": 0.001601,
+    "ir_octant_reference_lambda_s_at_M_UV": 0.5102,
+    "common_MR_octant_comparison": {
+      "common_scale_GeV": 62110000000.0,
+      "lambda_hs_at_MR_imposed": 0.125,
+      "lambda_s_at_MR_imposed": 0.125,
+      "derived_lambda_hs_at_mt": 0.087493,
+      "derived_lambda_s_at_mt": 0.088229,
+      "min_lambda_h_continuous": -0.006173,
+      "note": "With both portal and singlet set to 1/8 at M_R, IR portal softens to ~0.088 and min lambda_h = -0.0056 (metastable, half the pure-SM -0.0124 depth) unless threshold g_X >= 0.18."
+    },
+    "mt_1sigma_criticality_band": {
+      "critical_mt_for_zero_min_lambda_h_GeV": 172.6696,
+      "min_lambda_h_at_mt_minus_1sigma_172p28": 0.002575,
+      "min_lambda_h_at_mt_central_172p57": 0.00066,
+      "min_lambda_h_at_mt_plus_1sigma_172p86": -0.001266,
+      "characterization": "Near-critical Planck boundary (min lambda_h ~ 0 within PDG +-1 sigma m_t, lifting pure SM -0.0124 by +0.0132)."
+    }
+  },
+  "source_py_sha256": "814f5cc16f0781637f7f2bd0e8022030a613a5718fff1b7a8efa1699a0245011",
+  "archive_sha256": "6eb2f524b926da65795be9b9c2d2aab629c69e16b0834a197bbd1a5f1ca087dd"
+}

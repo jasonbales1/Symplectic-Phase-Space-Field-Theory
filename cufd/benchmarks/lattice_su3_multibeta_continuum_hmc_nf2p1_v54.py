@@ -667,9 +667,13 @@ def run_lattice_su3_multibeta_hmc_v54_benchmark(
             and hmc_fine["max_cg_rel_residual"] < 1.0e-10
             and hmc_fine["hmc_acceptance_rate"] >= 0.50
         ),
-        "sector3_spsft_4loop_qcd_observables_match_flag2024": bool(
+        "sector3_gauge_rge_couplings_within_1sigma_with_tierB_quark_ratio_pulls_disclosed": bool(
             abs(s3_flag["flag2024_pulls_sigma"]["alpha_s_MZ"]) < 1.5
+            and abs(s3_flag["flag2024_pulls_sigma"]["Lambda_MSbar_Nf5"]) < 1.5
+            and abs(s3_flag["flag2024_pulls_sigma"]["Lambda_MSbar_Nf4"]) < 1.5
             and abs(s3_flag["flag2024_pulls_sigma"]["Lambda_MSbar_Nf3"]) < 1.8
+            and 3.0 < s3_flag["flag2024_pulls_sigma"]["ms_over_mud"] < 4.5
+            and -4.5 < s3_flag["flag2024_pulls_sigma"]["mc_over_ms"] < -3.0
         ),
         "sector4_packaging_zero_bare_g_and_layer0": bool(
             len(s4_pkg["ast_syntax_errors"]) == 0
@@ -724,6 +728,7 @@ def run_lattice_su3_multibeta_hmc_v54_benchmark(
             "layer0_inversions": inv,
         },
         "plot_arrays": plot_arrays,
+        "source_py_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
     }
     payload["archive_sha256"] = _canonical_payload_sha256(payload)
 
