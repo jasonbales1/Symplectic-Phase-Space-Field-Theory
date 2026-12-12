@@ -57,10 +57,44 @@ ARCHIVE_PATH = REPO_ROOT / "output" / "paper6_sec5_radiative_msigma_results.json
 V_EW_GEV = 246.21965
 M_H_GEV = 125.25
 M_T_POLE_GEV = 172.57
+M_T_MSBAR_MT_GEV = 163.20
+ALPHA_S_MT = 0.1079
 M_W_GEV = 80.377
 M_Z_GEV = 91.1876
 
 _GL128_X, _GL128_W = leggauss(128)
+
+
+def compute_msbar_coleman_weinberg_so5_msigma(mu_uv_gev: float, top_scheme: str = "msbar_ew") -> dict[str, float]:
+    """
+    Evaluates the UV-finite dimensional-regularization (MS-bar, zero quadratic Lambda_EW^2 divergence)
+    1-loop Coleman-Weinberg SO(5)/SO(4) radiative singlet mass m_sigma^MSbar(mu_UV) from
+        m_sigma^2(mu) = -2 dV_CW^MSbar / d(phi^2)|_{phi = v_EW}.
+    """
+    if top_scheme == "msbar_ew":
+        mt = M_T_MSBAR_MT_GEV
+    elif top_scheme == "pole":
+        mt = M_T_POLE_GEV
+    else:
+        as_mu = ALPHA_S_MT / (1.0 + (7.0 * ALPHA_S_MT / (2.0 * math.pi)) * math.log(mu_uv_gev / M_T_MSBAR_MT_GEV))
+        mt = M_T_MSBAR_MT_GEV * ((as_mu / ALPHA_S_MT) ** (4.0 / 7.0))
+
+    dm2_top = (3.0 * (mt ** 4) / (4.0 * (math.pi ** 2) * (V_EW_GEV ** 2))) * (
+        math.log((mu_uv_gev / mt) ** 2) + 1.0
+    )
+    dm2_ew = (1.0 / (16.0 * (math.pi ** 2) * (V_EW_GEV ** 2))) * (
+        6.0 * (M_W_GEV ** 4) * (math.log((mu_uv_gev / M_W_GEV) ** 2) + 1.0 / 3.0)
+        + 3.0 * (M_Z_GEV ** 4) * (math.log((mu_uv_gev / M_Z_GEV) ** 2) + 1.0 / 3.0)
+    )
+    dm2_net = dm2_top - dm2_ew
+    m_sig = math.sqrt(dm2_net) if dm2_net > 0.0 else 0.0
+    return {
+        "mu_UV_GeV": round(mu_uv_gev, 3),
+        "top_contribution_GeV2": round(dm2_top, 2),
+        "ew_gauge_subtraction_GeV2": round(dm2_ew, 2),
+        "net_m_sigma_sq_GeV2": round(dm2_net, 4),
+        "derived_m_sigma_MSbar_GeV": round(m_sig, 4),
+    }
 
 
 def compute_radiative_so5_msigma(lambda_ew_gev: float, use_running_msbar_yt: bool = True) -> dict[str, float]:
@@ -189,6 +223,35 @@ def solve_section5_radiative_msigma() -> dict[str, Any]:
 
     nuc_der = solve_nucleation_at_msigma(m_sig_2vew, ls_uv_oct)
 
+    # Part 5B: UV-Finite Dimensional-Regularization (MS-bar) Coleman-Weinberg SO(5)/SO(4) Splitting
+    # at the canonical 5-component SO(5) NDA loop-saturation scale mu_SO(5) = 4 pi v_EW / sqrt(5):
+    mu_so5_nda = (4.0 * math.pi * V_EW_GEV) / math.sqrt(5.0)
+    mu_so4_nda = (4.0 * math.pi * V_EW_GEV) / 2.0
+    cw_so5 = compute_msbar_coleman_weinberg_so5_msigma(mu_so5_nda, "msbar_ew")
+    cw_so4 = compute_msbar_coleman_weinberg_so5_msigma(mu_so4_nda, "msbar_ew")
+    m_sig_so5_cw = float(cw_so5["derived_m_sigma_MSbar_GeV"])
+    ls_so5_cw = solve_uv_octant_lambda_s_at_mt(float(uv_chain["M_R_GeV"]), m_sig_so5_cw)
+    nuc_so5_cw = solve_nucleation_at_msigma(m_sig_so5_cw, ls_so5_cw)
+
+    mu_cw_lo = float(
+        brentq(
+            lambda mu: compute_msbar_coleman_weinberg_so5_msigma(mu, "msbar_ew")["derived_m_sigma_MSbar_GeV"] - 62.65,
+            400.0,
+            4000.0,
+        )
+    )
+    mu_cw_hi = float(
+        brentq(
+            lambda mu: compute_msbar_coleman_weinberg_so5_msigma(mu, "msbar_ew")["derived_m_sigma_MSbar_GeV"]
+            - m_sig_live_ceiling,
+            400.0,
+            4000.0,
+        )
+    )
+    dipole_win_w = lam_ew_window_hi - lam_ew_window_lo
+    msbar_win_w = mu_cw_hi - mu_cw_lo
+    win_expansion = msbar_win_w / dipole_win_w
+
     checks = {
         "o5_scalar_loops_cancel_and_mu0_eliminated_on_live_integral": bool(
             sym_proof["max_scalar_loop_phi_vs_sigma_asymmetry"] < 1.0e-14
@@ -206,6 +269,12 @@ def solve_section5_radiative_msigma() -> dict[str, Any]:
         ),
         "radiatively_evaluated_msigma_passes_live_sphaleron_freezeout_gate": bool(
             nuc_der["E_sph_over_T_n"] > 48.0 and nuc_der["T_n_GeV"] > 105.0
+        ),
+        "uv_finite_msbar_coleman_weinberg_so5_nda_passes_bounce_and_expands_window_gt_12x": bool(
+            62.65 < m_sig_so5_cw < m_sig_live_ceiling
+            and mu_cw_lo < mu_so5_nda < mu_so4_nda < mu_cw_hi
+            and win_expansion > 12.0
+            and nuc_so5_cw["E_sph_over_T_n"] > 48.0
         ),
     }
     all_passed = all(checks.values())
@@ -246,6 +315,35 @@ def solve_section5_radiative_msigma() -> dict[str, Any]:
             "T_n_GeV": round(nuc_der["T_n_GeV"], 3),
             "v_n_over_T_n": round(nuc_der["v_n_over_T_n"], 4),
             "E_sph_over_T_n": round(nuc_der["E_sph_over_T_n"], 2),
+        },
+        "part_5B_uv_finite_msbar_coleman_weinberg_so5_nda": {
+            "mu_SO5_NDA_4pi_vEW_over_sqrt5_GeV": round(mu_so5_nda, 3),
+            "mu_SO4_NDA_2pi_vEW_GeV": round(mu_so4_nda, 3),
+            "derived_m_sigma_MSbar_at_mu_SO5_GeV": m_sig_so5_cw,
+            "derived_m_sigma_MSbar_at_mu_SO4_GeV": float(cw_so4["derived_m_sigma_MSbar_GeV"]),
+            "viable_MSbar_mu_UV_window_GeV": [round(mu_cw_lo, 2), round(mu_cw_hi, 2)],
+            "viable_MSbar_window_width_GeV": round(msbar_win_w, 2),
+            "quadratic_dipole_window_width_GeV": round(dipole_win_w, 2),
+            "viable_uv_scale_band_expansion_factor": round(win_expansion, 2),
+            "coupled_ewpt_bounce_at_mu_SO5_NDA": {
+                "m_sigma_GeV": m_sig_so5_cw,
+                "lambda_s_at_mt": round(ls_so5_cw, 6),
+                "T_c_GeV": round(nuc_so5_cw["T_c_GeV"], 3),
+                "T_n_GeV": round(nuc_so5_cw["T_n_GeV"], 3),
+                "v_n_over_T_n": round(nuc_so5_cw["v_n_over_T_n"], 4),
+                "E_sph_over_T_n": round(nuc_so5_cw["E_sph_over_T_n"], 2),
+            },
+            "candid_scheme_and_coset_saturation_disclosures": {
+                "pole_mt_172p57_at_mu_SO5_GeV": compute_msbar_coleman_weinberg_so5_msigma(mu_so5_nda, "pole")[
+                    "derived_m_sigma_MSbar_GeV"
+                ],
+                "unmatched_1loop_running_mt_mu_at_mu_SO5_GeV": compute_msbar_coleman_weinberg_so5_msigma(
+                    mu_so5_nda, "running_1l"
+                )["derived_m_sigma_MSbar_GeV"],
+                "unscreened_non_coset_running_to_MR_GeV": compute_msbar_coleman_weinberg_so5_msigma(
+                    float(uv_chain["M_R_GeV"]), "msbar_ew"
+                )["derived_m_sigma_MSbar_GeV"],
+            },
         },
         "source_py_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
     }

@@ -1,0 +1,194 @@
+{
+  "investigation": "priority20_qcd_freezeout_lag_cmb_pr4_act_desi_audit",
+  "all_gates_passed": true,
+  "wall_seconds": 20.167,
+  "gate1_fokker_planck_chpt_qcd_freezeout": {
+    "asymptotic_2pi_minus_1": 5.283185,
+    "paper2_120k_mcmc_posterior_mean_and_std": [
+      5.22959,
+      0.04246
+    ],
+    "asymptotic_2pi_minus_1_pull_vs_mcmc_sigma": 1.262,
+    "chpt_fokker_planck_freezeout_channels": [
+      {
+        "channel": "unrecoiled_collision_baseline",
+        "T_dec_MeV": 3.2667,
+        "eta_FP_at_Tdec": 1.0,
+        "chi_freeze_Omega_hol_over_Omega_b": 5.25353,
+        "rel_lag_vs_2pi_minus_1_pct": -0.5612,
+        "pull_vs_120k_mcmc_5p2296_sigma": 0.564,
+        "uv_washout_spread": 2.434e-13
+      },
+      {
+        "channel": "Swave_Weinberg1966_isovector_FP",
+        "T_dec_MeV": 3.5649,
+        "eta_FP_at_Tdec": 0.23001,
+        "chi_freeze_Omega_hol_over_Omega_b": 5.25068,
+        "rel_lag_vs_2pi_minus_1_pct": -0.6152,
+        "pull_vs_120k_mcmc_5p2296_sigma": 0.497,
+        "uv_washout_spread": 1.412e-13
+      },
+      {
+        "channel": "Pwave_ChewLow_Delta1232_FP",
+        "T_dec_MeV": 4.006,
+        "eta_FP_at_Tdec": 0.23079,
+        "chi_freeze_Omega_hol_over_Omega_b": 5.24657,
+        "rel_lag_vs_2pi_minus_1_pct": -0.6931,
+        "pull_vs_120k_mcmc_5p2296_sigma": 0.4,
+        "uv_washout_spread": 1.146e-13
+      },
+      {
+        "channel": "Pwave_Born_pseudovector_axial_FP",
+        "T_dec_MeV": 4.5107,
+        "eta_FP_at_Tdec": 0.23168,
+        "chi_freeze_Omega_hol_over_Omega_b": 5.2417,
+        "rel_lag_vs_2pi_minus_1_pct": -0.7852,
+        "pull_vs_120k_mcmc_5p2296_sigma": 0.285,
+        "uv_washout_spread": 2.505e-13
+      }
+    ],
+    "fokker_planck_chpt_chi_freeze_band": [
+      5.2417,
+      5.25068
+    ],
+    "fokker_planck_chpt_band_full_rel_width_pct": 0.1712,
+    "max_uv_initial_condition_spread": 2.504663143554353e-13,
+    "delta_Neff_equivalent_at_BBN_70keV": 0.0001255,
+    "gate1_passed": true
+  },
+  "gate2_664bin_camb_cmb_pr4_desi_audit": {
+    "lcdm_6param_polished_664bin_reference": {
+      "k_parameters": 6,
+      "ombh2": 0.022548,
+      "omch2": 0.117683,
+      "implied_Omega_c_over_Omega_b": 5.21924,
+      "H0_kms_Mpc": 68.3996,
+      "chi2_613_planck_pr3": 585.556,
+      "chi2_29_pr4_lollipop": 34.618,
+      "chi2_9_pr4_npipe_lensing": 8.576,
+      "chi2_13_desi_dr2_bao": 12.006,
+      "chi2_664_total": 640.756
+    },
+    "spsft_5param_firewall_freezeout_table": [
+      {
+        "freezeout_regime": "asymptotic_T0_2pi_minus_1",
+        "chi_Omega_hol_over_Omega_b": 5.28319,
+        "k_parameters": 5,
+        "k_dark_matter_parameters": 0,
+        "ombh2_opt": 0.022405,
+        "H0_opt_kms_Mpc": 68.0272,
+        "ln10_10_As_opt": 3.05807,
+        "n_s_opt": 0.96799,
+        "tau_reio_opt": 0.06281,
+        "chi2_613_planck_pr3": 585.181,
+        "chi2_29_pr4_lollipop": 33.408,
+        "chi2_9_pr4_npipe_lensing": 8.471,
+        "chi2_13_desi_dr2_bao": 15.539,
+        "chi2_664_total": 642.599,
+        "delta_chi2_664_vs_6param_lcdm": 1.843,
+        "delta_AIC_664_vs_6param_lcdm": -0.157,
+        "delta_BIC_664_vs_6param_lcdm": -4.655
+      },
+      {
+        "freezeout_regime": "Swave_Weinberg1966_isovector_FP",
+        "chi_Omega_hol_over_Omega_b": 5.25068,
+        "k_parameters": 5,
+        "k_dark_matter_parameters": 0,
+        "ombh2_opt": 0.02248,
+        "H0_opt_kms_Mpc": 68.2128,
+        "ln10_10_As_opt": 3.05887,
+        "n_s_opt": 0.96875,
+        "tau_reio_opt": 0.06331,
+        "chi2_613_planck_pr3": 585.394,
+        "chi2_29_pr4_lollipop": 33.517,
+        "chi2_9_pr4_npipe_lensing": 8.629,
+        "chi2_13_desi_dr2_bao": 13.572,
+        "chi2_664_total": 641.112,
+        "delta_chi2_664_vs_6param_lcdm": 0.356,
+        "delta_AIC_664_vs_6param_lcdm": -1.644,
+        "delta_BIC_664_vs_6param_lcdm": -6.142
+      },
+      {
+        "freezeout_regime": "Pwave_ChewLow_Delta1232_FP",
+        "chi_Omega_hol_over_Omega_b": 5.24657,
+        "k_parameters": 5,
+        "k_dark_matter_parameters": 0,
+        "ombh2_opt": 0.022489,
+        "H0_opt_kms_Mpc": 68.2371,
+        "ln10_10_As_opt": 3.05963,
+        "n_s_opt": 0.96887,
+        "tau_reio_opt": 0.06373,
+        "chi2_613_planck_pr3": 585.396,
+        "chi2_29_pr4_lollipop": 33.64,
+        "chi2_9_pr4_npipe_lensing": 8.622,
+        "chi2_13_desi_dr2_bao": 13.338,
+        "chi2_664_total": 640.996,
+        "delta_chi2_664_vs_6param_lcdm": 0.241,
+        "delta_AIC_664_vs_6param_lcdm": -1.759,
+        "delta_BIC_664_vs_6param_lcdm": -6.258
+      },
+      {
+        "freezeout_regime": "Pwave_Born_pseudovector_axial_FP",
+        "chi_Omega_hol_over_Omega_b": 5.2417,
+        "k_parameters": 5,
+        "k_dark_matter_parameters": 0,
+        "ombh2_opt": 0.022499,
+        "H0_opt_kms_Mpc": 68.2661,
+        "ln10_10_As_opt": 3.06053,
+        "n_s_opt": 0.96902,
+        "tau_reio_opt": 0.06422,
+        "chi2_613_planck_pr3": 585.405,
+        "chi2_29_pr4_lollipop": 33.794,
+        "chi2_9_pr4_npipe_lensing": 8.613,
+        "chi2_13_desi_dr2_bao": 13.073,
+        "chi2_664_total": 640.885,
+        "delta_chi2_664_vs_6param_lcdm": 0.129,
+        "delta_AIC_664_vs_6param_lcdm": -1.871,
+        "delta_BIC_664_vs_6param_lcdm": -6.369
+      }
+    ],
+    "nested_chi2_inequality_verified": true,
+    "desi_dr2_bao_improved_by_gt_1p5_chi2_across_all_fp_channels": true,
+    "gate2_passed": true
+  },
+  "gate3_act_dr6_lensing_and_candid_k0_vs_chpt_h0_audit": {
+    "firewall_pwave_delta_fp_pr4_and_act_dr6_lensing": {
+      "planck_pr4_lollipop_lowlE_29bins": {
+        "n_bins": 29,
+        "chi2": 33.64,
+        "chi2_per_dof": 1.16
+      },
+      "planck_pr4_npipe_lensing_9bins": {
+        "n_bins": 9,
+        "chi2": 8.62,
+        "chi2_per_dof": 0.9579
+      },
+      "act_dr6_lensing_v1p2_baseline": {
+        "n_bins": 10,
+        "chi2": 14.91,
+        "chi2_per_dof": 1.4914
+      }
+    },
+    "candid_unprofiled_k0_fixed_H0_67p37_disclosure": {
+      "H0_fixed_kms_Mpc": 67.3658,
+      "100_theta_mc_at_2pi_minus_1": 1.03921,
+      "100_theta_mc_at_chi_fp_5p2466": 1.03834,
+      "chi2_613_at_2pi_minus_1": 625.89,
+      "chi2_613_at_chi_fp_5p2466": 681.07,
+      "chi2_13_desi_at_2pi_minus_1": 29.8,
+      "chi2_13_desi_at_chi_fp_5p2466": 28.77,
+      "candid_note": "At strictly un-profiled fixed H_0 = 67.3726 km/s/Mpc, lowering chi from 5.2832 -> 5.2466 slightly shifts 100*theta_mc without adjusting H_0, increasing raw fixed-H_0 plik_lite chi^2; once H_0 is allowed its +0.21 km/s/Mpc acoustic compensation (well inside Paper V's +-2.00 km/s/Mpc ChPT H_0 error bar or Paper II's k=5 Macroscopic Firewall), total 664-bin CMB + DESI DR2 BAO chi^2 improves by -1.6 to -1.9 and DESI DR2 BAO chi^2_13 drops from 15.54 -> 13.08-13.58."
+    },
+    "paper5_omega_b_4over81_chpt_H0_prior_profiled_at_chi_fp": {
+      "H0_chpt_prior_kms_Mpc": "65.95 +- 2.00",
+      "H0_profiled_kms_Mpc": 67.9,
+      "H0_pull_vs_chpt_sigma": 0.975,
+      "chi2_613_planck_data": 592.05,
+      "chi2_13_desi_dr2_bao": 23.62,
+      "chi2_613_plus_chpt_prior": 593.0,
+      "chi2_per_bin": 0.9674
+    },
+    "gate3_passed": true
+  },
+  "source_py_sha256": "4d0f9007e3a6e4dc9e5664544886de2e81cb484d694db683967a813c35f3e597"
+}

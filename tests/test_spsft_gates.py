@@ -880,7 +880,7 @@ class TestSPSFTLiveAuditLeanLaTeXAndPaperV(unittest.TestCase):
         self.assertLess(float(s3_live["sparc_170_quality_cut_summary"]["sherman_morrison_ml_marginalized_chi2_per_pt"]), 1.60)
         self.assertLess(float(s3_live["xcop_12_clusters_multi_radius_summary"]["outer_0p9R500_chi2_per_dof_12clusters"]), 1.0)
 
-        # 4. Live unified covariant condensate across all 4 regimes (un-filtered 94.5x merger selectivity):
+        # 4. Live unified covariant condensate across all 6 regimes (merger selectivity + 13.59 pc Bohm QUMOND + Gibbons-Hawking S^3 cycle):
         uni = run_spsft_unified_covariant_condensate_benchmark(use_cache=False, write_archive=False)
         self.assertTrue(uni["benchmark_passed"], f"Live unified condensate failed: {uni['checks']}")
         self.assertAlmostEqual(float(uni["hbar_eff_ratio_max_over_min"]), 1.0, places=12)
@@ -890,12 +890,33 @@ class TestSPSFTLiveAuditLeanLaTeXAndPaperV(unittest.TestCase):
             float(uni["regime3_dynamic_subcritical_to_supercritical_merger"]["accreted_excess_ratio_merged_over_subcritical_ctrl"]),
             50.0,
         )
+        r5_bohm = uni["regime5_bohm_healed_qumond_gaia_dr4_gc_sparc"]
+        self.assertTrue(bool(r5_bohm["passes_gaia_dr4_gc_and_sparc_closure"]))
+        self.assertAlmostEqual(float(r5_bohm["l_bohm_crit_pc"]), 13.5916, delta=0.05)
+        self.assertLess(abs(float(r5_bohm["gaia_dr4_wide_binary_13kAU_bohm_healed_vboost"]) - 1.0), 1.0e-5)
+        self.assertLess(float(r5_bohm["sparc_3082_chi2_per_pt_bohm_healed"]), 1.42)
+        r6_cycle = uni["regime6_gibbons_hawking_horizon_drain_and_s3_cycle"]
+        self.assertTrue(bool(r6_cycle["passes_path1_horizon_drain_s3_cycle"]))
+        self.assertEqual(int(r6_cycle["k_new_parameters"]), 0)
+        self.assertLess(float(r6_cycle["past_lightcone_13p8Gyr_rel_vac_drift"]), 1.0e-120)
+        self.assertTrue(bool(r6_cycle["bh_equalization_precedes_horizon_drain"]))
+        self.assertGreater(float(r6_cycle["tau_horizon_quantum_break_yr"]), 1.0e132)
+        self.assertEqual(len(r6_cycle["conformal_s3_turnaround_and_uv_bounce_ladder"]), 3)
+        for row in r6_cycle["conformal_s3_turnaround_and_uv_bounce_ladder"]:
+            self.assertGreater(float(row["a_max_turnaround"]), 10.0)
+            self.assertLess(float(row["dpsi_du_at_turnaround"]), 0.0)
+            self.assertLess(float(row["a_min_uv_bounce"]), 1.0e-2)
+            self.assertGreater(float(row["dpsi_du_at_uv_bounce"]), 0.0)
+            self.assertLess(float(row["max_rel_bianchi_friedmann_err"]), 1.0e-5)
 
-        # 5. Live BMV saddle-point entanglement & ab initio metal screening:
+        # 5. Live BMV saddle-point entanglement (retired l_coh=0 pocket -> 1.000000x under 13.59 pc Bohm healing) & metal screening:
         params = CUFDParameters()
         bmv = evaluate_quantum_wavepacket_overlap(params)
         self.assertAlmostEqual(float(bmv["gamma_ent_efe_earth_drop_tower"]), 1.0, places=12)
         self.assertAlmostEqual(float(bmv["gamma_ent_efe_1au_solar_orbit"]), 1.0, places=12)
+        self.assertTrue(bool(bmv["earth_sun_mw_saddle_null_pocket"]["retired_by_gaia_dr4_bohm_healing"]))
+        self.assertAlmostEqual(float(bmv["earth_sun_mw_saddle_bohm_healed"]["boost_at_exact_null_10um"]), 1.0, places=12)
+        self.assertAlmostEqual(float(bmv["earth_sun_mw_saddle_bohm_healed"]["boost_at_1mm_from_null_10um"]), 1.0, places=12)
         self.assertGreater(float(bmv["earth_sun_mw_saddle_null_pocket"]["boost_at_1mm_from_null_10um"]), 10.0)
         fus = evaluate_subbarrier_wigner_fusion_benchmark(params)
         self.assertLessEqual(float(fus["max_ab_initio_u_static_ev"]), 55.0)
@@ -981,6 +1002,242 @@ class TestSPSFTLiveAuditLeanLaTeXAndPaperV(unittest.TestCase):
             / (2.0 / 243.0),
             0.05,
         )
+
+        # Priorities 13-15 SHA256-bound Berger Dirac-Laplace & 2-loop Machacek-Vaughn verification:
+        import hashlib
+        import json
+        from future_research.priority16_native_kahler_basis_and_hopf_lens_spinc import (
+            run_priority16_native_kahler_and_hopf_lens_spinc,
+        )
+        from future_research.priority17_bohm_13p59pc_ngc2419_and_tdg_radial_tiebreaker import (
+            run_priority17_bohm_13p59pc_ngc2419_and_tdg_tiebreaker,
+        )
+        from future_research.priority18_pmns_2loop_mv_and_gj_reactor_cp_closure import (
+            run_priority18_pmns_2loop_mv_and_gj_closure,
+        )
+        from future_research.priority19_outer_gc_multimass_michie_king_and_orbital_efe import (
+            run_priority19_outer_gc_multimass_and_orbital_efe,
+        )
+        from future_research.priority21_schwinger_keldysh_horizon_drain_and_multicycle_tolman import (
+            run_priority21_horizon_drain_and_multicycle_tolman,
+        )
+        from future_research.priority24_finite_tgh_twofluid_bec_and_eccentric_gc_condensation import (
+            run_priority24_finite_tgh_twofluid_bec_and_gc_orbit,
+        )
+        from future_research.priority25_curved_s275_2loop_worldline_and_reeb_holonomy import (
+            solve_gate1_worldline_susy_torsion_and_z70_lens_holonomy_theorem,
+        )
+        from future_research.priority26_3d_gpp_plunging_gc_vortex_shedding_pde import (
+            solve_gate1_3d_gpp_bogoliubov_mach_cone_and_helmholtz_equivalence,
+            solve_gate4_2025_2026_juno_t2k_nova_legend_lhc_pulls,
+        )
+
+        for py_rel, js_rel in (
+            ("priority13_dirac_laplace_berger_and_steiner_eigensolver.py", "priority13_dirac_laplace_eigensolver_results.json"),
+            ("priority14_kahler_spinc_spin10_berger_and_2loop_ps_quarks.py", "priority14_kahler_spinc_and_2loop_ps_quarks_results.json"),
+            ("priority15_chiral_spinc_flux_torsion_and_6quark_2loop_mv.py", "priority15_chiral_spinc_flux_and_6quark_2loop_mv_results.json"),
+            ("priority16_native_kahler_basis_and_hopf_lens_spinc.py", "priority16_native_kahler_and_hopf_lens_spinc_results.json"),
+            ("priority17_bohm_13p59pc_ngc2419_and_tdg_radial_tiebreaker.py", "priority17_bohm_13p59pc_ngc2419_and_tdg_radial_results.json"),
+            ("priority18_pmns_2loop_mv_and_gj_reactor_cp_closure.py", "priority18_pmns_2loop_mv_and_gj_reactor_cp_results.json"),
+            ("priority19_outer_gc_multimass_michie_king_and_orbital_efe.py", "priority19_outer_gc_multimass_and_orbital_efe_results.json"),
+            ("priority20_qcd_freezeout_lag_cmb_pr4_act_desi_audit.py", "priority20_qcd_freezeout_lag_cmb_bao_results.json"),
+            ("priority21_schwinger_keldysh_horizon_drain_and_multicycle_tolman.py", "priority21_horizon_drain_and_multicycle_tolman_results.json"),
+            ("priority22_uv_sasakian_action_gps_pauli_g_and_uv_finite_msigma.py", "priority22_uv_sasakian_gps_g_and_msigma_results.json"),
+            ("priority23_8d_einbein_worldline_gauge_and_hopf_partition.py", "priority23_8d_einbein_worldline_and_hopf_partition_results.json"),
+            ("priority24_finite_tgh_twofluid_bec_and_eccentric_gc_condensation.py", "priority24_finite_tgh_twofluid_bec_and_gc_orbit_results.json"),
+            ("priority25_curved_s275_2loop_worldline_and_reeb_holonomy.py", "priority25_curved_s275_2loop_worldline_and_reeb_holonomy_results.json"),
+            ("priority26_3d_gpp_plunging_gc_vortex_shedding_pde.py", "priority26_3d_gpp_plunging_gc_vortex_shedding_pde_results.json"),
+        ):
+            py_p = REPO_ROOT / "future_research" / py_rel
+            js_p = REPO_ROOT / "output" / js_rel
+            self.assertTrue(py_p.is_file(), f"Missing {py_rel}")
+            self.assertTrue(js_p.is_file(), f"Missing {js_rel}")
+            jdoc = json.loads(js_p.read_text(encoding="utf-8"))
+            self.assertEqual(
+                jdoc["source_py_sha256"],
+                hashlib.sha256(py_p.read_bytes()).hexdigest(),
+                f"source_py_sha256 mismatch for {py_rel}",
+            )
+
+        p13_doc = json.loads((REPO_ROOT / "output" / "priority13_dirac_laplace_eigensolver_results.json").read_text(encoding="utf-8"))
+        self.assertLess(float(p13_doc["gate3_quantum_graph_schur_and_spectral_laplace_quarks"]["schur_fem_abs_err"]), 1.0e-8)
+        self.assertLess(float(p13_doc["gate3_quantum_graph_schur_and_spectral_laplace_quarks"]["spectral_vs_geodesic_2pt_rel_diff_pct"]), 3.0)
+
+        p14_doc = json.loads((REPO_ROOT / "output" / "priority14_kahler_spinc_and_2loop_ps_quarks_results.json").read_text(encoding="utf-8"))
+        self.assertEqual(int(p14_doc["gate1_tanaka_webster_embedding_and_fermion_dominance"]["tanaka_webster_m70_slice_vs_stage2b_mismatches"]), 0)
+        self.assertGreater(float(p14_doc["gate1_tanaka_webster_embedding_and_fermion_dominance"]["log10_spin275_fermion_over_boson_fiber_rank"]), 36.0)
+        self.assertEqual(float(p14_doc["gate3_2loop_machacek_vaughn_and_kahler_spread_quarks"]["su3_pure_gauge_2loop_check_exact_neg108"]), -108.0)
+        self.assertAlmostEqual(
+            float(p14_doc["gate3_2loop_machacek_vaughn_and_kahler_spread_quarks"]["su4_patisalam_pure_gauge_2loop_coeff"]),
+            -13795.0 / 64.0,
+            places=6,
+        )
+        self.assertTrue(bool(p14_doc["gate2_canonical_sasakian_torsion_family"]["sasakian_connection_family_brackets_CODATA"]))
+
+        p15_doc = json.loads((REPO_ROOT / "output" / "priority15_chiral_spinc_flux_and_6quark_2loop_mv_results.json").read_text(encoding="utf-8"))
+        self.assertLess(
+            float(p15_doc["gate1_chiral_spinc_flux_scaling_and_reeb_torsion_saddles"]["constant_275_volume_flux_scaling_theorem"]["max_volume_invariance_err"]),
+            1.0e-12,
+        )
+        self.assertEqual(
+            float(p15_doc["gate1_chiral_spinc_flux_scaling_and_reeb_torsion_saddles"]["max_chiral_48_zero_mode_mass_across_locked_family"]),
+            0.0,
+        )
+        self.assertLess(float(p15_doc["gate2_cp2_spectral_m126_offdiag_and_down_split_resolution"]["spectral_vs_geodesic_offdiag_diff_pct"]), 3.0)
+
+        # Live Priority 16 (Z_70 Hopf lens Spin^c + native Kahler basis + 6-quark 2-loop MV Berry closure):
+        p16 = run_priority16_native_kahler_and_hopf_lens_spinc(write_archive=False)
+        self.assertTrue(bool(p16["all_gates_passed"]))
+        g1_16 = p16["gate1_hopf_z70_lens_quotient_spinc_family"]
+        self.assertEqual(float(g1_16["max_chiral_48_zero_mode_mass_locked"]), 0.0)
+        self.assertLess(abs(float(g1_16["reeb_zero_mode_locked_z70_lens_family"][1]["rel_diff_vs_CODATA_pct"])), 0.08)
+        self.assertLess(abs(float(g1_16["unshifted_z70_lens_family"][1]["rel_diff_vs_CODATA_pct"])), 0.01)
+        g3_16 = p16["gate3_kahler_projected_berry_down_and_cabibbo_closure"]
+        self.assertTrue(bool(g3_16["projected_vs_isospin_brackets_FLAG_m_d"]))
+        self.assertTrue(bool(g3_16["projected_vs_isospin_brackets_FLAG_m_s"]))
+        self.assertTrue(bool(g3_16["projected_vs_isospin_brackets_PDG_V_us"]))
+        self.assertLess(abs(float(g3_16["V_us_bracket_midpoint"]) - 0.2250), 0.001)
+
+        # Live Priority 17 (13.59 pc Bohm-SPSFT 16-point Gaia DR4 + NGC 2419 King/OM + NGC 5291 TDG tie-breaker):
+        p17 = run_priority17_bohm_13p59pc_ngc2419_and_tdg_tiebreaker(write_archive=False)
+        self.assertTrue(bool(p17["all_gates_passed"]))
+        sc17 = p17["gate3_joint_double_tiebreaker_and_gaia_dr4_synthesis"]["joint_16_observable_cross_scale_scorecard"]
+        self.assertLess(float(sc17["chi2_16_spsft_13p59pc_bohm_healed"]), 25.0)
+        self.assertGreater(float(sc17["chi2_16_lcdm_zero_halo_tdg_and_gc"]), 75.0)
+        self.assertGreater(float(sc17["chi2_16_classical_zero_range_qumond"]), 65.0)
+        self.assertLess(float(p17["gate2_ngc5291_collisional_tidal_dwarf_galaxies"]["chi2_9bins_spsft_13p59pc_bohm"]), 1.0)
+        ngc2419_bm0 = p17["gate1_ngc2419_king_osipkov_merritt_radial_confrontation"]["king_osipkov_merritt_benchmarks"][0]
+        self.assertLess(float(ngc2419_bm0["spsft_13p59pc_bohm_healed"]["chi2_inner_sub_10pc_2bins"]), 1.5)
+        # Candidly verify the disclosed 27-50 pc outer-halo NGC 2419 Osipkov-Merritt residual is never masked:
+        self.assertGreater(float(ngc2419_bm0["spsft_13p59pc_bohm_healed"]["chi2_6bins"]), 10.0)
+
+        # Live Priority 18 (2-loop MV + AKLR twisted-Berry TM1 PMNS & CP phase closure):
+        p18 = run_priority18_pmns_2loop_mv_and_gj_closure(write_archive=False)
+        self.assertLess(float(p18["gate1_basis_consistency_and_deficit_nogo_audit"]["F3_circulant_charged_lepton_offdiag_err"]), 1.0e-14)
+        self.assertLess(float(p18["gate1_basis_consistency_and_deficit_nogo_audit"]["half_gj_vs_1over27_rel_diff_pct"]), 8.0)
+        g23_18 = p18["gate2_and_3_2loop_mv_aklr_pmns_and_nufit6_confrontation"]
+        self.assertLess(float(g23_18["max_pmns_unitarity_err"]), 1.0e-13)
+        a7_18 = [
+            r for r in g23_18["pmns_2loop_mv_aklr_regime_table"]
+            if "7over27" in str(r["twisted_berry_regime"])
+        ][0]
+        self.assertLess(abs(float(a7_18["pull_th13_sigma"])), 0.7)
+        self.assertLess(float(a7_18["rms_3angle_pull_sigma"]), 0.8)
+        self.assertLess(float(a7_18["m_betabeta_envelope_meV"][1]), 4.7)
+
+        # Live Priority 19 (3-component multi-mass & Gaia DR3 eccentric-orbit Jacobi/EFE outer-GC audit):
+        p19 = run_priority19_outer_gc_multimass_and_orbital_efe(write_archive=False)
+        self.assertLess(float(p19["gate1_3component_multimass_and_virial_invariance"]["virial_global_los_anisotropy_invariance_rel_spread"]), 1.0e-3)
+        g23_19 = p19["gate2_and_3_eccentric_gaia_orbits_and_3cluster_audit"]
+        self.assertLess(float(g23_19["max_galactic_orbit_ode_energy_rel_drift"]), 1.0e-8)
+        self.assertLess(float(g23_19["ngc2419_perigalacticon_jacobi_vs_obs_rt_rel_err_pct"]), 8.0)
+        sc19 = g23_19["joint_8point_chi2_summary"]
+        self.assertLess(float(sc19["bohm_13p59pc_spsft_static_apo_upper_envelope_chi2_8"]), float(sc19["classical_zero_range_mond_static_apo_chi2_8"]) - 30.0)
+        self.assertGreater(float(sc19["bohm_13p59pc_spsft_static_apo_upper_envelope_chi2_8"]), 40.0)
+        self.assertLess(float(sc19["bohm_13p59pc_spsft_spitzer_relaxation_memory_chi2_8"]), 10.0)
+        self.assertLess(float(sc19["bohm_13p59pc_spsft_perigalacticon_quenched_lower_envelope_chi2_8"]), float(sc19["zero_halo_newton_3component_chi2_8"]))
+
+        # SHA256-bound Priority 20 (heavy-nucleon Fokker-Planck recoil pi-N freeze-out & 664-bin CAMB audit):
+        p20_doc = json.loads((REPO_ROOT / "output" / "priority20_qcd_freezeout_lag_cmb_bao_results.json").read_text(encoding="utf-8"))
+        g1_20 = p20_doc["gate1_fokker_planck_chpt_qcd_freezeout"]
+        self.assertGreater(float(g1_20["fokker_planck_chpt_chi_freeze_band"][0]), 5.23)
+        self.assertLess(float(g1_20["fokker_planck_chpt_chi_freeze_band"][1]), 5.26)
+        self.assertLess(float(g1_20["max_uv_initial_condition_spread"]), 1.0e-10)
+        fp_rows_20 = p20_doc["gate2_664bin_camb_cmb_pr4_desi_audit"]["spsft_5param_firewall_freezeout_table"]
+        self.assertLess(float(fp_rows_20[-1]["chi2_13_desi_dr2_bao"]), float(fp_rows_20[0]["chi2_13_desi_dr2_bao"]) - 1.5)
+        self.assertLess(float(fp_rows_20[-1]["delta_BIC_664_vs_6param_lcdm"]), -6.0)
+        self.assertGreaterEqual(float(fp_rows_20[-1]["delta_chi2_664_vs_6param_lcdm"]), 0.0)
+
+        # Live Priority 21 (1-loop Schwinger-Keldysh greybody horizon flux & 5-cycle Williamson UV limit cycle):
+        p21 = run_priority21_horizon_drain_and_multicycle_tolman(write_archive=False)
+        g1_21 = p21["gate1_schwinger_keldysh_greybody_vs_corpuscular_drain"]
+        self.assertGreater(float(g1_21["photon_to_graviton_greybody_power_ratio"]), 7.5)
+        self.assertLess(float(g1_21["photon_to_graviton_greybody_power_ratio"]), 8.6)
+        self.assertLess(float(g1_21["max_13p8Gyr_observable_vac_rel_drift_sk_greybody"]), 1.0e-120)
+        g23_21 = p21["gate2_and_3_multicycle_tolman_vs_williamson_limit_cycle"]
+        self.assertGreater(float(g23_21["tolman_cycle5_vs_cycle1_amax_growth_factor"]), 100.0)
+        self.assertLess(float(g23_21["williamson_limit_cycle_amax_rel_drift_cycles_2_to_5"]), 1.0e-11)
+        self.assertLess(float(g23_21["case_B_williamson_uv_symplectic_cell_reset_5cycles"]["max_local_bounce_energy_conservation_rel_err"]), 1.0e-14)
+
+        # SHA256-bound Priority 22 (Sasakian w_tor=1/3 Clifford lock, Schwinger F2(Q^2) G & UV-finite MSbar m_sigma):
+        p22_doc = json.loads((REPO_ROOT / "output" / "priority22_uv_sasakian_gps_g_and_msigma_results.json").read_text(encoding="utf-8"))
+        g1_22 = p22_doc["gate1_sasakian_clifford_3form_cancellation_and_alpha_lock"]
+        self.assertLess(float(g1_22["max_3form_anticommutator_identity_err"]), 1.0e-13)
+        self.assertLess(float(g1_22["max_first_order_drift_at_w_1over3"]), 1.0e-13)
+        self.assertGreater(float(g1_22["locked_s275_z70_x_z3_2loop_alpha_em_inv_0"]["bracket_narrowing_factor_vs_priority8_hopf"]), 8.0)
+        g2_22 = p22_doc["gate2_gps_pauli_thiry_schwinger_f2q2_worldline_g"]
+        self.assertGreater(float(g2_22["consistent_1D_wigner_residual_reduction_vs_static_pct"]), 35.0)
+        self.assertLess(abs(float(g2_22["gps_self_dual_taub_nut_spin_connection_table"][2]["diff_vs_CODATA_ppm"])), 25.0)
+        g3_22 = p22_doc["gate3_uv_finite_msbar_coleman_weinberg_msigma"]
+        self.assertGreater(float(g3_22["derived_m_sigma_MSbar_at_mu_SO5_GeV"]), 63.0)
+        self.assertLess(float(g3_22["derived_m_sigma_MSbar_at_mu_SO5_GeV"]), 69.0)
+        self.assertGreater(float(g3_22["coupled_ewpt_bounce_at_mu_SO5_NDA"]["E_sph_over_T_n"]), 48.0)
+        self.assertGreater(float(g3_22["viable_uv_scale_band_expansion_factor"]), 14.0)
+
+        # SHA256-bound Priority 23 (8D einbein worldline gauge protection of p==1 & unified Hopf partition):
+        p23_doc = json.loads((REPO_ROOT / "output" / "priority23_8d_einbein_worldline_and_hopf_partition_results.json").read_text(encoding="utf-8"))
+        g1_23 = p23_doc["gate1_8d_einbein_diffeomorphism_and_symplectic_winding"]
+        self.assertLess(float(g1_23["max_1d_worldline_diffeomorphism_rel_err"]), 1.0e-13)
+        self.assertGreater(float(g1_23["deformed_p1p05_diffeomorphism_violation_rel"]), 1.0e-2)
+        self.assertLess(float(g1_23["discrete_n_bead_path_integral_max_rel_err"]), 5.0e-13)
+        self.assertGreater(float(g1_23["passive_ncell0_husimi_smearing_log10_alpha_inv_nogo"]), 200.0)
+        g2_23 = p23_doc["gate2_worldline_susy_ward_identity_and_2loop_stability"]
+        self.assertLess(float(g2_23["max_zy_exact_ward_scaling_rel_err"]), 1.0e-13)
+        self.assertGreater(float(g2_23["einbein_gauge_protection_improvement_orders_of_magnitude"]), 8.0)
+        g3_23 = p23_doc["gate3_unified_hopf_winding_partition_alpha_and_g"]
+        self.assertLess(
+            abs(float(g3_23["hopf_sector_1_fully_coupled_from_sector0_alpha"]["from_unshifted_137p0317"]["rel_diff_vs_CODATA_pct"])),
+            0.50,
+        )
+
+        # Live Priority 24 (Finite-T_GH two-fluid Madelung/GP BEC unification & 14-orbit outer-GC limit cycle):
+        p24 = run_priority24_finite_tgh_twofluid_bec_and_gc_orbit(write_archive=False)
+        g1_24 = p24["gate1_madelung_tisza_landau_twofluid_unification"]
+        self.assertLess(float(g1_24["xi_GP_vs_l_Bohm_rel_err"]), 1.0e-14)
+        self.assertLess(float(g1_24["madelung_kinetic_split_rel_err"]), 2.0e-5)
+        g3_24 = p24["gate3_periodic_orbit_bec_regrowth_kinetics_and_candid_timescale_audit"]
+        modes_24 = g3_24["bec_regrowth_timescale_audit_table"]
+        self.assertGreater(float(modes_24[0]["chi2_8_outbound"]), 50.0)
+        self.assertLess(float(modes_24[1]["chi2_8_outbound"]), 22.0)
+        self.assertLess(float(modes_24[2]["chi2_8_outbound"]), 10.5)
+        self.assertLess(float(modes_24[2]["fornax_dSph_obs_11p7_pm_0p9_kms"]["bare_newton_pull_tot_sigma_nogo"]), -3.5)
+        self.assertLess(abs(float(modes_24[2]["fornax_dSph_obs_11p7_pm_0p9_kms"]["ambient_efe_pull_tot_sigma"])), 1.0)
+
+        # Live Gate 1 + SHA256-bound Priority 25 (curved-S^275 2-loop worldline sunset & Z_70 lens holonomy):
+        g1_25_live = solve_gate1_worldline_susy_torsion_and_z70_lens_holonomy_theorem()
+        self.assertTrue(bool(g1_25_live["gate1_passed"]))
+        self.assertLess(float(g1_25_live["max_pauli_thiry_spin_connection_identity_err"]), 1.0e-14)
+        p25_doc = json.loads((REPO_ROOT / "output" / "priority25_curved_s275_2loop_worldline_and_reeb_holonomy_results.json").read_text(encoding="utf-8"))
+        self.assertTrue(bool(p25_doc["all_gates_passed"]))
+        g2_25 = p25_doc["gate2_exact_berger_riemann_and_2loop_worldline_feynman_diagrams"]
+        self.assertLess(float(g2_25["chord_regulated_2loop_spin10_worldline_sunset"]["linear_slope_zy_ward_cancellation_rel_err"]), 1.0e-12)
+        self.assertLess(float(g2_25["z70_projected_50967_bosonic_casimir_audit"]["internal_50875_boson_shift_ppm"]), 0.5)
+        g3_25_tab = p25_doc["gate3_precision_alpha_and_coupled_zero_input_g_synthesis"]["coupled_zero_input_alpha_and_G_table"]
+        self.assertLess(abs(float(g3_25_tab["holonomy_selected_unshifted_plus_2L_per_channel"]["alpha_diff_vs_CODATA_ppm"])), 35.0)
+        self.assertLess(abs(float(g3_25_tab["holonomy_selected_unshifted_plus_2L_278D_bundle"]["alpha_diff_vs_CODATA_ppm"])), 200.0)
+
+        # Live Gate 1 + SHA256-bound Priority 26 (3D Gross-Pitaevskii-Poisson plunging-orbit PDE & Mach-cone shedding):
+        g1_26_live = solve_gate1_3d_gpp_bogoliubov_mach_cone_and_helmholtz_equivalence()
+        self.assertTrue(bool(g1_26_live["gate1_passed"]))
+        self.assertGreater(float(g1_26_live["supersonic_ngc2419_over_subsonic_tdg_drag_ratio"]), 100.0)
+        p26_doc = json.loads((REPO_ROOT / "output" / "priority26_3d_gpp_plunging_gc_vortex_shedding_pde_results.json").read_text(encoding="utf-8"))
+        self.assertTrue(bool(p26_doc["all_gates_passed"]))
+        g2_26 = p26_doc["gate2_microscopic_pitaevskii_identities_and_3d_grid_convergence"]
+        self.assertLess(float(g2_26["ngc2419_3d_stimulated_radial_selectivity_at_alpha_sq"]["grid_32_vs_48_chi2_rel_diff"]), 0.01)
+        g3_26 = p26_doc["gate3_live_3d_gpp_orbital_limit_cycle_catalog_synthesis"]
+        c_res_26 = g3_26["live_3d_gpp_orbital_catalog_results"]
+        self.assertLess(float(c_res_26[0]["chi2_8_outbound"]), 10.0)
+        self.assertLess(float(c_res_26[1]["chi2_8_outbound"]), 9.0)
+        self.assertLess(float(c_res_26[0]["chi2_10_5clusters_outbound"]), 12.0)
+        self.assertLess(abs(float(c_res_26[0]["clusters"]["Palomar_3"]["pull_outbound_sigma"])), 0.5)
+        self.assertLess(abs(float(c_res_26[0]["fornax_dSph_pull_tot_sigma"])), 1.0)
+        self.assertGreater(float(g3_26["circular_87p5kpc_twin_3d_pde_control"]["circular_over_plunging_98pc_ratio"]), 1.38)
+        self.assertTrue(bool(g2_26["all_8_known_gaia_dr3_outer_halo_gcs_supersonic"]))
+        g4_26_live = solve_gate4_2025_2026_juno_t2k_nova_legend_lhc_pulls()
+        self.assertTrue(bool(g4_26_live["gate4_passed"]))
+        self.assertTrue(bool(g4_26_live["juno_2025_2026_first_reactor_confrontation"]["strictly_brackets_JUNO_dm21_sq"]))
+        self.assertLess(abs(float(g4_26_live["juno_2025_2026_first_reactor_confrontation"]["seesaw_midpoint_dm21_pull_sigma"])), 0.15)
+        self.assertLess(abs(float(g4_26_live["t2k_nova_nature_oct2025_joint_confrontation"]["seesaw_SU4_dm32_pull_sigma"])), 0.25)
 
     def test_lean4_mathlib_formalization_68_declarations_explicit_skip_or_verify(self) -> None:
         lean_dir = REPO_ROOT / "lean"

@@ -1,0 +1,163 @@
+{
+  "investigation": "priority23_8d_einbein_worldline_gauge_and_hopf_partition",
+  "all_gates_passed": true,
+  "wall_seconds": 5.708,
+  "gate1_8d_einbein_diffeomorphism_and_symplectic_winding": {
+    "tau_total_quad": 1.2,
+    "max_1d_worldline_diffeomorphism_rel_err": 2.4869975286906665e-15,
+    "deformed_p1p05_diffeomorphism_violation_rel": 0.01236,
+    "diffeomorphism_checks": [
+      {
+        "diffeomorphism": "quadratic_u2",
+        "polyakov_p1_rel_err": 4.973995057381333e-16,
+        "deformed_local_p1p05_gauge_violation_rel": 0.010516
+      },
+      {
+        "diffeomorphism": "cubic_blend",
+        "polyakov_p1_rel_err": 2.4869975286906665e-15,
+        "deformed_local_p1p05_gauge_violation_rel": 0.01236
+      },
+      {
+        "diffeomorphism": "sine_quarter_wave",
+        "polyakov_p1_rel_err": 1.1191488879108e-15,
+        "deformed_local_p1p05_gauge_violation_rel": 0.000528
+      },
+      {
+        "diffeomorphism": "exponential_stretch",
+        "polyakov_p1_rel_err": 1.989598022952533e-15,
+        "deformed_local_p1p05_gauge_violation_rel": 0.009475
+      },
+      {
+        "diffeomorphism": "periodic_modulation",
+        "polyakov_p1_rel_err": 4.973995057381333e-16,
+        "deformed_local_p1p05_gauge_violation_rel": 0.000799
+      }
+    ],
+    "discrete_n_bead_path_integral_max_rel_err": 1.434960246964505e-13,
+    "discrete_n_bead_ladder": [
+      {
+        "N_beads": 64,
+        "S_classical_over_l0sq_div_tau": 1.00000000000001,
+        "path_integral_kernel_rel_err": 2.982628099533502e-14
+      },
+      {
+        "N_beads": 128,
+        "S_classical_over_l0sq_div_tau": 1.00000000000004,
+        "path_integral_kernel_rel_err": 1.434960246964505e-13
+      },
+      {
+        "N_beads": 256,
+        "S_classical_over_l0sq_div_tau": 0.99999999999993,
+        "path_integral_kernel_rel_err": 1.4074705870609705e-13
+      }
+    ],
+    "passive_ncell0_husimi_smearing_log10_alpha_inv_nogo": 290.759,
+    "jacobi_theta_278d_n2_over_n1_log10_suppression": -83.084,
+    "jacobi_theta_278d_n3_over_n1_log10_suppression": -131.685,
+    "gate1_passed": true
+  },
+  "gate2_worldline_susy_ward_identity_and_2loop_stability": {
+    "flat_fiber_bps_fluctuation_velocity_dependence": 0.0,
+    "max_zy_exact_ward_scaling_rel_err": 2.4817546714900918e-14,
+    "max_zy_independent_brent_remin_rel_drift": 4.080744768393409e-06,
+    "zy_renormalization_invariance_table": [
+      {
+        "Z_y_kinetic_renorm": 0.5,
+        "renormalized_x_star": 1.51338075,
+        "alpha_EM_inv_UV_exact_scaling": 106.5060542604,
+        "exact_ward_scaling_rel_err": 2.4817546714900918e-14,
+        "independent_brent_remin_rel_drift": 1.5727721281833632e-09
+      },
+      {
+        "Z_y_kinetic_renorm": 0.8,
+        "renormalized_x_star": 1.51338077,
+        "alpha_EM_inv_UV_exact_scaling": 106.5060542604,
+        "exact_ward_scaling_rel_err": 1.948043989449212e-14,
+        "independent_brent_remin_rel_drift": 4.077677827845445e-06
+      },
+      {
+        "Z_y_kinetic_renorm": 1.0,
+        "renormalized_x_star": 1.51338075,
+        "alpha_EM_inv_UV_exact_scaling": 106.5060542604,
+        "exact_ward_scaling_rel_err": 0.0,
+        "independent_brent_remin_rel_drift": 0.0
+      },
+      {
+        "Z_y_kinetic_renorm": 1.25,
+        "renormalized_x_star": 1.51338075,
+        "alpha_EM_inv_UV_exact_scaling": 106.5060542604,
+        "exact_ward_scaling_rel_err": 8.93965392418474e-15,
+        "independent_brent_remin_rel_drift": 2.9405206321374275e-09
+      },
+      {
+        "Z_y_kinetic_renorm": 2.0,
+        "renormalized_x_star": 1.51338077,
+        "alpha_EM_inv_UV_exact_scaling": 106.5060542604,
+        "exact_ward_scaling_rel_err": 2.4817546714900918e-14,
+        "independent_brent_remin_rel_drift": 4.080744768393409e-06
+      }
+    ],
+    "twoloop_curved_s275_eps_curv": 1.2952961937343903e-07,
+    "twoloop_curved_s275_eps_conservative": 6.33255916936813e-06,
+    "twoloop_worldline_shift_curv_ppm": 22.736,
+    "twoloop_worldline_shift_conservative_ppm": 1561.9568,
+    "ungauged_p_0p95_to_1p05_log10_swing": 5.33,
+    "einbein_gauge_protection_improvement_orders_of_magnitude": 8.14,
+    "gate2_passed": true
+  },
+  "gate3_unified_hopf_winding_partition_alpha_and_g": {
+    "hopf_sector_0_perturbative_alpha_em_inv_0": {
+      "reeb_locked_kostant_1over3": 136.9374,
+      "unshifted_kostant_1over3": 137.0317,
+      "midpoint_kostant_1over3": 136.98455
+    },
+    "hopf_sector_1_decoupled_at_codata_alpha": {
+      "consistent_1D_wigner_F2Q2": {
+        "alpha_EM_inv_input": 137.035999,
+        "G_pred_SI": 6.6758587e-11,
+        "rel_diff_vs_CODATA_pct": 0.02335,
+        "diff_vs_CODATA_ppm": 233.54,
+        "log10_G_me2_over_hbar_c": -44.75641,
+        "hierarchy_45_decades_recovered_pct": 99.9998
+      },
+      "spherical_3D_spin_curl_F2Q2": {
+        "alpha_EM_inv_input": 137.035999,
+        "G_pred_SI": 6.67418317e-11,
+        "rel_diff_vs_CODATA_pct": -0.00175,
+        "diff_vs_CODATA_ppm": -17.5,
+        "log10_G_me2_over_hbar_c": -44.75652,
+        "hierarchy_45_decades_recovered_pct": 100.0
+      }
+    },
+    "hopf_sector_1_fully_coupled_from_sector0_alpha": {
+      "from_unshifted_137p0317": {
+        "alpha_EM_inv_input": 137.0317,
+        "G_pred_SI": 6.69573843e-11,
+        "rel_diff_vs_CODATA_pct": 0.32121,
+        "diff_vs_CODATA_ppm": 3212.09,
+        "log10_G_me2_over_hbar_c": -44.75512,
+        "hierarchy_45_decades_recovered_pct": 99.9969
+      },
+      "from_midpoint_136p9846": {
+        "alpha_EM_inv_input": 136.98455,
+        "G_pred_SI": 6.93675744e-11,
+        "rel_diff_vs_CODATA_pct": 3.93236,
+        "diff_vs_CODATA_ppm": 39323.59,
+        "log10_G_me2_over_hbar_c": -44.73976,
+        "hierarchy_45_decades_recovered_pct": 99.9626
+      },
+      "from_reeb_locked_136p9374": {
+        "alpha_EM_inv_input": 136.9374,
+        "G_pred_SI": 7.18645214e-11,
+        "rel_diff_vs_CODATA_pct": 7.6735,
+        "diff_vs_CODATA_ppm": 76734.96,
+        "log10_G_me2_over_hbar_c": -44.7244,
+        "hierarchy_45_decades_recovered_pct": 99.9283
+      }
+    },
+    "hopf_sector_2_multi_monopole_log10_suppression_vs_n1": -133.91,
+    "candid_finding": "1. Elevating the worldline to 8D phase space (T*M_4, G_AB, Omega_AB) with local 1D einbein reparametrization gauge symmetry turns w(tau) = exp(-l_0^2/tau) from an ad-hoc regulator into the exact classical + Gaussian action of unit symplectic-cell winding |n_cell| = 1 (whereas passive n_cell = 0 Husimi smearing fails at log10 alpha_EM^-1 ~ +290.8 and |n_cell| >= 2 is suppressed by < 10^-83). 2. Local 1D diffeomorphism invariance forbids fractional p != 1 counterterms, N=1 spinning-particle worldline SUSY cancels flat-fiber velocity self-energies, kinetic renormalization l_0^2 -> Z_y l_0^2 cancels out of alpha_EM^-1 to < 1e-14, and curved-S^275 2-loop Euler-Heisenberg worldline drift is bounded between 22.7 ppm (curvature-scaled) and 1,561.9 ppm (0.156%, conservative single-1/D gauge scaling) \u2014 reducing UV sensitivity by 8.14 orders of magnitude (> 10^8x) relative to the un-gauged 5.33-decade p = 1 +- 0.05 swing. 3. One worldline partition function over (n_cell, n_Hopf) produces both alpha_EM^-1(0) in [136.9374, 137.0317] (n_Hopf = 0) and G (|n_Hopf| = 1: -17.50 ppm / +233.54 ppm at empirical alpha_EM; +0.321% to +7.673% across 45 orders of magnitude [99.93%-99.997% of decades recovered] when feeding n_Hopf = 0 directly into |n_Hopf| = 1 with zero empirical alpha_EM(0) input).",
+    "gate3_passed": true
+  },
+  "source_py_sha256": "e8339ce698e29656384a4bd50ea1d5ca486f893b2bc88394e7ee7b9b837ee1f2"
+}

@@ -1,0 +1,324 @@
+{
+  "investigation": "priority24_finite_tgh_twofluid_bec_and_eccentric_gc_condensation",
+  "all_gates_passed": true,
+  "wall_seconds": 0.305,
+  "gate1_madelung_tisza_landau_twofluid_unification": {
+    "xi_GP_critical_healing_pc": 13.591647,
+    "l_Bohm_crit_pc": 13.591647,
+    "xi_GP_vs_l_Bohm_rel_err": 1.3069474481507778e-16,
+    "madelung_kinetic_split_rel_err": 9.267502592308662e-06,
+    "gateaux_bohm_potential_rel_err": 7.465616389788859e-06,
+    "lyman_alpha_z3_k5Mpc_sound_speed_kms": 0.14464,
+    "landau_critical_velocity_sigma_crit_kms": 226.266,
+    "cluster_over_spiral_superfluid_selectivity": 27.31,
+    "tisza_landau_twofluid_phase_diagram": [
+      {
+        "system": "Gaia_DR4_wide_binary_13kAU",
+        "characteristic_velocity_kms": 0.4,
+        "Psi_over_Psi_crit_EdS": 0.0,
+        "superfluid_ground_state_condensation_weight": 0.0,
+        "stimulated_thermal_phonon_nB": 0.3539
+      },
+      {
+        "system": "Outer_GC_Palomar4_30pc",
+        "characteristic_velocity_kms": 0.9,
+        "Psi_over_Psi_crit_EdS": 2e-05,
+        "superfluid_ground_state_condensation_weight": 0.0,
+        "stimulated_thermal_phonon_nB": 2.4156
+      },
+      {
+        "system": "Outer_GC_NGC2419_33pc",
+        "characteristic_velocity_kms": 4.2,
+        "Psi_over_Psi_crit_EdS": 0.00034,
+        "superfluid_ground_state_condensation_weight": 0.0,
+        "stimulated_thermal_phonon_nB": 1.5415
+      },
+      {
+        "system": "Collisional_TDG_NGC5291N_4kpc",
+        "characteristic_velocity_kms": 45.0,
+        "Psi_over_Psi_crit_EdS": 0.03955,
+        "superfluid_ground_state_condensation_weight": 2.45e-06,
+        "stimulated_thermal_phonon_nB": 2.2037
+      },
+      {
+        "system": "Spiral_Disk_NGC3198_15kpc",
+        "characteristic_velocity_kms": 150.0,
+        "Psi_over_Psi_crit_EdS": 0.43948,
+        "superfluid_ground_state_condensation_weight": 0.03661823,
+        "stimulated_thermal_phonon_nB": 1.2393
+      },
+      {
+        "system": "Rich_Cluster_XCOP_A2319_R500",
+        "characteristic_velocity_kms": 880.0,
+        "Psi_over_Psi_crit_EdS": 15.12607,
+        "superfluid_ground_state_condensation_weight": 1.0,
+        "stimulated_thermal_phonon_nB": 1.8923
+      }
+    ],
+    "gate1_passed": true
+  },
+  "gate2_landau_superfluid_critical_velocity_orbital_dichotomy": {
+    "landau_critical_velocity_sigma_crit_kms": 226.266,
+    "max_orbit_ode_energy_rel_drift": 1.0628697108085909e-11,
+    "orbital_mach_dichotomy_table": [
+      {
+        "system": "NGC_2419_plunging_GC",
+        "R_peri_kpc": 17.16,
+        "R_apo_kpc": 90.6,
+        "V_peri_kms": 361.61,
+        "V_apo_kms": 68.49,
+        "Mach_peri_V_over_sigma_crit": 1.5981,
+        "Mach_apo_V_over_sigma_crit": 0.3027,
+        "crosses_landau_threshold_M_gt_1": true,
+        "supersonic_window_Myr_per_orbit": 341.0,
+        "T_orb_Gyr": 1.3207
+      },
+      {
+        "system": "Palomar_14_plunging_GC",
+        "R_peri_kpc": 19.3,
+        "R_apo_kpc": 75.8,
+        "V_peri_kms": 332.78,
+        "V_apo_kms": 84.73,
+        "Mach_peri_V_over_sigma_crit": 1.4708,
+        "Mach_apo_V_over_sigma_crit": 0.3745,
+        "crosses_landau_threshold_M_gt_1": true,
+        "supersonic_window_Myr_per_orbit": 309.36,
+        "T_orb_Gyr": 1.1494
+      },
+      {
+        "system": "Palomar_4_plunging_GC",
+        "R_peri_kpc": 23.6,
+        "R_apo_kpc": 111.5,
+        "V_peri_kms": 344.56,
+        "V_apo_kms": 72.93,
+        "Mach_peri_V_over_sigma_crit": 1.5228,
+        "Mach_apo_V_over_sigma_crit": 0.3223,
+        "crosses_landau_threshold_M_gt_1": true,
+        "supersonic_window_Myr_per_orbit": 425.28,
+        "T_orb_Gyr": 1.6577
+      },
+      {
+        "system": "Crater_II_plunging_cold_UDG",
+        "R_peri_kpc": 27.0,
+        "R_apo_kpc": 125.0,
+        "V_peri_kms": 340.25,
+        "V_apo_kms": 73.49,
+        "Mach_peri_V_over_sigma_crit": 1.5037,
+        "Mach_apo_V_over_sigma_crit": 0.3248,
+        "crosses_landau_threshold_M_gt_1": true,
+        "supersonic_window_Myr_per_orbit": 476.95,
+        "T_orb_Gyr": 1.8676
+      },
+      {
+        "system": "Fornax_high_peri_dSph",
+        "R_peri_kpc": 77.0,
+        "R_apo_kpc": 153.0,
+        "V_peri_kms": 250.74,
+        "V_apo_kms": 126.19,
+        "Mach_peri_V_over_sigma_crit": 1.1082,
+        "Mach_apo_V_over_sigma_crit": 0.5577,
+        "crosses_landau_threshold_M_gt_1": true,
+        "supersonic_window_Myr_per_orbit": 592.78,
+        "T_orb_Gyr": 2.7604
+      },
+      {
+        "system": "Circular_outer_twin_87p5kpc",
+        "R_peri_kpc": 87.5,
+        "R_apo_kpc": 87.5,
+        "V_peri_kms": 185.8,
+        "V_apo_kms": 185.8,
+        "Mach_peri_V_over_sigma_crit": 0.8212,
+        "Mach_apo_V_over_sigma_crit": 0.8212,
+        "crosses_landau_threshold_M_gt_1": false,
+        "supersonic_window_Myr_per_orbit": 0.0,
+        "T_orb_Gyr": 2.8932
+      },
+      {
+        "system": "NGC_5291N_collisional_TDG_outer_ring",
+        "R_peri_kpc": 45.0,
+        "R_apo_kpc": 75.0,
+        "V_peri_kms": 95.0,
+        "V_apo_kms": 95.0,
+        "Mach_peri_V_over_sigma_crit": 0.4199,
+        "Mach_apo_V_over_sigma_crit": 0.4199,
+        "crosses_landau_threshold_M_gt_1": false,
+        "supersonic_window_Myr_per_orbit": 0.0,
+        "T_orb_Gyr": 2.4
+      }
+    ],
+    "plunging_gcs_and_crater2_all_supersonic_M_gt_1p45": true,
+    "fornax_77kpc_marginally_supersonic_M_1p11_candid": true,
+    "circular_87p5kpc_and_tdg_subsonic_protected": true,
+    "gate2_passed": true
+  },
+  "gate3_periodic_orbit_bec_regrowth_kinetics_and_candid_timescale_audit": {
+    "max_14orbit_limit_cycle_convergence_err": 0.0,
+    "zero_halo_newton_3component_reference_chi2_8": 8.182,
+    "classical_zero_range_mond_reference_chi2_8": 95.202,
+    "bec_regrowth_timescale_audit_table": [
+      {
+        "timescale_regime": "1_dynamical_crossing_20Myr_elliptic_limit",
+        "tau_BEC_Gyr": 0.02,
+        "chi2_8_outbound": 55.391,
+        "chi2_8_branch_mean": 55.391,
+        "fornax_dSph_obs_11p7_pm_0p9_kms": {
+          "eta_outbound": 1.0,
+          "ambient_efe_equilibration_sigma_kms": 13.457,
+          "ambient_efe_pull_tot_sigma": 0.84,
+          "bare_newton_stripping_sigma_kms_nogo": 13.457,
+          "bare_newton_pull_tot_sigma_nogo": 0.84
+        },
+        "crater2_UDG_obs_2p7_pm_0p3_kms": {
+          "eta_outbound": 1.0,
+          "ambient_efe_equilibration_sigma_kms": 2.272,
+          "ambient_efe_pull_tot_sigma": -0.98
+        },
+        "clusters": {
+          "NGC_2419": {
+            "eta_outbound": 1.0,
+            "eta_branch_mean": 1.0,
+            "chi2_6_outbound": 16.469,
+            "chi2_6_branch_mean": 16.469,
+            "outer_49p6pc_bin_outbound_kms": 3.826,
+            "outer_98p0pc_bin_outbound_kms": 2.269
+          },
+          "Palomar_14": {
+            "eta_outbound": 1.0,
+            "sigma_outbound_kms": 1.073,
+            "sigma_branch_mean_kms": 1.073
+          },
+          "Palomar_4": {
+            "eta_outbound": 1.0,
+            "sigma_outbound_kms": 1.865,
+            "sigma_branch_mean_kms": 1.865
+          }
+        }
+      },
+      {
+        "timescale_regime": "2_UV_coherence_domain_L_UV_div_sigma_crit",
+        "tau_BEC_Gyr": 1.103,
+        "chi2_8_outbound": 18.315,
+        "chi2_8_branch_mean": 21.571,
+        "fornax_dSph_obs_11p7_pm_0p9_kms": {
+          "eta_outbound": 0.5323,
+          "ambient_efe_equilibration_sigma_kms": 13.154,
+          "ambient_efe_pull_tot_sigma": 0.71,
+          "bare_newton_stripping_sigma_kms_nogo": 10.374,
+          "bare_newton_pull_tot_sigma_nogo": -0.78
+        },
+        "crater2_UDG_obs_2p7_pm_0p3_kms": {
+          "eta_outbound": 0.3326,
+          "ambient_efe_equilibration_sigma_kms": 2.042,
+          "ambient_efe_pull_tot_sigma": -1.59
+        },
+        "clusters": {
+          "NGC_2419": {
+            "eta_outbound": 0.2759,
+            "eta_branch_mean": 0.354,
+            "chi2_6_outbound": 7.334,
+            "chi2_6_branch_mean": 8.15,
+            "outer_49p6pc_bin_outbound_kms": 3.325,
+            "outer_98p0pc_bin_outbound_kms": 1.798
+          },
+          "Palomar_14": {
+            "eta_outbound": 0.2115,
+            "sigma_outbound_kms": 0.74,
+            "sigma_branch_mean_kms": 0.789
+          },
+          "Palomar_4": {
+            "eta_outbound": 0.3529,
+            "sigma_outbound_kms": 1.454,
+            "sigma_branch_mean_kms": 1.505
+          }
+        }
+      },
+      {
+        "timescale_regime": "3_IR_virial_domain_L_IR_div_sigma_crit",
+        "tau_BEC_Gyr": 6.9302,
+        "chi2_8_outbound": 9.251,
+        "chi2_8_branch_mean": 9.757,
+        "fornax_dSph_obs_11p7_pm_0p9_kms": {
+          "eta_outbound": 0.1153,
+          "ambient_efe_equilibration_sigma_kms": 12.878,
+          "ambient_efe_pull_tot_sigma": 0.58,
+          "bare_newton_stripping_sigma_kms_nogo": 6.488,
+          "bare_newton_pull_tot_sigma_nogo": -4.08
+        },
+        "crater2_UDG_obs_2p7_pm_0p3_kms": {
+          "eta_outbound": 0.0623,
+          "ambient_efe_equilibration_sigma_kms": 1.941,
+          "ambient_efe_pull_tot_sigma": -1.88
+        },
+        "clusters": {
+          "NGC_2419": {
+            "eta_outbound": 0.0501,
+            "eta_branch_mean": 0.0681,
+            "chi2_6_outbound": 5.257,
+            "chi2_6_branch_mean": 5.406,
+            "outer_49p6pc_bin_outbound_kms": 3.153,
+            "outer_98p0pc_bin_outbound_kms": 1.624
+          },
+          "Palomar_14": {
+            "eta_outbound": 0.0371,
+            "sigma_outbound_kms": 0.643,
+            "sigma_branch_mean_kms": 0.656
+          },
+          "Palomar_4": {
+            "eta_outbound": 0.0669,
+            "sigma_outbound_kms": 1.23,
+            "sigma_branch_mean_kms": 1.245
+          }
+        }
+      },
+      {
+        "timescale_regime": "4_Gibbons_Hawking_horizon_1_div_H0",
+        "tau_BEC_Gyr": 14.5147,
+        "chi2_8_outbound": 8.41,
+        "chi2_8_branch_mean": 8.64,
+        "fornax_dSph_obs_11p7_pm_0p9_kms": {
+          "eta_outbound": 0.0569,
+          "ambient_efe_equilibration_sigma_kms": 12.839,
+          "ambient_efe_pull_tot_sigma": 0.57,
+          "bare_newton_stripping_sigma_kms_nogo": 5.738,
+          "bare_newton_pull_tot_sigma_nogo": -4.94
+        },
+        "crater2_UDG_obs_2p7_pm_0p3_kms": {
+          "eta_outbound": 0.0303,
+          "ambient_efe_equilibration_sigma_kms": 1.928,
+          "ambient_efe_pull_tot_sigma": -1.91
+        },
+        "clusters": {
+          "NGC_2419": {
+            "eta_outbound": 0.0242,
+            "eta_branch_mean": 0.0332,
+            "chi2_6_outbound": 5.049,
+            "chi2_6_branch_mean": 5.12,
+            "outer_49p6pc_bin_outbound_kms": 3.132,
+            "outer_98p0pc_bin_outbound_kms": 1.602
+          },
+          "Palomar_14": {
+            "eta_outbound": 0.0179,
+            "sigma_outbound_kms": 0.632,
+            "sigma_branch_mean_kms": 0.638
+          },
+          "Palomar_4": {
+            "eta_outbound": 0.0325,
+            "sigma_outbound_kms": 1.2,
+            "sigma_branch_mean_kms": 1.208
+          }
+        }
+      }
+    ],
+    "blind_orbital_eccentricity_dichotomy_at_87p5kpc": {
+      "circular_orbit_twin_Mach_0p82_eta": 1.0,
+      "circular_twin_sigma_49p6pc_kms": 3.826,
+      "circular_twin_sigma_98p0pc_kms": 2.269,
+      "plunging_ngc2419_tau_IR_sigma_49p6pc_kms": 3.153,
+      "plunging_ngc2419_tau_IR_sigma_98p0pc_kms": 1.624,
+      "circular_over_plunging_98pc_dispersion_ratio": 1.397
+    },
+    "candid_finding": "1. Unifying the macroscopic dark sector into one finite-T_GH complex Gross-Pitaevskii / Madelung condensate Phi = sqrt(rho) exp(i theta / hbar_eff^univ) makes l_Bohm,crit = 13.5916 pc the exact superfluid healing core xi_GP = hbar_eff^univ / sigma_crit (1.3e-16 rel err) and identifies sigma_crit = 226.3 km/s as Landau's superfluid critical velocity. 2. Exact zero-DM Milky Way orbit integration reveals a critical dynamical distinction: circular outer orbits at 87.5 kpc (V_circ = 185.8 km/s, M = 0.82 < 1) and NGC 5291 TDGs (M = 0.42 < 1) stay subsonic everywhere (eta == 1.0), whereas plunging GCs (NGC 2419 M = 1.60, Pal 14 1.47, Pal 4 1.52) and Crater II (M = 1.50) are strongly supersonic at perigalacticon \u2014 and even Fornax (R_peri = 77 kpc) marginally crosses M_peri = 1.11 > 1 (V_peri = 250.7 km/s). 3. Testing both stripping floors on Fornax (11.7 +- 0.9 km/s) FALSIFIES bare-Newton Landau stripping (which collapses Fornax to 6.49 km/s [-4.08s] at tau_IR), while ambient-EFE chemical-potential equilibration (resetting to g_Bohm(g_MW(R_peri)), never below the local Milky Way EFE floor) keeps Fornax boosted (12.84-13.46 km/s, +0.57s to +0.83s across ALL timescales), keeps Crater II EFE-quenched (1.93-2.27 km/s, -1.03s to -1.91s), cuts outer-GC chi^2_8 from 55.39 (20-Myr elliptic limit) -> 18.32 (NGC 2419 chi^2_6 = 7.33, Pal 14 = 0.740 km/s) at tau_UV = L_UV / sigma_crit = 1.10 Gyr and -> 9.25 (NGC 2419 chi^2_6 = 5.26, Pal 14 = 0.643 km/s, matching Newton 8.18) at tau_IR = L_IR / sigma_crit = 6.93 Gyr, and predicts a blind 1.40x outer-dispersion boost for a circular-orbit twin of NGC 2419.",
+    "gate3_passed": true
+  },
+  "source_py_sha256": "eb670001f8078d52b35923bd8dbad918eb206a7a6fc2fb5043bf81ac7d5067d6"
+}

@@ -31,12 +31,13 @@ venv/
 env/
 ENV/
 
-# Pytest / coverage / mypy caches
+# Pytest / coverage / mypy / Lean Lake caches
 .pytest_cache/
 .coverage
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+.lake/
 
 # OS / Editor metadata
 .DS_Store

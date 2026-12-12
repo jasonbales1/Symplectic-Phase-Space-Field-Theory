@@ -1,0 +1,369 @@
+{
+  "investigation": "priority26_3d_gpp_plunging_gc_vortex_shedding_pde",
+  "all_gates_passed": true,
+  "wall_seconds": 58.253,
+  "gate1_3d_gpp_bogoliubov_mach_cone_and_helmholtz_equivalence": {
+    "static_3d_gp_vs_helmholtz_grid_ladder": [
+      {
+        "grid_N3": "32^3",
+        "dx_in_xi_GP": 1.25,
+        "nonlinear_3d_gp_vs_helmholtz_rel_l2_err": 0.001557
+      },
+      {
+        "grid_N3": "48^3",
+        "dx_in_xi_GP": 0.8333,
+        "nonlinear_3d_gp_vs_helmholtz_rel_l2_err": 0.001557
+      },
+      {
+        "grid_N3": "64^3",
+        "dx_in_xi_GP": 0.625,
+        "nonlinear_3d_gp_vs_helmholtz_rel_l2_err": 0.001557
+      }
+    ],
+    "max_bogoliubov_fourier_conjugacy_rel_err": 9.241385473702063e-16,
+    "live_3d_48cubed_mach_flow_table": [
+      {
+        "regime": "NGC_5291N_TDG_subsonic",
+        "Mach_number": 0.42,
+        "cherenkov_mach_cone_half_angle_deg": null,
+        "wave_radiation_drag_coeff": 0.001382,
+        "fore_aft_mach_wake_variance_asymmetry": 1.113
+      },
+      {
+        "regime": "Circular_87p5kpc_twin_subsonic",
+        "Mach_number": 0.821,
+        "cherenkov_mach_cone_half_angle_deg": null,
+        "wave_radiation_drag_coeff": 0.011541,
+        "fore_aft_mach_wake_variance_asymmetry": 1.752
+      },
+      {
+        "regime": "Fornax_77kpc_peri_transonic",
+        "Mach_number": 1.108,
+        "cherenkov_mach_cone_half_angle_deg": 64.49,
+        "wave_radiation_drag_coeff": 0.295002,
+        "fore_aft_mach_wake_variance_asymmetry": 1.39
+      },
+      {
+        "regime": "NGC_2419_17kpc_peri_supersonic",
+        "Mach_number": 1.598,
+        "cherenkov_mach_cone_half_angle_deg": 38.74,
+        "wave_radiation_drag_coeff": 0.677658,
+        "fore_aft_mach_wake_variance_asymmetry": 9.238
+      }
+    ],
+    "supersonic_ngc2419_over_subsonic_tdg_drag_ratio": 490.35,
+    "gate1_passed": true
+  },
+  "gate2_microscopic_pitaevskii_identities_and_3d_grid_convergence": {
+    "gamma_P_2vertex_alpha_EM_sq": 5.3251359089880405e-05,
+    "gamma_P_S1_holonomy_alpha_EM_sq_div_2pi": 8.475217025516e-06,
+    "identity_alpha_sq_eq_lBohm_div_LUV_rel_err": 1.2725052832167296e-16,
+    "identity_alpha_sq_div_2pi_eq_lBohm_div_LIR_rel_err": 0.0,
+    "critical_well_clock_tau_2v_Gyr": 1.103,
+    "critical_well_clock_tau_S1_Gyr": 6.9302,
+    "all_8_known_gaia_dr3_outer_halo_gcs_supersonic": true,
+    "gaia_dr3_8_outer_gc_landau_mach_catalog": [
+      {
+        "cluster": "Eridanus",
+        "R_GC_kpc": 89.76,
+        "R_peri_kpc": 11.79,
+        "R_apo_kpc": 119.38,
+        "V_peri_kms": 425.59,
+        "Mach_peri": 1.8809,
+        "crosses_landau_threshold_M_gt_1": true,
+        "supersonic_window_Myr": 394.85
+      },
+      {
+        "cluster": "Pyxis",
+        "R_GC_kpc": 38.61,
+        "R_peri_kpc": 38.66,
+        "R_apo_kpc": 432.44,
+        "V_peri_kms": 408.72,
+        "Mach_peri": 1.8064,
+        "crosses_landau_threshold_M_gt_1": true,
+        "supersonic_window_Myr": 1380.76
+      },
+      {
+        "cluster": "NGC_2419",
+        "R_GC_kpc": 87.5,
+        "R_peri_kpc": 17.16,
+        "R_apo_kpc": 90.6,
+        "V_peri_kms": 361.61,
+        "Mach_peri": 1.5981,
+        "crosses_landau_threshold_M_gt_1": true,
+        "supersonic_window_Myr": 341.0
+      },
+      {
+        "cluster": "AM_1",
+        "R_GC_kpc": 120.27,
+        "R_peri_kpc": 24.32,
+        "R_apo_kpc": 127.61,
+        "V_peri_kms": 353.09,
+        "Mach_peri": 1.5605,
+        "crosses_landau_threshold_M_gt_1": true,
+        "supersonic_window_Myr": 472.59
+      },
+      {
+        "cluster": "Palomar_4",
+        "R_GC_kpc": 109.0,
+        "R_peri_kpc": 23.6,
+        "R_apo_kpc": 111.5,
+        "V_peri_kms": 344.56,
+        "Mach_peri": 1.5228,
+        "crosses_landau_threshold_M_gt_1": true,
+        "supersonic_window_Myr": 425.28
+      },
+      {
+        "cluster": "Palomar_14",
+        "R_GC_kpc": 71.0,
+        "R_peri_kpc": 19.3,
+        "R_apo_kpc": 75.8,
+        "V_peri_kms": 332.78,
+        "Mach_peri": 1.4708,
+        "crosses_landau_threshold_M_gt_1": true,
+        "supersonic_window_Myr": 309.36
+      },
+      {
+        "cluster": "Laevens_1_Crater",
+        "R_GC_kpc": 145.0,
+        "R_peri_kpc": 40.7,
+        "R_apo_kpc": 145.0,
+        "V_peri_kms": 310.78,
+        "Mach_peri": 1.3735,
+        "crosses_landau_threshold_M_gt_1": true,
+        "supersonic_window_Myr": 580.57
+      },
+      {
+        "cluster": "Palomar_3",
+        "R_GC_kpc": 98.17,
+        "R_peri_kpc": 44.63,
+        "R_apo_kpc": 112.67,
+        "V_peri_kms": 277.78,
+        "Mach_peri": 1.2277,
+        "crosses_landau_threshold_M_gt_1": true,
+        "supersonic_window_Myr": 480.49
+      }
+    ],
+    "ngc2419_3d_stimulated_radial_selectivity_at_alpha_sq": {
+      "core_eta_3d_outbound": 0.1083,
+      "outer_halo_eta_3d_outbound": 0.0017,
+      "grid_32cubed_chi2_6": 5.0996,
+      "grid_48cubed_chi2_6": 5.0926,
+      "grid_32_vs_48_chi2_rel_diff": 0.00138
+    },
+    "gate2_passed": true
+  },
+  "gate3_live_3d_gpp_orbital_limit_cycle_catalog_synthesis": {
+    "max_6orbit_3d_limit_cycle_mass_rel_drift": 0.0,
+    "elliptic_instantaneous_limit_reference_chi2_8": 55.391,
+    "newton_3component_reference_chi2_8": 8.182,
+    "elliptic_instantaneous_limit_reference_chi2_10_5clusters": 56.197,
+    "newton_3component_reference_chi2_10_5clusters": 14.383,
+    "live_3d_gpp_orbital_catalog_results": [
+      {
+        "microscopic_coupling_regime": "1_2vertex_UV_coupling_gamma_eq_alpha_EM_sq",
+        "gamma_P": 5.3251359089880405e-05,
+        "chi2_8_outbound": 8.912,
+        "chi2_8_branch_mean": 9.238,
+        "chi2_10_5clusters_outbound": 9.922,
+        "chi2_10_5clusters_branch_mean": 10.237,
+        "fornax_dSph_sigma_kms": 12.838,
+        "fornax_dSph_pull_tot_sigma": 0.57,
+        "crater2_UDG_sigma_kms": 1.918,
+        "crater2_UDG_pull_tot_sigma": -1.94,
+        "clusters": {
+          "NGC_2419": {
+            "eta_3d_core_outbound": 0.1083,
+            "eta_3d_outer_outbound": 0.0017,
+            "chi2_6_outbound": 5.093,
+            "chi2_6_branch_mean": 5.177,
+            "outer_49p6pc_bin_kms": 3.132,
+            "outer_98p0pc_bin_kms": 1.594
+          },
+          "Palomar_14": {
+            "eta_3d_outer_outbound": 0.0011,
+            "sigma_outbound_kms": 0.632,
+            "sigma_branch_mean_kms": 0.64
+          },
+          "Palomar_4": {
+            "eta_3d_outer_outbound": 0.0061,
+            "sigma_outbound_kms": 1.222,
+            "sigma_branch_mean_kms": 1.233
+          },
+          "Palomar_3": {
+            "R_peri_kpc": 44.63,
+            "Mach_peri": 1.2277,
+            "eta_3d_outer_outbound": 0.0002,
+            "obs_sigma_kms": 1.27,
+            "sigma_outbound_kms": 1.233,
+            "sigma_branch_mean_kms": 1.245,
+            "pull_outbound_sigma": -0.13
+          },
+          "Laevens_1_Crater": {
+            "R_peri_kpc": 40.7,
+            "Mach_peri": 1.3735,
+            "eta_3d_outer_outbound": 0.0141,
+            "obs_sigma_kms": 2.04,
+            "sigma_outbound_kms": 0.983,
+            "sigma_branch_mean_kms": 0.984,
+            "pull_outbound_sigma": -1.0
+          }
+        }
+      },
+      {
+        "microscopic_coupling_regime": "2_S1_holonomy_IR_coupling_gamma_eq_alpha_EM_sq_div_2pi",
+        "gamma_P": 8.475217025516e-06,
+        "chi2_8_outbound": 7.879,
+        "chi2_8_branch_mean": 7.934,
+        "chi2_10_5clusters_outbound": 8.98,
+        "chi2_10_5clusters_branch_mean": 9.032,
+        "fornax_dSph_sigma_kms": 12.837,
+        "fornax_dSph_pull_tot_sigma": 0.57,
+        "crater2_UDG_sigma_kms": 1.918,
+        "crater2_UDG_pull_tot_sigma": -1.94,
+        "clusters": {
+          "NGC_2419": {
+            "eta_3d_core_outbound": 0.0374,
+            "eta_3d_outer_outbound": 0.0003,
+            "chi2_6_outbound": 4.899,
+            "chi2_6_branch_mean": 4.914,
+            "outer_49p6pc_bin_kms": 3.116,
+            "outer_98p0pc_bin_kms": 1.584
+          },
+          "Palomar_14": {
+            "eta_3d_outer_outbound": 0.0002,
+            "sigma_outbound_kms": 0.622,
+            "sigma_branch_mean_kms": 0.624
+          },
+          "Palomar_4": {
+            "eta_3d_outer_outbound": 0.0009,
+            "sigma_outbound_kms": 1.18,
+            "sigma_branch_mean_kms": 1.182
+          },
+          "Palomar_3": {
+            "R_peri_kpc": 44.63,
+            "Mach_peri": 1.2277,
+            "eta_3d_outer_outbound": 0.0005,
+            "obs_sigma_kms": 1.27,
+            "sigma_outbound_kms": 1.223,
+            "sigma_branch_mean_kms": 1.225,
+            "pull_outbound_sigma": -0.16
+          },
+          "Laevens_1_Crater": {
+            "R_peri_kpc": 40.7,
+            "Mach_peri": 1.3735,
+            "eta_3d_outer_outbound": 0.0021,
+            "obs_sigma_kms": 2.04,
+            "sigma_outbound_kms": 0.941,
+            "sigma_branch_mean_kms": 0.942,
+            "pull_outbound_sigma": -1.04
+          }
+        }
+      }
+    ],
+    "circular_87p5kpc_twin_3d_pde_control": {
+      "eta_3d_outer_outbound": 1.0,
+      "circular_twin_98pc_sigma_kms": 2.269,
+      "plunging_ngc2419_2v_98pc_sigma_kms": 1.594,
+      "circular_over_plunging_98pc_ratio": 1.424
+    },
+    "candid_finding": "Solving the actual 3D time-dependent Gross-Pitaevskii-Poisson PDE with Paper III's zero-parameter self-interaction constant K_QC = 2 G_eff L_QC^2 / pi resolves Priority #24's tau_UV (18.32) vs. tau_IR (9.25) clock ambiguity across all 5 outer-halo globular clusters with spectroscopic velocity dispersions (NGC 2419, Palomar 14, Palomar 4, Palomar 3, and Laevens 1 / Crater): all 8 known distant Milky Way outer GCs cross M_peri > 1.22 on Gaia DR3 orbits, and 3D stimulated Bose selectivity quenches tenuous outer GC outskirts under BOTH gamma_P = alpha_EM^2 and gamma_P = alpha_EM^2 / (2 pi) while keeping Fornax boosted (+0.57s), Crater II cold, and the subsonic 87.5 kpc circular twin completely unstripped (eta_3D = 1.000, 1.42x outer dispersion split).",
+    "gate3_passed": true
+  },
+  "gate4_2025_2026_juno_t2k_nova_legend_lhc_pulls": {
+    "juno_2025_2026_first_reactor_confrontation": {
+      "reference": "JUNO Collaboration, arXiv:2511.14593 / Nature (June 2026), 59.1-day exposure",
+      "obs_sin2_theta_12": "0.3092 +- 0.0087",
+      "obs_delta_m21_sq_eV2": "(7.50 +- 0.12)e-5",
+      "canonical_7over27_sin2_theta_12_pred": 0.3184,
+      "canonical_7over27_sin2_theta_12_pull_sigma": 1.057,
+      "seesaw_SU4_dm21_sq_eV2": 7.3602e-05,
+      "seesaw_SU4_dm21_pull_sigma": -1.165,
+      "seesaw_SU4xSU2R_dm21_sq_eV2": 7.6291e-05,
+      "seesaw_SU4xSU2R_dm21_pull_sigma": 1.076,
+      "seesaw_midpoint_dm21_sq_eV2": 7.4946e-05,
+      "seesaw_midpoint_dm21_pull_sigma": -0.045,
+      "strictly_brackets_JUNO_dm21_sq": true
+    },
+    "t2k_nova_nature_oct2025_joint_confrontation": {
+      "reference": "T2K & NOvA Collaborations, Nature (Oct 2025) First Joint Oscillation Analysis",
+      "obs_sin2_theta_23_NO": "0.561 +0.021/-0.032 (upper octant preferred)",
+      "obs_delta_m32_sq_NO_eV2": "(2.43 +0.04/-0.03)e-3",
+      "obs_delta_CP_NO_3sigma_pi": [
+        -1.38,
+        0.3
+      ],
+      "canonical_7over27_sin2_theta_23_pred": 0.54558,
+      "canonical_7over27_sin2_theta_23_pull_sigma": -0.482,
+      "canonical_7over27_delta_CP_over_pi": -0.4354,
+      "inside_NO_3sigma_delta_CP_interval": true,
+      "seesaw_SU4_dm32_sq_eV2": 0.00242899,
+      "seesaw_SU4_dm32_pull_sigma": -0.034,
+      "seesaw_SU4xSU2R_dm32_sq_eV2_candid": 0.00251779,
+      "seesaw_SU4xSU2R_dm32_pull_sigma_candid": 2.195
+    },
+    "all_3_twisted_berry_regimes_angle_pulls": [
+      {
+        "twisted_berry_regime": "1_isospin_Berry_half_quantum_2over9_plus_8over243",
+        "sin2_theta_12_pred": 0.31887,
+        "pull_vs_JUNO_2025_2026_sigma": 1.111,
+        "sin2_theta_23_pred": 0.54489,
+        "upper_octant_confirmed": true,
+        "pull_vs_T2K_NOvA_Nature2025_sigma": -0.503,
+        "sin2_theta_13_pred": 0.02123,
+        "delta_CP_signed_deg": -78.34,
+        "delta_CP_over_pi": -0.4352,
+        "inside_T2K_NOvA_NO_3sigma_interval": true,
+        "m_betabeta_takagi_meV": 2.0293
+      },
+      {
+        "twisted_berry_regime": "2_StageA7_canonical_twisted_half_quantum_7over27",
+        "sin2_theta_12_pred": 0.3184,
+        "pull_vs_JUNO_2025_2026_sigma": 1.057,
+        "sin2_theta_23_pred": 0.54558,
+        "upper_octant_confirmed": true,
+        "pull_vs_T2K_NOvA_Nature2025_sigma": -0.482,
+        "sin2_theta_13_pred": 0.02191,
+        "delta_CP_signed_deg": -78.38,
+        "delta_CP_over_pi": -0.4354,
+        "inside_T2K_NOvA_NO_3sigma_interval": true,
+        "m_betabeta_takagi_meV": 1.9974
+      },
+      {
+        "twisted_berry_regime": "3_Kahler_projected_twisted_Berry_2over9_plus_50over1107",
+        "sin2_theta_12_pred": 0.31745,
+        "pull_vs_JUNO_2025_2026_sigma": 0.948,
+        "sin2_theta_23_pred": 0.54694,
+        "upper_octant_confirmed": true,
+        "pull_vs_T2K_NOvA_Nature2025_sigma": -0.439,
+        "sin2_theta_13_pred": 0.02327,
+        "delta_CP_signed_deg": -78.45,
+        "delta_CP_over_pi": -0.4358,
+        "inside_T2K_NOvA_NO_3sigma_interval": true,
+        "m_betabeta_takagi_meV": 1.9337
+      }
+    ],
+    "legend200_and_lhc_run3_2025_2026_checks": {
+      "LEGEND200_PRL2025_mbb_upper_limit_meV": [
+        75.0,
+        200.0
+      ],
+      "KamLAND_Zen800_mbb_upper_limit_meV": [
+        28.0,
+        122.0
+      ],
+      "spsft_NO_mbb_band_meV": [
+        1.2178,
+        4.0104
+      ],
+      "strictly_consistent_with_LEGEND200_and_KamLAND_Zen": true,
+      "m_sigma_MSbar_GeV": 66.3921,
+      "two_m_sigma_GeV": 132.7842,
+      "onshell_H125_to_sigmasigma_kinematically_closed": true,
+      "kappa_lambda_pred": 1.00371,
+      "inside_ATLAS_CMS_Run3_kappa_lambda_95CL": true
+    },
+    "gate4_passed": true
+  },
+  "source_py_sha256": "ed10b52623bc8fca80e12ad39fcdab5d37e2b54df8b4020949df34a4574da1a8"
+}

@@ -2,7 +2,7 @@
   "paper": "SPSFT Paper VI \u2014 Section 1",
   "title": "Internal Custodial SO(5) subset SO(10) Fiber on 10_H, Lorentz Commutation & Octant Potential",
   "section_passed": true,
-  "wall_seconds": 0.2958,
+  "wall_seconds": 0.2917,
   "checks": {
     "dim_clifford_grassmann_128_and_137_preserved": true,
     "internal_10H_fiber_commutes_identically_with_4d_lorentz": true,

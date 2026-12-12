@@ -2,11 +2,12 @@
   "paper": "SPSFT Paper VI \u2014 Section 10",
   "title": "Minimal 6x6 Spin(10) Type-I Seesaw NuFIT Closure & End-to-End Cross-Section Audit",
   "section_passed": true,
-  "wall_seconds": 37.4413,
+  "wall_seconds": 43.5617,
   "checks": {
     "narrowed_neutrino_band_exceeds_nufit_floor_and_predicts_null_nEXO_LEGEND": true,
     "zero_cross_section_scale_drift_and_zero_portal_destruction": true,
-    "end_to_end_derived_msigma_passes_bounce_sphaleron_and_pre_bbn_gates": true
+    "end_to_end_derived_msigma_passes_bounce_sphaleron_and_pre_bbn_gates": true,
+    "twisted_tm1_pmns_brackets_nufit6_reactor_and_matches_3angles_under_1sigma": true
   },
   "part_10A_patisalam_vd_and_nufit_oscillation_closure": {
     "seesaw_model": "Minimal 6x6 Spin(10) Type-I Majorana Seesaw (`48` Weyl spinors, zero extra steriles)",
@@ -93,6 +94,70 @@
       4.0104
     ]
   },
-  "source_py_sha256": "e73cc27058aba30a871779833467052015cebc5b208b2c84a7938a8fe329392b",
-  "archive_sha256": "29897f2ca02963dc69f106047778557cecb0218644bbf0e992959af3b64028b3"
+  "part_10C_twisted_tm1_pmns_mixing_and_cp_closure": {
+    "canonical_stage_a7_7over27": {
+      "berry_regime": "StageA7_canonical_twisted_half_quantum_7over27",
+      "psi_rad": 0.259259,
+      "sin2_theta_12": 0.3184,
+      "sin2_theta_23": 0.54559,
+      "sin2_theta_13": 0.02191,
+      "pull_th12_sigma": 0.95,
+      "pull_th23_sigma": -0.02,
+      "pull_th13_sigma": -0.58,
+      "rms_3angle_pull_sigma": 0.644,
+      "delta_CP_PMNS_deg": 281.62,
+      "J_CP_PMNS": -0.032892,
+      "m_betabeta_takagi_fixed_phase_meV": 1.9974
+    },
+    "sin2_theta_13_band_across_berry_regimes": [
+      0.02123,
+      0.02327
+    ],
+    "twisted_tm1_berry_regimes": [
+      {
+        "berry_regime": "isospin_Berry_half_quantum_62over243",
+        "psi_rad": 0.255144,
+        "sin2_theta_12": 0.31887,
+        "sin2_theta_23": 0.5449,
+        "sin2_theta_13": 0.02123,
+        "pull_th12_sigma": 0.99,
+        "pull_th23_sigma": -0.05,
+        "pull_th13_sigma": -1.77,
+        "rms_3angle_pull_sigma": 1.17,
+        "delta_CP_PMNS_deg": 281.66,
+        "J_CP_PMNS": -0.032416,
+        "m_betabeta_takagi_fixed_phase_meV": 2.0294
+      },
+      {
+        "berry_regime": "StageA7_canonical_twisted_half_quantum_7over27",
+        "psi_rad": 0.259259,
+        "sin2_theta_12": 0.3184,
+        "sin2_theta_23": 0.54559,
+        "sin2_theta_13": 0.02191,
+        "pull_th12_sigma": 0.95,
+        "pull_th23_sigma": -0.02,
+        "pull_th13_sigma": -0.58,
+        "rms_3angle_pull_sigma": 0.644,
+        "delta_CP_PMNS_deg": 281.62,
+        "J_CP_PMNS": -0.032892,
+        "m_betabeta_takagi_fixed_phase_meV": 1.9974
+      },
+      {
+        "berry_regime": "Kahler_projected_twisted_Berry_296over1107",
+        "psi_rad": 0.267389,
+        "sin2_theta_12": 0.31745,
+        "sin2_theta_23": 0.54695,
+        "sin2_theta_13": 0.02327,
+        "pull_th12_sigma": 0.87,
+        "pull_th23_sigma": 0.05,
+        "pull_th13_sigma": 1.81,
+        "rms_3angle_pull_sigma": 1.158,
+        "delta_CP_PMNS_deg": 281.55,
+        "J_CP_PMNS": -0.033825,
+        "m_betabeta_takagi_fixed_phase_meV": 1.9337
+      }
+    ]
+  },
+  "source_py_sha256": "e6977ca1395dcd5d5b0c315dc4549799c2cb2ad5ff2c943ca76118920cdd2a1b",
+  "archive_sha256": "0cc80c8e75c448558a30a22f52340436feec822151b53a22075f01e9e3b87fef"
 }

@@ -2,7 +2,7 @@
   "paper": "SPSFT Paper VI \u2014 Section 6",
   "title": "Microscopic Lambda_CP Matching & Candid Two-Epoch (B - L) + EWBG Continuity",
   "section_passed": true,
-  "wall_seconds": 0.0176,
+  "wall_seconds": 0.0142,
   "checks": {
     "perturbative_1loop_box_nogo_proven_explicitly": true,
     "so5_coset_tree_berry_phase_eliminates_loop_factor_with_zero_t0_edm": true,

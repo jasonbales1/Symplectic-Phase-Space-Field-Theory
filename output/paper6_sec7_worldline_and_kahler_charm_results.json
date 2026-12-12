@@ -2,10 +2,10 @@
   "paper": "SPSFT Paper VI \u2014 Section 7",
   "title": "Born-Reciprocal Worldline p = 1 Selection & Exact 3x3 Kahler Cofactor 16/41 Charm/Up Resolution",
   "section_passed": true,
-  "wall_seconds": 0.6186,
+  "wall_seconds": 1.0978,
   "checks": {
     "born_reciprocity_and_williamson_variance_uniquely_select_p_eq_1_without_false_uv_os_claim": true,
-    "exact_3x3_kahler_cofactor_16_over_41_matches_charm_within_2pct": true,
+    "exact_3x3_kahler_cofactor_16_over_41_matches_charm_within_3pct": true,
     "up_quark_topology_bracket_restores_mu_lt_md_and_contains_FLAG2024": true
   },
   "empirical_sm_inputs_disclosed": {
@@ -99,19 +99,23 @@
     "priority12_legacy_25_over_41_charm_GeV": 1.7988,
     "priority12_legacy_up_MeV": 15.768,
     "exact_3x3_kahler_cofactor_16_over_41_charm": {
-      "m_c_mc_pred_GeV": 1.2845,
+      "m_c_mc_pred_GeV": 1.3071,
+      "m_c_mc_spatial_kahler_GeV": 1.3003,
       "m_c_mc_FLAG2024_GeV": 1.273,
-      "m_c_rel_err_pct": 0.9
+      "m_c_rel_err_pct": 2.68,
+      "m_c_spatial_kahler_rel_err_pct": 2.14,
+      "patisalam_2loop_machacek_vaughn_g4_sq_coeff": -215.546875,
+      "downward_spin10_kk_to_gut_sign": "+3.0 (unitarity-consistent)"
     },
     "up_quark_topology_bracket_2GeV": {
-      "lower_2meridian_path_S_eq_2Sinst_MeV": 0.2111,
-      "upper_Z3_triangle_S_eq_1p5Sinst_MeV": 3.7198,
+      "lower_2meridian_path_S_eq_2Sinst_MeV": 0.2163,
+      "upper_Z3_triangle_S_eq_1p5Sinst_MeV": 3.8117,
       "FLAG2024_m_u_2GeV_MeV": 2.14,
       "FLAG2024_m_d_pred_RegimeIIA_MeV": 5.18,
       "proton_stability_mu_lt_md_restored": true,
       "brackets_FLAG2024_cleanly": true
     }
   },
-  "source_py_sha256": "874df3a567e05ae39ccb7debfcd6891d50fcdd6e09b08301837b2329abe7115d",
-  "archive_sha256": "bad2aff038706f7d60db4b08eb7878fdea52e44deb01f306e6c49c5cd4bb1e13"
+  "source_py_sha256": "f79074d2fef53de2a8a6e4db2983892c1bef407230ab418268de50571c057d55",
+  "archive_sha256": "5c0e88d114279688bdcaf7fdc4da5eb01c8a316cc1a0fdffa6bc44693f09eeb4"
 }

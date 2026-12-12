@@ -1,0 +1,150 @@
+{
+  "investigation": "priority21_schwinger_keldysh_horizon_drain_and_multicycle_tolman",
+  "all_gates_passed": true,
+  "wall_seconds": 0.302,
+  "gate1_schwinger_keldysh_greybody_vs_corpuscular_drain": {
+    "T_gibbons_hawking_inf_K": 2.204e-30,
+    "S_dS_horizon_over_kB": 3.2885e+122,
+    "bose_integral_1_over_240_quad_rel_err": 3.757411048965764e-13,
+    "greybody_dimensionless_I_s0_check": 0.0521444,
+    "greybody_photon_s1_over_geometric_optics": 2.514657,
+    "greybody_graviton_s2_over_geometric_optics": 0.3122962,
+    "greybody_total_s1_plus_s2_over_stefan_boltzmann": 1.413477,
+    "photon_to_graviton_greybody_power_ratio": 8.05,
+    "tau_smbh_1e11_Msun_hawking_yr": 2.0954e+100,
+    "tau_corpuscular_break_yr": 5.7477e+132,
+    "tau_stefan_boltzmann_geom_optics_yr": 3.4486e+134,
+    "tau_1loop_schwinger_keldysh_greybody_yr": 2.4398e+134,
+    "max_13p8Gyr_observable_vac_rel_drift_corpuscular": 2.401e-123,
+    "max_13p8Gyr_observable_vac_rel_drift_sk_greybody": 5.6562e-125,
+    "gate1_passed": true
+  },
+  "gate2_and_3_multicycle_tolman_vs_williamson_limit_cycle": {
+    "case_A_unreset_classical_tolman_5cycles": {
+      "williamson_uv_cell_reset_enabled": false,
+      "n_cycles_integrated": 5,
+      "max_rel_friedmann_bianchi_err_across_all_cycles": 0.004458413574711824,
+      "max_local_bounce_energy_conservation_rel_err": 0.0,
+      "cumulative_conformal_angle_chi_rad": 20.1294,
+      "cycles": [
+        {
+          "cycle": 1,
+          "a_max_turnaround": 22696.13339,
+          "a_min_uv_bounce": 0.07424355,
+          "delta_chi_rad": 6.038045,
+          "cycle_duration_over_tH0": 19164724.709,
+          "Omega_r_a4_at_bounce": 30.360256,
+          "S_rad_over_S_rad0_at_bounce": 13824.9398,
+          "max_rel_friedmann_bianchi_err": 4.351e-07
+        },
+        {
+          "cycle": 2,
+          "a_max_turnaround": 29421.91751,
+          "a_min_uv_bounce": 0.2291655,
+          "delta_chi_rad": 4.490663,
+          "cycle_duration_over_tH0": 21330785.43,
+          "Omega_r_a4_at_bounce": 2757.943704,
+          "S_rad_over_S_rad0_at_bounce": 406792.77154,
+          "max_rel_friedmann_bianchi_err": 6.8294e-05
+        },
+        {
+          "cycle": 3,
+          "a_max_turnaround": 144356.20995,
+          "a_min_uv_bounce": 0.7010038,
+          "delta_chi_rad": 3.311718,
+          "cycle_duration_over_tH0": 81632645.941,
+          "Omega_r_a4_at_bounce": 241479.955079,
+          "S_rad_over_S_rad0_at_bounce": 11643806.89262,
+          "max_rel_friedmann_bianchi_err": 0.00027095
+        },
+        {
+          "cycle": 4,
+          "a_max_turnaround": 1251160.05722,
+          "a_min_uv_bounce": 2.143665,
+          "delta_chi_rad": 3.159278,
+          "cycle_duration_over_tH0": 678633914.873,
+          "Omega_r_a4_at_bounce": 21116788.159945,
+          "S_rad_over_S_rad0_at_bounce": 332969977.54914,
+          "max_rel_friedmann_bianchi_err": 0.00027936
+        },
+        {
+          "cycle": 5,
+          "a_max_turnaround": 11556524.06349,
+          "a_min_uv_bounce": 6.555244,
+          "delta_chi_rad": 3.129663,
+          "cycle_duration_over_tH0": 6213349757.907,
+          "Omega_r_a4_at_bounce": 1846526278.981532,
+          "S_rad_over_S_rad0_at_bounce": 9521399747.23151,
+          "max_rel_friedmann_bianchi_err": 0.0044584
+        }
+      ]
+    },
+    "case_B_williamson_uv_symplectic_cell_reset_5cycles": {
+      "williamson_uv_cell_reset_enabled": true,
+      "n_cycles_integrated": 5,
+      "max_rel_friedmann_bianchi_err_across_all_cycles": 4.3509775924815005e-07,
+      "max_local_bounce_energy_conservation_rel_err": 1.164153221169304e-16,
+      "cumulative_conformal_angle_chi_rad": 30.1902,
+      "cycles": [
+        {
+          "cycle": 1,
+          "a_max_turnaround": 22696.13339,
+          "a_min_uv_bounce": 0.07424355,
+          "delta_chi_rad": 6.038045,
+          "cycle_duration_over_tH0": 19164724.709,
+          "Omega_r_a4_at_bounce": 30.360256,
+          "S_rad_over_S_rad0_at_bounce": 13824.9398,
+          "max_rel_friedmann_bianchi_err": 4.351e-07
+        },
+        {
+          "cycle": 2,
+          "a_max_turnaround": 22696.13339,
+          "a_min_uv_bounce": 0.07424355,
+          "delta_chi_rad": 6.038045,
+          "cycle_duration_over_tH0": 19164724.709,
+          "Omega_r_a4_at_bounce": 30.360256,
+          "S_rad_over_S_rad0_at_bounce": 13824.9398,
+          "max_rel_friedmann_bianchi_err": 4.351e-07
+        },
+        {
+          "cycle": 3,
+          "a_max_turnaround": 22696.13339,
+          "a_min_uv_bounce": 0.07424355,
+          "delta_chi_rad": 6.038045,
+          "cycle_duration_over_tH0": 19164724.709,
+          "Omega_r_a4_at_bounce": 30.360256,
+          "S_rad_over_S_rad0_at_bounce": 13824.9398,
+          "max_rel_friedmann_bianchi_err": 4.351e-07
+        },
+        {
+          "cycle": 4,
+          "a_max_turnaround": 22696.13339,
+          "a_min_uv_bounce": 0.07424355,
+          "delta_chi_rad": 6.038045,
+          "cycle_duration_over_tH0": 19164724.709,
+          "Omega_r_a4_at_bounce": 30.360256,
+          "S_rad_over_S_rad0_at_bounce": 13824.9398,
+          "max_rel_friedmann_bianchi_err": 4.351e-07
+        },
+        {
+          "cycle": 5,
+          "a_max_turnaround": 22696.13339,
+          "a_min_uv_bounce": 0.07424355,
+          "delta_chi_rad": 6.038045,
+          "cycle_duration_over_tH0": 19164724.709,
+          "Omega_r_a4_at_bounce": 30.360256,
+          "S_rad_over_S_rad0_at_bounce": 13824.9398,
+          "max_rel_friedmann_bianchi_err": 4.351e-07
+        }
+      ]
+    },
+    "tolman_strict_monotonic_amax_and_entropy_growth_verified": true,
+    "tolman_cycle5_vs_cycle1_amax_growth_factor": 509.1847,
+    "williamson_limit_cycle_amax_rel_drift_cycles_2_to_5": 0.0,
+    "williamson_limit_cycle_entropy_rel_drift_cycles_2_to_5": 0.0,
+    "williamson_limit_cycle_duration_rel_drift_cycles_2_to_5": 0.0,
+    "gate2_passed": true,
+    "gate3_passed": true
+  },
+  "source_py_sha256": "54ac51a6ca6cd4656982d5fb5bedb6c1f038396a34b5dc0aeb3122ed1baeb49f"
+}

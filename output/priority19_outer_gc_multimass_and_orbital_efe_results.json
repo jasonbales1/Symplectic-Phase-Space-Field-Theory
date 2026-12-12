@@ -1,0 +1,238 @@
+{
+  "investigation": "priority19_outer_gc_multimass_michie_king_and_orbital_efe",
+  "all_gates_passed": true,
+  "wall_seconds": 0.096,
+  "gate1_3component_multimass_and_virial_invariance": {
+    "l_bohm_crit_pc": 13.5916,
+    "mass_conservation_rel_err": 0.0,
+    "virial_global_los_anisotropy_invariance_rel_spread": 0.00011639129832973326,
+    "naive_radial_only_inflation_at_ra10pc": 1.3762,
+    "ngc2419_r_half_3d_pc": 33.01,
+    "ngc2419_spitzer_t_rh_Gyr": 60.61,
+    "ngc2419_newton_single_mass_chi2_6": 3.454,
+    "ngc2419_newton_3component_chi2_6": 5.759,
+    "ngc2419_newton_3component_inner2_chi2": 2.751,
+    "ngc2419_zero_range_mond_3component_static_apo_chi2_6": 23.875,
+    "ngc2419_zero_range_mond_3component_inner2_chi2": 1.765,
+    "ngc2419_bohm_spsft_3component_static_apo_chi2_6": 16.467,
+    "ngc2419_bohm_spsft_3component_inner2_chi2": 0.239,
+    "gate1_passed": true
+  },
+  "gate2_and_3_eccentric_gaia_orbits_and_3cluster_audit": {
+    "max_galactic_orbit_ode_energy_rel_drift": 1.95675701828635e-12,
+    "ngc2419_perigalacticon_jacobi_vs_obs_rt_rel_err_pct": 5.88,
+    "gaia_dr3_zero_dm_orbits_and_jacobi_radii": [
+      {
+        "cluster": "NGC_2419",
+        "D_now_kpc": 87.5,
+        "R_peri_kpc": 17.16,
+        "R_apo_kpc": 90.6,
+        "eccentricity": 0.6815,
+        "V_peri_kms": 361.61,
+        "V_apo_kms": 68.49,
+        "T_orb_full_Gyr": 1.3207,
+        "half_T_orb_flight_Gyr": 0.6603,
+        "pericenter_passage_timescale_Myr": 46.4,
+        "g_MW_peri_over_a0": 0.68761,
+        "g_MW_apo_over_a0": 0.10247,
+        "g_MW_orbit_time_avg_over_a0": 0.19767,
+        "ode_energy_conservation_rel_drift": 4.840473032540532e-13,
+        "spitzer_t_rh_Gyr": 60.61,
+        "t_rh_over_half_T_orb": 91.79,
+        "spitzer_memory_weight_exp_neg_dt_over_trh": 0.9892,
+        "r_Jacobi_perigalacticon_pred_pc": 201.99,
+        "r_Jacobi_circular_at_Dnow_pc": 647.79,
+        "r_tidal_observed_pc": 214.6
+      },
+      {
+        "cluster": "Palomar_14",
+        "D_now_kpc": 71.0,
+        "R_peri_kpc": 19.3,
+        "R_apo_kpc": 75.8,
+        "eccentricity": 0.5941,
+        "V_peri_kms": 332.78,
+        "V_apo_kms": 84.73,
+        "T_orb_full_Gyr": 1.1494,
+        "half_T_orb_flight_Gyr": 0.5747,
+        "pericenter_passage_timescale_Myr": 56.71,
+        "g_MW_peri_over_a0": 0.59431,
+        "g_MW_apo_over_a0": 0.12382,
+        "g_MW_orbit_time_avg_over_a0": 0.22076,
+        "ode_energy_conservation_rel_drift": 3.406033087129078e-13,
+        "spitzer_t_rh_Gyr": 13.38,
+        "t_rh_over_half_T_orb": 23.28,
+        "spitzer_memory_weight_exp_neg_dt_over_trh": 0.958,
+        "r_Jacobi_perigalacticon_pred_pc": 53.19,
+        "r_Jacobi_circular_at_Dnow_pc": 135.32,
+        "r_tidal_observed_pc": 116.0
+      },
+      {
+        "cluster": "Palomar_4",
+        "D_now_kpc": 109.0,
+        "R_peri_kpc": 23.6,
+        "R_apo_kpc": 111.5,
+        "eccentricity": 0.6506,
+        "V_peri_kms": 344.56,
+        "V_apo_kms": 72.93,
+        "T_orb_full_Gyr": 1.6577,
+        "half_T_orb_flight_Gyr": 0.8288,
+        "pericenter_passage_timescale_Myr": 66.97,
+        "g_MW_peri_over_a0": 0.46496,
+        "g_MW_apo_over_a0": 0.08243,
+        "g_MW_orbit_time_avg_over_a0": 0.15167,
+        "ode_energy_conservation_rel_drift": 1.95675701828635e-12,
+        "spitzer_t_rh_Gyr": 10.41,
+        "t_rh_over_half_T_orb": 12.56,
+        "spitzer_memory_weight_exp_neg_dt_over_trh": 0.9235,
+        "r_Jacobi_perigalacticon_pred_pc": 83.6,
+        "r_Jacobi_circular_at_Dnow_pc": 245.88,
+        "r_tidal_observed_pc": 102.8
+      }
+    ],
+    "outer_halo_3cluster_kinematics": {
+      "NGC_2419": {
+        "bins_pc": [
+          3.56,
+          8.65,
+          15.78,
+          27.49,
+          49.63,
+          97.98
+        ],
+        "sigma_obs_kms": [
+          6.99,
+          6.26,
+          4.84,
+          3.68,
+          2.55,
+          1.58
+        ],
+        "sigma_err_kms": [
+          1.15,
+          0.88,
+          0.68,
+          0.56,
+          0.52,
+          0.62
+        ],
+        "newton_3mass": {
+          "bins_kms": [
+            5.656,
+            5.217,
+            4.322,
+            3.183,
+            2.072,
+            1.028
+          ],
+          "chi2_6": 5.758
+        },
+        "zero_range_mond_static_apo": {
+          "bins_kms": [
+            7.663,
+            7.31,
+            6.476,
+            5.271,
+            3.919,
+            2.293
+          ],
+          "chi2_6": 23.878
+        },
+        "bohm_spsft_static_apo": {
+          "bins_kms": [
+            6.876,
+            6.681,
+            6.042,
+            5.035,
+            3.826,
+            2.269
+          ],
+          "chi2_6": 16.469
+        },
+        "bohm_spsft_orbit_time_avg_efe": {
+          "bins_kms": [
+            6.871,
+            6.674,
+            6.03,
+            5.017,
+            3.795,
+            2.217
+          ],
+          "chi2_6": 15.782
+        },
+        "bohm_spsft_spitzer_relaxation_efe": {
+          "bins_kms": [
+            6.677,
+            6.414,
+            5.665,
+            4.505,
+            3.121,
+            1.587
+          ],
+          "chi2_6": 4.952
+        },
+        "bohm_spsft_perigalacticon_quenched_efe": {
+          "bins_kms": [
+            6.673,
+            6.41,
+            5.659,
+            4.497,
+            3.113,
+            1.582
+          ],
+          "chi2_6": 4.859
+        }
+      },
+      "Palomar_14": {
+        "jordi2009_17star_obs_kms": "0.64 +- 0.15",
+        "baumgardt_hilker2018_obs_kms": "0.85 +- 0.25",
+        "gentile2010_16star_no_star15_obs_kms": "0.38 +- 0.12",
+        "newton_3mass_kms": 0.42,
+        "zero_range_mond_static_apo_kms": 1.229,
+        "bohm_spsft_static_apo_kms": 1.073,
+        "bohm_spsft_orbit_time_avg_efe_kms": 0.872,
+        "bohm_spsft_spitzer_relaxation_efe_kms": 0.627,
+        "bohm_spsft_perigalacticon_quenched_efe_kms": 0.621,
+        "pull_vs_jordi09_17star_sigma": {
+          "newton_3mass": -1.47,
+          "zero_range_mond_static_apo": 3.93,
+          "bohm_spsft_static_apo": 2.89,
+          "bohm_spsft_spitzer_relaxation": -0.09,
+          "bohm_spsft_peri_quenched": -0.13
+        },
+        "pull_vs_gentile10_16star_sigma_candid": {
+          "newton_3mass": 0.33,
+          "bohm_spsft_static_apo": 5.78,
+          "bohm_spsft_peri_quenched": 2.01
+        }
+      },
+      "Palomar_4": {
+        "frank2012_hires_obs_kms": "0.87 +- 0.18",
+        "newton_3mass_kms": 0.776,
+        "zero_range_mond_static_apo_kms": 2.216,
+        "bohm_spsft_static_apo_kms": 1.865,
+        "bohm_spsft_orbit_time_avg_efe_kms": 1.692,
+        "bohm_spsft_spitzer_relaxation_efe_kms": 1.194,
+        "bohm_spsft_perigalacticon_quenched_efe_kms": 1.171,
+        "pull_vs_frank12_sigma": {
+          "newton_3mass": -0.52,
+          "zero_range_mond_static_apo": 7.48,
+          "bohm_spsft_static_apo": 5.53,
+          "bohm_spsft_spitzer_relaxation": 1.8,
+          "bohm_spsft_peri_quenched": 1.67
+        }
+      }
+    },
+    "joint_8point_chi2_summary": {
+      "dof_data_points": 8,
+      "zero_halo_newton_3component_chi2_8": 8.182,
+      "classical_zero_range_mond_static_apo_chi2_8": 95.202,
+      "bohm_13p59pc_spsft_static_apo_upper_envelope_chi2_8": 55.391,
+      "bohm_13p59pc_spsft_orbit_time_avg_efe_chi2_8": 39.0,
+      "bohm_13p59pc_spsft_spitzer_relaxation_memory_chi2_8": 8.192,
+      "bohm_13p59pc_spsft_perigalacticon_quenched_lower_envelope_chi2_8": 7.67
+    },
+    "candid_finding": "1. Integrating the Gaia DR3 eccentric orbits of NGC 2419 (R_peri = 17.16 kpc), Palomar 14 (19.3 kpc), and Palomar 4 (23.6 kpc) inside the zero-DM Milky Way potential predicts NGC 2419's observed tidal radius r_t = 214.6 pc from perigalacticon stripping alone (r_J,peri = 202.0 pc, -5.88% vs. 647.8 pc for a circular orbit at 87.5 kpc) and shows t_rh / (0.5 T_orb) in [12.6, 91.8] >> 1. 2. Across all 8 kinematic points (6 NGC 2419 bins + Pal 14 + Pal 4), 13.59 pc Bohm healing + 3-component mass segregation alone reduces classical zero-range MOND's static-apogalacticon chi^2_8 from 95.20 -> 55.39 (Delta chi^2 = -39.81), while bracketing the non-equilibrium eccentric-orbit response transparently between the static collisionless apogalacticon upper envelope (chi^2_8 = 55.39, where outer NGC 2419 and Pal 4 remain +2.9 to +5.5 sigma warm) and the Spitzer collisional relaxation-lag / perigalacticon-quenched lower envelope (chi^2_8 = 8.19 to 7.67, chi^2/bin = 0.96, matching/beating 3-component zero-halo Newton chi^2_8 = 8.18 without dark matter).",
+    "gate2_and_3_passed": true
+  },
+  "source_py_sha256": "18f5b08441d08783d9428201de6419a2b1621767ee844a519fccfd5894de85fa"
+}

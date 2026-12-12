@@ -4,8 +4,15 @@
   "lambda_bare": 0.0,
   "omega_cdm_particle": 0.0,
   "k_dark_sector_parameters": 0,
+  "k_astrophysical_priors_disclosed": 4,
+  "astrophysical_priors_disclosure": {
+    "sparc_ups_disk_3p6_msun_lsun": 0.5,
+    "sparc_ups_bulge_3p6_msun_lsun": 0.7,
+    "sparc_per_galaxy_coherent_ml_scatter_ln_g": 0.18,
+    "xcop_nonthermal_hydrostatic_scatter_frac": 0.16
+  },
   "benchmark_passed": true,
-  "wall_seconds": 86.063,
+  "wall_seconds": 87.417,
   "checks": {
     "sector1_paper1_c2_strong_field_and_null_pocket_ok": true,
     "sector2_paper2_full_664bin_boltzmann_mcmc_and_chi_eq_ok": true,
@@ -24,6 +31,8 @@
     "earth_drop_tower_and_1au_efe_factor": 1.0,
     "earth_sun_saddle_null_distance_km": 258813.23,
     "earth_sun_saddle_pocket_halfwidth_m": 2.6113,
+    "earth_sun_saddle_zero_range_retired_by_gaia_dr4": true,
+    "earth_sun_saddle_bohm_healed_1mm_boost": 1.0,
     "earth_sun_saddle_1mm_boost": 30.7497,
     "acceleration_crossover_profile": [
       {
@@ -160,15 +169,22 @@
   },
   "sector3_paper3_unified_170_sparc_and_12_xcop": {
     "k_dark_halo_parameters": 0,
+    "k_astrophysical_priors_disclosed": 4,
+    "astrophysical_priors_disclosure": {
+      "sparc_ups_disk_3p6_msun_lsun": 0.5,
+      "sparc_ups_bulge_3p6_msun_lsun": 0.7,
+      "sparc_per_galaxy_coherent_ml_scatter_ln_g": 0.18,
+      "xcop_nonthermal_hydrostatic_scatter_frac": 0.16
+    },
     "mode_switches_used": 0,
     "sparc_170_quality_cut_summary": {
       "n_galaxies": 170,
       "n_radial_points": 3082,
       "max_condensate_over_baryon_ratio": 0.0008934308,
-      "max_deviation_from_pure_qumond_pct": 0.0836,
-      "fixed_ml_mean_residual_dex": -0.0155,
-      "fixed_ml_scatter_sd_dex": 0.1587,
-      "sherman_morrison_ml_marginalized_chi2_per_pt": 1.4188
+      "max_deviation_from_pure_qumond_pct": 4.00604,
+      "fixed_ml_mean_residual_dex": -0.0152,
+      "fixed_ml_scatter_sd_dex": 0.1586,
+      "sherman_morrison_ml_marginalized_chi2_per_pt": 1.4131
     },
     "xcop_12_clusters_multi_radius_summary": {
       "n_clusters": 12,
@@ -276,23 +292,9 @@
         }
       ]
     },
-    "sector3_passed": true,
-    "k_astrophysical_priors_disclosed": 4,
-    "astrophysical_priors_disclosure": {
-      "sparc_ups_disk_3p6_msun_lsun": 0.5,
-      "sparc_ups_bulge_3p6_msun_lsun": 0.7,
-      "sparc_per_galaxy_coherent_ml_scatter_ln_g": 0.18,
-      "xcop_nonthermal_hydrostatic_scatter_frac": 0.16
-    }
+    "sector3_passed": true
   },
   "figure_path": "output/fig115_spsft_papers1to3_boltzmann_mcmc_and_unified_rar_xcop.png",
-  "archive_sha256": "5b328dfea9f672ee0d5cc698ef5e467a2ca9fe63cc7c60269a7bf97c9386cbff",
-  "k_astrophysical_priors_disclosed": 4,
-  "astrophysical_priors_disclosure": {
-    "sparc_ups_disk_3p6_msun_lsun": 0.5,
-    "sparc_ups_bulge_3p6_msun_lsun": 0.7,
-    "sparc_per_galaxy_coherent_ml_scatter_ln_g": 0.18,
-    "xcop_nonthermal_hydrostatic_scatter_frac": 0.16
-  },
-  "source_py_sha256": "c6195db5932919190c7e5c6958b750e89c06b011a31c24de892a438186e0f043"
+  "archive_sha256": "6ea3a21cf01b7506cb6daafac1bbb2484f61a16ef50fdc1a60e256416228141c",
+  "source_py_sha256": "6c81450c7bccd4dfd0f1a01c4d90799c00fc6f1fc581372f7661028a51457dac"
 }

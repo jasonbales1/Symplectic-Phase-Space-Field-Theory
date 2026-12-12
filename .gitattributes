@@ -184,3 +184,9 @@ lean/lakefile.toml -text
 spsft/**/*.py -text
 future_research/*.py -text
 tests/*.py -text
+paper6_lean/** -text
+paper6_manuscript/** -text
+gaia_dr4_post_release_2026_12_02/** -text
+output/paper6_*.json -text
+output/priority*.json -text
+output/*.html -text

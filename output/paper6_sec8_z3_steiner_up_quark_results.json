@@ -2,11 +2,12 @@
   "paper": "SPSFT Paper VI \u2014 Section 8",
   "title": "Exact Z_3 Fermat-Torricelli Steiner Junction & Classical-to-1-Loop Up-Quark Mass Bracket",
   "section_passed": true,
-  "wall_seconds": 0.6446,
+  "wall_seconds": 3.2375,
   "checks": {
     "variational_fermat_torricelli_junction_and_analytic_hessian_verified": true,
     "full_classical_to_1loop_steiner_bracket_contains_FLAG2024_2p14MeV": true,
-    "geodesic_spray_vvm_jacobian_verified_and_midpoint_pulls_candidly_disclosed": true
+    "geodesic_spray_vvm_jacobian_verified_and_midpoint_pulls_candidly_disclosed": true,
+    "caustic_free_2d_cp2_spectral_and_kahler_diffusion_matches_FLAG2024_within_1sigma": true
   },
   "empirical_sm_inputs_disclosed": {
     "shared_8_sm_rg_boundary_inputs_from_section7": true,
@@ -32,54 +33,111 @@
   "up_quark_steiner_prescriptions": [
     {
       "prescription": "classical_Steiner_bare",
-      "m_c_mc_GeV": 1.2823,
-      "m_c_rel_err_vs_FLAG2024_pct": 0.73,
-      "m_u_2GeV_MeV": 1.1187,
-      "m_u_rel_err_vs_FLAG2024_pct": -47.72
+      "y_t_at_MGUT": 0.38342144,
+      "m_c_mc_GeV": 1.3049,
+      "m_c_rel_err_vs_FLAG2024_pct": 2.51,
+      "m_u_2GeV_MeV": 1.1463,
+      "m_u_rel_err_vs_FLAG2024_pct": -46.43
     },
     {
       "prescription": "Steiner_16over41_times_VVM_3legs",
-      "m_c_mc_GeV": 1.2826,
-      "m_c_rel_err_vs_FLAG2024_pct": 0.75,
-      "m_u_2GeV_MeV": 1.4175,
-      "m_u_rel_err_vs_FLAG2024_pct": -33.76
+      "y_t_at_MGUT": 0.38342144,
+      "m_c_mc_GeV": 1.3052,
+      "m_c_rel_err_vs_FLAG2024_pct": 2.53,
+      "m_u_2GeV_MeV": 1.4525,
+      "m_u_rel_err_vs_FLAG2024_pct": -32.12
     },
     {
       "prescription": "Steiner_2D_S2plus_modulus_ratio",
-      "m_c_mc_GeV": 1.2829,
-      "m_c_rel_err_vs_FLAG2024_pct": 0.77,
-      "m_u_2GeV_MeV": 1.7357,
-      "m_u_rel_err_vs_FLAG2024_pct": -18.89
+      "y_t_at_MGUT": 0.38342144,
+      "m_c_mc_GeV": 1.3054,
+      "m_c_rel_err_vs_FLAG2024_pct": 2.55,
+      "m_u_2GeV_MeV": 1.7786,
+      "m_u_rel_err_vs_FLAG2024_pct": -16.89
     },
     {
       "prescription": "Steiner_1channel_VVM_focusing",
-      "m_c_mc_GeV": 1.2833,
-      "m_c_rel_err_vs_FLAG2024_pct": 0.81,
-      "m_u_2GeV_MeV": 2.2648,
-      "m_u_rel_err_vs_FLAG2024_pct": 5.83
+      "y_t_at_MGUT": 0.38342144,
+      "m_c_mc_GeV": 1.3059,
+      "m_c_rel_err_vs_FLAG2024_pct": 2.58,
+      "m_u_2GeV_MeV": 2.3207,
+      "m_u_rel_err_vs_FLAG2024_pct": 8.44
     }
   ],
+  "part_8B_caustic_free_2d_cp2_spectral_and_kahler_diffusion": {
+    "cp2_heat_time_t_base": 0.05457749,
+    "uniform_trilinear_ratio_I123_over_I333": 0.00056591,
+    "uniform_effective_S_over_S_inst": 1.572656,
+    "spatial_3rdgen_kahler_ratio_R12": 0.00060068,
+    "spectral_and_kahler_diffusion_regimes": [
+      {
+        "prescription": "1_uniform_spectral_I223_I123_2L_MV_unitary_Spin10",
+        "y_t_at_MGUT": 0.38342144,
+        "m_c_mc_GeV": 1.3259,
+        "m_c_rel_err_vs_FLAG2024_pct": 4.16,
+        "m_u_2GeV_MeV": 1.8719,
+        "m_u_rel_err_vs_FLAG2024_pct": -12.53
+      },
+      {
+        "prescription": "2_geodesic_Delta22_spectral_I123_2L_MV_unitary_Spin10",
+        "y_t_at_MGUT": 0.38342144,
+        "m_c_mc_GeV": 1.3055,
+        "m_c_rel_err_vs_FLAG2024_pct": 2.56,
+        "m_u_2GeV_MeV": 1.9134,
+        "m_u_rel_err_vs_FLAG2024_pct": -10.59
+      },
+      {
+        "prescription": "3_L2_trilinear_spatial_3rdgen_Kahler_spread_2L_MV",
+        "y_t_at_MGUT": 0.38342144,
+        "m_c_mc_GeV": 1.3856,
+        "m_c_rel_err_vs_FLAG2024_pct": 8.84,
+        "m_u_2GeV_MeV": 1.9537,
+        "m_u_rel_err_vs_FLAG2024_pct": -8.71
+      },
+      {
+        "prescription": "4_geodesic_Delta22_spatial_3rdgen_Kahler_spread_2L_MV",
+        "y_t_at_MGUT": 0.38342144,
+        "m_c_mc_GeV": 1.2989,
+        "m_c_rel_err_vs_FLAG2024_pct": 2.04,
+        "m_u_2GeV_MeV": 2.1396,
+        "m_u_rel_err_vs_FLAG2024_pct": -0.02
+      }
+    ],
+    "spectral_2d_cp2_band_MeV": [
+      1.8719,
+      2.1396
+    ],
+    "spectral_2d_cp2_exact_midpoint_MeV": 2.0057,
+    "geodesic_Delta22_spatial_kahler_m_u_MeV": 2.1396,
+    "geodesic_Delta22_spatial_kahler_pull_vs_FLAG2024_sigma": -0.005,
+    "geodesic_Delta22_spatial_kahler_m_c_GeV": 1.2989
+  },
   "narrowed_summary": {
     "section7_wide_topology_span_MeV": [
       0.2111,
       3.7198
     ],
     "full_classical_to_1loop_steiner_band_MeV": [
-      1.1187,
-      2.2648
+      1.1463,
+      2.3207
     ],
-    "full_band_exact_midpoint_MeV": 1.6918,
-    "full_midpoint_pull_vs_FLAG2024_sigma": -5.6,
+    "full_band_exact_midpoint_MeV": 1.7335,
+    "full_midpoint_pull_vs_FLAG2024_sigma": -5.08,
     "section8_1loop_steiner_subband_MeV": [
-      1.4175,
-      2.2648
+      1.4525,
+      2.3207
     ],
-    "section8_1loop_exact_midpoint_MeV": 1.8412,
-    "section8_1loop_midpoint_pull_vs_FLAG2024_sigma": -3.74,
+    "section8_1loop_exact_midpoint_MeV": 1.8866,
+    "section8_1loop_midpoint_pull_vs_FLAG2024_sigma": -3.17,
+    "section8B_2d_cp2_spectral_and_kahler_band_MeV": [
+      1.8719,
+      2.1396
+    ],
+    "section8B_geodesic_Delta22_spatial_kahler_MeV": 2.1396,
     "FLAG2024_m_u_2GeV_MeV": 2.14,
     "FLAG2024_1sigma_MeV": 0.08,
-    "span_reduction_factor_full_band": 3.06
+    "span_reduction_factor_full_band": 2.99
   },
-  "source_py_sha256": "f139390d62569a82072e8dc34ad5307c34832f7b880f330beb8619e2d59fea2c",
-  "archive_sha256": "a06ed3a0ed6370692b0804fcec042b5f62ab3372f4098de033efe5df20ea6e6a"
+  "source_py_sha256": "814bd851ebc24560ea7bf8549e459fd65b975942418db273bd165f859c75adb0",
+  "archive_sha256": "1af6c4e64e3d7bcf83371f5de6472d7c2454d15f269ca81fe2b39cf92d6da737"
 }

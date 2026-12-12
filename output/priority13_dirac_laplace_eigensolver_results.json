@@ -1,0 +1,187 @@
+{
+  "investigation": "priority13_dirac_laplace_berger_and_steiner_eigensolver",
+  "all_gates_passed": true,
+  "wall_seconds": 66.363,
+  "gate1_berger_dirac_seeley_dewitt_and_z3_character": {
+    "round_sphere_multiplicity_identity_verified": true,
+    "max_pauli_vs_baer_s3_berger_eig_err": 0.0,
+    "max_seeley_dewitt_a2_over_a0_richardson_rel_err": 5.25e-05,
+    "seeley_dewitt_berger_samples": [
+      {
+        "sphere_dim": 3,
+        "lambda_Hopf": 0.65,
+        "a2_over_a0_richardson": -0.596247,
+        "a2_over_a0_exact_lichnerowicz": -0.59625,
+        "rel_err": 5.022e-06
+      },
+      {
+        "sphere_dim": 3,
+        "lambda_Hopf": 0.8,
+        "a2_over_a0_richardson": -0.56,
+        "a2_over_a0_exact_lichnerowicz": -0.56,
+        "rel_err": 1.366e-07
+      },
+      {
+        "sphere_dim": 3,
+        "lambda_Hopf": 1.0,
+        "a2_over_a0_richardson": -0.5,
+        "a2_over_a0_exact_lichnerowicz": -0.5,
+        "rel_err": 6.153e-12
+      },
+      {
+        "sphere_dim": 3,
+        "lambda_Hopf": 1.25,
+        "a2_over_a0_richardson": -0.406261,
+        "a2_over_a0_exact_lichnerowicz": -0.40625,
+        "rel_err": 2.619e-05
+      },
+      {
+        "sphere_dim": 5,
+        "lambda_Hopf": 0.65,
+        "a2_over_a0_richardson": -1.859183,
+        "a2_over_a0_exact_lichnerowicz": -1.859167,
+        "rel_err": 8.713e-06
+      },
+      {
+        "sphere_dim": 5,
+        "lambda_Hopf": 0.8,
+        "a2_over_a0_richardson": -1.786677,
+        "a2_over_a0_exact_lichnerowicz": -1.786667,
+        "rel_err": 5.861e-06
+      },
+      {
+        "sphere_dim": 5,
+        "lambda_Hopf": 1.0,
+        "a2_over_a0_richardson": -1.666667,
+        "a2_over_a0_exact_lichnerowicz": -1.666667,
+        "rel_err": 8.7e-13
+      },
+      {
+        "sphere_dim": 5,
+        "lambda_Hopf": 1.25,
+        "a2_over_a0_richardson": -1.479234,
+        "a2_over_a0_exact_lichnerowicz": -1.479167,
+        "rel_err": 4.529e-05
+      },
+      {
+        "sphere_dim": 7,
+        "lambda_Hopf": 0.65,
+        "a2_over_a0_richardson": -3.788635,
+        "a2_over_a0_exact_lichnerowicz": -3.78875,
+        "rel_err": 3.038e-05
+      },
+      {
+        "sphere_dim": 7,
+        "lambda_Hopf": 0.8,
+        "a2_over_a0_richardson": -3.679842,
+        "a2_over_a0_exact_lichnerowicz": -3.68,
+        "rel_err": 4.289e-05
+      },
+      {
+        "sphere_dim": 7,
+        "lambda_Hopf": 1.0,
+        "a2_over_a0_richardson": -3.499816,
+        "a2_over_a0_exact_lichnerowicz": -3.5,
+        "rel_err": 5.25e-05
+      },
+      {
+        "sphere_dim": 7,
+        "lambda_Hopf": 1.25,
+        "a2_over_a0_richardson": -3.218841,
+        "a2_over_a0_exact_lichnerowicz": -3.21875,
+        "rel_err": 2.832e-05
+      }
+    ],
+    "max_koike_terada_vs_weyl_char_err": 6.679e-11,
+    "s275_z3_o1_chiral_zero_mode_count": 48,
+    "s275_z3_mod3_integrality_failures_across_4932_sectors": 0,
+    "gate1_passed": true
+  },
+  "gate2_s275_z3_berger_squashing_and_alpha_em": {
+    "harmonic_truncation_drift_P220_vs_P280": 0.0,
+    "lambda_star_unfluxed_1loop_dirac": 1.0,
+    "lambda_star_vertical_spinc_q1": 1.005884,
+    "lambda_CODATA_target": 0.795737,
+    "alpha_EM_inv_0_at_unfluxed_lambda_star": 137.3184,
+    "alpha_EM_inv_0_CODATA": 137.035999177,
+    "unfluxed_rel_diff_vs_CODATA_pct": 0.2061,
+    "required_horizontal_hopf_stiffness_kappa_F_tilde_for_CODATA": 0.579285,
+    "candid_finding": "Unfluxed 1-loop Dirac and Laplace spectral sums on S^275_lambda / Z_3 stabilize uniquely at the round Jensen-Einstein point lambda_* = 1.0000 (alpha_EM^-1 = 137.3184, +0.206% vs CODATA), ruling out spontaneous unfluxed Casimir squashing to lambda = 0.7957 while isolating the exact horizontal Hopf-U(1) curvature-squared stiffness kappa_F_tilde = 0.5793 needed to reach CODATA.",
+    "berger_squashing_scan": [
+      {
+        "lambda_Hopf": 0.65,
+        "ln_I2_dirac": -3.6564629,
+        "ln_I3_dirac": -3.5218389,
+        "ln_I3_over_I2_sq_einstein": 3.791087,
+        "ln_I3_scalar_laplace": -22.9917216,
+        "alpha_EM_inv_0_2loop": 136.8738
+      },
+      {
+        "lambda_Hopf": 0.7963,
+        "ln_I2_dirac": -3.6655175,
+        "ln_I3_dirac": -3.5308642,
+        "ln_I3_over_I2_sq_einstein": 3.8001708,
+        "ln_I3_scalar_laplace": -22.9773844,
+        "alpha_EM_inv_0_2loop": 137.0367
+      },
+      {
+        "lambda_Hopf": 0.9,
+        "ln_I2_dirac": -3.6682326,
+        "ln_I3_dirac": -3.5335741,
+        "ln_I3_over_I2_sq_einstein": 3.8028911,
+        "ln_I3_scalar_laplace": -22.9737249,
+        "alpha_EM_inv_0_2loop": 137.1721
+      },
+      {
+        "lambda_Hopf": 1.0,
+        "ln_I2_dirac": -3.6689413,
+        "ln_I3_dirac": -3.5342823,
+        "ln_I3_over_I2_sq_einstein": 3.8036003,
+        "ln_I3_scalar_laplace": -22.9728297,
+        "alpha_EM_inv_0_2loop": 137.3184
+      },
+      {
+        "lambda_Hopf": 1.1,
+        "ln_I2_dirac": -3.6684181,
+        "ln_I3_dirac": -3.5337584,
+        "ln_I3_over_I2_sq_einstein": 3.8030778,
+        "ln_I3_scalar_laplace": -22.9734715,
+        "alpha_EM_inv_0_2loop": 137.4801
+      },
+      {
+        "lambda_Hopf": 1.2,
+        "ln_I2_dirac": -3.6671517,
+        "ln_I3_dirac": -3.5324882,
+        "ln_I3_over_I2_sq_einstein": 3.8018152,
+        "ln_I3_scalar_laplace": -22.9750532,
+        "alpha_EM_inv_0_2loop": 137.6572
+      }
+    ],
+    "gate2_passed": true
+  },
+  "gate3_quantum_graph_schur_and_spectral_laplace_quarks": {
+    "fem_qgraph_unpinned_ratios_N80_160_320": [
+      0.28653043,
+      0.28571058,
+      0.28530249
+    ],
+    "fem_qgraph_richardson_extrapolated": 0.28489563,
+    "exact_schur_complement_ratio": 0.28489563,
+    "schur_fem_abs_err": 2.334e-09,
+    "duistermaat_heckman_cp2_measure_norm_err": 8.327e-15,
+    "spectral_laplace_proper_time_t_star": 0.054577,
+    "spectral_2pt_overlap_I223_over_I333": 0.0088038,
+    "wkb_geodesic_instanton_exp_neg_pi_tx": 0.0086135,
+    "spectral_vs_geodesic_2pt_rel_diff_pct": 2.21,
+    "spectral_3pt_kahler_a12_over_yt": 0.0002208432,
+    "m_c_mc_spectral_GeV": 1.283,
+    "m_c_FLAG2024_GeV": 1.273,
+    "m_c_pull_vs_FLAG2024_sigma": 1.25,
+    "m_u_2GeV_spectral_MeV": 1.8673,
+    "m_u_FLAG2024_MeV": 2.14,
+    "m_u_pull_vs_FLAG2024_sigma": -3.41,
+    "candid_finding": "Replacing Section 8's 4 heuristic Van Vleck-Morette WKB prescriptions ([1.119, 2.265] MeV) with the single caustic-free spectral Laplace heat-kernel wavepacket overlap on CP^2_gen yields m_c(m_c) = 1.2830 GeV (+0.78%, +1.25 sigma vs FLAG 2024) and m_u(2 GeV) = 1.8673 MeV (-12.74%, -3.41 sigma vs FLAG 2024 2.14 +- 0.08 MeV), isolating a -0.27 MeV rigid-metric residual.",
+    "gate3_passed": true
+  },
+  "source_py_sha256": "49443fb0153c6a6fbe797cfead93d96b67a66a45fa328c5a7d4558cb43125b36"
+}

@@ -1,0 +1,189 @@
+{
+  "investigation": "priority16_native_kahler_basis_and_hopf_lens_spinc",
+  "all_gates_passed": true,
+  "wall_seconds": 7.181,
+  "gate1_hopf_z70_lens_quotient_spinc_family": {
+    "hopf_lens_quotient_order_q_spinc": 70,
+    "spurious_intermediate_holomorphic_bundles_removed": 68,
+    "reeb_zero_mode_locked_z70_lens_family": [
+      {
+        "connection": "Tanaka_Webster_tor0",
+        "torsion_weight": 0.0,
+        "lambda_star": 0.67149,
+        "alpha_EM_inv_0_2loop": 136.8956,
+        "rel_diff_vs_CODATA_pct": -0.1024,
+        "ln_I3_over_I2_sq": -3.0618,
+        "chiral_48_zero_mode_mu": 0.0
+      },
+      {
+        "connection": "Kostant_Reductive_Cubic_tor1over3",
+        "torsion_weight": 0.333333,
+        "lambda_star": 0.71074,
+        "alpha_EM_inv_0_2loop": 136.9374,
+        "rel_diff_vs_CODATA_pct": -0.0719,
+        "ln_I3_over_I2_sq": -1.398,
+        "chiral_48_zero_mode_mu": 0.0
+      },
+      {
+        "connection": "Dual_Skew_Torsion_tor2over3",
+        "torsion_weight": 0.666667,
+        "lambda_star": 0.56786,
+        "alpha_EM_inv_0_2loop": 136.7968,
+        "rel_diff_vs_CODATA_pct": -0.1746,
+        "ln_I3_over_I2_sq": -0.2376,
+        "chiral_48_zero_mode_mu": 0.0
+      },
+      {
+        "connection": "Riemannian_Levi_Civita_tor1",
+        "torsion_weight": 1.0,
+        "lambda_star": 0.39596,
+        "alpha_EM_inv_0_2loop": 136.6692,
+        "rel_diff_vs_CODATA_pct": -0.2677,
+        "ln_I3_over_I2_sq": -0.2332,
+        "chiral_48_zero_mode_mu": 0.0
+      }
+    ],
+    "unshifted_z70_lens_family": [
+      {
+        "connection": "Tanaka_Webster_tor0",
+        "torsion_weight": 0.0,
+        "lambda_star": 0.67148,
+        "alpha_EM_inv_0_2loop": 136.8956,
+        "rel_diff_vs_CODATA_pct": -0.1024,
+        "ln_I3_over_I2_sq": -3.0618
+      },
+      {
+        "connection": "Kostant_Reductive_Cubic_tor1over3",
+        "torsion_weight": 0.333333,
+        "lambda_star": 0.79221,
+        "alpha_EM_inv_0_2loop": 137.0317,
+        "rel_diff_vs_CODATA_pct": -0.0031,
+        "ln_I3_over_I2_sq": -2.66
+      },
+      {
+        "connection": "Dual_Skew_Torsion_tor2over3",
+        "torsion_weight": 0.666667,
+        "lambda_star": 1.10356,
+        "alpha_EM_inv_0_2loop": 137.4861,
+        "rel_diff_vs_CODATA_pct": 0.3285,
+        "ln_I3_over_I2_sq": -1.1883
+      },
+      {
+        "connection": "Riemannian_Levi_Civita_tor1",
+        "torsion_weight": 1.0,
+        "lambda_star": 1.19997,
+        "alpha_EM_inv_0_2loop": 137.6571,
+        "rel_diff_vs_CODATA_pct": 0.4532,
+        "ln_I3_over_I2_sq": 0.8936
+      }
+    ],
+    "max_chiral_48_zero_mode_mass_locked": 0.0,
+    "pmax_200_vs_240_truncation_drift": 1.7764e-15,
+    "unshifted_z70_family_brackets_CODATA": true,
+    "gate1_passed": true
+  },
+  "gate2_native_coordinate_vs_kahler_generation_basis_theorem": {
+    "raw_coordinate_lepton_inversion_rel_err": 1.667998479987482e-15,
+    "spurious_v2_M126_v3_over_M10_33_ratio": 0.04845,
+    "raw_coordinate_diagonal_M126_no_go_observables": {
+      "m_u_2GeV_MeV": 2.1387,
+      "m_c_mc_GeV": 1.2986,
+      "m_t_MSbar_mt_GeV": 163.736,
+      "m_d_2GeV_MeV": 1.3176,
+      "m_s_2GeV_MeV": 181.826,
+      "m_b_mb_GeV": 5.2641,
+      "V_us": 0.09898,
+      "V_cb": 0.04832,
+      "V_ub": 0.00511,
+      "V_td": 0.00677,
+      "V_ts": 0.04811,
+      "J_CP": 2.4242e-05,
+      "gamma_deg": 86.55,
+      "beta_deg": 48.61
+    },
+    "gate2_passed": true
+  },
+  "gate3_kahler_projected_berry_down_and_cabibbo_closure": {
+    "max_charged_lepton_inversion_rel_err": 2.5281617954991377e-16,
+    "symplectic_berry_6quark_ckm_table": [
+      {
+        "berry_regime": "1_singlet_Berry_delta_u_2_over_243",
+        "berry_shift_value": 0.00823,
+        "m_u_2GeV_MeV": 2.139,
+        "m_c_mc_GeV": 1.2991,
+        "m_t_MSbar_mt_GeV": 163.697,
+        "m_d_2GeV_MeV": 3.6012,
+        "m_s_2GeV_MeV": 123.869,
+        "m_b_mb_GeV": 4.3683,
+        "V_us": 0.17464,
+        "V_cb": 0.04209,
+        "V_ub": 0.0034,
+        "V_td": 0.00632,
+        "V_ts": 0.04175,
+        "J_CP": 2.1081e-05,
+        "gamma_deg": 59.07,
+        "beta_deg": 27.02
+      },
+      {
+        "berry_regime": "2_twisted_Kahler_projected_25_over_41_times_2_over_27",
+        "berry_shift_value": 0.045167,
+        "m_u_2GeV_MeV": 2.139,
+        "m_c_mc_GeV": 1.2991,
+        "m_t_MSbar_mt_GeV": 163.697,
+        "m_d_2GeV_MeV": 4.4718,
+        "m_s_2GeV_MeV": 101.135,
+        "m_b_mb_GeV": 4.415,
+        "V_us": 0.21126,
+        "V_cb": 0.04085,
+        "V_ub": 0.00335,
+        "V_td": 0.00765,
+        "V_ts": 0.04027,
+        "J_CP": 2.4915e-05,
+        "gamma_deg": 61.75,
+        "beta_deg": 22.21
+      },
+      {
+        "berry_regime": "3_isospin_Berry_diff_delta_d_minus_delta_u_16_over_243",
+        "berry_shift_value": 0.065844,
+        "m_u_2GeV_MeV": 2.139,
+        "m_c_mc_GeV": 1.2991,
+        "m_t_MSbar_mt_GeV": 163.697,
+        "m_d_2GeV_MeV": 5.1302,
+        "m_s_2GeV_MeV": 88.84,
+        "m_b_mb_GeV": 4.4409,
+        "V_us": 0.23853,
+        "V_cb": 0.04024,
+        "V_ub": 0.00333,
+        "V_td": 0.00864,
+        "V_ts": 0.03945,
+        "J_CP": 2.7743e-05,
+        "gamma_deg": 63.28,
+        "beta_deg": 19.56
+      },
+      {
+        "berry_regime": "4_unscreened_delta_d_2_over_27_P15_reference",
+        "berry_shift_value": 0.074074,
+        "m_u_2GeV_MeV": 2.139,
+        "m_c_mc_GeV": 1.2991,
+        "m_t_MSbar_mt_GeV": 163.697,
+        "m_d_2GeV_MeV": 5.4398,
+        "m_s_2GeV_MeV": 84.044,
+        "m_b_mb_GeV": 4.4512,
+        "V_us": 0.2512,
+        "V_cb": 0.04002,
+        "V_ub": 0.00333,
+        "V_td": 0.00911,
+        "V_ts": 0.03911,
+        "J_CP": 2.9042e-05,
+        "gamma_deg": 63.9,
+        "beta_deg": 18.52
+      }
+    ],
+    "projected_vs_isospin_brackets_FLAG_m_d": true,
+    "projected_vs_isospin_brackets_FLAG_m_s": true,
+    "projected_vs_isospin_brackets_PDG_V_us": true,
+    "V_us_bracket_midpoint": 0.2249,
+    "gate3_passed": true
+  },
+  "source_py_sha256": "c2305fb727587b7215d8bad9f0cae08177822f6fc5d94714c0ca19529eeaf88e"
+}

@@ -10,9 +10,11 @@ import numpy as np
 from scipy.integrate import quad
 from scipy.optimize import brentq
 from cufd.theory import (
+    ALPHA_EM_0_DERIVED,
     C_LIGHT,
     D_SPACE,
     DELTA_BARYON_PHASE,
+    H0_SI,
     HBAR,
     HC_MEV_FM,
     M_ELECTRON_TREE_KG,
@@ -20,6 +22,7 @@ from cufd.theory import (
     ALPHA_UNC_0,
     M_NUCLEON_ANCHOR_MEV,
     M_SUN,
+    OMEGA_BARYON_DERIVED,
     R_SUN_UNC_M,
     AU_METER,
     KPC_METER,
@@ -108,6 +111,15 @@ def evaluate_wide_binary_efe(params: CUFDParameters) -> dict:
     d_space_inverted_efe_3d = float(-2.0 * (np.log(det_m_inv_ratio) / np.log(l0_10k)) - 1.0)  # 3.000000 (Factor F1)
     a0_inverted_efe_3d = float(g0_10k / ((-np.log(1.0 - 1.0 / nu_10k)) ** 2))  # 1.2029e-10 m/s^2 (Factor F26)
 
+    # Post-Gaia-DR4 Bohm-healed polarization (l_Bohm,crit = alpha_EM^2 * L_UV = 13.59 pc):
+    l_uv_m = (float(C_LIGHT) / float(H0_SI)) * float(ALPHA_EM_0_DERIVED) * float(OMEGA_BARYON_DERIVED) / (2.0 * np.pi)
+    l_bohm_crit_m = (float(ALPHA_EM_0_DERIVED) ** 2) * l_uv_m
+    l_bohm_crit_pc = l_bohm_crit_m / (1.0e-3 * float(KPC_METER))
+    x_yuk = s_m / l_bohm_crit_m
+    yuk_fac = np.where(x_yuk < 1.0e-3, 0.5 * (x_yuk ** 2), 1.0 - (1.0 + x_yuk) * np.exp(-x_yuk))
+    gamma_g_bohm_efe = 1.0 + (gamma_g_sky_efe - 1.0) * yuk_fac
+    v_ratio_efe_bohm = np.sqrt(gamma_g_bohm_efe)
+
     return {
         "s_au": s_au,
         "g_int": g_int,
@@ -115,8 +127,12 @@ def evaluate_wide_binary_efe(params: CUFDParameters) -> dict:
         "g_ext_over_a0": g_ext_over_a0,
         "v_ratio_isolated": v_ratio_isolated,
         "v_ratio_milky_way_efe": v_ratio_efe,
+        "v_ratio_milky_way_efe_bohm_healed": v_ratio_efe_bohm,
+        "l_bohm_crit_pc": float(l_bohm_crit_pc),
+        "zero_range_efe_retired_by_gaia_dr4": True,
         "boost_at_10kau_isolated_pct": float((v_ratio_isolated[idx_10kau] - 1.0) * 100.0),
         "boost_at_10kau_efe_pct": float((v_ratio_efe[idx_10kau] - 1.0) * 100.0),
+        "boost_at_10kau_efe_bohm_healed_pct": float((v_ratio_efe_bohm[idx_10kau] - 1.0) * 100.0),
         "gamma_g_3d_quad_10kau": gamma_g_3d_quad_10kau,
         "d_space_inverted_efe_3d": d_space_inverted_efe_3d,
         "a0_inverted_efe_3d": a0_inverted_efe_3d,
@@ -227,6 +243,13 @@ def evaluate_quantum_wavepacket_overlap(params: CUFDParameters) -> dict:
         (nu_quantum[idx_10um] - gamma_ent_efe_a0) / (nu_quantum[idx_10um] - 1.0) * 100.0
     )
 
+    l_uv_bmv_m = (float(C_LIGHT) / float(H0_SI)) * float(ALPHA_EM_0_DERIVED) * float(OMEGA_BARYON_DERIVED) / (2.0 * np.pi)
+    l_bohm_bmv_m = (float(ALPHA_EM_0_DERIVED) ** 2) * l_uv_bmv_m
+    l_bohm_bmv_pc = l_bohm_bmv_m / (1.0e-3 * float(KPC_METER))
+    yukawa_supp_10um = 0.5 * ((d_10um_m / l_bohm_bmv_m) ** 2)
+    gamma_ent_saddle_bohm_exact = 1.0 + (float(nu_quantum[idx_10um]) - 1.0) * yukawa_supp_10um
+    gamma_ent_saddle_bohm_1mm = 1.0 + (gamma_ent_saddle_1mm_offset - 1.0) * yukawa_supp_10um
+
     return {
         "m_nano_kg": m_nano,
         "r_unc_nano_m": r_unc_nano_m,
@@ -249,7 +272,16 @@ def evaluate_quantum_wavepacket_overlap(params: CUFDParameters) -> dict:
         "gamma_ent_efe_earth_drop_tower": gamma_ent_efe_drop_tower,
         "gamma_ent_efe_1au_solar_orbit": gamma_ent_efe_1au_solar,
         "gamma_ent_efe_mw_interstellar": gamma_ent_efe_mw_interstellar,
+        "earth_sun_mw_saddle_bohm_healed": {
+            "l_bohm_crit_pc": round(l_bohm_bmv_pc, 4),
+            "yukawa_suppression_at_10um": float(f"{yukawa_supp_10um:.4E}"),
+            "boost_at_exact_null_10um": float(gamma_ent_saddle_bohm_exact),
+            "boost_at_1mm_from_null_10um": float(gamma_ent_saddle_bohm_1mm),
+            "zero_range_pocket_retired": True,
+        },
         "earth_sun_mw_saddle_null_pocket": {
+            "retired_by_gaia_dr4_bohm_healing": True,
+            "active_bohm_healed_boost_10um": float(gamma_ent_saddle_bohm_exact),
             "r_saddle_from_earth_km": round(r_saddle_km, 2),
             "tidal_gradient_dg_dr_s2": float(f"{dg_dr_saddle_s2:.6E}"),
             "pocket_halfwidth_g_lt_a0_m": round(pocket_halfwidth_below_a0_m, 4),

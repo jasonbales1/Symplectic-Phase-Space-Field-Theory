@@ -1,0 +1,101 @@
+{
+  "investigation": "priority14_kahler_spinc_spin10_berger_and_2loop_ps_quarks",
+  "all_gates_passed": true,
+  "wall_seconds": 81.964,
+  "gate1_tanaka_webster_embedding_and_fermion_dominance": {
+    "q_spinc_chiral_hopf_charge": 70,
+    "tanaka_webster_m70_slice_vs_stage2b_mismatches": 0,
+    "graviton_279D_polarizations": 38502,
+    "spin10_45_vector_279D_polarizations": 12465,
+    "total_bosonic_polarizations": 50967,
+    "log10_spin275_fermion_over_boson_fiber_rank": 36.5338,
+    "ln_I3_bos_total_at_lambda1": -12.133896,
+    "boson_to_fermion_casimir_amplitude_ratio": 0.00018418,
+    "gate1_passed": true
+  },
+  "gate2_canonical_sasakian_torsion_family": {
+    "cp137_base_endpoint_alpha_EM_inv_0": 136.5485,
+    "s275_round_endpoint_alpha_EM_inv_0": 137.3184,
+    "canonical_sasakian_connection_minima": [
+      {
+        "connection": "Tanaka_Webster_untwisted_tor0",
+        "torsion_weight": 0.0,
+        "lambda_star": 0.43673,
+        "alpha_EM_inv_0_2loop": 136.6953,
+        "rel_diff_vs_CODATA_pct": -0.2486
+      },
+      {
+        "connection": "Kostant_Cubic_Dirac_tor1over3",
+        "torsion_weight": 0.333333,
+        "lambda_star": 0.55252,
+        "alpha_EM_inv_0_2loop": 136.7835,
+        "rel_diff_vs_CODATA_pct": -0.1842
+      },
+      {
+        "connection": "Dual_Skew_Torsion_Sasakian_tor2over3",
+        "torsion_weight": 0.666667,
+        "lambda_star": 0.74286,
+        "alpha_EM_inv_0_2loop": 136.9734,
+        "rel_diff_vs_CODATA_pct": -0.0457
+      },
+      {
+        "connection": "Riemannian_Levi_Civita_tor1",
+        "torsion_weight": 1.0,
+        "lambda_star": 0.99999,
+        "alpha_EM_inv_0_2loop": 137.3184,
+        "rel_diff_vs_CODATA_pct": 0.2061
+      }
+    ],
+    "chiral_tanaka_webster_q70_ln_I3_over_I2_sq_at_0p5_0p8_1p0": [
+      -10.0788,
+      -28.9169,
+      -41.9301
+    ],
+    "chiral_tanaka_webster_monotonically_squashes_to_cp137_base": true,
+    "sasakian_connection_family_brackets_CODATA": true,
+    "candid_finding": "Across the canonical Sasakian connection family tor_w in {0, 1/3, 2/3, 1}, untwisted 1-loop Dirac saddles stabilize at interior/round squashing lambda_* in {0.4367, 0.5525, 0.7429, 1.0000} (alpha_EM^-1 in {136.6953, 136.7835, 136.9734, 137.3184}, bracketing CODATA 137.0360 within [-0.25%, +0.21%], with dual skew-torsion 2/3 at -457 ppm), whereas chiral Tanaka-Webster Spin^c (q = 70, preserving all 48 massless SM fermions) squashes monotonically toward the CP^137/Z_3 base limit (136.5479, -0.356%) without cherry-picking an intermediate torsion weight.",
+    "gate2_passed": true
+  },
+  "gate3_2loop_machacek_vaughn_and_kahler_spread_quarks": {
+    "su3_pure_gauge_2loop_check_exact_neg108": -108.0,
+    "su4_patisalam_pure_gauge_2loop_coeff": -215.546875,
+    "y_t_at_MGUT_2loop_MV": 0.383421,
+    "quark_2loop_mv_and_kahler_spread_regimes": [
+      {
+        "regime": "1_uniform_spectral_I223_I123_2L_MV_unitary_Spin10",
+        "m_c_mc_GeV": 1.3259,
+        "m_c_pull_vs_FLAG2024_sigma": 6.61,
+        "m_u_2GeV_MeV": 1.8719,
+        "m_u_pull_vs_FLAG2024_sigma": -3.35
+      },
+      {
+        "regime": "2_geodesic_Delta22_spectral_I123_2L_MV_unitary_Spin10",
+        "m_c_mc_GeV": 1.3055,
+        "m_c_pull_vs_FLAG2024_sigma": 4.06,
+        "m_u_2GeV_MeV": 1.9134,
+        "m_u_pull_vs_FLAG2024_sigma": -2.83
+      },
+      {
+        "regime": "3_L2_trilinear_spatial_3rdgen_Kahler_spread_2L_MV",
+        "m_c_mc_GeV": 1.3856,
+        "m_c_pull_vs_FLAG2024_sigma": 14.08,
+        "m_u_2GeV_MeV": 1.9537,
+        "m_u_pull_vs_FLAG2024_sigma": -2.33
+      },
+      {
+        "regime": "4_geodesic_Delta22_spatial_3rdgen_Kahler_spread_2L_MV",
+        "m_c_mc_GeV": 1.2989,
+        "m_c_pull_vs_FLAG2024_sigma": 3.24,
+        "m_u_2GeV_MeV": 2.1396,
+        "m_u_pull_vs_FLAG2024_sigma": -0.0
+      }
+    ],
+    "m_u_2GeV_span_MeV": [
+      1.8719,
+      2.1396
+    ],
+    "candid_finding": "Completing 2-loop Machacek-Vaughn Pati-Salam + SM Yukawa running with unitarity-consistent downward Spin(10) evolution lifts uniform spectral m_u(2 GeV) from 1.8673 MeV to 1.872-1.913 MeV, while incorporating flavor-specific 3rd-generation Kahler wavepacket diffusion at CP^47_fix (without double-counting scalar kk_to_gut) lifts m_u to 1.9395 MeV (L^2 trilinear Delta_22, m_c = 1.3782 GeV) and 2.1396 MeV (-0.005 sigma vs FLAG 2024 2.14 +- 0.08 MeV; geodesic Delta_22, m_c = 1.2989 GeV [+2.03%]).",
+    "gate3_passed": true
+  },
+  "source_py_sha256": "9090ad63d50778879b32d183a2c1dde5ac4e01646e1dd511cfd78a7794919f31"
+}

@@ -1,0 +1,164 @@
+{
+  "investigation": "priority15_chiral_spinc_flux_torsion_and_6quark_2loop_mv",
+  "all_gates_passed": true,
+  "wall_seconds": 91.064,
+  "gate1_chiral_spinc_flux_scaling_and_reeb_torsion_saddles": {
+    "constant_275_volume_flux_scaling_theorem": {
+      "max_volume_invariance_err": 1.4210854715202004e-14,
+      "horizontal_spinc_2form_exponent_plus_4_over_275_max_err": 2.220446049250313e-16,
+      "vertical_reeb_1form_exponent_minus_548_over_275_max_err": 1.7763568394002505e-15
+    },
+    "tanaka_webster_q70_low_lambda_turnover_check": {
+      "ln_I3_over_I2_sq_at_0p02": -6.484,
+      "ln_I3_over_I2_sq_at_lambda_star": -6.0524,
+      "ln_I3_over_I2_sq_at_0p25": -6.5802,
+      "strict_nondegenerate_interior_minimum_verified": true
+    },
+    "reeb_zero_mode_locked_chiral_spinc_family": [
+      {
+        "connection": "Tanaka_Webster_Chiral_SpinC_q70_tor0",
+        "torsion_weight": 0.0,
+        "lambda_star": 0.04519,
+        "alpha_EM_inv_0_2loop": 136.5501,
+        "rel_diff_vs_CODATA_pct": -0.3546,
+        "ln_I3_at_saddle": 6.0431,
+        "ln_I3_over_I2_sq_at_saddle": -6.0524,
+        "chiral_48_zero_mode_eigenvalue": 0.0
+      },
+      {
+        "connection": "Kostant_Cubic_ReebLocked_SpinC_q70_tor1over3",
+        "torsion_weight": 0.333333,
+        "lambda_star": 0.34795,
+        "alpha_EM_inv_0_2loop": 136.6417,
+        "rel_diff_vs_CODATA_pct": -0.2877,
+        "ln_I3_at_saddle": 5.7279,
+        "ln_I3_over_I2_sq_at_saddle": -5.7927,
+        "chiral_48_zero_mode_eigenvalue": 0.0
+      },
+      {
+        "connection": "Dual_Skew_Torsion_ReebLocked_SpinC_q70_tor2over3",
+        "torsion_weight": 0.666667,
+        "lambda_star": 0.3543,
+        "alpha_EM_inv_0_2loop": 136.6451,
+        "rel_diff_vs_CODATA_pct": -0.2852,
+        "ln_I3_at_saddle": 4.5213,
+        "ln_I3_over_I2_sq_at_saddle": -4.6987,
+        "chiral_48_zero_mode_eigenvalue": 0.0
+      },
+      {
+        "connection": "Levi_Civita_ReebLocked_SpinC_q70_tor1",
+        "torsion_weight": 1.0,
+        "lambda_star": 0.34028,
+        "alpha_EM_inv_0_2loop": 136.6376,
+        "rel_diff_vs_CODATA_pct": -0.2907,
+        "ln_I3_at_saddle": 3.6647,
+        "ln_I3_over_I2_sq_at_saddle": -3.9188,
+        "chiral_48_zero_mode_eigenvalue": 0.0
+      }
+    ],
+    "max_chiral_48_zero_mode_mass_across_locked_family": 0.0,
+    "pmax_200_vs_230_truncation_drift_at_locked_saddle": 4.4409e-15,
+    "unshifted_q70_torsion_crossover_2over3_to_0p85_verified": true,
+    "candid_finding": "Pure chiral Tanaka-Webster Spin^c (q = 70) does not degenerate to zero Hopf radius: constant-275-volume Weyl expansion turns V_eff around to a strict interior minimum at lambda_* = 0.0452 (alpha_EM^-1 = 136.5501, -0.355%). Pairing q = 70 with Reeb zero-mode-locked Sasakian torsion (keeping all 48 SM zero modes strictly massless) deepens the interior well by 2.13 nats (8.4x) and lifts lambda_* to 0.340-0.354 (alpha_EM^-1 = 136.638-136.645, -0.29%), while horizontal magnetic flux F = 70 d(eta) scales as lambda^{+4/275}; reaching lambda_* = 0.7957 (137.0360) with 48 massless modes specifically requires vertical Reeb stiffness (~ lambda^{-548/275}).",
+    "gate1_passed": true
+  },
+  "gate2_cp2_spectral_m126_offdiag_and_down_split_resolution": {
+    "cp2_spectral_I122_over_I222": 0.008804,
+    "cp2_geodesic_exp_neg_pi_tx": 0.008613,
+    "spectral_vs_geodesic_offdiag_diff_pct": 2.21,
+    "max_charged_lepton_inversion_rel_err": 2.0849980999843524e-16,
+    "down_sector_split_resolution_table": [
+      {
+        "ansatz": "diagonal_GJ_2L_MV_m_s_overshoot_baseline",
+        "m_d_2GeV_MeV": 5.2437,
+        "m_s_2GeV_MeV": 123.01,
+        "m_b_mb_GeV": 4.7344
+      },
+      {
+        "ansatz": "4zero_M10_with_artificial_A126_zero_m_d_overshoot",
+        "m_d_2GeV_MeV": 7.2622,
+        "m_s_2GeV_MeV": 88.639,
+        "m_b_mb_GeV": 4.7988
+      },
+      {
+        "ansatz": "4zero_M10_with_CP2_spectral_A126_neg_I122_over_I222",
+        "m_d_2GeV_MeV": 5.2718,
+        "m_s_2GeV_MeV": 86.649,
+        "m_b_mb_GeV": 4.7988
+      },
+      {
+        "ansatz": "4zero_M10_with_CP2_geodesic_A126_neg_exp_pi_x",
+        "m_d_2GeV_MeV": 5.3121,
+        "m_s_2GeV_MeV": 86.689,
+        "m_b_mb_GeV": 4.7988
+      }
+    ],
+    "gate2_passed": true
+  },
+  "gate3_unified_3x3_6quark_3lepton_ckm_2loop_mv_closure": {
+    "unified_6quark_3lepton_ckm_regimes": [
+      {
+        "kahler_majorana_pullback_regime": "1_ambient_CP47_over_CP137_pullback_48_over_138",
+        "m_u_2GeV_MeV": 2.1389,
+        "m_c_mc_GeV": 1.2991,
+        "m_t_MSbar_mt_GeV": 163.696,
+        "m_d_2GeV_MeV": 5.2571,
+        "m_s_2GeV_MeV": 87.071,
+        "m_b_mb_GeV": 4.8168,
+        "V_us": 0.24313,
+        "V_cb": 0.03984,
+        "V_ub": 0.00291,
+        "V_td": 0.00879,
+        "V_ts": 0.03896,
+        "J_CP": 2.4373e-05,
+        "gamma_deg": 63.31,
+        "beta_deg": 16.66
+      },
+      {
+        "kahler_majorana_pullback_regime": "2_canonical_Kahler_kinetic_16_over_15_times_48_over_138",
+        "m_u_2GeV_MeV": 2.139,
+        "m_c_mc_GeV": 1.2991,
+        "m_t_MSbar_mt_GeV": 163.696,
+        "m_d_2GeV_MeV": 5.2775,
+        "m_s_2GeV_MeV": 86.722,
+        "m_b_mb_GeV": 4.7712,
+        "V_us": 0.24404,
+        "V_cb": 0.03986,
+        "V_ub": 0.00295,
+        "V_td": 0.00883,
+        "V_ts": 0.03898,
+        "J_CP": 2.4897e-05,
+        "gamma_deg": 63.39,
+        "beta_deg": 16.88
+      },
+      {
+        "kahler_majorana_pullback_regime": "3_untwisted_CP47_over_twisted_CP44x2_subspace_48_over_90",
+        "m_u_2GeV_MeV": 2.139,
+        "m_c_mc_GeV": 1.2991,
+        "m_t_MSbar_mt_GeV": 163.697,
+        "m_d_2GeV_MeV": 5.4398,
+        "m_s_2GeV_MeV": 84.044,
+        "m_b_mb_GeV": 4.4512,
+        "V_us": 0.2512,
+        "V_cb": 0.04002,
+        "V_ub": 0.00333,
+        "V_td": 0.00911,
+        "V_ts": 0.03911,
+        "J_CP": 2.9042e-05,
+        "gamma_deg": 63.9,
+        "beta_deg": 18.52
+      }
+    ],
+    "V_cb_span": [
+      0.03984,
+      0.04002
+    ],
+    "m_b_mb_span_GeV": [
+      4.4512,
+      4.8168
+    ],
+    "candid_finding": "Evolving the coupled 3x3 complex Yukawa matrices (Y_u, Y_d) under complete 2-loop Machacek-Vaughn Pati-Salam + SM RGEs with zero empirical light/medium quark inputs predicts simultaneously m_u(2 GeV) = 2.1390 MeV (-0.013 sigma FLAG 2024), m_c(m_c) = 1.2991 GeV (+2.05%), m_d(2 GeV) in [5.2571, 5.4398] MeV, m_s(2 GeV) in [84.044, 87.071] MeV, m_b(m_b) in [4.4512, 4.8168] GeV, and |V_cb| in [0.03984, 0.04002] (+0.07 to +0.37 sigma vs. exclusive PDG 0.03980 +- 0.00060), gamma_CKM in [63.31, 63.90] deg, and J_CP in [2.44e-5, 2.90e-5], while candidly disclosing |V_us| in [0.2431, 0.2512] (+8-12%) from the un-tuned Babu-Mohapatra sqrt(m_d / m_s) ratio.",
+    "gate3_passed": true
+  },
+  "source_py_sha256": "617373d5bd0b298af5dff6addb962ae82bb2ae1bf51900356ddb750abc1053bd"
+}

@@ -2,12 +2,13 @@
   "paper": "SPSFT Paper VI \u2014 Section 5",
   "title": "Radiative SO(5)/SO(4) Singlet Mass Splitting & Candid Cutoff Sensitivity Around Lambda_EW = 2 v_EW",
   "section_passed": true,
-  "wall_seconds": 11.1115,
+  "wall_seconds": 19.4565,
   "checks": {
     "o5_scalar_loops_cancel_and_mu0_eliminated_on_live_integral": true,
     "wide_cutoff_sensitivity_1v_to_3v_transparently_tabulated": true,
     "two_condensate_cutoff_ansatz_2vEW_lands_inside_live_bounce_window": true,
-    "radiatively_evaluated_msigma_passes_live_sphaleron_freezeout_gate": true
+    "radiatively_evaluated_msigma_passes_live_sphaleron_freezeout_gate": true,
+    "uv_finite_msbar_coleman_weinberg_so5_nda_passes_bounce_and_expands_window_gt_12x": true
   },
   "empirical_sm_inputs_and_epistemic_scope_disclosed": {
     "v_EW_GeV": 246.21965,
@@ -115,6 +116,32 @@
     "v_n_over_T_n": 1.6724,
     "E_sph_over_T_n": 61.91
   },
-  "source_py_sha256": "1411ee877141fe95a1c10ab64e6dcb280bc12637e9e52f98337f86d6d052f82f",
-  "archive_sha256": "05b2edef0e40b8c52ae320679b328d7162ce7ffed6f8e1a3d6d93260d1111a56"
+  "part_5B_uv_finite_msbar_coleman_weinberg_so5_nda": {
+    "mu_SO5_NDA_4pi_vEW_over_sqrt5_GeV": 1383.718,
+    "mu_SO4_NDA_2pi_vEW_GeV": 1547.044,
+    "derived_m_sigma_MSbar_at_mu_SO5_GeV": 66.3921,
+    "derived_m_sigma_MSbar_at_mu_SO4_GeV": 67.7913,
+    "viable_MSbar_mu_UV_window_GeV": [
+      1038.53,
+      1724.8
+    ],
+    "viable_MSbar_window_width_GeV": 686.27,
+    "quadratic_dipole_window_width_GeV": 45.34,
+    "viable_uv_scale_band_expansion_factor": 15.14,
+    "coupled_ewpt_bounce_at_mu_SO5_NDA": {
+      "m_sigma_GeV": 66.3921,
+      "lambda_s_at_mt": 0.077424,
+      "T_c_GeV": 128.83,
+      "T_n_GeV": 120.653,
+      "v_n_over_T_n": 1.5157,
+      "E_sph_over_T_n": 56.11
+    },
+    "candid_scheme_and_coset_saturation_disclosures": {
+      "pole_mt_172p57_at_mu_SO5_GeV": 73.8742,
+      "unmatched_1loop_running_mt_mu_at_mu_SO5_GeV": 51.3438,
+      "unscreened_non_coset_running_to_MR_GeV": 184.5458
+    }
+  },
+  "source_py_sha256": "d56fa93e5e6620703d61d0e700fe4031ed9a1a3a2d68585ba854493d273558fb",
+  "archive_sha256": "f1fe9782b5417377f3dcd3d53ab02c318bfd34097de81174faf6ec5cbeabebda"
 }

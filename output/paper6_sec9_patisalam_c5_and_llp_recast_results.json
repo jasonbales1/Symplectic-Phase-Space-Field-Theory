@@ -2,7 +2,7 @@
   "paper": "SPSFT Paper VI \u2014 Section 9",
   "title": "Threshold-Consistent Pati-Salam Derivation of c_5(m_sigma) & 4-Vector ATLAS/MATHUSLA LLP Recast",
   "section_passed": true,
-  "wall_seconds": 0.7481,
+  "wall_seconds": 0.6998,
   "checks": {
     "zero_tree_level_portal_shift_and_full_4gamma_phi_anomalous_dimension_verified": true,
     "published_ATLAS_Run2_and_Run3_2vtx_MS_limits_strictly_satisfied": true,

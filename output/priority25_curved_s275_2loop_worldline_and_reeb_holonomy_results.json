@@ -1,0 +1,133 @@
+{
+  "investigation": "priority25_curved_s275_2loop_worldline_and_reeb_holonomy",
+  "all_gates_passed": true,
+  "wall_seconds": 19.044,
+  "gate1_worldline_susy_torsion_and_z70_lens_holonomy_theorem": {
+    "max_cartan_torsion_free_structure_err": 0.0,
+    "max_pauli_thiry_spin_connection_identity_err": 1.1102230246251565e-16,
+    "max_extremal_zeeman_eigenvalue_err": 1.1102230246251565e-16,
+    "cartan_pauli_thiry_verification_table": [
+      {
+        "manifold": "S^3_lambda",
+        "spinor_rank": 2,
+        "extremal_pauli_thiry_zeeman_coeff_over_lambda": 0.5
+      },
+      {
+        "manifold": "S^5_lambda",
+        "spinor_rank": 4,
+        "extremal_pauli_thiry_zeeman_coeff_over_lambda": 1.0
+      },
+      {
+        "manifold": "S^7_lambda",
+        "spinor_rank": 8,
+        "extremal_pauli_thiry_zeeman_coeff_over_lambda": 1.5
+      }
+    ],
+    "z70_lens_holonomy_and_dirac_flux_quantization": {
+      "fundamental_group": "pi_1(S^275_lambda / Z_70) = Z_70",
+      "canonical_q_spinc": 70,
+      "unshifted_kostant_1over3": {
+        "lambda_star": 0.79221,
+        "delta_q_flux_shift": 0.0,
+        "wilson_loop_W_gamma_Z70_real": 1.0,
+        "wilson_loop_W_gamma_Z70_imag": -0.0,
+        "holonomy_violation_abs_W_minus_1": 2.4492935982947064e-16,
+        "cp1_chern_flux_integer": true,
+        "base_cp137_z3_48_chiral_zero_mode_mass": 0.0,
+        "alpha_EM_inv_0_before_2L_worldline": 137.0317
+      },
+      "continuous_reeb_subtracted_nogo": {
+        "lambda_star": 0.71074,
+        "delta_q_flux_shift": 11.534289,
+        "wilson_loop_W_gamma_Z70_real": 0.510255,
+        "wilson_loop_W_gamma_Z70_imag": 0.860023,
+        "holonomy_violation_abs_W_minus_1": 0.989692,
+        "cp1_chern_flux_integer": false,
+        "nearest_Z70_equivariant_integer_delta_q": 0,
+        "alpha_EM_inv_0_reference": 136.9374
+      }
+    },
+    "gate1_passed": true
+  },
+  "gate2_exact_berger_riemann_and_2loop_worldline_feynman_diagrams": {
+    "berger_riemann_bianchi_err": 0.0,
+    "berger_riemann_antisym_err": 0.0,
+    "berger_riemann_pairsym_err": 0.0,
+    "oneill_cp137_over_s275_scalar_curvature_err": 0.0,
+    "s275_const_vol_scalar_curvature_at_lambda_star": 75324.3289,
+    "worldline_128bead_vs_exact_chord_variance_err": 2.866595849582154e-13,
+    "fwl_compact_spline_max_err": 7.759659581552114e-11,
+    "chord_regulated_2loop_spin10_worldline_sunset": {
+      "C2_Spin10_16": 5.625,
+      "alpha_10_at_mu_KK": 0.021884,
+      "F_wl_UV_asymptotic_ceiling": 1.3333333333,
+      "F_wl_linear_kinetic_slope_at_0": 0.58265897,
+      "linear_slope_zy_ward_cancellation_rel_err": 5.5105245600829045e-14,
+      "linear_slope_brent_remin_rel_drift": 7.904569773283365e-06,
+      "kappa_278_bundle": 0.00015856312443533624,
+      "kappa_275_per_internal_channel": 5.76593179764859e-07,
+      "x_star_1L_wl": 1.51338079,
+      "x_star_2L_wl_bundle": 1.51338083,
+      "signed_delta_alpha_EM_inv_bundle": -0.020612,
+      "signed_delta_alpha_EM_inv_bundle_ppm": -150.413,
+      "signed_delta_alpha_EM_inv_per_channel": -7.4e-05,
+      "signed_delta_alpha_EM_inv_per_channel_ppm": -0.543
+    },
+    "z70_projected_50967_bosonic_casimir_audit": {
+      "total_279D_bosonic_polarizations": 50967,
+      "internal_50875_bochner_lichnerowicz_gapped_polarizations": 50875,
+      "z70_bosonic_harmonic_branches_summed": 357,
+      "ln_I2_internal_50875_bosons": -12.2419,
+      "ln_I2_total_boson_Z70": -1.6129,
+      "ln_I2_fermion_Z70": 3.3433,
+      "internal_50875_boson_to_fermion_I2_ratio": 1.7038535098806023e-07,
+      "internal_50875_boson_shift_ppm": 0.170385,
+      "total_boson_to_fermion_Z70_I2_ratio": 0.00704,
+      "total_boson_to_fermion_Z70_I3_ratio": 5.5e-05
+    },
+    "gate2_passed": true
+  },
+  "gate3_precision_alpha_and_coupled_zero_input_g_synthesis": {
+    "codata_alpha_EM_inv_0_ref": 137.035999177,
+    "codata_G_SI_ref": 6.6743e-11,
+    "coupled_zero_input_alpha_and_G_table": {
+      "holonomy_selected_unshifted_1L_wl": {
+        "alpha_EM_inv_0_pred": 137.0317,
+        "alpha_diff_vs_CODATA_ppm": -31.37,
+        "G_pred_SI": 6.69573843e-11,
+        "G_rel_diff_vs_CODATA_pct": 0.3212,
+        "G_diff_vs_CODATA_ppm": 3212.1
+      },
+      "holonomy_selected_unshifted_plus_2L_per_channel": {
+        "alpha_EM_inv_0_pred": 137.031626,
+        "alpha_diff_vs_CODATA_ppm": -31.91,
+        "G_pred_SI": 6.69611006e-11,
+        "G_rel_diff_vs_CODATA_pct": 0.3268,
+        "G_diff_vs_CODATA_ppm": 3267.8
+      },
+      "holonomy_selected_unshifted_plus_2L_278D_bundle": {
+        "alpha_EM_inv_0_pred": 137.011088,
+        "alpha_diff_vs_CODATA_ppm": -181.79,
+        "G_pred_SI": 6.80005405e-11,
+        "G_rel_diff_vs_CODATA_pct": 1.8842,
+        "G_diff_vs_CODATA_ppm": 18841.5
+      },
+      "holonomy_selected_unshifted_plus_2L_278D_bundle_1D_Wigner_G": {
+        "alpha_EM_inv_0_pred": 137.011088,
+        "alpha_diff_vs_CODATA_ppm": -181.79,
+        "G_pred_SI": 6.80176149e-11,
+        "G_rel_diff_vs_CODATA_pct": 1.9097,
+        "G_diff_vs_CODATA_ppm": 19097.4
+      },
+      "non_holonomic_reeb_subtracted_plus_2L_278D_bundle_ref": {
+        "alpha_EM_inv_0_pred": 136.916788,
+        "alpha_diff_vs_CODATA_ppm": -869.93,
+        "G_pred_SI": 7.29841279e-11,
+        "G_rel_diff_vs_CODATA_pct": 9.351,
+        "G_diff_vs_CODATA_ppm": 93509.8
+      }
+    },
+    "gate3_passed": true
+  },
+  "source_py_sha256": "a576d091afa60b8dd9b43e96b08a44c2176dc0aca9c89864794f42e6794b285f"
+}
