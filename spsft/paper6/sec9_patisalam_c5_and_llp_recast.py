@@ -341,7 +341,10 @@ def _offshell_4vector_fiducial_recast(
     }
 
 
-def solve_section9_patisalam_c5_and_llp_recast(m_sig_gev: float = 64.5377) -> dict[str, Any]:
+def solve_section9_patisalam_c5_and_llp_recast(
+    m_sig_gev: float = 64.5377,
+    write_archive: bool = False,
+) -> dict[str, Any]:
     t0 = time.perf_counter()
     ps_c5 = _derive_patisalam_c5_threshold_consistent(m_sig_gev)
     m_r = float(ps_c5["M_R_GeV"])
@@ -419,8 +422,9 @@ def solve_section9_patisalam_c5_and_llp_recast(m_sig_gev: float = 64.5377) -> di
     }
     clean = {k: v for k, v in payload.items() if k not in ("wall_seconds", "archive_sha256")}
     payload["archive_sha256"] = hashlib.sha256(json.dumps(clean, sort_keys=True).encode("utf-8")).hexdigest()
-    ARCHIVE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    ARCHIVE_PATH.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
+    if write_archive:
+        ARCHIVE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        ARCHIVE_PATH.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
     return payload
 
 
@@ -430,7 +434,7 @@ solve_section11_patisalam_c5_and_atlas_recast = solve_section9_patisalam_c5_and_
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run SPSFT Paper VI Section 9: Pati-Salam c_5 & ATLAS/MATHUSLA Recast")
     parser.parse_args()
-    res = solve_section9_patisalam_c5_and_llp_recast()
+    res = solve_section9_patisalam_c5_and_llp_recast(write_archive=True)
     print(f"Paper VI Section 9 Passed: {res['section_passed']} | Wall: {res['wall_seconds']} s")
     for k, v in res["checks"].items():
         print(f"  {k}: {v}")

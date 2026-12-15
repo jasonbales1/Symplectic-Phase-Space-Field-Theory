@@ -1,0 +1,368 @@
+{
+  "investigation": "priority36_uv_m5_cp137_boothby_wang_z70_and_ward_3over4_closure",
+  "all_gates_passed": true,
+  "wall_seconds": 0.0205,
+  "gate1_affine_vacuum_compactification_and_operator_classification": {
+    "uses_e7_7_supergravity_multiplet": false,
+    "naive_P_C137_without_vacuum_ray": {
+      "manifold": "CP^136",
+      "contains_zero_field_vacuum": false,
+      "w2_stiefel_whitney_mod2": 1,
+      "admits_Spin_structure": false
+    },
+    "inhomogeneous_vacuum_compactification_P_V_oplus_C": {
+      "manifold": "P(C^137 (+) C_vac) = CP^137",
+      "homogeneous_dimension": 138,
+      "contains_zero_field_vacuum_ray_0_1": true,
+      "near_vacuum_fubini_study_vs_euclidean_rel_err": 2.5091040356528538e-14,
+      "end_C3_spatial_parity_even_err": 0.0
+    },
+    "canonical_phase_space_operator_sector_classification": [
+      {
+        "candidate": "0_pure_spinor_form_S128_only",
+        "composition_mode": "direct_sum",
+        "d_operator_sector": 0,
+        "projective_N_of_CP_N": 128,
+        "homogeneous_rays_N_plus_1": 129,
+        "w2_stiefel_whitney_mod2": 1,
+        "admits_Spin_structure": false,
+        "admits_balanced_Z3_orbifold": true,
+        "matches_48_plus_45_plus_45_so10_split": false,
+        "is_unital_associative_operator_algebra": true,
+        "is_spatial_3d_parity_even": true,
+        "all_topological_and_gauge_criteria_passed": false
+      },
+      {
+        "candidate": "1_spatial_vector_C3_non_algebra",
+        "composition_mode": "direct_sum",
+        "d_operator_sector": 3,
+        "projective_N_of_CP_N": 131,
+        "homogeneous_rays_N_plus_1": 132,
+        "w2_stiefel_whitney_mod2": 0,
+        "admits_Spin_structure": true,
+        "admits_balanced_Z3_orbifold": true,
+        "matches_48_plus_45_plus_45_so10_split": false,
+        "is_unital_associative_operator_algebra": false,
+        "is_spatial_3d_parity_even": false,
+        "all_topological_and_gauge_criteria_passed": false
+      },
+      {
+        "candidate": "2_spatial_rotations_so3_non_unital",
+        "composition_mode": "direct_sum",
+        "d_operator_sector": 3,
+        "projective_N_of_CP_N": 131,
+        "homogeneous_rays_N_plus_1": 132,
+        "w2_stiefel_whitney_mod2": 0,
+        "admits_Spin_structure": true,
+        "admits_balanced_Z3_orbifold": true,
+        "matches_48_plus_45_plus_45_so10_split": false,
+        "is_unital_associative_operator_algebra": false,
+        "is_spatial_3d_parity_even": true,
+        "all_topological_and_gauge_criteria_passed": false
+      },
+      {
+        "candidate": "3_spacetime_vector_C4",
+        "composition_mode": "direct_sum",
+        "d_operator_sector": 4,
+        "projective_N_of_CP_N": 132,
+        "homogeneous_rays_N_plus_1": 133,
+        "w2_stiefel_whitney_mod2": 1,
+        "admits_Spin_structure": false,
+        "admits_balanced_Z3_orbifold": false,
+        "matches_48_plus_45_plus_45_so10_split": false,
+        "is_unital_associative_operator_algebra": false,
+        "is_spatial_3d_parity_even": false,
+        "all_topological_and_gauge_criteria_passed": false
+      },
+      {
+        "candidate": "4_spatial_symmetric_shear_Sym2_C3_or_Lorentz_so13",
+        "composition_mode": "direct_sum",
+        "d_operator_sector": 6,
+        "projective_N_of_CP_N": 134,
+        "homogeneous_rays_N_plus_1": 135,
+        "w2_stiefel_whitney_mod2": 1,
+        "admits_Spin_structure": false,
+        "admits_balanced_Z3_orbifold": true,
+        "matches_48_plus_45_plus_45_so10_split": false,
+        "is_unital_associative_operator_algebra": false,
+        "is_spatial_3d_parity_even": true,
+        "all_topological_and_gauge_criteria_passed": false
+      },
+      {
+        "candidate": "5_spatial_traceless_sl3_C",
+        "composition_mode": "direct_sum",
+        "d_operator_sector": 8,
+        "projective_N_of_CP_N": 136,
+        "homogeneous_rays_N_plus_1": 137,
+        "w2_stiefel_whitney_mod2": 1,
+        "admits_Spin_structure": false,
+        "admits_balanced_Z3_orbifold": false,
+        "matches_48_plus_45_plus_45_so10_split": false,
+        "is_unital_associative_operator_algebra": false,
+        "is_spatial_3d_parity_even": true,
+        "all_topological_and_gauge_criteria_passed": false
+      },
+      {
+        "candidate": "6_ADM_spatial_Levi_operator_algebra_End_C3_gl3",
+        "composition_mode": "direct_sum",
+        "d_operator_sector": 9,
+        "projective_N_of_CP_N": 137,
+        "homogeneous_rays_N_plus_1": 138,
+        "w2_stiefel_whitney_mod2": 0,
+        "admits_Spin_structure": true,
+        "admits_balanced_Z3_orbifold": true,
+        "matches_48_plus_45_plus_45_so10_split": true,
+        "is_unital_associative_operator_algebra": true,
+        "is_spatial_3d_parity_even": true,
+        "all_topological_and_gauge_criteria_passed": true
+      },
+      {
+        "candidate": "7_spacetime_metric_Sym2_C4",
+        "composition_mode": "direct_sum",
+        "d_operator_sector": 10,
+        "projective_N_of_CP_N": 138,
+        "homogeneous_rays_N_plus_1": 139,
+        "w2_stiefel_whitney_mod2": 1,
+        "admits_Spin_structure": false,
+        "admits_balanced_Z3_orbifold": false,
+        "matches_48_plus_45_plus_45_so10_split": false,
+        "is_unital_associative_operator_algebra": false,
+        "is_spatial_3d_parity_even": true,
+        "all_topological_and_gauge_criteria_passed": false
+      },
+      {
+        "candidate": "8_spacetime_endomorphisms_End_C4_gl4",
+        "composition_mode": "direct_sum",
+        "d_operator_sector": 16,
+        "projective_N_of_CP_N": 144,
+        "homogeneous_rays_N_plus_1": 145,
+        "w2_stiefel_whitney_mod2": 1,
+        "admits_Spin_structure": false,
+        "admits_balanced_Z3_orbifold": false,
+        "matches_48_plus_45_plus_45_so10_split": false,
+        "is_unital_associative_operator_algebra": true,
+        "is_spatial_3d_parity_even": true,
+        "all_topological_and_gauge_criteria_passed": false
+      },
+      {
+        "candidate": "9_orthogonal_phase_space_so8",
+        "composition_mode": "direct_sum",
+        "d_operator_sector": 28,
+        "projective_N_of_CP_N": 156,
+        "homogeneous_rays_N_plus_1": 157,
+        "w2_stiefel_whitney_mod2": 1,
+        "admits_Spin_structure": false,
+        "admits_balanced_Z3_orbifold": false,
+        "matches_48_plus_45_plus_45_so10_split": false,
+        "is_unital_associative_operator_algebra": false,
+        "is_spatial_3d_parity_even": true,
+        "all_topological_and_gauge_criteria_passed": false
+      },
+      {
+        "candidate": "10_full_symplectic_Lie_algebra_sp8",
+        "composition_mode": "direct_sum",
+        "d_operator_sector": 36,
+        "projective_N_of_CP_N": 164,
+        "homogeneous_rays_N_plus_1": 165,
+        "w2_stiefel_whitney_mod2": 1,
+        "admits_Spin_structure": false,
+        "admits_balanced_Z3_orbifold": true,
+        "matches_48_plus_45_plus_45_so10_split": false,
+        "is_unital_associative_operator_algebra": false,
+        "is_spatial_3d_parity_even": true,
+        "all_topological_and_gauge_criteria_passed": false
+      },
+      {
+        "candidate": "11_tensor_product_S128_tensor_End_C3",
+        "composition_mode": "tensor_product",
+        "d_operator_sector": 9,
+        "projective_N_of_CP_N": 1152,
+        "homogeneous_rays_N_plus_1": 1153,
+        "w2_stiefel_whitney_mod2": 1,
+        "admits_Spin_structure": false,
+        "admits_balanced_Z3_orbifold": false,
+        "matches_48_plus_45_plus_45_so10_split": false,
+        "is_unital_associative_operator_algebra": true,
+        "is_spatial_3d_parity_even": true,
+        "all_topological_and_gauge_criteria_passed": false
+      }
+    ],
+    "unique_viable_operator_sector": [
+      "6_ADM_spatial_Levi_operator_algebra_End_C3_gl3"
+    ],
+    "single_remaining_compactification_axiom_disclosed": "UV-compactifying the derived 274-real-dimensional (137-complex-dimensional) ADM/Schwinger-time-gauge Kahler Cauchy phase-space fiber C^137 = S_128 (+) End(C^3)_9 via inhomogeneous vacuum completion P(C^137 (+) C_vac) = CP^137 into an internal Kaluza-Klein manifold rather than a flat linear Fock space.",
+    "gate1_passed": true
+  },
+  "gate2_bott_lichnerowicz_and_boothby_wang_z70_theorem": {
+    "uses_lcm_7_10_heuristic": false,
+    "lichnerowicz_scalar_curvature_CP137_unit_R": 75624,
+    "pure_Spin_q0_zero_modes_exact": 0,
+    "unique_3_generation_spinc_charge_in_Z": [
+      70
+    ],
+    "bott_dolbeault_dirac_scan_highlights": [
+      {
+        "q_spinc": 0,
+        "effective_twist_m_eq_q_minus_69": -69,
+        "dim_H00_positive_chirality": 0,
+        "dim_H0_137_negative_chirality": 0,
+        "z3_hosotani_untwisted_modes": 0,
+        "effective_Spin10_16plet_generations": 0,
+        "qcd_1loop_b0": 11.0
+      },
+      {
+        "q_spinc": 68,
+        "effective_twist_m_eq_q_minus_69": -1,
+        "dim_H00_positive_chirality": 0,
+        "dim_H0_137_negative_chirality": 0,
+        "z3_hosotani_untwisted_modes": 0,
+        "effective_Spin10_16plet_generations": 0,
+        "qcd_1loop_b0": 11.0
+      },
+      {
+        "q_spinc": 69,
+        "effective_twist_m_eq_q_minus_69": 0,
+        "dim_H00_positive_chirality": 1,
+        "dim_H0_137_negative_chirality": 0,
+        "z3_hosotani_untwisted_modes": 1,
+        "effective_Spin10_16plet_generations": 0,
+        "qcd_1loop_b0": 11.0
+      },
+      {
+        "q_spinc": 70,
+        "effective_twist_m_eq_q_minus_69": 1,
+        "dim_H00_positive_chirality": 138,
+        "dim_H0_137_negative_chirality": 0,
+        "z3_hosotani_untwisted_modes": 48,
+        "effective_Spin10_16plet_generations": 3,
+        "qcd_1loop_b0": 7.0
+      },
+      {
+        "q_spinc": 71,
+        "effective_twist_m_eq_q_minus_69": 2,
+        "dim_H00_positive_chirality": 9591,
+        "dim_H0_137_negative_chirality": 0,
+        "z3_hosotani_untwisted_modes": 3201,
+        "effective_Spin10_16plet_generations": 200,
+        "qcd_1loop_b0": -255.667
+      },
+      {
+        "q_spinc": 72,
+        "effective_twist_m_eq_q_minus_69": 3,
+        "dim_H00_positive_chirality": 447580,
+        "dim_H0_137_negative_chirality": 0,
+        "z3_hosotani_untwisted_modes": 149230,
+        "effective_Spin10_16plet_generations": 9326,
+        "qcd_1loop_b0": -12423.667
+      }
+    ],
+    "boothby_wang_principal_u1_spinc_theorem": {
+      "dead_gauge_kernel_order_on_simply_connected_S275": 70,
+      "faithful_principal_bundle_total_space": "P_{U(1)}(O(-70)) = S(O(-70)) ~= S^275 / Z_70",
+      "chern_weil_euler_class_c1_integral": -70.0,
+      "chern_weil_integral_abs_err": 9.947598300641403e-14,
+      "single_valued_bar_bundles_in_1_to_71": [
+        1,
+        71
+      ],
+      "intermediate_fractional_charge_bundles_excluded_count": 68
+    },
+    "gate2_passed": true
+  },
+  "gate3_ward_transverse_3over4_and_ir_hadronic_wall": {
+    "conserved_current_transverse_ward_projector_table": [
+      {
+        "D_spacetime": 2,
+        "transverse_spatial_rank_D_minus_1": 1,
+        "ward_transverse_prefactor_quadrature": 0.500000000000002,
+        "exact_D_minus_1_over_D": 0.5,
+        "quadrature_abs_err": 1.6653345369377348e-15,
+        "dirac_dual_exponent_coeff_D_minus_1_over_4": 0.25
+      },
+      {
+        "D_spacetime": 3,
+        "transverse_spatial_rank_D_minus_1": 2,
+        "ward_transverse_prefactor_quadrature": 0.666666666666667,
+        "exact_D_minus_1_over_D": 0.666666666666667,
+        "quadrature_abs_err": 1.1102230246251565e-16,
+        "dirac_dual_exponent_coeff_D_minus_1_over_4": 0.5
+      },
+      {
+        "D_spacetime": 4,
+        "transverse_spatial_rank_D_minus_1": 3,
+        "ward_transverse_prefactor_quadrature": 0.75,
+        "exact_D_minus_1_over_D": 0.75,
+        "quadrature_abs_err": 0.0,
+        "dirac_dual_exponent_coeff_D_minus_1_over_4": 0.75
+      },
+      {
+        "D_spacetime": 5,
+        "transverse_spatial_rank_D_minus_1": 4,
+        "ward_transverse_prefactor_quadrature": 0.8,
+        "exact_D_minus_1_over_D": 0.8,
+        "quadrature_abs_err": 3.3306690738754696e-16,
+        "dirac_dual_exponent_coeff_D_minus_1_over_4": 1.0
+      },
+      {
+        "D_spacetime": 6,
+        "transverse_spatial_rank_D_minus_1": 5,
+        "ward_transverse_prefactor_quadrature": 0.833333333333333,
+        "exact_D_minus_1_over_D": 0.833333333333333,
+        "quadrature_abs_err": 1.1102230246251565e-16,
+        "dirac_dual_exponent_coeff_D_minus_1_over_4": 1.25
+      }
+    ],
+    "pinned_quadratic_coherent_gelfand_yaglom_det_ratio": 1.0,
+    "derived_D4_preexponential_factor_3_over_4": 0.75,
+    "max_ward_sphere_quadrature_err": 1.6653345369377348e-15,
+    "ir_hadronic_threshold_propagation_into_G": {
+      "priority29_zero_param_alpha_EM_inv_0": 137.031404,
+      "alpha_residual_vs_CODATA_ppm": -33.53,
+      "sigma_Delta_alpha_had5_only_ppm": 65.68,
+      "sigma_total_IR_matching_ppm": 81.71,
+      "condition_number_dlnG_dlnAlphaInv": -102.7793,
+      "propagated_Delta_alpha_had5_only_uncertainty_on_G_pct": 0.6751,
+      "propagated_total_IR_matching_uncertainty_on_G_pct": 0.8398,
+      "zero_alpha_input_G_SI": 6.69722476e-11,
+      "zero_alpha_input_G_rel_diff_pct": 0.3435,
+      "naive_unpropagated_pull_vs_22ppm_CODATA_exp_bar_sigma": 152.83,
+      "consistent_pull_including_propagated_IR_hadronic_wall_sigma": 0.409,
+      "direct_measured_alpha0_conditioned_WKB_G_diff_ppm": -17.5,
+      "direct_measured_alpha0_conditioned_WKB_G_pull_exp_sigma": -0.779
+    },
+    "gate3_passed": true
+  },
+  "gate4_adm_schwinger_time_gauge_and_whitney_sum_closure": {
+    "adm_schwinger_tetrad_constraint_reduction": {
+      "unreduced_4d_vierbein_components": 16,
+      "adm_primary_lapse_shift_constraints_pi_eq_0": 4,
+      "schwinger_time_gauge_second_class_dirac_rank_6x6": 6,
+      "schwinger_dirac_bracket_det_6x6": 1.000000000251,
+      "schwinger_dirac_matrix_abs_err": 3.2955853324079243e-10,
+      "local_lorentz_boost_config_modes_eliminated": 3,
+      "reduced_dynamical_spatial_triad_dof_16_minus_4_minus_3": 9,
+      "adm_boost_triad_jacobian_16x16_rank": 16,
+      "adm_boost_triad_jacobian_min_sv": 0.31558468548890134,
+      "adm_metric_reconstruction_abs_err": 4.440892098500626e-16,
+      "metric_boost_gauge_invariance_deriv_max": 4.440892098500626e-16,
+      "spatial_so3_metric_invariance_err": 5.551115123125783e-17,
+      "spatial_so3_dirac_spinor_coupling_norm": 0.153216
+    },
+    "kahler_whitney_sum_phase_space_fiber": {
+      "real_Cl31_Majorana_operator_dim": 16,
+      "real_Lambda_R3_exterior_form_dim": 8,
+      "real_Dirac_Kahler_config_dim_16x8": 128,
+      "real_Dirac_Kahler_phase_space_dim_2x128": 256,
+      "real_spatial_triad_phase_space_dim_2x9": 18,
+      "joint_whitney_sum_real_phase_space_dim_256_plus_18": 274,
+      "joint_whitney_sum_complex_kahler_dim_128_plus_9": 137,
+      "matches_CP137_real_dimension_274": true,
+      "canonical_omega_274_skew_and_J2_err": 0.0,
+      "near_vacuum_fubini_study_vs_darboux_symplectic_rel_err": 3.2765813982592855e-14
+    },
+    "irreducible_physical_postulate_remaining": "Projective Phase-Space Compactification Postulate: UV-compactifying the derived 274-real-dimensional (137-complex-dimensional) canonical Cauchy Kahler phase-space fiber C^137 = S_128 (+) End(C^3)_9 over x in M_4 via inhomogeneous vacuum completion P(C^137 (+) C_vac) = CP^137 into a physical internal Kaluza-Klein geometry rather than a non-compact flat linear Fock space.",
+    "gate4_passed": true
+  },
+  "source_py_sha256": "cbac40a063f1473c4c4bfec1ebb23ea1925583dbb22d819c7c6e01683470ca11",
+  "archive_sha256": "7803b50d762a45e17735a4b51e7e2b6a109a6d0ebb9851ea31c24c7f00725c63"
+}

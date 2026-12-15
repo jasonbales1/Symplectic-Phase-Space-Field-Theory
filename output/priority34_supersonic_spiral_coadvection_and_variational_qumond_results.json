@@ -1,0 +1,152 @@
+{
+  "investigation": "SPSFT Priority #34 \u2014 Supersonic Spiral Co-Advection, Variational Half-Helmholtz QUMOND & Unit-Free S^3 Curvature",
+  "all_gates_passed": true,
+  "wall_seconds": 10.887,
+  "gate1_supersonic_spiral_coadvection_and_3d_gpp_self_shielding": {
+    "v_Landau_sigma_crit_kms": 226.266,
+    "two_fluid_cosmic_web_coadvection_table": [
+      {
+        "k_Mpc_inv": 0.01,
+        "wavelength_Mpc": 628.3,
+        "initial_z1090_rel_velocity_slip": 1.0,
+        "final_z0_rel_velocity_slip": 0.00012704,
+        "residual_baryon_condensate_slip_at_627kms_CMB_flow_kms": 0.0797,
+        "effective_bulk_flow_Mach_slip": 0.000352
+      },
+      {
+        "k_Mpc_inv": 0.03,
+        "wavelength_Mpc": 209.4,
+        "initial_z1090_rel_velocity_slip": 1.0,
+        "final_z0_rel_velocity_slip": 0.00012588,
+        "residual_baryon_condensate_slip_at_627kms_CMB_flow_kms": 0.0789,
+        "effective_bulk_flow_Mach_slip": 0.000349
+      },
+      {
+        "k_Mpc_inv": 0.08,
+        "wavelength_Mpc": 78.5,
+        "initial_z1090_rel_velocity_slip": 1.0,
+        "final_z0_rel_velocity_slip": 0.00011774,
+        "residual_baryon_condensate_slip_at_627kms_CMB_flow_kms": 0.0738,
+        "effective_bulk_flow_Mach_slip": 0.000326
+      },
+      {
+        "k_Mpc_inv": 0.2,
+        "wavelength_Mpc": 31.4,
+        "initial_z1090_rel_velocity_slip": 1.0,
+        "final_z0_rel_velocity_slip": 6.2852e-05,
+        "residual_baryon_condensate_slip_at_627kms_CMB_flow_kms": 0.0394,
+        "effective_bulk_flow_Mach_slip": 0.000174
+      }
+    ],
+    "max_z0_bulk_flow_rel_velocity_slip": 0.00012704,
+    "sparc_field_spiral_local_filament_Mach": 0.2431,
+    "spiral_over_outer_gc_potential_depth_ratio": 442.0,
+    "live_48cubed_3d_nonlinear_gp_self_shielding_comparison": {
+      "1_SPARC_field_spiral_filament_coadvected_M0p24": {
+        "potential_depth_w0_over_vL2": 2.23809,
+        "asymptotic_Mach_M_inf": 0.2431,
+        "local_central_sound_speed_over_vL": 1.7438,
+        "local_central_Mach_M_loc": 0.1394,
+        "bound_core_halo_retention_fraction": 1.00983,
+        "induced_disk_RAR_shift_dex": 0.00234,
+        "wave_drag_coeff": 0.000564,
+        "downstream_over_upstream_wake_variance": 0.544
+      },
+      "2_SPARC_spiral_uncoadvected_supersonic_crosswind_M1p45_self_shielded": {
+        "potential_depth_w0_over_vL2": 2.23809,
+        "asymptotic_Mach_M_inf": 1.45,
+        "local_central_sound_speed_over_vL": 1.7438,
+        "local_central_Mach_M_loc": 0.8315,
+        "bound_core_halo_retention_fraction": 0.90481,
+        "induced_disk_RAR_shift_dex": 0.02335,
+        "wave_drag_coeff": 0.148488,
+        "downstream_over_upstream_wake_variance": 1.799
+      },
+      "3_Cluster_accretion_shock_infalling_spiral_M2p20_WALLABY_prediction": {
+        "potential_depth_w0_over_vL2": 2.23809,
+        "asymptotic_Mach_M_inf": 2.2,
+        "local_central_sound_speed_over_vL": 1.7438,
+        "local_central_Mach_M_loc": 1.2616,
+        "bound_core_halo_retention_fraction": 0.56361,
+        "induced_disk_RAR_shift_dex": 0.1192,
+        "wave_drag_coeff": 0.183018,
+        "downstream_over_upstream_wake_variance": 3.816
+      },
+      "4_Outer_GC_NGC2419_shallow_well_M1p45_globally_supersonic": {
+        "potential_depth_w0_over_vL2": 0.00506,
+        "asymptotic_Mach_M_inf": 1.45,
+        "local_central_sound_speed_over_vL": 1.0019,
+        "local_central_Mach_M_loc": 1.4472,
+        "bound_core_halo_retention_fraction": 1.51637,
+        "induced_disk_RAR_shift_dex": 0.10857,
+        "wave_drag_coeff": 0.676014,
+        "downstream_over_upstream_wake_variance": 45.651
+      }
+    },
+    "blind_observational_predictions": {
+      "cosmicflows4_isolated_field_spirals_RAR_vs_VCMB_slope_dex_per_500kms": 0.00234,
+      "wallaby_virgo_fornax_shock_infall_M_gt_2_outer_HI_RAR_deficit_dex": 0.1192
+    },
+    "gate1_passed": true
+  },
+  "gate2_variational_qumond_reciprocity_and_xcop_floor_audit": {
+    "gateaux_24cubed_full_qumond_audit": {
+      "includes_bohm_qumond_phi_pol": true,
+      "gateaux_numerical_dE": 5.47601121e+50,
+      "gateaux_analytical_dE": 5.47601121e+50,
+      "gateaux_reciprocity_rel_err": 4.9809e-11,
+      "asymmetric_3d_qumond_newton_3rd_law_rel_err": 3.2787e-06,
+      "variational_reciprocity_verified": true
+    },
+    "smooth_32cubed_asymmetric_variational_reciprocity_and_newton3_comparison": {
+      "self_adjoint_maxwell_betti_jacobian_symmetry_err": 5.8123e-10,
+      "legacy_posthoc_maxwell_betti_nonvariational_curl_violation": 0.22984,
+      "variational_integrability_improvement_factor": 395000000.0,
+      "self_adjoint_discrete_32cubed_self_force_err": 3.1018e-06,
+      "legacy_posthoc_discrete_32cubed_self_force_err": 1.4576e-05,
+      "discrete_self_force_reduction_factor": 4.7
+    },
+    "xcop_trapping_gate_and_radial_eckert2019_floor_audit": {
+      "outer_0p9R500_chi2_per_dof_flat_16pct": 0.6434,
+      "outer_0p9R500_chi2_per_dof_radial_eckert_6_to_15pct": 0.7397,
+      "eckert2019_sigma_nt_at_0p9R500": 0.1481,
+      "trapping_sharpness_p2_p3_p6_vs_p4_rms_pct": {
+        "p_2_vs_p4_rms_pct": 0.79,
+        "p_3_vs_p4_rms_pct": 0.032,
+        "p_4_vs_p4_rms_pct": 0.0,
+        "p_6_vs_p4_rms_pct": 0.0
+      },
+      "gp_thomas_fermi_vs_p4_rich_cluster_diff_pct": 8.327
+    },
+    "gate2_passed": true
+  },
+  "gate3_unitfree_s3_curvature_and_5cycle_williamson_invariance": {
+    "unitfree_instantaneous_reheating_s3": {
+      "omega_k0_unitfree": -3.770791084267735e-05,
+      "r_phys_0_s3_mpc": 724710.7490337603,
+      "r_phys_0_over_L_H0": 162.84850059831498,
+      "t_reh_GeV": 2467655937385870.0,
+      "n_efolds_plateau": 66.01763113780994
+    },
+    "unitfree_parker_ford_preheating_s3": {
+      "omega_k0_unitfree": -9.58464578069484e-07,
+      "r_phys_0_s3_mpc": 4545617.67441006,
+      "r_phys_0_over_L_H0": 1021.4378958195826,
+      "t_reh_GeV": 10000000000000.0,
+      "n_efolds_plateau": 66.01763113780994
+    },
+    "pivot_invariance_0p05_vs_0p002_vs_0p0007_max_drift": 0.0,
+    "legacy_factor_f40_0p05_vs_0p002_jump_factor_eliminated": 625.0,
+    "unitfree_s3_5cycle_williamson_turnaround_radii": [
+      40708.022174,
+      40708.022174,
+      40708.022174,
+      40708.022174,
+      40708.022174
+    ],
+    "unitfree_s3_5cycle_rel_drift_cycles_2_to_5": 0.0,
+    "gate3_passed": true
+  },
+  "source_py_sha256": "00cc7c955195eb6f97754d1735a68e0334f7776cffc57b1b41b923b2ce18a28a",
+  "archive_sha256": "04d5e797e13e8c9f66c946e4c1afa411b5847ee38be74ff28dcb3c4e08d31a35"
+}

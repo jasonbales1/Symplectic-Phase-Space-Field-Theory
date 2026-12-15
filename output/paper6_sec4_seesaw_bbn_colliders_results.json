@@ -2,7 +2,7 @@
   "paper": "SPSFT Paper VI \u2014 Section 4",
   "title": "Minimal 48-Spinor Spin(10) Type-I Seesaw, Pre-BBN Decay (Zero DM Relic) & Collider/GW Predictions",
   "section_passed": true,
-  "wall_seconds": 11.9703,
+  "wall_seconds": 11.9048,
   "checks": {
     "minimal_spin10_6x6_type1_seesaw_brackets_nufit_and_predicts_null_nEXO_LEGEND": true,
     "pati_salam_dim5_decays_sigma_well_before_bbn_eliminating_lz_and_edm_tension": true,
@@ -278,6 +278,6 @@
       }
     }
   },
-  "source_py_sha256": "aa4aad334f9fca87295dbb9a9b5fb825bf6d0117db299f02492cb2cbc5c6c0e7",
-  "archive_sha256": "676db6d8258c1e8dc907586f9aea79373f171011e05f757f18289fd0d594d4e9"
+  "source_py_sha256": "76a324bf3d3bd6ab4de91f3ef8d6eeac73fcad5d221731bf7e3439a4d297225c",
+  "archive_sha256": "8fdd2c3b576984f00121680e2e75c905f7ed11f485463f0173224c21321d4f56"
 }

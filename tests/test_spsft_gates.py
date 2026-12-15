@@ -1031,6 +1031,22 @@ class TestSPSFTLiveAuditLeanLaTeXAndPaperV(unittest.TestCase):
             solve_gate1_3d_gpp_bogoliubov_mach_cone_and_helmholtz_equivalence,
             solve_gate4_2025_2026_juno_t2k_nova_legend_lhc_pulls,
         )
+        from future_research.priority27_pure_tiera_continuum_cmb_bao_wilks_audit import (
+            solve_gate1_tiera_continuum_upstream_chain,
+        )
+        from future_research.priority30_sub25pc_axisymmetric_bohm_qumond_thin_disk_bvp import (
+            run_priority30_sub25pc_axisymmetric_bohm_qumond_thin_disk_bvp,
+        )
+        from future_research.priority34_supersonic_spiral_coadvection_and_variational_qumond import (
+            solve_gate2_variational_qumond_reciprocity_and_xcop_floor_audit,
+            solve_gate3_unitfree_s3_curvature_and_5cycle_williamson_invariance,
+        )
+        from future_research.priority35_mr_higgs_singlet_spin10_seesaw_and_mdl11_audit import (
+            run_priority35_mr_singlet_spin10_seesaw_and_mdl11,
+        )
+        from future_research.priority36_uv_m5_cp137_boothby_wang_z70_and_ward_3over4_closure import (
+            run_priority36_uv_m5_closures,
+        )
 
         for py_rel, js_rel in (
             ("priority13_dirac_laplace_berger_and_steiner_eigensolver.py", "priority13_dirac_laplace_eigensolver_results.json"),
@@ -1047,6 +1063,16 @@ class TestSPSFTLiveAuditLeanLaTeXAndPaperV(unittest.TestCase):
             ("priority24_finite_tgh_twofluid_bec_and_eccentric_gc_condensation.py", "priority24_finite_tgh_twofluid_bec_and_gc_orbit_results.json"),
             ("priority25_curved_s275_2loop_worldline_and_reeb_holonomy.py", "priority25_curved_s275_2loop_worldline_and_reeb_holonomy_results.json"),
             ("priority26_3d_gpp_plunging_gc_vortex_shedding_pde.py", "priority26_3d_gpp_plunging_gc_vortex_shedding_pde_results.json"),
+            ("priority27_pure_tiera_continuum_cmb_bao_wilks_audit.py", "priority27_pure_tiera_continuum_cmb_bao_wilks_results.json"),
+            ("priority28_patisalam_seesaw_threshold_and_bidoublet_mb_closure.py", "priority28_patisalam_seesaw_threshold_and_bidoublet_mb_results.json"),
+            ("priority29_2loop_berger_backreaction_and_hadronic_alpha_closure.py", "priority29_2loop_berger_backreaction_and_hadronic_alpha_results.json"),
+            ("priority30_sub25pc_axisymmetric_bohm_qumond_thin_disk_bvp.py", "priority30_sub25pc_axisymmetric_bohm_qumond_thin_disk_results.json"),
+            ("priority31_patisalam_parity_strong_cp_and_nedm_audit.py", "priority31_patisalam_parity_strong_cp_and_nedm_results.json"),
+            ("priority32_d6mp4_dynamical_exclusion_and_d4_uniqueness.py", "priority32_d6mp4_dynamical_exclusion_and_d4_uniqueness_results.json"),
+            ("priority33_gauged_spin10_dparity_and_worldline_c6_closure.py", "priority33_gauged_spin10_dparity_and_worldline_c6_results.json"),
+            ("priority34_supersonic_spiral_coadvection_and_variational_qumond.py", "priority34_supersonic_spiral_coadvection_and_variational_qumond_results.json"),
+            ("priority35_mr_higgs_singlet_spin10_seesaw_and_mdl11_audit.py", "priority35_mr_higgs_singlet_spin10_seesaw_and_mdl11_results.json"),
+            ("priority36_uv_m5_cp137_boothby_wang_z70_and_ward_3over4_closure.py", "priority36_uv_m5_cp137_boothby_wang_z70_and_ward_3over4_results.json"),
         ):
             py_p = REPO_ROOT / "future_research" / py_rel
             js_p = REPO_ROOT / "output" / js_rel
@@ -1238,6 +1264,141 @@ class TestSPSFTLiveAuditLeanLaTeXAndPaperV(unittest.TestCase):
         self.assertTrue(bool(g4_26_live["juno_2025_2026_first_reactor_confrontation"]["strictly_brackets_JUNO_dm21_sq"]))
         self.assertLess(abs(float(g4_26_live["juno_2025_2026_first_reactor_confrontation"]["seesaw_midpoint_dm21_pull_sigma"])), 0.15)
         self.assertLess(abs(float(g4_26_live["t2k_nova_nature_oct2025_joint_confrontation"]["seesaw_SU4_dm32_pull_sigma"])), 0.25)
+
+        # Live Gate 1 + SHA256-bound Priority 27 (Pure Tier-A continuum CMB/BAO Wilks & Woodbury ChPT audit):
+        g1_27_live = solve_gate1_tiera_continuum_upstream_chain()
+        self.assertTrue(bool(g1_27_live["gate1_passed"]))
+        p27_doc = json.loads((REPO_ROOT / "output" / "priority27_pure_tiera_continuum_cmb_bao_wilks_results.json").read_text(encoding="utf-8"))
+        self.assertTrue(bool(p27_doc["all_gates_passed"]))
+        led_27 = p27_doc["gate2_live_664bin_camb_tiera_wilks_audit"]["tier_comparison_ledger"]
+        self.assertLess(float(led_27["2a_paper4_pure_tierA_continuum_2pi_minus_1_k0"]["planck_613"]["delta_BIC_spsft_minus_lcdm"]), -20.0)
+        self.assertLess(float(led_27["2a_paper4_pure_tierA_continuum_2pi_minus_1_k0"]["full_664"]["delta_BIC_spsft_minus_lcdm"]), -5.0)
+        self.assertLess(float(led_27["2a_paper4_pure_tierA_continuum_2pi_minus_1_k0"]["planck_613"]["wilks_two_sided_sigma"]), 2.5)
+        self.assertLess(float(led_27["3b_paper5_zeldovich_3pion_woodbury_chpt_theory_covariance_k0"]["woodbury_vs_15pt_gauss_hermite_err"]), 1.0e-11)
+
+        # SHA256-bound Priority 28 (Pati-Salam Type-I seesaw SU(2)_R cancellation & complete 2-loop PS m_b):
+        p28_doc = json.loads((REPO_ROOT / "output" / "priority28_patisalam_seesaw_threshold_and_bidoublet_mb_results.json").read_text(encoding="utf-8"))
+        self.assertTrue(bool(p28_doc["all_gates_passed"]))
+        g1_28 = p28_doc["gate1_consistent_1loop_ps_seesaw_matching_and_2loop_rge"]
+        self.assertEqual(float(g1_28["patisalam_casimir_and_seesaw_cancellation_identities"]["su2r_net_seesaw_casimir_exact_cancellation"]), 0.0)
+        self.assertLess(abs(float(g1_28["collapsed_seesaw_predictions"]["quark_lepton_2loop_ratio_matched_su4"]["pull_T2K_NOvA_2025_dm32_sigma"])), 1.0)
+        g2_28 = p28_doc["gate2_fubini_study_o2_kahler_norm_and_complete_2loop_mb"]
+        self.assertLess(float(g2_28["fubini_study_simplex_quadrature_max_err"]), 1.0e-14)
+        self.assertAlmostEqual(float(g2_28["exact_spinor_renorm_cancellation_45_48_times_48_90"]), 0.5, places=14)
+        self.assertLess(float(g2_28["complete_2loop_ps_6quark_ckm_table"][1]["m_b_mb_GeV"]), 4.50)
+
+        # SHA256-bound Priority 29 (b_1(CP^137)=0 2-loop sunset collapse, Berger backreaction & IR hadronic alpha):
+        p29_doc = json.loads((REPO_ROOT / "output" / "priority29_2loop_berger_backreaction_and_hadronic_alpha_results.json").read_text(encoding="utf-8"))
+        self.assertTrue(bool(p29_doc["all_gates_passed"]))
+        g1_29 = p29_doc["gate1_equivariant_curvature_gapped_2loop_sunset"]
+        self.assertEqual(int(g1_29["betti_number_b1_cp137_horizontal_zero_modes"]), 0)
+        self.assertLess(float(g1_29["collapsed_2loop_worldline_sunset_shift"]["d278_vs_d279_scheme_diff_ppm"]), 0.05)
+        g2_29 = p29_doc["gate2_self_consistent_1l_2l_boson_berger_squashing_saddle"]
+        self.assertLess(abs(float(g2_29["diff_vs_CODATA_ppm"])), 40.0)
+        self.assertLess(abs(float(p29_doc["gate3_infrared_hadronic_vp_and_alphas_error_budget"]["infrared_matching_uncertainty_budget"]["pull_vs_CODATA_including_IR_threshold_uncertainty_sigma"])), 0.75)
+
+        # Live Priority 30 (sub-25 pc axisymmetric (R, z) Bohm-QUMOND + 2-component thin/thick Jeans BVP):
+        p30_live = run_priority30_sub25pc_axisymmetric_bohm_qumond_thin_disk_bvp(write_archive=False)
+        self.assertTrue(bool(p30_live["all_gates_passed"]))
+        g1_30 = p30_live["gate1_sub25pc_axisymmetric_bohm_qumond_bvp"]
+        self.assertLess(float(g1_30["grid_25pc_to_12p5pc_rel_diff_pct"]), 0.25)
+        self.assertLess(abs(float(g1_30["gravity_law_comparison_at_12p5pc"]["spsft_bohm_13p59pc_qumond"]["pull_hz_thin_vs_BHG16_0p30_pm_0p05kpc_sigma"])), 1.0)
+        self.assertLess(float(g1_30["gravity_law_comparison_at_12p5pc"]["baryon_only_newton_zero_dm_deficit"]["pull_Kz_1p1kpc_vs_BR13_71_pm_6_sigma"]), -3.0)
+        g2_30 = p30_live["gate2_softening_ablation_and_symplectic_kdk_orbits"]
+        self.assertGreater(float(g2_30["coarse_32cubed_zoom_plus_hydro_inflation_ratio"]), 2.30)
+        self.assertLess(float(g2_30["symplectic_kdk_8000_star_500myr_test"]["dynamical_stationarity_drift_pct"]), 2.0)
+        self.assertGreater(float(p30_live["gate3_radial_flaring_and_toomre_q_profile"]["min_Toomre_Q_across_4_to_16kpc"]), 1.20)
+
+        # SHA256-bound Priorities 31-33 (Axionless Spin(10) D-parity Strong-CP closure & D=6m+4 triality):
+        p31_doc = json.loads((REPO_ROOT / "output" / "priority31_patisalam_parity_strong_cp_and_nedm_results.json").read_text(encoding="utf-8"))
+        self.assertTrue(bool(p31_doc["all_gates_passed"]))
+        self.assertEqual(int(p31_doc["gate3_ellis_gaillard_4loop_planck_dim6_and_nedm_bounds"]["peccei_quinn_axions_introduced"]), 0)
+        self.assertEqual(float(p31_doc["gate1_parity_hermitian_determinant_and_real_so5_vev"]["max_uv_arg_det_YuYd_rad"]), 0.0)
+
+        p32_doc = json.loads((REPO_ROOT / "output" / "priority32_d6mp4_dynamical_exclusion_and_d4_uniqueness_results.json").read_text(encoding="utf-8"))
+        self.assertTrue(bool(p32_doc["all_gates_passed"]))
+        self.assertEqual(int(p32_doc["gate3_instanton_virial_quadrature_and_wkb_gravity_freezeout"]["unique_dynamically_viable_member_across_all_D_ge_2"]["D_spacetime"]), 4)
+        self.assertGreater(float(p32_doc["gate3_instanton_virial_quadrature_and_wkb_gravity_freezeout"]["d10_vs_d4_gravity_suppression_decades"]), 200000.0)
+
+        p33_doc = json.loads((REPO_ROOT / "output" / "priority33_gauged_spin10_dparity_and_worldline_c6_results.json").read_text(encoding="utf-8"))
+        self.assertTrue(bool(p33_doc["all_gates_passed"]))
+        self.assertLess(
+            float(p33_doc["gate1_gauged_spin10_dparity_sp8_and_asymmetric_lr_rge"]["asymmetric_left_right_patisalam_rge"]["max_arg_det_YuYd_across_asymmetric_LR_flow_rad"]),
+            1.0e-14,
+        )
+        self.assertEqual(
+            float(p33_doc["gate3_three_matrix_quark_lepton_trace_and_derived_c6"]["derived_worldline_c6_coefficients"]["c6_pure_grav_gauge_exact"]),
+            0.0,
+        )
+        self.assertGreater(
+            float(p33_doc["gate3_three_matrix_quark_lepton_trace_and_derived_c6"]["assumption_free_theta_bar_qcd_ledger"]["safety_margin_factor_derived_MR"]),
+            1.0e9,
+        )
+
+        # SHA256-bound Gate 1 + Live Gates 2 & 3 of Priority 34 ([M2] supersonic spiral self-shielding, [M1] variational QUMOND, [C4] unit-free S^3):
+        p34_doc = json.loads((REPO_ROOT / "output" / "priority34_supersonic_spiral_coadvection_and_variational_qumond_results.json").read_text(encoding="utf-8"))
+        self.assertTrue(bool(p34_doc["all_gates_passed"]))
+        g1_34 = p34_doc["gate1_supersonic_spiral_coadvection_and_3d_gpp_self_shielding"]
+        self.assertLess(float(g1_34["max_z0_bulk_flow_rel_velocity_slip"]), 2.0e-3)
+        self.assertLess(float(g1_34["sparc_field_spiral_local_filament_Mach"]), 0.40)
+        gp_cmp_34 = g1_34["live_48cubed_3d_nonlinear_gp_self_shielding_comparison"]
+        self.assertLess(float(gp_cmp_34["1_SPARC_field_spiral_filament_coadvected_M0p24"]["induced_disk_RAR_shift_dex"]), 0.005)
+        self.assertLess(float(gp_cmp_34["2_SPARC_spiral_uncoadvected_supersonic_crosswind_M1p45_self_shielded"]["local_central_Mach_M_loc"]), 1.0)
+        self.assertGreater(float(gp_cmp_34["4_Outer_GC_NGC2419_shallow_well_M1p45_globally_supersonic"]["local_central_Mach_M_loc"]), 1.40)
+
+        g2_34_live = solve_gate2_variational_qumond_reciprocity_and_xcop_floor_audit()
+        self.assertTrue(bool(g2_34_live["gate2_passed"]))
+        self.assertLess(float(g2_34_live["gateaux_24cubed_full_qumond_audit"]["gateaux_reciprocity_rel_err"]), 1.0e-9)
+        self.assertGreater(
+            float(g2_34_live["smooth_32cubed_asymmetric_variational_reciprocity_and_newton3_comparison"]["variational_integrability_improvement_factor"]),
+            1.0e8,
+        )
+        self.assertLess(float(g2_34_live["xcop_trapping_gate_and_radial_eckert2019_floor_audit"]["outer_0p9R500_chi2_per_dof_radial_eckert_6_to_15pct"]), 1.0)
+
+        g3_34_live = solve_gate3_unitfree_s3_curvature_and_5cycle_williamson_invariance()
+        self.assertTrue(bool(g3_34_live["gate3_passed"]))
+        self.assertEqual(float(g3_34_live["pivot_invariance_0p05_vs_0p002_vs_0p0007_max_drift"]), 0.0)
+        self.assertEqual(float(g3_34_live["unitfree_s3_5cycle_rel_drift_cycles_2_to_5"]), 0.0)
+
+        # Live Priority 35 ([C2] zero-new-TeV-particle M_R singlet, [C3]/[m3] hierarchical Spin(10) seesaw + FLAG m_b, [C1]/[M3] 11-formula MDL):
+        p35_live = run_priority35_mr_singlet_spin10_seesaw_and_mdl11(write_archive=False)
+        self.assertTrue(bool(p35_live["all_gates_passed"]))
+        g1_35 = p35_live["gate1_mr_so5_higgs_singlet_and_underground_llp_recast"]
+        self.assertEqual(int(g1_35["new_tev_top_or_gauge_partner_particles_added"]), 0)
+        self.assertGreater(float(g1_35["regime_II_shift_protected_EW_radiative_sigma_at_MR"]["HLLHC_underground_ATLAS_MS_1vtx_displaced_WW_ZZ_events"]), 50.0)
+        g2_35 = p35_live["gate2_consistent_hierarchical_spin10_seesaw_leptogenesis_and_mb"]
+        self.assertFalse(bool(g2_35["epistemic_parameter_accounting"]["tier_B_koide_neutrino_weights_imported"]))
+        self.assertFalse(bool(g2_35["epistemic_parameter_accounting"]["hadron_confinement_vD_sqrt3over4_MN_used"]))
+        self.assertLess(abs(float(g2_35["hermitian_4zero_spin10_quark_and_strong_cp_closure"]["pull_m_b_vs_FLAG2024_sigma"])), 0.1)
+        self.assertLess(abs(float(g2_35["hermitian_4zero_spin10_quark_and_strong_cp_closure"]["pull_J_CP_vs_PDG_sigma"])), 0.1)
+        self.assertLess(abs(float(g2_35["hermitian_4zero_spin10_quark_and_strong_cp_closure"]["arg_det_Mu_Md_Strong_CP_rad"])), 1.0e-14)
+        self.assertLess(abs(float(g2_35["consistent_hierarchical_seesaw_and_leptogenesis"]["pull_JUNO_2026_Dm21_sigma"])), 0.1)
+        self.assertLess(abs(float(g2_35["consistent_hierarchical_seesaw_and_leptogenesis"]["pull_T2K_NOvA_2025_Dm32_sigma"])), 0.1)
+        self.assertLess(abs(float(g2_35["consistent_hierarchical_seesaw_and_leptogenesis"]["pull_eta_B_vs_Planck_6p12e10_sigma"])), 1.0)
+        g3_35 = p35_live["gate3_expanded_11formula_mdl_quarantine_and_firewall_decoupling"]
+        self.assertLess(float(g3_35["expanded_11_formula_kolmogorov_mdl_audit"]["total_11_formula_net_mdl_surplus_bits"]), -600.0)
+        self.assertFalse(bool(g3_35["expanded_11_formula_kolmogorov_mdl_audit"]["mdl_11_gate_passed_honestly_false"]))
+
+        # Live Priority 36 ([M5] End(C^3)_9 + vacuum-ray CP^137 classification, Bott-Boothby-Wang S^275/Z_70 & 4D Ward 3/4 + IR wall):
+        p36_live = run_priority36_uv_m5_closures(write_archive=False)
+        self.assertTrue(bool(p36_live["all_gates_passed"]))
+        g1_36 = p36_live["gate1_affine_vacuum_compactification_and_operator_classification"]
+        self.assertFalse(bool(g1_36["uses_e7_7_supergravity_multiplet"]))
+        self.assertEqual(g1_36["unique_viable_operator_sector"], ["6_ADM_spatial_Levi_operator_algebra_End_C3_gl3"])
+        g2_36 = p36_live["gate2_bott_lichnerowicz_and_boothby_wang_z70_theorem"]
+        self.assertFalse(bool(g2_36["uses_lcm_7_10_heuristic"]))
+        self.assertEqual(g2_36["unique_3_generation_spinc_charge_in_Z"], [70])
+        self.assertEqual(int(g2_36["boothby_wang_principal_u1_spinc_theorem"]["dead_gauge_kernel_order_on_simply_connected_S275"]), 70)
+        g3_36 = p36_live["gate3_ward_transverse_3over4_and_ir_hadronic_wall"]
+        self.assertAlmostEqual(float(g3_36["derived_D4_preexponential_factor_3_over_4"]), 0.75, places=15)
+        self.assertLess(abs(float(g3_36["ir_hadronic_threshold_propagation_into_G"]["consistent_pull_including_propagated_IR_hadronic_wall_sigma"])), 0.5)
+        g4_36 = p36_live["gate4_adm_schwinger_time_gauge_and_whitney_sum_closure"]
+        self.assertTrue(bool(g4_36["gate4_passed"]))
+        self.assertEqual(int(g4_36["adm_schwinger_tetrad_constraint_reduction"]["reduced_dynamical_spatial_triad_dof_16_minus_4_minus_3"]), 9)
+        self.assertAlmostEqual(float(g4_36["adm_schwinger_tetrad_constraint_reduction"]["schwinger_dirac_bracket_det_6x6"]), 1.0, places=8)
+        self.assertEqual(int(g4_36["kahler_whitney_sum_phase_space_fiber"]["joint_whitney_sum_real_phase_space_dim_256_plus_18"]), 274)
+        self.assertEqual(int(g4_36["kahler_whitney_sum_phase_space_fiber"]["joint_whitney_sum_complex_kahler_dim_128_plus_9"]), 137)
+        self.assertLess(float(g4_36["kahler_whitney_sum_phase_space_fiber"]["near_vacuum_fubini_study_vs_darboux_symplectic_rel_err"]), 1.0e-13)
 
     def test_lean4_mathlib_formalization_68_declarations_explicit_skip_or_verify(self) -> None:
         lean_dir = REPO_ROOT / "lean"

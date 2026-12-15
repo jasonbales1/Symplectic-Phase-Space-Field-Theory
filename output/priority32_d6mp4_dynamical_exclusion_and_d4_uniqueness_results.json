@@ -1,0 +1,168 @@
+{
+  "investigation": "priority32_d6mp4_dynamical_exclusion_and_d4_uniqueness",
+  "all_gates_passed": true,
+  "wall_seconds": 0.011,
+  "gate1_cyclic_axis_triality_524288_blades_and_asymptotic_freedom": {
+    "m0_D4_128_blade_triality": {
+      "D_spacetime": 4,
+      "d_space": 3,
+      "N_projective": 137,
+      "cyclic_axis_order": 3,
+      "matches_Z3_center_order_3": true,
+      "ext_fixed_blade_counts_C3_k": [
+        8,
+        2,
+        2
+      ],
+      "phase_space_traces_128": [
+        128,
+        8,
+        8
+      ],
+      "z3_multiplicities": [
+        48,
+        40,
+        40
+      ],
+      "chiral_Spin10_16plet_generations": 3,
+      "su3_1loop_b0_asymptotically_free": 7.0,
+      "yang_mills_coupling_mass_dimension": 0.0
+    },
+    "m1_D10_524288_blade_explosion": {
+      "D_spacetime": 10,
+      "d_space": 9,
+      "N_projective": 524369,
+      "cyclic_axis_order": 9,
+      "matches_Z3_center_order_3": false,
+      "ext_fixed_blade_counts_C9_k": [
+        512,
+        2,
+        2,
+        8,
+        2,
+        2,
+        8,
+        2,
+        2
+      ],
+      "z9_full_invariant_modes": 58288,
+      "z3_subgroup_C9_cubed_traces": [
+        524288,
+        128,
+        128
+      ],
+      "z3_subgroup_invariant_modes": 174848,
+      "effective_Spin18_256plet_generations": 683,
+      "effective_Spin10_16plet_generations": 10928,
+      "b0_if_compactified_to_4D_SU3": -899.6667,
+      "b0_if_compactified_to_4D_SU9": -877.6667,
+      "yang_mills_coupling_mass_dimension_nonrenorm": -3.0
+    },
+    "gate1_passed": true
+  },
+  "gate2_radial_schrodinger_bvp_and_ehrenfest_orbital_collapse": {
+    "m0_D4_stable_bohr_ground_state": {
+      "epicyclic_stability_ratio_kappa2_over_Omega2": 1,
+      "circular_orbits_stable": true,
+      "uv_cutoff_convergence_ladder": [
+        {
+          "r_min": 0.002,
+          "E0": -0.496118,
+          "mean_r": 1.51174
+        },
+        {
+          "r_min": 0.001,
+          "E0": -0.498033,
+          "mean_r": 1.50592
+        },
+        {
+          "r_min": 0.0005,
+          "E0": -0.499009,
+          "mean_r": 1.50298
+        }
+      ],
+      "rel_err_vs_exact_bohr_minus_0p5": 0.001982,
+      "energy_ratio_across_4x_cutoff_halving": 1.005827
+    },
+    "m1_D10_uv_fall_to_center_collapse": {
+      "epicyclic_stability_ratio_kappa2_over_Omega2": -5,
+      "circular_orbits_stable": false,
+      "uv_cutoff_plunge_ladder": [
+        {
+          "r_min": 0.2,
+          "E0": -3619.441,
+          "mean_r": 0.22376
+        },
+        {
+          "r_min": 0.1,
+          "E0": -1071041.0,
+          "mean_r": 0.10275
+        },
+        {
+          "r_min": 0.05,
+          "E0": -145408600.0,
+          "mean_r": 0.05165
+        }
+      ],
+      "unbounded_energy_plunge_factor_across_4x_halving": 40174.33
+    },
+    "m2_D16_uv_fall_to_center_collapse": {
+      "epicyclic_stability_ratio_kappa2_over_Omega2": -11,
+      "circular_orbits_stable": false,
+      "E0_at_rmin_0p40": -3939.4,
+      "E0_at_rmin_0p20": -84360060.0,
+      "mean_r_at_rmin_0p20": 0.20158,
+      "unbounded_energy_plunge_factor_across_2x_halving": 21414.45
+    },
+    "gate2_passed": true
+  },
+  "gate3_instanton_virial_quadrature_and_wkb_gravity_freezeout": {
+    "max_s_sphere_virial_quadrature_err": 1.1102230246251565e-16,
+    "congruence_family_wkb_ledger": [
+      {
+        "m_family_index": 0,
+        "D_spacetime": 4,
+        "N_projective_CP_N": 137,
+        "virial_ratio_D_minus_1_over_D": 0.75,
+        "quadrature_abs_err": 0.0,
+        "wkb_action_exponent_S_WKB": 102.75,
+        "log10_alpha_unc_0": -44.749
+      },
+      {
+        "m_family_index": 1,
+        "D_spacetime": 10,
+        "N_projective_CP_N": 524369,
+        "virial_ratio_D_minus_1_over_D": 0.9,
+        "quadrature_abs_err": 1.1102230246251565e-16,
+        "wkb_action_exponent_S_WKB": 471932.1,
+        "log10_alpha_unc_0": -204957.553
+      },
+      {
+        "m_family_index": 2,
+        "D_spacetime": 16,
+        "N_projective_CP_N": 2147483873,
+        "virial_ratio_D_minus_1_over_D": 0.9375,
+        "quadrature_abs_err": 0.0,
+        "wkb_action_exponent_S_WKB": 2013266130.9375,
+        "log10_alpha_unc_0": -874350371.297
+      },
+      {
+        "m_family_index": 3,
+        "D_spacetime": 22,
+        "N_projective_CP_N": 8796093022649,
+        "virial_ratio_D_minus_1_over_D": 0.95454545,
+        "quadrature_abs_err": 1.1102230246251565e-16,
+        "wkb_action_exponent_S_WKB": 8396270612528.591,
+        "log10_alpha_unc_0": -3646453995587.623
+      }
+    ],
+    "d10_vs_d4_gravity_suppression_decades": 204912.8,
+    "unique_dynamically_viable_member_across_all_D_ge_2": {
+      "m": 0,
+      "D_spacetime": 4,
+      "N_projective": 137
+    },
+    "gate3_passed": true
+  },
+  "source_py_sha256": "2d34256dcef5dadebec8b7252897aa9e450cfe3b245a4031ba5e9ba98bd12f61"
+}

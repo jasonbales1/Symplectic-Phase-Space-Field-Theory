@@ -2,7 +2,7 @@
   "paper": "SPSFT Paper VI \u2014 Section 5",
   "title": "Radiative SO(5)/SO(4) Singlet Mass Splitting & Candid Cutoff Sensitivity Around Lambda_EW = 2 v_EW",
   "section_passed": true,
-  "wall_seconds": 19.4565,
+  "wall_seconds": 55.7954,
   "checks": {
     "o5_scalar_loops_cancel_and_mu0_eliminated_on_live_integral": true,
     "wide_cutoff_sensitivity_1v_to_3v_transparently_tabulated": true,
@@ -142,6 +142,6 @@
       "unscreened_non_coset_running_to_MR_GeV": 184.5458
     }
   },
-  "source_py_sha256": "d56fa93e5e6620703d61d0e700fe4031ed9a1a3a2d68585ba854493d273558fb",
-  "archive_sha256": "f1fe9782b5417377f3dcd3d53ab02c318bfd34097de81174faf6ec5cbeabebda"
+  "source_py_sha256": "843e33300560a711d065de82fde758ed104d1ec4d2b7516e98503fda5c6660ac",
+  "archive_sha256": "748dad9af3648c82c7c03c6a1edc5b8e3f76d88e9e7c15e1c9da5e4d99bbba05"
 }

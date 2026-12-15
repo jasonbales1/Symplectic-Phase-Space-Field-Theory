@@ -2,7 +2,7 @@
   "paper": "SPSFT Paper VI \u2014 Section 7",
   "title": "Born-Reciprocal Worldline p = 1 Selection & Exact 3x3 Kahler Cofactor 16/41 Charm/Up Resolution",
   "section_passed": true,
-  "wall_seconds": 1.0978,
+  "wall_seconds": 1.094,
   "checks": {
     "born_reciprocity_and_williamson_variance_uniquely_select_p_eq_1_without_false_uv_os_claim": true,
     "exact_3x3_kahler_cofactor_16_over_41_matches_charm_within_3pct": true,
@@ -116,6 +116,6 @@
       "brackets_FLAG2024_cleanly": true
     }
   },
-  "source_py_sha256": "f79074d2fef53de2a8a6e4db2983892c1bef407230ab418268de50571c057d55",
-  "archive_sha256": "5c0e88d114279688bdcaf7fdc4da5eb01c8a316cc1a0fdffa6bc44693f09eeb4"
+  "source_py_sha256": "4a1ce6e95cee280940226260fe1beeab74d31f469665582f39daaba612603b7d",
+  "archive_sha256": "592296498ff28d1f09c23e1dc8f68d5572090c57c22daace70b3c01ae41aced5"
 }

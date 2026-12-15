@@ -2,7 +2,7 @@
   "paper": "SPSFT Paper VI \u2014 Section 3",
   "title": "Upgraded On-Shell CW + Exact Debye Bounce, Live Sphaleron Ceiling & 5-Species EWBG Audit",
   "section_passed": true,
-  "wall_seconds": 10.5372,
+  "wall_seconds": 10.4506,
   "checks": {
     "onshell_cw_and_exact_debye_potential_c1_smooth_across_spinodal": true,
     "critical_temperature_sits_within_2pct_of_higgs_mass": true,
@@ -131,6 +131,6 @@
       ]
     }
   },
-  "source_py_sha256": "bddc404c2e3e0cb86d941fdae2854868f2e660ef9c51e761631c8f4a439e9ef8",
-  "archive_sha256": "b3a6fe50665f0028be138a678c16123986dd6ce7423d893d2c286af33fe0f642"
+  "source_py_sha256": "6be7ec3de17deb3beaaccf3814cd3eeb6a540a769eb67605f7ad664b84591945",
+  "archive_sha256": "bd3397acf22d302a4e722aa7bb755e29df6bc4e14a6f5c51020dc2d4ff4c9ae0"
 }

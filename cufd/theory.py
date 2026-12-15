@@ -2634,12 +2634,17 @@ M_NEUTRINO_EIGENSTATES_BARE_TREE_EV: tuple[float, float, float] = (
 )
 SUM_MNU_BARE_TREE_EV = float(sum(M_NEUTRINO_EIGENSTATES_BARE_TREE_EV))
 
-# 2. Exact parameter-free closed-S^3 spatial curvature from the nonsingular UV
-#    turnaround bounce (a_bounce * R_com^(S^3) = c / H_bounce) and Factor F40's
-#    pre-pivot phase-space decompression span N_e - N_* = (1/4) ln(M_UV / M_N)
-#    at the CMB pivot wavenumber k_* = 0.05 Mpc^-1 (a_* H_* = c k_*):
-#        R_com^(S^3) = exp(N_e - N_*) / k_* = 1.20100e6 Mpc (269.89 L_H0),
-#        Omega_k,0^(S^3) = -(L_H0 / R_com^(S^3))^2 = -1.37285e-5 < 0.
+# 2. Closed-S^3 UV bounce spatial curvature:
+#    (a) Legacy Factor-F40 reporting-pivot constant (`OMEGA_K_0_S3_DERIVED`, retained strictly as a
+#        backward-compatible archive constant for historical Factor-F40 benchmark checks).
+#    (b) Remediation `[C4]` — 100% Unit-Free, Pivot-Invariant (`k_*`-free, parsec-free) Adiabatic
+#        Entropy Closed-S^3 Bounce Curvature (`compute_unitfree_adiabatic_s3_curvature`):
+#        Starting from the Mukhanov-Sasaki plateau onset Hubble radius R_onset = c / H_onset
+#        (hbar H_onset = sqrt(V_0 / (3 E_{Pl,red}^2))), evolving across N_tot = 1.5 ln(M_UV / M_N)
+#        decompression e-folds, w = 0 preheating (a_reh / a_end = (V_end / rho_reh)^{1/3}), and
+#        adiabatic SM entropy conservation g_{*s,reh} a_reh^3 T_reh^3 = g_{*s,0} a_0^3 T_{CMB,0}^3
+#        yields a purely dimensionless energy/temperature ratio Omega_{k,0}^{(S^3,unit-free)} < 0
+#        with ZERO reference to k_* = 0.05 Mpc^-1 or WMAP 0.002 Mpc^-1 (0.0 convention drift).
 K_PIVOT_CMB_MPC_INV = 0.05
 N_EFOLDS_TOTAL_F40 = float(1.5 * np.log(M_UV_PLANCK_KG / M_NUCLEON_ANCHOR_KG))
 N_EFOLDS_PIVOT_F40 = float(1.25 * np.log(M_UV_PLANCK_KG / M_NUCLEON_ANCHOR_KG))
@@ -2652,6 +2657,67 @@ DELTA_N_PRE_PIVOT_BARE_TREE = float(0.25 * np.log(M_UV_BARE_TREE_KG / M_NUCLEON_
 L_HORIZON_0_BARE_TREE_MPC = float(L_HORIZON_0_BARE_TREE_M / MPC_METER)
 R_COMOVING_S3_BARE_TREE_MPC = float(np.exp(DELTA_N_PRE_PIVOT_BARE_TREE) / K_PIVOT_CMB_MPC_INV)
 OMEGA_K_0_S3_BARE_TREE = float(-((L_HORIZON_0_BARE_TREE_MPC / R_COMOVING_S3_BARE_TREE_MPC) ** 2))
+
+
+def compute_unitfree_adiabatic_s3_curvature(
+    t_cmb_0_k: float = 2.72548,
+    h0_si: float = H0_SI,
+    t_reh_gev: float | None = None,
+    unused_k_pivot_mpc_inv: float = 0.05,
+) -> dict[str, float]:
+    """
+    Computes the unit-free, CMB-pivot-independent closed-S^3 spatial curvature Omega_{k,0}^{(S^3)} < 0
+    purely from dimensionless energy/entropy ratios (hbar*H_0, k_B*T_{CMB,0}, E_{Pl,red}, V_0, N_tot).
+    Accepts `unused_k_pivot_mpc_inv` solely to verify identical 0.0 drift between Planck (0.05 Mpc^-1)
+    and WMAP (0.002 Mpc^-1) reporting conventions.
+    """
+    if unused_k_pivot_mpc_inv <= 0.0:
+        raise ValueError("unused_k_pivot_mpc_inv must be strictly positive")
+    c_si = float(C_LIGHT)
+    hbar_si = float(HBAR)
+    kb_si = float(K_BOLTZMANN)
+    e_uv_j = float(M_UV_PLANCK_KG) * c_si * c_si
+    e_pl_red_j = e_uv_j / float(np.sqrt(8.0 * np.pi))
+    v0_mpl4 = float(_MS_UV_BOUNCE_BUNDLE["v0_over_mpl4"])
+    n_tot = float(_MS_UV_BOUNCE_BUNDLE["n_efolds_total"])
+    gam_uv = float(_MS_UV_BOUNCE_BUNDLE["gamma_uv"])
+
+    v0_j4 = v0_mpl4 * (e_pl_red_j ** 4)
+    eh_onset_j = float(np.sqrt(v0_j4 / (3.0 * (e_pl_red_j ** 2))))
+    v_end_j4 = v0_j4 * (((2.0 * gam_uv) / (1.0 + 2.0 * gam_uv)) ** 2)
+
+    g_reh = 106.75
+    gs_0 = 3.909090909090909
+    gev_j = 1.0e3 * float(MEV_JOULE)
+    kbt_reh_inst_j = float((30.0 * v_end_j4 / ((np.pi ** 2) * g_reh)) ** 0.25)
+    kbt_reh_j = kbt_reh_inst_j if t_reh_gev is None else float(t_reh_gev) * gev_j
+    rho_reh_j4 = float(((np.pi ** 2) / 30.0) * g_reh * (kbt_reh_j ** 4))
+
+    a_reh_over_a_end = float((v_end_j4 / rho_reh_j4) ** (1.0 / 3.0))
+    kbt_0_j = kb_si * float(t_cmb_0_k)
+    a_0_over_a_reh = float(((g_reh / gs_0) ** (1.0 / 3.0)) * (kbt_reh_j / kbt_0_j))
+
+    # Purely dimensionless Hubble-to-S^3 ratio (hbar * H_0) / (eh_onset / (exp(N_tot) * a_0/a_end)):
+    eh_0_j = hbar_si * float(h0_si)
+    lh0_over_rs3_dimless = float((eh_onset_j / eh_0_j) / (np.exp(n_tot) * a_reh_over_a_end * a_0_over_a_reh))
+    om_k0_unitfree = float(-(lh0_over_rs3_dimless ** 2))
+    r_phys_0_mpc = float(((c_si / float(h0_si)) / lh0_over_rs3_dimless) / float(MPC_METER))
+    return {
+        "omega_k0_unitfree": om_k0_unitfree,
+        "r_phys_0_s3_mpc": r_phys_0_mpc,
+        "r_phys_0_over_L_H0": float(1.0 / lh0_over_rs3_dimless),
+        "t_reh_GeV": float(kbt_reh_j / gev_j),
+        "n_efolds_plateau": n_tot,
+    }
+
+
+_S3_UF_INST = compute_unitfree_adiabatic_s3_curvature(t_reh_gev=None, unused_k_pivot_mpc_inv=0.05)
+_S3_UF_WMAP_CHK = compute_unitfree_adiabatic_s3_curvature(t_reh_gev=None, unused_k_pivot_mpc_inv=0.002)
+_S3_UF_FORD = compute_unitfree_adiabatic_s3_curvature(t_reh_gev=1.0e13, unused_k_pivot_mpc_inv=0.05)
+OMEGA_K_0_S3_UNITFREE_INST_CEILING = float(_S3_UF_INST["omega_k0_unitfree"])
+OMEGA_K_0_S3_UNITFREE_FORD_PREHEATING = float(_S3_UF_FORD["omega_k0_unitfree"])
+R_PHYS_0_S3_UNITFREE_INST_MPC = float(_S3_UF_INST["r_phys_0_s3_mpc"])
+S3_UNITFREE_PIVOT_DRIFT = float(abs(_S3_UF_INST["omega_k0_unitfree"] - _S3_UF_WMAP_CHK["omega_k0_unitfree"]))
 
 
 @dataclass

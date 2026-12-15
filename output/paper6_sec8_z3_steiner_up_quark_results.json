@@ -2,7 +2,7 @@
   "paper": "SPSFT Paper VI \u2014 Section 8",
   "title": "Exact Z_3 Fermat-Torricelli Steiner Junction & Classical-to-1-Loop Up-Quark Mass Bracket",
   "section_passed": true,
-  "wall_seconds": 3.2375,
+  "wall_seconds": 3.256,
   "checks": {
     "variational_fermat_torricelli_junction_and_analytic_hessian_verified": true,
     "full_classical_to_1loop_steiner_bracket_contains_FLAG2024_2p14MeV": true,
@@ -138,6 +138,6 @@
     "FLAG2024_1sigma_MeV": 0.08,
     "span_reduction_factor_full_band": 2.99
   },
-  "source_py_sha256": "814bd851ebc24560ea7bf8549e459fd65b975942418db273bd165f859c75adb0",
-  "archive_sha256": "1af6c4e64e3d7bcf83371f5de6472d7c2454d15f269ca81fe2b39cf92d6da737"
+  "source_py_sha256": "c7d5727aee87ffafd12b9d8e51723ab812973f32b24a7ea0e3cf6cd7bd4968f0",
+  "archive_sha256": "33997c01873ebc67867c8678573494a511ece1bcc083388bfb0d6aa8348ab6e7"
 }

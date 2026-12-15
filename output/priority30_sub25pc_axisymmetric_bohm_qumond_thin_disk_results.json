@@ -1,0 +1,245 @@
+{
+  "investigation": "priority30_sub25pc_axisymmetric_bohm_qumond_thin_disk_bvp",
+  "all_gates_passed": true,
+  "wall_seconds": 5.638,
+  "gate1_sub25pc_axisymmetric_bohm_qumond_bvp": {
+    "l_bohm_crit_pc_derived": 13.5916,
+    "fine_grid_dz_over_l_bohm": 0.9197,
+    "solar_baryonic_census_Msun_pc2": {
+      "Sigma_thin_stars": 26.4,
+      "Sigma_thick_stars": 7.0,
+      "Sigma_cold_gas": 13.7,
+      "Sigma_baryon_total": 47.1,
+      "M_stellar_total_Msun": 44901000000.0
+    },
+    "vertical_grid_convergence_ladder": {
+      "coarse_50pc": {
+        "dz_pc": 50.0,
+        "picard_final_rel_diff": 8.445412225790541e-09,
+        "hz_thin_sun_expfit_kpc": 0.3275,
+        "hz_thin_sun_moment1_kpc": 0.3593,
+        "hz_thick_sun_expfit_kpc": 0.6844,
+        "Sigma_eff_1p1kpc_Msun_pc2": 86.98
+      },
+      "medium_25pc": {
+        "dz_pc": 25.0,
+        "picard_final_rel_diff": 8.158354186390192e-09,
+        "hz_thin_sun_expfit_kpc": 0.3271,
+        "hz_thin_sun_moment1_kpc": 0.3598,
+        "hz_thick_sun_expfit_kpc": 0.6843,
+        "Sigma_eff_1p1kpc_Msun_pc2": 86.98
+      },
+      "fine_12p5pc": {
+        "dz_pc": 12.5,
+        "picard_final_rel_diff": 8.089302791044421e-09,
+        "hz_thin_sun_expfit_kpc": 0.3268,
+        "hz_thin_sun_moment1_kpc": 0.3599,
+        "hz_thick_sun_expfit_kpc": 0.6842,
+        "Sigma_eff_1p1kpc_Msun_pc2": 86.98
+      }
+    },
+    "grid_25pc_to_12p5pc_rel_diff_pct": 0.0785,
+    "gravity_law_comparison_at_12p5pc": {
+      "spsft_bohm_13p59pc_qumond": {
+        "hz_thin_sun_expfit_kpc": 0.3268,
+        "hz_thin_sun_moment1_kpc": 0.3599,
+        "hz_thick_sun_expfit_kpc": 0.6842,
+        "Sigma_eff_1p1kpc_Msun_pc2": 86.98,
+        "pull_hz_thin_vs_BHG16_0p30_pm_0p05kpc_sigma": 0.536,
+        "pull_hz_thick_vs_BHG16_0p90_pm_0p18kpc_sigma": -1.199,
+        "pull_Kz_1p1kpc_vs_BR13_71_pm_6_sigma": 2.663,
+        "pull_Kz_1p1kpc_vs_RAVE14_78p7_pm_6p5_sigma": 1.273
+      },
+      "zero_range_qumond_lbohm_0": {
+        "hz_thin_sun_expfit_kpc": 0.3268,
+        "Sigma_eff_1p1kpc_Msun_pc2": 86.97,
+        "bohm_13p59pc_vs_zerorange_hz_shift_pct": 0.0093
+      },
+      "baryon_only_newton_zero_dm_deficit": {
+        "hz_thin_sun_expfit_kpc": 0.6159,
+        "hz_thick_sun_expfit_kpc": 1.2263,
+        "Sigma_eff_1p1kpc_Msun_pc2": 48.13,
+        "pull_Kz_1p1kpc_vs_BR13_71_pm_6_sigma": -3.812
+      },
+      "candid_heavy_60p6_single_disk_overpinch_control": {
+        "Sigma_baryon_R_sun_Msun_pc2": 60.57,
+        "sigma_z_single_kms": 20.5,
+        "hz_sun_expfit_kpc": 0.1614,
+        "Sigma_eff_1p1kpc_Msun_pc2": 107.68,
+        "pull_Kz_1p1kpc_vs_BR13_71_pm_6_sigma": 6.113
+      }
+    },
+    "solar_thin_disk_age_dispersion_scan": [
+      {
+        "sigma_z_thin_sun_kms": 20.5,
+        "hz_thin_sun_expfit_kpc": 0.2084,
+        "hz_thin_sun_moment1_kpc": 0.2616,
+        "Sigma_eff_1p1kpc_Msun_pc2": 88.11
+      },
+      {
+        "sigma_z_thin_sun_kms": 23.0,
+        "hz_thin_sun_expfit_kpc": 0.2699,
+        "hz_thin_sun_moment1_kpc": 0.3146,
+        "Sigma_eff_1p1kpc_Msun_pc2": 87.61
+      },
+      {
+        "sigma_z_thin_sun_kms": 25.0,
+        "hz_thin_sun_expfit_kpc": 0.3271,
+        "hz_thin_sun_moment1_kpc": 0.3598,
+        "Sigma_eff_1p1kpc_Msun_pc2": 86.98
+      },
+      {
+        "sigma_z_thin_sun_kms": 27.0,
+        "hz_thin_sun_expfit_kpc": 0.3919,
+        "hz_thin_sun_moment1_kpc": 0.4073,
+        "Sigma_eff_1p1kpc_Msun_pc2": 86.12
+      }
+    ],
+    "gate1_passed": true
+  },
+  "gate2_softening_ablation_and_symplectic_kdk_orbits": {
+    "hockney_eastwood_softening_ablation_ladder": [
+      {
+        "eps_soft_kpc": 0.765,
+        "hz_thin_expfit_kpc": 0.4334,
+        "hz_thin_moment1_kpc": 0.4682,
+        "hz_single_fluid_zoom_expfit_kpc": 0.6226,
+        "hz_zoom_plus_10kK_hydro_expfit_kpc": 0.7423
+      },
+      {
+        "eps_soft_kpc": 0.51,
+        "hz_thin_expfit_kpc": 0.3777,
+        "hz_thin_moment1_kpc": 0.4296,
+        "hz_single_fluid_zoom_expfit_kpc": 0.5452,
+        "hz_zoom_plus_10kK_hydro_expfit_kpc": 0.652
+      },
+      {
+        "eps_soft_kpc": 0.255,
+        "hz_thin_expfit_kpc": 0.3307,
+        "hz_thin_moment1_kpc": 0.39,
+        "hz_single_fluid_zoom_expfit_kpc": 0.4802,
+        "hz_zoom_plus_10kK_hydro_expfit_kpc": 0.5763
+      },
+      {
+        "eps_soft_kpc": 0.128,
+        "hz_thin_expfit_kpc": 0.313,
+        "hz_thin_moment1_kpc": 0.3715,
+        "hz_single_fluid_zoom_expfit_kpc": 0.4559,
+        "hz_zoom_plus_10kK_hydro_expfit_kpc": 0.5482
+      },
+      {
+        "eps_soft_kpc": 0.064,
+        "hz_thin_expfit_kpc": 0.3069,
+        "hz_thin_moment1_kpc": 0.3639,
+        "hz_single_fluid_zoom_expfit_kpc": 0.4474,
+        "hz_zoom_plus_10kK_hydro_expfit_kpc": 0.5383
+      },
+      {
+        "eps_soft_kpc": 0.032,
+        "hz_thin_expfit_kpc": 0.3048,
+        "hz_thin_moment1_kpc": 0.3612,
+        "hz_single_fluid_zoom_expfit_kpc": 0.4447,
+        "hz_zoom_plus_10kK_hydro_expfit_kpc": 0.5351
+      },
+      {
+        "eps_soft_kpc": 0.016,
+        "hz_thin_expfit_kpc": 0.3039,
+        "hz_thin_moment1_kpc": 0.36,
+        "hz_single_fluid_zoom_expfit_kpc": 0.4432,
+        "hz_zoom_plus_10kK_hydro_expfit_kpc": 0.5334
+      },
+      {
+        "eps_soft_kpc": 0.0,
+        "hz_thin_expfit_kpc": 0.304,
+        "hz_thin_moment1_kpc": 0.3599,
+        "hz_single_fluid_zoom_expfit_kpc": 0.4435,
+        "hz_zoom_plus_10kK_hydro_expfit_kpc": 0.5338
+      }
+    ],
+    "coarse_32cubed_thin_inflation_ratio": 1.426,
+    "coarse_32cubed_single_fluid_zoom_inflation_ratio": 2.048,
+    "coarse_32cubed_zoom_plus_hydro_inflation_ratio": 2.442,
+    "eps_16pc_vs_continuum_rel_diff_pct": 0.033,
+    "symplectic_kdk_8000_star_500myr_test": {
+      "n_stars": 8000,
+      "duration_Myr": 500.0,
+      "dt_Myr": 0.5,
+      "mean_abs_z_t0_kpc": 0.3579,
+      "mean_abs_z_t500Myr_kpc": 0.3611,
+      "dynamical_stationarity_drift_pct": 0.895
+    },
+    "gate2_passed": true
+  },
+  "gate3_radial_flaring_and_toomre_q_profile": {
+    "v_c_solar_circle_kms": 201.55,
+    "outer_disk_flaring_ratio_hz16_over_hz4": 1.391,
+    "min_Toomre_Q_across_4_to_16kpc": 1.33,
+    "radial_disk_profile_4_to_16kpc": [
+      {
+        "R_kpc": 4.0,
+        "v_c_SPSFT_kms": 197.91,
+        "kappa_kms_kpc": 73.26,
+        "sigma_R_kms": 55.0,
+        "Sigma_baryon_Msun_pc2": 209.67,
+        "hz_thin_expfit_kpc": 0.2309,
+        "Toomre_Q_SPSFT": 1.33
+      },
+      {
+        "R_kpc": 6.0,
+        "v_c_SPSFT_kms": 203.05,
+        "kappa_kms_kpc": 48.32,
+        "sigma_R_kms": 45.37,
+        "Sigma_baryon_Msun_pc2": 98.92,
+        "hz_thin_expfit_kpc": 0.2848,
+        "Toomre_Q_SPSFT": 1.534
+      },
+      {
+        "R_kpc": 8.122,
+        "v_c_SPSFT_kms": 201.55,
+        "kappa_kms_kpc": 33.85,
+        "sigma_R_kms": 37.0,
+        "Sigma_baryon_Msun_pc2": 47.1,
+        "hz_thin_expfit_kpc": 0.3268,
+        "Toomre_Q_SPSFT": 1.84
+      },
+      {
+        "R_kpc": 10.0,
+        "v_c_SPSFT_kms": 197.46,
+        "kappa_kms_kpc": 26.1,
+        "sigma_R_kms": 30.89,
+        "Sigma_baryon_Msun_pc2": 25.82,
+        "hz_thin_expfit_kpc": 0.3472,
+        "Toomre_Q_SPSFT": 2.161
+      },
+      {
+        "R_kpc": 12.0,
+        "v_c_SPSFT_kms": 192.24,
+        "kappa_kms_kpc": 20.71,
+        "sigma_R_kms": 25.48,
+        "Sigma_baryon_Msun_pc2": 14.49,
+        "hz_thin_expfit_kpc": 0.3514,
+        "Toomre_Q_SPSFT": 2.52
+      },
+      {
+        "R_kpc": 14.0,
+        "v_c_SPSFT_kms": 187.14,
+        "kappa_kms_kpc": 17.13,
+        "sigma_R_kms": 21.03,
+        "Sigma_baryon_Msun_pc2": 8.67,
+        "hz_thin_expfit_kpc": 0.3409,
+        "Toomre_Q_SPSFT": 2.876
+      },
+      {
+        "R_kpc": 16.0,
+        "v_c_SPSFT_kms": 182.69,
+        "kappa_kms_kpc": 14.66,
+        "sigma_R_kms": 17.35,
+        "Sigma_baryon_Msun_pc2": 5.49,
+        "hz_thin_expfit_kpc": 0.321,
+        "Toomre_Q_SPSFT": 3.205
+      }
+    ],
+    "gate3_passed": true
+  },
+  "source_py_sha256": "f989207625f0d177db71e2a65eb1f803975980cac6efedc3637b776b1313bc31"
+}

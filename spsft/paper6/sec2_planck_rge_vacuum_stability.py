@@ -313,7 +313,10 @@ def _min_lh_continuous_for_mt(mt_val: float, m_r_gev: float, m_sig_gev: float) -
     return float(np.amin(sol.sol(tg)[4]))
 
 
-def solve_section2_planck_rge_vacuum_stability(m_sig_gev: float = 64.5377) -> dict[str, Any]:
+def solve_section2_planck_rge_vacuum_stability(
+    m_sig_gev: float = 64.5377,
+    write_archive: bool = False,
+) -> dict[str, Any]:
     t0 = time.perf_counter()
     uv_chain = solve_unified_spin10_patisalam_chain()
     m_r_gev = float(uv_chain["M_R_GeV"])
@@ -500,15 +503,16 @@ def solve_section2_planck_rge_vacuum_stability(m_sig_gev: float = 64.5377) -> di
     }
     clean = {k: v for k, v in payload.items() if k not in ("wall_seconds", "archive_sha256")}
     payload["archive_sha256"] = hashlib.sha256(json.dumps(clean, sort_keys=True).encode("utf-8")).hexdigest()
-    ARCHIVE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    ARCHIVE_PATH.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
+    if write_archive:
+        ARCHIVE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        ARCHIVE_PATH.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
     return payload
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run SPSFT Paper VI Section 2: Unified Scale Chain & Planck Stability")
     parser.parse_args()
-    res = solve_section2_planck_rge_vacuum_stability()
+    res = solve_section2_planck_rge_vacuum_stability(write_archive=True)
     print(f"Paper VI Section 2 Passed: {res['section_passed']} | Wall: {res['wall_seconds']} s")
     for k, v in res["checks"].items():
         print(f"  {k}: {v}")

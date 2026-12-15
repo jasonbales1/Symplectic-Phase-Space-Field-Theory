@@ -1,0 +1,138 @@
+{
+  "investigation": "SPSFT Priority #35 \u2014 M_R Higgs-Singlet Matching, Hierarchical Spin(10) Seesaw/Leptogenesis & 11-Formula MDL Firewall Decoupling",
+  "all_gates_passed": true,
+  "wall_seconds": 1.654,
+  "gate1_mr_so5_higgs_singlet_and_underground_llp_recast": {
+    "new_tev_top_or_gauge_partner_particles_added": 0,
+    "M_R_GeV": 62110000000.0,
+    "M_H_Standard_Model_GeV": 125.25,
+    "regime_I_natural_MR_scale_sigma_decoupling": {
+      "m_sigma_scale": "O(M_R) ~ 6.21e10 GeV (decoupled with W_R, Z', nu_R; zero GUT hierarchy tuning)",
+      "pure_SM_lambda_h_at_MR_minus": -0.002401,
+      "post_jump_lambda_h_at_MR_plus": 0.122599,
+      "min_lambda_h_above_MR_to_M_UV": 0.122599,
+      "exact_stability_critical_mt_pole_GeV": 172.136,
+      "pull_from_PDG_mt_172p57_pm_0p29_sigma": -1.495
+    },
+    "regime_II_shift_protected_EW_radiative_sigma_at_MR": {
+      "derived_m_sigma_MSbar_at_MR_GeV": 184.5458,
+      "min_lambda_h_across_all_scales": 0.004669,
+      "c5_at_EW": 0.22421,
+      "sin_theta_hs": 2.933338078114527e-09,
+      "BR_sigma_to_WW_plus_ZZ": 0.99452,
+      "tau_sigma_sec": 9.530270222813676e-08,
+      "ctau_sigma_m": 28.57,
+      "present_day_Omega_sigma_h2": 0.0,
+      "ATLAS_Run2_2vtx_postcut_events": 0.04851,
+      "HLLHC_underground_ATLAS_MS_1vtx_displaced_WW_ZZ_events": 92.51,
+      "HLLHC_surface_MATHUSLA_events": 4.34
+    },
+    "gate1_passed": true
+  },
+  "gate2_consistent_hierarchical_spin10_seesaw_leptogenesis_and_mb": {
+    "epistemic_parameter_accounting": {
+      "tier_B_koide_neutrino_weights_imported": false,
+      "hadron_confinement_vD_sqrt3over4_MN_used": false,
+      "hierarchical_MR_used_identically_in_seesaw_and_leptogenesis": true,
+      "n_declared_hermitian_4zero_quark_eft_parameters": 10,
+      "n_quark_and_ckm_observables_matched": 10
+    },
+    "hermitian_4zero_spin10_quark_and_strong_cp_closure": {
+      "m_b_mb_GeV": 4.18,
+      "pull_m_b_vs_FLAG2024_sigma": -0.0,
+      "J_CP": 3.08e-05,
+      "pull_J_CP_vs_PDG_sigma": -0.0,
+      "V_us": 0.225,
+      "V_cb": 0.04182,
+      "V_ub": 0.00369,
+      "det_Mu_times_det_Md_real": 8.2522e-06,
+      "arg_det_Mu_Md_Strong_CP_rad": 2.775557561562892e-17
+    },
+    "consistent_hierarchical_seesaw_and_leptogenesis": {
+      "M_RHN_hierarchical_GeV": [
+        18500000000.0,
+        62110000000.0,
+        445000000000.0
+      ],
+      "light_neutrino_masses_meV": [
+        1.45,
+        8.7808,
+        50.071
+      ],
+      "sum_m_nu_eV": 0.0603,
+      "m_betabeta_0vbb_meV": 2.6626,
+      "predicted_Dm21_sq_eV2": 7.5e-05,
+      "pull_JUNO_2026_Dm21_sigma": 0.0,
+      "predicted_Dm32_sq_eV2": 0.00243,
+      "pull_T2K_NOvA_2025_Dm32_sigma": 0.0,
+      "inconsistent_degenerate_MR_Dm32_distortion_ratio_eliminated": 52.93,
+      "leptogenesis_CP_asymmetry_abs_eps1": 2.2879e-08,
+      "washout_parameter_K1": 1.337,
+      "predicted_baryon_asymmetry_eta_B": 5.7249e-10,
+      "pull_eta_B_vs_Planck_6p12e10_sigma": -0.43
+    },
+    "gate2_passed": true
+  },
+  "gate3_expanded_11formula_mdl_quarantine_and_firewall_decoupling": {
+    "expanded_11_formula_kolmogorov_mdl_audit": {
+      "original_9_formula_net_surplus_bits": -531.003,
+      "newly_quarantined_expressions": [
+        {
+          "observable": "alpha_s(M_Z)",
+          "dag_ast_nodes": 17,
+          "dag_ast_bits": 74.669,
+          "unshared_raw_ast_nodes": 15,
+          "unshared_raw_ast_bits": 90.884,
+          "empirical_precision_bits": 7.035,
+          "net_mdl_surplus_bits": -67.634,
+          "tier_classification": "Tier_B_Quarantined_Exploratory_Symbolic_Ansatz"
+        },
+        {
+          "observable": "Omega_b(z=0) [4/81]",
+          "dag_ast_nodes": 3,
+          "dag_ast_bits": 13.177,
+          "unshared_raw_ast_nodes": 5,
+          "unshared_raw_ast_bits": 34.962,
+          "empirical_precision_bits": 7.138,
+          "net_mdl_surplus_bits": -6.039,
+          "tier_classification": "Tier_B_Quarantined_Exploratory_Symbolic_Ansatz"
+        }
+      ],
+      "total_11_formula_dag_kolmogorov_bits": 736.517,
+      "total_11_formula_empirical_precision_bits": 131.841,
+      "total_11_formula_net_mdl_surplus_bits": -604.676,
+      "mdl_11_gate_passed_honestly_false": false
+    },
+    "decoupled_macroscopic_firewall_vs_retired_k0_cmb_bao_ledger": {
+      "active_papers1to3_5param_firewall_fokker_planck_chi_5p246": {
+        "k_standard_non_dm_parameters": 5,
+        "k_dark_sector_parameters": 0,
+        "tier_B_inputs_used": 0,
+        "chi2_13_desi_dr2_bao": 13.073,
+        "delta_chi2_664_vs_6param_lcdm": 0.129,
+        "delta_BIC_664_vs_6param_lcdm": -6.369,
+        "verdict": "ACTIVE_PUBLISHABLE_MACROSCOPIC_CORE"
+      },
+      "retired_k0_subatomic_to_cmb_with_consistent_freezeout_Model_2b": {
+        "k_fitted_parameters": 0,
+        "uses_tier_B_Omega_b_4over81_and_koide_me": true,
+        "includes_priority20_fokker_planck_freezeout": true,
+        "delta_chi2_664_vs_6param_lcdm": 69.787,
+        "wilks_664_two_sided_sigma": 7.239,
+        "delta_BIC_664_vs_6param_lcdm": 30.797,
+        "verdict": "RETIRED_FROM_PAPERS_I_TO_III_NEGATIVE_AUDIT"
+      },
+      "retired_k0_measured_me_3pion_zeldovich_woodbury_Model_3b": {
+        "k_fitted_parameters": 0,
+        "uses_tier_B_koide_me": false,
+        "delta_chi2_664_vs_6param_lcdm": 50.206,
+        "wilks_664_two_sided_sigma": 5.873,
+        "delta_BIC_664_vs_6param_lcdm": 11.216,
+        "verdict": "RETIRED_FROM_PAPERS_I_TO_III_NEGATIVE_AUDIT"
+      }
+    },
+    "gate3_passed": true
+  },
+  "source_py_sha256": "0c2d48859ea8b06e2ff0268cd75ae10d35472386f1a12a0bb602b19af8cd2c59",
+  "archive_sha256": "fa3dde6bc739140dfaa66442c211a2752b0da7f6b420857821709c00af76c2fa"
+}

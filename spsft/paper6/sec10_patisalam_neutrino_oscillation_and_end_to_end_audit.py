@@ -285,6 +285,7 @@ def solve_section10_neutrino_and_end_to_end_audit(
     sec5_result: dict[str, Any] | None = None,
     sec6_result: dict[str, Any] | None = None,
     sec9_result: dict[str, Any] | None = None,
+    write_archive: bool = False,
 ) -> dict[str, Any]:
     t0 = time.perf_counter()
 
@@ -391,8 +392,9 @@ def solve_section10_neutrino_and_end_to_end_audit(
     }
     clean = {k: v for k, v in payload.items() if k not in ("wall_seconds", "archive_sha256")}
     payload["archive_sha256"] = hashlib.sha256(json.dumps(clean, sort_keys=True).encode("utf-8")).hexdigest()
-    ARCHIVE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    ARCHIVE_PATH.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
+    if write_archive:
+        ARCHIVE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        ARCHIVE_PATH.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
     return payload
 
 
@@ -402,7 +404,7 @@ solve_section12_dse_vew_and_patisalam_vd = solve_section10_neutrino_and_end_to_e
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run SPSFT Paper VI Section 10: Minimal Spin(10) Seesaw & End-to-End Audit")
     parser.parse_args()
-    res = solve_section10_neutrino_and_end_to_end_audit()
+    res = solve_section10_neutrino_and_end_to_end_audit(write_archive=True)
     print(f"Paper VI Section 10 Passed: {res['section_passed']} | Wall: {res['wall_seconds']} s")
     for k, v in res["checks"].items():
         print(f"  {k}: {v}")

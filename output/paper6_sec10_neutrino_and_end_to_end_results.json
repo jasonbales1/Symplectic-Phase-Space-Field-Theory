@@ -2,7 +2,7 @@
   "paper": "SPSFT Paper VI \u2014 Section 10",
   "title": "Minimal 6x6 Spin(10) Type-I Seesaw NuFIT Closure & End-to-End Cross-Section Audit",
   "section_passed": true,
-  "wall_seconds": 43.5617,
+  "wall_seconds": 0.5327,
   "checks": {
     "narrowed_neutrino_band_exceeds_nufit_floor_and_predicts_null_nEXO_LEGEND": true,
     "zero_cross_section_scale_drift_and_zero_portal_destruction": true,
@@ -158,6 +158,6 @@
       }
     ]
   },
-  "source_py_sha256": "e6977ca1395dcd5d5b0c315dc4549799c2cb2ad5ff2c943ca76118920cdd2a1b",
-  "archive_sha256": "0cc80c8e75c448558a30a22f52340436feec822151b53a22075f01e9e3b87fef"
+  "source_py_sha256": "2cd09fb05d6de6d39cc28bc76d47f96dc3f7a2c544b81ee77d13a6c885a77834",
+  "archive_sha256": "d8a538fb157871c310e3fd1a83d6a1804cf677f20cfa3710557b99dbd1006f23"
 }

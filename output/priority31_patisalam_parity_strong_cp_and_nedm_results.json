@@ -1,0 +1,112 @@
+{
+  "investigation": "priority31_patisalam_parity_strong_cp_and_nedm_audit",
+  "all_gates_passed": true,
+  "wall_seconds": 1.752,
+  "gate1_parity_hermitian_determinant_and_real_so5_vev": {
+    "theta_QCD_bare_under_LR_parity_P": 0.0,
+    "custodial_SO5_real_quintuplet_spontaneous_vev_phase_rad": 0.0,
+    "dashen_pi_vacuum_avoided_both_dets_negative": true,
+    "max_hermiticity_frobenius_err": 0.0,
+    "max_det_a2c_analytic_rel_err": 2.7393853412086025e-15,
+    "max_uv_arg_det_YuYd_rad": 0.0,
+    "gut_yukawa_determinant_ledger": [
+      {
+        "kahler_126_scheme": "canonical_spinor_renorm_1_over_2",
+        "hermiticity_frobenius_err": 0.0,
+        "det_Yu_real": -1.189253e-09,
+        "det_Yu_imag": 0.0,
+        "det_Yd_real": -3.526905e-12,
+        "det_Yd_imag": 0.0,
+        "det_YuYd_real_positive": 4.194382e-21,
+        "arg_det_YuYd_rad": 0.0,
+        "det_analytic_pos_rel_err": 1.2555399344024853e-15,
+        "J_CP_at_MGUT": 3.009e-05
+      },
+      {
+        "kahler_126_scheme": "untwisted_over_twisted_48_over_90",
+        "hermiticity_frobenius_err": 0.0,
+        "det_Yu_real": -1.189253e-09,
+        "det_Yu_imag": 0.0,
+        "det_Yd_real": -3.463892e-12,
+        "det_Yd_imag": 0.0,
+        "det_YuYd_real_positive": 4.119444e-21,
+        "arg_det_YuYd_rad": 0.0,
+        "det_analytic_pos_rel_err": 2.7393853412086025e-15,
+        "J_CP_at_MGUT": 3.1053e-05
+      },
+      {
+        "kahler_126_scheme": "ambient_pullback_48_over_138",
+        "hermiticity_frobenius_err": 0.0,
+        "det_Yu_real": -1.189253e-09,
+        "det_Yu_imag": 0.0,
+        "det_Yd_real": -3.814572e-12,
+        "det_Yd_imag": 0.0,
+        "det_YuYd_real_positive": 4.536491e-21,
+        "arg_det_YuYd_rad": 0.0,
+        "det_analytic_pos_rel_err": 1.4925297530581162e-15,
+        "J_CP_at_MGUT": 2.6179e-05
+      }
+    ],
+    "gate1_passed": true
+  },
+  "gate2_full_2loop_matrix_rge_commutator_and_word_trace_theorem": {
+    "word_trace_max_imag_by_length_L1_to_L5_unit_spread": {
+      "L=1_nwords=2": 0.0,
+      "L=2_nwords=4": 0.0,
+      "L=3_nwords=8": 1.734723475976807e-18,
+      "L=4_nwords=16": 3.469446951953614e-18,
+      "L=5_nwords=32": 5.204170427930421e-18
+    },
+    "max_imag_trace_all_62_words_L_le_5_raw": 1.355252755996559e-20,
+    "max_imag_trace_all_62_words_L_le_5_unit_spread": 5.204170427930421e-18,
+    "length_6_jarlskog_word_imag_trace_unit_spread": 1.8806416893814293e-06,
+    "length_6_jarlskog_word_imag_trace_MGUT_raw": 1.430955445051596e-29,
+    "length_6_vs_commutator_cube_rel_err": 2.984622232311766e-13,
+    "commutator_cube_vs_analytic_jarlskog_unit_rel_err": 8.107122763824783e-15,
+    "commutator_cube_vs_analytic_jarlskog_raw_29decades_rel_err": 7.56128026474622e-10,
+    "rge_2loop_with_commutator_and_MR_seesaw_threshold": {
+      "max_im_trace_gamma_u_plus_gamma_d": 0.0,
+      "rel_nonhermiticity_Yu_at_mt": 0.0004948378748467409,
+      "rel_nonhermiticity_Yd_at_mt": 0.004933282547647856,
+      "arg_det_YuYd_at_mt_rad": 3.7830317839169576e-17,
+      "max_arg_det_YuYd_across_MGUT_to_mt_rad": 6.927984053372145e-17,
+      "J_CP_at_mt": 2.5471e-05,
+      "im_word6_at_mt": 1.862605e-24
+    },
+    "gate2_passed": true
+  },
+  "gate3_ellis_gaillard_4loop_planck_dim6_and_nedm_bounds": {
+    "scales_GeV": {
+      "M_R_derived_GeV": 62110000000.0,
+      "M_GUT_derived_GeV": 1.6019e+16,
+      "M_Pl_reduced_derived_GeV": 2.4354e+18,
+      "M_R_max_allowed_dim6_topological_GeV": 26502000000000.0,
+      "M_R_max_allowed_dim6_unsuppressed_GeV": 953030000000.0
+    },
+    "theta_bar_qcd_budget": {
+      "dim5_DeltaR_GGtilde_gauge_forbidden_exact": 0.0,
+      "rge_1loop_2loop_exact": 3.783e-17,
+      "yukawa_4loop_jarlskog_trace": 9.6334e-32,
+      "ellis_gaillard_ckm_sm_regeneration": 2.6358e-20,
+      "patisalam_MR_3loop_leptoquark_seesaw": 1.9318e-31,
+      "planck_dim6_canonical_topological_c6_eq_1": 6.504e-16,
+      "planck_dim6_conservative_unsuppressed_32pi2_over_gs2": 5.0297e-13,
+      "total_theta_bar_canonical": 6.5043e-16,
+      "total_theta_bar_conservative_ceiling": 5.0297e-13,
+      "psi_2020_nedm_90CL_upper_bound": 1.1842e-10,
+      "safety_margin_factor_canonical": 182065.8,
+      "safety_margin_factor_conservative": 235.4
+    },
+    "neutron_edm_predictions_ecm": {
+      "d_n_theta_bar_canonical_ecm": 9.8865e-32,
+      "d_n_theta_bar_conservative_ceiling_ecm": 7.6451e-29,
+      "d_n_ckm_long_distance_hadronic_floor_ecm": 1e-31,
+      "psi_2020_exp_90CL_limit_ecm": 1.8e-26,
+      "n2edm_future_sensitivity_ecm": 1e-27,
+      "predicts_null_signal_in_n2EDM_and_SNS_nEDM": true
+    },
+    "peccei_quinn_axions_introduced": 0,
+    "gate3_passed": true
+  },
+  "source_py_sha256": "b10fcef3f8439a7c20abd1dbfeebb7dccc19d623c1c5626f115e1d00951b1e0d"
+}

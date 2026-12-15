@@ -420,6 +420,7 @@ def solve_section4_seesaw_bbn_and_colliders(
     sec3_result: dict[str, Any] | None = None,
     m_sig_gev: float = 64.5377,
     c5_ps: float = 0.22406,
+    write_archive: bool = False,
 ) -> dict[str, Any]:
     t0 = time.perf_counter()
     uv = solve_unified_spin10_patisalam_chain()
@@ -479,15 +480,16 @@ def solve_section4_seesaw_bbn_and_colliders(
     }
     clean = {k: v for k, v in payload.items() if k not in ("wall_seconds", "archive_sha256")}
     payload["archive_sha256"] = hashlib.sha256(json.dumps(clean, sort_keys=True).encode("utf-8")).hexdigest()
-    ARCHIVE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    ARCHIVE_PATH.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
+    if write_archive:
+        ARCHIVE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        ARCHIVE_PATH.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
     return payload
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run SPSFT Paper VI Section 4: Minimal Spin(10) Seesaw, BBN & Colliders")
     parser.parse_args()
-    res = solve_section4_seesaw_bbn_and_colliders()
+    res = solve_section4_seesaw_bbn_and_colliders(write_archive=True)
     print(f"Paper VI Section 4 Passed: {res['section_passed']} | Wall: {res['wall_seconds']} s")
     for k, v in res["checks"].items():
         print(f"  {k}: {v}")

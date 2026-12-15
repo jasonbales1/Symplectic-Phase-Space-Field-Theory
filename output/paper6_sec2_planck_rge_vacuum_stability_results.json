@@ -2,7 +2,7 @@
   "paper": "SPSFT Paper VI \u2014 Section 2",
   "title": "Unified Spin(10) -> Pati-Salam 2-Loop Scale Chain & Near-Critical Planck Higgs Boundary Audit",
   "section_passed": true,
-  "wall_seconds": 0.771,
+  "wall_seconds": 0.7738,
   "checks": {
     "unified_spin10_patisalam_chain_has_zero_hardcoded_tps_span": true,
     "pure_sm_metastability_lifted_to_near_critical_positivity_at_central_mt_with_1sigma_band_disclosed": true,
@@ -87,6 +87,6 @@
       "characterization": "Near-critical Planck boundary (min lambda_h ~ 0 within PDG +-1 sigma m_t, lifting pure SM -0.0124 by +0.0132)."
     }
   },
-  "source_py_sha256": "814f5cc16f0781637f7f2bd0e8022030a613a5718fff1b7a8efa1699a0245011",
-  "archive_sha256": "6eb2f524b926da65795be9b9c2d2aab629c69e16b0834a197bbd1a5f1ca087dd"
+  "source_py_sha256": "f8181a57a1b1cca176d9c410d827481b8c3559732d3510cbec14b253b8f82f4d",
+  "archive_sha256": "d2e5748d3a4fd60a64bec838ad08681c39d1cd83fb4e10db3231d842c6573ac3"
 }

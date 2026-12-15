@@ -243,7 +243,7 @@ def _solve_caustic_free_2d_cp2_spectral_and_kahler_diffusion(yt_gut_2lmv: float)
     }
 
 
-def solve_section8_z3_steiner_up_quark() -> dict[str, Any]:
+def solve_section8_z3_steiner_up_quark(write_archive: bool = False) -> dict[str, Any]:
     t0 = time.perf_counter()
     st_geom = _solve_variational_steiner_and_hessian()
     raw = st_geom.pop("_raw")
@@ -324,8 +324,9 @@ def solve_section8_z3_steiner_up_quark() -> dict[str, Any]:
     }
     clean = {k: v for k, v in payload.items() if k not in ("wall_seconds", "archive_sha256")}
     payload["archive_sha256"] = hashlib.sha256(json.dumps(clean, sort_keys=True).encode("utf-8")).hexdigest()
-    ARCHIVE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    ARCHIVE_PATH.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
+    if write_archive:
+        ARCHIVE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        ARCHIVE_PATH.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
     return payload
 
 
@@ -335,7 +336,7 @@ solve_section9_z3_steiner_worldsheet_mu = solve_section8_z3_steiner_up_quark
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run SPSFT Paper VI Section 8: Z_3 Steiner Up-Quark Mass")
     parser.parse_args()
-    res = solve_section8_z3_steiner_up_quark()
+    res = solve_section8_z3_steiner_up_quark(write_archive=True)
     print(f"Paper VI Section 8 Passed: {res['section_passed']} | Wall: {res['wall_seconds']} s")
     for k, v in res["checks"].items():
         print(f"  {k}: {v}")

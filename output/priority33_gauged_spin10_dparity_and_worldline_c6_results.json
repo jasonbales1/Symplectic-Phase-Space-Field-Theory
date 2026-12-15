@@ -1,0 +1,67 @@
+{
+  "investigation": "priority33_gauged_spin10_dparity_and_worldline_c6_closure",
+  "all_gates_passed": true,
+  "wall_seconds": 1.796,
+  "gate1_gauged_spin10_dparity_sp8_and_asymmetric_lr_rge": {
+    "gauged_spin10_dparity_identities": {
+      "cl10_anticommutator_max_err": 0.0,
+      "d10_connected_exp_so10_err": 0.0,
+      "d10_commutes_with_Gamma11_chiral_16plus_err": 0.0,
+      "d10_swaps_su2L_and_su2R_exact_err": 0.0,
+      "d10_charge_conjugates_su4C_cartans_err": 0.0,
+      "sp8_phase_space_parity_symplectomorphism_err": 0.0,
+      "det_P8D_proper_symplectomorphism": 1.0,
+      "hosotani_W10_conjugation_swaps_twisted_CP44_err": 0.0,
+      "local_4d_210H_pseudoscalar_vev_at_MGUT": 0.0
+    },
+    "asymmetric_left_right_patisalam_rge": {
+      "max_g2L_sq_minus_g2R_sq_between_MGUT_and_MR": 0.093749,
+      "rel_nonhermiticity_Yu_already_at_MR": 1.1309490617139665e-10,
+      "max_arg_det_YuYd_across_asymmetric_LR_flow_rad": 6.941604409338442e-17
+    },
+    "gate1_passed": true
+  },
+  "gate2_zero_bare_g_heat_kernel_clifford_parity_and_cp_selection": {
+    "pontryagin_E_dot_B_test": -0.0118,
+    "gamma0_clifford_parity_conjugation_err": 0.0,
+    "untwisted_heat_kernel_Tr_F2_parity_odd_diff": 0.0,
+    "untwisted_heat_kernel_Tr_F2R2_parity_odd_diff": 0.0,
+    "chiral_gamma5_Tr_F2_vs_minus8i_EdotB_rel_err": 1.470104640658314e-15,
+    "su3_color_vs_DeltaR0_block_orthogonality_norm": 0.0,
+    "cp_quantum_numbers": {
+      "CP_of_DeltaR_sq_minus_DeltaL_sq": 1,
+      "CP_of_G_Gtilde": -1,
+      "CP_of_dim6_operator_requires_CP_violation": -1,
+      "c6_pure_gravity_plus_gauge_all_loops_exact": 0.0
+    },
+    "gate2_passed": true
+  },
+  "gate3_three_matrix_quark_lepton_trace_and_derived_c6": {
+    "three_matrix_word_trace_audit": {
+      "tm1_unitary_frobenius_err": 1.854288759562231e-16,
+      "max_imag_trace_all_12_words_L1_and_L2": 1.3010426069826053e-18,
+      "length3_Im_Tr_HuHdHnu_minimal_seesaw": 1.761345e-12,
+      "length3_Im_Tr_HuHdHnu_spin10_UV_ceiling": 1.186789e-08,
+      "commutator_identity_abs_err": 1.3234889800848443e-23
+    },
+    "derived_worldline_c6_coefficients": {
+      "c6_pure_grav_gauge_exact": 0.0,
+      "c6_3loop_quark_lepton_minimal_seesaw": 4.47286e-19,
+      "c6_3loop_quark_lepton_spin10_UV_ceiling": 3.0138e-15,
+      "external_eft_O1_assumption_removed": true
+    },
+    "assumption_free_theta_bar_qcd_ledger": {
+      "dim6_shift_at_MR_derived_minimal": 2.9092e-34,
+      "dim6_shift_at_MR_UV_ceiling_unsuppressed": 1.5158e-27,
+      "dim6_shift_even_at_MGUT_UV_ceiling_unsuppressed": 1.0083e-16,
+      "sm_ellis_gaillard_ckm_radiative_floor": 2.6358e-20,
+      "total_theta_bar_SPSFT_derived_MR": 2.6358e-20,
+      "total_theta_bar_SPSFT_worst_MGUT_unsuppressed": 1.0086e-16,
+      "psi_2020_nedm_90CL_upper_bound": 1.1842e-10,
+      "safety_margin_factor_derived_MR": 4492800000.0,
+      "safety_margin_factor_even_at_MGUT_unsuppressed": 1174100.0
+    },
+    "gate3_passed": true
+  },
+  "source_py_sha256": "89ca0a9bc36c52a7089ae85d61686a46e48dfbaaa155550bc3dcad8e30a9c514"
+}

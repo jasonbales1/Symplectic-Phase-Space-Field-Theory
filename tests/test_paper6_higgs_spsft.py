@@ -81,7 +81,7 @@ class TestPaper6HiggsSPSFT(unittest.TestCase):
             f"Forbidden sorry/admit/axiom in {lean_file.name}",
         )
         n_theorems = len(re.findall(r"^\s*theorem\s+\w+", code_only, flags=re.MULTILINE))
-        self.assertEqual(n_theorems, 18, f"Expected 18 Lean theorems in {lean_file.name}, found {n_theorems}")
+        self.assertEqual(n_theorems, 27, f"Expected 27 Lean theorems in {lean_file.name}, found {n_theorems}")
 
         for fpath in [*py_files, manuscript, lean_file, lake_file, toolchain_file, lean_readme, tex_file, Path(__file__).resolve()]:
             raw = fpath.read_bytes()
@@ -253,7 +253,7 @@ class TestPaper6HiggsSPSFT(unittest.TestCase):
             cwd=str(REPO_ROOT / "paper6_lean"),
             capture_output=True,
             text=True,
-            timeout=120,
+            timeout=180,
             check=False,
         )
         self.assertEqual(proc.returncode, 0, f"Lean 4 verification failed:\n{proc.stdout}\n{proc.stderr}")

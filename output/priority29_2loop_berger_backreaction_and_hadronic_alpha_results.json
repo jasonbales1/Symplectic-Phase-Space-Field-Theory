@@ -1,0 +1,63 @@
+{
+  "investigation": "priority29_2loop_berger_backreaction_and_hadronic_alpha_closure",
+  "all_gates_passed": true,
+  "wall_seconds": 21.55,
+  "gate1_equivariant_curvature_gapped_2loop_sunset": {
+    "polarization_weight_sum_err": 0.0,
+    "massless_limit_vs_priority25_err": 2.82393838658343e-05,
+    "betti_number_b1_cp137_horizontal_zero_modes": 0,
+    "polarization_shares": {
+      "unbroken_PS_4D_massless_share": 0.0067146,
+      "broken_Hosotani_coset_4D_share": 0.0076739,
+      "horizontal_Weitzenbock_Bochner_share": 0.9820144,
+      "vertical_Reeb_Weitzenbock_Bochner_share": 0.0035971
+    },
+    "curvature_and_hosotani_gaps_Rstar2_units": {
+      "Ric_hor_276_minus_2lam2": 274.7447,
+      "lam11_plus_Ric_hor_Z70_floor": 826.7447,
+      "Ric_00_274_lam2": 171.9693,
+      "Hosotani_coset_1_over_9lam2": 0.17703
+    },
+    "collapsed_2loop_worldline_sunset_shift": {
+      "x_star_1L": 1.51338077,
+      "x_star_2L_equivariant_b1_zero_kk0": 1.51338077,
+      "signed_delta_alpha_EM_inv": -0.000359,
+      "signed_delta_alpha_EM_inv_ppm": -2.62,
+      "local_278d_z70_gapped_short_distance_ceiling_inv": -0.0086781,
+      "local_278d_z70_gapped_short_distance_ceiling_ppm": -63.327,
+      "d278_vs_d279_scheme_diff_ppm": 0.0094,
+      "unprojected_all_massless_torus_ref_ppm": -150.619
+    },
+    "gate1_passed": true
+  },
+  "gate2_self_consistent_1l_2l_boson_berger_squashing_saddle": {
+    "lambda_star_1L_fermion_only": 0.7922264,
+    "lambda_star_1L_fermion_minus_50967_bosons": 0.7922726,
+    "lambda_star_full_1L_2L_supertrace": 0.7922726,
+    "delta_lambda_backreaction": 4.616e-05,
+    "alpha_EM_inv_0_1L_fermion_only": 137.031707,
+    "alpha_EM_inv_0_self_consistent_2L_single_point": 137.031404,
+    "diff_vs_CODATA_ppm": -33.53,
+    "coupled_zero_alpha_input_G_SI": 6.69722476e-11,
+    "coupled_G_rel_diff_vs_CODATA_pct": 0.3435,
+    "gate2_passed": true
+  },
+  "gate3_infrared_hadronic_vp_and_alphas_error_budget": {
+    "single_point_alpha_EM_inv_0": 137.031404,
+    "residual_vs_CODATA_inv": -0.004595,
+    "residual_vs_CODATA_ppm": -33.53,
+    "priority25_multiplicity_span_eliminated_ppm": 149.88,
+    "infrared_matching_uncertainty_budget": {
+      "sigma_Delta_alpha_had5_PDG2024_inv": 0.009,
+      "sigma_Delta_alpha_had5_PDG2024_ppm": 65.68,
+      "sigma_alpha_s_MZ_PDG2024_inv": 0.00167,
+      "sigma_2loop_matching_scale_inv": 0.00645,
+      "sigma_total_IR_matching_inv": 0.0112,
+      "sigma_total_IR_matching_ppm": 81.71,
+      "disp_vs_lattice_HVP_Delta_alpha_had5_shift_inv": 0.02056,
+      "pull_vs_CODATA_including_IR_threshold_uncertainty_sigma": -0.41
+    },
+    "gate3_passed": true
+  },
+  "source_py_sha256": "80836a137b65caf5d1faada4e65556259c7a64547cc7d569d9c29a5003b46d45"
+}
